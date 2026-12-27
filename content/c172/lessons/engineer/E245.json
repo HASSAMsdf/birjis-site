@@ -1,0 +1,320 @@
+{
+ "id": "E245",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 212,
+ "title_ar": "قانون باسكال في خط المكبح",
+ "title_en": "Pascal's law in the brake line",
+ "ata": [
+  "32"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح أن السائل المحصور ينقل الضغط، لا القوة",
+  "أن يحسب القوة من الضغط والمساحة بمثال الكتاب",
+  "أن يعلل لماذا يمشي مكبس القدم أكثر من مكبس العجلة",
+  "أن يطبق القانون على خطي المكبح المنفصلين في 172S"
+ ],
+ "objectives_en": [
+  "Explain that a confined liquid passes on the pressure, not the force",
+  "Work out the force from the pressure and the area with the handbook's example",
+  "Give the reason why the foot piston travels farther than the wheel piston",
+  "Apply the law to the two separate brake lines of the 172S"
+ ],
+ "summary_ar": "لا مضخة في السيسنا، ومع ذلك توقفها قدم واحدة. السائل يعطي كل مربع من السطح الدفعة نفسها، فالمكبس الأوسع عند العجلة يجمع قوة أكبر، وقدمك تدفع الثمن مشواراً أطول.",
+ "summary_en": "The Cessna has no pump, yet one foot stops it. The fluid gives each square of surface the same push, so the wider piston at the wheel gathers a larger force, and your foot pays the price as a longer travel.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قدم واحدة توقف طائرة",
+   "heading_en": "One foot stops an aircraft",
+   "text": "الطائرة تتدحرج، ومقدمة قدمك تضغط أعلى الدواسة. ليس في السيسنا 172S مضخة هيدروليكية تساعدك. ومع ذلك تقبض البطانتان على القرص بقوة لا تقدر عليها يدك. من أين جاءت القوة الزائدة؟\n\nتعلمت من الدرس E060 أجزاء المكبح. هنا تنظر إلى شيء واحد: السائل بين مكبسين. ستعرف كيف يكبّر القوة، وماذا يأخذ منك مقابل ذلك.",
+   "text_en": "The aircraft is rolling, and the ball of your foot presses the top of the pedal. The Cessna 172S has no hydraulic pump to help you. Even so, the two linings grip the disc with a force that your hand could not make. Where did the extra force come from?\n\nLesson E060 taught you the parts of the brake. Here you look at one thing: the fluid between two pistons. You will learn how it makes the force larger, and what it takes from you in return."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي ينقله السائل؟",
+   "heading_en": "What does the fluid pass on?",
+   "text": "السائل لا ينضغط تقريباً. فإذا حبسته ودفعت عليه من مكان، زاد الضغط (Pressure) في كل مكان فيه بالمقدار نفسه. هذا قانون باسكال (Pascal's law): الضغط الذي تضعه على سائل محصور يصل كاملاً إلى كل جزء منه، ويدفع كل سطح دفعاً عمودياً عليه.\n\nانتبه إلى الكلمة. السائل ينقل الضغط، لا القوة. والضغط قوة على مساحة، كما رأيت في الدرس E108. فكل مربع صغير من السطح يأخذ الدفعة نفسها، سواء كان عند قدمك أم عند العجلة. والسطح الذي فيه مربعات أكثر يجمع دفعات أكثر.",
+   "text_en": "A liquid hardly compresses at all. So if you shut it in and push on it at one place, the pressure rises everywhere in it by the same amount. This is Pascal's law: the pressure you put on a confined liquid arrives in full at every part of it, and pushes on each surface at a right angle.\n\nMind the word. The fluid passes on the pressure, not the force. And pressure is force on an area, as you saw in lesson E108. So each small square of surface gets the same push, whether it is at your foot or at the wheel. A surface with more squares gathers more pushes."
+  },
+  {
+   "type": "text",
+   "heading": "مكبسان وحساب واحد",
+   "heading_en": "Two pistons and one sum",
+   "text": "القاعدة سطر واحد: القوة = الضغط × المساحة. خذ مثال كتاب FAA. تدفع مكبساً صغيراً مساحته {{fact:ex.pascal_area_in}} بقوة {{fact:ex.pascal_force_in}}. اقسم القوة على المساحة فيكون الضغط {{fact:ex.pascal_pressure}}، وهو نفسه في السائل كله.\n\nفي الطرف الآخر مكبس مساحته {{fact:ex.pascal_area_out}}. اضرب الضغط في المساحة، فتخرج القوة {{fact:ex.pascal_force_out}}. المساحة عشرة أمثال، فالقوة عشرة أمثال. هذه النسبة هي الفائدة الميكانيكية (Mechanical advantage).\n\nهذه أرقام الكتاب، وليست أرقام مكبح السيسنا. مساحة المكبسين في 172S لا تجدها في دليل الطيار ولا في هذا الدرس. ما يهمك هو الترتيب: مكبس صغير عند القدم، ومساحة أكبر عند العجلة.",
+   "text_en": "The rule is one line: force = pressure × area. Take the example of the FAA handbook. You push a small piston with an area of {{fact:ex.pascal_area_in}} with a force of {{fact:ex.pascal_force_in}}. Divide the force by the area and the pressure is {{fact:ex.pascal_pressure}}, the same in all of the fluid.\n\nAt the other end is a piston with an area of {{fact:ex.pascal_area_out}}. Multiply the pressure by the area, and the force that comes out is {{fact:ex.pascal_force_out}}. The area is ten times as large, so the force is ten times as large. This ratio is the mechanical advantage.\n\nThese are the numbers of the handbook, not of the Cessna's brake. You will not find the piston areas of the 172S in the pilot's handbook or in this lesson. What matters to you is the arrangement: a small piston at the foot, and a larger area at the wheel."
+  },
+  {
+   "type": "text",
+   "heading": "ثمن القوة: المشوار",
+   "heading_en": "The price of force: travel",
+   "text": "لا شيء مجاني. السائل الذي يخرج من عند قدمك هو نفسه الذي يصل إلى العجلة، لا يزيد ولا ينقص. في الأسطوانة الضيقة يشغل عموداً طويلاً، وفي الأسطوانة الواسعة يفرش طبقة رقيقة. لذلك يمشي مكبس القدم كثيراً ليمشي مكبس العجلة قليلاً. إن ربحت عشرة أمثال القوة مشيت عشرة أمثال المسافة، والشغل في الجهتين واحد إذا أهملنا الاحتكاك (الدرس E103).\n\nوهذا يناسب المكبح تماماً. البطانة قريبة من القرص، فلا تحتاج إلا حركة صغيرة. ثم تلمسه، فيقف المشوار ويبدأ الضغط بالصعود كلما زدت الدفع.",
+   "text_en": "Nothing is free. The fluid that leaves your foot's end is the same fluid that arrives at the wheel, no more and no less. In the narrow cylinder it fills a long column, and in the wide cylinder it spreads as a thin layer. So the piston at the foot travels far for the piston at the wheel to travel a little. If you gain ten times the force, you go ten times the distance, and the work at both ends is the same if we leave friction out (lesson E103).\n\nThat suits a brake exactly. The lining is close to the disc, so it needs only a small movement. Then it touches, the travel stops, and the pressure climbs as you push harder."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "equal_squares",
+   "caption": "أسطوانتان رُسم مقطعهما مربعاً لتعدّ المربعات. عددها هنا للشرح فقط، وليس مقاس مكبح 172S. ورُسم جانب واحد من القرص.",
+   "caption_en": "Two cylinders drawn with square sections so that you can count the squares. Their number is only for the explanation, not the size of the 172S brake. One side of the disc is drawn.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "فوق: أسطوانة القدم، مقطعها مربع واحد. تحت: أسطوانة العجلة، مقطعها أربعة. سائل واحد يصل بينهما.",
+     "text_en": "Above: the foot's cylinder, one square across. Below: the wheel's cylinder, four squares. One body of fluid joins them."
+    },
+    {
+     "at": 0.1,
+     "show": 0.4,
+     "text": "تدفع أربع خطوات. أربعة مكعبات تخرج من الضيقة وتصير طبقة واحدة في الواسعة، فتتقدم البطانة خطوة واحدة.",
+     "text_en": "You push four steps. Four cubes leave the narrow cylinder and become one layer in the wide one, so the lining moves one step."
+    },
+    {
+     "at": 0.45,
+     "show": 0.66,
+     "text": "لمست البطانة القرص فوقف المشوار. الآن يصعد الضغط، وكل مربع يأخذ الدفعة نفسها: واحدة عندك، وأربع عند القرص.",
+     "text_en": "The lining has touched the disc, so the travel stops. Now the pressure rises, and each square takes the same push: one at your end, four at the disc."
+    },
+    {
+     "at": 0.71,
+     "show": 0.9,
+     "text": "تدفع أكثر فتكبر الدفعات كلها معاً. لا يتحرك المكبسان، والقرص يبطئ.",
+     "text_en": "You push harder and all the pushes grow together. The pistons do not move, and the disc slows down."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على السيسنا 172S",
+   "heading_en": "On the Cessna 172S",
+   "text": "في 172S خطان منفصلان. الأسطوانة الرئيسية (Master cylinder) على دواسة الطيار اليسرى تخدم العجلة اليسرى، والأخرى تخدم اليمنى. باسكال يعمل داخل السائل المحصور الواحد، ولا يعبر إلى خط آخر. لذلك تضغط دواسة واحدة فتكبح عجلة واحدة، وتنعطف الطائرة.\n\nوتتبع الخط إلى آخره: الكالبر (Caliper) يحمل المكبس، وهو حر في الانزلاق. مكبسه يدفع بطانة على وجه من القرص، والسائل يدفع الكالبر إلى الخلف بالقوة نفسها، فيسحب البطانة الأخرى على الوجه الثاني. فيُضغط القرص من الجانبين بالتساوي.\n\nولأن النظام بلا مضخة، فالضغط في الخط لا يعلو إلا بقدر ما تدفع قدمك.",
+   "text_en": "The 172S has two separate lines. The master cylinder on the pilot's left pedal serves the left wheel, and the other serves the right. Pascal's law works inside one confined body of fluid and does not cross to another line. So when you press one pedal you brake one wheel, and the aircraft turns.\n\nFollow the line to its end: the caliper carries the piston, and it is free to slide. Its piston pushes one lining against one face of the disc, and the fluid pushes the caliper back with the same force, which pulls the other lining against the second face. So the disc is squeezed evenly from both sides.\n\nAnd because the system has no pump, the pressure in the line rises only as far as your foot pushes it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأسطوانة الرئيسية عند الدواسات، والخط، والكالبر عند العجلة",
+   "label_en": "Show on the aircraft: the master cylinder at the pedals, the line, and the caliper at the wheel",
+   "parts": [
+    "brake_master_cylinder",
+    "brake_line",
+    "brake_caliper",
+    "rudder_pedals"
+   ],
+   "mode": "system"
+  },
+  {
+   "type": "cockpit",
+   "label": "مقبض فرامل الوقوف: لا يصنع ضغطاً من عنده. الضغط من قدمك، ومسار مكبح الوقوف في الدرس E061.",
+   "label_en": "The parking brake handle: it makes no pressure of its own. The pressure comes from your foot, and lesson E061 follows the parking brake.",
+   "panel": "classic",
+   "hotspots": [
+    "parking_brake"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "القانون يحتاج سائلاً محصوراً",
+   "title_en": "The law needs a confined liquid",
+   "text": "إن وُجد تسرب فالسائل ليس محصوراً، والدواسة تنزل والضغط لا يُبنى. وإن وُجد هواء فمشوار قدمك يضيع في ضغطه (الدرس E248). دواسة لينة أو نازلة تعني أن الطائرة لا تتحرك حتى يفحصها فني مؤهل. هذا الدرس للتعليم فقط.",
+   "text_en": "If there is a leak the fluid is not confined, the pedal goes down and no pressure builds. If there is air, your foot's travel is spent on squeezing it (lesson E248). A soft or sinking pedal means that the aircraft does not move until a qualified mechanic has looked at it. This lesson is for teaching only."
+  },
+  {
+   "type": "check",
+   "q_ar": "استُبدل كالبر بآخر مساحة مكبسه أكبر، والأسطوانة الرئيسية كما هي. ما الذي يتغير تحت قدمك؟ (سؤال للفهم، لا طريقة عمل.)",
+   "q_en": "A caliper is replaced by one with a larger piston area, and the master cylinder is as before. What changes under your foot? (A question for understanding, not a way of working.)",
+   "a_ar": "الدفعة نفسها تعطي قوة أكبر على القرص، لكن المكبس الأوسع يحتاج سائلاً أكثر ليمشي المسافة نفسها. فتنزل الدواسة أعمق، وقد تصل إلى آخرها قبل أن تقبض البطانة. لهذا تُختار الأجزاء معاً، ولا يُركّب إلا ما في كتالوج الطائرة.",
+   "a_en": "The same push gives a larger force on the disc, but the wider piston needs more fluid to go the same distance. So the pedal goes deeper, and it may reach its end before the lining grips. That is why the parts are chosen together, and only what is in the aircraft's parts catalog is fitted."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الضغط عند العجلة أكبر.» ضغط قدمك يصل واحداً إلى كل مكان في السائل الساكن. ووزن السائل نفسه لا يضيف في خط قصير كهذا إلا القليل. الأكبر هو القوة، لأن المساحة أكبر.\n\n«السائل يصنع قوة إضافية من نفسه.» أخذها من مشوار قدمك.\n\n«خط أطول يعني قوة أقل.» الطول لا يغيّر الضغط حين يقف السائل. ما يغيّره تسرب أو هواء.\n\n«أدفع الدواستين فيتساوى الضغط بينهما.» لكل خط ضغطه. إن دفعت إحداهما أكثر انحرفت الطائرة إلى جهتها.",
+   "text_en": "“The pressure at the wheel is higher.” The pressure from your foot arrives the same everywhere in the fluid at rest. The fluid's own weight adds only a little in a line as short as this. What is larger is the force, because the area is larger.\n\n“The fluid makes extra force by itself.” It took it from your foot's travel.\n\n“A longer line means less force.” Length does not change the pressure once the fluid stands still. What changes it is a leak or air.\n\n“I push both pedals, so the pressure evens out between them.” Each line has its own pressure. If you push one harder, the aircraft swings to that side."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السائل المحصور ينقل الضغط كاملاً إلى كل سطح. القوة تساوي الضغط في المساحة، فالمساحة الأكبر عند العجلة تعطي قوة أكبر. والثمن مشوار أطول عند القدم. وفي 172S خطان منفصلان بلا مضخة: كل ضغط فيهما من قدمك.",
+   "text_en": "A confined liquid passes the pressure in full to every surface. Force equals pressure times area, so the larger area at the wheel gives a larger force. The price is a longer travel at the foot. The 172S has two separate lines and no pump: all the pressure in them comes from your foot."
+  }
+ ],
+ "key_terms": [
+  "pascals_law",
+  "hydraulic_fluid",
+  "master_cylinder",
+  "brake_caliper",
+  "mechanical_advantage",
+  "area_measure",
+  "work",
+  "fluid_line",
+  "piston"
+ ],
+ "facts_used": [
+  "ex.pascal_area_in",
+  "ex.pascal_area_out",
+  "ex.pascal_force_in",
+  "ex.pascal_force_out",
+  "ex.pascal_pressure"
+ ],
+ "parts": [
+  "brake_master_cylinder",
+  "brake_line",
+  "brake_caliper",
+  "brake_disc",
+  "brake_lining",
+  "rudder_pedals",
+  "toe_brake",
+  "parking_brake_handle"
+ ],
+ "cockpit": [
+  "parking_brake"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي ينتقل كاملاً في السائل المحصور؟",
+   "q_en": "What is passed on in full through a confined liquid?",
+   "choices_ar": [
+    "القوة",
+    "المشوار",
+    "الضغط",
+    "السرعة"
+   ],
+   "choices_en": [
+    "The force",
+    "The travel",
+    "The pressure",
+    "The speed"
+   ],
+   "answer": 2,
+   "explain_ar": "الضغط واحد في كل مكان. القوة تتغير مع المساحة التي يقع عليها.",
+   "explain_en": "The pressure is the same everywhere. The force changes with the area it acts on."
+  },
+  {
+   "q_ar": "في رسم، مساحة مكبس العجلة ثلاثة أمثال مساحة مكبس القدم. كم القوة عند العجلة مقارنة بالقوة على مكبس القدم؟",
+   "q_en": "In a drawing the wheel piston has three times the area of the foot piston. How large is the force at the wheel compared with the force on the foot piston?",
+   "choices_ar": [
+    "ثلاثة أمثالها",
+    "ثلثها",
+    "القوة نفسها",
+    "تسعة أمثالها"
+   ],
+   "choices_en": [
+    "Three times as large",
+    "One third of it",
+    "The same force",
+    "Nine times as large"
+   ],
+   "answer": 0,
+   "explain_ar": "الضغط نفسه على مساحة ثلاثة أمثال يعطي ثلاثة أمثال القوة.",
+   "explain_en": "The same pressure on three times the area gives three times the force."
+  },
+  {
+   "q_ar": "ما ثمن القوة الأكبر؟",
+   "q_en": "What is the price of the larger force?",
+   "choices_ar": [
+    "ضغط أقل عند العجلة",
+    "سائل يضيع في الخط",
+    "سخونة السائل",
+    "مشوار أطول عند القدم"
+   ],
+   "choices_en": [
+    "Less pressure at the wheel",
+    "Fluid lost in the line",
+    "A hotter fluid",
+    "A longer travel at the foot"
+   ],
+   "answer": 3,
+   "explain_ar": "حجم السائل واحد في الجهتين. عمود طويل في الضيقة يصير طبقة رقيقة في الواسعة.",
+   "explain_en": "The volume of fluid is the same at both ends. A long column in the narrow one becomes a thin layer in the wide one."
+  },
+  {
+   "q_ar": "تضغط الدواسة اليسرى وحدها في 172S. لماذا لا تنكبح العجلة اليمنى؟",
+   "q_en": "You press only the left pedal in a 172S. Why does the right wheel not brake?",
+   "choices_ar": [
+    "لأن خطها أطول",
+    "لأن سائلها محصور في خط آخر منفصل",
+    "لأن الكالبر الأيمن أصغر",
+    "لأن صماماً يغلق عليها"
+   ],
+   "choices_en": [
+    "Because its line is longer",
+    "Because its fluid is confined in another, separate line",
+    "Because the right caliper is smaller",
+    "Because a valve shuts it off"
+   ],
+   "answer": 1,
+   "explain_ar": "القانون يعمل داخل الجسم الواحد من السائل. الخطان لا يتصلان.",
+   "explain_en": "The law works inside one body of fluid. The two lines are not joined."
+  },
+  {
+   "q_ar": "لامست البطانة القرص وزدت الدفع. ماذا يحدث؟",
+   "q_en": "The lining touches the disc and you push harder. What happens?",
+   "choices_ar": [
+    "يصعد الضغط في كل السائل، والمكبسان لا يكادان يتحركان",
+    "يكمل مكبس العجلة مشواره إلى القرص الآخر",
+    "يصعد الضغط عند قدمك فقط",
+    "ينخفض الضغط عند العجلة"
+   ],
+   "choices_en": [
+    "The pressure rises in all the fluid, and the two pistons hardly move",
+    "The wheel piston goes on to the other disc",
+    "The pressure rises only at your foot",
+    "The pressure falls at the wheel"
+   ],
+   "answer": 0,
+   "explain_ar": "السائل لا ينضغط تقريباً. حين لا يبقى مشوار تصير كل زيادة في الدفع زيادة في الضغط.",
+   "explain_en": "The fluid hardly compresses. When there is no travel left, every extra push becomes extra pressure."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, p. 5-27 to 5-29 (Pascal's law, force = pressure × area, Figures 5-43 to 5-45, area times distance at the two pistons, no gain of work)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-1 (liquids nearly incompressible, pressure on a confined liquid undiminished); Chapter 13, p. 13-44 (floating caliper, equal pressure on both sides of the disc), p. 13-51 (a master cylinder for each pedal and brake), p. 13-54 (pressure only as great as the foot pressure)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Brake System, p. 7-29 (single-disc brake on each main wheel, a line to a master cylinder on each of the pilot's pedals)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مساحة مكبس العجلة في 172S أكبر من مساحة مكبس الأسطوانة الرئيسية.",
+   "reason": "ترتيب المكابح المستقلة عموماً؛ لا مصدر عام يعطي المساحتين لهذا الطراز."
+  },
+  {
+   "claim_ar": "مثال الكتاب: القوة على المكبس الصغير.",
+   "reason": "رقم مثال من كتاب FAA (Chapter 5, p. 5-28)؛ المفتاح ex.pascal_force_in ينتظر التدقيق."
+  },
+  {
+   "claim_ar": "مثال الكتاب: مساحة المكبس الصغير.",
+   "reason": "رقم مثال من كتاب FAA (Chapter 5, p. 5-28)؛ المفتاح ex.pascal_area_in ينتظر التدقيق."
+  },
+  {
+   "claim_ar": "مثال الكتاب: الضغط في السائل كله.",
+   "reason": "رقم مثال من كتاب FAA (Chapter 5, p. 5-28)؛ المفتاح ex.pascal_pressure ينتظر التدقيق."
+  },
+  {
+   "claim_ar": "مثال الكتاب: مساحة المكبس الكبير.",
+   "reason": "رقم مثال من كتاب FAA (Chapter 5, p. 5-28)؛ المفتاح ex.pascal_area_out ينتظر التدقيق."
+  },
+  {
+   "claim_ar": "مثال الكتاب: القوة التي يخرج بها المكبس الكبير.",
+   "reason": "رقم مثال من كتاب FAA (Chapter 5, p. 5-28)؛ المفتاح ex.pascal_force_out ينتظر التدقيق."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
