@@ -1,0 +1,105 @@
+{
+ "id": "pedal_pad",
+ "no": 490,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "وجه دواسة الدفة",
+ "name_en": "Rudder pedal pad",
+ "function_ar": "وجه بأضلاع مطاطية على أسفل الدواسة، تستند إليه مقدمة القدم فلا ينزلق الحذاء.",
+ "function_en": "A face with rubber ribs on the lower part of the pedal, where the ball of the foot rests and the shoe does not slip.",
+ "description_ar": "وجه دواسة الدفة (Rudder pedal pad, ATA 27) هو المكان الذي تلمس فيه القدم الطائرة. للدواسة عملان: الضغط على أعلاها يعمل المكبح، ودفعها كلها يحرك دفة الاتجاه والعجلة الأمامية. فمكان القدم يحدد الأمر الذي تعطيه. ويوصي كتاب الطيران بأن يحمل الكعبان وزن القدمين على الأرضية، وأن تلمس مقدمة القدم الدواسة، فيشعر الطيار بالتغيرات الصغيرة في الضغط. والحذاء قد يكون مبتلاً أو مغبراً، لذلك يحتاج الوجه إلى سطح خشن. يعرض المجسّم على القسم السفلي من كل دواسة وجهاً معدنياً عليه أضلاع مطاطية وبراغي تثبيت. مثال من الطيران: شكا طالب من أن الطائرة تنحرف بعد الهبوط، وكان إطار واحد يتآكل أسرع من الآخر. راقب المدرب قدميه فوجدهما عاليتين على الدواستين، وكان يفرمل بواحدة منهما دون أن يدري.",
+ "description_en": "The rudder pedal pad (ATA 27) is the place where the foot touches the airplane. The pedal does two jobs: pressing its top works the brake, and pushing the whole pedal moves the rudder and the nose wheel. So the place of the foot decides which command you give. The flying handbook recommends that the heels carry the weight of the feet on the floor and that the ball of the foot touches the pedal, so the pilot feels small changes in pressure. The shoe may be wet or dusty, so the face needs a rough surface. On the lower part of each pedal the model shows a metal face with rubber ribs and fixing screws. A flying example: a student complained that the airplane swerved after landing, and one tire was wearing faster than the other. The instructor watched his feet and found them high on the pedals; he was braking with one of them without knowing it.",
+ "location_ar": "على القسم السفلي من كل دواسة، أمام المقعدين الأماميين تحت لوحة العدادات.",
+ "location_en": "On the lower part of each pedal, ahead of the two front seats under the instrument panel.",
+ "mesh_nodes": [
+  "pedal_pad"
+ ],
+ "camera": {
+  "pos": [
+   0.73,
+   0.95,
+   0.21
+  ],
+  "target": [
+   1.07,
+   0.75,
+   0.36
+  ]
+ },
+ "explode": [
+  -0.14,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف الوجه من الطين والزيت، وتأكد أن أضلاعه ما زالت بارزة.",
+  "حاول أن تحركه بيدك: لا يدور ولا ينزلق، وبراغيه محكمة.",
+  "ابحث عن حافة مرفوعة قد يعلق بها نعل الحذاء.",
+  "بعد أي تركيب حرّك الدواسة إلى نهايتها، وتأكد أن الوجه لا يلمس الدواسة المجاورة ولا الأرضية."
+ ],
+ "inspection_en": [
+  "Clean mud and oil off the face, and make sure that its ribs still stand out.",
+  "Try to move it with your hand: it does not turn or slide, and its screws are tight.",
+  "Look for a raised edge that could catch the sole of a shoe.",
+  "After any installation move the pedal to its end, and make sure that the face touches neither the next pedal nor the floor."
+ ],
+ "pilot_notes_ar": [
+  "في الدرج والإقلاع والهبوط: الكعبان على الأرضية ومقدمة القدم على أسفل الدواسة.",
+  "ترفع قدمك إلى أعلى الدواسة حين تريد المكبح فقط.",
+  "امسح حذاءك قبل الصعود، فالطين على النعل ينزلق على الدواسة."
+ ],
+ "pilot_notes_en": [
+  "In taxi, takeoff and landing: heels on the floor and the ball of the foot on the lower part of the pedal.",
+  "You raise your foot to the top of the pedal only when you want the brake.",
+  "Wipe your shoes before you get in, because mud on the sole slips on the pedal."
+ ],
+ "related": [
+  "rudder_pedals",
+  "rudder_bar",
+  "brake_master_cylinder",
+  "rudder",
+  "steering_bungee"
+ ],
+ "lessons": [
+  "E050",
+  "P101",
+  "P073",
+  "P164",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, p. 3-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12 (ground control); p. 7-29 (brakes)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20 (ground control); p. 7-43 (brakes)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Figure 6-9, p. 6-20"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الوجه ومادته وعدد أضلاعه وبراغيه، وكونه قطعة منفصلة عن الدواسة.",
+   "reason": "الدليلان يذكران الدواسات وعملها فقط، ولا يصفان وجهها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال القدمين العاليتين على الدواستين.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

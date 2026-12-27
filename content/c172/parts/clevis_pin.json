@@ -1,0 +1,110 @@
+{
+ "id": "clevis_pin",
+ "no": 505,
+ "section": 1,
+ "group": "II",
+ "ata": "20",
+ "name_ar": "مسمار الشوكة",
+ "name_en": "Clevis pin",
+ "function_ar": "مسمار برأس يعبر الشوكة والذراع معاً، فيدور أحدهما على الآخر ولا ينفصلان.",
+ "function_en": "A pin with a head that passes through the fork and the arm together, so one turns on the other and they do not part.",
+ "description_ar": "مسمار الشوكة (Clevis pin, ATA 20) يحمل الحمل من جانبه لا من طوله. شد الكابل يحاول أن يقطعه عرضاً، ولا شيء يحاول أن يسحبه من مكانه. لذلك لا يُشد بقوة: لو ضُغطت أذنا الشوكة على الذراع لتوقف المفصل عن الدوران، وانثنى الكابل عند نهايته. وله رأس في طرف وثقب في الطرف الآخر يدخل فيه دبوس الأمان. ويُركب الرأس إلى أعلى حيث أمكن، فإذا ضاع الدبوس بقي المسمار في مكانه بوزنه. يعرض المجسّم وصلة واحدة كاملة عند الذراع الزاوي الأيمن: شوكة الكابل، والمسمار، والصامولة التاجية، ودبوس الأمان. وتجد القطعة نفسها في وصلات كثيرة بين الكابلات والأذرع في الجناحين والذيل. مثال من الورشة: ركّب طالب المسمار ورأسه إلى أسفل لأن الوصول أسهل. لم يعترض الفني، بل سحب الدبوس ورفع يده، فسقط المسمار على الأرض.",
+ "description_en": "The clevis pin (ATA 20) carries its load from the side and not along its length. The pull of the cable tries to cut it across, and nothing tries to pull it out of its place. So it is not tightened hard: if the two ears of the fork were squeezed on the arm, the joint would stop turning and the cable would bend at its end. It has a head at one end and, at the other, a hole for the cotter pin. The head is fitted up where possible, so if the cotter is lost the pin stays in place by its own weight. The model shows one complete joint at the right bellcrank: the fork of the cable, the pin, the castellated nut and the cotter pin. You find the same piece in many joints between cables and arms in the wings and the tail. A shop example: a student fitted the pin with its head down because it was easier to reach. The technician did not object; he pulled out the cotter and lifted his hand, and the pin fell to the floor.",
+ "location_ar": "في المجسّم عند الذراع الأمامي للذراع الزاوي الأيمن داخل الجناح، يعبر شوكة كابل الجنيح. وتتكرر القطعة في وصلات أخرى.",
+ "location_en": "In the model at the forward arm of the right bellcrank inside the wing, through the fork of the aileron cable. The piece is repeated in other joints.",
+ "mesh_nodes": [
+  "clevis_pin"
+ ],
+ "camera": {
+  "pos": [
+   -0.05,
+   1.81,
+   3.98
+  ],
+  "target": [
+   -0.33,
+   2.04,
+   3.77
+  ]
+ },
+ "explode": [
+  0,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الرأس: إلى أعلى أو إلى الأمام حيث يسمح المكان.",
+  "تأكد أن الدبوس أو الصامولة مع الدبوس في الطرف الآخر.",
+  "حرّك الشوكة على المسمار: تدور بحرية وبلا خلوص يُسمع.",
+  "عند الفك افحص ساقه: لا حز ولا درجة تحت الظفر حيث استندت الأذنان.",
+  "لا يحل محله برغي عادي أو مسمار من نوع آخر بلا إذن من الدليل."
+ ],
+ "inspection_en": [
+  "Look at the head: up or forward where the place allows it.",
+  "Make sure that the cotter, or the nut with its cotter, is at the other end.",
+  "Move the fork on the pin: it turns freely and without a play you can hear.",
+  "When it is removed inspect its shank: no groove and no step under your nail where the ears rested.",
+  "An ordinary bolt or a pin of another kind does not take its place without permission from the manual."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي ترى وصلات من هذا النوع عند الدفة والرافع. ابحث عن الدبوس في كل واحدة.",
+  "مسمار بلا دبوس يوقف الرحلة، ولو كان جالساً في مكانه."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around you see joints of this kind at the rudder and the elevator. Look for the cotter in each one.",
+  "A pin without its cotter stops the flight, even if it is sitting in its place."
+ ],
+ "related": [
+  "control_cable",
+  "cotter_pin",
+  "castle_nut",
+  "cable_terminal",
+  "bellcrank",
+  "aileron_cable"
+ ],
+ "lessons": [
+  "E028",
+  "E030",
+  "E047",
+  "E036",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-102, p. 7-17"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-39 (clevis bolt); p. 7-75 (flathead pin)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-38"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ربط كابل الجنيح بالذراع الزاوي بمسمار شوكة، ورأسه إلى أعلى.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المسمار الذي يحمل صامولة تاجية هو في الأدق برغي شوكة (Clevis bolt).",
+   "reason": "المسمار البسيط يمسكه دبوس وحده، وبرغي الشوكة له لولب وصامولة. رُسم المشترك بينهما لتعليم القطع الثلاث معاً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الوصلات الظاهرة عند الدفة والرافع من هذا النوع.",
+   "reason": "كتالوج القطع يحدد أي وصلة فيها مسمار وأي وصلة فيها برغي. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال المسمار الذي سقط.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

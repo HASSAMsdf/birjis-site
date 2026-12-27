@@ -1,0 +1,109 @@
+{
+ "id": "trim_pointer",
+ "no": 493,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "مؤشر وضع الموازنة",
+ "name_en": "Trim position pointer",
+ "function_ar": "مؤشر أبيض صغير بجانب عجلة الموازنة يبيّن أين وقف لسان الموازنة.",
+ "function_en": "A small white pointer beside the trim wheel that shows where the trim tab stands.",
+ "description_ar": "مؤشر وضع الموازنة (Trim position pointer, ATA 27) يجيب عن سؤال لا تجيب عنه العجلة نفسها. العجلة مستديرة ومتشابهة من كل جهة، فلا يعرف الطيار من النظر إليها أين وصل. أما المؤشر فيقطع شقاً قصيراً مرة واحدة من نهاية إلى نهاية، وبجانبه علامات، منها علامة الإقلاع. يحركه نظام العجلة، فيتبعها أينما ذهبت. وله حد يجب أن يعرفه الطالب: هو يبيّن موضع العجلة، ويُفترض أن اللسان يوافقها. إذا انقطع الكابل أو رُكّب بالخطأ تحرك المؤشر واللسان ساكن. يعرض المجسّم مثلثاً أبيض في الشق على يسار العجلة، وخلف اللوحة ذراعه المنحني. مثال من الورشة: وضع طالب المؤشر عند علامة الإقلاع ووقّع. سأله الفني إن كان قد نظر إلى الذيل. ذهب فوجد اللسان منحرفاً كثيراً، لأن الكابل كان قد رُكّب حديثاً بلا ضبط.",
+ "description_en": "The trim position pointer (ATA 27) answers a question that the wheel itself does not answer. The wheel is round and looks alike on every side, so the pilot cannot tell from looking at it how far it has gone. The pointer, however, crosses a short slot once from end to end, and beside it there are marks, among them the takeoff mark. The system of the wheel moves it, so it follows the wheel wherever it goes. It has a limit that the student must know: it shows the position of the wheel, and the tab is assumed to agree. If the cable breaks or is installed wrongly, the pointer moves while the tab stands still. The model shows a white triangle in the slot to the left of the wheel and, behind the face, its bent arm. A shop example: a student put the pointer at the takeoff mark and signed. The technician asked him whether he had looked at the tail. He went and found the tab far off, because the cable had just been installed and not yet adjusted.",
+ "location_ar": "على الوجه المائل للكونسول الأوسط، في شق بجانب عجلة الموازنة.",
+ "location_en": "On the sloping face of the center pedestal, in a slot beside the trim wheel.",
+ "mesh_nodes": [
+  "trim_pointer"
+ ],
+ "camera": {
+  "pos": [
+   0.38,
+   1.15,
+   -0.13
+  ],
+  "target": [
+   0.69,
+   0.89,
+   -0.02
+  ]
+ },
+ "explode": [
+  -0.09,
+  0.075,
+  0
+ ],
+ "inspection_ar": [
+  "أدر العجلة إلى نهايتيها: يقطع المؤشر الشق كله بنعومة ولا يحتك بحافته.",
+  "ضع المؤشر عند علامة الإقلاع، ثم اذهب إلى الذيل وقارن اللسان بما يقوله دليل الصيانة.",
+  "تأكد أن العلامات بجانبه مقروءة والمؤشر نفسه غير منحنٍ.",
+  "لا يُثنى المؤشر ليطابق العلامة. ابحث عن سبب الاختلاف في الكابل أو السلسلة."
+ ],
+ "inspection_en": [
+  "Turn the wheel to both ends: the pointer crosses the whole slot smoothly and does not rub on its edge.",
+  "Put the pointer at the takeoff mark, then go to the tail and compare the tab with what the maintenance manual says.",
+  "Make sure that the marks beside it can be read and that the pointer itself is not bent.",
+  "The pointer is not bent to match the mark. Look for the cause of the difference in the cable or the chain."
+ ],
+ "pilot_notes_ar": [
+  "قبل كل إقلاع ضع المؤشر عند علامة الإقلاع. هذا بند في القائمة.",
+  "بعد الهبوط قد يكون المؤشر بعيداً نحو رفع الأنف. انتبه إليه قبل أن تقلع ثانية.",
+  "في الفحص الخارجي قارن اللسان بما رأيته على المؤشر."
+ ],
+ "pilot_notes_en": [
+  "Before every takeoff put the pointer at the takeoff mark. This is an item of the checklist.",
+  "After a landing the pointer may be far toward nose up. Watch it before you take off again.",
+  "In the walk-around compare the tab with what you saw on the pointer."
+ ],
+ "related": [
+  "trim_wheel_indicator",
+  "trim_wheel_sprocket",
+  "center_pedestal",
+  "trim_cable",
+  "elevator_trim_tab"
+ ],
+ "lessons": [
+  "E049",
+  "P126",
+  "P107",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-2, pp. 7-10 to 7-11; p. 7-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-12; Figure 7-2, pp. 7-13 to 7-14"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-30"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المؤشر، وجهته من العجلة، وذراعه خلف الوجه.",
+   "reason": "الدليلان يذكران مؤشر الوضع بجانب العجلة في المنصة ويظهر في صورة اللوحة، ولا يصفان آليته. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المؤشر يتبع العجلة لا اللسان نفسه.",
+   "reason": "استنتاج من بُعد اللسان ومن غياب أي كابل راجع في رسم الدليل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال المؤشر عند العلامة واللسان منحرف.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

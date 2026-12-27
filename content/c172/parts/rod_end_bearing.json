@@ -1,0 +1,110 @@
+{
+ "id": "rod_end_bearing",
+ "no": 503,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "محمل طرف الذراع",
+ "name_en": "Rod end bearing",
+ "function_ar": "كرة فولاذ داخل حلقة في طرف القضيب: يدور الطرف ويميل قليلاً ولا ينحشر.",
+ "function_en": "A steel ball inside a ring at the end of the rod: the end turns and tilts a little and does not jam.",
+ "description_ar": "محمل طرف الذراع (Rod end bearing, ATA 27) يربط قضيباً مستقيماً بذراع تتحرك على قوس. الذراع الزاوي يدور، والجنيح يدور حول مفصله، ومحوراهما غير متوازيين تماماً. فلو كان طرف القضيب ثقباً بسيطاً لانحشر أو انثنى القضيب. أما هنا فالمسمار يمر في كرة، والكرة تتحرك في حلقتها كيف احتاجت. وللطرف ساق ملولبة تدخل في القضيب، فيُضبط بها طوله. والعيب الذي يُخاف منه هو أن تخرج الكرة من حلقتها إذا ضعف المعدن الذي يمسكها. لذلك تضع بعض التركيبات تحت الصامولة حلقة أوسع من الفتحة، فيبقى القضيب على المسمار ولو خرجت الكرة. يعرض المجسّم الطرف الأمامي لقضيب الجنيح الأيمن عند الذراع الزاوي. وتجد القطعة نفسها في الطرف الآخر وفي الجناح الأيسر وفي أذرع نظام القلابات. مثال من الورشة: هز فني الجنيح برفق، ويده الأخرى على طرف القضيب. شعر بنقرة تحت إصبعه، والمفصلات ساكنة.",
+ "description_en": "The rod end bearing (ATA 27) joins a straight rod to an arm that moves on an arc. The bellcrank turns, the aileron turns about its hinge, and their axes are not exactly parallel. If the end of the rod were a plain hole, it would jam or the rod would bend. Here, however, the pin passes through a ball, and the ball moves in its ring as it needs. The end has a threaded shank that goes into the rod, and with it the length is set. The feared fault is that the ball comes out of its ring if the metal that holds it weakens. So some installations put under the nut a washer wider than the opening, and the rod stays on the pin even if the ball comes out. The model shows the forward end of the right aileron rod at the bellcrank. You find the same piece at the other end, in the left wing and in the links of the flap system. A shop example: a technician shook the aileron gently with his other hand on the end of the rod. He felt a click under his finger while the hinges were still.",
+ "location_ar": "في المجسّم على الطرف الأمامي لقضيب دفع الجنيح الأيمن، عند الذراع الزاوي داخل الجناح. وتتكرر القطعة في أطراف القضبان الأخرى.",
+ "location_en": "In the model on the forward end of the right aileron pushrod, at the bellcrank inside the wing. The piece is repeated at the ends of the other rods.",
+ "mesh_nodes": [
+  "rod_end_bearing"
+ ],
+ "camera": {
+  "pos": [
+   -0.29,
+   2.34,
+   4.11
+  ],
+  "target": [
+   -0.44,
+   2.05,
+   3.85
+  ]
+ },
+ "explode": [
+  0.1,
+  0.08,
+  0
+ ],
+ "inspection_ar": [
+  "هز السطح برفق ويدك على الطرف: لا نقرة بين الكرة والحلقة.",
+  "ابحث عن شق في الحلقة أو في جذر الساق الملولبة.",
+  "انظر إلى الحافة التي تمسك الكرة: كاملة من كل جهة.",
+  "تأكد أن الساق داخلة في القضيب بما يكفي وأن صامولة القفل مشدودة.",
+  "حرّك السطح إلى نهايتيه: يميل الطرف بحرية ولا يلمس الذراع."
+ ],
+ "inspection_en": [
+  "Shake the surface gently with your hand on the end: no click between the ball and the ring.",
+  "Look for a crack in the ring or at the root of the threaded shank.",
+  "Look at the lip that holds the ball: complete on every side.",
+  "Make sure that the shank is far enough inside the rod and that the jam nut is tight.",
+  "Move the surface to both ends: the end tilts freely and does not touch the arm."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي حرّك الجنيح برفق إلى أعلى وأسفل: حركة ناعمة بلا طقّة.",
+  "اهتزاز خفيف في العجلة عند سرعة معينة قد يبدأ من خلوص صغير هنا. خفف السرعة وأبلغ."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around move the aileron gently up and down: smooth movement without a click.",
+  "A light vibration in the wheel at a certain speed may begin from a small play here. Reduce the speed and report it."
+ ],
+ "related": [
+  "aileron_pushrod",
+  "rod_end_jam_nut",
+  "bellcrank",
+  "aileron",
+  "aileron_hinge",
+  "flap_pushrod"
+ ],
+ "lessons": [
+  "E048",
+  "E047",
+  "E053",
+  "E058",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44 to 2-45, Figures 2-79 and 2-80"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-76, Figure 7-71"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طرف قضيب الجنيح محمل كروي بساق ملولبة عند الذراع الزاوي.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القطعة نفسها في قضبان نظام القلابات.",
+   "reason": "من تشابه التركيب ومن رسم الشكل 7-3، بلا اسم في الدليل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الاهتزاز في العجلة من خلوص في طرف القضيب.",
+   "reason": "معرفة عامة بأثر الخلوص في أسطح التحكم. لا نص عنه في دليل هذه الطائرة. يراجعه فني."
+  },
+  {
+   "claim_ar": "مثال النقرة تحت إصبع الفني.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

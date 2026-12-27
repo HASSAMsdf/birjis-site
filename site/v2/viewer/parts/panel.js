@@ -107,7 +107,7 @@ export function panel(K) {
     const cover = slab(round(0, len / 2, 2 * hw - 0.018, len - 0.012, 0.008, 2), 0.003, 0, [slot, pin]), marks = [-0.03, -0.015, 0, 0.015, 0.03].map((d, i) => slab(rect(-0.0415, wc + d, i === 2 ? 0.009 : 0.006, 0.0014), 0.0034));
     const foot = merge([box(0.15, 0.004, 0.13).translate(0.535, FLOOR + 0.001, 0)]);
     detail("center_pedestal", "instrument_panel", [[merge([shell, ...cheeks, on(merge([cover, ...[-1, 1].flatMap((k) => [0.014, len - 0.014].map((y) => corner(k * 0.049, y)))])), foot]), M.interior],
-      [on(merge([slab(rect(0, wc, 0.034, 2 * w2 + 0.004), 0.0008), slab(rect(-0.0315, wc, 0.011, 0.074), 0.0008)])), M.panel], [on(merge([...marks, slab([[-0.0285, wc + 0.004 - 0.0025], [-0.0345, wc + 0.004], [-0.0285, wc + 0.004 + 0.0025]], 0.0036)])), M.plate]], { system: "structure", internal: true, explode: [-0.3, 0, 0], look: [-1, 0.85, 0] }); }   // looked at from between the two front seats
+      [on(merge([slab(rect(0, wc, 0.034, 2 * w2 + 0.004), 0.0008), slab(rect(-0.0315, wc, 0.011, 0.074), 0.0008)])), M.panel], [on(merge(marks)), M.plate]], { system: "structure", internal: true, explode: [-0.3, 0, 0], look: [-1, 0.85, 0] }); }   // looked at from between the two front seats
 
   // ===== the magnetic compass: behind the lower middle of the windshield, just above the glareshield (its arm in the equipment list is a little behind that of the displays), held by a bracket from the glass. The case is full of
   // liquid; its window shows the edge of a turning card behind a fixed vertical line; the compensating screws are under the window and the deviation card hangs below

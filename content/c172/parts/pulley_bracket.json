@@ -1,0 +1,105 @@
+{
+ "id": "pulley_bracket",
+ "no": 501,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "حامل البكرة",
+ "name_en": "Pulley bracket",
+ "function_ar": "صفيحتان تمسكان البكرة من جانبيها وتنقلان شد الكابل إلى الهيكل.",
+ "function_en": "Two plates that hold the pulley from both sides and carry the pull of the cable into the structure.",
+ "description_ar": "حامل البكرة (Pulley bracket, ATA 27) هو ما يتلقى القوة حين ينعطف الكابل. الكابل المشدود يحاول أن يستقيم، فيدفع البكرة نحو داخل الانعطاف، والحامل يردها. لذلك يُثبت على قطعة قوية من الهيكل، ويمسك المسمار من جهتين حتى لا يميل. وميل صغير فيه يكفي ليفسد كل شيء: يدخل الكابل إلى المجرى مائلاً، فيبرد جانباً من البكرة ويحك حافتها. ومن آثار هذا الميل أن يتآكل المجرى في جهة واحدة. يعرض المجسّم خدّين معدنيين وقاعدة ببراغٍ ومسماراً تدور عليه البكرة، على كابل الجنيح فوق الباب الخلفي الأيمن. وتجد القطعة نفسها عند كل بكرة، ويتغير شكلها مع المكان. مثال من الورشة: استُبدلت بكرة تآكل جانبها، وبعد أشهر تآكلت الجديدة في الجانب نفسه. عندها وضع الفني مسطرة على الحامل فوجد خده منحنياً. لم تكن البكرة هي المشكلة.",
+ "description_en": "The pulley bracket (ATA 27) is what receives the force where a cable turns. A tight cable tries to become straight, so it pushes the pulley toward the inside of the turn, and the bracket pushes back. So it is fixed to a strong part of the structure, and it holds the pin from two sides so that it does not tilt. A small tilt in it is enough to spoil everything: the cable enters the groove at an angle, files one side of the pulley and rubs its flange. One trace of this tilt is a groove worn on one side. The model shows two metal cheeks, a foot with bolts and a pin on which the pulley turns, on the aileron cable above the right rear door. You find the same piece at every pulley, and its shape changes with the place. A shop example: a pulley worn on one side was replaced, and after some months the new one was worn on the same side. Then the technician put a straightedge on the bracket and found its cheek bent. The pulley had not been the problem.",
+ "location_ar": "في المجسّم تحت السقف فوق قائم الباب الخلفي الأيمن، حول بكرة كابل الجنيح. ولكل بكرة حامل، وقد تجتمع بكرتان في حامل واحد.",
+ "location_en": "In the model under the roof above the right rear door post, around the pulley of the aileron cable. Every pulley has a bracket, and two pulleys may share one.",
+ "mesh_nodes": [
+  "pulley_bracket"
+ ],
+ "camera": {
+  "pos": [
+   -0.15,
+   2.09,
+   0.61
+  ],
+  "target": [
+   -0.43,
+   1.94,
+   0.34
+  ]
+ },
+ "explode": [
+  0.02,
+  -0.14,
+  0
+ ],
+ "inspection_ar": [
+  "انظر على امتداد الكابل: يدخل البكرة ويخرج منها في مستواها.",
+  "ابحث عن شق عند زوايا الثني وحول ثقوب البراغي والمسمار.",
+  "افحص مكان تثبيته في الهيكل: لا مسامير برشام تتحرك ولا صفيحة منتفخة.",
+  "تأكد أن صامولة المسمار مؤمَّنة وأن البكرة ما زالت تدور بعد شدها.",
+  "إذا تآكلت البكرة من جانب واحد فافحص الحامل قبل أن تركّب بكرة جديدة."
+ ],
+ "inspection_en": [
+  "Look along the cable: it enters and leaves the pulley in its plane.",
+  "Look for a crack at the bend corners and around the holes of the bolts and the pin.",
+  "Inspect the place where it is fixed to the structure: no working rivets and no bulged sheet.",
+  "Make sure that the nut of the pin is safetied and that the pulley still turns after it is tightened.",
+  "If the pulley is worn on one side, inspect the bracket before you fit a new pulley."
+ ],
+ "pilot_notes_ar": [
+  "لا تعلق شيئاً على أنابيب أو أسلاك فوق رأسك، ولا تضغط على بطانة السقف: خلفها كابلات وحوامل.",
+  "عجلة تعود وحدها إلى جهة على الأرض، أو تثقل في جهة واحدة، تُبلَّغ."
+ ],
+ "pilot_notes_en": [
+  "Do not hang anything on lines or wires above your head, and do not press on the headliner: there are cables and brackets behind it.",
+  "A wheel that goes back to one side by itself on the ground, or is heavier to one side, is reported."
+ ],
+ "related": [
+  "pulley",
+  "pulley_bearing",
+  "cable_guard_pin",
+  "aileron_cable",
+  "control_cable",
+  "door_post"
+ ],
+ "lessons": [
+  "E047",
+  "E052",
+  "E053",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-41 to 2-43, Figures 2-73 and 2-74"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149 (l), (m), pp. 7-37 to 7-38"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حامل من خدّين وقاعدة ببراغٍ عند هذه البكرة، وشكله كما رُسم.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان الحامل فوق قائم الباب الخلفي بالضبط، وما يُثبت عليه.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات ولا أسماء على هذا الجزء. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال البكرة التي تآكلت مرتين في الجانب نفسه.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "turnbuckle_clip",
+ "no": 499,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "مشبك قفل مشد الكابل",
+ "name_en": "Turnbuckle locking clip",
+ "function_ar": "سلك نابضي مثني يدخل في مجرى الجسم والطرف معاً، فيمنع مشد الكابل من الدوران.",
+ "function_en": "A bent spring wire that enters the slot of the barrel and of the terminal together, and keeps the turnbuckle from turning.",
+ "description_ar": "مشبك قفل مشد الكابل (Turnbuckle locking clip, ATA 27) يمنع أمراً بطيئاً: جسم الوصلة يدور قليلاً مع الاهتزاز، فيرتخي الكابل يوماً بعد يوم. في الجسم مجرى طولي وفي ساق الطرف مجرى مثله. حين يتقابلان يصيران قناة واحدة، فتدخل فيها الساق المستقيمة للمشبك، ولا يعود أي منهما قادراً على الدوران حول الآخر. ثم يُضغط خطاف المشبك في الثقب الأوسط حتى يمسك بحافته من الداخل. ولكل طرف مشبك. والمشبك لا يصلح إلا لوصلة صُممت له، أي فيها هذا المجرى. وغيرها تُؤمَّن بسلك الأمان. يعرض المجسّم مشبكين فولاذيين على جسم وصلة واحدة. وتجد القطعة نفسها على كل وصلة شد من هذا النوع في الطائرة. مثال من الورشة: بدا المشبك في مكانه، لكن طرفه تحرك حين لمسه الفني بإصبعه. كان الخطاف واقفاً على حافة الثقب ولم يدخل فيه.",
+ "description_en": "The turnbuckle locking clip (ATA 27) prevents something slow: the barrel turns a little with vibration, and the cable slackens day after day. The barrel has a lengthwise slot, and the shank of the terminal has a slot like it. When the two face each other they become one channel; the straight leg of the clip goes into it, and neither of them can turn about the other any more. Then the hook of the clip is pressed into the middle hole until it catches the edge from inside. Each end has its own clip. The clip is good only for a turnbuckle designed for it, that is, one with this slot. Others are safetied with safety wire. The model shows two steel clips on the barrel of one turnbuckle. You find the same piece on every turnbuckle of this kind in the airplane. A shop example: the clip seemed to be in place, but its end moved when the technician touched it with a finger. The hook was standing on the edge of the hole and had not gone into it.",
+ "location_ar": "في المجسّم على وصلة الشد في كابل الجنيح فوق سقف المقصورة، واحد لكل طرف. وتتكرر القطعة على الوصلات الأخرى من النوع نفسه.",
+ "location_en": "In the model on the turnbuckle of the aileron cable above the cabin ceiling, one for each end. The piece is repeated on the other turnbuckles of the same kind.",
+ "mesh_nodes": [
+  "turnbuckle_clip"
+ ],
+ "camera": {
+  "pos": [
+   -0.08,
+   2.24,
+   -0.19
+  ],
+  "target": [
+   -0.42,
+   1.99,
+   -0.13
+  ]
+ },
+ "explode": [
+  0.02,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "المس الخطاف بإصبعك: جالس داخل الثقب ولا يخرج بسحب خفيف.",
+  "عدّ المشابك: لكل طرف مشبك، ولا طرف بلا تأمين.",
+  "تأكد أن الساق المستقيمة داخل المجرى على طولها.",
+  "ابحث عن انثناء أو صدأ أو شق عند الانحناءات.",
+  "بعد ضبط الشد يُركّب مشبك سليم لم يتشوه، ثم يراجعه شخص ثانٍ."
+ ],
+ "inspection_en": [
+  "Touch the hook with your finger: it sits inside the hole and does not come out with a light pull.",
+  "Count the clips: each end has a clip, and no end is without locking.",
+  "Make sure that the straight leg is inside the slot along its length.",
+  "Look for a distorted shape, rust or a crack at the bends.",
+  "After the tension is set a sound clip that is not deformed is fitted, and then a second person checks it."
+ ],
+ "pilot_notes_ar": [
+  "لا يظهر لك في الفحص الخارجي. يحميك منه الفحص المستقل بعد أي عمل على الكابلات، فاسأل عنه.",
+  "ارتخاء يزيد مع الأيام في أداة تحكم يُكتب من أول مرة."
+ ],
+ "pilot_notes_en": [
+  "You do not see it in the walk-around. The independent check after any work on the cables protects you here, so ask about it.",
+  "Slackness in a control that grows with the days is written down the first time."
+ ],
+ "related": [
+  "turnbuckle",
+  "turnbuckle_barrel",
+  "cable_terminal",
+  "control_cable",
+  "aileron_cable"
+ ],
+ "lessons": [
+  "E052",
+  "E030",
+  "E053",
+  "E121",
+  "E179"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-183 to 7-184, pp. 7-45 to 7-47"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44 to 2-45, Figure 2-77"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-78 to 7-79, Figure 7-75"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وصلات الشد في هذه الطائرة تُؤمَّن بمشابك.",
+   "reason": "كتاب الصيانة العام يقول إن المشابك في الطائرات الأحدث وإن الأقدم تستعمل السلك، ولا مصدر عاماً يحدد هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المشبك الموجود يُستبدل أو يُعاد استعماله بعد فكه.",
+   "reason": "لا نص صريحاً في المصادر المفتوحة. يُتبع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال الخطاف الواقف على حافة الثقب.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

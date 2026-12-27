@@ -1,0 +1,107 @@
+{
+ "id": "pulley_bearing",
+ "no": 500,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "محمل البكرة",
+ "name_en": "Pulley bearing",
+ "function_ar": "محمل كريات في وسط البكرة يجعلها تدور مع الكابل بلا احتكاك يُذكر.",
+ "function_en": "A ball bearing in the middle of the pulley that lets it turn with the cable with hardly any friction.",
+ "description_ar": "محمل البكرة (Pulley bearing, ATA 27) يقرر إن كانت البكرة ستدور أم سينزلق الكابل فوقها. حلقته الداخلية ثابتة على المسمار، وحلقته الخارجية تدور مع البكرة، وبينهما كريات. ومحامل بكرات التحكم مغلقة ومشحّمة من المصنع، فلا يضاف إليها شحم. ومشكلتها أن البكرة لا تدور دورات كاملة. هي تذهب وتعود في قوس صغير، فتتعب الكريات والمجرى في المكان نفسه. وإذا علق المحمل بقيت البكرة ساكنة والكابل يحكّها، فيظهر في مجراها سطح مستوٍ. يعرض المجسّم حلقتي المحمل وبينهما الغطاء الداكن الذي يخفي الكريات، في وسط بكرة على كابل الجنيح فوق الباب الخلفي الأيمن. وتجد القطعة نفسها في كل بكرات الكابلات. مثال من الورشة: أدار طالب بكرة بإصبعه فدارت، ولم يشعر بشيء. طلب الفني أن يديرها ببطء شديد، فشعر بحبيبات خشنة في موضع واحد. هناك كانت البكرة تعيش كل يوم.",
+ "description_en": "The pulley bearing (ATA 27) decides whether the pulley will turn or the cable will slide over it. Its inner ring is fixed on the pin, its outer ring turns with the pulley, and between them there are balls. The bearings of control pulleys are sealed and greased at the factory, so no grease is added to them. Their problem is that the pulley does not make full turns. It goes and comes back over a small arc, so the balls and the groove tire at the same place. If the bearing sticks, the pulley stays still with the cable rubbing it, and a flat spot appears in its groove. The model shows the two rings of the bearing and between them the dark cover that hides the balls, in the middle of a pulley of the aileron cable above the right rear door. You find the same piece in all the cable pulleys. A shop example: a student turned a pulley with his finger; it turned, and he felt nothing. The technician asked him to turn it very slowly, and he felt rough grains at one place. That was where the pulley lived every day.",
+ "location_ar": "في المجسّم داخل بكرة كابل الجنيح فوق قائم الباب الخلفي الأيمن، تحت السقف. ولكل بكرة في الطائرة محمل مثله.",
+ "location_en": "In the model inside the pulley of the aileron cable above the right rear door post, under the roof. Every pulley in the airplane has a bearing like it.",
+ "mesh_nodes": [
+  "pulley_bearing"
+ ],
+ "camera": {
+  "pos": [
+   -0.05,
+   2.07,
+   0.52
+  ],
+  "target": [
+   -0.4,
+   1.95,
+   0.34
+  ]
+ },
+ "explode": [
+  0.13,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أدر البكرة ببطء: دوران ناعم بلا حبيبات ولا موضع يتوقف عنده.",
+  "حاول أن تهز البكرة جانباً: لا خلوص محسوساً على المسمار.",
+  "راقب البكرة والكابل يتحرك: تدور معه ولا تبقى ساكنة تحته.",
+  "ابحث عن سطح مستوٍ في المجرى، فهو أثر محمل علق.",
+  "لا ترش عليه مذيباً ولا طلاء: يغسل الشحم من داخله أو يلصقه.",
+  "في الفحص أدر البكرة قليلاً ليقابل الكابلَ جزء جديد منها."
+ ],
+ "inspection_en": [
+  "Turn the pulley slowly: smooth rotation with no grains and no place where it stops.",
+  "Try to rock the pulley sideways: no play that you can feel on the pin.",
+  "Watch the pulley while the cable moves: it turns with it and does not stay still under it.",
+  "Look for a flat spot in the groove, because it is the trace of a bearing that stuck.",
+  "Do not spray solvent or paint on it: one washes the grease out of it and the other glues it.",
+  "During the inspection turn the pulley a little, so a new part of it meets the cable."
+ ],
+ "pilot_notes_ar": [
+  "نبضة أو صرير في الموضع نفسه من حركة العجلة أو الدواسة علامة بكرة لا تدور. اكتب الموضع.",
+  "استمع في فحص أدوات التحكم والمحرك متوقف، فالصوت الصغير يضيع حين يعمل."
+ ],
+ "pilot_notes_en": [
+  "A pulse or a squeak at the same point of the movement of the wheel or the pedal is the sign of a pulley that does not turn. Write down the point.",
+  "Listen in the check of the flight controls with the engine stopped, because a small sound is lost when it runs."
+ ],
+ "related": [
+  "pulley",
+  "pulley_bracket",
+  "cable_guard_pin",
+  "aileron_cable",
+  "control_cable",
+  "rod_end_bearing"
+ ],
+ "lessons": [
+  "E047",
+  "E052",
+  "E058",
+  "E104"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-41 to 2-43, Figure 2-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149 (l), (m), pp. 7-37 to 7-38"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "محمل كريات مغلق في بكرات هذه الطائرة.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان هذه البكرة فوق قائم الباب الخلفي بالضبط.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات ولا أسماء على هذا الجزء. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الحبيبات الخشنة في موضع واحد.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}
