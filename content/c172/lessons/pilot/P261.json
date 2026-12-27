@@ -1,0 +1,341 @@
+{
+  "id": "P261",
+  "track": "pilot",
+  "section": 1,
+  "module": "P26",
+  "order": 261,
+  "title_ar": "الدخول إلى الغيوم بالخطأ",
+  "title_en": "Flying into cloud by mistake",
+  "acs": [
+    "VIII.E"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يعرف اللحظة التي تصير فيها الرحلة طيراناً بالأجهزة، ويعاملها كطارئ",
+    "أن يبدأ بالجناحين المستويين على مؤشر الموقف قبل أي شيء آخر",
+    "أن ينفذ نصف دورة هادئة بميلان صغير وارتفاع ثابت",
+    "أن يشرح لماذا لا يصلح إحساس الجسم داخل الغيم",
+    "أن يطلب المساعدة بجملة واضحة وفي وقتها"
+  ],
+  "objectives_en": [
+    "Recognise the moment when the flight becomes instrument flight, and treat it as an emergency",
+    "Begin with the wings level on the attitude indicator before anything else",
+    "Make a calm half turn with a small bank at a constant altitude",
+    "Explain why the body's feeling is no use inside cloud",
+    "Ask for help with one clear sentence and in good time"
+  ],
+  "summary_ar": "اختفى الأفق فجأة وأنت طيار رؤية. اعترف بالموقف، وثبّت الجناحين على مؤشر الموقف، ثم نصف دورة هادئة بميلان صغير، ثم أخبر المراقبة. ولماذا يكذب إحساسك في الغيم.",
+  "summary_en": "The horizon is suddenly gone and you fly by eye only. Accept it, level the wings on the attitude indicator, make a calm half turn with a small bank, then tell the controller. And why your senses lie in cloud.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why does it matter?",
+      "text": "طِر الطائرة أولاً: الجناحان مستويان على مؤشر الموقف (Attitude indicator)، وكل شيء آخر ينتظر.\n\nكنت ترى الأرض، ثم صار الزجاج رمادياً. هذا هو الدخول غير المقصود في ظروف الطيران بالأجهزة (Inadvertent IMC). تقول إحصاءات الحوادث إن الطيار غير المدرب على الأجهزة يفقد السيطرة بعد نحو {{fact:afh.imc_control_time}} إذا لم يبق له غيرها. فالهدف ليس أن تطير في الغيم، بل أن تخرج منه والطائرة تحت سيطرتك.",
+      "text_en": "Fly the airplane first: wings level on the attitude indicator, and everything else waits.\n\nYou could see the ground, and then the windshield turned grey. This is inadvertent flight into instrument conditions (Inadvertent IMC). Accident statistics say that a pilot who is not trained on instruments loses control after about {{fact:afh.imc_control_time}} when nothing else is left to fly by. So the aim is not to fly in cloud, but to get out of it with the airplane under your control."
+    },
+    {
+      "type": "text",
+      "heading": "اعترف بها فوراً",
+      "heading_en": "Admit it at once",
+      "text": "لا تنتظر غيمة كاملة. متى عجزت عن حفظ وضع الطائرة بالنظر إلى الأفق الطبيعي (Natural horizon)، فأنت في ظروف الأجهزة، سواء حجبه غيم أو غبار أو ليل مظلم. ولا يهم ماذا قال تقرير الطقس.\n\nأصعب خطوة هي الأولى: أن تقول لنفسك إن هذا طارئ حقيقي. من يقول «ستنفتح بعد قليل» يقضي أفضل دقائقه في الانتظار.",
+      "text_en": "Do not wait for a complete cloud. Whenever you cannot hold the airplane's attitude by looking at the natural horizon, you are in instrument conditions, whether cloud, dust or a dark night hides it. It does not matter what the weather report said.\n\nThe hardest step is the first: telling yourself that this is a real emergency. A pilot who says \"it will open up soon\" spends his best minutes waiting."
+    },
+    {
+      "type": "text",
+      "heading": "لماذا يكذب إحساسك؟",
+      "heading_en": "Why does your feeling lie?",
+      "text": "الأذن الداخلية (Inner ear) تشعر ببداية الدوران، لا بدوران بطيء أو ثابت. شرح الدرس P183 ذلك بالتفصيل. ما يهمك الآن نتيجته: تميل الطائرة ببطء فلا تشعر، ثم ترى الارتفاع ينقص فتسحب، والسحب مع الميلان يضيّق الدائرة. هكذا يبدأ الحلزون القاتل (Graveyard spiral).\n\nوإذا سويت الجناحين بعد ميلان طويل، شعرت أنك تميل إلى الجهة الأخرى. الشعور قوي، وهو خاطئ. صدّق مؤشر الموقف.",
+      "text_en": "The inner ear feels the beginning of a turn, not a slow or steady one. Lesson P183 explains this in detail. What matters now is the result: the airplane banks slowly and you feel nothing, then you see the altitude going down and you pull, and pulling in a bank tightens the circle. That is how a graveyard spiral begins.\n\nAnd if you level the wings after a long bank, you feel that you are banking the other way. The feeling is strong, and it is wrong. Believe the attitude indicator."
+    },
+    {
+      "type": "steps",
+      "title": "قبل أن تنعطف",
+      "title_en": "Before you turn",
+      "items": [
+        "انقل عينيك إلى الداخل ولا تعد تبحث عن الأرض. نصف نظرة هنا ونصف هناك تضيع الاثنين.",
+        "سوِّ الجناحين على مؤشر الموقف. هذا همك الوحيد الآن.",
+        "أرخِ قبضتك وأمسك المقود بأطراف الأصابع. اليد المشدودة تبالغ في التصحيح.",
+        "وازن حتى تطير الطائرة مستوية وحدها. وإذا كان فيها طيار آلي (Autopilot) وتعرف تشغيله، فاستعمله."
+      ],
+      "items_en": [
+        "Move your eyes inside and stop looking for the ground. Half a look here and half there loses both.",
+        "Level the wings on the attitude indicator. That is your only concern now.",
+        "Loosen your grip and hold the wheel with your fingertips. A tense hand corrects too much.",
+        "Trim until the airplane flies level by itself. If it has an autopilot and you know how to use it, use it."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "نصف دورة هادئة",
+      "heading_en": "A calm half turn",
+      "text": "خلفك هواء صافٍ كنت فيه قبل قليل. اقرأ اتجاهك الآن على مؤشر الوضع الأفقي (HSI). الاتجاه المعاكس تجده في أسفل قرصه، مقابل اتجاهك تماماً. احفظه قبل أن تبدأ.\n\nالانعطاف أخطر ما تفعله هنا، لأن الميلان يكبر وحده إن لم تراقبه. فاجعله أصغر ميلان يكفي، ولا تتجاوز {{fact:afh.imc_turn_bank}}. الميلان الصغير يأخذ وقتاً أطول، لكنه لا يكاد ينقص الارتفاع. وإذا وجدته يكبر، فسوِّ الجناحين، واهدأ، ثم أكمل جزءاً آخر. ولا تصعد ولا تنزل في أثناء الانعطاف: شيء واحد في كل مرة.",
+      "text_en": "Behind you is clear air that you were in a moment ago. Read your heading now on the horizontal situation indicator (HSI). The opposite heading is at the bottom of its card, straight across from your own. Fix it in your mind before you start.\n\nThe turn is the most dangerous thing you do here, because the bank grows by itself if you do not watch it. So make it the smallest bank that does the job, and never more than {{fact:afh.imc_turn_bank}}. A small bank takes longer, but it costs almost no altitude. If you find it growing, level the wings, settle down, then turn another part. Do not climb or descend during the turn: one thing at a time."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "half_turn_out",
+      "caption": "دخلت الغيم: طريقان من النقطة نفسها",
+      "caption_en": "Into the cloud: two ways from the same point",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.13,
+          "text": "هواء صافٍ والأفق ظاهر. الغيوم أمامك أقرب مما ظننت.",
+          "text_en": "Clear air and a visible horizon. The cloud ahead is closer than you thought."
+        },
+        {
+          "at": 0.15,
+          "show": 0.28,
+          "text": "اختفت الأرض. عيناك على مؤشر الموقف، والجناحان مستويان. وتضع علامة على اتجاه العودة، في أسفل قرص الاتجاه، قبل أن تنعطف.",
+          "text_en": "The ground is gone. Your eyes are on the attitude indicator and the wings are level. You mark the way back, at the bottom of the heading card, before you turn."
+        },
+        {
+          "at": 0.295,
+          "show": 0.455,
+          "text": "من صدّق إحساسه لم يلاحظ ميلاناً صغيراً. كبر الميلان، وضاقت الدائرة، ونزل الأنف. مؤشر الموقف كان يقول ذلك طوال الوقت.",
+          "text_en": "The pilot who trusted his feeling did not notice a small bank. The bank grew, the circle tightened, and the nose went down. The attitude indicator said so all the time."
+        },
+        {
+          "at": 0.47,
+          "show": 0.66,
+          "text": "أنت تصدّق المؤشر: ميلان صغير إلى اليسار، والارتفاع ثابت، وقرص الاتجاه يدور ببطء حتى تصل علامة العودة إلى أعلاه.",
+          "text_en": "You believe the indicator: a small bank to the left, a constant altitude, and the heading card turning slowly until the way-back mark reaches the top."
+        },
+        {
+          "at": 0.78,
+          "text": "الجناحان مستويان على الاتجاه المعاكس. تخرج من الجهة التي دخلت منها، وتخبر المراقبة.",
+          "text_en": "The wings are level on the opposite heading. You come out on the side where you went in, and you tell the controller."
+        }
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الموقف، ومؤشر الوضع الأفقي (HSI) للاتجاه، وشريط الارتفاع، والجهاز الاحتياطي",
+      "label_en": "Show in the cockpit: the attitude indicator, the HSI for the heading, the altitude tape and the standby instrument",
+      "panel": "nxi",
+      "hotspots": [
+        "attitude",
+        "hsi",
+        "altitude_tape",
+        "standby_gi275"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "وإذا انطفأ مؤشر الموقف في الشاشة؟",
+      "heading_en": "And if the attitude on the screen fails?",
+      "text": "في كتاب معلومات 172S ذات الشاشات إجراء خاص بدخول الغيوم ومؤشر الموقف مفقود من الشاشة: نصف دورة إلى اليسار بالنظر إلى مؤشر الموقف الاحتياطي، بميلان محدد ووقت محدد، والقدمان بعيدتان عن الدواستين. ثم تتأكد من البوصلة المغناطيسية بعد أن تهدأ. ميلانه غير الحد العام المذكور فوق، لأن الوقت محسوب عليه. اقرأ الرقمين في كتاب طائرتك، وتدرب عليهما مع مدربك.",
+      "text_en": "The information manual of the 172S with displays has a special procedure for entering cloud with the attitude indicator lost from the screen: a half turn to the left on the standby attitude indicator, with a set bank and a set time, and with the feet off the pedals. Then you check with the magnetic compass after it has settled. Its bank differs from the general limit above, because the time is worked out for it. Read both numbers in your airplane's book and practise them with your instructor."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: شاشة الطيران، والجهاز الاحتياطي، والبوصلة المغناطيسية",
+      "label_en": "Show on the airplane: the flight display, the standby instrument and the magnetic compass",
+      "parts": [
+        "pfd_screen",
+        "standby_indicator",
+        "magnetic_compass"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "أخبر أحداً",
+      "heading_en": "Tell someone",
+      "text": "بعد أن تستقر الطائرة، تكلم، ولا تنتظر حتى يسوء الأمر. إذا كنت تتحدث مع مراقب، فأخبره على التردد نفسه. ابدأ بكلمة «MAYDAY»، والأفضل أن تكررها ثلاث مرات، ثم قل: دخلت الغيوم، ولست مؤهلاً للطيران بالأجهزة، وأنعطف عائداً. جملة «لست مؤهلاً» مهمة، فهي تغيّر ما يطلبه منك.\n\nوإذا لم تجد من يجيبك، فتردد الطوارئ {{fact:com.emergency_vhf}}، ورمز الطوارئ {{fact:xpdr.emergency_code}} على المرسل المجيب. ويمكنك أن تطلب من المراقب أن يبطئ كلامه.",
+      "text_en": "Once the airplane is steady, speak, and do not wait until things get worse. If you are talking to a controller, tell him on the same frequency. Begin with the word \"MAYDAY\", preferably three times, then say: you have entered cloud, you have no instrument rating, and you are turning back. The words \"no instrument rating\" matter, because they change what he asks of you.\n\nIf nobody answers, there is the emergency frequency {{fact:com.emergency_vhf}} and the emergency code {{fact:xpdr.emergency_code}} on the transponder. You may also ask the controller to speak more slowly."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في نصف الدورة وتشعر أن الطائرة مستوية، ومؤشر الموقف يُظهر ميلاناً صغيراً ثابتاً. ماذا تفعل؟",
+      "q_en": "You are in the half turn and feel that the airplane is level, while the attitude indicator shows a small, steady bank. What do you do?",
+      "a_ar": "لا شيء جديداً. المؤشر يقول الحقيقة: أنت في الانعطاف الذي أردته، والأذن سكتت لأن الدوران ثابت. تكمل حتى الاتجاه المعاكس، ثم تسوي الجناحين على المؤشر، ولو شعرت بعدها أنك تميل.",
+      "a_en": "Nothing new. The indicator tells the truth: you are in the turn you wanted, and the ear has gone quiet because the turn is steady. You continue to the opposite heading, then level the wings on the indicator, even if you feel a bank afterwards."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "تدرب قبل أن تحتاج",
+      "title_en": "Practise before you need it",
+      "text": "قائمة الطائرة التي تطيرها هي الحكم. ولا تدخل غيمة لتجرب: يكون التدريب مع مدرب، وبنظارة تحجب الخارج، وعلى ارتفاع آمن. والأفضل من نصف الدورة داخل الغيم نصف دورة قبله، وأنت ترى الأفق (راجع الدرس P047).",
+      "text_en": "The checklist of the airplane you fly rules. Do not enter a cloud to try this: practice is with an instructor, with a hood that hides the outside, and at a safe altitude. Better than a half turn inside cloud is a half turn before it, while you can see the horizon (see lesson P047)."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "إنكار الموقف. البحث عن الأرض من الشباك والطائرة تميل. انعطاف حاد للخروج بسرعة. السحب لإيقاف النزول قبل تسوية الجناحين (راجع الدرس P214). والسكوت على الراديو خجلاً.\n\nالخلاصة: اعترف، ثم الجناحان، ثم نصف دورة بميلان صغير وارتفاع ثابت، ثم الراديو. وبين كل خطوة وأخرى عد إلى مؤشر الموقف.",
+      "text_en": "Denying the situation. Looking for the ground out of the window while the airplane banks. A steep turn to get out quickly. Pulling to stop the descent before the wings are level (see lesson P214). And staying silent on the radio out of embarrassment.\n\nIn summary: admit it, then the wings, then a half turn with a small bank at a constant altitude, then the radio. Between one step and the next, go back to the attitude indicator."
+    }
+  ],
+  "key_terms": [
+    "inadvertent_imc",
+    "natural_horizon",
+    "attitude_indicator",
+    "inner_ear",
+    "spatial_disorientation",
+    "graveyard_spiral",
+    "bank",
+    "autopilot",
+    "emergency_frequency",
+    "squawk_code",
+    "transponder"
+  ],
+  "facts_used": [
+    "afh.imc_control_time",
+    "afh.imc_turn_bank",
+    "com.emergency_vhf",
+    "xpdr.emergency_code"
+  ],
+  "parts": [
+    "pfd_screen",
+    "standby_indicator",
+    "magnetic_compass"
+  ],
+  "cockpit": [
+    "attitude",
+    "hsi",
+    "altitude_tape",
+    "standby_gi275"
+  ],
+  "quiz": [
+    {
+      "q_ar": "متى تعتبر نفسك في ظروف الأجهزة؟",
+      "q_en": "When do you consider yourself in instrument conditions?",
+      "choices_ar": [
+        "حين تكون داخل غيمة بيضاء كاملة فقط",
+        "حين يقول تقرير الطقس ذلك",
+        "حين لا تستطيع حفظ وضع الطائرة بالنظر إلى الأفق الطبيعي",
+        "حين يطلب المراقب ذلك"
+      ],
+      "choices_en": [
+        "Only when you are inside a complete white cloud",
+        "When the weather report says so",
+        "When you cannot hold the airplane's attitude by the natural horizon",
+        "When the controller asks for it"
+      ],
+      "answer": 2,
+      "explain_ar": "السبب لا يهم: غيم أو غبار أو ليل. المهم أن الأفق لم يعد يكفي لتطير به.",
+      "explain_en": "The cause does not matter: cloud, dust or night. What matters is that the horizon is no longer enough to fly by."
+    },
+    {
+      "q_ar": "ما أول ما تفعله بعد أن يختفي الأفق؟",
+      "q_en": "What do you do first after the horizon disappears?",
+      "choices_ar": [
+        "تبدأ نصف الدورة بأقصى ميلان",
+        "تتصل بالمراقب",
+        "تنزل لترى الأرض",
+        "تسوي الجناحين على مؤشر الموقف"
+      ],
+      "choices_en": [
+        "Start the half turn with maximum bank",
+        "Call the controller",
+        "Descend to see the ground",
+        "Level the wings on the attitude indicator"
+      ],
+      "answer": 3,
+      "explain_ar": "السيطرة على الميلان تأتي قبل كل شيء، وبها يصير حفظ الأنف أسهل. الانعطاف والنداء بعدها.",
+      "explain_en": "Control of the bank comes before everything, and it makes the nose easier to hold. The turn and the call come after it."
+    },
+    {
+      "q_ar": "لماذا يكون ميلان نصف الدورة صغيراً؟",
+      "q_en": "Why is the bank in the half turn small?",
+      "choices_ar": [
+        "لأن الارتفاع لا يكاد ينقص والميلان لا يكبر بسهولة",
+        "لأن الدائرة تصير أصغر",
+        "لأن مؤشر الموقف لا يعرض أكثر من ذلك",
+        "لأن المحرك يضعف داخل الغيم"
+      ],
+      "choices_en": [
+        "Because almost no altitude is lost and the bank does not grow easily",
+        "Because the circle becomes smaller",
+        "Because the attitude indicator cannot show more",
+        "Because the engine gets weaker inside cloud"
+      ],
+      "answer": 0,
+      "explain_ar": "الميلان الكبير يحتاج سحباً ويقترب من الحلزون. دائرة الميلان الصغير أوسع، وهذا ثمن مقبول.",
+      "explain_en": "A large bank needs pulling and is close to a spiral. The circle of a small bank is wider, and that is a fair price."
+    },
+    {
+      "q_ar": "سويت الجناحين بعد انعطاف طويل فشعرت أنك تميل إلى الجهة الأخرى. ماذا تفعل؟",
+      "q_en": "You level the wings after a long turn and feel that you are banking the other way. What do you do?",
+      "choices_ar": [
+        "تميل حتى يزول الشعور",
+        "تُبقي الجناحين مستويين على المؤشر",
+        "تغمض عينيك لحظة",
+        "تسحب المقود"
+      ],
+      "choices_en": [
+        "Bank until the feeling goes away",
+        "Keep the wings level on the indicator",
+        "Close your eyes for a moment",
+        "Pull the wheel back"
+      ],
+      "answer": 1,
+      "explain_ar": "الشعور خدعة من الأذن الداخلية. تصحيحه يعيدك إلى الميلان الأول.",
+      "explain_en": "The feeling is an illusion of the inner ear. Correcting it puts you back into the first bank."
+    },
+    {
+      "q_ar": "ما الجملة التي تفيد المراقب أكثر؟",
+      "q_en": "Which sentence helps the controller most?",
+      "choices_ar": [
+        "كل شيء بخير، والرؤية قليلة",
+        "أريد هبوطاً سريعاً",
+        "دخلت الغيوم، ولست مؤهلاً للأجهزة، وأنعطف عائداً",
+        "هل تراني على الرادار؟"
+      ],
+      "choices_en": [
+        "All is well, visibility is low",
+        "I want to land quickly",
+        "I entered cloud, I have no instrument rating, I am turning back",
+        "Do you see me on radar?"
+      ],
+      "answer": 2,
+      "explain_ar": "تعطيه المشكلة، وما لا تستطيعه، وما تنوي فعله، فيبني عليها مساعدته.",
+      "explain_en": "It gives him the problem, what you cannot do, and what you intend, and he builds his help on that."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 18, Inadvertent VFR Flight Into IMC, pp. 18-17 to 18-22"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, Vestibular Illusions, the Leans and Graveyard Spiral, pp. 17-6 and 17-7"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 3, Emergency Operation in Clouds, pp. 3-26 and 3-27"
+    },
+    {
+      "id": "AIM",
+      "loc": "6-1-2, p. 6-1-1; 6-2-1 and 6-2-2, p. 6-2-1; 6-3-1, p. 6-3-1; 6-3-2, p. 6-3-2"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VIII, Task E, PA.VIII.E.K3, p. 49"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "يفقد الطيار غير المدرب السيطرة بعد نحو {{fact:afh.imc_control_time}}.",
+      "reason": "مقروءة في AFH ص 18-17 نقلاً عن إحصاءات لا يذكر الكتاب مصدرها. تنتظر مراجعة بشرية."
+    },
+    {
+      "claim_ar": "لا يتجاوز الميلان {{fact:afh.imc_turn_bank}} في نصف الدورة.",
+      "reason": "مقروءة في AFH ص 18-19 لطيار الرؤية عموماً؛ وكتاب 172S (NAV III، ص 3-27) يعطي ميلاناً آخر لحالة تعطل مصدر الموقف. تحتاج رأي مدرب في الجمع بينهما."
+    },
+    {
+      "claim_ar": "رمز وتردد الطوارئ وطريقة النداء.",
+      "reason": "من AIM الأمريكي؛ أنظمة سلطة الطيران المحلية قد تختلف."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

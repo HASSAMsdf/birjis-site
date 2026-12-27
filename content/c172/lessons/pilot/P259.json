@@ -1,0 +1,331 @@
+{
+  "id": "P259",
+  "track": "pilot",
+  "section": 1,
+  "module": "P26",
+  "order": 259,
+  "title_ar": "عدم تماثل القلابات",
+  "title_en": "Asymmetric flaps",
+  "acs": [
+    "IX.C"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يفسر لماذا تتدحرج الطائرة نحو الجناح الذي قلابته أقل نزولاً",
+    "أن يطبق أول حركة: إيقاف الدحرجة وإعادة ذراع القلابات إلى الوضع السابق",
+    "أن يمسك الطائرة بالمقود والدواسة معاً إذا بقيت القلابتان مختلفتين",
+    "أن يختار السرعة والمدرج والريح المناسبة للهبوط بقلابة واحدة"
+  ],
+  "objectives_en": [
+    "Explain why the airplane rolls toward the wing whose flap is less extended",
+    "Apply the first action: stop the roll and return the flap lever to the previous setting",
+    "Hold the airplane with wheel and pedal together if the flaps stay unequal",
+    "Choose the right speed, runway and wind for a landing with one flap down"
+  ],
+  "summary_ar": "قلابة نزلت والأخرى لم تتبعها: لماذا تتدحرج الطائرة، وإلى أي جهة، وما أول حركة ليدك، وكيف تهبط إذا بقيت القلابتان مختلفتين.",
+  "summary_en": "One flap went down and the other did not follow: why the airplane rolls, which way, what your hand does first, and how to land if the flaps stay unequal.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why does it matter?",
+      "text": "طِر الطائرة أولاً: الجناحان مستويان والسرعة محفوظة، وبعد ذلك ابحث عن السبب.\n\nأنت في الاقتراب والهواء هادئ. تنزل ذراع القلابات وضعاً واحداً، فتبدأ الدحرجة (Roll) إلى اليسار، ويدك لم تطلبها. ما حدث اسمه عدم تماثل القلابات (Asymmetric flaps): إحدى القلّابات (Flaps) تحركت، والثانية بقيت مكانها. الأرض قريبة والسرعة قليلة، فلا وقت للتفكير من الصفر. لذلك نفكر الآن.",
+      "text_en": "Fly the airplane first: wings level and airspeed held, and only then look for the cause.\n\nYou are on the approach and the air is calm. You move the flap lever down one setting, and a roll to the left begins that your hand did not ask for. This is called asymmetric flaps: one of the flaps moved and the other stayed where it was. The ground is near and the speed is low, so there is no time to think from zero. That is why we think now."
+    },
+    {
+      "type": "text",
+      "heading": "قلابتان ومحرك واحد",
+      "heading_en": "Two flaps and one motor",
+      "text": "في 172S محرك كهربائي واحد للقلابتين، وهو في الجناح الأيمن. تنقل الكابلات حركته فوق المقصورة إلى الجناح الأيسر، وفي كل جناح ذراع زاوي (Bellcrank) وقضيب يدفع القلابة. شرح الدرس E051 هذه السلسلة قطعة قطعة. ما يهمك منها هنا أن القلابتين تتفقان لأن شيئاً يربطهما، فإذا انقطع كابل أو انفصل قضيب صارت كل قلابة وحدها.",
+      "text_en": "The 172S has one electric motor for both flaps, and it is in the right wing. Cables carry its motion over the cabin to the left wing, and in each wing a bellcrank and a rod push the flap. Lesson E051 explains this chain piece by piece. What matters here is that the flaps agree because something ties them together. If a cable breaks or a rod comes off, each flap is on its own."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: القلابتان، والذراع الزاوي وقضيب الدفع في الجناح، وذراع القلابات في القمرة",
+      "label_en": "Show on the airplane: both flaps, the bellcrank and push rod in the wing, and the flap lever in the cockpit",
+      "parts": [
+        "wing_flaps",
+        "bellcrank",
+        "flap_pushrod",
+        "flap_switch_indicator"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "إلى أي جهة تتدحرج؟",
+      "heading_en": "Which way does it roll?",
+      "text": "القلابة النازلة تزيد شيئين على جناحها: قوة الرفع (Lift) والمقاومة (Drag).\n\nالرفع الزائد يرفع هذا الجناح، فتتدحرج الطائرة نحو الجناح الآخر، أي نحو القلابة الأقل نزولاً. والمقاومة الزائدة تسحب الجناح نفسه إلى الخلف، فينحرف الأنف نحو القلابة النازلة. إذن حركتان في جهتين متعاكستين: نزلت اليمنى وحدها، فالدحرجة إلى اليسار والأنف إلى اليمين.",
+      "text_en": "The lowered flap adds two things to its wing: lift and drag.\n\nThe extra lift raises that wing, so the airplane rolls toward the other wing, the one with the flap that is less extended. The extra drag pulls the same wing back, so the nose swings toward the lowered flap. So there are two motions in opposite directions: only the right flap went down, so the roll is to the left and the nose goes to the right."
+    },
+    {
+      "type": "text",
+      "heading": "أول حركة: أعد الذراع",
+      "heading_en": "First action: put the lever back",
+      "text": "أوقف الدحرجة بالمقود، ثم اسأل: ما آخر شيء لمسته؟ إذا بدأت الدحرجة مع حركة الذراع، فالذراع هو الذي صنع الفرق. أعده إلى الوضع السابق الذي كانت الطائرة فيه مستوية. فإذا عادت القلابة المتحركة إلى مكانها زال الفرق كله أو أكثره.\n\nوإذا لم يتغير شيء فاترك الذراع في مكانه. تجربة الأوضاع واحداً بعد آخر قد تكبّر الفرق، ويدك مشغولة أصلاً.",
+      "text_en": "Stop the roll with the wheel, then ask: what did I touch last? If the roll began with the movement of the lever, the lever made the difference. Put it back to the previous setting, where the airplane flew level. If the flap that moved goes back to its place, all or most of the difference is gone.\n\nIf nothing changes, leave the lever where it is. Trying one setting after another may make the difference bigger, and your hands are already busy."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "one_flap_down",
+      "caption": "قلابة نزلت وحدها: ما تفعله الطائرة وما تفعله يدك",
+      "caption_en": "One flap went down alone: what the airplane does and what your hand does",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "من خلف الطائرة: القلابتان متساويتان، والسهمان متساويان، والجناحان مستويان.",
+          "text_en": "From behind the airplane: the flaps are equal, the arrows are equal, and the wings are level."
+        },
+        {
+          "at": 0.14,
+          "show": 0.33,
+          "text": "تنزل الذراع وضعاً واحداً. تتبعه القلابة اليمنى وحدها، فيكبر رفعها وتتدحرج الطائرة إلى اليسار.",
+          "text_en": "You move the lever down one setting. Only the right flap follows, its lift grows, and the airplane rolls to the left."
+        },
+        {
+          "at": 0.35,
+          "show": 0.485,
+          "text": "المقود يوقف الدحرجة، والذراع يعود إلى الوضع السابق: ترجع القلابة، ويتساوى السهمان، وتستوي الطائرة.",
+          "text_en": "The wheel stops the roll and the lever goes back to the previous setting: the flap returns, the arrows are equal, and the airplane is level."
+        },
+        {
+          "at": 0.58,
+          "show": 0.78,
+          "text": "حالة أصعب: عاد الذراع وبقيت القلابة نازلة. المقود يميناً قرب حده، فيعادل الجنيحان فرق الرفع، والدواسة اليسرى تمسك الأنف.",
+          "text_en": "A harder case: the lever is back but the flap stays down. Wheel right, close to its limit: the ailerons balance the difference in lift, and the left pedal holds the nose."
+        },
+        {
+          "at": 0.8,
+          "text": "تهبط والمقود ما زال قرب حده، فلا يبقى منه شيء لريح من جهة القلابة النازلة.",
+          "text_en": "You land with the wheel still close to its limit, so nothing is left for a wind from the side of the lowered flap."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "إذا بقيت قلابة نازلة",
+      "title_en": "If one flap stays down",
+      "items": [
+        "المقود إلى جهة القلابة النازلة، بقدر ما يبقي الجناحين مستويين.",
+        "الدواسة من الجهة الأخرى، حتى يتوقف انحراف الأنف.",
+        "احفظ السرعة. كلما أبطأت ضعف أثر الجنيحين (Ailerons)، وقد تحتاج إلى مداهما كله تقريباً ليبقى الجناحان مستويين.",
+        "انظر من الشباكين إلى القلابتين، ثم أخبر البرج أو من معك على التردد، واختر مدرجك."
+      ],
+      "items_en": [
+        "Wheel toward the side of the lowered flap, as much as keeps the wings level.",
+        "Pedal on the other side, until the nose stops swinging.",
+        "Keep your speed. The slower you fly, the weaker the ailerons, and you may need almost all of their travel to keep the wings level.",
+        "Look out of both windows at the flaps, then tell the tower, or the others on the frequency, and choose your runway."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: ذراع القلابات ومؤشرها، وعجلة التحكم، وشريط السرعة",
+      "label_en": "Show in the cockpit: the flap lever and its indicator, the control wheel and the airspeed tape",
+      "panel": "nxi",
+      "hotspots": [
+        "flap_lever_indicator",
+        "control_wheel",
+        "airspeed_tape"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الهبوط بقلابة واحدة",
+      "heading_en": "Landing with one flap down",
+      "text": "المقود في جهة والدواسة في الأخرى: هذه أوامر متقاطعة، وقد عرفت خطرها قرب الانهيار الهوائي (Stall) في الدرس P210. والخطر هنا أكبر: الجناحان لم يعودا متشابهين، فقد ينهار أحدهما قبل الآخر. عندها تتدحرج الطائرة بحدة قرب الأرض، والمقود قرب حده أصلاً، فلا تعتمد عليه ليوقفها.\n\nلذلك يكون الاقتراب أسرع من المعتاد، والمدرج أطول. ولا تطل التسوية (Flare) ولا ترفع الأنف كثيراً، بل ضع العجلتين الرئيسيتين على المدرج والسرعة ما زالت أعلى بهامش آمن من سرعة الانهيار والقلابات مرفوعة. قيمتها في كتاب معلومات 172S {{fact:speed.vs_kias_flaps0}} بأقصى وزن ومن دون ميلان.\n\nبقيت الريح. إذا جاءت من جهة القلابة النازلة احتجت إلى المقود نحوها أيضاً، ولم يبق لك في تلك الجهة إلا القليل. فاختر مدرجاً لا تهب عليه الريح من تلك الجهة.",
+      "text_en": "Wheel to one side and pedal to the other: these are crossed controls, and you know their danger near the stall from lesson P210. Here the danger is greater: the two wings are no longer alike, so one of them may stall before the other. The airplane then rolls sharply close to the ground, and with the wheel already near its limit you cannot count on it to stop the roll.\n\nSo the approach is faster than usual and the runway longer. Do not draw out the flare and do not raise the nose much. Put the main wheels on the runway while the speed is still a safe margin above the stall speed with flaps up. In the 172S information manual that speed is {{fact:speed.vs_kias_flaps0}} at maximum weight and without bank.\n\nThen there is the wind. If it comes from the side of the lowered flap, you need wheel toward it as well, and on that side only a little is left. So choose a runway where the wind does not blow from that side."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنزلت القلابات وضعاً واحداً فتدحرجت الطائرة إلى اليمين. أي قلابة نزلت أكثر؟ وأين يذهب المقود والدواسة؟",
+      "q_en": "You lowered the flaps one setting and the airplane rolled to the right. Which flap is lower? Where do the wheel and the pedal go?",
+      "a_ar": "نزلت اليسرى أكثر، فالدحرجة تتجه نحو القلابة الأقل نزولاً. المقود إلى اليسار، والذراع إلى وضعه السابق. وإذا بقي الفرق فالدواسة اليمنى تمسك الأنف.",
+      "a_en": "The left one is lower, because the roll goes toward the flap that is less extended. Wheel to the left, and the lever back to its previous setting. If the difference stays, the right pedal holds the nose."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "قائمة طائرتك هي الحكم",
+      "title_en": "Your airplane's checklist rules",
+      "text": "لا تجد في كتاب معلومات 172S إجراءً مطبوعاً باسم عدم تماثل القلابات. إعادة الذراع منطق مأخوذ من عمل النظام، فناقشه مع مدربك على الأرض قبل أن تحتاجه. وإذا وُجد في دليل الطائرة التي تطيرها إجراء، فهو الذي يُتبع. ولا تتدرب على هذه الحالة إلا مع مدرب.",
+      "text_en": "You will not find a printed procedure called asymmetric flaps in the 172S information manual. Putting the lever back is logic taken from how the system works, so discuss it with your instructor on the ground before you need it. If the handbook of the airplane you fly has a procedure, that procedure is followed. Practise this case only with an instructor."
+    },
+    {
+      "type": "text",
+      "heading": "الوقاية تبدأ على الأرض",
+      "heading_en": "Prevention begins on the ground",
+      "text": "في الجولة حول الطائرة قف خلفها وقارن القلابتين: هل هما بالارتفاع نفسه؟ هل إحداهما مرتخية؟\n\nوفي الجو أنزل القلابات وضعاً بعد وضع والجناحان مستويان. مصدّات الذراع في 172S تساعدك، فهي توقف يدك عند كل وضع. وأبقِ يدك قريبة من الذراع حتى تنتهي الحركة. فرق صغير تكتشفه الآن أسهل من فرق كبير قرب الأرض. والرفع مثل الإنزال: القلابة قد تتخلف في إعادة المحاولة (Go-around) أيضاً.",
+      "text_en": "On the walk-around stand behind the airplane and compare the flaps: are they at the same height? Is one of them loose?\n\nIn the air, lower the flaps one setting after another with the wings level. The stops of the lever in the 172S help you, because they halt your hand at each setting. Keep your hand near the lever until the movement is finished. A small difference found now is easier than a large one near the ground. Raising is like lowering: a flap may also lag behind in a go-around."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "البحث عن السبب والطائرة تتدحرج. تحريك الذراع إلى أوضاع جديدة على أمل أن تلحق القلابة. الإبطاء إلى سرعة الاقتراب المعتادة. تسوية طويلة بأنف مرتفع. ونسيان الدواسة.\n\nالخلاصة: الدحرجة نحو القلابة الأقل نزولاً. أوقفها بالمقود، وأعد الذراع إلى الوضع السابق. وإذا بقي الفرق فالمقود نحو القلابة النازلة والدواسة عكسه، واقتراب أسرع، ومدرج أطول، ولا ريح من جهة القلابة النازلة.",
+      "text_en": "Looking for the cause while the airplane is rolling. Moving the lever to new settings in the hope that the flap catches up. Slowing to the usual approach speed. A long flare with a high nose. And forgetting the pedal.\n\nIn summary: the roll goes toward the flap that is less extended. Stop it with the wheel and put the lever back to the previous setting. If the difference stays: wheel toward the lowered flap, pedal opposite, a faster approach, a longer runway, and no wind from the side of the lowered flap."
+    }
+  ],
+  "key_terms": [
+    "split_flap_condition",
+    "flaps",
+    "roll",
+    "lift",
+    "drag",
+    "bellcrank",
+    "aileron",
+    "rudder",
+    "stall",
+    "flare"
+  ],
+  "facts_used": [
+    "speed.vs_kias_flaps0"
+  ],
+  "parts": [
+    "wing_flaps",
+    "bellcrank",
+    "flap_pushrod",
+    "flap_switch_indicator"
+  ],
+  "cockpit": [
+    "flap_lever_indicator",
+    "control_wheel",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "نزلت القلابة اليسرى وحدها. ماذا تفعل الطائرة أولاً؟",
+      "q_en": "Only the left flap goes down. What does the airplane do first?",
+      "choices_ar": [
+        "تتدحرج إلى اليمين",
+        "تتدحرج إلى اليسار",
+        "يرتفع الأنف والجناحان مستويان",
+        "لا يتغير شيء حتى تبطئ"
+      ],
+      "choices_en": [
+        "It rolls to the right",
+        "It rolls to the left",
+        "The nose rises with the wings level",
+        "Nothing changes until it slows down"
+      ],
+      "answer": 0,
+      "explain_ar": "رفع الجناح الأيسر زاد فارتفع، والدحرجة تتجه نحو الجناح الذي قلابته أقل نزولاً، وهو الأيمن.",
+      "explain_en": "The left wing has gained lift and rises, and the roll goes toward the wing whose flap is less extended, the right one."
+    },
+    {
+      "q_ar": "بدأت الدحرجة لحظة تحريك ذراع القلابات. ما أول ما تفعله؟",
+      "q_en": "The roll begins the moment you move the flap lever. What do you do first?",
+      "choices_ar": [
+        "تنزل القلابات إلى أقصى وضع",
+        "تفصل قاطع القلابات ثم تراقب",
+        "توقف الدحرجة وتعيد الذراع إلى الوضع السابق",
+        "تخفض السرعة لتقل القوى"
+      ],
+      "choices_en": [
+        "Lower the flaps to the full setting",
+        "Pull the flap circuit breaker and watch",
+        "Stop the roll and return the lever to the previous setting",
+        "Slow down so that the forces get smaller"
+      ],
+      "answer": 2,
+      "explain_ar": "تطير الطائرة أولاً، ثم تلغي آخر تغيير صنع الفرق. أوضاع جديدة قد تكبّره، والإبطاء يضعف الجنيح.",
+      "explain_en": "You fly the airplane first, then you undo the last change that made the difference. New settings may make it bigger, and slowing weakens the ailerons."
+    },
+    {
+      "q_ar": "بقيت القلابة اليمنى نازلة. كيف تمسك الطائرة مستوية؟",
+      "q_en": "The right flap stays down. How do you hold the airplane level?",
+      "choices_ar": [
+        "المقود يساراً والدواسة اليسرى",
+        "المقود يميناً والدواسة اليمنى",
+        "المقود يساراً والدواسة اليمنى",
+        "المقود يميناً والدواسة اليسرى"
+      ],
+      "choices_en": [
+        "Wheel left and left pedal",
+        "Wheel right and right pedal",
+        "Wheel left and right pedal",
+        "Wheel right and left pedal"
+      ],
+      "answer": 3,
+      "explain_ar": "الدحرجة إلى اليسار فالمقود يميناً، ومقاومة القلابة تسحب الأنف يميناً فالدواسة اليسرى.",
+      "explain_en": "The roll is to the left, so wheel right; the drag of the flap pulls the nose to the right, so left pedal."
+    },
+    {
+      "q_ar": "لماذا لا تهبط وريح مستعرضة تهب من جهة القلابة النازلة؟",
+      "q_en": "Why not land with a crosswind from the side of the lowered flap?",
+      "choices_ar": [
+        "لأن الريح ترفع القلابة إلى مكانها",
+        "لأنك تحتاج إلى مزيد من المقود في جهة لم يبق فيها إلا القليل",
+        "لأن المدرج يصير أقصر",
+        "لأن الدواسة تتوقف عن العمل"
+      ],
+      "choices_en": [
+        "Because the wind lifts the flap back into place",
+        "Because you need more wheel on a side where only a little is left",
+        "Because the runway becomes shorter",
+        "Because the pedal stops working"
+      ],
+      "answer": 1,
+      "explain_ar": "مقاومة الريح ومقاومة الدحرجة تطلبان المقود في الجهة نفسها، وقد لا يبقى منه ما يكفي.",
+      "explain_en": "Holding against the wind and holding against the roll both ask for wheel on the same side, and there may not be enough left."
+    },
+    {
+      "q_ar": "كيف تكون الملامسة في هذه الحالة؟",
+      "q_en": "How is the touchdown in this case?",
+      "choices_ar": [
+        "بأنف مرتفع وبأقل سرعة ممكنة",
+        "بسرعة أعلى بهامش آمن من سرعة الانهيار والقلابات مرفوعة",
+        "على عجلة الأنف أولاً",
+        "بعد إنزال القلابات كاملة"
+      ],
+      "choices_en": [
+        "With a high nose at the lowest possible speed",
+        "At a speed with a safe margin above the stall speed with flaps up",
+        "On the nosewheel first",
+        "After lowering the flaps fully"
+      ],
+      "answer": 1,
+      "explain_ar": "التسوية الطويلة بأنف مرتفع قد توقع جناحاً واحداً في الانهيار قبل الآخر، والمقود قرب حده أصلاً، فتوضع الطائرة على المدرج قبل أن تبطئ كثيراً.",
+      "explain_en": "A long flare with a high nose may stall one wing before the other, with the wheel already near its limit, so the airplane is put on the runway before it slows much."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 18, Asymmetric (Split) Flap, p. 18-11; no-flap landing needs more runway, p. 18-10"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 12, Function of Flaps, p. 12-1, lift and drag of the flaps, no rolling moment when both are equal"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Wing Flap System, Figure 7-3, p. 7-13"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 5, Figure 5-3, Stall Speeds, p. 5-12"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Preflight Inspection, Empennage and Right Wing Trailing Edge, p. 4-8"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation IX, Task C, p. 53"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "أول حركة: إعادة ذراع القلابات إلى الوضع السابق الذي كانت الطائرة فيه مستوية، وترك الذراع إذا لم يتغير شيء.",
+      "reason": "لا يذكر AFH (ص 18-11) ولا كتابا معلومات 172S هذه الخطوة؛ هي استنتاج من عمل النظام. يحتاج تأكيداً من مدرب ومن POH الطائرة."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

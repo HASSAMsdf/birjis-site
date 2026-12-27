@@ -1,0 +1,30 @@
+// P262: a flock rises from a lake near the runway. The leader is the highest bird and the others spread downward from it, so the way out is up: the red airplane dives into the flock,
+// the real one adds power and climbs over it. Then the same picture is read as the report: place, kind, number, height, direction (AIM 7-5-2 and 7-5-4).
+import { seg, segLin, lerp, alpha, mix, z1, tags, side, sideAt, sky, land, hills, run, tower, curve, line, arrow, poly, disc, radio, fade } from "../draw.js";
+const bird = (g, x, y, s, f, c) => { for (const d of [-1, 1]) line(g, curve([[x, y], [x + d * s * 0.5, y - s * (0.46 + 0.2 * f)], [x + d * s * 1.1, y - s * (0.12 + 0.34 * f)]], 5), c, s * 0.2); line(g, [[x - s * 0.3, y + s * 0.02], [x + s * 0.42, y - s * 0.02]], c, s * 0.34, { cap: "round" }); };   // f: -1 wings low .. 1 wings high
+export default {
+  id: "climb_over_flock", kind: "flight", dur: 24,
+  labels: { "القائد في الأعلى": "The leader is highest", "البقية تحته": "The rest are below", "نزل نحوها": "Dived into them", "بحيرة": "Lake", "الضوء الأمامي": "Forward light", "ضربة الزجاج": "Windshield hit", "قدرة وصعود": "Power and climb", "المكان": "Place", "النوع": "Kind", "العدد": "Number", "الارتفاع": "Height", "اتجاهها": "Direction" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), gy = H * 0.87, len = Math.min(W * 0.25, H * 0.42), X = (u) => W * u, Y = (v) => H * v, up = seg(p, 0, 0.13), n = 14, lx = X(0.3) + W * 0.05 * p, ly = Y(0.39), wd = Math.min(W * 0.27, H * 0.5), s = 9.5 * z;
+    sky(g, 0, 0, W, gy, C); hills(g, 0, gy + 1, W, H * 0.11, C); land(g, 0, gy, W, H - gy, C); g.fillStyle = mix(C.bg, C.ctrl, 0.5); g.beginPath(); g.ellipse(X(0.3), gy + (H - gy) * 0.45, W * 0.17, (H - gy) * 0.3, 0, 0, Math.PI * 2); g.fill(); run(g, X(0.62), gy - 1, X(0.3), C, 6); tower(g, X(0.955), gy, H * 0.13, C);
+    // the flock: bird 0 is the leader
+    const B = []; for (let i = 0; i < n; i++) { const d = i / (n - 1), a = [lx + (i ? (((i * 37) % 29) / 29 - 0.5) * wd * (0.45 + 0.6 * d) : 0), ly + (i ? 0.06 + 0.94 * d : 0) * H * 0.35], b = [X(0.3) + (((i * 37) % 29) / 29 - 0.5) * W * 0.26, gy + 4 + (i % 3) * 3]; B.push([lerp(b[0], a[0], up), lerp(b[1], a[1], up ** 0.8)]); }
+    const shape = seg(p, 0.17, 0.25) * (1 - seg(p, 0.8, 0.84)); if (shape) poly(g, [[lx, ly - 3 * s * 0.6], [lx + wd * 0.66, ly + H * 0.4], [lx - wd * 0.66, ly + H * 0.4]], alpha(C.caution, 0.13 * shape), alpha(C.caution, 0.6 * shape), 1.4);
+    B.forEach((b, i) => bird(g, b[0], b[1], i ? s : s * 1.35, Math.sin(p * 210 + i * 2.1), i || p < 0.17 ? C.ink : C.caution));
+    // the airplane: from the runway side, level, then up and over
+    const way = (q) => { const k = segLin(q, 0.58, 0.85), u = q < 0.58 ? (q < 0.13 ? lerp(1.12, 0.84, segLin(q, 0, 0.13)) : lerp(0.84, 0.8, segLin(q, 0.13, 0.3))) : lerp(0.8, 0.13, k); return [X(u), Y(lerp(0.44, 0.17, seg(k, 0.04, 0.62)))]; }, [x, y] = way(p), pit = 11 * (seg(p, 0.585, 0.63) - seg(p, 0.71, 0.77));
+    const no = seg(p, 0.37, 0.5), nof = 1 - seg(p, 0.56, 0.6); if (no > 0 && nof > 0) fade(g, nof, () => { const e = [lerp(X(0.8), lx + W * 0.03, no), lerp(Y(0.44), Y(0.64), no ** 1.3)], q = []; for (let i = 0; i <= 20; i++) q.push([lerp(X(0.8), e[0], i / 20), lerp(Y(0.44), Y(0.64), (no * i / 20) ** 1.3)]); line(g, q, C.power, 2.6, { dash: [6, 5] }); side(g, e[0], e[1], len, -13, C, { gear: true, prop: true, fill: mix(C.panel, C.power, 0.4), edge: C.power, hi: { windshield: C.power } }); if (no > 0.9) { const h = sideAt("windshield", e[0], e[1], len, -13), a = []; for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2, m = (i % 2 ? 0.45 : 1) * 11 * z; a.push([h[0] - 3 * z + Math.cos(t) * m, h[1] + Math.sin(t) * m]); } poly(g, a, C.caution, C.power, 1.4); bird(g, h[0] - 3 * z, h[1] + 2, s * 0.8, 0.6, C.bg); line(g, [[h[0] - 3 * z, h[1] + 11 * z], [lx, ly + H * 0.41]], alpha(C.power, 0.7), 1.4); T("ضربة الزجاج", lx, ly + H * 0.4, { at: "b", d: 4, c: C.power }); T("نزل نحوها", X(0.66), Y(0.62), { at: "rb", d: 4, c: C.power }); } });
+    if (p > 0.58) { const q = []; for (let i = 0; i <= 40; i++) q.push(way(lerp(0.58, p, i / 40))); line(g, q, C.hyd, 2.8, { dash: [7, 5] }); }
+    if (p < 0.8) { const a = [x - len * 0.1, y - len * 0.07], t = pit * Math.PI / 180, f = (r, d) => [a[0] - Math.cos(t + d) * r, a[1] - Math.sin(t + d) * r]; poly(g, [a, f(len * 1.5, 0.1), f(len * 1.5, -0.1)], alpha(C.accent, 0.2)); }
+    side(g, x, y, len, pit, C, { prop: true, ghost: p > 0.37 && p < 0.56 }); T.keep([x - len * 0.4, y - len * 0.18, len, len * 0.34]);
+    if (p > 0.1 && p < 0.17) { T("بحيرة", X(0.3), gy + (H - gy) * 0.5, { at: "c", c: C.ink }); T("الضوء الأمامي", x - len * 1.05, y + len * 0.12, { at: "b", d: 6, c: C.accent }); }
+    if (p > 0.2 && p < 0.37) { T("القائد في الأعلى", lx, ly - s, { at: "t", d: 8, c: C.caution }); T("البقية تحته", lx, ly + H * 0.4, { at: "b", d: 4, c: C.ink }); }
+    if (p > 0.6 && p < 0.8) T("قدرة وصعود", ...way(0.62), { at: "bB", d: len * 0.3, c: C.hyd });
+    // the report, read from the picture
+    const r = (a, f) => fade(g, seg(p, a, a + 0.03), f); if (p > 0.84) { radio(g, x + len * 0.45, y + len * 0.1, 30 * z, p * 8, C.accent, 0.4); const ax = X(0.07), rx = lx + wd * 0.62, my = ly + H * 0.17;
+      r(0.85, () => T("المكان", X(0.3), gy + (H - gy) * 0.5, { at: "c", c: C.accent })); r(0.87, () => { disc(g, B[n - 1][0], B[n - 1][1] - s * 0.2, s * 1.6, null, C.accent, 2); T("النوع", B[n - 1][0], B[n - 1][1] + s * 1.5, { at: "b", d: 4 * z, c: C.accent }); }); r(0.89, () => { g.beginPath(); g.ellipse(lx, ly + H * 0.17, wd * 0.62, H * 0.225, 0, 0, Math.PI * 2); g.setLineDash([5, 5]); g.strokeStyle = C.accent; g.lineWidth = 1.8; g.stroke(); g.setLineDash([]); T("العدد", lx + wd * 0.45, ly, { at: "r", d: 6, c: C.accent }); });
+      r(0.91, () => { arrow(g, ax, my, ax, ly, C.accent, 2.2, 8); arrow(g, ax, my, ax, gy, C.accent, 2.2, 8); T("الارتفاع", ax, ly, { at: "t", d: 5, c: C.accent }); }); r(0.93, () => { arrow(g, rx + 4, my, rx + 52 * z, my, C.accent, 3.2, 11); T("اتجاهها", rx + 30 * z, my, { at: "b", d: 8, c: C.accent }); }); }
+  },
+};
