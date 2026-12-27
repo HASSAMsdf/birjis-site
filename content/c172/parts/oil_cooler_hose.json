@@ -1,0 +1,107 @@
+{
+ "id": "oil_cooler_hose",
+ "no": 289,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "خراطيم مبرد الزيت",
+ "name_en": "Oil cooler hoses",
+ "function_ar": "خرطومان مرنان: أحدهما يأخذ الزيت الساخن إلى المبرد، والآخر يعيده إلى المحرك.",
+ "function_en": "Two flexible hoses: one takes the hot oil to the cooler, the other brings it back to the engine.",
+ "description_ar": "خراطيم مبرد الزيت (Oil cooler hoses, ATA 79) تصل علبة الملحقات بمبرد الزيت المثبت على الحاجز الخلفي الأيمن. حين يسخن الزيت يوجهه صمام التجاوز إلى خارج العلبة، فيمضي في الخرطوم الأول إلى المبرد، ثم يعود في الثاني إلى العلبة ويدخل المرشح. والسؤال المهم: لماذا خرطوم لا أنبوب معدني؟ لأن الزيت ينتقل بين قطعتين لا تهتزان معاً، والأنبوب الصلب يتعب ويتشقق في مثل هذا المكان. لكن الخرطوم له شروط: لا يُشد بين وصلتيه، لأنه يقصر قليلاً حين يدخله الضغط، ولا يُلوى حول نفسه، ولا يُثنى ثنية حادة، ولا يلمس ما حوله. والمطاط يتصلب ويتشقق مع الحرارة والعمر، ولو بقي شكله من بعيد جيداً. وما في الخرطوم زيت ساخن مضغوط، فانقطاعه يفرغ المحرك بسرعة قرب عادم ساخن. مثال من الورشة: خط رفيع لامع على غلاف الخرطوم. تتبعه الفني فوجد سلكاً يلمسه مع كل اهتزاز. لم يكن هناك تسرب بعد، لكنه أبعد السلك وثبّته، وفحص عمق الأثر قبل أن يقرر.",
+ "description_en": "The oil cooler hoses (ATA 79) join the accessory housing to the oil cooler, which is mounted on the right rear baffle. When the oil is hot the bypass valve sends it out of the housing; it goes through the first hose to the cooler, then comes back through the second to the housing and enters the filter. The important question is why a hose and not a metal tube. The oil passes between two pieces that do not vibrate together, and a rigid tube gets tired and cracks in such a place. But a hose has its conditions: it is not stretched between its two fittings, because it becomes a little shorter when pressure enters it; it is not twisted; it is not bent sharply; and it touches nothing around it. Rubber hardens and cracks with heat and age, even if it still looks good from a distance. What is in the hose is hot oil under pressure, so if it breaks it empties the engine quickly, close to a hot exhaust. A shop example: a thin shiny line on the cover of the hose. The technician followed it and found a wire that touched it with every vibration. There was no leak yet, but he moved the wire away, secured it, and checked the depth of the mark before deciding.",
+ "location_ar": "في مؤخرة المحرك من اليمين، بين علبة الملحقات ومبرد الزيت على الحاجز الخلفي الأيمن.",
+ "location_en": "At the right rear of the engine, between the accessory housing and the oil cooler on the right rear baffle.",
+ "mesh_nodes": [
+  "oil_cooler_hose"
+ ],
+ "camera": {
+  "pos": [
+   0.99,
+   1.5,
+   0.47
+  ],
+  "target": [
+   1.4,
+   1.36,
+   0.17
+  ]
+ },
+ "explode": [
+  -0.2,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الخرطومين على طولهما: تشقق، تصلب، انتفاخ، غلاف منفصل، أو أثر عميق من مشبك.",
+  "تأكد أن الخط المطبوع على الخرطوم مستقيم: إذا دار حوله فالخرطوم ملوي.",
+  "تأكد أن بين الخرطوم وكل ما حوله مسافة، خصوصاً العادم والأسلاك وأنابيب حامل المحرك.",
+  "افحص الوصلات عند الطرفين والمحرك دافئ بعد التشغيل: الزيت الرطب عند الوصلة تسرب، لا بقايا.",
+  "عند التبديل ركّب خرطوماً بالمواصفة والطول المعتمدين، وسد الفتحات أثناء العمل، ثم شغّل المحرك وافحص التسرب."
+ ],
+ "inspection_en": [
+  "Inspect both hoses along their length for cracks, hardening, bulging, a separated cover, or a deep mark from a clamp.",
+  "Make sure the line printed on the hose is straight: if it goes around the hose, the hose is twisted.",
+  "Make sure there is a gap between the hose and everything around it, especially the exhaust, the wires and the tubes of the engine mount.",
+  "Inspect the fittings at both ends with the engine warm after running: wet oil at the fitting is a leak, not a residue.",
+  "When replacing, install a hose of the approved specification and length, cover the openings during the work, then run the engine and check for leaks."
+ ],
+ "pilot_notes_ar": [
+  "زيت جديد على الجانب الأيمن من غطاء المحرك أو تحته قد يكون من هذين الخرطومين: لا تطِر قبل فحصه.",
+  "حرارة زيت ترتفع وضغط يهبط معاً في الطيران قد يعنيان فقد الزيت: خفف القدرة واختر مكاناً للهبوط واتبع قائمة POH.",
+  "الحد الأعلى لحرارة الزيت {{fact:oil.temp_max_f}}؛ إذا اقتربت منه فزد السرعة وخفف القدرة حسب دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "New oil on the right side of the cowling or under it may come from these two hoses: do not fly before it is inspected.",
+  "Oil temperature rising and pressure falling together in flight may mean the oil is being lost: reduce power, choose a place to land and follow the POH checklist.",
+  "The upper limit for the oil temperature is {{fact:oil.temp_max_f}}; if you approach it, increase speed and reduce power as your airplane's manual describes."
+ ],
+ "related": [
+  "oil_cooler",
+  "oil_cooler_bypass_valve",
+  "accessory_housing",
+  "oil_filter",
+  "cowling_baffling"
+ ],
+ "lessons": [
+  "E032",
+  "E086",
+  "E070"
+ ],
+ "facts_used": [
+  "oil.temp_max_f"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21; Section 8, Oil and Oil Filter Change, p. 8-15"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-18; p. 9-21 – 9-22, Figure 9-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, paragraph 6-73, p. 6-16; Chapter 9, paragraph 9-30, p. 9-18 – 9-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-19, Figure 6-30"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "خرطومان، واحد للذهاب وواحد للعودة، وكلاهما مرن.",
+   "reason": "دليل المعلومات ص 7-21 يذكر خرطوماً مرناً إلى المبرد وعودة الزيت إلى علبة الملحقات دون أن يقول إن خط العودة خرطوم أيضاً. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز، ولا كتالوج قطع الطائرة."
+  },
+  {
+   "claim_ar": "مسار الخرطومين في الرسم ونهايتاهما عند ذراع صمام التجاوز وجانب المبرد.",
+   "reason": "اختيار للرسم يبقى بعيداً عن الأسلاك وأنابيب الحامل؛ المسار الحقيقي يُطابق مع دليل الصيانة أو صورة للطائرة."
+  },
+  {
+   "claim_ar": "زيادة السرعة وتخفيف القدرة تخفضان حرارة الزيت.",
+   "reason": "ممارسة طيران عامة؛ تُطابق مع قائمة POH لهذه الطائرة."
+  }
+ ]
+}
