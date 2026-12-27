@@ -2,4 +2,5 @@
 import { wing } from "./wing.js"; import { fuselage } from "./fuselage.js"; import { tail } from "./tail.js"; import { gear } from "./gear.js"; import { cabin } from "./cabin.js"; import { panel } from "./panel.js"; import { controls } from "./controls.js";
 import { engine } from "./engine.js"; import { powerplant } from "./powerplant.js"; import { fuel } from "./fuel.js"; import { valvetrain } from "./valvetrain.js"; import { oil } from "./oil.js"; import { servo } from "./servo.js"; import { ignition } from "./ignition.js";
 import { exhaust } from "./exhaust.js"; import { electrics } from "./electrics.js"; import { structure } from "./structure.js"; import { linkage } from "./linkage.js";
-export const DETAILS = [wing, fuselage, tail, gear, cabin, panel, controls, engine, powerplant, fuel, valvetrain, oil, servo, ignition, exhaust, electrics, structure, linkage];
+import { skins } from "./skins.js"; import { lamps } from "./lamps.js"; import { hull } from "./hull.js"; import { empennage } from "./empennage.js";
+export const DETAILS = [wing, fuselage, tail, gear, cabin, panel, controls, engine, powerplant, fuel, valvetrain, oil, servo, ignition, exhaust, electrics, structure, linkage, skins, lamps, hull, empennage];
