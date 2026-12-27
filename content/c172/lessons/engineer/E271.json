@@ -1,0 +1,332 @@
+{
+ "id": "E271",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 271,
+ "title_ar": "سلسلة الأخطاء: شرائح الجبن",
+ "title_en": "The error chain: slices of cheese",
+ "ata": [
+  "28"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح نموذج الجبن السويسري وكيف تصطف الثقوب",
+  "أن يميّز الخلل الكامن من الخلل النشط بمثال من ورشة صغيرة",
+  "أن يفسر لماذا تُفحص كأس مصفاة الوقود في 172S تحت ضغط المضخة",
+  "أن يختار أبكر موضع تُقطع عنده سلسلة الأخطاء"
+ ],
+ "objectives_en": [
+  "Explain the Swiss cheese model and how the holes line up",
+  "Tell a latent failure from an active failure with an example from a small workshop",
+  "Explain why the fuel strainer bowl of a 172S is checked under the pressure of the pump",
+  "Choose the earliest place at which to break the error chain"
+ ],
+ "summary_ar": "قطرة وقود تحت مقدمة 172 في الصباح بدأت حكايتها قبل أسابيع. تتبع خمس شرائح بين الخطأ والطائرة، وتميّز الثقب الكامن من النشط، وتتعلم لماذا يكفي إغلاق أبكرها ليتوقف الخطأ.",
+ "summary_en": "The story of a drop of fuel under the nose of a 172 in the morning began weeks before. You follow five slices between the error and the aircraft, tell the latent hole from the active one, and learn why closing the earliest of them is enough to stop the error.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطرة تحت المقدمة",
+   "heading_en": "A drop under the nose",
+   "text": "في الصباح انحنى الطيار تحت مقدمة سيسنا 172S ليأخذ عينة من مصفاة الوقود (Fuel strainer). وقبل أن يفتح الصمام رأى قطرة تسقط، وتحتها بقعة. لم يطر.\n\nمن المخطئ؟ أعاد الفني في المساء حشية (Gasket) قديمة إلى كأس المصفاة. هذا صحيح، لكنه آخر الحكاية لا أولها. لو بدأت من أولها لوجدت خمسة مواضع كان يمكن أن يتوقف الخطأ عند أي واحد منها. في هذا الدرس تتعلم كيف تراها قبل الصباح.",
+   "text_en": "In the morning the pilot bent down under the nose of a Cessna 172S to take a sample from the fuel strainer. Before he opened the valve he saw a drop fall, with a stain under it. He did not fly.\n\nWho was wrong? In the evening the mechanic had put an old gasket back on the bowl of the strainer. That is true, but it is the end of the story and not its beginning. If you start from the beginning, you find five places, at any one of which the error could have stopped. In this lesson you learn to see them before the morning."
+  },
+  {
+   "type": "text",
+   "heading": "شرائح، لا جدران",
+   "heading_en": "Slices, not walls",
+   "text": "كل ما يحمي الطائرة من الخطأ حاجز: مخزن فيه القطعة، وبطاقة مهمة (Task card)، وفني مدرَّب، وعين ثانية، وفحص الطيار. نتخيل الحاجز جداراً مصمتاً، لكنه من صنع البشر، ففيه ثغرات.\n\nفي مطلع تسعينيات القرن الماضي قدّم جيمس ريزن صورة بسيطة صارت تُعرف بنموذج الجبن السويسري (Swiss cheese model). كل حاجز شريحة جبن فيها ثقوب، والشرائح واقفة واحدة وراء الأخرى. لا يكفي ثقب واحد ليقع الحادث. يقع فقط حين تصطف الثقوب في الشرائح كلها على خط واحد.\n\nوفي الورشة تتغير الثقوب من يوم إلى يوم: تنفد قطعة، أو يغيب زميل، أو يتعب فني.",
+   "text_en": "Everything that protects the aircraft from an error is a barrier: a store with the part in it, a task card, a trained mechanic, a second eye, the pilot's inspection. We imagine a barrier as a solid wall, but people made it, so it has gaps.\n\nIn the early nineties of the last century James Reason offered a simple picture that came to be known as the Swiss cheese model. Each barrier is a slice of cheese with holes in it, and the slices stand one behind the other. One hole is not enough for an accident. It happens only when the holes in all the slices line up.\n\nAnd in a workshop the holes change from day to day: a part runs out, a colleague is away, a mechanic gets tired."
+  },
+  {
+   "type": "text",
+   "heading": "ثقب ينتظر، وثقب يُفتح اليوم",
+   "heading_en": "A hole that waits and a hole that opens today",
+   "text": "الخلل الكامن (Latent failure) قرار أو فعل سبق الحادث بزمن طويل، ونتيجته نائمة. قبل أسابيع نفدت حشيات الكأس وأُجّل الطلب. والبطاقة في الملف نسخة قديمة، ينقصها سطر يطلب تشغيل المضخة والنظر إلى حافة الكأس. لم يحدث شيء في تلك الأيام، فلم ينتبه أحد.\n\nوالخلل النشط (Active failure) فعل يقع أثناء العمل نفسه، ويظهر أثره فوراً أو بعد وقت قصير. في المساء نظّف الفني الكأس، ولم يجد حشية جديدة، فأعاد القديمة وفيها ثنية. وكان زميله الذي يفحص بعده قد انصرف.\n\nتابع الخط الأحمر في الحركة: أين يقف في كل مرحلة، ومن أوقفه في الصباح؟",
+   "text_en": "A latent failure is a decision or an action from long before the accident, and its result is asleep. Weeks before, the gaskets for the bowl ran out and the order was put off. And the card in the folder is an old copy, with a line missing that asks for the pump to be run and the rim of the bowl to be looked at. Nothing happened in those days, so nobody noticed.\n\nAn active failure is an action in the job itself, and its effect shows at once or soon after. In the evening the mechanic cleaned the bowl, found no new gasket, and put the old one back with a fold in it. And the colleague who checks after him had gone home.\n\nFollow the red line in the motion: where does it stop at each stage, and who stopped it in the morning?"
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "slices_align",
+   "caption": "خمس شرائح بين الخطأ وطائرة 172، وتحتها اللحظة نفسها من قرب. الحلقة المتقطعة ثقب كامن، والمتصلة ثقب فُتح في لحظته.",
+   "caption_en": "Five slices between the error and a 172, and the same moment close up. A dashed ring is a latent hole; a full ring is one that opened at that moment.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "في كل شريحة ثقوب. لكن الثقوب ليست على خط واحد، فيقف الخطأ عند أول شريحة.",
+     "text_en": "Every slice has holes. But the holes are not on one line, so the error stops at the first slice."
+    },
+    {
+     "at": 0.15,
+     "show": 0.27,
+     "text": "قبل أسابيع نفدت الحشيات وأُجّل الطلب. جاء ثقب على الخط، ولم يحدث شيء في ذلك اليوم.",
+     "text_en": "Weeks before, the gaskets ran out and the order was put off. A hole came on the line, and nothing happened that day."
+    },
+    {
+     "at": 0.3,
+     "show": 0.42,
+     "text": "البطاقة نسخة قديمة، ينقصها سطر: شغّل المضخة وانظر إلى حافة الكأس. ثقب كامن ثانٍ.",
+     "text_en": "The card is an old copy with a line missing: run the pump and look at the rim of the bowl. A second latent hole."
+    },
+    {
+     "at": 0.45,
+     "show": 0.59,
+     "text": "هذا المساء أعاد الفني الحشية القديمة وفيها ثنية، وكان زميله قد انصرف. ثقبان في ساعة واحدة.",
+     "text_en": "This evening the mechanic put the old gasket back with a fold in it, and his colleague had gone home. Two holes within one hour."
+    },
+    {
+     "at": 0.61,
+     "show": 0.71,
+     "text": "في الصباح رأى الطيار قطرة تحت المقدمة، فأوقف الرحلة. لم تبق غير شريحة واحدة.",
+     "text_en": "In the morning the pilot saw a drop under the nose and stopped the flight. Only one slice was left."
+    },
+    {
+     "at": 0.73,
+     "show": 0.83,
+     "text": "ولو كان مستعجلاً ولم ينظر؟ تصطف الثقوب الخمسة، ويصل الخطأ إلى الطائرة.",
+     "text_en": "And if he had been in a hurry and had not looked? The five holes line up, and the error reaches the aircraft."
+    },
+    {
+     "at": 0.85,
+     "show": 0.98,
+     "text": "أغلق ثقباً واحداً: حشية طُلبت في موعدها. الأربعة الأخرى على الخط، ومع ذلك توقف الخطأ.",
+     "text_en": "Close one hole: a gasket ordered in time. The other four are still on the line, and yet the error has stopped."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كأس المصفاة وصمام تصريفها عند الجدار الناري",
+   "label_en": "Show on the airplane: the strainer bowl and its drain valve at the firewall",
+   "parts": [
+    "fuel_strainer",
+    "strainer_bowl",
+    "strainer_drain",
+    "firewall"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا بدت الكأس جافة؟",
+   "heading_en": "Why did the bowl look dry?",
+   "text": "في 172S ينزل الوقود من الجناحين بالجاذبية، ثم يمر بمضخة الوقود الإضافية (Auxiliary fuel pump)، ثم بصمام القطع، ثم بالمصفاة. فإذا نظرت إلى الكأس والمحرك واقف والمضخة مطفأة، فأنت تفحصها بضغط الجاذبية وحده. قد تبدو الثنية الصغيرة جافة دقائق، ثم ترشح طوال الليل. لهذا كان السطر الناقص مهماً.\n\nأما الحشية فكتاب هيكل الطائرة واضح فيها: بعد الفك تُركَّب جديدة، ولا تُعاد القديمة. لم يكن الفني يجهل هذا. لكن المخزن الفارغ جعل الطريق الخطأ أسهل من الصحيح.",
+   "text_en": "On the 172S fuel comes down from the wings by gravity, then goes through the auxiliary fuel pump, then the shutoff valve, then the strainer. So if you look at the bowl with the engine stopped and the pump off, you are checking it under the pressure of gravity alone. A small fold can look dry for some minutes and then weep all night. That is why the missing line mattered.\n\nAs for the gasket, the airframe handbook is clear: after it has been taken apart, a new one is fitted, and the old one is not used again. The mechanic did not lack this knowledge. But the empty store made the wrong way easier than the right one."
+  },
+  {
+   "type": "text",
+   "heading": "اقطع السلسلة من أولها",
+   "heading_en": "Break the chain at its start",
+   "text": "يسمي كتاب المهندس العام ما يتراكم قبل الحادث سلسلة أحداث (Chain of events): أخطاء بشرية متتالية تُركت تكبر. ويقول إن قطعها في مرحلة الصيانة يخفض احتمال الحادث كثيراً.\n\nانظر إلى الحكاية من أولها. طلب الحشية في موعده رسالة قصيرة. وفي المساء كان الثمن ساعة تأخير. وفي الصباح صار طائرة متوقفة ورحلة ملغاة. فكلما اقترب الخطأ من الطائرة زادت كلفة إيقافه. والشريحة الأخيرة لا شيء وراءها.",
+   "text_en": "The general handbook calls what builds up before an accident a chain of events: human errors, one after another, that were allowed to grow. It says that breaking the chain at the maintenance level makes the accident much less likely.\n\nLook at the story from its start. Ordering the gasket in time is a short message. In the evening the price was an hour's delay. By the morning it was a grounded aircraft and a cancelled flight. The nearer an error comes to the aircraft, the more it costs to stop it. And behind the last slice there is nothing."
+  },
+  {
+   "type": "steps",
+   "title": "بعد خطأ كاد يصل إلى الطائرة",
+   "title_en": "After an error that nearly reached the aircraft",
+   "items": [
+    "ارسم الشرائح بالترتيب، من أقدم قرار إلى آخر عين.",
+    "اكتب عند كل شريحة ما نقص فيها، لا اسم صاحبها. ويساعدك نموذج شِل في الدرس E270.",
+    "ميّز الكامن من النشط. النشط تراه، والكامن تسأل عنه: منذ متى؟",
+    "أغلق أقدم ثقب تقدر عليه، وأبلغ عن الباقي من يقدر على إغلاقه.",
+    "عد بعد أسابيع وتأكد أنه ما زال مغلقاً."
+   ],
+   "items_en": [
+    "Draw the slices in order, from the oldest decision to the last eye.",
+    "At each slice write what was missing in it, not the name of its owner. The SHEL model of lesson E270 helps you here.",
+    "Tell the latent from the active. The active you can see; about the latent you ask: since when?",
+    "Close the oldest hole that you can, and report the rest to someone who can close them.",
+    "Come back after some weeks and make sure that it is still closed."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "«سيراه غيري» تفتح ثقبين",
+   "title_en": "“Someone else will see it” opens two holes",
+   "text": "واحد عندك، وواحد عند من ظن أنك فحصت. إن لم توجد الحشية الصحيحة تبقى الطائرة متوقفة، ويُكتب ذلك على بطاقة واضحة عند القمرة. تسرب الوقود خطر حريق. هذا الدرس للاستخدام التعليمي فقط؛ وطريقة فك الكأس وفحصها في دليل الصيانة.",
+   "text_en": "One at your slice, and one at the slice of whoever thought that you had checked. If the right gasket is not there, the aircraft stays on the ground, and a clear tag in the cockpit says so. A fuel leak is a fire hazard. This lesson is for education only; how to take the bowl apart and check it is in the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "ورشة لم يقع فيها شيء منذ سنين. هل يثبت هذا أن شرائحها بلا ثقوب؟",
+   "q_en": "Nothing has happened in a workshop for years. Does that prove that its slices have no holes?",
+   "a_ar": "لا. قد تكون الثقوب موجودة ولم تصطف بعد، فالخلل الكامن صامت. ابحث عنه: بطاقات قديمة، ورفوف فارغة، وتواقيع مؤجلة.",
+   "a_en": "No. The holes may be there and not have lined up yet, because a latent failure is silent. Go and look for it: old cards, empty shelves, signatures left for later."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تقف عند آخر شخص لمس القطعة. لو غيّرت الفني وتركت الرف فارغاً لتكرر الخطأ مع غيره.\n\nالثاني: أن تقول «لم يحدث شيء». القطرة على الأرض خبر مجاني عن أربعة ثقوب.\n\nالثالث: أن تضيف شريحة لها الثقب نفسه. توقيعان من شخصين يقرآن البطاقة القديمة نفسها لا يكشفان السطر الناقص. الفحص المستقل في الدرس E179 يبدأ من الدليل.\n\nالرابع: أن تظن أن الشرائح كلها عند غيرك. تعبك واستعجالك ثقوب في شريحتك، وعلاماتها في الدرس E269. وللطيار سلسلته أيضاً: راجع الدرس P099.",
+   "text_en": "First: to stop at the last person who touched the part. Change the mechanic and leave the shelf empty, and the error comes back with someone else.\n\nSecond: to say “nothing happened”. The drop on the ground is free news about four holes.\n\nThird: to add a slice with the same hole in it. Two signatures by two people who read the same old card do not reveal the missing line. The independent check of lesson E179 starts from the manual.\n\nFourth: to think that all the slices belong to others. Your fatigue and your hurry are holes in your own slice; their signs are in lesson E269. A pilot has a chain of his own too: see lesson P099."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "كل حاجز شريحة فيها ثقوب، ويقع الحادث حين تصطف. الكامن منها فُتح قبل زمن وينتظر، والنشط يُفتح اليوم. لا تنتظر الشريحة الأخيرة: أغلق أقدم ثقب تراه، وإن أوقفت خطأً في آخر لحظة فارجع إلى أول السلسلة.",
+   "text_en": "Every barrier is a slice with holes in it, and the accident happens when they line up. The latent ones were opened long ago and wait; the active ones open today. Do not wait for the last slice: close the oldest hole that you see. And if you have stopped an error at the last moment, go back to the start of the chain."
+  }
+ ],
+ "key_terms": [
+  "swiss_cheese_model",
+  "latent_failure",
+  "active_failure",
+  "chain_of_events",
+  "fuel_strainer",
+  "gasket",
+  "auxiliary_fuel_pump",
+  "task_card",
+  "independent_check"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fuel_strainer",
+  "strainer_bowl",
+  "strainer_drain",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "متى يقع الحادث في نموذج الجبن السويسري؟",
+   "q_en": "When does the accident happen in the Swiss cheese model?",
+   "choices_ar": [
+    "حين يوجد ثقب في أي شريحة",
+    "حين تصطف ثقوب الشرائح كلها على خط واحد",
+    "حين يخطئ آخر شخص فقط",
+    "حين يكون عدد الشرائح قليلاً"
+   ],
+   "choices_en": [
+    "When there is a hole in any slice",
+    "When the holes of all the slices are on one line",
+    "Only when the last person makes an error",
+    "When there are few slices"
+   ],
+   "answer": 1,
+   "explain_ar": "الثقب الواحد موجود دائماً تقريباً، والشريحة التي وراءه توقف الخطأ. الخطر أن تصطف كلها.",
+   "explain_en": "One hole is there almost always, and the slice behind it stops the error. The danger is that all of them line up."
+  },
+  {
+   "q_ar": "أي مما يأتي خلل كامن؟",
+   "q_en": "Which of these is a latent failure?",
+   "choices_ar": [
+    "فني يعيد حشية مثنية هذا المساء",
+    "قطرة وقود يراها الطيار",
+    "طيار ينسى أن ينظر تحت المقدمة",
+    "طلب حشيات أُجّل قبل أسابيع"
+   ],
+   "choices_en": [
+    "A mechanic puts a folded gasket back this evening",
+    "A drop of fuel that the pilot sees",
+    "A pilot forgets to look under the nose",
+    "An order for gaskets put off weeks ago"
+   ],
+   "answer": 3,
+   "explain_ar": "الكامن قرار سبق الحادث بزمن ولم يظهر أثره يومها. أما القطرة فنتيجة، والباقي أفعال أثرها قريب.",
+   "explain_en": "A latent failure is a decision from long before, whose effect did not show at the time. The drop is a result, and the others are actions with an effect close at hand."
+  },
+  {
+   "q_ar": "المحرك واقف والمضخة الإضافية مطفأة. لماذا قد تبدو حافة كأس المصفاة في 172S جافة وحشيتها مثنية؟",
+   "q_en": "The engine is stopped and the auxiliary pump is off. Why can the rim of the strainer bowl on a 172S look dry although its gasket is folded?",
+   "choices_ar": [
+    "لأن المصفاة بعد المضخة، فلا يضغط عليها حينئذ إلا وقود ينزل بالجاذبية",
+    "لأن الكأس تكون فارغة دائماً",
+    "لأن المضخة تسحب الهواء إلى الكأس",
+    "لأن صمام التصريف يمتص التسرب"
+   ],
+   "choices_en": [
+    "Because the strainer is after the pump, and then only fuel coming down by gravity presses on it",
+    "Because the bowl is always empty",
+    "Because the pump draws air into the bowl",
+    "Because the drain valve takes up the leak"
+   ],
+   "answer": 0,
+   "explain_ar": "الضغط الأقل قد لا يُظهر ثنية صغيرة. لذلك يطلب الفحص الجيد ضغط المضخة، بالطريقة التي يحددها دليل الصيانة.",
+   "explain_en": "The lower pressure may not show up a small fold. That is why a good check calls for the pressure of the pump, in the way that the maintenance manual gives."
+  },
+  {
+   "q_ar": "في حكاية الكأس، أي إغلاق كان أرخص؟",
+   "q_en": "In the story of the bowl, which hole was the cheapest to close?",
+   "choices_ar": [
+    "إلغاء الرحلة في الصباح",
+    "انتظار أن يرى الطيار القطرة",
+    "طلب الحشية في موعده",
+    "تبديل الفني"
+   ],
+   "choices_en": [
+    "Cancelling the flight in the morning",
+    "Waiting for the pilot to see the drop",
+    "Ordering the gasket in time",
+    "Replacing the mechanic"
+   ],
+   "answer": 2,
+   "explain_ar": "أقدم ثقب يُغلق برسالة قصيرة. وتبديل الفني يترك الرف فارغاً، فيقع غيره في الخطأ نفسه.",
+   "explain_en": "The oldest hole is closed with a short message. Replacing the mechanic leaves the shelf empty, and someone else falls into the same error."
+  },
+  {
+   "q_ar": "أضافت الورشة توقيعاً ثانياً، لكن الشخصين يقرآن البطاقة القديمة نفسها. ماذا تغيّر؟",
+   "q_en": "The workshop added a second signature, but both people read the same old card. What has changed?",
+   "choices_ar": [
+    "صارت الشرائح بلا ثقوب",
+    "لم يعد الدليل لازماً",
+    "صار الخلل كله عند الطيار",
+    "أُضيفت شريحة ثقبها في المكان نفسه، فلا تكشف السطر الناقص"
+   ],
+   "choices_en": [
+    "The slices now have no holes",
+    "The manual is no longer needed",
+    "The whole failure now lies with the pilot",
+    "A slice was added with its hole in the same place, so it does not reveal the missing line"
+   ],
+   "answer": 3,
+   "explain_ar": "الشريحة تفيد حين يختلف مكان ثقبها. فليبدأ الثاني من الدليل الحالي لا من البطاقة نفسها.",
+   "explain_en": "A slice helps when its hole is in a different place. So let the second person start from the current manual and not from the same card."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-12 (the Swiss cheese model; active and latent failures), p. 14-13 (errors are made visible before they do damage), p. 14-29 (a chain of events; breaking it at the maintenance level)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-46 (a new gasket after reassembly, never the old one; clean mating surfaces), p. 14-33 and 14-34 (main fuel strainer and its bowl)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-34 and 8-36, p. 8-21 (units after a boost pump are checked with the pump operating; external leakage is a fire hazard; strainer bowls properly installed, drains with positive shutoff)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-24 (fuel flows by gravity, then auxiliary pump, shutoff valve, strainer, engine-driven pump)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-10 (sample from the fuel strainer quick drain valve before each flight)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حكاية الحشية والبطاقة القديمة والزميل الغائب والقطرة في الصباح.",
+   "reason": "A teaching story made up for this lesson, with no names and no real event behind it; it follows the definitions in GEN p. 14-12."
+  },
+  {
+   "claim_ar": "تُفحص حافة الكأس والمضخة الإضافية تعمل.",
+   "reason": "AC 43.13-1B p. 8-21 asks for this for valves after a boost pump, and the strainer of the 172S also comes after its auxiliary pump (IM p. 7-24). The exact check after cleaning the bowl is to be confirmed in the maintenance manual of the airplane."
+  },
+  {
+   "claim_ar": "الخلل النشط يظهر أثره فوراً أو بعد وقت قصير.",
+   "reason": "GEN p. 14-12 says that the effects of an active failure are immediate. The lesson adds \"or soon after\", because in its story the folded gasket is fitted in the evening and the drop is seen the next morning."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

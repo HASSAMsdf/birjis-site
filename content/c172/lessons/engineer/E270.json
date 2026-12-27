@@ -1,0 +1,324 @@
+{
+ "id": "E270",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 270,
+ "title_ar": "نموذج شِل: الإنسان والورق والأداة والمكان",
+ "title_en": "The SHEL model: person, paper, tool and place",
+ "ata": [
+  "20",
+  "79"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يسمّي كتل نموذج شِل ويضع الإنسان في وسطها",
+  "أن يشرح لماذا يبحث النموذج عند الحواف لا داخل الكتل",
+  "أن يحدد الحافة التي سببت خطأً في تبديل مرشح الزيت في 172S",
+  "أن يقترح إصلاحاً للحافة بدل عبارة «انتبه أكثر»"
+ ],
+ "objectives_en": [
+  "Name the blocks of the SHEL model and put the person in the middle",
+  "Explain why the model looks at the edges and not inside the blocks",
+  "Find the edge that caused an error in an oil filter change on a 172S",
+  "Propose a remedy for the edge instead of the words “be more careful”"
+ ],
+ "summary_ar": "بُدّل مرشح الزيت وبقيت الحشية القديمة على القاعدة. بدل أن تسأل من أخطأ، تتعلم أن تبحث عن الحافة التي وقع عندها الخطأ: بين الفني والورق، أو العدة، أو المكان، أو الناس، وكيف تُصلح الحافة فلا يتكرر.",
+ "summary_en": "The oil filter was changed and the old gasket stayed on the base. Instead of asking who was wrong, you learn to look for the edge where the error happened: between the mechanic and the paper, the tool, the place or the people, and how to put that edge right so that it does not happen again.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "«لم ينتبه» ليس جواباً",
+   "heading_en": "“He was not careful” is not an answer",
+   "text": "بُدّل مرشح الزيت في سيسنا 172S، وبعد أول تشغيل ظهر زيت تحت المقدمة. فُتح غطاء المحرك، فوُجدت حشيتان بدل واحدة. والحشية (Gasket) هنا حلقة مطاط تمنع تسرب الزيت بين المرشح وقاعدته، وسمّيناها في الدرس E210 حلقة الإحكام. القديمة بقيت على القاعدة، ورُكّبت الجديدة فوقها.\n\nيُكتب في التقرير: «الفني لم ينتبه». وإن توقفنا هنا أخطأ فني آخر في المكان نفسه بعد شهور. نموذج شِل (SHEL model) لا يسأل عن المذنب. يسأل: ما المشكلة، وأين هي، ولماذا وُجدت هناك؟",
+   "text_en": "The oil filter of a Cessna 172S was changed, and after the first run there was oil under the nose. The cowling was opened, and there were two gaskets instead of one. The gasket here is a rubber ring that keeps the oil from leaking between the filter and its base; you met it in lesson E210. The old one had stayed on the base, and the new one was fitted over it.\n\nThe report says: “the mechanic was not careful.” If we stop there, another mechanic makes the error in the same place some months later. The SHEL model does not ask who is guilty. It asks: what is the problem, where is it, and why is it there?"
+  },
+  {
+   "type": "text",
+   "heading": "خمس كتل متلاصقة",
+   "heading_en": "Five blocks side by side",
+   "text": "وضع النموذج أستاذ جامعي في أوائل سبعينيات القرن الماضي، ثم عدّله بعد سنوات قليلة طيار مختص بالعوامل البشرية (Human factors). واسمه من الحروف الأولى لأربع كلمات إنجليزية:\n\nالورق (Software): لا تترجمها «برامج الحاسوب» وحدها. هي ترتيب الدليل وبطاقة المهمة (Task card)، والرموز، واللغة، والبرامج أيضاً.\n\nالعدة (Hardware): الأدوات والقطع، وأين هي، وهل تصل إليها اليد.\n\nالمكان (Environment): الحرارة والرطوبة والصوت والضوء ووقت اليوم.\n\nالناس (Liveware): المدير والزملاء والعائلة والأصدقاء، في العمل وخارجه.\n\nوفي الوسط كتلة خامسة هي الإنسان الذي يعمل. لاحظ أن كل كتلة من الأربع تلمسه، فللنموذج أربع حواف، وعندها يبحث عن سبب الخطأ.",
+   "text_en": "A university professor began the model in the early seventies of the last century, and a few years later a pilot who specialized in human factors modified it. Its name is made of the first letters of four English words:\n\nPaper (Software): do not take it for computer programs only. It is the layout of the manual and of the task card, the symbols, the language, and programs as well.\n\nTool (Hardware): the tools and the parts, where they are, and whether a hand can reach them.\n\nPlace (Environment): temperature, humidity, sound, light and the time of day.\n\nPeople (Liveware): the manager, the colleagues, the family and friends, on the job and off it.\n\nIn the middle is a fifth block, the person who works. Notice that each of the four touches him. So the model has four edges, and that is where it looks for the cause of an error."
+  },
+  {
+   "type": "text",
+   "heading": "مرشح واحد وأربع حواف",
+   "heading_en": "One filter and four edges",
+   "text": "نعود إلى مرشح الزيت كامل التدفق (Full-flow oil filter). في 172S يقف في مؤخرة المحرك، وخلفه الجدار الناري (Firewall). قد يكون الفني نفسه ماهراً، والأداة جيدة، والبطاقة صحيحة. ومع ذلك قد لا يناسب بعضها بعضاً.\n\nفي الحركة أربع حواف، في كل منها حالتان: على جهة ما لا يناسب الإنسان، وعلى الأخرى الشيء نفسه بعد أن صار يناسبه. ابحث في كل مرة عما تغيّر، ولاحظ ما لم يتغير.",
+   "text_en": "Back to the full-flow oil filter. On the 172S it stands at the rear of the engine, with the firewall behind it. The mechanic may be skilled, the tool good and the card correct. And still they may not fit one another.\n\nThe motion shows four edges, each in two states: on one side what does not fit the person, on the other the same thing after it was made to fit him. Look each time for what has changed, and notice what has not."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "four_edges",
+   "caption": "فني يبدّل مرشح الزيت في 172، وحوله الورق والعدة والمكان والناس. القرب من الجدار الناري مأخوذ من المجسّم.",
+   "caption_en": "A mechanic changes the oil filter of a 172, with paper, tool, place and people around him. How near the firewall is comes from the site's own model.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "في الوسط إنسان يعمل. وحوله أربعة: الورق S، والعدة H، والمكان E، والناس L. وبينه وبين كل منها حافة.",
+     "text_en": "In the middle is a person at work. Around him are four: paper S, tool H, place E, people L. Between him and each of them is an edge."
+    },
+    {
+     "at": 0.15,
+     "show": 0.31,
+     "text": "حافة الورق: السطر الذي ينبّه إلى الحشية القديمة ضائع في الزحام. في البطاقة الثانية هو خطوة وحده.",
+     "text_en": "The paper edge: the line that warns of the old gasket is lost in the crowd. On the second card it is a step by itself."
+    },
+    {
+     "at": 0.33,
+     "show": 0.49,
+     "text": "حافة العدة: الأداة سليمة، لكن لا مكان لها بين المرشح والجدار الناري. ومفتاح رفيع يدخل بينهما.",
+     "text_en": "The tool edge: the tool is good, but it has no room between the filter and the firewall. A thin wrench goes in between them."
+    },
+    {
+     "at": 0.51,
+     "show": 0.67,
+     "text": "حافة المكان: في الظل لا يرى الفني الحشية القديمة على القاعدة. مصباح في موضعه يظهرها.",
+     "text_en": "The place edge: in the shadow the mechanic does not see the old gasket on the base. A lamp in its place shows it."
+    },
+    {
+     "at": 0.69,
+     "show": 0.85,
+     "text": "حافة الناس: كلمة «جاهز» يفهمها كل واحد على طريقته. أما «رُكّب، ولم يُربط سلكه» فلها معنى واحد.",
+     "text_en": "The people edge: each one understands “ready” in his own way. But “it is on, and not wired yet” has one meaning."
+    },
+    {
+     "at": 0.87,
+     "show": 0.98,
+     "text": "الإنسان نفسه لم يتغير. حوافه الأربع صارت تناسبه، فصار العمل الصحيح هو الأسهل.",
+     "text_en": "The person himself has not changed. His four edges now fit him, and the right way of working has become the easy way."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المرشح وقاعدته أمام الجدار الناري",
+   "label_en": "Show on the airplane: the filter and its base in front of the firewall",
+   "parts": [
+    "oil_filter",
+    "oil_filter_adapter",
+    "oil_filter_gasket",
+    "firewall"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الحافة، لا الكتلة؟",
+   "heading_en": "Why the edge and not the block?",
+   "text": "خذ حافة العدة. الأداة سليمة لو جرّبتها على الطاولة، والمرشح سليم. الخلل يظهر فقط حين تجتمع اليد والأداة في ذلك الفراغ الضيق. فلو فحصت كل كتلة وحدها لقلت: لا مشكلة.\n\nأما الكتلة الوسطى فلها حدود لا تزول بالأوامر. الإنسان يتعب، وينسى، ولا يرى في الظلام، والتنبيه لا يغيّر هذا. لذلك يُصمَّم العمل ليناسب حدوده، ولا يُطلب منه أن يناسب عملاً سيئ التصميم. افصل الخطوة المهمة في سطر، وعلّق مصباحاً، وغيّر الأداة: هذه حواف تُصلح مرة وتنفع كل من يأتي بعدك.",
+   "text_en": "Take the tool edge. The tool is good if you try it on the bench, and the filter is good. The fault shows only when the hand and the tool meet in that narrow space. If you had checked each block alone, you would have said: no problem.\n\nThe middle block has limits that do not go away on command. A person gets tired, forgets, and does not see in the dark, and a warning does not change that. So the work is designed to fit his limits; he is not asked to fit badly designed work. Put the important step on a line by itself, hang a lamp, change the tool: these are edges that are put right once and help everyone who comes after you."
+  },
+  {
+   "type": "steps",
+   "title": "خمسة أسئلة قبل العمل أو بعد الخطأ",
+   "title_en": "Five questions before a job or after an error",
+   "items": [
+    "الورق: هل هذه بطاقة هذه الطائرة بآخر مراجعة؟ وهل الخطوة الحرجة ظاهرة أم ضائعة في فقرة؟",
+    "العدة: هل تصل اليد والأداة إلى القطعة، أم سأرتجل؟",
+    "المكان: هل أرى ما سأوقّع عليه؟ وهل يأخذ الضجيج أو البرد انتباهي؟",
+    "الناس: هل قلنا ماذا تم وماذا بقي، بكلمات لا تُفهم على وجهين؟",
+    "الوسط: هل أنا اليوم مناسب لهذا العمل؟ علامات ذلك في الدرس E269."
+   ],
+   "items_en": [
+    "Paper: is this the card of this airplane in its latest revision? Does the critical step stand out, or is it lost in a paragraph?",
+    "Tool: do the hand and the tool reach the part, or will I improvise?",
+    "Place: do I see what I am going to sign for? Does noise or cold take my attention?",
+    "People: did we say what is done and what is left, in words that cannot be taken in two ways?",
+    "The middle: am I fit for this job today? The signs of that are in lesson E269."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما لا يدرسه النموذج",
+   "heading_en": "What the model does not study",
+   "text": "انظر إلى الشكل: الورق لا يلمس العدة، والمكان لا يلمس الناس. النموذج لا يهتم بعلاقة لا يدخل فيها إنسان. حرارة المحرك تقسّي مطاط الحشية: هذه مسألة مواد. ويبدأ عمل النموذج حين يحتاج إنسان أن يرى هذه الحشية، أو يقرأ عنها، أو يصل إليها.\n\nوإن أردت قائمة بما يلزمك قبل العمل، فنموذج PEAR في الدرس E037 أقرب. أما شِل فيفيدك حين تسأل: عند أي حافة وقع الخطأ؟",
+   "text_en": "Look at the figure: paper does not touch tool, and place does not touch people. The model takes no interest in a relation with no person in it. The heat of the engine hardens the rubber of a gasket: that is a question of materials. The model begins its work when a person has to see that gasket, read about it or reach it.\n\nIf you want a list of what you need before a job, the PEAR model of lesson E037 is closer. SHEL helps you when you ask: at which edge did the error happen?"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "أصلح الحافة، ثم افحص العمل",
+   "title_en": "Put the edge right, then check the work",
+   "text": "حافة جيدة تقلل الخطأ ولا تلغيه. بعد تركيب المرشح يُربط سلك الأمان (Safety wire)، ثم يُشغَّل المحرك ويُطفأ، ويُبحث عن التسرب حول القاعدة. راجع الدرس E210. هذا الدرس للاستخدام التعليمي فقط؛ وخطوات التبديل وأدواته في تعليمات صانع المحرك ودليل الصيانة.",
+   "text_en": "A good edge makes errors fewer; it does not remove them. After the filter is fitted the safety wire is put on, then the engine is run and stopped, and you look for leaks around the base. See lesson E210. This lesson is for education only; the steps and the tools of the change are in the engine maker's instructions and in the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "ثلاثة فنيين مختلفين أخطؤوا في الخطوة نفسها خلال سنة. ماذا تفحص أولاً؟",
+   "q_en": "Three different mechanics made an error at the same step within a year. What do you check first?",
+   "a_ar": "ما هو مشترك بينهم: البطاقة، والأداة، والمكان، وطريقة الكلام. تكرار الخطأ مع أشخاص مختلفين يشير إلى حافة، لا إلى شخص.",
+   "a_en": "What they have in common: the card, the tool, the place and the way of speaking. The same error with different people points to an edge, not to a person."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تحصر Software في الحاسوب، فتنسى البطاقة والرمز واللغة.\n\nالثاني: أن تستعمل النموذج لتوزيع اللوم على خمسة بدل واحد. هدفه أن يجد المكان ليُصلَح.\n\nالثالث: أن يكون العلاج كله «انتبه أكثر». هذا طلب من الكتلة الوسطى، والحافة بقيت كما هي.\n\nالرابع: أن تنسى الناس. زميل صامت حافة أيضاً.",
+   "text_en": "First: to keep Software to the computer, and so to forget the card, the symbol and the language.\n\nSecond: to use the model to share out the blame among five instead of one. Its aim is to find the place, so that it can be put right.\n\nThird: when the whole remedy is “be more careful”. That is a demand on the middle block, and the edge stays as it was.\n\nFourth: to forget people. A silent colleague is an edge too."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في شِل إنسان في الوسط، يلمسه الورق والعدة والمكان والناس. كل كتلة قد تكون سليمة وحدها، والخلل يظهر حيث تلتقي بالإنسان. فاسأل عن الحافة قبل الاسم، وأصلحها، ثم افحص العمل. وإذا مر الخطأ من حافة سيئة، فمن يوقفه بعدها؟ هذا سؤال الدرس E271.",
+   "text_en": "In SHEL a person stands in the middle, touched by paper, tool, place and people. Each block may be good by itself, and the fault shows where it meets the person. So ask about the edge before the name, put it right, then check the work. And when an error has passed a bad edge, who stops it after that? That is the question of lesson E271."
+  }
+ ],
+ "key_terms": [
+  "shel_model",
+  "human_factors",
+  "task_card",
+  "full_flow_oil_filter",
+  "gasket",
+  "firewall",
+  "safety_wire",
+  "mechanic",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "oil_filter",
+  "oil_filter_adapter",
+  "oil_filter_gasket",
+  "firewall",
+  "safety_wire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني الحرف S في نموذج شِل؟",
+   "q_en": "What does the letter S mean in the SHEL model?",
+   "choices_ar": [
+    "برامج الحاسوب فقط",
+    "السلامة",
+    "الورق والرموز واللغة، والبرامج معها",
+    "المشرف على العمل"
+   ],
+   "choices_en": [
+    "Computer programs only",
+    "Safety",
+    "Paper, symbols and language, and programs with them",
+    "The supervisor of the job"
+   ],
+   "answer": 2,
+   "explain_ar": "الكلمة Software هنا أوسع من الحاسوب: ترتيب الدليل وقائمة العمل والرموز واللغة كلها منها.",
+   "explain_en": "The word Software is wider here than the computer: the layout of the manual and of the checklist, the symbols and the language all belong to it."
+  },
+  {
+   "q_ar": "أداة سليمة لا تدخل بين المرشح والجدار الناري. أين المشكلة في النموذج؟",
+   "q_en": "A good tool does not go in between the filter and the firewall. Where is the problem in the model?",
+   "choices_ar": [
+    "عند الحافة بين الإنسان والعدة",
+    "في الأداة وحدها، فهي معيبة",
+    "عند الحافة بين الإنسان والناس",
+    "في المرشح وحده، فمكانه خطأ"
+   ],
+   "choices_en": [
+    "At the edge between the person and the tool",
+    "In the tool alone, because it is defective",
+    "At the edge between the person and people",
+    "In the filter alone, because its place is wrong"
+   ],
+   "answer": 0,
+   "explain_ar": "كل قطعة سليمة وحدها. الوصول إلى القطعة والأداة من الحافة H، ويصلحها أن تختار أداة تدخل.",
+   "explain_en": "Each piece is good by itself. Reaching the part with the tool belongs to the H edge, and choosing a tool that goes in puts it right."
+  },
+  {
+   "q_ar": "الفني يعمل مساءً ولا يرى سطح القاعدة. أي إصلاح يعالج الحافة نفسها؟",
+   "q_en": "The mechanic works in the evening and does not see the face of the base. Which remedy treats the edge itself?",
+   "choices_ar": [
+    "تذكيره بأن ينتبه أكثر",
+    "كتابة اسمه في التقرير",
+    "زيادة عدد البطاقات",
+    "مصباح يضيء القاعدة، أو تأجيل العمل إلى النهار"
+   ],
+   "choices_en": [
+    "Reminding him to be more careful",
+    "Writing his name in the report",
+    "Adding more cards",
+    "A lamp that lights the base, or leaving the job until daylight"
+   ],
+   "answer": 3,
+   "explain_ar": "الحافة هنا هي المكان: الضوء ووقت اليوم. التذكير لا يجعل عينه ترى في الظل.",
+   "explain_en": "The edge here is the place: light and the time of day. A reminder does not make his eye see in the shadow."
+  },
+  {
+   "q_ar": "أي علاقة لا يدرسها نموذج شِل؟",
+   "q_en": "Which relation does the SHEL model not study?",
+   "choices_ar": [
+    "فني يقرأ بطاقة مكتوبة بخط صغير",
+    "حرارة المحرك تقسّي مطاط الحشية",
+    "فني يعمل في ضجيج عالٍ",
+    "زميلان يفهمان الكلمة نفسها فهمين مختلفين"
+   ],
+   "choices_en": [
+    "A mechanic reads a card in small print",
+    "The heat of the engine hardens the rubber of a gasket",
+    "A mechanic works in loud noise",
+    "Two colleagues understand the same word in two ways"
+   ],
+   "answer": 1,
+   "explain_ar": "النموذج ينظر فقط إلى ما يدخل فيه إنسان. الحرارة والمطاط بلا إنسان مسألة مواد.",
+   "explain_en": "The model looks only at what has a person in it. Heat and rubber without a person are a question of materials."
+  },
+  {
+   "q_ar": "لماذا يبدأ النموذج بالحواف قبل أن يطلب من الإنسان أن يتغير؟",
+   "q_en": "Why does the model start with the edges before it asks the person to change?",
+   "choices_ar": [
+    "لأن حدود الإنسان باقية، والعمل يمكن أن يُصمَّم ليناسبها",
+    "لأن الإنسان لا يخطئ أبداً",
+    "لأن الورق أهم من الإنسان",
+    "لأن الأنظمة تمنع تدريب الفني"
+   ],
+   "choices_en": [
+    "Because human limits remain, and the work can be designed to fit them",
+    "Because a person never makes an error",
+    "Because paper is more important than the person",
+    "Because the regulations forbid training a mechanic"
+   ],
+   "answer": 0,
+   "explain_ar": "التعب والنسيان وضعف الرؤية في الظلام لا تزول بالتنبيه. التدريب مفيد، لكنه لا يصلح بطاقة مزدحمة ولا ضوءاً ضعيفاً.",
+   "explain_en": "Fatigue, forgetting and poor sight in the dark do not go away with a warning. Training is useful, but it does not put a crowded card or a weak light right."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-11 and 14-12 (SHEL: aim, origin, the four components, only interactions with a person), p. 14-13 fig. 14-16 (the figure with the worker in the middle), p. 14-9 (the job is designed for human limits), p. 14-24 (light, noise, temperature and confined spaces)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-17 and 6-18 (removing and fitting a spin-on filter: wrench pad on its rear, old gaskets discarded, safety wire)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (oil from the cooler returns to the accessory housing and passes the full flow oil filter)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (full flow oil filter on the rear of the engine accessory case)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قصة الحشيتين، والبطاقة المزدحمة، والأداة التي لا تدخل، والظل، وكلمة «جاهز».",
+   "reason": "Teaching examples made up for this airplane, one for each edge described in GEN p. 14-12; they are not a record of a real event."
+  },
+  {
+   "claim_ar": "المسافة بين المرشح والجدار الناري في 172S ضيقة، ولا تدخل فيها أداة طويلة.",
+   "reason": "The manual only says that the filter is mounted on the rear of the accessory case; how near the firewall is comes from the project's 3D model. The tool and the clearance are to be checked in the maintenance manual of the airplane."
+  },
+  {
+   "claim_ar": "كلمات الورق والعدة والمكان والناس أسماء لكتل النموذج الأربع.",
+   "reason": "The lesson's own plain names for Software, Hardware, Environment and Liveware, following the title in the catalog; figure 14-16 prints Procedures, Machines, Ambient and Personnel."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
