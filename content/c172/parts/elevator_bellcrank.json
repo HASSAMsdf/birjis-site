@@ -1,0 +1,116 @@
+{
+ "id": "elevator_bellcrank",
+ "no": 380,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "مرفق تحويل حركة الرافع",
+ "name_en": "Elevator bellcrank",
+ "function_ar": "ذراع مزدوجة على أنبوب الرافع، يسحبها كابل من أعلى أو كابل من أسفل فتدور دفة الارتفاع.",
+ "function_en": "A double arm on the elevator tube; one cable pulls its top or another pulls its bottom, and the elevator turns.",
+ "description_ar": "مرفق تحويل حركة الرافع (Elevator bellcrank, ATA 27) هو الذراع الزاوي الذي تنتهي عنده كابلات دفة الارتفاع. الكابل يسحب ولا يدفع، لذلك لا يكفي كابل واحد: يصل إلى المرفق كابلان من الأمام، واحد بذراعه العليا وواحد بذراعه السفلى. والمرفق مركب على أنبوب التدوير، فإذا دار دارت معه الدفة. حين يسحب الطيار العجلة يشد الكابل العلوي أعلى المرفق إلى الأمام، فترتفع الحافة الخلفية للدفة ويرتفع الأنف، ويسير الكابل السفلي مع المرفق إلى الخلف. ودفع العجلة يعكس العمل بينهما. وطول الذراع ليس تفصيلاً: الذراع الأطول تعطي عزماً أكبر وزاوية أقل للسحبة نفسها. مثال من الورشة: بدّل فني كابلي الدفة، وكانت العجلة تتحرك بنعومة تامة. لكن زميله الواقف عند الذيل رأى الحافة الخلفية تنزل عند سحب العجلة: كان الكابلان مركبين بالعكس. النعومة وحدها ليست دليلاً، والاتجاه يُفحص بالعين.",
+ "description_en": "The elevator bellcrank (ATA 27) is the arm where the elevator cables end. A cable pulls but cannot push, so one cable is not enough: two cables reach the bellcrank from ahead, one at its upper arm and one at its lower arm. The bellcrank sits on the torque tube, so when it turns the elevator turns with it. When the pilot pulls the wheel, the upper cable pulls the top of the bellcrank forward, so the trailing edge of the elevator rises and the nose comes up, and the lower cable travels aft with the bellcrank. Pushing the wheel reverses the work between them. The length of the arm is not a detail: a longer arm gives a larger turning moment and a smaller angle for the same pull. A shop example: a technician replaced the two elevator cables, and the wheel moved perfectly smoothly. But his colleague standing at the tail saw the trailing edge go down when the wheel was pulled: the two cables had been connected in reverse. Smoothness alone is no proof; the direction is checked by eye.",
+ "location_ar": "داخل نهاية مخروط الذيل، على أنبوب تدوير الدفة بين نصفيها، والكابلان يصلان إليه من الأمام.",
+ "location_en": "Inside the end of the tailcone, on the torque tube between the two halves of the elevator; the two cables reach it from ahead.",
+ "mesh_nodes": [
+  "elevator_bellcrank"
+ ],
+ "camera": {
+  "pos": [
+   -4.39,
+   1.04,
+   -0.46
+  ],
+  "target": [
+   -4.51,
+   0.88,
+   -0.05
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص نهاية كل كابل عند ذراعها: مسمار ودبوس تأمين في مكانهما، والوصلة تدور بحرية.",
+  "ابحث عن شقوق حول ثقوب الذراعين وحول الوسط، وعن ثقب متسع أو مسمار متآكل.",
+  "تأكد أن المرفق لا يتحرك على الأنبوب وحده: كل حركة فيه تظهر فوراً في الدفة.",
+  "افحص الأسلاك قرب نهايتي الكابلين بقطعة قماش وضوء: السلك المكسور يعلق بالقماش.",
+  "بعد أي عمل في الكابلات اسحب العجلة وشخص آخر يراقب الذيل: الحافة الخلفية ترتفع."
+ ],
+ "inspection_en": [
+  "Inspect the end of each cable at its arm: pin and cotter pin in place, and the joint turns freely.",
+  "Look for cracks around the holes of the two arms and around the middle, and for a worn hole or a worn pin.",
+  "Make sure the bellcrank does not move on the tube by itself: every movement of it shows at once in the elevator.",
+  "Inspect the wires near the ends of the two cables with a cloth and a light: a broken wire snags the cloth.",
+  "After any work on the cables pull the wheel while another person watches the tail: the trailing edge rises."
+ ],
+ "pilot_notes_ar": [
+  "في فحص حرية أدوات التحكم لا تكتفِ بأن العجلة تتحرك: انظر إلى الدفة وتأكد من الاتجاه الصحيح.",
+  "كن أشد حذراً في أول رحلة بعد صيانة في نظام التحكم."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls do not be satisfied that the wheel moves: look at the elevator and confirm the correct direction.",
+  "Be especially careful on the first flight after maintenance of the control system."
+ ],
+ "related": [
+  "elevator",
+  "elevator_torque_tube",
+  "control_cable",
+  "turnbuckle",
+  "pulley",
+  "bellcrank",
+  "control_column"
+ ],
+ "lessons": [
+  "E047",
+  "E049",
+  "E052",
+  "E053",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, pp. 7-35, 7-37"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "للمرفق ذراعان، عليا وسفلى، في كل واحدة كابل، وهو مركب على الأنبوب بين نصفي الدفة.",
+   "reason": "نص ص 7-6 يذكر المرفق ضمن بناء الدفة، وترتيب الذراعين والكابلين قراءة من رسم الشكل 7-1. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "السحب يشد الكابل العلوي، والدفع يشد السفلي.",
+   "reason": "نتيجة هندسية من وصول الكابلين من الأمام كما في الرسم؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل المرفق ومقاسه وبعده عن خط الوسط على المجسم.",
+   "reason": "لا مقاس له في المصادر العامة. ويرسم المجسم الأساسي كابلي الدفة خطاً واحداً، فرُسم طرفان قصيران يلتقيان به."
+  },
+  {
+   "claim_ar": "تركيب الكابلين بالعكس في المثال.",
+   "reason": "AC 43.13 ينبه إلى كابلات تُركب بالعكس عموماً؛ والمثال تعليمي."
+  }
+ ]
+}

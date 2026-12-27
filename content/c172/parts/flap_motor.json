@@ -1,0 +1,112 @@
+{
+ "id": "flap_motor",
+ "no": 381,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "محرك القلابات",
+ "name_en": "Flap motor",
+ "function_ar": "محرك كهربائي واحد مع صندوق تروس، يدير لولب الدفع فينزل القلابان أو يرتفعان.",
+ "function_en": "One electric motor with a gearbox; it turns the jackscrew, and the two flaps go down or come up.",
+ "description_ar": "محرك القلابات (Flap motor, ATA 27) محرك كهربائي واحد يخدم القلابين معاً. حين ينقل الطيار ذراع القلابات إلى موضع جديد يصل التيار إلى المحرك، فيدور في اتجاه الإنزال أو في اتجاه الرفع. والمحرك الصغير يدور بسرعة وبقوة قليلة، والقلاب يحتاج العكس: حركة بطيئة وقوة كبيرة. لذلك يوضع بين المحرك وما يحركه صندوق تروس يبطئ الدوران ويزيد العزم. ويحمي الدائرة قاطع {{fact:cb.flaps}}. وتنبه إجراءات الطوارئ إلى أن هذا المحرك حمل كهربائي كبير وهو يعمل؛ فإذا ضعف التوليد ولم يبقَ إلا البطارية، يتأكد الطيار أن الهبوط ممكن قبل أن ينزل القلابات. مثال من الورشة: توقفت القلابات في منتصف طريقها وخرج قاطعها. لم يضغطه الفني مرة بعد مرة، بل بحث عن سبب الحمل الزائد، فوجد بكرة أحد القلابين عالقة في سكتها. كان المحرك سليماً، والعيب فيما يدفعه.",
+ "description_en": "The flap motor (ATA 27) is one electric motor that serves both flaps. When the pilot moves the flap lever to a new position, current reaches the motor and it turns in the direction that extends or in the direction that retracts. A small motor turns fast with little force, and the flap needs the opposite: slow movement and a large force. So a gearbox is placed between the motor and what it moves; it slows the rotation and raises the turning moment. A {{fact:cb.flaps}} circuit breaker protects the circuit. The emergency procedures warn that this motor is a large electrical load while it runs; if charging is weak and only the battery is left, the pilot makes sure that a landing is possible before extending the flaps. A shop example: the flaps stopped halfway and their breaker opened. The technician did not push it in again and again; he looked for the cause of the extra load and found a roller of one flap jammed in its track. The motor was sound; the fault was in what it pushes.",
+ "location_ar": "داخل الجناح خلف العارضة الخلفية وأمام القلاب؛ ويظهر في رسم نظام القلابات في الجناح الأيمن.",
+ "location_en": "Inside the wing, behind the rear spar and ahead of the flap; the drawing of the flap system shows it in the right wing.",
+ "mesh_nodes": [
+  "flap_motor"
+ ],
+ "camera": {
+  "pos": [
+   -0.43,
+   2.33,
+   1.66
+  ],
+  "target": [
+   -0.56,
+   2,
+   1.93
+  ]
+ },
+ "explode": [
+  0,
+  -0.28,
+  0
+ ],
+ "inspection_ar": [
+  "قبل فتح لوح الوصول اقطع الطاقة وضع بطاقة تحذير على المفتاح الرئيسي: قد تتحرك القلابات فجأة.",
+  "افحص تثبيت المحرك وصندوق التروس: مسامير مؤمّنة، ولا شق في القوس.",
+  "افحص الأسلاك ووصلتها: لا احتكاك ولا أثر حرارة ولا طرف مرتخٍ.",
+  "شغّل القلابات نزولاً وصعوداً واسمع: صوت ثابت بلا تعثر، والحركة تتوقف في كل موضع.",
+  "إذا خرج القاطع فابحث عن السبب في المحرك وأسلاكه وفي سكك القلابات قبل إعادته."
+ ],
+ "inspection_en": [
+  "Before opening the access panel remove electrical power and put a warning tag on the master switch: the flaps may move suddenly.",
+  "Inspect the mounting of the motor and the gearbox: bolts secured, no crack in the bracket.",
+  "Inspect the wires and their connector: no chafing, no sign of heat, no loose terminal.",
+  "Run the flaps down and up and listen: a steady sound without hesitation, and the movement stops at each position.",
+  "If the breaker opens, look for the cause in the motor, its wires and the flap tracks before resetting it."
+ ],
+ "pilot_notes_ar": [
+  "أنزل القلابات وانظر إليها وإلى المؤشر معاً؛ المؤشر وحده لا يقول إن القلابين نزلا.",
+  "مع عطل في التوليد أخّر القلابات حتى يصبح الهبوط مؤكداً، أو اهبط بلا قلابات حسب الدليل."
+ ],
+ "pilot_notes_en": [
+  "Extend the flaps and look at them and at the indicator together; the indicator alone does not tell you that both flaps came down.",
+  "With a charging failure delay the flaps until the landing is certain, or land without flaps as the handbook sets."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_jackscrew",
+  "flap_switch_indicator",
+  "flap_bellcrank",
+  "circuit_breaker_panel",
+  "battery"
+ ],
+ "lessons": [
+  "E051",
+  "E091",
+  "E104",
+  "P025",
+  "P097"
+ ],
+ "facts_used": [
+  "cb.flaps"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-13; Section 3, pp. 3-16, 3-19"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المحرك في الجناح الأيمن.",
+   "reason": "يظهر كذلك في رسم الشكل 7-3 في الدليلين، ولا نص يذكر الجناح؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "بين المحرك ولولب الدفع صندوق تروس.",
+   "reason": "الرسم يظهر جسماً عند طرف المحرك دون اسم، و AF ص 2-39 يصف صندوق تروس يديره محرك كهربائي في الطائرات الصغيرة عموماً. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "شكل المحرك وقوسه وأسلاكه ومكانه بين أضلاع الجناح على المجسم.",
+   "reason": "لا مقاس لها في المصادر العامة؛ الشكل من رسم الشكل 7-3."
+  },
+  {
+   "claim_ar": "البكرة العالقة وخروج القاطع.",
+   "reason": "مثال تعليمي مستنتج من طريقة عمل النظام؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

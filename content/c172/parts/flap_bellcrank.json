@@ -1,0 +1,110 @@
+{
+ "id": "flap_bellcrank",
+ "no": 383,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "مرفق تحويل حركة القلابات",
+ "name_en": "Flap bellcrank",
+ "function_ar": "ذراع زاوي في كل جناح، يستلم حركة اللولب أو الكابلين ويعطيها لقضيب القلاب.",
+ "function_en": "A bellcrank in each wing; it takes the movement of the screw or of the two cables and gives it to the flap rod.",
+ "description_ar": "مرفق تحويل حركة القلابات (Flap bellcrank, ATA 27) ذراع زاوي داخل الجناح أمام القلاب، وفي كل جناح واحد. يدور حول محور ثابت في قوس مربوط بهيكل الجناح، ولكل ذراع من أذرعه عمل. في الجناح الذي فيه المحرك يدفع اللولب إحدى الأذرع فيدور المرفق، وذراع أخرى تحرك قضيب الدفع فينزل القلاب أو يرتفع، ويُربط بالمرفق أيضاً كابلا القلابات. وفي الجناح الآخر لا محرك ولا لولب: الكابلان وحدهما يديران المرفق، ومنه يخرج قضيب مثل الأول. فالمرفقان هما الموضع الذي تنقسم فيه حركة محرك واحد على جناحين. ولأن حركة كل قلاب تمر بمحور واحد، يظهر تآكل هذا المحور فرقاً بين القلابين. مثال من الورشة: لاحظ فني أن أحد القلابين يهتز باليد أكثر من الثاني، والبكرات والسكك سليمة. فتح لوح الوصول أمامه فوجد جلبة محور المرفق متآكلة.",
+ "description_en": "The flap bellcrank (ATA 27) is an angled arm inside the wing ahead of the flap, one in each wing. It turns about a fixed pivot in a bracket fastened to the wing structure, and each of its arms has a job. In the wing that holds the motor the screw pushes one arm and the bellcrank turns, another arm moves the push-pull rod so the flap goes down or comes up, and the two flap cables are also attached to the bellcrank. In the other wing there is no motor and no screw: the two cables alone turn the bellcrank, and from it comes a rod like the first. So the two bellcranks are the place where the movement of one motor is shared between two wings. Because the movement of each flap passes through one pivot, wear of that pivot shows as a difference between the flaps. A shop example: a technician noticed that one flap shook by hand more than the other, while the rollers and tracks were sound. He opened the access panel ahead of it and found the bushing of the bellcrank pivot worn.",
+ "location_ar": "داخل كل جناح، خلف العارضة الخلفية وأمام القلاب قرب منتصفه، ويُوصل إليه من لوح أسفل الجناح.",
+ "location_en": "Inside each wing, behind the rear spar and ahead of the flap near its middle; it is reached through a panel under the wing.",
+ "mesh_nodes": [
+  "flap_bellcrank"
+ ],
+ "camera": {
+  "pos": [
+   -0.69,
+   2.37,
+   1.78
+  ],
+  "target": [
+   -0.55,
+   1.96,
+   1.55
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك القلاب برفق باليد وراقب المرفق: ارتخاء محوره يظهر قبل أن يظهر في القلاب.",
+  "افحص الأذرع حول الثقوب بحثاً عن شقوق، والقوس عند ربطه بالعارضة.",
+  "افحص مسامير القضيب واللولب والكابلين: كلها مؤمّنة، ورؤوسها لا تلمس ما يجاورها عند الدوران.",
+  "قارن المرفقين في الجناحين والقلابات في الموضع نفسه: زاويتاهما متماثلتان.",
+  "شحّم المحور إذا طلب دليل الصيانة ذلك، وامسح الزائد حتى لا يجمع التراب."
+ ],
+ "inspection_en": [
+  "Move the flap gently by hand and watch the bellcrank: play at its pivot shows before it shows at the flap.",
+  "Inspect the arms around their holes for cracks, and the bracket where it is fastened to the spar.",
+  "Inspect the pins of the rod, the screw and the cables: all secured, and their heads touch nothing beside them as the arm turns.",
+  "Compare the bellcranks of the two wings with the flaps at the same position: their angles match.",
+  "Lubricate the pivot if the maintenance manual asks for it, and wipe off the extra so it does not collect dust."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي قارن القلابين من الخلف وهما نازلان: فرق واضح بينهما يوقف الرحلة.",
+  "ميل واضح أثناء حركة القلابات قد يعني أن أحد القلابين لم يتبع: الميل يكون نحو الجناح الذي قلابه أقل نزولاً، ويُقاوم بالجنيح ودفة الاتجاه المعاكسين."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection compare the two flaps from behind while they are extended: a clear difference between them stops the flight.",
+  "A pronounced roll while the flaps move may mean that one flap did not follow: the roll is toward the wing whose flap is less extended, and it is countered with opposite aileron and rudder."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_pushrod",
+  "flap_cable",
+  "flap_jackscrew",
+  "flap_motor",
+  "bellcrank"
+ ],
+ "lessons": [
+  "E047",
+  "E051",
+  "E053",
+  "P025",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل جناح مرفق واحد، يحركه اللولب في جناح المحرك والكابلان في الجناح الآخر.",
+   "reason": "قراءة من رسم الشكل 7-3 لا من نص. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "شكل الأذرع وقوسها وموضع المرفق على طول القلاب.",
+   "reason": "رُسمت حتى تلتقي بقضيب الدفع الموجود على المجسم؛ لا مقاس لها في المصادر العامة. ويظهر المرفق الأيسر في الشكل 7-3 جسماً مستديراً يشبه البكرة وله ذراع، فرُسم أعرض وأقرب إلى الدائرة من الأيمن؛ وقد تكون القطعة في الجهتين بكرة إدارة بأذرع لا لوحاً مسطحاً."
+  },
+  {
+   "claim_ar": "لوح الوصول أسفل الجناح أمام المرفق.",
+   "reason": "ممارسة عامة؛ مكان اللوح يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "جلبة المحور المتآكلة.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}
