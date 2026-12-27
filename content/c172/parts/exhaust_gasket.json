@@ -1,0 +1,116 @@
+{
+ "id": "exhaust_gasket",
+ "no": 341,
+ "section": 1,
+ "group": "AA",
+ "ata": "78",
+ "name_ar": "حشوة شفة العادم",
+ "name_en": "Exhaust flange gasket",
+ "function_ar": "حشوة معدنية بين شفة أنبوب العادم ورأس الأسطوانة، تمنع الغاز الحار من التسرب في حجرة المحرك.",
+ "function_en": "A metal gasket between the exhaust pipe's flange and the cylinder head that stops hot gas from leaking into the engine bay.",
+ "description_ar": "حشوة شفة العادم (Exhaust flange gasket, ATA 78) قطعة معدنية رقيقة فيها فتحة للغاز، مضغوطة بين رأس الأسطوانة وشفة أنبوب العادم الصاعد. مكانها من أقسى الأماكن في المحرك، فالغاز يصل إليها فور خروجه من صمام العادم، والمعدن حولها يتمدد وينكمش مع كل رحلة، والأنبوب المعلق بها يهتز. حين تُشد الشفة تنضغط الحشوة بين السطحين، فتأخذ شكلهما وتسد الطريق. ولهذا لا تُستعمل مرتين: ما انضغط مرة لا ينطبق من جديد. وإذا فشلت بدأ الغاز يخرج من فرجة صغيرة، ويترك على الأنبوب والرأس خطاً رمادياً باهتاً أو سخاماً أسود. وخطره من جهتين: غاز شديد الحرارة يصيب ما حوله من أسلاك وخطوط، وأول أكسيد الكربون الذي قد يجد طريقه إلى المقصورة من ثقوب الجدار الناري غير المحكمة. مثال من الورشة: خط رمادي على رأس أسطوانة أسفل الشفة. مسح الفني الأثر وفك الأنبوب، فوجد الحشوة محترقة عند جهة واحدة لأن الأنبوب رُكّب مائلاً. ركّب حشوة جديدة وضبط وضع الأنبوب قبل الشد.",
+ "description_en": "The exhaust flange gasket (ATA 78) is a thin piece of metal with an opening for the gas, squeezed between the cylinder head and the flange of the exhaust riser. Its place is one of the hardest in the engine: the gas reaches it as soon as it leaves the exhaust valve, the metal round it expands and shrinks on every flight, and the pipe that hangs from it shakes. When the flange is tightened the gasket is squeezed between the two faces, takes their shape and closes the way. That is why it is not used twice: what has been squeezed once does not fit again. When it fails the gas starts to come out through a small gap and leaves a flat gray line or black soot on the pipe and the head. The danger is double: very hot gas on the wires and lines around it, and carbon monoxide that may find its way to the cabin through poorly sealed holes in the firewall. A shop example: a gray streak on a cylinder head below the flange. The technician wipes the mark, takes the pipe off and finds the gasket burnt on one side because the pipe had been fitted at an angle. He fits a new gasket and sets the pipe straight before tightening it.",
+ "location_ar": "عند رأس كل أنبوب عادم صاعد، بين شفته وفتحة العادم أسفل رأس الأسطوانة، جنب حشوة أنبوب السحب.",
+ "location_en": "At the top of each exhaust riser, between its flange and the exhaust port on the underside of the cylinder head, beside the intake pipe gasket.",
+ "mesh_nodes": [
+  "exhaust_gasket"
+ ],
+ "camera": {
+  "pos": [
+   2.02,
+   1.02,
+   0.61
+  ],
+  "target": [
+   1.86,
+   1.26,
+   0.3
+  ]
+ },
+ "explode": [
+  0.1,
+  -0.05,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث حول الشفة عن خط رمادي أو سخام أسود: هذه علامة الحشوة الفاشلة.",
+  "افحص الشفة نفسها والأنبوب قرب اللحام: قد يكون الشق في المعدن لا في الحشوة.",
+  "لا تكتب على أجزاء العادم بقلم رصاص ولا تستعمل عدة مطلية بالزنك، فأثرهما يضعف المعدن حين يسخن.",
+  "إذا فُك الأنبوب فالحشوة القديمة تُرمى، وتُركّب جديدة من النوع نفسه.",
+  "قبل الشد النهائي تأكد أن الأنبوب يجلس بلا شد جانبي، فعدم الاستقامة سبب معتاد للتسرب."
+ ],
+ "inspection_en": [
+  "Look round the flange for a gray line or black soot: this is the mark of a failed gasket.",
+  "Inspect the flange itself and the pipe near the weld: the crack may be in the metal and not in the gasket.",
+  "Do not write on exhaust parts with a lead pencil and do not use zinc-plated tools, because their marks weaken the metal when it is heated.",
+  "If the pipe is taken off, the old gasket is thrown away and a new one of the same type is fitted.",
+  "Before the final tightening make sure that the pipe sits without a sideways pull, because poor alignment is a usual cause of leaks."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذه الحشوة في الفحص الخارجي، فهي أسفل رؤوس الأسطوانات. سخام جديد على غطاء المحرك السفلي أو حول مخرج هواء التبريد يستحق سؤال الفني قبل الطيران.",
+  "صوت عادم أعلى من المعتاد أو رائحة عادم في المقصورة لا يُنتظر عليهما: أغلق التدفئة وافتح الهواء واهبط.",
+  "لا تشغّل المحرك لتتأكد من التسرب بنفسك وغطاؤه مفتوح."
+ ],
+ "pilot_notes_en": [
+  "You do not see this gasket on the walk-around, because it is under the cylinder heads. Fresh soot on the lower cowling or round the cooling air outlet deserves a question to the technician before flight.",
+  "A louder exhaust than usual or a smell of exhaust in the cabin does not wait: shut off the heat, open the air and land.",
+  "Do not run the engine with its cowling open to check the leak yourself."
+ ],
+ "related": [
+  "exhaust_riser",
+  "cylinder_head",
+  "valves",
+  "egt_probe",
+  "intake_gasket",
+  "firewall"
+ ],
+ "lessons": [
+  "E080",
+  "E066",
+  "P027",
+  "E013",
+  "E099"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-22 – 3-24, Figure 3-42"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 3, par. 8-49 – 8-50, p. 8-26 – 8-27"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust System, p. 7-35"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, High Carbon Monoxide (CO) Level, p. 3-21 and 3-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في محرك 172S حشوة معدنية بين شفة كل أنبوب عادم ورأس الأسطوانة.",
+   "reason": "دليل معلومات الطائرة لا يذكر هذه القطعة؛ وصفها من كتاب FAA العام لمحركات الطائرات. يُطابق وجودها وشكلها ومادتها مع كتالوج قطع الصانع، ولم نستطع فتحه من هنا."
+  },
+  {
+   "claim_ar": "الحشوة معدنية وفي وسطها حلقة بارزة.",
+   "reason": "PP ص 3-22 – 3-24 يذكر حشوات العادم وفحصها ولا يصف مادتها؛ الشكل من الرسم وحده ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "ما يفعله الطيار عند رائحة العادم.",
+   "reason": "مختصر من قائمة ارتفاع أول أكسيد الكربون في NAV3-IM (ص 3-21 و3-36)؛ المرجع قائمة الطوارئ في دليل طائرتك."
+  },
+  {
+   "claim_ar": "سخام على غطاء المحرك السفلي أو حول مخرج الهواء علامة يسأل عنها الطيار.",
+   "reason": "استنتاج من أن أثر التسرب سخام أو خط رمادي (PP ص 3-22 – 3-24) وأن الحشوة نفسها لا تُرى والغطاء مركّب؛ لا صفحة تذكره بهذا النص."
+  }
+ ]
+}

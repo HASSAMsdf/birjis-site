@@ -1,0 +1,111 @@
+{
+ "id": "intake_gasket",
+ "no": 340,
+ "section": 1,
+ "group": "AA",
+ "ata": "72",
+ "name_ar": "حشوة أنبوب السحب",
+ "name_en": "Intake pipe gasket",
+ "function_ar": "حشوة رقيقة بين شفة أنبوب السحب ورأس الأسطوانة، تمنع دخول هواء لم يُقَس إلى الأسطوانة.",
+ "function_en": "A thin gasket between the intake pipe's flange and the cylinder head that keeps unmeasured air out of the cylinder.",
+ "description_ar": "حشوة أنبوب السحب (Intake pipe gasket, ATA 72) قطعة رقيقة مسطحة فيها فتحة للهواء وثقوب لمسامير التثبيت. تجلس بين شفة الأنبوب وفتحة السحب في رأس الأسطوانة، ولكل أسطوانة حشوتها. السطحان المعدنيان لا ينطبقان تماماً، فتملأ الحشوة الفراغ الدقيق بينهما حين تُشد الشفة. وأهميتها من ترتيب النظام: الهواء يُقاس مرة واحدة في وحدة التحكم بالوقود والهواء، ثم يتوزع على الأنابيب. فإذا دخل هواء من شق بعد نقطة القياس، لم يُحسب له وقود، وصار خليط تلك الأسطوانة وحدها أفقر. ويشتد الأثر حين يكون الضغط داخل الأنبوب أقل من ضغط الجو، كما في الدوران البطيء، لأن الجو يدفع الهواء إلى الداخل من أي فتحة. وقد تسخن الأسطوانة أو يتقطع احتراقها. مثال من الورشة: محرك يهتز عند الخمول ويهدأ حين تزيد القدرة. فحص الفني شفاه الأنابيب واحدة واحدة، فوجد شفة مرتخية تحتها حشوة مقطوعة عند ثقب التثبيت. نظّف السطحين وركّب حشوة جديدة فانتظم الدوران.",
+ "description_en": "The intake pipe gasket (ATA 72) is a thin flat piece with an opening for the air and holes for the fixing studs. It sits between the pipe's flange and the intake port in the cylinder head, and each cylinder has its own. The two metal faces never match perfectly, so the gasket fills the fine gap between them when the flange is tightened. It matters because of the order of the system: the air is measured once, in the fuel/air control unit, and is then shared out among the pipes. If air enters through a gap after that point, no fuel has been counted for it, and the mixture of that one cylinder becomes leaner. The effect is strongest when the pressure inside the pipe is below that of the atmosphere, as at idle, because the atmosphere pushes air in through any opening. The cylinder may overheat or fire irregularly. A shop example: an engine shakes at idle and settles as power is added. The technician checks the pipe flanges one by one and finds a loose flange with a gasket torn at the stud hole. He cleans both faces, fits a new gasket, and the engine runs evenly.",
+ "location_ar": "عند الطرف العلوي لكل أنبوب سحب، بين شفته وفتحة السحب أسفل رأس الأسطوانة. مجموعها بعدد الأسطوانات، اثنتان في كل جانب من المحرك.",
+ "location_en": "At the upper end of each intake pipe, between its flange and the intake port on the underside of the cylinder head. There are as many as there are cylinders, two on each side of the engine.",
+ "mesh_nodes": [
+  "intake_gasket"
+ ],
+ "camera": {
+  "pos": [
+   2,
+   1.02,
+   0.66
+  ],
+  "target": [
+   1.86,
+   1.26,
+   0.35
+  ]
+ },
+ "explode": [
+  0,
+  -0.05,
+  0.1
+ ],
+ "inspection_ar": [
+  "افحص حافة الحشوة حول الشفة: جزء بارز أو ناقص أو مهترئ يعني أنها تحركت.",
+  "حرّك الأنبوب بيدك والمحرك بارد: شفة تتحرك معناها تثبيت مرتخٍ أو حشوة هبطت.",
+  "ابحث عن آثار صبغة الوقود حول الشفة، فقد تدل على وصلة غير محكمة.",
+  "إذا فككت الأنبوب فركّب حشوة جديدة من النوع الذي يحدده الدليل، ونظّف السطحين من بقايا القديمة.",
+  "إذا سخنت أسطوانة وحدها فأضف وصلات سحبها إلى قائمة الفحص قبل أن تبدل شيئاً."
+ ],
+ "inspection_en": [
+  "Look at the gasket's edge round the flange: a part that sticks out, is missing or is worn means that it has moved.",
+  "Try to move the pipe by hand with the engine cold: a flange that moves means a loose fixing or a gasket that has settled.",
+  "Look for traces of fuel dye round the flange, which may point to a joint that is not tight.",
+  "If you take the pipe off, fit a new gasket of the type the manual calls for, and clean the remains of the old one from both faces.",
+  "If one cylinder runs hot on its own, add its intake joints to the list of checks before you change anything."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذه الحشوة في الفحص الخارجي. ما يصل إليك هو أثرها: دوران خشن عند الخمول يخف مع القدرة.",
+  "في النسخة ذات الشاشات قارن الأسطوانات في صفحة الخليط، وسجّل أي أسطوانة تختلف عن جاراتها. الطائرة الأقدم تعطيك قراءة واحدة للمحرك كله.",
+  "لا تعالج الاهتزاز بإغناء الخليط ثم تنسى الأمر. سجّله للصيانة، فالتسرب يكبر مع الوقت."
+ ],
+ "pilot_notes_en": [
+  "You do not see this gasket on the walk-around. What reaches you is its effect: rough running at idle that eases with power.",
+  "In the version with the displays compare the cylinders on the lean page, and write down any cylinder that differs from its neighbours. The older aircraft gives you one reading for the whole engine.",
+  "Do not cure the roughness with a richer mixture and then forget it. Report it to maintenance, because a leak grows with time."
+ ],
+ "related": [
+  "intake_pipe",
+  "cylinder_head",
+  "fuel_air_control_unit",
+  "fuel_injection_nozzle",
+  "exhaust_gasket"
+ ],
+ "lessons": [
+  "E079",
+  "E077",
+  "E147",
+  "E071",
+  "E066"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-2, Figure 3-4 (intake gasket)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-33 (leak at the cylinder end of an intake pipe) and p. 10-41 (loose intake pipe flanges)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Air Induction System and Fuel Injection System, p. 7-35 – 7-36"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust Gas Temperature, p. 7-33 (all cylinders on the lean page)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في محرك 172S حشوة بين شفة كل أنبوب سحب ورأس الأسطوانة.",
+   "reason": "دليل معلومات الطائرة لا يذكر هذه القطعة؛ وصفها من كتاب FAA العام لمحركات الطائرات. يُطابق وجودها وشكلها ومادتها مع كتالوج قطع الصانع، ولم نستطع فتحه من هنا."
+  },
+  {
+   "claim_ar": "شكل الحشوة وعدد ثقوبها كما في الرسم.",
+   "reason": "مأخوذ من شفة أنبوب السحب المرسومة في المجسّم؛ لا رسم منشور لهذه القطعة عندنا."
+  },
+  {
+   "claim_ar": "الاهتزاز عند الخمول يخف مع زيادة القدرة.",
+   "reason": "PP ص 10-33 يقول إن التسرب يُفقر الخليط حين يقل ضغط السحب عن ضغط الجو؛ وصف الخمول استنتاج منه."
+  },
+  {
+   "claim_ar": "آثار صبغة الوقود حول الشفة قد تدل على وصلة غير محكمة.",
+   "reason": "ممارسة ورشة عامة لم تُربط بمصدر؛ الأنبوب في هذا المحرك يحمل هواء والوقود يُحقن عند الرأس."
+  }
+ ]
+}

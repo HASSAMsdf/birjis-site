@@ -1,0 +1,115 @@
+{
+ "id": "cabin_heat_duct",
+ "no": 346,
+ "section": 1,
+ "group": "AA",
+ "ata": "21",
+ "name_ar": "مجرى تدفئة المقصورة",
+ "name_en": "Cabin heat duct",
+ "function_ar": "خرطوم هواء من غلاف الكاتم إلى صمام التدفئة، ومنه مجرى خلف الجدار الناري يوزع الدفء في المقصورة.",
+ "function_en": "An air hose from the muffler's shroud to the heat valve, then a duct behind the firewall that shares the warmth in the cabin.",
+ "description_ar": "مجرى تدفئة المقصورة (Cabin heat duct, ATA 21) طريق الهواء الدافئ من منبعه إلى الركاب، وهو جزآن. الأول في حجرة المحرك: خرطوم مرن مضلع يخرج من غلاف الكاتم وينتهي عند صمام التدفئة، ويمسك كل طرف منه مشبك. ومرونته مقصودة، لأن الكاتم يهتز مع المحرك والصمام ثابت على الجدار الناري. والثاني خلف الجدار: مجمّع يمتد بعرض المقدمة أمام أقدام الجالسين، وفيه ثقوب تدفئهم. ومنه يخرج مجرى على كل جانب إلى الأرضية لدفء المقاعد الخلفية، ومجريان إلى أسفل الزجاج الأمامي لإزالة الضباب. الهواء هنا يتحرك بضغط الطيران لا بمروحة، فالخرطوم المثقوب أو المنضغط يعني مقصورة باردة حتى مع مقبض مسحوب كله. وهو يمر قرب أنابيب شديدة الحرارة، فيُحفظ بعيداً عنها. مثال من الورشة: زجاج أمامي لا يصفو في صباح رطب. فحص الفني الصمام فوجده سليماً، ثم وجد الخرطوم منزلقاً عن فتحة الغلاف ومشبكه مرتخياً، فالهواء الدافئ كان يضيع في حجرة المحرك.",
+ "description_en": "The cabin heat duct (ATA 21) is the way of the warm air from its source to the people on board, and it has two parts. The first is in the engine bay: a flexible ribbed hose that leaves the muffler's shroud and ends at the cabin heat valve, held at each end by a clamp. It is flexible on purpose, because the muffler shakes with the engine while the valve is fixed to the firewall. The second is behind the firewall: a manifold that runs across the front, ahead of the feet of those in the front seats, with holes that warm them. From it a duct leaves on each side to the floor to warm the rear seats, and two ducts go to the foot of the windshield to clear the mist. The air here moves by the pressure of flight and not by a fan, so a torn or crushed hose means a cold cabin even with the knob pulled all the way. It passes near very hot pipes, so it is kept away from them. A shop example: a windshield that would not clear on a damp morning. The technician found the valve sound, then found the hose slipped off the shroud's opening with its clamp loose, so the warm air was being lost in the engine bay.",
+ "location_ar": "الخرطوم يبدأ من أعلى غلاف الكاتم وينزل نحو الخلف واليمين حتى الصمام على الجدار الناري. والمجمّع خلف الجدار مباشرة بعرض المقدمة، أمام دواسات الدفة.",
+ "location_en": "The hose starts at the top of the muffler's shroud and goes down toward the rear and the right to the valve on the firewall. The manifold is just behind the firewall, across the front, ahead of the rudder pedals.",
+ "mesh_nodes": [
+  "cabin_heat_duct"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.29,
+   1.17
+  ],
+  "target": [
+   1.56,
+   0.99,
+   0.14
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "مرّر يدك على الخرطوم والمحرك بارد: ابحث عن ثقب أو طية أو سلك تقوية بارز.",
+  "افحص المشبكين: خرطوم ينزلق عن فتحته يضيع الهواء كله.",
+  "تأكد أن المسافة كافية بينه وبين أنابيب العادم، وأن لا علامة احتراق على وجهه القريب منها.",
+  "انظر داخل الخرطوم عند فكه: سخام في داخله دليل على تسرب من جدار الكاتم.",
+  "خلف الجدار تأكد أن ثقوب المجمّع غير مسدودة وأن وصلات المجاري في مكانها."
+ ],
+ "inspection_en": [
+  "Run your hand along the hose with the engine cold: look for a hole, a fold or a stiffening wire that sticks out.",
+  "Check both clamps: a hose that slips off its opening loses all the air.",
+  "Make sure that there is enough distance between it and the exhaust pipes, and no burn mark on the side near them.",
+  "Look inside the hose when it is off: soot in it is a sign of a leak from the muffler's wall.",
+  "Behind the firewall make sure that the manifold's holes are not blocked and that the joints of the ducts are in place."
+ ],
+ "pilot_notes_ar": [
+  "الهواء يحتاج حركة الطائرة، فلا تنتظر دفئاً كاملاً وأنت واقف على الأرض.",
+  "إذا أردت دفئاً أكثر فاسحب CABIN HT واترك CABIN AIR للداخل، فالثاني يضيف هواء بارداً إلى المجمّع نفسه.",
+  "تدفئة ضعيفة ظهرت فجأة ليست إزعاجاً فقط: خرطوم خرج من مكانه يصب هواء ساخناً في حجرة المحرك. سجّلها."
+ ],
+ "pilot_notes_en": [
+  "The air needs the aircraft's movement, so do not expect full warmth while you stand on the ground.",
+  "If you want more warmth pull CABIN HT and leave CABIN AIR in, because the second one adds cold air to the same manifold.",
+  "Weak heating that appears suddenly is more than a discomfort: a hose out of its place pours hot air into the engine bay. Record it."
+ ],
+ "related": [
+  "cabin_heat_valve",
+  "heat_shroud",
+  "cabin_heat_outlet",
+  "defroster_outlets",
+  "cabin_heat_air_controls",
+  "firewall"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "E080",
+  "E106"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, p. 7-57 – 7-58, Figure 7-8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-39 – 7-40, Figure 7-8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, item 21-02-S, p. 6-18 (heater and hoses)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, Exhaust Shroud Heaters, p. 16-58, Figures 16-96 – 16-97"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 3, par. 8-49, p. 8-26 (flexible air ducts near the exhaust)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الخرطوم من أعلى الغلاف إلى يمين الجدار الناري وقطره.",
+   "reason": "Figure 7-8 يُظهر الهواء خارجاً من مؤخرة الغلاف ثم ماضياً إلى اليمين ثم إلى الخلف حتى الصمام، بلا مقاسات؛ الانحناء والقطر من اختيار الرسم ويُطابقان مع صورة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "الخرطوم مضلع مرن وفيه سلك تقوية، ويمسكه مشبكان.",
+   "reason": "قائمة المعدات تذكر الخراطيم فقط؛ النوع من ممارسة عامة ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل المجمّع خلف الجدار وثقوبه.",
+   "reason": "الدليل (NAV3-IM ص 7-57) يصفه مجمّعاً فيه ثقوب موزعة ومجارٍ ولا يعطي مقطعه؛ الأنبوب المسطح وعدد ثقوبه ومقاسها من اختيار الرسم. ومجريا الزجاج غير مرسومين هنا."
+  },
+  {
+   "claim_ar": "الهواء يتحرك بضغط الطيران لا بمروحة.",
+   "reason": "Figure 7-8 يكتب عند مدخل الغلاف «RAM AIR» ولا يرسم مروحة، وAF Figure 16-96 مثله؛ أن الدفء يضعف والطائرة واقفة استنتاج من ذلك."
+  }
+ ]
+}

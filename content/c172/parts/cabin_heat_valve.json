@@ -1,0 +1,110 @@
+{
+ "id": "cabin_heat_valve",
+ "no": 345,
+ "section": 1,
+ "group": "AA",
+ "ata": "21",
+ "name_ar": "صمام تدفئة المقصورة",
+ "name_en": "Cabin heat valve",
+ "function_ar": "صمام عند الجدار الناري يفتحه مقبض التدفئة، فيمرر الهواء الدافئ إلى المقصورة أو يمنعه.",
+ "function_en": "A valve at the firewall, opened by the cabin heat knob, that lets warm air into the cabin or keeps it out.",
+ "description_ar": "صمام تدفئة المقصورة (Cabin heat valve, ATA 21) علبة معدنية على الجدار الناري، يصل إليها من الأمام خرطوم الهواء الدافئ ويخرج منها الهواء إلى مجمّع أمام أقدام الجالسين في المقدمة. في داخلها لوح صغير يدور بذراع، وسلك يصل الذراع بمقبض CABIN HT في اللوحة. المقبض للداخل يغلق طريق المقصورة، وسحبه يفتحه، وسحبة قصيرة تعطي دفئاً قليلاً. ويصف كتاب هيكل الطائرة مخرجاً ثانياً لهذا النوع من الصمامات: حين لا تُطلب التدفئة يُطرد الهواء الساخن إلى الخارج، ولا يبقى محبوساً في الخرطوم. وللصمام عمل ثانٍ لا يقل أهمية: هو باب في الجدار الناري. لذلك تطلب قائمة حريق المحرك في الجو إغلاق التدفئة، حتى لا يدخل الدخان من هذا الطريق. مثال من الورشة: اشتكى طيار من دفء لا ينقطع في الصيف. وجد الفني غلاف السلك انزلق من مثبته، فالمقبض يصل إلى آخره واللوح لا يغلق. ثبّته وتأكد بالنظر أن اللوح ينطبق على حافته.",
+ "description_en": "The cabin heat valve (ATA 21) is a metal box on the firewall. The warm-air hose reaches it from the front, and the air leaves it for a manifold ahead of the feet of those in the front seats. Inside it a small plate turns with an arm, and a wire joins the arm to the CABIN HT knob on the panel. With the knob in the way to the cabin is closed, pulling it opens the way, and a short pull gives a little warmth. The airframe handbook describes a second outlet for valves of this kind: when no heat is wanted the hot air is sent overboard and does not stay trapped in the hose. The valve has a second task that matters just as much: it is a door in the firewall. That is why the checklist for an engine fire in flight calls for the cabin heat to be shut off, so that smoke does not come in this way. A shop example: a pilot complained of warmth that never stopped in summer. The technician found that the wire's cover had slipped in its clamp, so the knob reached its end but the plate did not close. He fixed it and made sure by eye that the plate met its edge.",
+ "location_ar": "على الوجه الأمامي للجدار الناري، أسفله وإلى يمين الوسط، في نهاية خرطوم الهواء الدافئ.",
+ "location_en": "On the front face of the firewall, low and to the right of the middle, at the end of the warm-air hose.",
+ "mesh_nodes": [
+  "cabin_heat_valve"
+ ],
+ "camera": {
+  "pos": [
+   1.61,
+   1,
+   0.53
+  ],
+  "target": [
+   1.33,
+   0.9,
+   0.23
+  ]
+ },
+ "explode": [
+  0.05,
+  0,
+  0.12
+ ],
+ "inspection_ar": [
+  "حرّك المقبض من أوله إلى آخره وانظر إلى اللوح: يجب أن يغلق تماماً وأن يفتح تماماً.",
+  "افحص مثبت غلاف السلك والذراع: انزلاق بسيط هنا يترك الصمام نصف مفتوح.",
+  "افحص حواف العلبة على الجدار الناري: أي فرجة طريق للدخان وأول أكسيد الكربون.",
+  "ابحث داخل العلبة عن سخام: وجوده يعيدك إلى جدار الكاتم لا إلى الصمام."
+ ],
+ "inspection_en": [
+  "Move the knob from one end to the other and watch the plate: it must close fully and open fully.",
+  "Inspect the clamp of the wire's cover and the arm: a small slip here leaves the valve half open.",
+  "Inspect the edges of the box on the firewall: any gap is a way in for smoke and carbon monoxide.",
+  "Look for soot inside the box: if it is there it sends you back to the muffler's wall, not to the valve."
+ ],
+ "pilot_notes_ar": [
+  "جرّب المقبض قبل الطيران في الشتاء: حركة سائبة بلا مقاومة قد تعني سلكاً مفصولاً.",
+  "تذكر أن هذا الصمام باب في الجدار الناري. في حريق المحرك أغلق التدفئة والهواء حسب قائمة الطوارئ، واترك الفتحات العلوية.",
+  "لا تطلب الدفء كله مرة واحدة. افتح قليلاً وانتظر، ثم زد."
+ ],
+ "pilot_notes_en": [
+  "Try the knob before a winter flight: a loose movement with no resistance may mean that the wire has come off.",
+  "Remember that this valve is a door in the firewall. In an engine fire shut off the cabin heat and air as the emergency checklist says, and leave the overhead vents.",
+  "Do not ask for all the warmth at once. Open a little, wait, and then open more."
+ ],
+ "related": [
+  "firewall",
+  "cabin_heat_duct",
+  "cabin_heat_air_controls",
+  "heat_shroud",
+  "cabin_heat_outlet",
+  "defroster_outlets"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "E099",
+  "P096",
+  "E080"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, p. 7-57 – 7-58, Figure 7-8 (heater valve)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-39 – 7-40, Figure 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, engine fire in flight, p. 3-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, Exhaust Shroud Heaters, p. 16-58, Figures 16-96 – 16-97"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الصمام: أسفل الجدار الناري إلى اليمين.",
+   "reason": "Figure 7-8 يرسمه أمام المجمّع وإلى اليمين ولا يعطي مقاساً؛ الارتفاع والبعد عن الوسط من اختيار الرسم. يُطابق مع صورة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "مخرج أسفل العلبة يطرد الهواء الساخن إلى الخارج حين تُغلق التدفئة.",
+   "reason": "من AF Figure 16-96 (Heat overboard) لهذا النوع من الأنظمة عموماً؛ دليل 172S لا يذكره، وأن الهواء لا يبقى محبوساً في الخرطوم استنتاج منه. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل العلبة واللوح والذراع والسلك.",
+   "reason": "الدليل يقول إن المقبض موصول ميكانيكياً بالصمام في الشكل فقط؛ التفصيل من اختيار الرسم."
+  },
+  {
+   "claim_ar": "سبب إغلاق التدفئة في قائمة حريق المحرك هو منع الدخان من هذا الطريق.",
+   "reason": "NAV3-IM ص 3-10 يعطي الخطوة ولا يذكر سببها؛ السبب استنتاج من أن الصمام فتحة في الجدار الناري."
+  }
+ ]
+}
