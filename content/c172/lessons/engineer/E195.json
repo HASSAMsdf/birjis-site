@@ -1,0 +1,343 @@
+{
+ "id": "E195",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 231,
+ "title_ar": "داخل منظّم حقن الوقود",
+ "title_en": "Inside the fuel injection servo",
+ "ata": [
+  "73",
+  "73-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يتتبع الوقود داخل الوحدة: المصفاة، صمام الخليط، فتحة القياس، الصمام الكروي.",
+  "أن يشرح قوة الهواء وقوة الوقود على ساق واحدة وأين تقف الكرة.",
+  "أن يفسر لماذا لا يكاد الوقود يتغير حين يرتفع ضغط المضخة.",
+  "أن يعرف ما يُفحص على الخط قبل أن تُرسل الوحدة إلى ورشة مؤهلة."
+ ],
+ "objectives_en": [
+  "Trace the fuel inside the unit: the screen, the mixture valve, the metering jet, the ball valve.",
+  "Explain the air force and the fuel force on one stem and where the ball stops.",
+  "Explain why the fuel hardly changes when the pump pressure rises.",
+  "Know what is inspected on the line before the unit is sent to a qualified shop."
+ ],
+ "summary_ar": "داخل المنظّم تقف كرة أمام ثقب، وتشدها قوتان على ساق واحدة: الهواء يفتح والوقود يغلق، فتقف حيث تتساويان. ولهذا يتبع الوقود الهواء، ولا يكاد يتأثر بضغط المضخة.",
+ "summary_en": "Inside the regulator a ball stands in front of a hole, and two forces act on it through one stem: the air opens and the fuel closes, so it stops where they are equal. That is why the fuel follows the air and is hardly affected by the pump's pressure.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مضخة ثانية، والوقود يكاد لا يتغير",
+   "heading_en": "A second pump, and the fuel hardly changes",
+   "text": "المحرك يعمل ومضخته تدفع الوقود. تشغّل المضخة الإضافية الكهربائية فيرتفع ضغط الوقود الداخل إلى وحدة التحكم. تتوقع أن يفيض الوقود على المحرك، لكن دليل 172S يقول إن الخليط يغتني قليلاً جداً فقط.\n\nمن الذي منع الزيادة؟ جزء صغير داخل الوحدة لا تمسه يد الطيار: كرة أمام ثقب. راجع الدرس E077 لصورة النظام كله، والدرس E193 للفنتوري. هنا ندخل إلى الجزء المستدير على جانب الوحدة، ويسمى المنظّم (Regulator).",
+   "text_en": "The engine is running and its pump is pushing fuel. You switch on the electric auxiliary pump, and the pressure of the fuel entering the control unit rises. You expect the engine to be flooded, but the 172S manual says that the mixture is enriched only very slightly.\n\nWhat held back the extra? A small part inside the unit that the pilot's hand never touches: a ball in front of a hole. See lesson E077 for the picture of the whole system and lesson E193 for the venturi. Here we go into the round section on the side of the unit, called the regulator."
+  },
+  {
+   "type": "steps",
+   "title": "طريق الوقود داخل الوحدة",
+   "title_en": "The way of the fuel inside the unit",
+   "items": [
+    "مصفاة مدخل المنظّم توقف الشوائب قبل الأجزاء الضيقة.",
+    "صمام الخليط، ويحركه مقبض الخليط في القمرة، يكشف الممر أو يضيقه.",
+    "فتحة القياس (Metering jet) ثقب ثابت بقياس دقيق يعبره الوقود.",
+    "الصمام الكروي هو الباب الأخير، وبعده يذهب الوقود إلى صمام توزيع الوقود."
+   ],
+   "items_en": [
+    "The servo inlet screen stops dirt before the narrow parts.",
+    "The mixture valve, moved by the mixture control in the cockpit, uncovers the passage or narrows it.",
+    "The metering jet is a fixed hole of exact size that the fuel goes through.",
+    "The ball valve is the last door; after it the fuel goes to the fuel distribution valve."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "قوة الهواء تفتح",
+   "heading_en": "The air force opens",
+   "text": "على ساق واحدة تقف الكرة وغشاءان. الغشاء الخارجي هو غشاء الهواء (Air diaphragm): قرص مرن على أحد وجهيه ضغط أنابيب الصدم، وعلى الآخر ضغط الخصر.\n\nوالقوة تساوي فرق الضغط مضروباً في المساحة. الفرق صغير، ولذلك صُنع الغشاء واسعاً: كل زيادة في المساحة تزيد القوة. تشد هذه القوة الساق فتبعد الكرة عن مقعدها، فيمر الوقود.",
+   "text_en": "The ball and two diaphragms stand on one stem. The outer one is the air diaphragm: a flexible disc with the pressure of the impact tubes on one face and the pressure of the throat on the other.\n\nThe force equals the pressure difference multiplied by the area. The difference is small, so the diaphragm is made wide: every increase in area increases the force. This force pulls the stem and moves the ball away from its seat, and fuel passes."
+  },
+  {
+   "type": "text",
+   "heading": "قوة الوقود تغلق",
+   "heading_en": "The fuel force closes",
+   "text": "الغشاء الثاني هو غشاء الوقود (Fuel diaphragm). على وجهه الخارجي ضغط الوقود كما دخل، وعلى الوجه الذي يلي الكرة ضغطه بعد أن عبر صمام الخليط وفتحة القياس.\n\nالوقود الذي يعبر ثقباً ضيقاً يفقد شيئاً من ضغطه، وكلما مر وقود أكثر فقد أكثر. إذن الفرق على هذا الغشاء يخبر كم من الوقود يمر الآن. وقوته تدفع الساق نحو الإغلاق، بعكس قوة الهواء.",
+   "text_en": "The second one is the fuel diaphragm. On its outer face is the pressure of the fuel as it came in; on the face next to the ball is its pressure after it has gone through the mixture valve and the metering jet.\n\nFuel that goes through a narrow hole loses some of its pressure, and the more fuel passes, the more it loses. So the difference on this diaphragm tells how much fuel is passing now. Its force pushes the stem toward closing, against the air force."
+  },
+  {
+   "type": "text",
+   "heading": "أين تقف الكرة؟",
+   "heading_en": "Where does the ball stop?",
+   "text": "تقف حيث تتساوى القوتان، لا قبل ذلك ولا بعده. زد الهواء فتبتعد الكرة، فيزيد الوقود، فتكبر قوته حتى تلحق بقوة الهواء. وبالعكس حين تغلق الخانق.\n\nوعد الآن إلى المضخة الثانية. ارتفع الضغط الداخل فمر وقود أكثر لحظة، فكبرت قوة الوقود، فاقتربت الكرة من مقعدها وعاد الوقود إلى قدره. الوحدة لا تحفظ ضغطاً ثابتاً، بل تحفظ الفرق الذي يطلبه الهواء.",
+   "text_en": "It stops where the two forces are equal, neither before nor after. Increase the air and the ball moves away, so more fuel flows, and its force grows until it catches up with the air force. The opposite happens when you close the throttle.\n\nNow go back to the second pump. The incoming pressure rose and more fuel passed for a moment, so the fuel force grew, the ball moved closer to its seat, and the fuel returned to its amount. The unit does not hold a constant pressure; it holds the difference that the air asks for."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "servo_two_forces",
+   "caption": "قوتان على ساق واحدة. الحركة مبطّأة، وبعد الكرة عن مقعدها مكبّر ليظهر",
+   "caption_en": "Two forces on one stem. The motion is slowed down, and the distance of the ball from its seat is enlarged so that you can see it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "داخل الجزء المستدير ثلاث قطع على محور واحد: الصمام الكروي ومقعده، ثم غشاء الوقود، ثم غشاء الهواء.",
+     "text_en": "In the round section there are three parts on one axis: the ball valve and its seat, then the fuel diaphragm, then the air diaphragm."
+    },
+    {
+     "at": 0.22,
+     "show": 0.4,
+     "text": "فتحت الخانق فزاد الهواء: تكبر قوة الهواء وتشد الساق، فتبتعد الكرة عن المقعد ويزيد الوقود.",
+     "text_en": "You opened the throttle and more air flows: the air force becomes larger and pulls the stem, so the ball moves away from the seat and more fuel passes."
+    },
+    {
+     "at": 0.44,
+     "show": 0.66,
+     "text": "كلما زاد الوقود كبرت قوته التي تدفع الساق بالعكس، حتى تساوي قوة الهواء. هنا تقف الكرة.",
+     "text_en": "As the fuel flow increases, so does its force, which pushes the stem the other way, until it equals the air force. There the ball stops."
+    },
+    {
+     "at": 0.7,
+     "show": 1,
+     "text": "ارتفع ضغط المضخة فزاد الوقود لحظة: تكبر قوته، فتقترب الكرة من المقعد، ويعود الوقود إلى قدره.",
+     "text_en": "The pump pressure rose and for a moment more fuel passed: its force grows, the ball moves closer to the seat, and the fuel returns to its amount."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الصمام الكروي والغشاءان على محورهما، ثم صمام الخليط والمصفاة في الجهة الأخرى",
+   "label_en": "Show on the airplane: the ball valve and the two diaphragms on their axis, then the mixture valve and the screen on the other side",
+   "parts": [
+    "servo_ball_valve",
+    "servo_fuel_diaphragm",
+    "servo_air_diaphragm",
+    "servo_mixture_valve",
+    "servo_inlet_screen",
+    "servo_venturi",
+    "servo_impact_tubes",
+    "throttle_plate"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "وأين يدك في هذا؟",
+   "heading_en": "And where is your hand in this?",
+   "text": "يدك تحرك شيئين فقط. الخانق يغيّر الهواء، والوقود يتبعه وحده. ومقبض الخليط يغيّر سعة الممر: إذا ضيّقته صار الوقود الأقل يصنع الفرق نفسه، فتتعادل القوتان على وقود أقل، ويفتقر الخليط. وفي آخر السحب يُغلق الممر ويقف المحرك.\n\nوفي الخمول يكون فرق الهواء ضعيفاً جداً، فلا يكفي ليضبط الكرة بثبات. لذلك يساعده نابض خفيف يبقيها مفتوحة قليلاً، ويتولى صمام الخمول الموصول بالخانق قياس الوقود. وضبطه في الدرس E197.",
+   "text_en": "Your hand moves only two things. The throttle changes the air, and the fuel follows by itself. The mixture control changes the width of the passage: if you narrow it, less fuel is enough to make the same difference, so the two forces are equal at less fuel and the mixture becomes leaner. At the end of the pull the passage is shut and the engine stops.\n\nAt idle the air difference is very weak, not enough to hold the ball steadily. So a light spring helps it and keeps the ball slightly open, and the idle valve, linked to the throttle, meters the fuel. Its adjustment is in lesson E197."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق، ومقبض الخليط، وتدفق الوقود على شريط المؤشرات",
+   "label_en": "Show in the cockpit: the throttle, the mixture control and the fuel flow on the indication strip",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تُفتح في الورشة العادية",
+   "title_en": "Not opened in an ordinary workshop",
+   "text": "الكرة تقف في الخمول على بعد صغير جداً من مقعدها، فذرة غبار بينهما قد تغيّر الخمول. سد كل وصلة مفتوحة فوراً. أما الغشاءان والكرة فلا تُفتح الوحدة لأجلها على الخط، بل تُرسل إلى ورشة مؤهلة تعمل بدليل صانعها. وعملك أنت أن تثبت أولاً أن العطل فيها: افحص المصفاة، ومرشح الهواء، وتسرب مجرى السحب، وحركة الذراعين.",
+   "text_en": "At idle the ball stands a very small distance from its seat, so a speck of dust between them may change the idle. Plug every open fitting at once. As for the diaphragms and the ball, the unit is not opened on the line to reach them; it goes to a qualified shop that works by its maker's manual. Your job is to prove first that the fault is inside it: inspect the screen, the air filter, induction leaks and the movement of the two levers."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: الظن أن الكرة تفتح وتغلق مثل مفتاح. هي تقف في الوسط وتتحرك مسافات صغيرة جداً.\n\nالثاني: الظن أن ضغطاً أعلى من المضخة يعني وقوداً أكثر في المحرك. المنظّم يعوّض الزيادة.\n\nالثالث: القول إن الكرة هي التي توقف المحرك. يوقفه صمام الخليط، ثم يغلق صمام التوزيع الأنابيب.",
+   "text_en": "First: thinking that the ball opens and closes like a switch. It stands in between and moves very small distances.\n\nSecond: thinking that a higher pressure from the pump means more fuel in the engine. The regulator makes up for the increase.\n\nThird: saying that it is the ball that stops the engine. The mixture valve stops it, and then the distribution valve closes the lines."
+  },
+  {
+   "type": "check",
+   "q_ar": "انسدت أنابيب الصدم كلها والمحرك بقدرة عالية. إلى أين تتحرك الكرة، وماذا يحدث للخليط؟",
+   "q_en": "All the impact tubes are blocked while the engine is at high power. Which way does the ball move, and what happens to the mixture?",
+   "a_ar": "يضعف الفرق على غشاء الهواء، فتغلب قوة الوقود وتقترب الكرة من المقعد. يقل الوقود بينما الهواء كما هو، فيفتقر الخليط وتهبط القدرة.",
+   "a_en": "The difference on the air diaphragm weakens, so the fuel force wins and the ball moves closer to the seat. The fuel drops while the air is unchanged, so the mixture becomes lean and power falls."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "على ساق واحدة قوتان: الهواء يفتح والوقود يغلق، والكرة تقف حيث تتساويان. لهذا يتبع الوقود الهواء، ولا يتأثر كثيراً بضغط المضخة. والخانق يغيّر الهواء، ومقبض الخليط يغيّر الممر، والنابض الخفيف يساعد في الخمول. واحمِ الوحدة من الغبار، ولا تفتحها.",
+   "text_en": "There are two forces on one stem: the air opens and the fuel closes, and the ball stops where they are equal. That is why the fuel follows the air and is hardly affected by the pump's pressure. The throttle changes the air, the mixture control changes the passage, and the light spring helps at idle. Protect the unit from dust, and do not open it."
+  }
+ ],
+ "key_terms": [
+  "fuel_air_control_unit",
+  "servo_regulator",
+  "air_diaphragm",
+  "fuel_diaphragm",
+  "metering_jet",
+  "venturi",
+  "impact_tubes",
+  "differential_pressure",
+  "mixture",
+  "throttle",
+  "fuel_distribution_valve",
+  "idle_cutoff"
+ ],
+ "facts_used": [],
+ "parts": [
+  "servo_ball_valve",
+  "servo_fuel_diaphragm",
+  "servo_air_diaphragm",
+  "servo_mixture_valve",
+  "servo_inlet_screen",
+  "servo_venturi",
+  "servo_impact_tubes",
+  "throttle_plate"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "زاد الهواء المار في الوحدة. ما أول ما يحدث على الساق؟",
+   "q_en": "More air is passing through the unit. What happens first on the stem?",
+   "choices_ar": [
+    "تقترب الكرة من المقعد",
+    "يغلق صمام الخليط",
+    "تشد قوة الهواء الكرة بعيداً عن المقعد",
+    "يتوقف النابض الخفيف"
+   ],
+   "choices_en": [
+    "The ball moves closer to the seat",
+    "The mixture valve closes",
+    "The air force pulls the ball away from the seat",
+    "The light spring stops"
+   ],
+   "answer": 2,
+   "explain_ar": "يكبر الفرق على غشاء الهواء فتكبر قوته، وتفتح الصمام أكثر.",
+   "explain_en": "The difference on the air diaphragm grows, so its force grows and opens the valve further."
+  },
+  {
+   "q_ar": "ماذا يقيس الفرق على غشاء الوقود؟",
+   "q_en": "What does the difference on the fuel diaphragm measure?",
+   "choices_ar": [
+    "كم من الوقود يمر الآن",
+    "كم بقي في الخزانات",
+    "حرارة الوقود",
+    "سرعة الهواء في الخصر"
+   ],
+   "choices_en": [
+    "How much fuel is passing now",
+    "How much is left in the tanks",
+    "The temperature of the fuel",
+    "The speed of the air in the throat"
+   ],
+   "answer": 0,
+   "explain_ar": "الوقود يفقد من ضغطه في فتحة القياس بقدر ما يمر، فالفرق قبلها وبعدها يدل على التدفق.",
+   "explain_en": "The fuel loses pressure in the metering jet according to how much passes, so the difference before and after it shows the flow."
+  },
+  {
+   "q_ar": "شغّلت المضخة الإضافية والمحرك يعمل. لماذا لا يزيد الوقود كثيراً؟",
+   "q_en": "You switch on the auxiliary pump with the engine running. Why does the fuel flow hardly increase?",
+   "choices_ar": [
+    "لأن وقود المضخة الإضافية لا يصل إلى الوحدة",
+    "لأن المصفاة تسد الطريق",
+    "لأن الخانق يغلق وحده",
+    "لأن الكرة تقترب من المقعد حتى تتعادل القوتان من جديد"
+   ],
+   "choices_en": [
+    "Because the fuel of the auxiliary pump does not reach the unit",
+    "Because the screen blocks the way",
+    "Because the throttle closes by itself",
+    "Because the ball moves closer to the seat until the two forces are equal again"
+   ],
+   "answer": 3,
+   "explain_ar": "الزيادة تكبّر قوة الوقود، فتضيق الفتحة ويعود التدفق إلى ما يطلبه الهواء.",
+   "explain_en": "The increase makes the fuel force grow, so the opening narrows and the flow returns to what the air asks for."
+  },
+  {
+   "q_ar": "سحبت مقبض الخليط قليلاً والهواء ثابت. لماذا يقل الوقود؟",
+   "q_en": "You pull the mixture control a little while the air is constant. Why does the fuel drop?",
+   "choices_ar": [
+    "لأن قوة الهواء تصير صفراً",
+    "لأن الممر ضاق فصار وقود أقل يصنع الفرق نفسه",
+    "لأن الفنتوري اتسع",
+    "لأن المضخة تتوقف"
+   ],
+   "choices_en": [
+    "Because the air force becomes zero",
+    "Because the passage is narrower, so less fuel makes the same difference",
+    "Because the venturi has widened",
+    "Because the pump stops"
+   ],
+   "answer": 1,
+   "explain_ar": "قوة الهواء لم تتغير، فيلزم الفرق نفسه على غشاء الوقود، ومع ممر أضيق يتحقق بوقود أقل.",
+   "explain_en": "The air force has not changed, so the same difference is needed on the fuel diaphragm; with a narrower passage less fuel produces it."
+  },
+  {
+   "q_ar": "لماذا يوجد نابض خفيف مع غشاء الهواء؟",
+   "q_en": "Why is there a light spring with the air diaphragm?",
+   "choices_ar": [
+    "ليوقف المحرك عند سحب الخليط",
+    "ليزيد القدرة القصوى",
+    "ليبقي الصمام مفتوحاً قليلاً حين يكون فرق الهواء ضعيفاً في الخمول",
+    "ليمنع الغبار من المقعد"
+   ],
+   "choices_en": [
+    "To stop the engine when the mixture is pulled",
+    "To increase maximum power",
+    "To keep the valve slightly open when the air difference is weak at idle",
+    "To keep dust off the seat"
+   ],
+   "answer": 2,
+   "explain_ar": "الفرق عند الخمول أصغر من أن يضبط الوقود وحده بثبات.",
+   "explain_en": "At idle the difference is too small to regulate the fuel steadily by itself."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-21 to 2-22 (airflow section, air metering force, Figures 2-30 to 2-32)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-22 (regulator section, Figures 2-31 and 2-33)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-23 (idle spring, fuel metering section, Figures 2-34 and 2-35)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-36 to 7-37 (the control unit proportions the fuel to the air)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-39 (auxiliary fuel pump with a normal engine pump: only a very minor enrichment)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-29 (blocked air reference tubes)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36) ويسميها servo (ص 7-31)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "المنظّم يعوّض ارتفاع ضغط المضخة، وتضييق ممر الخليط يجعل القوتين تتعادلان على وقود أقل.",
+   "reason": "نتيجة منطقية من شرح PP ص 2-22 و2-23 للقوتين، ويوافقها ما يقوله دليل الطائرة عن المضخة الإضافية (NAV3-IM ص 7-39). يراجعه مدقق."
+  },
+  {
+   "claim_ar": "انسداد أنابيب الصدم يفقر الخليط.",
+   "reason": "استنتاج من عمل الغشاء. دليل الطائرة يذكر هبوط القدرة وضبط الخليط (NAV3-IM ص 3-29) ولا يقول غني أو فقير."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

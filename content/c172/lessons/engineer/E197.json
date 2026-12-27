@@ -1,0 +1,362 @@
+{
+ "id": "E197",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 233,
+ "title_ar": "ضبط سرعة التباطؤ وخليطه",
+ "title_en": "Setting idle speed and idle mixture",
+ "ata": [
+  "73",
+  "71"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميّز ضبط سرعة الخمول من ضبط خليط الخمول وما يحركه كل منهما.",
+  "أن يفسّر ارتفاع الدوران عند سحب الخليط ببطء: صغير أو كبير أو معدوم.",
+  "أن يرتب خطوات الفحص والضبط ويعلل ترتيبها.",
+  "أن يحدد من يحق له الضبط ومن أي وثيقة تؤخذ الأرقام."
+ ],
+ "objectives_en": [
+  "Tell the idle speed adjustment from the idle mixture adjustment, and what each one moves.",
+  "Explain the rise of RPM when the mixture is pulled slowly: small, large or none.",
+  "Put the steps of the check and the adjustment in order and give the reason for the order.",
+  "State who may adjust and from which document the numbers come."
+ ],
+ "summary_ar": "عند الخمول ضبطان: برغي للسرعة ووصلة للخليط. اسحب مقبض الخليط ببطء، فيخبرك ارتفاع الدوران الصغير أو الكبير أو المعدوم أين يقف الخليط. والضبط صيانة بدليلها.",
+ "summary_en": "At idle there are two adjustments: a screw for the speed and a link for the mixture. Pull the mixture control slowly, and a small, large or missing rise of RPM tells you where the mixture stands. The adjustment is maintenance, by its manual.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "محرك يتعثر في الخمول",
+   "heading_en": "An engine that stumbles at idle",
+   "text": "هبطت الطائرة، والطيار يسير بها نحو الموقف. يغلق الخانق فيهتز المحرك ويكاد يقف، فيرفع الدوران قليلاً حتى لا ينطفئ. فتسرع الطائرة، فيضغط الفرامل طوال الطريق. وبعد أسابيع تتسخ شمعات الإشعال وتتآكل الفرامل.\n\nقد يكون السبب ضبطين صغيرين على وحدة التحكم بالوقود والهواء: سرعة التباطؤ وخليطه. ويسمي قاموسنا هذه السرعة «الخمول» (Idle)، وهي أبطأ دوران يعمل عليه المحرك وحده. راجع الدرس E195 لما في داخل الوحدة.",
+   "text_en": "The airplane has landed and the pilot is taxiing to the parking place. He closes the throttle, and the engine shakes and almost stops, so he raises the RPM a little to keep it running. Now the airplane goes faster, so he presses the brakes all the way. After some weeks the spark plugs are fouled and the brakes are worn.\n\nThe cause may be two small adjustments on the fuel/air control unit: the idle speed and the idle mixture. Idle is the slowest RPM at which the engine runs by itself. See lesson E195 for what is inside the unit."
+  },
+  {
+   "type": "text",
+   "heading": "ضبطان لا ضبط واحد",
+   "heading_en": "Two adjustments, not one",
+   "text": "دليل الطيار لطائرة 172S يذكر خمولاً قريباً من {{fact:engine.idle_rpm}}. عند هذا الدوران يكون قرص الخانق شبه مغلق، والهواء المار قليلاً، فلا يكفي فرق الضغط الصغير الذي يصنعه لضبط الوقود بدقة. لذلك يمسك نابض داخل الوحدة فرقاً ثابتاً، ويقيس الوقودَ صمام الخمول (Idle valve): صمام صغير يدور مع عمود الخانق، لأن وصلة (Link) تجمع ذراعيهما.\n\nمن هنا يأتي ضبطان مختلفان:",
+   "text_en": "The pilot's manual of the 172S mentions an idle of about {{fact:engine.idle_rpm}}. At this RPM the throttle plate is almost closed and little air passes, so the small pressure difference it makes is not enough to meter the fuel exactly. A spring inside the unit therefore holds a fixed difference, and the fuel is metered by the idle valve: a small valve that turns with the throttle's shaft, because a link joins their two arms.\n\nFrom this come two different adjustments:"
+  },
+  {
+   "type": "steps",
+   "title": "ماذا يغيّر كل ضبط؟",
+   "title_en": "What does each adjustment change?",
+   "items": [
+    "برغي سرعة الخمول: برغي يقف عنده ذراع الخانق. يحدد كم يبقى القرص مفتوحاً حين تسحب المقبض كله، فيغيّر الدوران.",
+    "ضبط خليط الخمول: عجلة على الوصلة تجعلها أطول أو أقصر. يدور صمام الخمول قليلاً والقرص في مكانه، فيتغير الوقود وحده."
+   ],
+   "items_en": [
+    "The idle speed screw: a screw that the throttle's arm rests against. It sets how far the plate stays open when you pull the knob all the way, so it changes the RPM.",
+    "The idle mixture adjustment: a wheel on the link that makes it longer or shorter. The idle valve turns a little while the plate stays where it is, so only the fuel changes."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "تلّ الدوران",
+   "heading_en": "The hill of RPM",
+   "text": "كيف تعرف أن خليط الخمول صحيح وأنت لا تراه؟ اسأل المحرك نفسه. ثبّت الخانق على الخمول، وغيّر الخليط وحده من غني جداً إلى فقير جداً. يرتفع الدوران حتى قمة، ثم يهبط حتى يقف المحرك. كأنه تلّ.\n\nوسحب مقبض الخليط ببطء يمشي بك على هذا التل نحو الجهة الفقيرة. فإن كنت واقفاً قبل القمة بقليل رأيت ارتفاعاً صغيراً ثم هبوطاً. وإن كنت بعيداً في الجهة الغنية رأيت ارتفاعاً كبيراً. وإن كنت على القمة أو بعدها لم تر إلا هبوطاً. إذن مقدار الارتفاع يخبرك أين كنت واقفاً. هذا هو فحص خليط الخمول (Idle mixture check).",
+   "text_en": "How do you know that the idle mixture is right when you cannot see it? Ask the engine itself. Keep the throttle at idle and change only the mixture, from very rich to very lean. The RPM rises to a top, then falls until the engine stops. It is like a hill.\n\nPulling the mixture control slowly walks you over this hill toward the lean side. If you stood a little before the top, you see a small rise and then a fall. If you stood far on the rich side, you see a large rise. If you stood on the top or past it, you see only a fall. So the size of the rise tells you where you were standing. This is the idle mixture check."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "idle_hill",
+   "caption": "تلّ الدوران في الخمول: مقدار الارتفاع يخبرك أين يقف الخليط. التل وحركة الأذرع مكبّران",
+   "caption_en": "The hill of RPM at idle: the size of the rise tells you where the mixture stands. The hill and the arms' movement are enlarged",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "خليط صحيح: نقطة البداية قبل القمة بقليل. تسحب المقبض ببطء فيرتفع الدوران قليلاً ثم يهبط، فتعيده فوراً.",
+     "text_en": "A right mixture: the start is a little before the top. You pull the control slowly, the RPM rises a little and then falls, and you put it back at once."
+    },
+    {
+     "at": 0.24,
+     "show": 0.44,
+     "text": "خليط غني جداً: صمام الخمول مفتوح أكثر من اللازم. المقبض في مكانه نفسه، لكن البداية بعيدة عن القمة، فترى ارتفاعاً كبيراً.",
+     "text_en": "Too rich: the idle valve is open more than it should be. The knob is in the same place, but the start is far from the top, so you see a large rise."
+    },
+    {
+     "at": 0.47,
+     "show": 0.62,
+     "text": "خليط فقير جداً: البداية بعد القمة. لا ارتفاع، بل يهبط الدوران من أول السحب.",
+     "text_en": "Too lean: the start is past the top. There is no rise; the RPM falls from the first pull."
+    },
+    {
+     "at": 0.67,
+     "show": 0.82,
+     "text": "تدور العجلة فيتغير طول الوصلة. يدور صمام الخمول وحده، والقرص ثابت، فتعود البداية إلى مكانها الصحيح.",
+     "text_en": "The wheel turns and the link's length changes. Only the idle valve turns, the plate stays still, and the start returns to its right place."
+    },
+    {
+     "at": 0.86,
+     "show": 1,
+     "text": "أخيراً برغي السرعة: يدفع ذراع الخانق فينفتح القرص ومعه الصمام، فيرتفع التل كله، أي الدوران.",
+     "text_en": "Last, the speed screw: it pushes the throttle's arm, the plate opens and the valve with it, and the whole hill goes up, that is, the RPM."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا ليس على القمة تماماً؟",
+   "heading_en": "Why not exactly on the top?",
+   "text": "القمة تعطي أعلى دوران، فلماذا يُترك المحرك أغنى منها بقليل؟ لأن من يقف على القمة يسقط بأي نقص صغير. حين يفتح الطيار الخانق يصل الهواء أسرع من الوقود لحظة، فإن كان الخليط على الحد افتقر وتعثر المحرك.\n\nوالغنى الزائد عيب أيضاً: وقود لا يحترق كله، فيترك الاتساخ بالكربون (Carbon fouling) على الشمعات. ويذكر كتاب المحركات أن خليط الخمول الغني جداً أكثر أسباب اتساخ الشمعات. وأثر هذا الضبط يمتد فوق الخمول إلى جزء من قدرات الطواف.",
+   "text_en": "The top gives the highest RPM, so why is the engine left a little richer than that? Because whoever stands on the top falls with any small shortage. When the pilot opens the throttle, the air arrives faster than the fuel for a moment; if the mixture was at the limit, it goes lean and the engine stumbles.\n\nToo rich is a fault as well: fuel that does not burn completely leaves carbon fouling on the plugs. The powerplant handbook says that a very rich idle mixture is the most common cause of fouled plugs. The effect of this adjustment also reaches above idle into part of the cruise powers."
+  },
+  {
+   "type": "steps",
+   "title": "كيف يُجرى الفحص؟",
+   "title_en": "How is the check done?",
+   "items": [
+    "سخّن المحرك حتى تصبح حرارة الزيت ورؤوس الأسطوانات طبيعية. محرك بارد يعطي جواباً خاطئاً.",
+    "أغلق الخانق إلى الخمول، والخليط غني، وانتظر حتى يستقر الدوران.",
+    "اسحب مقبض الخليط ببطء ونعومة نحو قطع الخمول، وعينك على الدوران.",
+    "سجّل كم ارتفع الدوران قبل أن يهبط، ثم أعد المقبض إلى الغني فوراً قبل أن يقف المحرك.",
+    "قارن الارتفاع بما تعطيه وثيقة هذا المحرك."
+   ],
+   "items_en": [
+    "Warm the engine until the oil and cylinder head temperatures are normal. A cold engine gives a wrong answer.",
+    "Close the throttle to idle, with the mixture rich, and wait until the RPM is steady.",
+    "Pull the mixture control slowly and smoothly toward idle cutoff, with your eye on the RPM.",
+    "Note how much the RPM rose before it fell, then put the control back to rich at once, before the engine stops.",
+    "Compare the rise with what this engine's document gives."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الدوران على شريط المؤشرات، والخانق، ومقبض الخليط",
+   "label_en": "Show in the cockpit: the RPM on the indication strip, the throttle and the mixture control",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "throttle",
+    "mixture"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الترتيب: الخليط أولاً",
+   "heading_en": "The order: mixture first",
+   "text": "إن كان الفحص خارج المطلوب عدّل الفني طول الوصلة قليلاً، ثم رفع الدوران لحظة لتنظيف المحرك، وأعاد الفحص. ويكرره أكثر من مرة حتى يثبت الجواب. بعد ذلك فقط يضبط برغي السرعة على الدوران المكتوب في دليل الصيانة (Maintenance manual).\n\nلماذا هذا الترتيب؟ لأن الخليط الصحيح يرفع الدوران وحده. فلو ضبطت السرعة أولاً لأفسدها ضبط الخليط بعدها.",
+   "text_en": "If the check is outside what is required, the technician changes the link's length a little, then raises the RPM for a moment to clear the engine, and checks again. He repeats it more than once until the answer stays the same. Only then does he set the speed screw to the RPM written in the maintenance manual.\n\nWhy this order? Because a correct mixture raises the RPM by itself. If you set the speed first, the mixture adjustment after it would spoil it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: وحدة التحكم ووصلتها، وقرص الخانق، وصمام الخليط، والشمعات التي يصيبها الخليط الخاطئ",
+   "label_en": "Show on the airplane: the control unit and its link, the throttle plate, the mixture valve, and the spark plugs that a wrong mixture harms",
+   "parts": [
+    "fuel_air_control_unit",
+    "throttle_plate",
+    "servo_mixture_valve",
+    "spark_plug"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "من يحق له؟",
+   "title_en": "Who may do it?",
+   "text": "الطيار يلاحظ ويكتب في سجل الأعطال: خشونة في الخمول، أو دوران غير مستقر، أو محرك يتعثر عند فتح الخانق. أما تدوير العجلة أو البرغي فصيانة، يقوم بها من تخوّله اللوائح، بدليل الصيانة الحالي، ويسجلها ويوقّعها. راجع الدرس E004 لما يحق للطيار المالك.\n\nومن يضبط يعمل قرب مروحة تدور. لا يُمد مفتاح إلى الوحدة إلا بالطريقة التي يحددها الدليل.",
+   "text_en": "The pilot notices and writes in the discrepancy log: roughness at idle, an unsteady RPM, or an engine that stumbles when the throttle is opened. Turning the wheel or the screw is maintenance. It is done by someone the regulations authorize, with the current maintenance manual, and it is recorded and signed. See lesson E004 for what a pilot-owner may do.\n\nWhoever adjusts works near a turning propeller. No wrench goes to the unit except in the way the manual gives."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "في الطيران",
+   "title_en": "In flight",
+   "text": "في دليل 172S إجراء لخشونة تظهر في الطيران عند قدرة الخمول بسبب خليط غني جداً: يدوّر الطيار مقبض الخليط ليفقره حتى يتحسن المحرك، ثم يهبط في أقرب مطار للإصلاح. هذا علاج مؤقت، وليس ضبطاً.",
+   "text_en": "The 172S manual has a procedure for roughness that appears in flight at idle power because of a very rich mixture: the pilot rotates the mixture control to lean it until the engine improves, then lands at the nearest airport for repairs. This is a temporary remedy, not an adjustment."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: رفع برغي السرعة لإخفاء خمول خشن. يرتفع الدوران ويبقى الخليط الخاطئ.\n\nالثاني: سحب المقبض بسرعة. يهبط الدوران قبل أن تراه يرتفع، فتحسب الخليط فقيراً.\n\nالثالث: أخذ مقدار الارتفاع من طائرة أخرى. كتاب المحركات نفسه يذكر أرقاماً مختلفة لأنواع مختلفة، والوثيقة هي وثيقة هذا المحرك.\n\nالرابع: ضبط الخليط لعلاج تسرب في مجرى السحب أو شمعة ميتة. إن لم يستجب المحرك للضبط فالعيب في مكان آخر.",
+   "text_en": "First: turning up the speed screw to hide a rough idle. The RPM rises and the wrong mixture stays.\n\nSecond: pulling the control quickly. The RPM falls before you see it rise, and you think that the mixture is lean.\n\nThird: taking the size of the rise from another airplane. The powerplant handbook itself gives different figures for different types, and the document to use is this engine's own.\n\nFourth: adjusting the mixture to cure an induction leak or a dead spark plug. If the engine does not respond to the adjustment, the fault is somewhere else."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "للخمول ضبطان: برغي السرعة يحرك قرص الخانق فيغيّر الدوران، وطول الوصلة يحرك صمام الخمول وحده فيغيّر الخليط. ولمعرفة الخليط اسحب المقبض ببطء: ارتفاع صغير ثم هبوط يعني أنه صحيح، وارتفاع كبير يعني أنه غني جداً، وهبوط بلا ارتفاع يعني أنه فقير جداً. الخليط أولاً ثم السرعة، والأرقام من دليل الصيانة، والعمل لمن يحق له.",
+   "text_en": "Idle has two adjustments: the speed screw moves the plate and changes the RPM, and the link's length moves only the idle valve and changes the mixture. To know the mixture, pull the control slowly: a small rise and then a fall means it is right, a large rise means it is too rich, and a fall without a rise means it is too lean. Mixture first, then speed; the numbers come from the maintenance manual, and the work is for those who are authorized."
+  }
+ ],
+ "key_terms": [
+  "idle_valve_term",
+  "idle_mixture_check",
+  "idle_speed_stop",
+  "idle_cutoff",
+  "carbon_fouling",
+  "fouled_spark_plug",
+  "maintenance_manual"
+ ],
+ "facts_used": [
+  "engine.idle_rpm"
+ ],
+ "parts": [
+  "fuel_air_control_unit",
+  "throttle_plate",
+  "servo_mixture_valve",
+  "spark_plug"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "سحبت مقبض الخليط ببطء من الخمول، فارتفع الدوران كثيراً قبل أن يهبط. ماذا يعني ذلك؟",
+   "q_en": "You pulled the mixture control slowly at idle, and the RPM rose a lot before it fell. What does it mean?",
+   "choices_ar": [
+    "خليط الخمول فقير جداً",
+    "خليط الخمول صحيح",
+    "خليط الخمول غني جداً",
+    "سرعة الخمول عالية"
+   ],
+   "choices_en": [
+    "The idle mixture is too lean",
+    "The idle mixture is right",
+    "The idle mixture is too rich",
+    "The idle speed is high"
+   ],
+   "answer": 2,
+   "explain_ar": "كان المحرك بعيداً في الجهة الغنية من القمة، فمر بطريق طويل صاعد قبل أن يهبط.",
+   "explain_en": "The engine was far on the rich side of the top, so it climbed a long way before it fell."
+  },
+  {
+   "q_ar": "ما الذي يتحرك حين يغيّر الفني طول الوصلة والخانق ثابت؟",
+   "q_en": "What moves when the technician changes the link's length with the throttle still?",
+   "choices_ar": [
+    "صمام الخمول وحده",
+    "قرص الخانق وحده",
+    "القرص والصمام معاً",
+    "مقبض الخليط"
+   ],
+   "choices_en": [
+    "Only the idle valve",
+    "Only the throttle plate",
+    "The plate and the valve together",
+    "The mixture control"
+   ],
+   "answer": 0,
+   "explain_ar": "ذراع الخانق ثابت، فيدور ذراع صمام الخمول ويتغير الوقود دون الهواء.",
+   "explain_en": "The throttle's arm is still, so the idle valve's arm turns, and the fuel changes without the air."
+  },
+  {
+   "q_ar": "لماذا يُضبط الخليط قبل السرعة؟",
+   "q_en": "Why is the mixture set before the speed?",
+   "choices_ar": [
+    "لأن برغي السرعة أصعب",
+    "لأن المحرك يجب أن يبرد بينهما",
+    "لأن السرعة لا تهم",
+    "لأن تصحيح الخليط يغيّر الدوران"
+   ],
+   "choices_en": [
+    "Because the speed screw is harder to turn",
+    "Because the engine must cool between them",
+    "Because the speed does not matter",
+    "Because correcting the mixture changes the RPM"
+   ],
+   "answer": 3,
+   "explain_ar": "الخليط الصحيح يرفع الدوران وحده، فتُضبط السرعة في النهاية مرة واحدة.",
+   "explain_en": "The right mixture raises the RPM by itself, so the speed is set once at the end."
+  },
+  {
+   "q_ar": "هبط الدوران فوراً عند سحب المقبض ببطء، ولم يرتفع أبداً. ما الذي تتوقعه من هذا المحرك؟",
+   "q_en": "The RPM fell at once when the control was pulled slowly and never rose. What do you expect from this engine?",
+   "choices_ar": [
+    "شمعات متسخة بالكربون",
+    "تعثر عند فتح الخانق",
+    "استهلاك وقود أعلى في الخمول",
+    "لا شيء، فهذا هو الضبط الصحيح"
+   ],
+   "choices_en": [
+    "Plugs fouled with carbon",
+    "Stumbling when the throttle is opened",
+    "Higher fuel use at idle",
+    "Nothing, this is the right setting"
+   ],
+   "answer": 1,
+   "explain_ar": "الخليط فقير جداً، فلا احتياط فيه حين يصل الهواء الزائد لحظة فتح الخانق.",
+   "explain_en": "The mixture is too lean, so there is no reserve when the extra air arrives as the throttle opens."
+  },
+  {
+   "q_ar": "خمول خشن في طائرة 172S. ما عمل الطيار الصحيح؟",
+   "q_en": "A rough idle on a 172S. What is the right thing for the pilot to do?",
+   "choices_ar": [
+    "يدوّر برغي السرعة حتى ينعم المحرك",
+    "يغيّر طول الوصلة نصف دورة",
+    "يكتب العطل ويترك الضبط لمن تخوّله اللوائح",
+    "يسير على الأرض بدوران أعلى ويتجاهله"
+   ],
+   "choices_en": [
+    "Turn the speed screw until the engine is smooth",
+    "Change the link's length by half a turn",
+    "Write up the fault and leave the adjustment to someone the regulations authorize",
+    "Taxi at a higher RPM and ignore it"
+   ],
+   "answer": 2,
+   "explain_ar": "الضبط صيانة تُعمل بدليل الصيانة وتُسجَّل وتُوقَّع.",
+   "explain_en": "The adjustment is maintenance, done by the maintenance manual, recorded and signed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-22 to 2-23 (constant-head idle spring, idle valve and its adjustable link, Figure 2-34)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-29 to 2-31 (idle mixture check and adjustment, idle speed, Figure 2-47)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-28 (idle speed and idle mixture checks)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-33 (idle mixture curve, effect above idle)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, pp. 2-14 to 2-18 (who may perform maintenance, records, current manufacturer's maintenance manual)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-31 (idle power engine roughness)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Warm Up, p. 4-23"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة هذه الطائرة لها وصلة بعجلة تضبط خليط الخمول وبرغي يضبط سرعته.",
+   "reason": "الوصف من PP ص 2-30 وFigure 2-47 للنوع العام، ودليل الطيار لا يصف أماكن الضبط. يُؤكَّد من دليل وحدة التحكم ودليل صيانة الطائرة."
+  },
+  {
+   "claim_ar": "اتجاه تدوير العجلة في الحركة: وصلة أطول تفتح صمام الخمول أكثر.",
+   "reason": "توضيح فقط. PP لا يذكر الاتجاه لهذا النوع، ويذكر عكسه لنوع آخر (ص 2-30). الاتجاه من دليل الوحدة."
+  },
+  {
+   "claim_ar": "ضبط خليط الخمول ليس من قائمة الصيانة الوقائية التي يحق للطيار المالك عملها.",
+   "reason": "يُطابَق مع نص 14 CFR Part 43 Appendix A(c) في eCFR."
+  },
+  {
+   "claim_ar": "خمول قريب من engine.idle_rpm.",
+   "reason": "جملة وصفية في دليل الطيار عن التسخين، وليست حد ضبط. الدوران المطلوب من دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

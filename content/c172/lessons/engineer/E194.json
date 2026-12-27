@@ -1,0 +1,318 @@
+{
+ "id": "E194",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 230,
+ "title_ar": "مكربن العوامة في الطرازات الأقدم",
+ "title_en": "The float carburetor on older models",
+ "ata": [
+  "73",
+  "71"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرف أن المكربن ذا العوامة في طرازات أقدم من 172 لا في 172S، وما الذي حل محله فيها.",
+  "أن يشرح كيف تحفظ العوامة والصمام الإبري مستوى الوقود تحت الفوهة.",
+  "أن يميز طرق الوقود الثلاث: فوهة التفريغ، وفوهة الخمول، ومضخة التسريع.",
+  "أن يفسر لماذا يتكون الجليد في خصر المكربن حتى في يوم دافئ رطب."
+ ],
+ "objectives_en": [
+  "Know that the float-type carburetor belongs to older 172 models and not to the 172S, and what replaced it there.",
+  "Explain how the float and the needle valve keep the fuel level below the nozzle.",
+  "Tell apart the three ways of the fuel: the discharge nozzle, the idling jet and the accelerating pump.",
+  "Explain why ice forms in the throat of a carburetor even on a warm, humid day."
+ ],
+ "summary_ar": "المكربن ذو العوامة في الطرازات الأقدم من 172، وليس في 172S: كيف تحفظ العوامة المستوى، ومن أين يخرج الوقود حين يُفتح الخانق وحين يُغلق وحين يُدفع بسرعة، ولماذا يتجمد خصره.",
+ "summary_en": "The float-type carburetor of older 172 models, not of the 172S: how the float keeps the level, where the fuel comes out when the throttle is open, closed or pushed quickly, and why its throat can freeze.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "هذا الدرس ليس عن 172S",
+   "heading_en": "This lesson is not about the 172S",
+   "text": "محرك 172S يُحقن فيه الوقود، ولا مكربن فيه. لكن طرازات أقدم من العائلة نفسها، مثل 172N و172P، فيها مكربن. وقد تصل إحداها إلى ورشتك غداً، أو تتدرب عليها.\n\nذكر الدرس E073 أن المكربن ذا العوامة (Float-type carburetor) يأخذ وقوده بالجاذبية. هنا نفتحه ونسأل سؤالاً واحداً: من أين يخرج الوقود حين يكون الخانق مفتوحاً، وحين يكون مغلقاً، وحين يُفتح فجأة؟ الجواب ثلاث طرق مختلفة.",
+   "text_en": "The 172S engine is fuel-injected and has no carburetor. But older models of the same family, such as the 172N and the 172P, have one. One of them may reach your workshop tomorrow, or you may train on it.\n\nLesson E073 said that the float-type carburetor gets its fuel by gravity. Here we open it and ask one question: where does the fuel come out when the throttle is open, when it is closed, and when it is opened suddenly? The answer is three different ways."
+  },
+  {
+   "type": "text",
+   "heading": "العوامة تحفظ المستوى",
+   "heading_en": "The float keeps the level",
+   "text": "على جانب المكربن خزان صغير اسمه حجرة العوامة (Float chamber). تطفو العوامة على الوقود، وتحرك صماماً إبرياً (Needle valve) على فتحة الدخول. إذا نقص الوقود نزلت العوامة فانفتح الصمام، وإذا وصل إلى مستواه رفعته فأغلقه. والمحرك يعمل يقف الصمام في الوسط، فيدخل بقدر ما يخرج.\n\nوالمستوى مضبوط ليكون تحت فتحة الفوهة بقليل. لو كان أعلى لسال الوقود والمحرك واقف، ولو كان أوطأ بكثير لصعب سحبه.",
+   "text_en": "On the side of the carburetor there is a small tank called the float chamber. The float rides on the fuel and moves a needle valve at the inlet. If the fuel drops, the float goes down and the valve opens; when the fuel reaches its level, the float lifts the valve shut. While the engine runs the valve stands in between, so as much comes in as goes out.\n\nThe level is set to be slightly below the opening of the nozzle. If it were higher, fuel would run out with the engine stopped; if it were much lower, it would be hard to draw up."
+  },
+  {
+   "type": "text",
+   "heading": "الطريق الأول: فوهة التفريغ",
+   "heading_en": "The first way: the discharge nozzle",
+   "text": "ينتهي أنبوب الوقود عند فوهة التفريغ (Discharge nozzle) في خصر الفنتوري، حيث الضغط أقل ما يكون. راجع الدرس E193. وفوق الوقود في الحجرة ضغط الهواء الخارجي، لأن في غطائها فتحة تهوية. فالهواء الخارجي هو الذي يدفع الوقود إلى الفوهة، وليس للفنتوري قوة شفط خاصة به. وفي الطريق فتحة ضيقة تحدد أكبر قدر يمر.\n\nوقبل الفوهة يدخل قليل من الهواء إلى الوقود من نزف الهواء (Air bleed). تصير في الوقود فقاعات، فيخف ويصعد أسهل، ويخرج رذاذاً ناعماً لا قطرات كبيرة. وفائدته أوضح حين يكون السحب ضعيفاً.",
+   "text_en": "The fuel tube ends at the discharge nozzle in the throat of the venturi, where the pressure is lowest. See lesson E193. Above the fuel in the chamber there is outside air pressure, because its cover has a vent. So it is the outside air that pushes the fuel to the nozzle; the venturi has no sucking force of its own. A narrow hole on the way sets the most that can pass.\n\nBefore the nozzle a little air enters the fuel through the air bleed. The fuel fills with bubbles, so it becomes lighter and rises more easily, and it comes out as a fine spray instead of large drops. This helps most when the suction is weak."
+  },
+  {
+   "type": "text",
+   "heading": "الطريق الثاني: فوهة الخمول",
+   "heading_en": "The second way: the idling jet",
+   "text": "أغلق الخانق (Throttle) حتى الخمول. يقل الهواء كثيراً، فلا يبقى عند الخصر سحب يكفي لرفع الوقود، ويتوقف الرذاذ. فلماذا لا ينطفئ المحرك؟\n\nلأن الأسطوانات ما زالت تسحب، وقرص الخانق شبه مغلق، فيصير الضغط فوق القرص، من جهة المحرك، منخفضاً جداً. وعند حافة القرص تماماً ثقب صغير هو فوهة الخمول (Idling jet)، يصعد إليه الوقود من ممر خاص. ولهذا الممر نزف هواء خاص به وبرغي يضبط خليط الخمول.",
+   "text_en": "Close the throttle to idle. The air drops so much that there is not enough suction at the throat to lift the fuel, and the spray stops. So why does the engine not quit?\n\nBecause the cylinders are still drawing and the throttle plate is almost closed, so the pressure above the plate, on the engine side, becomes very low. Right at the edge of the plate there is a small hole, the idling jet, and fuel climbs to it through a passage of its own. This passage has its own air bleed and a screw that adjusts the idle mixture."
+  },
+  {
+   "type": "text",
+   "heading": "الطريق الثالث: مضخة التسريع",
+   "heading_en": "The third way: the accelerating pump",
+   "text": "ادفع الخانق بسرعة. يندفع الهواء في لحظة، أما الوقود في أنبوبه فيتأخر. فيصير الخليط فقيراً لحظة، وقد يتلعثم المحرك.\n\nمضخة التسريع (Accelerating pump) مكبس صغير موصول بالخانق. إذا دفعته بسرعة رش المكبس وقوداً إضافياً في الفنتوري. وإذا دفعته ببطء تسرّب الوقود حول المكبس وعاد إلى الحجرة، لأن الفوهة تلحق وحدها. حرّك الخانق بهدوء إذن، فالمضخة للحظة فقط.",
+   "text_en": "Push the throttle quickly. The air rushes in at once, but the fuel in its tube is late. So the mixture is lean for a moment, and the engine may stumble.\n\nThe accelerating pump is a small piston linked to the throttle. If you push fast, the piston sprays extra fuel into the venturi. If you push slowly, the fuel leaks past the piston back into the chamber, because the nozzle keeps up by itself. So move the throttle smoothly; the pump covers only that moment."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "carb_three_ways",
+   "caption": "مكربن من طراز أقدم، مقطوع بالطول: الخانق يختار طريق الوقود. الشكل للشرح وليس مكربن طائرة بعينها",
+   "caption_en": "A carburetor of an older model, cut lengthwise: the throttle chooses the way of the fuel. The shape explains; it is not the carburetor of one airplane",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.185,
+     "text": "المحرك واقف. يدخل الوقود فترتفع العوامة وتغلق الصمام الإبري، ويقف المستوى تحت الفوهة بقليل.",
+     "text_en": "The engine is stopped. Fuel comes in, the float rises and shuts the needle valve, and the level stops slightly below the nozzle."
+    },
+    {
+     "at": 0.21,
+     "show": 0.41,
+     "text": "افتح الخانق: يسرع الهواء في الخصر فيقل ضغطه، فيدفع ضغط الهواء الخارجي الوقود من الفوهة ومعه فقاعات هواء.",
+     "text_en": "Open the throttle: the air speeds up in the throat and its pressure falls, so outside air pressure pushes fuel out of the nozzle with air bubbles in it."
+    },
+    {
+     "at": 0.45,
+     "show": 0.65,
+     "text": "أغلقه: لا سحب يكفي في الخصر فيتوقف الرذاذ. والضغط المنخفض صار فوق القرص، فيسحب من فوهة الخمول عند حافته.",
+     "text_en": "Close it: the throat draws too little and the spray stops. The low pressure is now above the plate and draws from the idling jet at its edge."
+    },
+    {
+     "at": 0.69,
+     "show": 0.755,
+     "text": "افتحه بسرعة: الهواء يسبق الوقود. ينزل مكبس مضخة التسريع فيرش دفعة إضافية حتى تلحق الفوهة.",
+     "text_en": "Open it quickly: the air gets ahead of the fuel. The piston of the accelerating pump goes down and sprays an extra shot until the nozzle catches up."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثمن الفوهة في الخصر: الجليد",
+   "heading_en": "The price of a nozzle in the throat: ice",
+   "text": "الفوهة في الخصر تعني أن الوقود يتبخر هناك، والتبخر يأخذ حرارة من الهواء. وانخفاض الضغط يبرّد أيضاً. فإذا كان الهواء رطباً تجمّد ماؤه على الفوهة وعلى قرص الخانق، وضاق الممر.\n\nالخطر أكبر تحت {{fact:carb.ice_oat_likely}} مع رطوبة فوق {{fact:carb.ice_rh_likely}}، لكنه ممكن حتى في {{fact:carb.ice_oat_max}} ورطوبة {{fact:carb.ice_rh_low}}. يوم دافئ إذن لا يحميك. ومع مروحة ثابتة الخطوة تكون أول علامة نزول دورات المحرك، ثم يخشن صوته. والعلاج تسخين المكربن (Carburetor heat) كاملاً كما يقول دليل الطائرة. قد يأخذ من القدرة حتى {{fact:carb.heat_loss}}، لأن الهواء الساخن أخف. فإن كان هناك جليد نزلت الدورات ثم عادت ترتفع وهو يذوب.",
+   "text_en": "A nozzle in the throat means that the fuel vaporizes there, and vaporizing takes heat from the air. The drop in pressure cools it too. If the air is humid, its water freezes on the nozzle and on the throttle plate, and the passage narrows.\n\nThe risk is greatest below {{fact:carb.ice_oat_likely}} with a humidity above {{fact:carb.ice_rh_likely}}, but it is possible even at {{fact:carb.ice_oat_max}} and a humidity of {{fact:carb.ice_rh_low}}. So a warm day does not protect you. With a fixed-pitch propeller the first sign is a drop in engine rpm, then rough running. The remedy is full carburetor heat as the airplane's manual says. It may take up to {{fact:carb.heat_loss}} of the power, because hot air is lighter. If there is ice, the rpm drops and then climbs again as it melts."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ما يقابل المكربن في 172S، وهو وحدة التحكم والموزّع والفوهات وباب الهواء البديل",
+   "label_en": "Show on the airplane: what the 172S has instead of a carburetor: the control unit, the divider, the nozzles and the alternate air door",
+   "parts": [
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle",
+    "alternate_air_door"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "وقود يقطر والمحرك واقف",
+   "title_en": "Fuel dripping with the engine stopped",
+   "text": "إذا قطر الوقود من فوهة مكربن والمحرك واقف فالسبب الأرجح أن الصمام الإبري لا يُحكم على مقعده. الوقود يأتي بالجاذبية فلا يتوقف وحده. اقطع الوقود من القمرة كما يقول دليل الطراز، وأبعد كل شرارة، ولا تشغّل المحرك حتى يُصلح المكربن حسب دليل صانعه.",
+   "text_en": "If fuel drips from a carburetor's nozzle with the engine stopped, the most likely cause is a needle valve that does not seal on its seat. The fuel comes by gravity, so it does not stop by itself. Shut off the fuel from the cockpit as the model's manual says, keep every spark away, and do not run the engine until the carburetor is repaired to its maker's manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: البحث عن مقبض تسخين المكربن في 172S. لا مكربن فيها، ولها باب هواء بديل.\n\nالثاني: الظن أن العوامة تضبط قوة المحرك. هي تحفظ المستوى فقط، والذي يحدد الهواء هو الخانق.\n\nالثالث: ضخ الخانق مرات والمحرك واقف. كل دفعة سريعة ترش وقوداً في ممر لا يجري فيه هواء، فيتجمع ويصير خطر حريق عند التشغيل.",
+   "text_en": "First: looking for a carburetor heat knob in the 172S. It has no carburetor; it has an alternate air door.\n\nSecond: thinking that the float sets the engine's power. It only keeps the level; what sets the air is the throttle.\n\nThird: pumping the throttle with the engine stopped. Every quick push sprays fuel into a passage with no air moving through it, where it collects and becomes a fire hazard at the start."
+  },
+  {
+   "type": "check",
+   "q_ar": "لماذا وُضعت فوهة الخمول عند حافة قرص الخانق بالذات، لا في الخصر؟",
+   "q_en": "Why is the idling jet placed right at the edge of the throttle plate and not in the throat?",
+   "a_ar": "لأن القرص شبه المغلق يجعل الضغط المنخفض فوقه، من جهة المحرك. أما الخصر فالهواء فيه بطيء عند الخمول، فلا سحب فيه يكفي.",
+   "a_en": "Because the almost closed plate puts the low pressure above it, on the engine side. In the throat the air is slow at idle, so there is not enough suction there."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في الطرازات الأقدم تحفظ العوامة مستوى الوقود تحت الفوهة بقليل، ويدفعه ضغط الهواء الخارجي إلى الخصر. وفي الخمول يخرج من ثقب عند حافة قرص الخانق، وعند الفتح السريع تضيف المضخة دفعة. ومكان الفوهة يجعل الجليد عدو هذا النوع. أما 172S فحُقن وقودها قرب الأسطوانات، فتخلّصت من هذا الجليد.",
+   "text_en": "In the older models the float keeps the fuel level slightly below the nozzle, and outside air pressure pushes the fuel to the throat. At idle it comes out of a hole at the edge of the throttle plate, and on a quick opening the pump adds a shot. The place of the nozzle makes ice the enemy of this type. In the 172S the fuel is injected near the cylinders, so it is free of this ice."
+  }
+ ],
+ "key_terms": [
+  "float_carburetor",
+  "float_chamber",
+  "float_needle_valve",
+  "discharge_nozzle",
+  "carb_air_bleed",
+  "idling_jet",
+  "accelerating_pump",
+  "venturi",
+  "throttle",
+  "carburetor_icing",
+  "carburetor_heat",
+  "alternate_air"
+ ],
+ "facts_used": [
+  "carb.ice_oat_likely",
+  "carb.ice_rh_likely",
+  "carb.ice_oat_max",
+  "carb.ice_rh_low",
+  "carb.heat_loss"
+ ],
+ "parts": [
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "alternate_air_door"
+ ],
+ "cockpit": [
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "المحرك يعمل بقدرة ثابتة. أين يقف الصمام الإبري في حجرة العوامة؟",
+   "q_en": "The engine is running at steady power. Where does the needle valve of the float chamber stand?",
+   "choices_ar": [
+    "مغلقاً تماماً",
+    "مفتوحاً تماماً",
+    "في موضع وسط يُدخل بقدر ما يخرج",
+    "يفتح ويغلق مع كل شوط"
+   ],
+   "choices_en": [
+    "Fully closed",
+    "Fully open",
+    "In between, letting in as much as goes out",
+    "It opens and closes with every stroke"
+   ],
+   "answer": 2,
+   "explain_ar": "العوامة تستقر حيث يتساوى الداخل والخارج، فيثبت المستوى.",
+   "explain_en": "The float settles where the inflow equals the outflow, so the level stays constant."
+  },
+  {
+   "q_ar": "ما الذي يدفع الوقود من حجرة العوامة إلى فوهة التفريغ؟",
+   "q_en": "What pushes the fuel from the float chamber to the discharge nozzle?",
+   "choices_ar": [
+    "ضغط الهواء الخارجي فوق الوقود، والضغط عند الخصر أقل منه",
+    "مضخة كهربائية داخل المكربن",
+    "وزن العوامة",
+    "حرارة المحرك"
+   ],
+   "choices_en": [
+    "Outside air pressure on the fuel, with a lower pressure at the throat",
+    "An electric pump inside the carburetor",
+    "The weight of the float",
+    "The heat of the engine"
+   ],
+   "answer": 0,
+   "explain_ar": "فتحة التهوية تجعل ضغط الهواء الخارجي فوق الوقود، والخصر أقل ضغطاً، فيتحرك الوقود من الأعلى ضغطاً إلى الأقل.",
+   "explain_en": "The vent puts outside air pressure on the fuel and the throat is at a lower pressure, so the fuel moves from the higher pressure to the lower."
+  },
+  {
+   "q_ar": "أغلقت الخانق إلى الخمول فتوقف رذاذ فوهة التفريغ. من أين يأخذ المحرك وقوده؟",
+   "q_en": "You close the throttle to idle and the spray of the discharge nozzle stops. Where does the engine get its fuel?",
+   "choices_ar": [
+    "من مضخة التسريع",
+    "من فتحة تهوية الحجرة",
+    "من وقود متجمع في الأسطوانات",
+    "من فوهة الخمول عند حافة قرص الخانق"
+   ],
+   "choices_en": [
+    "From the accelerating pump",
+    "From the vent of the chamber",
+    "From fuel collected in the cylinders",
+    "From the idling jet at the edge of the throttle plate"
+   ],
+   "answer": 3,
+   "explain_ar": "فوق القرص شبه المغلق ضغط منخفض جداً، وفوهة الخمول تنفتح هناك.",
+   "explain_en": "Above the almost closed plate the pressure is very low, and the idling jet opens there."
+  },
+  {
+   "q_ar": "في 172P يوم دافئ ورطب تنزل دورات المحرك أثناء النزول بخانق قليل دون أن تلمس شيئاً. ما أول ما تشك فيه؟",
+   "q_en": "In a 172P on a warm, humid day the rpm falls in a descent with little throttle, though you touched nothing. What do you suspect first?",
+   "choices_ar": [
+    "كثرة الوقود في الحجرة",
+    "جليد في المكربن",
+    "عطل في مضخة التسريع",
+    "انسداد الموزّع"
+   ],
+   "choices_en": [
+    "Too much fuel in the chamber",
+    "Ice in the carburetor",
+    "A failed accelerating pump",
+    "A blocked flow divider"
+   ],
+   "answer": 1,
+   "explain_ar": "التبخر وانخفاض الضغط يبرّدان الخصر حتى في يوم دافئ. استعمل تسخين المكربن كما يقول دليل الطائرة. والموزّع ليس في هذا الطراز أصلاً.",
+   "explain_en": "Vaporizing and the drop in pressure cool the throat even on a warm day. Use carburetor heat as the airplane's manual says. This model has no flow divider at all."
+  },
+  {
+   "q_ar": "ما عمل مضخة التسريع؟",
+   "q_en": "What does the accelerating pump do?",
+   "choices_ar": [
+    "ترفع الوقود من الخزان إلى المكربن",
+    "تغلق الوقود لإيقاف المحرك",
+    "تضيف دفعة وقود حين يُفتح الخانق بسرعة",
+    "تزيد الهواء عند الخانق الكامل"
+   ],
+   "choices_en": [
+    "It lifts the fuel from the tank to the carburetor",
+    "It shuts off the fuel to stop the engine",
+    "It adds a shot of fuel when the throttle is opened quickly",
+    "It adds air at full throttle"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء يزيد أسرع من الوقود عند الفتح السريع، فتسد الدفعة هذا النقص لحظة.",
+   "explain_en": "On a quick opening the air increases faster than the fuel, and the shot fills that gap for a moment."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-9 to 2-10 (float-type carburetor, float chamber, main metering system, Figures 2-10 to 2-12)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-11 (air bleed, Figure 2-13)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-12 to 2-13 (idling system, accelerating system, Figures 2-15 and 2-18)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-8 to 2-9 (carburetor icing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, pp. 7-8 to 7-10 (float-type carburetor, Figure 7-10; carburetor icing and carburetor heat, Figure 7-11)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-35 to 7-36 (the 172S is fuel injected; alternate air door)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "172N و172P فيهما مكربن ذو عوامة، والشكل المشروح هو النوع الشائع: فوهة خمول عند حافة القرص، ونزف هواء، ومضخة تسريع بمكبس.",
+   "reason": "الشرح والرسم من PP الفصل 2 وPHAK الفصل 7 للنوع عموماً، لا من وثيقة الطرازين. يُؤكَّد طراز المكربن وما فيه من دليل كل طراز ودليل صانع المكربن."
+  },
+  {
+   "claim_ar": "أرقام احتمال جليد المكربن وأثر التسخين على القدرة.",
+   "reason": "PHAK ص 7-9 و7-10 أرقام عامة، لا أرقام طراز بعينه."
+  },
+  {
+   "claim_ar": "ضخ الخانق والمحرك واقف يجمع الوقود ويصير خطر حريق.",
+   "reason": "نتيجة عمل مضخة التسريع كما تشرحها PP ص 2-13، وتحذير ورشة معروف؛ يُطابق مع قائمة تشغيل الطراز."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
