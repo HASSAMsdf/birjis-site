@@ -4,4 +4,5 @@ import { engine } from "./engine.js"; import { powerplant } from "./powerplant.j
 import { exhaust } from "./exhaust.js"; import { electrics } from "./electrics.js"; import { structure } from "./structure.js"; import { linkage } from "./linkage.js";
 import { skins } from "./skins.js"; import { lamps } from "./lamps.js"; import { hull } from "./hull.js"; import { empennage } from "./empennage.js";
 import { cables } from "./cables.js"; import { wheels } from "./wheels.js"; import { propulsion } from "./propulsion.js";
-export const DETAILS = [wing, fuselage, tail, gear, cabin, panel, controls, engine, powerplant, fuel, valvetrain, oil, servo, ignition, exhaust, electrics, structure, linkage, skins, lamps, hull, empennage, cables, wheels, propulsion];
+import { airflow } from "./airflow.js"; import { spark } from "./spark.js"; import { wiring } from "./wiring.js"; import { seats } from "./seats.js";
+export const DETAILS = [wing, fuselage, tail, gear, cabin, panel, controls, engine, powerplant, fuel, valvetrain, oil, servo, ignition, exhaust, electrics, structure, linkage, skins, lamps, hull, empennage, cables, wheels, propulsion, airflow, spark, wiring, seats];
