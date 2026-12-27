@@ -123,7 +123,7 @@ function piece(all, total) { const V = new Map(), up = [], find = (i) => { while
     const keep = G.filter((g) => dg(g) > total * 0.08 || g.lo.every((x, d) => x - total * 0.1 <= big.hi[d] && big.lo[d] - total * 0.1 <= g.hi[d])); return keep.length < G.length ? keep.flatMap((g) => g.t) : null; }
   G.sort((a, b) => b.t.length - a.t.length || dg(b) - dg(a)); return G[0].t; }
 // what is looked at from one side only is first shown from there: the propeller from the front, what the pilot faces from the seats
-const FRONT = new Set("propeller spinner propeller_tip cooling_air_inlet landing_taxi_lights extinguisher_gauge alternator_tension_arm".split(" "));
+const FRONT = new Set("propeller spinner propeller_tip cooling_air_inlet landing_taxi_lights extinguisher_gauge alternator_tension_arm seats_rails pilot_seat front_passenger_seat headrest".split(" "));
 const LEFT = new Set(["external_power_receptacle"]);   // a panel in the left side of the cowl: from outside
 const SEAT = new Set(("instrument_panel g1000_displays_gi275 pfd_screen mfd_screen audio_panel standby_indicator circuit_breaker_panel circuit_breaker light_switches master_avionics_switches ignition_switch throttle_control mixture_control " +
   "flap_switch_indicator trim_wheel_indicator center_pedestal cabin_heat_air_controls elt_remote_switch pitot_heat_switch fuel_pump_switch parking_brake_handle alternate_static_knob dimmer_knobs hour_meter magnetic_compass fuel_shutoff_knob headset_jacks " +

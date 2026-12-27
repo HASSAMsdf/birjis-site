@@ -2,8 +2,9 @@
 // Written in the aircraft's own axes (metres, +X forward, +Y up, +Z right), on what model.js, cabin.js and panel.js already draw. How wide, how thick and how many is a choice of the picture where the manual's
 // figure 7-4 does not show it: the cards say so in needs_review
 import { forms } from "./forms.js";
+import { upholstery } from "./cabin.js";
 export function seats(K) {
-  const { THREE, V, M, HP, rad, lerp, steps, detail, redraw, find, merge, at, box, pad, cyl, lathe, sweep, solid, outward, ringSoup, SFX, SFY, CT, LEAN, backH, FLOOR, FW, WS1, mx, sectionAt, halfAt, wingPt, add, unit, turn, rr, Y, band, both } = forms(K);
+  const { THREE, V, M, HP, rad, lerp, steps, detail, redraw, find, merge, at, box, cyl, lathe, sweep, solid, outward, ringSoup, SFX, SFY, CT, LEAN, backH, FLOOR, FW, WS1, mx, sectionAt, halfAt, wingPt, add, unit, turn, rr, both } = forms(K);
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], one = (list) => merge(list.flat(9));
   const set = (g, x, y, z, p) => g.applyMatrix4(new THREE.Matrix4().makeBasis(V(...x), V(...y), V(...z)).setPosition(...p));   // from its own axes (right-handed) to the aircraft's
   const BRASS = M.brass || (M.brass = new THREE.MeshStandardMaterial({ color: 0xb08d3c, roughness: 0.38, metalness: 0.8, name: "brass" }));   // near a compass nothing may be of iron: its screws are of brass, and the model had no brass
@@ -16,11 +17,9 @@ export function seats(K) {
     const o = new THREE.BufferGeometry(), pick = (a) => Float32Array.from(keep.flatMap((i) => [...a.slice(i * 9, i * 9 + 9)])); o.setAttribute("position", new THREE.BufferAttribute(pick(P), 3)); o.setAttribute("normal", new THREE.BufferAttribute(pick(N), 3)); return [o, new THREE.PlaneGeometry(0.7, 0.03).rotateX(HP).translate(SFX + 0.05, UNDER, z), at(box(0.7, UNDER - FLOOR, 0.009), SFX + 0.05, (UNDER + FLOOR) / 2, z), at(box(0.7, 0.003, 0.03), SFX + 0.05, FLOOR + 0.0015, z)]; };
   redraw("seats_rails", one([railBar(-SFY), railBar(SFY)])).material = M.metal;
 
-  // ---- the seat's cushion: its cover lies just outside the plain cushion of model.js: a sewn middle panel in four rolls, borders round it and a welt along the upper edge
-  { const c = (g) => at(g, SFX, CT - 0.06, Z0, 0, 0, 0.05), O = (e, h, r = 0.05) => [rr(0, 0, 0.232 - e, 0.227 - e, r, 4), h];
-    const cover = Y([O(0.016, -0.0625, 0.04), O(0, -0.044), O(-0.0015, -0.004), O(0, 0.036), O(0.012, 0.0535, 0.045), O(0.045, 0.0615, 0.03)]), welt = band((a, b, h) => [a, h, b], [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [a * 0.172, b * 0.167, 0.045]), [[0.0025, 0.0505], [0.0062, 0.0535], [0.0025, 0.0575], [-0.001, 0.0545], [0.0025, 0.0505]], 16);
-    const rolls = [0, 1, 2, 3].map((i) => at(pad(0.0865, 0.022, 0.318, 0.0105), -0.121 + i * 0.0865, 0.0575, 0));
-    detail("seat_cushion", "pilot_seat", [[one([c(cover), rolls.map(c)]), M.seat], [c(welt), M.interior]], { system: "cabin", internal: true, explode: [0.05, 0.3, 0], look: [0.75, 0.75, -0.75] }); }
+  // ---- the seat's cushion: the sewn cover, the same as on the other front seat (upholstery in cabin.js), just outside the padding of the mesh "seat_left"
+  { const q = [Math.cos(0.05), Math.sin(0.05)], put = (a, b, h) => [SFX + a * q[0] - h * q[1], CT - 0.06 + a * q[1] + h * q[0], Z0 + b];
+    detail("seat_cushion", "pilot_seat", [[solid(upholstery(K).cushion(put, 0.225, [[-0.146, 0.146]], 0.0015).flat(9), 38), M.seat]], { system: "cabin", internal: true, explode: [0.05, 0.3, 0], look: [0.75, 0.75, -0.75] }); }
 
   // ---- the seat's frame, an open one (figure 7-4): two members under the cushion, posts at the front corners on foot blocks, a long plate along the foot of each side, two cross tubes on short arms that raise the seat,
   // and the hoop inside the seat back. The channels between the two foot plates stand over the rail: model.js has one rail under the middle of the seat, not one under each side
@@ -117,4 +116,22 @@ export function seats(K) {
   { const F = (q) => FW + q * 0.0254, xk = mx(F(42.2)), r = 0.041, y = FLOOR + 0.0125 + r, host = find("fire_extinguisher"), me = host.getObjectByName("extinguisher_cradle"); me.updateWorldMatrix(true, false); const steel = me.geometry.clone().applyMatrix4(me.matrixWorld); me.parent.remove(me); me.geometry.dispose();
     const pads = [-0.125, 0.027].map((k) => sweep([-34, -17, 0, 17, 34].map((a) => [xk + k, y - (r + 0.0007) * Math.cos(rad(a)), (r + 0.0007) * Math.sin(rad(a))]), [0.0046, 0.0007], [1, 0, 0], 4)), lining = lathe([[r + 0.0002, -0.0142], [r + 0.0021, -0.0142], [r + 0.0021, 0.0142], [r + 0.0002, 0.0142], [r + 0.0002, -0.0142]], 22, "x").translate(xk, y, 0);
     detail("extinguisher_bracket", "fire_extinguisher", [[steel, M.metal], [one([pads, lining]), M.rubber]], { system: "cabin", internal: true, explode: [-0.28, 0, 0], look: [0.45, 0.7, -1] }); }
+
+  // ---- the master and the avionics switch, drawn as one red body in linkage.js. In the photograph of the panel (figure 7-2 of the manual with the glass panel, items 1 and 4) both stand in dark frames, and the two halves of the avionics switch are white where those of the
+  // master switch are dark. The photograph has no colour and no text names one: the master's halves keep their red. rocker: a triangle inside the frame's window and in front of the case behind it
+  { const me = find("master_avionics_switches").children.find((o) => o.isMesh), g = me.geometry, P = g.attributes.position, L = [[], [], []], v = [0, 1, 2].map(() => V(0, 0, 0)); me.updateWorldMatrix(true, false); const b = new THREE.Box3(); for (let i = 0; i < P.count; i++) b.expandByPoint(v[0].fromBufferAttribute(P, i).applyMatrix4(me.matrixWorld));
+    const y0 = (b.min.y + b.max.y) / 2, zm = (b.min.z + b.max.z) / 2;
+    for (let i = 0; i < P.count; i += 3) { v.forEach((p, k) => p.fromBufferAttribute(P, i + k).applyMatrix4(me.matrixWorld)); const right = v[0].z > zm, z0 = right ? b.max.z - 0.0165 : b.min.z + 0.0165, rocker = v.every((p) => Math.abs(p.y - y0) < 0.0187 && Math.abs(p.z - z0) < 0.0103) && Math.min(...v.map((p) => p.x)) < b.min.x + 0.0103; L[rocker ? (right ? 2 : 0) : 1].push(i); }
+    const pick = (l, a) => new THREE.Float32BufferAttribute(l.flatMap((i) => [...a.array.slice(i * 3, i * 3 + 9)]), 3), geo = (l) => { const o = new THREE.BufferGeometry(); o.setAttribute("position", pick(l, P)); o.setAttribute("normal", pick(l, g.attributes.normal)); return o; };
+    // a plate that closes each frame behind, inside the panel: without it one sees through the frame from behind, and past the rocker from below
+    const inv = me.matrixWorld.clone().invert(), backs = [b.min.z + 0.0165, b.max.z - 0.0165].map((z) => solid(outward(ringSoup([0.0086, 0.0108].map((d) => rr(z, y0, 0.01645, 0.02475, 0.0045, 4).map(([p, q]) => [b.min.x + d, q, p])))), 30).applyMatrix4(inv));
+    me.geometry = geo(L[0]); [[one([geo(L[1]), backs]), M.dark], [geo(L[2]), M.pale]].forEach(([q, m]) => { const o = new THREE.Mesh(q, m); o.name = me.name; o.castShadow = me.castShadow; o.userData = { ...me.userData }; me.parent.add(o); }); g.dispose(); }
+
+  // ---- the backlight of the primary display (wiring.js makes its four meshes), laid in steps so that each layer shows: the tray, a flange with its four screws round a low rim, lies behind; in it the clear plate that carries the light, short of one corner, and under the plate's lower edge
+  // the strip with the row of lamps; in front the film that spreads the light, cut further back at the same corner and above the lamps. No page shows the inside of this display: the order is that of the part's card. d: from the front edge of the rim forward, u to the right, v up, from the middle
+  { const meshes = find("display_backlight").children.filter((o) => o.isMesh), b = new THREE.Box3().setFromObject(meshes[0]), c = b.getCenter(V(0, 0, 0)), x0 = b.min.x, w = (b.max.z - b.min.z) / 2, h = (b.max.y - b.min.y) / 2, a = w - 0.0078, e = h - 0.0078;
+    const slabOf = (O, d0, d1) => solid(outward(ringSoup([d0, d1].map((d) => O.map(([u, q]) => [x0 + d, c.y + q, c.z + u])))), 30), bx = (u0, u1, v0, v1, d0, d1) => at(box(d1 - d0, v1 - v0, u1 - u0), x0 + (d0 + d1) / 2, c.y + (v0 + v1) / 2, c.z + (u0 + u1) / 2), cut = (v0, p, q) => [[-a, v0], [a, v0], [a, q * e], [p * a, e], [-a, e]];
+    const tray = [slabOf(rr(0, 0, w, h, 0.006, 4), 0.0074, 0.0081), ...both((s) => [bx(s * (w - 0.0062) - 0.0006, s * (w - 0.0062) + 0.0006, 0.0062 - h, h - 0.0062, 0, 0.0075), bx(0.0062 - w, w - 0.0062, s * (h - 0.0062) - 0.0006, s * (h - 0.0062) + 0.0006, 0, 0.0075)]), ...both((s) => both((k) => turn([[0.0021, 0], [0.0021, 0.0012], [0.0008, 0.0016], [0, 0.0016]], [x0 + 0.0074, c.y + k * (h - 0.0031), c.z + s * (w - 0.0031)], [-1, 0, 0], 8)))];
+    const lamps = steps(-0.92, 0.92, 11).map((k) => bx(k * a - 0.0036, k * a + 0.0036, 0.0022 - e, 0.0064 - e, 0.0036, 0.0062)), geos = [one(tray), one([slabOf(cut(0.0105 - e, 0.62, 0.42), 0.0031, 0.0066), lamps]), slabOf(cut(0.0165 - e, 0.2, -0.12), 0.0012, 0.0024), one([bx(-a, a, -e, 0.0092 - e, 0.0062, 0.0072), bx(-0.7 * a, -0.5 * a, 0.012 - e, 0.019 - e, 0.0081, 0.012)])];
+    meshes.forEach((me, i) => { me.updateWorldMatrix(true, false); me.geometry.dispose(); me.geometry = geos[i].applyMatrix4(me.matrixWorld.clone().invert()); }); }
 }

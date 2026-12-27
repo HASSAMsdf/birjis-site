@@ -183,4 +183,13 @@ export function fuel(K) {
   { const one = (s) => { const p = add(P, [0, 0.0195, 0.0112 * s]), d = [0, s, 0], q = (k) => add(p, [0, s * k, 0]);   // s 1: opens up (outlet), -1: opens down (inlet)
       return [merge([turn([[0.0052, -0.0055], [0.0092, -0.0055], [0.0092, -0.0015], [0.0078, -0.0015], [0.0078, -0.0025], [0.0052, -0.0025], [0.0052, -0.0055]], p, d, 12), turn([[0, -0.0015], [0.0014, -0.0015], [0.0014, 0.0068], [0.0036, 0.0068], [0.0036, 0.008], [0, 0.008]], p, d, 8), spring(p, (t) => lerp(0.0048, 0.0028, t), s * -0.0008, s * 0.0064, 3, 0.00055)]), turn([[0, -0.0025], [0.0068, -0.0025], [0.0068, -0.0012], [0, -0.0012]], p, d, 14)]; }, v = [one(1), one(-1)];
     detail("engine_pump_valves", "engine_fuel_pump", [[merge(v.map((m) => m[0])), M.metal], [merge(v.map((m) => m[1])), M.dark]], { system: "fuel", internal: true, explode: [0, 0.14, -0.1], look: [-0.7, 0.45, -1] }); }
+
+  // ===== the filler caps, one on each wing, at the place model.js gave them (h: up from the middle of the old disc, as in skins.js, which draws the neck, the gasket and the vent's valve under the cap). The manuals say only that both caps are vented;
+  // what such a cap looks like: figure 1-32 of the FAA general handbook, a round plate with a thick rim, a grip across its top that the fingers go under, a narrower plug below. The grip's hinge, the vent's mouth and the two ears that lock the plug are choices of the picture
+  { const cap = (s) => { const [x, y, z] = wingPt(0.88 * s, 0.25, 1, 0.004), T = (prof, n = 22, c = 40) => turn(prof, [x, y, z], [0, 1, 0], n, c), bx = (l, h, w, a, u, b, r = 0) => at(box(l, h, w), x + a, y + u, z + b, r, 0, 0);
+      const G = 0.0235, cut = [[-0.0095, 0.0036], [-0.0095, 0.0082], [0.0085, 0.0138], [0.0112, 0.0134], [0.0112, 0.0036]], cheek = (e) => solid(outward(ringSoup([G * e, (G - 0.0024) * e].map((a) => cut.map(([b, u]) => [x + a, y + u, z + b])))), 30);
+      const flap = solid(outward(ringSoup([-G, G].map((a) => [[-0.0095, 0.0082], [0.0085, 0.0138], [0.0112, 0.0134], [0.0112, 0.0112], [0.0088, 0.0116], [-0.0095, 0.0062]].map(([b, u]) => [x + a, y + u, z + b])))), 30);
+      return [T([[0, LOW], [0.039, LOW], [0.04, -0.007], [0.04, 0.0002], [0.0335, 0.0018], [0.032, 0.0032], [0, 0.0062]]), T([[0.0205, LOW], [0.0205, -0.0165], [0.0178, -0.0165], [0.0178, LOW]], 12), ...[1, -1].map((e) => bx(0.011, 0.0022, 0.009, 0, -0.0152, 0.0238 * e)),
+        cheek(1), cheek(-1), flap, ...[-1, 0, 1].map((k) => at(cyl(0.0026, 0.0026, k ? 0.0125 : 0.0165, 7), x + k * 0.0152, y + 0.0066, z - 0.0106, 0, 0, HP)), turn([[0.0014, 0.0046], [0.0014, 0.0072], [0.0034, 0.0066], [0.0036, 0.004]], [x, y, z + 0.0232], [0, 1, 0], 12)]; }, LOW = -0.008;
+    redraw("fuel_filler_cap", merge([...cap(1), ...cap(-1)])); }
 }

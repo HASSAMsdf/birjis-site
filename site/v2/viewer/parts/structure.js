@@ -4,7 +4,7 @@
 // thick a sheet is, and the form of a fitting are choices of the picture, not of the aircraft (the cards say so in needs_review).
 import { forms } from "./forms.js";
 export function structure(K) {
-  const { THREE, V, M, sys, detail, redraw, merge, solid, outward, sweep, box, at, lerp, tab, wingPt, wingAt, sectionAt, halfAt, mx, nacaT, ZT, ST, SB, HTY, HLE, HTIP, HTS, HTE, EH, hingeX, finLE, rudTE, vSt, htSt, bolt, rad } = forms(K);
+  const { THREE, V, M, sys, detail, redraw, merge, solid, outward, sweep, box, at, lerp, tab, wingPt, wingAt, sectionAt, halfAt, mx, nacaT, ZT, ST, SB, HTY, HLE, HTIP, HTS, HTE, EH, hingeX, finLE, rudTE, vSt, htSt, bolt, rad, rr } = forms(K);
   const SHEET = sys("structure"), one = (f) => merge([f(1), f(-1)].flat(9)), X0 = mx(0);
 
   // ---- sheet metal
@@ -30,7 +30,23 @@ export function structure(K) {
   const beam = (x, z, [a, b, p, q], f = 0.005) => [[a, 1, 0], [b, 1, 0], [b, 1, f], [q, 1, f], [q, -1, f], [b, -1, f], [b, -1, 0], [a, -1, 0], ...(p > a ? [[a, -1, f], [p, -1, f], [p, 1, f], [a, 1, f]] : [])].map(([d, s, k]) => [x + d, skinY(x + d, s, z) - k * s]);
   const wingSpar = (u, S, L = [[0.6, ZT, 5.2]]) => one((s) => L.map((Z) => prism(Z.map((z) => [beam(wingPt(z, u, 0)[0], z, S), z]), (a, b, z) => [a, b, z * s])));
   redraw("front_spar", wingSpar(0.24, FRONT, [[1.62, ZT, 5.2], [0.6, 1.24]]));   // the bay between is taken apart in skins.js (spar_web, spar_cap); the long length first, detail.js reads the spar's line off it
-  redraw("rear_spar", wingSpar(0.66, REAR));
+  // the rear one is a sheet formed to a channel: two flanges and a web with flanged holes, which make it lighter without making it weak (AF, chapter 1), a larger opening where the arm of the aileron's bellcrank reaches through it (cables.js), a doubler on
+  // the web at the root, the plate and lug there that take the bolt to the body, a hair inside those of wing_attach_fitting below, and behind the web the angles that carry what stands behind the spar for the flap and the aileron. Where the ribs, cables and
+  // brackets touch the web there is no hole; how many holes and angles there are is a choice of the picture. The upper flange comes first: detail.js reads the spar's line off the first piece
+  { const [a, b, , q] = REAR, Q = a + 0.0002, X = (z) => wingPt(z, 0.66, 0)[0], y = (z, k) => skinY(X(z) + a, k, z) - 0.004 * k, mid = (z) => (y(z, 1) + y(z, -1)) / 2, half = (z) => (y(z, 1) - y(z, -1)) / 2;
+    const HOLES = [1.01, 1.76, 2.25, 2.69, 3.2, 4.37].map((z) => [z, round(z, mid(z), half(z) * 0.52, 8, 22.5, 382.5)]), OPEN = [3.7865, rr(3.7865, mid(3.7865) - 0.004, 0.0385, 0.0365, 0.016, 3)], grow = ([z, p], k) => { const m = p.reduce((t, c) => t + c[1] / p.length, 0); return p.map(([u, v]) => [z + (u - z) * k, m + (v - m) * k]); };
+    const side = (s) => { const T = [], put = (d) => ([z, h]) => [X(z) + d, h, z * s], add = (P, ahead) => T.push(...(ahead === s > 0 ? [...P].reverse() : P).flat());
+      const flange = (k) => prism([0.6, ZT, 5.2].map((z) => [[[a, 0], [b, 0], [b, 1], [a, 1]].map(([d, i]) => [X(z) + d, skinY(X(z) + d, k, z) - 0.005 * k * i]), z]), (c, h, z) => [c, h, z * s]);
+      for (const [z0, z1] of [[0.6, ZT], [ZT, 5.2]]) { const O = [[z0, y(z0, -1)], [z1, y(z1, -1)], [z1, y(z1, 1)], [z0, y(z0, 1)]], H = [...HOLES, OPEN].filter(([z]) => z > z0 && z < z1); for (const [d, k, ahead] of [[Q, 1, false], [q, 1.07, true]]) for (const f of faces(O, H.map((h) => grow(h, k)))) add(f.map(put(d)), ahead); }
+      // the edge of a hole, bent forward: seen from inside the hole and from outside
+      for (const h of [...HOLES, OPEN]) { const A = grow(h, 1), B = grow(h, 1.07), E = grow(h, 0.96); for (let i = 0; i < A.length; i++) { const j = (i + 1) % A.length, w = (R, d, ahead) => { const p = [put(d)(R[i]), put(d)(R[j]), put(q + 0.008)(E[j]), put(q + 0.008)(E[i])]; add([p[0], p[1], p[2]], ahead); add([p[0], p[2], p[3]], ahead); }; w(A, Q, false); w(B, q, true); } }
+      const h0 = half(0.7) * 0.86, pad = plate([[0.602, -h0], [0.84, -h0], [0.93, -h0 * 0.25], [0.93, h0 * 0.25], [0.84, h0], [0.602, h0]], (z, h, c) => [X(z) + a + c, mid(z) + h, z * s], -0.0025, 0.0005);
+      const clip = (z) => { const m = half(z) * 0.62, x = X(z) + a, P = (d, h, t) => [x + d, mid(z) + h, (z + t) * s]; return [plate([[-0.016, -m], [0.016, -m], [0.016, m], [-0.016, m]], (t, h, d) => P(d, h, t), -0.002, 0.0003), plate([[-0.001, -m], [-0.001, m], [-0.045, m * 0.45], [-0.045, -m * 0.45]], P, -0.0012, 0.0012)]; };
+      // the plate and the lug with the hole for the bolt that joins it to the body
+      const [x0, y0] = B, L = [...round(0.553, 0, 0.0232, 3, 110, 250), [0.606, -0.023], [0.646, -0.0352], [0.749, -0.0352], [0.749, 0.0352], [0.646, 0.0352], [0.606, 0.023]], R = round(0.553, 0, 0.0076, 6), PL = [], lug = (d) => ([z, h]) => [x0 + q + d, y0 + Math.max(0, z - 0.6) * RISE + h, z * s], near = lug(0.0006), far = lug(0.0092), wall = (P, out) => P.forEach((p, i) => { const r = P[(i + 1) % P.length], w = [near(p), near(r), far(r), far(p)]; PL.push(...(out === s > 0 ? [w[2], w[1], w[0], w[3], w[2], w[0]] : [w[0], w[1], w[2], w[0], w[2], w[3]]).flat()); });
+      for (const f of faces(L, [R])) { PL.push(...(s > 0 ? f : [...f].reverse()).map(near).flat(), ...(s > 0 ? [...f].reverse() : f).map(far).flat()); } wall(area(L) > 0 ? L : L.reverse(), true); wall(R, false);
+      return [flange(1), flange(-1), solid(T, 50), pad, solid(PL, 50), ...[0.785, 2.36, 2.875, 3.925, 4.93].flatMap(clip)]; };
+    redraw("rear_spar", one(side)); }
 
   // over the cabin: the two beams that carry the wings through the body, on the same two lines, in the middle piece of the wing between its two skins, above the headliner; upright stiffeners on the web, a thick pad at each end for the joint
   const END = 0.5, PAD = 0.0105, across = ([x], S) => { const q = S[3], y0 = skinY(x + q, -1) + 0.005, y1 = skinY(x + q, 1) - 0.005, mid = (y0 + y1) / 2, w = Math.min(0.03, S[1] - q);
