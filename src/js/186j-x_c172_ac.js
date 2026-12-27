@@ -219,6 +219,13 @@ function c7BuildAircraft(opt){
     const L=rows.filter(r=>{ if(!r.m.visible||(r.m.layers.mask&2)) return false; r.near=near(r.q); r.at.copy(r.c).applyMatrix4(r.m.matrixWorld); return true; }); C7M.chooseSmall(L,cam,k,sv);
     L.forEach(r=>{ if(r.on) r.m.layers.enable(0); else r.m.layers.disable(0); });
     decal.forEach(m=>{ if(m.layers.mask&2) return; if(s.layer==="int") m.layers.disable(0); else m.layers.enable(0); }); };   /* the painted stripes and seam lines: an X-ray that looks through the skin does not draw them */
+  /* the inside meshes that stand clear of the meshes of some parts, in the aircraft as it is put together (186p c7xAround does not draw them) */
+  let boxes=null;
+  B.c7Far=ids=>{ if(!boxes){ boxes=new Map(); B.root.updateMatrixWorld(true); Object.keys(B.byId).forEach(k=>B.byId[k].forEach(m=>{ if(boxes.has(m)) return; const g=m.geometry; if(!g.boundingBox) g.computeBoundingBox();
+        const e=m.matrixWorld.elements, b=g.boundingBox.clone(), p=m.parent===B.root?m.userData.P||[0,0,0]:[e[12],e[13],e[14]]; boxes.set(m,b.translate(new T.Vector3(p[0],p[1],p[2]))); })); }
+    const own=[]; ids.forEach(id=>(B.byId[id]||[]).forEach(m=>own.push(boxes.get(m)))); const far=new Set();
+    const wide=own.map(b=>b.clone().expandByScalar(Math.max(0.3,0.5*b.getSize(new T.Vector3()).length())));
+    boxes.forEach((b,m)=>{ if(m.userData.layer==="int"&&!wide.some(w=>w.intersectsBox(b))) far.add(m); }); return far; };
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
   return B;
@@ -524,6 +531,7 @@ function c7ShowParts(ids,mode){
   const md=String(mode||"");
   const go=()=>{
     if(S.tab!=="parts") setTab("parts");
+    S.c7With=want.length>1?want:null;   /* the other parts of the link stay solid beside the first (186p c7xAround) */
     select(want[0]);
     if(md==="xray"||md==="system"||md==="cutaway"){ S.xray=true; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }
     if(md==="explode"&&S.exT<0.5){ const b=document.getElementById("bExplode"); if(b) b.click(); }

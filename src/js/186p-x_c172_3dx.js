@@ -109,6 +109,19 @@ function c7xLab(on){
     if(GLOK&&GL.dbg()===B){ GL.sync(); GL.reset(); GL.kick(); } }
   c7xUI();
 }
+/* an inside part stands behind other parts from nearly every side (the oil pump behind the crankcase, the units behind the baggage wall):
+   while one is chosen in the X-ray view, or a tour's step lights one, everything else fades round it. The chosen part, the parts inside it and
+   the other parts of the same lesson link (S.c7With, 186j) stay solid; the faded inside parts still take a tap. Not in the cutaway or the lab */
+const C7X_VEIL=0.1;
+function c7xAround(s,step){
+  if(C7X.cut||C7X.lab||s.isolate||s.layer!=="int") return;
+  const w=S.c7With&&S.sel===S.c7With[0]?S.c7With:null, ids=step||(S.sel?(w||[S.sel]):[]);
+  if(!ids.some(id=>PARTS[id]&&PARTS[id].int)) return;
+  if(!C7X.veil){ C7X.veil={}; Object.keys(PARTS).forEach(id=>{ if(PARTS[id].only==="c172"&&PARTS[id].int) C7X.veil[id]=C7X_VEIL; }); }
+  const B=GLOK&&GL.dbg(), on=ids.reduce((a,id)=>a.concat(partGrp(id)||[id]),[]), k=on.join();
+  s.isolate=new Set(on); s.ghost=C7X.veil; s.around=true;
+  if(B&&B.c7Far){ if(!B.c7FarK||B.c7FarK[0]!==k) B.c7FarK=[k,B.c7Far(on)]; s.far=B.c7FarK[1]; }   /* the inside parts well away from it are not drawn at all: less to draw, less in the way */
+}
 /* the page state the viewer draws (179 glState): in the lab the engine's internal parts show without X-ray, the rest of the aircraft
    fades out (the frame step then hides it), the casing is see-through; in the cutaway every internal part shows; in a tour the step's
    parts are lit (c7xTourGo works out the rest) */
@@ -121,6 +134,7 @@ function c7xLab(on){
       if(T.ghost&&L) s.ghost=T.ghost;
       else if(T.iso){ s.intOn=true; s.isolate=T.iso; s.ghost={}; }
       else if(T.int) s.layer="int"; }
+    c7xAround(s,T&&!T.ghost&&!T.iso&&T.int?T.ids:null);
     return s; };
 })();
 /* E2 the cutaway, as the /c172/ viewer cuts: the shell materials (the paint, both stripes and the glass) clipped by one upright plane
@@ -350,6 +364,6 @@ document.addEventListener("input",e=>{
   c7xObs(document.getElementById("view"));
   const r=document.getElementById("bReset"); if(r) r.addEventListener("click",()=>{ try{ c7xOff(); }catch(e){ console.error(e); } });
   /* a pick through the cut: no automatic X-ray (c7xXray) */
-  const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; oS.apply(this,arguments);
+  const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; if(S.c7With&&S.c7With[0]!==id) S.c7With=null; oS.apply(this,arguments);
     if(cut&&C7X.cut&&!x0&&S.xray&&S.xrayAuto){ S.xray=false; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); } };
 })();

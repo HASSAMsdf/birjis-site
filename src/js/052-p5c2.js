@@ -166,7 +166,7 @@ const GL = !HAS3D ? null : (()=>{
   function ndc(e){ const r=cvs.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); }
   function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); let h=ray.intersectObjects(pick,false);
     if(ren.localClippingEnabled) h=h.filter(x=>{ const cp=x.object.material.clippingPlanes; return !cp||cp.every(q=>q.distanceToPoint(x.point)>=0); });   /* (c7) the Cessna's cutaway (186p): a click passes through the skin it cut away */
-    return h.length?h[0].object.userData.id:null; }
+    return h.length?(h.find(x=>x.object.material.opacity>=0.5)||h[0]).object.userData.id:null; }
   function tap(e){ const id=hitId(e); if(id&&H.pick) H.pick(id); }
   function hover(e){
     if(hoverPend) return; hoverPend=true;
@@ -334,7 +334,7 @@ const GL = !HAS3D ? null : (()=>{
       else if(flt!=="all"&&sys===flt) col.lerp(css("--"+sys),0.5);
       /* (v30) an added glow cannot tint white paint (a white surface is already saturated), so the picked part takes the accent colour itself and the rest of the aircraft steps back */
       if(!isInt&&lay!=="int"&&!/^ed/.test(u.mk)){ if(pick) col.lerp(acc,0.9).multiplyScalar(0.72); else if(s.sel) col.multiplyScalar(0.52);   /* a little darker than the accent: the light would wash a bright amber out to cream */ }
-      else if(isInt&&!/^ed/.test(u.mk)&&s.sel&&!pick) col.multiplyScalar(0.5);   /* (v32) X-ray: a picked system (hydraulics, fuel...) was lost among the cabin interior */
+      else if(isInt&&!/^ed/.test(u.mk)&&s.sel&&!pick) col.multiplyScalar(0.5); else if(isInt&&pick&&s.around) col.lerp(acc,0.6);   /* (v32) X-ray: a picked system (hydraulics, fuel...) was lost among the cabin interior */
       m.color.copy(col);
       /* dark paints reflect the sky too strongly and turn pale; scale the reflection with the colour brightness (white paint keeps the full value) */
       m.envMapIntensity=(isDark()?0.6:0.42)*(0.25+0.75*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
@@ -370,9 +370,9 @@ const GL = !HAS3D ? null : (()=>{
     pick=[];
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||!m.material) return;
-      if(u.layer==="int") m.visible=(lay==="int"||!!s.intOn);   /* (c7) the Cessna's engine lab (186p) shows its internal parts without the X-ray ghosting (s.intOn) */
+      if(u.layer==="int") m.visible=(lay==="int"||!!s.intOn)&&!(s.far&&s.far.has(m));   /* (c7) the Cessna's engine lab (186p) shows its internal parts without the X-ray ghosting (s.intOn) */
       if(u.edSel) m.visible=(s.sel===u.id);   /* (ed) exaggerated or coloured detail models show only while their part is selected */
-      if(m.visible&&m.material.opacity>=0.5) pick.push(m);
+      if(m.visible&&(m.material.opacity>=0.5||(s.around&&u.layer==="int"))) pick.push(m);   /* (c7) s.around: the inside parts faded round the chosen one still take a tap (hitId puts the solid one first) */
     });
     dirty=true; shDirty=true;
   }
@@ -468,7 +468,7 @@ const GL = !HAS3D ? null : (()=>{
   function symR(list){ let r=false; B.root.traverse(m=>{ const u=m.userData; if(u&&u.id&&!u.child&&!u.mirror&&m.geometry&&m.visible&&list.indexOf(u.id)>=0) r=true; }); return r; }
   function focus(ids,xr,tight,ang,both){
     if(!B) return; const list=[].concat(ids), sm=list.length===1&&B.c7Near&&B.c7Near[list[0]];
-    if(sm&&!xr){ goal.t.copy(sm[0]); goal.r=Math.max(0.75,sm[1]*2.6); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it */
+    if(sm&&!xr){ goal.t.copy(sm[0]); goal.r=Math.max(0.5,sm[1]*2.6); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it */
     const box=new THREE.Box3(); let n=0;
     B.root.updateMatrixWorld(true);
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */
