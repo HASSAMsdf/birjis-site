@@ -67,6 +67,9 @@ step pool   120 'MOTION_PART=phone,desk node tests/motion_test.js'   # the same 
 step pool    90 'MOTION_PART=calm,copy,labels,view node tests/motion_test.js'   # reduced motion, the lessons copy, every name of every flat scene, the 3D view after a motion
 step pool    90 'MOTION_PART=sweepa node tests/motion_test.js'   # every lesson with a motion opened once: the odd ones on a phone in Arabic,
 step pool    90 'MOTION_PART=sweepb node tests/motion_test.js'   # the even ones on a desktop in English
+step pool   110 'node tests/look_test.js app'   # the two ways of showing the chosen part (real look, amber in place): the app on a phone and a desktop
+step pool    55 'node tests/look_test.js view && node tests/look_test.js parts'   # the same in the site's viewer, and every part of the catalogue drawn alone
+step pool    40 'node tests/look_test.js sizes'   # its two buttons and its line on other screens: a small phone, phones on their side, a tablet
 step pool   300 'node tests/c172_labs_test.js'   # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 step pool    90 'node tests/ai_test.js'
 step pool   200 'node tests/fly_c172_d8_test.js'   # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en

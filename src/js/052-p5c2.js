@@ -8,7 +8,7 @@ const GL = !HAS3D ? null : (()=>{
   let mk=null, R0=100, spin=true, touched=false, hoverId=null, drag=null, pinch=0, hoverPend=false, pick=[];
   /* (v31) frame governor: the shadow map is only redrawn when the scene itself changed (the light is fixed), ambient animation (blinking lights, glow, breathing, fan spin) is drawn at ~10 fps and the auto-rotation at ~30 fps,
      and the pixel ratio steps down on a device that cannot keep up. Before this the whole aircraft (~385 draw calls, shadow pass included) was redrawn at full frame rate for ever. */
-  let lastSpinT=0, shDirty=true, ambientOn=false, lastMv=false, lastStepT=0, lastFrameT=0, renderedLast=false, slowN=0, prMax=1, prCur=1, accCache=null, accT=-9999;
+  let lastSpinT=0, shDirty=true, ambientOn=false, lastMv=false, lastStepT=0, lastFrameT=0, renderedLast=false, slowN=0, prMax=1, prCur=1, prAir=0, prLook=0, accCache=null, accT=-9999;
   let H={}, getState=()=>({}), failed=false, lent=false;
   const env={}, builds={}, sph={theta:Math.PI-0.75,phi:1.12,r:100}, tgt=new V3(), goal={t:new V3(),r:100,on:false};
   const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(), ptrs=new Map();
@@ -103,7 +103,7 @@ const GL = !HAS3D ? null : (()=>{
   function applyQ(first,fresh){
     const q=QL[qLv], st=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
     prMax=Math.min(window.devicePixelRatio||1,q.pr); if(first||fresh||qMode!=="auto"||prCur>prMax) prCur=prMax;   /* auto keeps a lower ratio it already stepped down to, unless it starts again */
-    ren.setPixelRatio(prCur);
+    ren.setPixelRatio(prCur); if(prAir) prAir=prCur;
     if(!first&&(ren.shadowMap.type!==st||key.shadow.mapSize.x!==q.map)){
       if(key.shadow.map){ key.shadow.map.dispose(); key.shadow.map=null; }   /* remade at the new size on the next shadow pass */
       const nu=o=>{ if(o.material) [].concat(o.material).forEach(m=>{ m.needsUpdate=true; }); };   /* the shadow filter is compiled into each material: the scene's, and the kept aircraft and hangars out of it */
@@ -127,7 +127,7 @@ const GL = !HAS3D ? null : (()=>{
     cvs=ren.domElement; host.prepend(cvs);
     /* (v36) a lost WebGL context (memory pressure, a backgrounded tab, too many contexts) used to leave a dead canvas: say so, and draw again as soon as the browser gives it back */
     cvs.addEventListener("webglcontextlost",e=>{ e.preventDefault(); ctxLost=true; try{ H.lost(true); }catch(x){} });
-    cvs.addEventListener("webglcontextrestored",()=>{ ctxLost=false; dirty=true; shDirty=true; try{ if(B) B.mats.forEach(m=>{ m.needsUpdate=true; }); }catch(x){} try{ H.lost(false); }catch(x){} });
+    cvs.addEventListener("webglcontextrestored",()=>{ ctxLost=false; dirty=true; shDirty=true; try{ if(B) B.mats.forEach(m=>{ m.needsUpdate=true; }); if(look) look.lost(); }catch(x){} try{ H.lost(false); }catch(x){} });
     pmrem=new THREE.PMREMGenerator(ren);
     /* (v36) the two reflection maps are made when first needed (the site is dark: the light one is only built if someone switches the theme) */
     Object.defineProperty(env,"light",{get(){ return env._l||(env._l=pmrem.fromEquirectangular(skyTex(false)).texture); }});
@@ -147,20 +147,20 @@ const GL = !HAS3D ? null : (()=>{
       mk=new THREE.Group(); mk.add(halo,core); mk.visible=false; mk.userData={core,halo}; scene.add(mk); }
     makeEnv();
     const el_=cvs;
-    el_.addEventListener("pointerdown",e=>{ el_.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); drag={x:e.clientX,y:e.clientY,t:performance.now(),moved:0}; touch(); if(ptrs.size===2) pinch=pdist(); });
+    el_.addEventListener("pointerdown",e=>{ el_.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); drag={x:e.clientX,y:e.clientY,t:performance.now(),moved:0}; if(lookOn) lookTouched=true; else touch(); if(ptrs.size===2) pinch=pdist(); });
     el_.addEventListener("pointermove",e=>{
       const p=ptrs.get(e.pointerId);
       if(!p){ if(e.pointerType==="mouse") hover(e); return; }
       const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
-      if(ptrs.size===1){ if(drag) drag.moved+=Math.abs(dx)+Math.abs(dy); sph.theta-=dx*0.008; sph.phi=Math.max(0.12,Math.min(1.53,sph.phi-dy*0.008)); dirty=true; }
-      else if(ptrs.size===2){ const d=pdist(); if(pinch>0) sph.r=clampR(sph.r*pinch/d); pinch=d; dirty=true; if(drag) drag.moved+=99; }
+      if(ptrs.size===1){ if(drag) drag.moved+=Math.abs(dx)+Math.abs(dy); if(lookOn){ look.turn(dx,dy); dirty=true; return; } sph.theta-=dx*0.008; sph.phi=Math.max(0.12,Math.min(1.53,sph.phi-dy*0.008)); dirty=true; }
+      else if(ptrs.size===2){ const d=pdist(); if(pinch>0){ if(lookOn) look.by(pinch/d); else sph.r=clampR(sph.r*pinch/d); } pinch=d; dirty=true; if(drag) drag.moved+=99; }
     });
     const up=e=>{ if(!ptrs.delete(e.pointerId)) return; pinch=0;
       if(drag&&drag.moved<7&&performance.now()-drag.t<600&&ptrs.size===0) tap(e);
       if(ptrs.size===0) drag=null; };
     el_.addEventListener("pointerup",up);
     el_.addEventListener("pointercancel",e=>{ ptrs.delete(e.pointerId); if(ptrs.size===0) drag=null; });
-    el_.addEventListener("wheel",e=>{ e.preventDefault(); touch(); sph.r=clampR(sph.r*Math.exp(e.deltaY*0.0012)); dirty=true; },{passive:false});
+    el_.addEventListener("wheel",e=>{ e.preventDefault(); if(lookOn){ lookTouched=true; look.by(Math.exp(e.deltaY*0.0012)); dirty=true; return; } touch(); sph.r=clampR(sph.r*Math.exp(e.deltaY*0.0012)); dirty=true; },{passive:false});
     el_.addEventListener("pointerleave",()=>{ if(hoverId){ hoverId=null; if(H.hover) H.hover(null); sync(); } });
     new ResizeObserver(resize).observe(host);
     ready=true;
@@ -169,8 +169,9 @@ const GL = !HAS3D ? null : (()=>{
   function hitId(e){ if(!pick.length) return null; ndc(e); ray.setFromCamera(mouse,cam); let h=ray.intersectObjects(pick,false);
     if(ren.localClippingEnabled) h=h.filter(x=>{ const cp=x.object.material.clippingPlanes; return !cp||cp.every(q=>q.distanceToPoint(x.point)>=0); });   /* (c7) the Cessna's cutaway (186p): a click passes through the skin it cut away */
     return h.length?(h.find(x=>x.object.material.opacity>=0.5)||h[0]).object.userData.id:null; }
-  function tap(e){ const id=hitId(e); if(id&&H.pick) H.pick(id); }
+  function tap(e){ if(lookOn) return; const id=hitId(e); if(id&&H.pick) H.pick(id); }
   function hover(e){
+    if(lookOn){ if(hoverId){ hoverId=null; if(H.hover) H.hover(null); } cvs.style.cursor="grab"; return; }
     if(hoverPend) return; hoverPend=true;
     requestAnimationFrame(()=>{ hoverPend=false; const id=hitId(e);
       if(id!==hoverId){ hoverId=id; cvs.style.cursor=id?"pointer":"grab"; if(H.hover) H.hover(id); sync(); } });
@@ -283,6 +284,7 @@ const GL = !HAS3D ? null : (()=>{
   }
   const GL_FLYIN=false;   /* true = the model flies in from high and far when it is shown */
   function setAircraft(k){
+    setLook(null);
     if(B) scene.remove(B.root);
     if(mk) mk.visible=false;
     if(flowObj){ scene.remove(flowObj); flowObj=null; flowKey=null; }
@@ -315,6 +317,36 @@ const GL = !HAS3D ? null : (()=>{
 
   /* materials, visibility and picking, driven by the page state */
   function sync(){ try{ syncI(); }catch(e){ running=false; console.error(e); H.fail(e); } }
+  function baseOf(u,s){   /* a mesh's own colour: the material map's, the livery's, or the model's */
+    if(u.layer==="int"||/^(nav|beacon)/.test(u.mk)) return u.base;
+    const mt=MATS[B.key]&&MATS[B.key][u.id], k=LIVERY[s.livery]&&(u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk);
+    if(s.matView&&mt&&MATCOL[mt[0]]) return MATCOL[mt[0]];
+    return !(B.c7&&s.livery==="classic")&&k&&LIVERY[s.livery][k]||u.base;
+  }
+  /* «الشكل الحقيقي» (site/v2/viewer/look.js, in C7M; the two buttons: 186s): the chosen Cessna part alone, close, in the colours of its materials. It is drawn by this same
+     renderer in place of the aircraft, which waits as it stands; the pointer turns and zooms the part. setLook(null) gives the aircraft back */
+  let look=null, lookOn=null, lookKey="", lookTouched=false, lookT=0, lookA=0, lookPad=[0,0,0,0];
+  function lookList(id){
+    const s=getState(), out=[], int=!!(PARTS[id]&&PARTS[id].int)||C7M.makeLook.whole(id.slice(3));
+    B.root.traverse(m=>{ const u=m.userData; if(!m.isMesh||!u||!u.pg||!m.material||!u.pg.some(q=>q[0]===id)||(!int&&PARTS[u.id].int)) return;
+      const P=(u.child?m.parent.userData.P:u.P)||[0,0,0], mu=m.material.userData, mk=mu.mk, em=mu.em?linCol(mu.em):null;
+      out.push([m.geometry,new THREE.Matrix4().makeTranslation(P[0],P[1],P[2]),{name:mk==="skin"||mk==="wing"?"paint":mk==="stripe"?"stripe2":mk==="acc"?"stripe":mk.replace(/^c7/,""),color:linCol(baseOf(mu,s)),roughness:m.material.roughness,metalness:m.material.metalness,emissive:em,emissiveIntensity:m.material.emissiveIntensity},u.id.slice(3)]); });
+    return out;
+  }
+  /* a part alone can cost more than the aircraft: its pictures step down on their own (prLook), and the aircraft gets back the sharpness and the level it had (prAir) */
+  function lookEnd(){ const a=prAir; if(lookOn) prLook=prCur; lookOn=null; lookKey=""; prAir=0; slowN=0; if(a&&a!==prCur) setPR(a); dirty=true; shDirty=true; }
+  function setLook(id){
+    if(!id||!B||!B.c7||!ready||ctxLost||typeof C7M==="undefined"||!C7M.makeLook){ if(lookOn){ look.clear(); lookEnd(); } return false; }
+    const k=id+"|"+getState().livery; if(lookKey===k) return true;
+    try{ if(!look) look=C7M.makeLook(ren); look.set(k,lookList(id),0); }catch(e){ console.error(e); if(look) look.clear(); }
+    if(!look||look.part!==k){ lookEnd(); return false; }
+    if(!lookOn){ prAir=prCur; slowN=0; if(qMode==="auto"&&prLook&&prLook<prCur) setPR(prLook); }
+    if(lookOn!==id){ lookTouched=false; lookA=0; } lookOn=id; lookKey=k; dirty=true; return true;
+  }
+  function paint(){   /* one picture of what the view shows: the aircraft, or the chosen part alone */
+    if(!lookOn){ ren.render(scene,cam); return; }
+    look.render(host.clientWidth||1,host.clientHeight||1,lookPad);
+  }
   function syncI(){
     if(!B||!ready) return;
     const s=getState(), flt=s.filter, lay=s.layer, iso=s.isolate, acc=css("--accent");
@@ -324,13 +356,7 @@ const GL = !HAS3D ? null : (()=>{
     pulledTgt={}; s.pulled.forEach(id=>{ pulledTgt[id]=1; });
     B.mats.forEach(m=>{
       const u=m.userData, id=u.id, sys=PARTS[id].sys, isInt=u.layer==="int";
-      let base=u.base;
-      if(!isInt&&!/^(nav|beacon)/.test(u.mk)){
-        const mt=MATS[B.key]&&MATS[B.key][id];
-        if(s.matView&&mt&&MATCOL[mt[0]]) base=MATCOL[mt[0]];
-        else if(!(B.c7&&s.livery==="classic")&&LIVERY[s.livery]&&LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk]) base=LIVERY[s.livery][u.mk==='rudder'?'tail':u.mk==='tip'&&!LIVERY[s.livery].tip?'wing':u.mk];
-      }
-      const col=linCol(base);
+      const col=linCol(baseOf(u,s));
       const grp=!!(s.grp&&s.grp.indexOf(id)>=0), pick=(id===s.sel||grp);
       if(isInt&&!(B.c7&&lay!=="int")) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours; (c7, E5) the Cessna's inside keeps the model's colours outside the X-ray view (engine lab, cutaway, a tour's system step), as /c172/ shows it */
       else if(flt!=="all"&&sys===flt) col.lerp(css("--"+sys),0.5);
@@ -501,6 +527,9 @@ const GL = !HAS3D ? null : (()=>{
   let stale=false;   /* paintTo gave the drawing buffer a lesson's size: the view takes its own back before it draws again */
   function step(){
     if(stale&&host.clientWidth>1){ stale=false; resize(); }
+    if(lookOn){   /* the part alone: it turns once round by itself, slowly, until it is touched. The aircraft's own movements wait */
+      const tn=performance.now(), go=!lookTouched&&!drag&&!(matchMedia("(prefers-reduced-motion: reduce)").matches); if(go){ const a=0.0045*Math.min(4,(tn-(lookT||tn-16.7))/16.7); look.spin(a); if((lookA+=a)>6.283) lookTouched=true; } lookT=go?tn:0;
+      lastMv=false; if(dirty||go){ paint(); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false; return; }
     let ch=dirty;
     if(goal.on){ tgt.lerp(goal.t,camEase); sph.r+=(goal.r-sph.r)*camEase; if(tgt.distanceTo(goal.t)<0.03&&Math.abs(goal.r-sph.r)<0.03) goal.on=false; ch=true; }
     if(vgoal){ let da=vgoal.theta-sph.theta; da=Math.atan2(Math.sin(da),Math.cos(da)); sph.theta+=da*camEase*1.15; sph.phi+=(vgoal.phi-sph.phi)*camEase*1.15;
@@ -511,16 +540,16 @@ const GL = !HAS3D ? null : (()=>{
     if(mk&&mk.visible&&!lent){ const t=performance.now()/1000, w=(Math.sin(t*3.4)+1)/2, k=Math.max(0.12,sph.r*0.018), u=mk.userData;
       u.core.scale.setScalar(k); u.halo.scale.setScalar(k*(1.9+1.7*w)); u.halo.material.opacity=0.42-0.3*w; ch=true; }
     if(flowOn&&flowObj){ if(flowObj.userData.step) flowObj.userData.step(1/60); else flowStep(1/60); ch=true; }
-    if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(B&&B.c7Small) B.c7Small(cam,cvs.clientHeight||cvs.height,getState()); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } ren.render(scene,cam); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
+    if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(B&&B.c7Small) B.c7Small(cam,cvs.clientHeight||cvs.height,getState()); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } paint(); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
   }
   function setPR(v){ prCur=v; ren.setPixelRatio(v); resize(); }
   function frame(){
     if(!running) return; requestAnimationFrame(frame);
     const t=performance.now();
-    const busy=dirty||goal.on||vgoal||drag||pinch||lastMv||hoverPend;                         /* the viewer is being used: full rate */
-    if(!busy){ const gap=(spin&&!touched)?(PHONE?44:30):95; if(t-lastStepT<gap) return; }                  /* idle: spin ~30 fps, ambient light animation ~10 fps */
+    const busy=dirty||drag||pinch||(!lookOn&&(goal.on||vgoal||lastMv||hoverPend));                         /* the viewer is being used: full rate */
+    if(!busy){ const gap=(lookOn?!lookTouched:spin&&!touched)?(PHONE?44:30):95; if(t-lastStepT<gap) return; }                  /* idle: spin ~30 fps, ambient light animation ~10 fps */
     else if(renderedLast&&lastStepT&&qMode==="auto"){                                           /* adaptive resolution: only while rendering back to back, on «تلقائي» */
-      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(qLv!=="low"&&qC7()){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) the Cessna, down to 0.8 and still slow: one level down */
+      const dtf=t-lastStepT; if(dtf>46){ if(++slowN>=18){ slowN=0; if(prCur>0.8) setPR(Math.max(0.8,prCur-0.25)); else if(!lookOn&&qLv!=="low"&&qC7()){ qLv=QORD[QORD.indexOf(qLv)+1]; applyQ(false); } } } else if(dtf<26&&slowN>0) slowN--;   /* (R031) the Cessna, down to 0.8 and still slow: one level down */
     }
     lastStepT=t;
     try{ step(); }catch(e){ running=false; console.error(e); H.fail(e); }
@@ -546,13 +575,13 @@ const GL = !HAS3D ? null : (()=>{
   /* camera presets: smooth turn to a fixed viewing angle (theta around the aircraft, phi from the top) */
   const VIEWS={three:[Math.PI-0.75,1.12], front:[Math.PI,1.3], side:[Math.PI/2,1.3], top:[Math.PI-0.75,0.12]};
   /* (the old airport scene is gone: the hangar replaced it, so every view uses its own fixed angles) */
-  function setView(k){ let v=VIEWS[k]; if(!v||!B) return; vgoal={theta:v[0],phi:v[1]}; touched=true; dirty=true; }
+  function setView(k){ let v=VIEWS[k]; if(!v||!B) return; if(lookOn){ lookTouched=true; look.face(v[0],v[1]); dirty=true; return; } vgoal={theta:v[0],phi:v[1]}; touched=true; dirty=true; }
 
   return {
     init, setAircraft, sync, focus, show, hide, recolor, setFlow, setView, project, kick:()=>{ dirty=true; shDirty=true; },
     /* (v37) the view as it is now, as a 2D canvas at most maxW wide (the notebook's «للدفتر» button). Rendered and copied in the same task, so no preserveDrawingBuffer is needed; the page background
        behind the transparent canvas is filled in. */
-    snap:(maxW)=>{ try{ if(ctxLost) return null; ren.render(scene,cam); const w=cvs.width, h=cvs.height, k=Math.min(1,(maxW||1600)/w), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
+    snap:(maxW)=>{ try{ if(ctxLost) return null; paint(); const w=cvs.width, h=cvs.height, k=Math.min(1,(maxW||1600)/w), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
         const g2=c.getContext("2d"); g2.fillStyle="#101013"; g2.fillRect(0,0,c.width,c.height); g2.drawImage(cvs,0,0,c.width,c.height); return c; }catch(e){ return null; } },
     /* another scene drawn by this one renderer and copied into a 2D canvas in the same task (a lesson's motion stage, 186q; tools/SPEC.md): a lesson never opens a second WebGL context.
        Hidden view: the drawing buffer takes the stage's size (show() sizes it again); a view on screen keeps its size and is drawn again at once. false: no 3D now */
@@ -562,7 +591,7 @@ const GL = !HAS3D ? null : (()=>{
       else { const q=ren.getPixelRatio(); if(cvs.width!==w||cvs.height!==h) { ren.setSize(w/q,h/q,false); stale=true; } w=Math.min(w,cvs.width); h=Math.min(h,cvs.height); }
       const q=ren.getPixelRatio(); ren.setViewport(0,0,w/q,h/q); ren.setScissor(0,0,w/q,h/q); ren.setScissorTest(true);
       try{ ren.clear(); ren.render(sc2,cam2); g.drawImage(cvs,0,cvs.height-h,w,h,0,0,W,H); }
-      finally{ ren.setScissorTest(false); ren.setViewport(0,0,cvs.width/q,cvs.height/q); if(on){ ren.render(scene,cam); } }
+      finally{ ren.setScissorTest(false); ren.setViewport(0,0,cvs.width/q,cvs.height/q); if(on) paint(); }
       return true; },
     envTex:()=>env?(isDark()?env.dark:env.light):null,
     setEnv:m=>{ envMode=(m==='airport'?'hangar':m); if(envMode==='hangar') ensureHangar(); applyEnvMode(); if(B&&!lent){ applyEnv(); sync(); } }, getEnv:()=>envMode,
@@ -589,7 +618,10 @@ const GL = !HAS3D ? null : (()=>{
     quality:m=>{ if(m!==undefined) setQ(m); const q=QL[qLv]; return {mode:qMode,level:qLv,pr:prCur,prMax,soft:q.soft,map:q.map,auto:qAuto()}; },
     camState:()=>({r:sph.r,theta:sph.theta,phi:sph.phi,t:tgt.toArray(),goalR:goal.r,goalT:goal.t.toArray(),goalOn:goal.on,goalTh:vgoal?vgoal.theta:null,goalPh:vgoal?vgoal.phi:null,R0}),
     setCam:(th,ph,r,t)=>{ sph.theta=th; sph.phi=ph; sph.r=r; if(t) tgt.set(t[0],t[1],t[2]); goal.on=false; vgoal=null; touched=true; camEase=0.12; dirty=true; },
-    reset:()=>{ touched=false; reset(false); dirty=true; },
+    /* the chosen part alone in its real colours (186s): GL.look(id) shows it, GL.look(null) gives the aircraft back; the answer says which is on. GL.lookState(): what is drawn */
+    look:id=>setLook(id), lookPad:p=>{ if(String(p)!==String(lookPad)){ lookPad=p; dirty=true; } },   /* what lies over the view's edges (186s): the part is framed between */
+    lookState:()=>lookOn?Object.assign({id:lookOn,touched:lookTouched,pad:lookPad},look.state()):null, lookTurn:(x,y,k)=>{ if(!lookOn) return; lookTouched=true; look.turn(x||0,y||0); if(k) look.by(k); dirty=true; },
+    reset:()=>{ if(lookOn){ lookTouched=false; lookA=0; look.reset(); dirty=true; return; } touched=false; reset(false); dirty=true; },
     setSpin:v=>{ spin=v; touched=false; dirty=true; },
     setZoom:k=>{ stK=k||1; if(!B) return; goal.t.set(0,B.c.H*0.22,0); goal.r=fitR(); goal.on=true; touched=true; dirty=true; },
     setEase:k=>{ camEase=k; },

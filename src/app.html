@@ -920,6 +920,25 @@ footer{margin-top:var(--s4)}
   .view.uiPeek .uiHideView{display:none}
   .hud{max-width:70%}
 }
+/* the two ways of showing the chosen part (186s). On a phone the bar keeps clear of the round "hide" button, which is at the right in both languages, and over the full screen of the "back" one, at the left; on a wide screen it is at the right, the part's card at the left */
+.lkBar{position:absolute;top:12px;right:14px;z-index:4;direction:rtl;display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh1)}
+.lkBar[hidden]{display:none}
+.lkBar button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:600 14.5px/1.2 var(--font-ar);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.lkBar button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lkBar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.lkBar i{width:14px;height:14px;border-radius:50%;background:#aeb6bf;border:2px solid #6b747e;flex:none}
+.lkBar #lkPlace i{background:#f59a00;border-color:#8a5200}
+.lkBar.lkS{gap:2px;padding:3px}.lkBar.lkS button{padding:0 8px;font-size:13px;gap:5px}.lkBar.lkS i{width:11px;height:11px}
+.lkBar.lkC{flex-direction:column}
+.lkNote{position:absolute;bottom:var(--lkB,71px);right:18px;max-width:var(--lkFree,calc(100% - 36px));margin:0;z-index:2;direction:rtl;pointer-events:none;color:#3c4856;font-size:12px;line-height:1.3;text-align:center}
+.lkNote[hidden]{display:none}
+@media (max-width:640px){
+  .lkBar{top:8px;left:8px;right:auto;padding:3px;gap:2px}
+  .lkBar button{padding:0 10px;font-size:14px;gap:6px}
+  .lkNote{right:12px;left:12px;font-size:11.5px}
+  .view.uiPeek .lkBar{top:max(10px,env(safe-area-inset-top));left:auto;right:8px}
+}
+@media (max-width:372px){.lkBar button{padding:0 8px;font-size:13px;gap:5px}.lkBar i{width:11px;height:11px}}
 /* toolbar: four icon buttons and a "more" popover; labels show on wide screens */
 .view .dock{position:absolute;inset-inline:0;margin-inline:auto;bottom:12px;top:auto;width:fit-content;max-width:calc(100% - 20px);display:flex;flex-wrap:nowrap;justify-content:center;overflow:visible;gap:2px;padding:5px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glass-line);box-shadow:var(--sh2);z-index:4;direction:rtl}
 .view .dock button{min-height:44px;min-width:44px;padding:0 12px;border-radius:14px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:none;color:var(--ink)}
@@ -1142,6 +1161,8 @@ html.boot .glPoster.bootW{display:grid;position:fixed;background:none;pointer-ev
     <div class="glPoster" id="glPoster" role="status"><svg class="glPosterIc" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6c3 0 5 4 5 10v24l47 28v8L65 62v26l15 12v6l-20-5-20 5v-6l15-12V62L8 76v-8l47-28V16c0-6 2-10 5-10z"/></svg><span class="glPosterT" id="glPosterT">جارٍ تجهيز المجسّم…</span><i class="glPosterBar" aria-hidden="true"></i><button type="button" class="btn glPosterBtn" id="glPosterBtn" hidden onclick="location.reload()">إعادة تحميل الصفحة</button></div>
     <div class="glFail" id="glFail" role="alert" hidden><b>العرض ثلاثي الأبعاد غير متاح الآن</b><p id="glFailT"></p><div class="glFailAct"><button type="button" class="btn pri" id="glFailRetry">أعد المحاولة</button><button type="button" class="btn" id="glFailOk">أكمل بالرسم ثنائي الأبعاد</button></div></div>
     <div class="hud" id="hud" aria-hidden="true"></div>
+    <div class="lkBar" id="lkBar" role="group" aria-label="طريقة عرض القطعة" hidden><button type="button" id="lkReal" aria-pressed="false"><i aria-hidden="true"></i>الشكل الحقيقي</button><button type="button" id="lkPlace" aria-pressed="true"><i aria-hidden="true"></i>مكانها بالأصفر</button></div>
+    <p class="lkNote" id="lkNote" hidden>رسم من المجسّم بألوان مواد تقريبية، وليس صورة كاميرا</p>
     <div class="hint" id="hint">اسحب للتدوير · اضغط على أي جزء</div>
     <div class="dock" role="toolbar" aria-label="أدوات العرض">
       <button type="button" id="bReset" title="إعادة الضبط"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="bl">إعادة الضبط</span></button>

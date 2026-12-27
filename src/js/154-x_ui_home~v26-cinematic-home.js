@@ -193,7 +193,7 @@ document.addEventListener("click",e=>{ if(e.target&&e.target.closest&&e.target.c
 body .view.uiStage{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;z-index:0;pointer-events:none;overflow:hidden;
   background:radial-gradient(68% 52% at 64% 44%,rgb(255 178 62 / .17),transparent 70%),radial-gradient(60% 70% at 10% 92%,rgb(111 227 245 / .13),transparent 70%),radial-gradient(1.2px 1.2px at 14% 22%,#fff,transparent),radial-gradient(1px 1px at 38% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 72% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 34%,#fff,transparent),linear-gradient(180deg,#09090B 0%,#111114 58%,#09090B 100%);transition:opacity .55s var(--ease),visibility 0s}
 body.uiStageDim .view.uiStage{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
-body .view.uiStage .dock,body .view.uiStage .hint,body .view.uiStage .hud,body .view.uiStage .tag,body .view.uiStage .uiMore,body .view.uiStage .card,body .view.uiStage .uiHideView,body .view.uiStage .uiPeekBack,body .view.uiStage .flat{display:none!important}
+body .view.uiStage .dock,body .view.uiStage .hint,body .view.uiStage .hud,body .view.uiStage .tag,body .view.uiStage .uiMore,body .view.uiStage .card,body .view.uiStage .uiHideView,body .view.uiStage .uiPeekBack,body .view.uiStage .lkBar,body .view.uiStage .lkNote,body .view.uiStage .flat{display:none!important}
 body.uiStageOn .app>*:not(#view){position:relative;z-index:2}
 body.uiStageOn .uiSky{display:none}
 body.uiStageOn .top{border-bottom-color:rgb(255 255 255 / .1)}
