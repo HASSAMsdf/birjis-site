@@ -1,0 +1,318 @@
+{
+ "id": "E213",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 248,
+ "title_ar": "أنواع المراوح: ثابتة ومعدَّلة على الأرض وثابتة السرعة",
+ "title_en": "Propeller types: fixed, ground-adjustable and constant-speed",
+ "ata": [
+  "61"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تميّز الأنواع الثلاثة بسؤال واحد: ما الذي يبقى ثابتاً في الجو؟",
+  "أن تشرح لماذا تتغير دورات السيسنا مع السرعة والخانق لم يتحرك.",
+  "أن تصف كيف يحفظ منظم المروحة الدورات في الصعود والنزول.",
+  "أن تذكر ما في يد الطيار وما يقرؤه مع كل نوع."
+ ],
+ "objectives_en": [
+  "Tell the three types apart with one question: what stays the same in the air?",
+  "Explain why the RPM of the Cessna changes with speed while the throttle has not moved.",
+  "Describe how a propeller governor keeps the RPM in a climb and in a descent.",
+  "Say what the pilot has in hand, and what he reads, with each type."
+ ],
+ "summary_ar": "في مروحة السيسنا تثبت الزاوية فتتغير الدورات مع السرعة. وفي ثابتة السرعة يغيّر المنظم الزاوية فتثبت الدورات. وبينهما مروحة تُعدَّل على الأرض والمحرك واقف.",
+ "summary_en": "In the propeller of the Cessna the angle stays, so the RPM changes with the speed. In a constant-speed propeller the governor changes the angle, so the RPM stays. Between them is one that is adjusted on the ground with the engine stopped.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "المقبض الذي لا تجده في السيسنا",
+   "heading_en": "The knob that you do not find in the Cessna",
+   "text": "في وسط لوحة السيسنا مقبض للخانق ومقبض للخليط. وفي طائرات أخرى ترى بينهما مقبضاً ثالثاً، ومعه مقياس لا تعرفه من طائرتك. المقبض الثالث للمروحة. فلماذا تحتاج إليه طائرة ولا تحتاج إليه أخرى؟\n\nالجواب يبدأ من الدرس E152: زاوية شفرة واحدة لا تناسب كل السرعات. ولهذه المشكلة ثلاثة حلول. أن تقبل حلاً وسطاً لا يتغير. أو أن تغيّر الزاوية والمحرك واقف. أو أن تتغير الزاوية وحدها في الجو. وهذه هي الأنواع الثلاثة.",
+   "text_en": "In the middle of the Cessna's panel there is a knob for the throttle and a knob for the mixture. In other aircraft you see a third knob between them, and with it a gauge that you do not know from your aircraft. The third knob is for the propeller. Why does one aircraft need it and another not?\n\nThe answer starts in lesson E152: one blade angle does not suit every speed. There are three ways out of this problem. Accept a compromise that never changes. Or change the angle while the engine is stopped. Or let the angle change by itself in the air. These are the three types."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال واحد يفرّق بينها",
+   "heading_en": "One question tells them apart",
+   "text": "الشفرات حمل على المحرك: كلما كبرت زاويتها صعب تدويرها. والهواء القادم من الأمام يخفف هذا الحمل. إذا تسارعت الطائرة صغرت زاوية الهجوم على الشفرة، فيخف الحمل ويسرع المحرك. وإذا أبطأت الطائرة كبرت زاوية الهجوم، فيثقل الحمل ويبطئ المحرك. والخانق في الحالتين لم يتحرك.\n\nإذن حين تتغير سرعة الطائرة لا بد أن يتغير شيء. إن بقيت الزاوية كما هي تغيّرت الدورات. وإن أردت الدورات كما هي فلا بد أن تتغير الزاوية. اسأل عن أي مروحة: أيهما يبقى ثابتاً في الجو، الزاوية أم الدورات؟",
+   "text_en": "The blades are a load on the engine: the larger their angle, the harder they are to turn. The air that comes from ahead lightens this load. If the aircraft speeds up, the angle of attack of the blade gets smaller, so the load falls and the engine runs faster. If the aircraft slows down, the angle of attack grows, so the load rises and the engine runs slower. In both cases the throttle has not moved.\n\nSo when the speed of the aircraft changes, something has to change. If the angle stays as it is, the RPM changes. If you want the RPM to stay as it is, the angle must change. Ask of any propeller: which one stays the same in the air, the angle or the RPM?"
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "angle_or_rpm",
+   "caption": "ثلاث مراوح وخانق واحد. الشفرة من فوق طرفها، والأنف إلى اليسار، وهي تتحرك إلى أعلى. الزوايا والدورات للتوضيح.",
+   "caption_en": "Three propellers and one throttle. The blade from above its tip, with the nose to the left; it moves up. Angles and RPM are only illustrative.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.125,
+     "text": "مروحة السيسنا من فوق طرفها: الشفرة مائلة، وميلها جزء من المعدن. لا شيء في محورها يتحرك.",
+     "text_en": "The Cessna's propeller from above its tip: the blade is slanted, and its slant is part of the metal. Nothing in its hub moves."
+    },
+    {
+     "at": 0.16,
+     "show": 0.26,
+     "text": "المحرك واقف. في المعدَّلة على الأرض يُرخى المشبك، وتُدار الشفرة إلى زاوية جديدة، ثم يُشد.",
+     "text_en": "The engine is stopped. On the ground-adjustable one the clamp is loosened, the blade is turned to a new angle, and then it is tightened."
+    },
+    {
+     "at": 0.33,
+     "show": 0.47,
+     "text": "صعود بطيء: يثقل حمل الشفرة. في ثابتة الخطوة والمعدَّلة على الأرض تنخفض الدورات. وفي ثابتة السرعة صغّر المنظم الزاوية وحفظ الدورات.",
+     "text_en": "A slow climb: the load of the blade is heavy. In the fixed-pitch and the ground-adjustable one the RPM is low. In the constant-speed one the governor made the angle small and kept the RPM."
+    },
+    {
+     "at": 0.5,
+     "show": 0.63,
+     "text": "طيران مستوٍ أسرع: يأتي الهواء من الأمام أكثر فيخف الحمل. ترتفع الدورات في ثابتة الخطوة والمعدَّلة على الأرض، وتكبر الزاوية في ثابتة السرعة.",
+     "text_en": "Faster level flight: the air comes more from ahead, so the load gets lighter. The RPM rises in the fixed-pitch and the ground-adjustable one, and the angle grows in the constant-speed one."
+    },
+    {
+     "at": 0.66,
+     "show": 0.79,
+     "text": "نزول والخانق لم يتحرك: تقترب الدورات من الخط الأحمر في ثابتة الخطوة والمعدَّلة على الأرض. وفي ثابتة السرعة تكبر الزاوية والمؤشر واقف.",
+     "text_en": "A descent with the throttle untouched: the RPM comes near the red line in the fixed-pitch and the ground-adjustable one. In the constant-speed one the angle grows and the needle stands still."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "عدنا إلى الطيران المستوي. يسحب الطيار ذراع المروحة، فيختار دورات أقل، فيكبّر المنظم الزاوية حتى يبلغها.",
+     "text_en": "Back in level flight. The pilot pulls the propeller control and so chooses a lower RPM, and the governor makes the angle larger until it is reached."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثابتة الخطوة: مروحة السيسنا",
+   "heading_en": "Fixed-pitch: the propeller of the Cessna",
+   "text": "المروحة ثابتة الخطوة (Fixed-pitch propeller) زاويتها جزء من شكلها. ومروحة 172S قطعة واحدة مطروقة من سبيكة ألمنيوم، بشفرتين، قطرها {{fact:prop.diameter}}. لا محامل في محورها ولا زيت، ولا شيء يحركه الطيار. لذلك هي أبسط وأقل كلفة.\n\nوالثمن تقرؤه على عداد الدورات (Tachometer). يعطي المحرك قدرته المقننة عند {{fact:engine.power_rpm}}. لكنك إن فتحت الخانق كاملاً والطائرة واقفة حصلت على {{fact:engine.static_rpm}} فقط، لأن الهواء لا يخفف حمل الشفرة بعد. ثم تتسارع الطائرة فترتفع الدورات، ويدك لم تلمس شيئاً.\n\nولهذا تُصنع المراوح الثابتة بطبعين. مروحة الصعود (Climb propeller) زاويتها أصغر، فتدور أسرع وتساعد في الإقلاع. ومروحة التطواف (Cruise propeller) زاويتها أكبر، فتناسب الطيران المستوي السريع في الطريق. الصانع يختار، والطيار يعيش مع اختياره.",
+   "text_en": "The angle of a fixed-pitch propeller is part of its shape. The propeller of the 172S is one forged piece of aluminum alloy with two blades and a diameter of {{fact:prop.diameter}}. There are no bearings and no oil in its hub, and nothing for the pilot to move. So it is simpler and costs less.\n\nYou read the price on the tachometer. The engine gives its rated power at {{fact:engine.power_rpm}}. But if you open the throttle fully while the aircraft stands still, you get only {{fact:engine.static_rpm}}, because the air does not lighten the load of the blade yet. Then the aircraft speeds up and the RPM rises, and your hand has not touched anything.\n\nThat is why fixed propellers are made with two characters. A climb propeller has a smaller angle, so it turns faster and helps the takeoff. A cruise propeller has a larger angle, so it suits fast level flight on the way. The maker chooses, and the pilot lives with the choice."
+  },
+  {
+   "type": "text",
+   "heading": "المعدَّلة على الأرض",
+   "heading_en": "Ground-adjustable",
+   "text": "المروحة المعدَّلة على الأرض (Ground-adjustable propeller) شفراتها قطع منفصلة، يمسكها مشبك (Clamp) في المحور. والمحرك واقف، يرخي الفني المشبك، ويدير الشفرات كلها إلى الزاوية الجديدة، ثم يشده كما يحدد دليل الصانع. بعد ذلك هي في الجو مروحة ثابتة الخطوة تماماً.\n\nالفائدة أن المروحة نفسها تُضبط للصعود أو للتطواف. وقد قلّ استعمالها اليوم، لكنك تجدها في طائرات رياضية خفيفة كثيرة. وفي فحصها قبل الطيران خطوة لا تحتاج إليها في 172S: تأكد أن الشفرة لا تدور عند جذرها داخل المحور.",
+   "text_en": "The blades of a ground-adjustable propeller are separate pieces, held in the hub by a clamp. With the engine stopped, the technician loosens the clamp, turns all the blades to the new angle, and then tightens it as the maker's manual says. After that, in the air, it is exactly a fixed-pitch propeller.\n\nThe benefit is that the same propeller can be set for climb or for cruise. It is not often used today, but you find it on many light sport aircraft. Its preflight check has a step that you do not need on the 172S: make sure that the blade does not turn at its root inside the hub."
+  },
+  {
+   "type": "text",
+   "heading": "ثابتة السرعة: الزاوية تعمل وحدها",
+   "heading_en": "Constant-speed: the angle works by itself",
+   "text": "في المروحة ثابتة السرعة (Constant-speed propeller) يختار الطيار الدورات، لا الزاوية. كل شفرة تجلس في المحور على محمل يسمح لها بالدوران حول طولها. ويراقبها منظم المروحة (Propeller governor)، وهو جهاز يديره المحرك بتروس: يحس بالدورات، فإذا ابتعدت عن المطلوب أرسل زيتاً مضغوطاً إلى المحور أو أطلقه منه، فتدور الشفرات إلى الزاوية المناسبة.\n\nفي الصعود يكاد المحرك يبطئ، فيصغّر المنظم الزاوية بالقدر الذي يحفظ الدورات. وفي النزول يكاد يسرع، فيكبّرها. وفي بداية الإقلاع تكون الزاوية صغيرة، فيبلغ المحرك دوراته العالية مبكراً.\n\nولهذا العمل حدود. في المحور مصدّان، واحد للزاوية الصغرى وواحد للكبرى. إذا بلغت الشفرات أحدهما صارت المروحة كالثابتة، وعادت الدورات تتبع السرعة.",
+   "text_en": "With a constant-speed propeller the pilot chooses the RPM, not the angle. Each blade sits in the hub on a bearing that lets it turn about its own length. The propeller governor watches over them. It is a device that the engine drives through gears: it senses the RPM, and if this moves away from the chosen value, it sends oil under pressure to the hub or lets it out, and the blades turn to the angle that suits.\n\nIn a climb the engine is about to slow down, so the governor makes the angle smaller by just enough to keep the RPM. In a descent the engine is about to speed up, so the governor makes the angle larger. At the start of the takeoff the angle is small, so the engine reaches its high RPM early.\n\nThis work has limits. The hub has two stops, one for the smallest angle and one for the largest. If the blades reach one of them, the propeller acts like a fixed one, and the RPM follows the speed again."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا في يد الطيار؟",
+   "heading_en": "What does the pilot have in hand?",
+   "text": "في النوعين الأولين: الخانق وحده. وعداد الدورات يخبرك بالقدرة، لأن الدورات ترتفع معها في الارتفاع نفسه.\n\nوفي ثابتة السرعة: الخانق للقدرة، وذراع المروحة (Propeller control) للدورات. إلى الأمام دورات أعلى، وإلى الخلف دورات أقل. وهنا لا يكفي عداد الدورات، فالمنظم يبقيه واقفاً حين تحرك الخانق في الجو. لذلك تقرأ معه مقياس ضغط المجمّع (Manifold pressure gauge)، وهو يقيس الضغط داخل مجمّع السحب بعد الخانق. والقدرة تُعرف من القراءتين معاً.",
+   "text_en": "With the first two types: the throttle only. The tachometer tells you about the power, because at the same altitude the RPM rises with it.\n\nWith the constant-speed type: the throttle for power, and the propeller control for RPM. Forward is higher RPM, back is lower RPM. Here the tachometer is not enough, because the governor holds it still when you move the throttle in the air. So you also read the manifold pressure gauge, which measures the pressure inside the intake manifold, after the throttle. The two readings together tell you the power."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "ترتيب اليدين",
+   "title_en": "The order of the hands",
+   "text": "إذا طرت يوماً بمروحة ثابتة السرعة فتذكر الترتيب. لإنقاص القدرة: الخانق أولاً ثم الدورات. ولزيادتها: الدورات أولاً ثم الخانق. السبب أن ضغط مجمّع عالياً مع دورات منخفضة يجهد الأسطوانات. وحدود كل محرك في دليل طائرته.",
+   "text_en": "If one day you fly with a constant-speed propeller, remember the order. To reduce power: the throttle first, then the RPM. To increase it: the RPM first, then the throttle. The reason is that a high manifold pressure with a low RPM strains the cylinders. The limits of each engine are in the manual of its aircraft."
+  },
+  {
+   "type": "show3d",
+   "label": "مروحة السيسنا بلا محور متحرك: الشفرتان والمحور قطعة واحدة مثبتة على عمود المرفق",
+   "label_en": "The Cessna's propeller has no moving hub: the two blades and the hub are one piece, fixed to the crankshaft",
+   "parts": [
+    "propeller",
+    "spinner",
+    "spinner_bulkhead",
+    "crankshaft"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "الخانق والخليط وعداد الدورات: لا ذراع للمروحة ولا مقياس لضغط المجمّع",
+   "label_en": "The throttle, the mixture and the RPM: there is no propeller control and no manifold pressure gauge",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "تنزل بالسيسنا والخانق في مكانه، فترتفع الدورات. هل هذا عطل؟ وماذا كنت ستقرأ لو كانت المروحة ثابتة السرعة؟",
+   "q_en": "You descend in the Cessna with the throttle where it was, and the RPM rises. Is this a fault? And what would you read if the propeller were a constant-speed one?",
+   "a_ar": "ليس عطلاً. زاوية الشفرة ثابتة، وزادت السرعة فخف الحمل، فأسرع المحرك. راقب الخط الأحمر واسحب الخانق إن اقتربت منه. وفي ثابتة السرعة يبقى العداد واقفاً، لأن المنظم يكبّر الزاوية، إلى أن تبلغ الشفرات مصدّ الزاوية الكبرى.",
+   "a_en": "It is not a fault. The blade angle is fixed, the speed rose and the load fell, so the engine sped up. Watch the red line and pull the throttle back if you come near it. With a constant-speed propeller the needle stands still, because the governor makes the angle larger, until the blades reach the stop for the largest angle."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«ثابتة الخطوة وثابتة السرعة اسمان لشيء واحد.» هما عكسان: في الأولى تثبت الزاوية وتتغير الدورات، وفي الثانية تثبت الدورات وتتغير الزاوية.\n\n«ثابتة السرعة تجعل سرعة الطائرة ثابتة.» السرعة المقصودة سرعة دوران المحرك.\n\n«كل مروحة تتغير زاويتها في الجو ثابتة السرعة.» صُنعت مراوح يغيّر الطيار زاويتها بيده، وتبقى حيث تركها. الذي يصنع ثبات الدورات هو المنظم.\n\n«ذراع المروحة خانق ثانٍ.» الذراع يختار الدورات، والخانق يحدد كم يدخل المحرك من الخليط. والقدرة تأتي من الاثنين معاً، لذلك يضبطهما الطيار معاً كما يقول دليل الطائرة.",
+   "text_en": "\"Fixed-pitch and constant-speed are two names for one thing.\" They are opposites: in the first the angle stays and the RPM changes, in the second the RPM stays and the angle changes.\n\n\"A constant-speed propeller keeps the speed of the aircraft constant.\" The speed in the name is the engine's speed of rotation.\n\n\"Every propeller whose angle changes in the air is a constant-speed one.\" There were propellers whose angle the pilot changes by hand, and it stays where he left it. What keeps the RPM steady is the governor.\n\n\"The propeller control is a second throttle.\" The control chooses the RPM, and the throttle decides how much mixture goes into the engine. The power comes from the two together, so the pilot sets them together, as the aircraft's manual says."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "حين تتغير سرعة الطائرة يتغير حمل الشفرة، فإما أن تتغير الدورات وإما أن تتغير الزاوية. ثابتة الخطوة زاويتها من المصنع، وهي مروحة 172S: خانق وعداد دورات. والمعدَّلة على الأرض مثلها في الجو، لكن فنياً يغيّر زاويتها والمحرك واقف. وثابتة السرعة يحفظ منظمها الدورات بتغيير الزاوية، فيزيد في القمرة ذراع ومقياس. والدرس E214 يقيس الزاوية نفسها على طول الشفرة.",
+   "text_en": "When the speed of the aircraft changes, the load of the blade changes, so either the RPM changes or the angle does. A fixed-pitch propeller has its angle from the factory, and it is the one on the 172S: a throttle and a tachometer. A ground-adjustable one is the same in the air, but a technician changes its angle while the engine is stopped. A constant-speed one has a governor that keeps the RPM by changing the angle, so the cockpit gains a control and a gauge. Lesson E214 measures the angle itself along the blade."
+  }
+ ],
+ "key_terms": [
+  "propeller",
+  "blade_angle",
+  "angle_of_attack",
+  "fixed_pitch_propeller",
+  "ground_adjustable_propeller",
+  "constant_speed_propeller",
+  "propeller_governor",
+  "propeller_control",
+  "tachometer",
+  "manifold_pressure",
+  "intake_manifold"
+ ],
+ "facts_used": [
+  "engine.power_rpm",
+  "engine.static_rpm",
+  "prop.diameter"
+ ],
+ "parts": [
+  "propeller",
+  "spinner",
+  "spinner_bulkhead",
+  "crankshaft"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يبقى ثابتاً في الجو في مروحة 172S؟",
+   "q_en": "What stays the same in the air in the propeller of the 172S?",
+   "choices_ar": [
+    "الدورات",
+    "زاوية الشفرة",
+    "زاوية الهجوم",
+    "ضغط الزيت في المحور"
+   ],
+   "choices_en": [
+    "The RPM",
+    "The blade angle",
+    "The angle of attack",
+    "The oil pressure in the hub"
+   ],
+   "answer": 1,
+   "explain_ar": "الزاوية صُنعت مع المروحة. أما الدورات وزاوية الهجوم فتتغيران مع السرعة، ولا زيت في محورها.",
+   "explain_en": "The angle was made with the propeller. The RPM and the angle of attack change with the speed, and there is no oil in its hub."
+  },
+  {
+   "q_ar": "تفتح خانق السيسنا كاملاً وهي واقفة، فتقرأ دورات أقل من الحد الأعلى. ما السبب الطبيعي؟",
+   "q_en": "You open the Cessna's throttle fully while it stands still, and you read less than the maximum RPM. What is the normal reason?",
+   "choices_ar": [
+    "المنظم صغّر الزاوية",
+    "المشبك مرتخٍ",
+    "ذراع المروحة إلى الخلف",
+    "لا هواء من الأمام يخفف حمل الشفرة الثابتة"
+   ],
+   "choices_en": [
+    "The governor made the angle smaller",
+    "The clamp is loose",
+    "The propeller control is back",
+    "No air from ahead lightens the load of the fixed blade"
+   ],
+   "answer": 3,
+   "explain_ar": "زاوية الهجوم كبيرة والطائرة واقفة، فالحمل ثقيل. وترتفع الدورات مع التسارع. والسيسنا بلا منظم ولا مشبك ولا ذراع.",
+   "explain_en": "The angle of attack is large while the aircraft stands still, so the load is heavy. The RPM rises as it speeds up. The Cessna has no governor, no clamp and no propeller control."
+  },
+  {
+   "q_ar": "تبدأ الصعود بمروحة ثابتة السرعة ولم تلمس شيئاً. ماذا يحدث؟",
+   "q_en": "You start a climb with a constant-speed propeller and touch nothing. What happens?",
+   "choices_ar": [
+    "تصغر زاوية الشفرة وتبقى الدورات",
+    "تكبر زاوية الشفرة وتبقى الدورات",
+    "تبقى الزاوية وتنقص الدورات",
+    "تبقى الزاوية وتزيد الدورات"
+   ],
+   "choices_en": [
+    "The blade angle gets smaller and the RPM stays",
+    "The blade angle gets larger and the RPM stays",
+    "The angle stays and the RPM falls",
+    "The angle stays and the RPM rises"
+   ],
+   "answer": 0,
+   "explain_ar": "الحمل يثقل في الصعود، فيصغّر المنظم الزاوية ليبقى المحرك على دوراته. والجواب الثالث وصف للمروحة الثابتة.",
+   "explain_en": "The load gets heavier in a climb, so the governor makes the angle smaller and the engine keeps its RPM. The third answer describes a fixed propeller."
+  },
+  {
+   "q_ar": "متى تتغير زاوية المروحة المعدَّلة على الأرض؟",
+   "q_en": "When does the angle of a ground-adjustable propeller change?",
+   "choices_ar": [
+    "حين يسحب الطيار ذراعها",
+    "وحدها كلما تغيرت السرعة",
+    "والمحرك واقف، حين يرخي الفني المشبك",
+    "لا تتغير أبداً بعد صنعها"
+   ],
+   "choices_en": [
+    "When the pilot pulls its control",
+    "By itself whenever the speed changes",
+    "With the engine stopped, when the technician loosens the clamp",
+    "Never, once it is made"
+   ],
+   "answer": 2,
+   "explain_ar": "هي في الجو كالثابتة، ولا ذراع لها. الزاوية تُضبط على الأرض وتُثبَّت بالمشبك.",
+   "explain_en": "In the air it is like a fixed one and it has no control. The angle is set on the ground and held by the clamp."
+  },
+  {
+   "q_ar": "في طائرة بمروحة ثابتة السرعة سحبت الخانق قليلاً، وعداد الدورات لم يتحرك. أين ترى نقص القدرة؟",
+   "q_en": "In an aircraft with a constant-speed propeller you pull the throttle back a little and the tachometer does not move. Where do you see that the power fell?",
+   "choices_ar": [
+    "على مقياس ضغط المجمّع",
+    "على مقياس ضغط الزيت",
+    "على عداد الدورات بعد دقيقة",
+    "على مؤشر كمية الوقود"
+   ],
+   "choices_en": [
+    "On the manifold pressure gauge",
+    "On the oil pressure gauge",
+    "On the tachometer after a minute",
+    "On the fuel quantity gauge"
+   ],
+   "answer": 0,
+   "explain_ar": "المنظم يبقي الدورات كما هي، فالخانق يظهر أثره في ضغط مجمّع السحب.",
+   "explain_en": "The governor keeps the RPM as it is, so the effect of the throttle shows in the pressure of the intake manifold."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7, pp. 7-1 to 7-2 (governor, low and high pitch), pp. 7-5 to 7-9 (types of propellers, governor and the forces that turn the blades, Figures 7-11 and 7-13), p. 7-14 (Figure 7-24, constant-speed hub)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, pp. 7-5 to 7-7 (climb and cruise propellers, constant-speed propeller, pitch stops, order of power changes)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 12, pp. 12-5 to 12-7 (constant-speed propeller); Chapter 17, p. 17-11 (ground-adjustable propeller, preflight)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-6 (maximum and static RPM); Section 7, Propeller, p. 7-36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

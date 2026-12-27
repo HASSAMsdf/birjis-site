@@ -1,0 +1,310 @@
+{
+ "id": "E249",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 251,
+ "title_ar": "داخل الدعامة الهوائية الزيتية",
+ "title_en": "Inside an air/oil strut",
+ "ata": [
+  "32"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تقول أي عمل للسائل وأي عمل للغاز داخل الدعامة.",
+  "أن تتابع السائل عبر الفتحة من لحظة اللمس حتى الوقوف.",
+  "أن تشرح لماذا يكون رجوع المكبس بطيئاً.",
+  "أن تميّز من الخارج دعامة فقدت غازها من دعامة تسرّب سائلها."
+ ],
+ "objectives_en": [
+  "Say which job the fluid does and which job the gas does inside the strut.",
+  "Follow the fluid through the orifice from the moment of touchdown until the aircraft stands.",
+  "Explain why the return of the piston is slow.",
+  "Tell from outside a strut that has lost its gas from a strut that leaks its fluid."
+ ],
+ "summary_ar": "سائل يُدفع عبر ثقب صغير فيحوّل الضربة إلى حرارة، وغاز مضغوط يحمل الأنف عند الوقوف. ترى الاثنين يعملان من لحظة اللمس، ثم ترى ما يحدث حين ينقص أحدهما.",
+ "summary_en": "Fluid pushed through a small hole turns the blow into heat, and compressed gas holds the nose when the aircraft stands. You see both at work from the moment of touchdown, and then what happens when one of them is short.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "النابض وحده يقفز",
+   "heading_en": "A spring alone bounces",
+   "text": "أسقط كرة مطاط على الأرض: تنضغط، ثم تعيد إليك معظم الضربة قفزةً. لو كانت دعامة أنف السيسنا نابضاً فقط لفعلت الشيء نفسه: يهبط الأنف، ثم يقفز، ثم يهبط من جديد.\n\nللدعامة عملان مختلفان. الأول أن تأخذ طاقة الهبوط، أي الطاقة الحركية (Kinetic energy) للنزول، فلا تردها. والثاني أن تحمل الأنف ساعات وهو واقف. لذلك فيها مادتان: سائل للعمل الأول، وغاز مضغوط للثاني. الدرس E056 يعلمك خدمتها. هنا تدخل إلى داخلها وترى ماذا تفعل كل مادة في لحظة الهبوط.",
+   "text_en": "Drop a rubber ball on the ground: it is squeezed, then it gives most of the blow back to you as a bounce. If the Cessna's nose strut were only a spring, it would do the same: the nose comes down, then bounces, then comes down again.\n\nThe strut has two different jobs. The first is to take the energy of the landing, which is the kinetic energy of the downward movement, and not give it back. The second is to hold the nose up for hours while the aircraft stands. So there are two materials in it: a fluid for the first job, and a compressed gas for the second. Lesson E056 teaches you how to service it. Here you go inside and see what each material does in the moment of landing."
+  },
+  {
+   "type": "text",
+   "heading": "أنبوبان وفتحة",
+   "heading_en": "Two tubes and a hole",
+   "text": "اسم هذا النوع الدعامة الممتصة للصدمات (Shock strut). وهي أنبوبان يدخل أحدهما في الآخر. الأسطوانة العليا مثبتة في الطائرة، والأنبوب السفلي هو المكبس (Piston) اللامع الذي يحمل الشوكة والعجلة. في الأسفل حجرة مملوءة بالسائل، وفي الأعلى حجرة فيها غاز مضغوط: هواء أو نيتروجين. وبين الحجرتين فتحة الدعامة (Strut orifice)، ثقب صغير لا طريق للسائل غيره.\n\nويسد الفراغ بين الأنبوبين حشوة (Packing) عند فم الأسطوانة، وتحتها الحلقة الماسحة (Wiper ring) التي تكشط الغبار والطين عن المكبس قبل أن يصلا إلى الحشوة.\n\nفي 172S هذه الدعامة للعجلة الأمامية وحدها. والغاز فيها هواء، والسائل الهيدروليكي (Hydraulic fluid) فيها {{fact:fluid.hydraulic}}. أما الساقان الرئيسيتان فنابضان من الفولاذ، كما في الدرس E055.",
+   "text_en": "This type is called a shock strut. It is two tubes, one sliding inside the other. The upper cylinder is fixed to the aircraft, and the lower tube is the bright piston that carries the fork and the wheel. At the bottom there is a chamber full of fluid, and at the top a chamber with compressed gas: air or nitrogen. Between the two chambers is the strut orifice, a small hole that is the only way for the fluid.\n\nThe space between the two tubes is closed by a packing at the mouth of the cylinder. Below it the wiper ring scrapes dust and mud off the piston before they reach the packing.\n\nIn the 172S only the nose wheel has this strut. The gas in it is air, and its hydraulic fluid is {{fact:fluid.hydraulic}}. The two main legs are spring steel, as in lesson E055."
+  },
+  {
+   "type": "text",
+   "heading": "السائل يأكل الضربة",
+   "heading_en": "The fluid eats the blow",
+   "text": "تلمس العجلة الأرض فتتوقف عن النزول، والطائرة فوقها ما زالت تنزل. فيدخل المكبس في الأسطوانة، وتصغر حجرة السائل. والسائل لا ينضغط، فلا يبقى له إلا أن يندفع عبر الفتحة إلى الأعلى.\n\nادفع الماء من محقنة ضيقة الفم: كلما أسرعت قاومتك أكثر. هذه المقاومة هي التي تبطئ نزول الطائرة. والطاقة لا تختفي: تتحول إلى حرارة في السائل، ثم تخرج من جدار الدعامة إلى الهواء. ما صار حرارة لا يعود قفزة.",
+   "text_en": "The wheel touches the ground and stops going down, while the aircraft above it is still sinking. So the piston goes into the cylinder, and the fluid chamber gets smaller. The fluid cannot be compressed, so the only thing left for it is to rush up through the orifice.\n\nPush water out of a syringe with a narrow mouth: the faster you push, the more it resists you. This resistance is what slows the sinking of the aircraft. The energy does not disappear: it turns into heat in the fluid, and then leaves through the wall of the strut to the air. What has become heat does not come back as a bounce."
+  },
+  {
+   "type": "text",
+   "heading": "الغاز يحمل ويعيد",
+   "heading_en": "The gas holds and returns",
+   "text": "في الوقت نفسه يصغر مكان الغاز فيرتفع ضغطه، ويزيد دفعه كلما دخل المكبس أكثر. هو الذي يوقف المكبس بنعومة قبل نهاية المشوار. ثم يدفعه إلى الخارج بالطاقة القليلة التي خزنها.\n\nولو خرج المكبس بسرعة لضرب نهايته من الجهة الأخرى. لذلك يعود السائل إلى الأسفل من ممر ضيق أيضاً، وفي أكثر الدعامات جزء يضيّقه أكثر في طريق العودة. وهذا هو كبح الارتداد (Snubbing).\n\nوعندما تقف الطائرة لا يجري سائل، فلا تعمل الفتحة شيئاً. ضغط الغاز وحده يرفع الأنف، ينقله السائل إلى المكبس.",
+   "text_en": "At the same time the room for the gas gets smaller and its pressure rises, and it pushes harder the further the piston goes in. It is the gas that stops the piston softly before the end of its travel. Then it pushes the piston out again with the small energy that it stored.\n\nIf the piston came out quickly, it would strike the end on the other side. So the fluid also goes back down through a narrow way, and most struts have a part that narrows it further on the way back. This is called snubbing.\n\nWhen the aircraft stands still, no fluid flows, so the orifice does nothing. The pressure of the gas alone holds the nose up, and the fluid passes it on to the piston."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "strut_landing",
+   "caption": "هبوط واحد داخل دعامة الأنف، مبطّأ. مقطع للفكرة: لا نعرف من مصدر عام إن كانت في دعامة هذه الطائرة إبرة معايرة.",
+   "caption_en": "One landing inside the nose strut, slowed down. A section for the idea: no public source says whether this aircraft's strut has a metering pin.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "دعامة الأنف الحقيقية وجسمها من زجاج: مكبس ينزلق، وصفيحة فيها فتحة صغيرة، وحشوة عند الفم، وصمام في الأعلى.",
+     "text_en": "The real nose strut with a glass body: a piston that slides, a plate with a small orifice, a packing at the mouth, and a valve at the top."
+    },
+    {
+     "at": 0.2,
+     "show": 0.32,
+     "text": "قبل اللمس المكبس ممدود: سائل في الأسفل، وغاز مضغوط فوقه. والعدسة تريك الفتحة بينهما.",
+     "text_en": "Before touchdown the piston is out: fluid at the bottom, and compressed gas above it. The lens shows you the orifice between them."
+    },
+    {
+     "at": 0.36,
+     "show": 0.405,
+     "text": "توقفت العجلة والطائرة ما زالت تنزل. يندفع السائل من الفتحة إلى الأعلى ويسخن، فتقل الحركة وترتفع الحرارة.",
+     "text_en": "The wheel has stopped and the aircraft is still sinking. The fluid rushes up through the orifice and warms, so the motion falls and the heat rises."
+    },
+    {
+     "at": 0.5,
+     "show": 0.585,
+     "text": "الغاز المضغوط يدفع المكبس إلى الخارج. السائل يرجع إلى الأسفل من ممر ضيق، فالعودة بطيئة بلا قفزة.",
+     "text_en": "The squeezed gas pushes the piston out. The fluid goes back down through a narrow way, so the return is slow, without a bounce."
+    },
+    {
+     "at": 0.66,
+     "show": 0.755,
+     "text": "توقف كل شيء. السائل ساكن في الفتحة، وضغط الغاز وحده يحمل وزن الأنف.",
+     "text_en": "Everything has stopped. The fluid is still in the orifice, and the pressure of the gas alone carries the weight of the nose."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "مطب واحد لثلاث دعامات. السليمة تبلعه. التي بلا غاز ترسل الضربة إلى الهيكل. والتي على اليمين تفقد سائلها من الحشوة.",
+     "text_en": "One bump for three struts. The sound one swallows it. The one without gas sends the blow to the airframe. The one on the right is losing its fluid at the packing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "هل الفتحة ثابتة؟",
+   "heading_en": "Is the hole always the same?",
+   "text": "يذكر كتاب هيكل الطائرة أن في أكثر الدعامات إبرة معايرة (Metering pin) تدخل في الفتحة فتضيّقها مع الحركة، وأن بعضها فيه أنبوب مثقوب يقوم بهذا العمل. ولم نجد مصدراً عاماً يقول ماذا في دعامة هذه الطائرة، فلم نرسم شيئاً منهما. وحامل الصفيحة الذي تراه في المجسّم وفي المقطع شكل اخترناه للرسم. والفكرة واحدة في كل الأنواع: سائل، وفتحة، وحرارة. ودليل الصيانة هو الذي يحدد ما في دعامتك.",
+   "text_en": "The airframe handbook says that most struts have a metering pin that goes into the orifice and narrows it as the strut moves, and that some have a tube with holes that does this work. We found no public source that says what is inside this aircraft's strut, so we have drawn neither. The holder of the plate that you see in the model and in the section is a shape that we chose for the drawing. The idea is the same in all types: fluid, a hole, and heat. The maintenance manual decides what is in your strut."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ الدعامة من الخارج",
+   "title_en": "Read the strut from outside",
+   "items": [
+    "انظر والطائرة واقفة إلى امتداد الدعامة (Strut extension)، وهو طول الجزء الظاهر من المكبس، وقارنه بما يحدده الدليل.",
+    "مكبس قصير وجاف: الغالب أن الغاز خرج. ابحث أولاً عند الصمام.",
+    "مكبس قصير وعليه سائل نازل: الحشوة تسرّب. افحص سطح المكبس، فخدش واحد يقطع الحشوة الجديدة أيضاً.",
+    "مكبس بارتفاع عادي لكنه يضرب نهايته عند كل مطب: قد يكون السائل ناقصاً والغاز يخفي ذلك.",
+    "لا تنفخ وتمضِ. سجّل ما رأيت، والخدمة بترتيب الدرس E056."
+   ],
+   "items_en": [
+    "While the aircraft stands, look at the strut extension, which is the length of the piston that shows, and compare it with what the manual gives.",
+    "A short, dry piston: most likely the gas has gone out. Look first at the valve.",
+    "A short piston with running fluid on it: the packing leaks. Inspect the surface of the piston, because one scratch cuts the new packing as well.",
+    "A piston at a normal height that hits its end at every bump: the fluid may be low, and the gas hides it.",
+    "Do not just inflate it and go. Record what you saw, and service it in the order of lesson E056."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ضغط محبوس",
+   "title_en": "Trapped pressure",
+   "text": "خلف الصمام غاز مضغوط يدفع أجزاء ثقيلة. لا يُفك أي جزء من الدعامة قبل تفريغ الضغط كله، والفني يقف إلى جانب الصمام لا أمامه. وقيمة الضغط ومستوى السائل من لوحة التعليمات ودليل الصيانة، لا من الذاكرة.",
+   "text_en": "Behind the valve there is compressed gas that pushes heavy parts. No part of the strut is taken apart before all the pressure is released, and the technician stands to the side of the valve, not in front of it. The pressure and the fluid level come from the instruction plate and the maintenance manual, not from memory."
+  },
+  {
+   "type": "show3d",
+   "label": "ادخل إلى دعامة الأنف: المكبس وصفيحة الفتحة والحشوة والصمام",
+   "label_en": "Go inside the nose strut: piston, orifice plate, seals and valve",
+   "parts": [
+    "nose_strut_piston",
+    "strut_orifice",
+    "strut_seal",
+    "nose_strut_valve",
+    "nose_gear_strut"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "check",
+   "q_ar": "دعامة نُفخت بالغاز حتى صار ارتفاعها طبيعياً، لكن السائل فيها قليل. كيف تكون عند الوقوف، وكيف تكون عند الهبوط؟",
+   "q_en": "A strut was inflated until its height looked normal, but it has little fluid. How is it when standing, and how is it in a landing?",
+   "a_ar": "عند الوقوف تبدو سليمة، لأن الغاز هو الذي يحمل الوزن. وعند الهبوط لا يجد المكبس سائلاً كافياً يقاومه عبر الفتحة، فيصل إلى نهايته وتنتقل الضربة إلى الهيكل.",
+   "a_en": "When standing it looks sound, because it is the gas that holds the weight. In a landing the piston does not find enough fluid to resist it through the orifice, so it reaches its end and the blow goes to the airframe."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الغاز هو الذي يمتص الهبوط.» الغاز يخزن ويعيد. الذي يستهلك الطاقة هو السائل وهو يعبر الفتحة.\n\n«السائل يحمل الطائرة وهي واقفة.» السائل ينقل الضغط فقط. لو خرج الغاز لنزل الأنف والسائل كله ما زال في الدعامة.\n\n«كلما زاد الغاز صارت الدعامة أفضل.» الضغط الزائد يجعلها قاسية قليلة الحركة، والسائل لا يعمل إلا إذا تحرك المكبس.\n\n«الدعامة الهابطة تحتاج إلى نفخ فقط.» الغاز لا يختفي وحده. ابحث عن الطريق الذي خرج منه.",
+   "text_en": "\"It is the gas that absorbs the landing.\" The gas stores and gives back. What uses up the energy is the fluid as it crosses the orifice.\n\n\"The fluid holds the aircraft up when it stands.\" The fluid only passes the pressure on. If the gas went out, the nose would come down with all the fluid still in the strut.\n\n\"The more gas, the better the strut.\" Too much pressure makes it hard and it moves little, and the fluid works only if the piston moves.\n\n\"A low strut only needs to be inflated.\" Gas does not vanish by itself. Look for the way it went out."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عند الهبوط يدفع المكبس السائل عبر ثقب صغير، فتصير طاقة الضربة حرارة. والغاز ينضغط، فيوقف المكبس بنعومة ويعيده، والعودة بطيئة لأن السائل يرجع من ممر ضيق. وعند الوقوف يحمل الغاز وحده الأنف. دعامة بلا غاز تنزل، ودعامة بلا سائل كافٍ تضرب نهايتها.",
+   "text_en": "In a landing the piston pushes the fluid through a small hole, and the energy of the blow becomes heat. The gas is squeezed, stops the piston softly and returns it, and the return is slow because the fluid goes back through a narrow way. When standing, the gas alone holds the nose. A strut without gas goes down, and a strut without enough fluid strikes its end."
+  }
+ ],
+ "key_terms": [
+  "shock_strut",
+  "strut_orifice_hole",
+  "piston",
+  "packing_seal",
+  "wiper_ring",
+  "snubbing",
+  "metering_pin",
+  "strut_extension",
+  "hydraulic_fluid",
+  "kinetic_energy"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "strut_orifice",
+  "strut_seal",
+  "nose_strut_valve"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أين تذهب معظم طاقة الضربة في دعامة هوائية زيتية سليمة؟",
+   "q_en": "Where does most of the energy of the blow go in a sound air/oil strut?",
+   "choices_ar": [
+    "تبقى مخزونة في الغاز",
+    "حرارة في السائل وهو يعبر الفتحة",
+    "تعود إلى العجلة",
+    "إلى هيكل الطائرة مباشرة"
+   ],
+   "choices_en": [
+    "It stays stored in the gas",
+    "Into heat in the fluid as it crosses the orifice",
+    "Back to the wheel",
+    "Straight to the airframe"
+   ],
+   "answer": 1,
+   "explain_ar": "مقاومة الفتحة تحوّل الحركة إلى حرارة، والحرارة لا تعود قفزة.",
+   "explain_en": "The resistance of the orifice turns motion into heat, and heat does not come back as a bounce."
+  },
+  {
+   "q_ar": "ما الذي يحمل الأنف والطائرة واقفة لا تتحرك؟",
+   "q_en": "What holds the nose up while the aircraft stands still?",
+   "choices_ar": [
+    "جريان السائل في الفتحة",
+    "احتكاك الحشوة",
+    "الحلقة الماسحة",
+    "ضغط الغاز"
+   ],
+   "choices_en": [
+    "The flow of fluid in the orifice",
+    "The friction of the packing",
+    "The wiper ring",
+    "The pressure of the gas"
+   ],
+   "answer": 3,
+   "explain_ar": "بلا حركة لا يجري سائل. الغاز يضغط، والسائل ينقل ضغطه إلى المكبس.",
+   "explain_en": "Without motion no fluid flows. The gas presses, and the fluid passes its pressure on to the piston."
+  },
+  {
+   "q_ar": "لماذا يُجعل رجوع السائل بطيئاً بعد الانضغاط؟",
+   "q_en": "Why is the return of the fluid made slow after the compression?",
+   "choices_ar": [
+    "حتى لا تمتد الدعامة بعنف وتضرب نهايتها",
+    "حتى يبرد الإطار",
+    "حتى يزيد ضغط الغاز",
+    "حتى يخرج الهواء من الصمام"
+   ],
+   "choices_en": [
+    "So that the strut does not extend violently and strike its end",
+    "So that the tire cools",
+    "So that the gas pressure rises",
+    "So that air leaves through the valve"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا كبح الارتداد: يمنع القفز ويحمي الدعامة عند نهاية الامتداد.",
+   "explain_en": "This is snubbing: it prevents the bounce and protects the strut at the end of its extension."
+  },
+  {
+   "q_ar": "مكبس قصير جداً والطائرة واقفة، وسطحه جاف تماماً. أين تبحث أولاً؟",
+   "q_en": "The piston is very short while the aircraft stands, and its surface is quite dry. Where do you look first?",
+   "choices_ar": [
+    "في الإطار",
+    "في المروحة",
+    "عند صمام الغاز",
+    "في الساقين الرئيسيتين"
+   ],
+   "choices_en": [
+    "In the tire",
+    "In the propeller",
+    "At the gas valve",
+    "In the main legs"
+   ],
+   "answer": 2,
+   "explain_ar": "الجفاف يبعد الشك عن الحشوة، فالأقرب أن الغاز خرج من الصمام أو من قاعدته.",
+   "explain_en": "The dryness moves suspicion away from the packing, so the gas most likely left through the valve or round its base."
+  },
+  {
+   "q_ar": "هذه المرة نزلت العجلة الأمامية على الأرض أبطأ. ماذا يتغير في مقاومة الفتحة؟",
+   "q_en": "This time the nose wheel came down on the ground more slowly. What changes in the resistance of the orifice?",
+   "choices_ar": [
+    "تزيد، لأن السائل يجد وقتاً",
+    "تقل، لأن السائل يعبر أبطأ",
+    "لا تتغير أبداً",
+    "تنتقل إلى الغاز"
+   ],
+   "choices_en": [
+    "It grows, because the fluid has time",
+    "It gets less, because the fluid crosses more slowly",
+    "It never changes",
+    "It moves to the gas"
+   ],
+   "answer": 1,
+   "explain_ar": "مقاومة الفتحة تتبع سرعة السائل، كفم المحقنة: دفع أبطأ، مقاومة أقل.",
+   "explain_en": "The resistance of the orifice follows the speed of the fluid, like the mouth of a syringe: a slower push, less resistance."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, Shock Struts, pp. 13-7 to 13-9, Figures 13-16 and 13-17; Shock Strut Operation, pp. 13-10 to 13-11, Figure 13-23; servicing, pp. 13-12 to 13-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Landing Gear System, p. 7-22; Section 8, p. 8-23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
