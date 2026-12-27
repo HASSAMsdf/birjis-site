@@ -1,0 +1,100 @@
+{
+ "id": "ignition_lead",
+ "no": 328,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "سلك الإشعال المحجوب",
+ "name_en": "Shielded ignition lead",
+ "function_ar": "سلك يحمل الجهد العالي من الماغنيتو إلى شمعة واحدة، وحوله ضفيرة معدنية تمنع التشويش على الراديو.",
+ "function_en": "A wire that carries the high voltage from the magneto to one plug, with a metal braid round it that keeps the interference out of the radios.",
+ "description_ar": "سلك الإشعال المحجوب (Shielded ignition lead, ATA 74) واحد من أسلاك حزمة الإشعال، والمجسّم يبيّن سلك الشمعة العلوية للأسطوانة الأمامية اليمنى. لو قطعته لوجدت أربع طبقات: موصل في الوسط، ثم عازل سميك من السيليكون، ثم ضفيرة معدنية، ثم غلاف رقيق يحميه من الحرارة والاهتزاز. الضفيرة موصولة بالأرض من الطرفين، فتمسك الموجات التي تصنعها الشرارة قبل أن تصل إلى الراديو. وفي طرفه عند الشمعة كمّ عازل يدخل في تجويفها، وفي رأسه نابض يلامس القطب المركزي، وصامولة تشده على الشمعة. وتأخذ الضفيرة شيئاً من طاقة الشرارة، لأن السلك المحجوب يتصرف مثل مكثف طويل. وضعف العازل لا يُرى دائماً: يتسرب الجهد إلى الضفيرة بدل أن يقفز في الشمعة، ويظهر ذلك أكثر عند القدرة العالية، لأن ضغط الأسطوانة يصعّب القفز بين القطبين. مثال من الساحة: فحص المغانيط على الأرض مقبول، ثم خشونة عند الإقلاع. يختبر الفني الأسلاك واحداً واحداً فيجد سلكاً يسرّب.",
+ "description_en": "The shielded ignition lead (ATA 74) is one of the wires of the ignition harness; the model shows the one to the upper plug of the front right cylinder. Cut through it and you find four layers: a conductor in the middle, then thick silicone insulation, then a metal braid, then a thin coating that protects it from heat and vibration. The braid is grounded at both ends, so it catches the waves that the spark makes before they reach the radios. At the plug end there is an insulating sleeve that goes into the plug's well, a spring at its tip that touches the center electrode, and a nut that holds it on the plug. The braid takes a little of the spark's energy, because a shielded lead behaves like a long capacitor. Weak insulation cannot always be seen: the voltage leaks to the braid instead of jumping in the plug, and this shows more at high power, because the pressure in the cylinder makes the jump between the electrodes harder. A flight line example: the magneto check on the ground is acceptable, then there is roughness on takeoff. The technician tests the leads one by one and finds one that leaks.",
+ "location_ar": "من غطاء الماغنيتو الأيسر، فوق المحرك، إلى الشمعة العلوية في الأسطوانة الأمامية على اليمين. بقية الأسلاك مرسومة في حزمة الإشعال.",
+ "location_en": "From the left magneto's cap, over the engine, to the upper plug of the front cylinder on the right. The other leads are drawn in the ignition harness.",
+ "mesh_nodes": [
+  "ignition_lead"
+ ],
+ "camera": {
+  "pos": [
+   2,
+   1.94,
+   1.38
+  ],
+  "target": [
+   1.56,
+   1.49,
+   0.12
+  ]
+ },
+ "explode": [
+  -0.17354577541645017,
+  0.21973134468050542,
+  0
+ ],
+ "inspection_ar": [
+  "الغلاف والضفيرة على طول السلك: بلا تشقق ولا احتكاك ولا خيوط معدنية مقطوعة.",
+  "المسار: بعيد عن أنابيب العادم، ومثبت بالمشابك، وبلا ثني حاد عند الشمعة.",
+  "طرف الشمعة: الكمّ بلا شقوق ولا خطوط كربون، والنابض غير منثنٍ، وقلاووظ الصامولة سليم.",
+  "افصله بسحب مستقيم على محور الشمعة، فالسحب المائل يكسر عازلها.",
+  "اختبر الاستمرارية والعزل بجهاز فحص أسلاك الإشعال حسب تعليمات صانعه."
+ ],
+ "inspection_en": [
+  "The coating and braid along the whole lead: no cracks, no chafing and no broken strands of braid.",
+  "The route: away from the exhaust pipes, held by its clamps, with no sharp bend at the plug.",
+  "The plug end: the sleeve without cracks or carbon lines, the spring not bent, the nut's threads sound.",
+  "Take it off by pulling straight along the plug's axis, because a sideways pull breaks the plug's insulator.",
+  "Test continuity and insulation with an ignition lead tester according to its manufacturer's instructions."
+ ],
+ "pilot_notes_ar": [
+  "تشويش في الراديو يتغير مع دورات المحرك قد يكون من حجب مقطوع أو صامولة مرتخية: أبلغ عنه.",
+  "لكل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات من ماغنيتوين مختلفين، فسلك واحد معطل لا يوقف الأسطوانة، لكنه يظهر في فحص المغانيط."
+ ],
+ "pilot_notes_en": [
+  "Radio noise that changes with the engine's speed may come from broken shielding or a loose nut: report it.",
+  "Each cylinder has {{fact:ignition.plugs_per_cylinder}} plugs fed by different magnetos, so one bad lead does not stop the cylinder, but it shows in the magneto check."
+ ],
+ "related": [
+  "ignition_harness",
+  "spark_plug",
+  "plug_center_electrode",
+  "plug_insulator",
+  "distributor_block",
+  "magnetos"
+ ],
+ "lessons": [
+  "E083",
+  "E084",
+  "E135",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [
+  "ignition.plugs_per_cylinder"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-7 – 4-8, Figures 4-11 – 4-13; p. 4-31; p. 4-36, Figure 4-59; p. 4-41 – 4-42, Figure 4-70"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع نهاية السلك (كمّ ونابض وصامولة) ومساره في هذا المحرك.",
+   "reason": "PP ص 4-8 يصف هذا التركيب عموماً، ودليل NAV III القسم 7 ص 7-34 يحدد أي ماغنيتو يغذي أي شمعة. نوع النهاية والمسار والمشابك من كتالوج قطع المحرك ودليل الصيانة، ولم يُفتحا؛ المسار في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الضفيرة مؤرّضة من الطرفين، وتشويش الراديو المتغير مع الدورات قد يكون من حجب مقطوع.",
+   "reason": "PP ص 4-7 يذكر أن الحجب يوصل المجالات إلى الأرض ويقلل التشويش، ولا يذكر الطرفين ولا هذه العلامة بهذا اللفظ."
+  }
+ ]
+}

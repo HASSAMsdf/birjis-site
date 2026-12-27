@@ -1,0 +1,104 @@
+{
+ "id": "impulse_coupling",
+ "no": 326,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "الوصلة الدافعة",
+ "name_en": "Impulse coupling",
+ "function_ar": "وصلة بنابض بين المحرك والماغنيتو: عند التشغيل تؤخر الشرارة وتدير المغناطيس بنفضة سريعة لتقوى.",
+ "function_en": "A sprung coupling between engine and magneto: during starting it delays the spark and snaps the magnet round quickly to strengthen it.",
+ "description_ar": "الوصلة الدافعة (Impulse coupling, ATA 74) تنقل الدوران من المحرك إلى عمود الماغنيتو عبر نابض. أجزاؤها جسم يديره المحرك، ونابض ملفوف، وصرّة على عمود المغناطيس لها ثقلان متحركان. عند التشغيل يدور المحرك ببطء، وهذا الدوران لا يكفي لشرارة قوية، وتوقيتها المبكر قد يعيد المكبس إلى الوراء. فيعلق أحد الثقلين بمسمار إيقاف في جسم الماغنيتو، ويقف المغناطيس بينما يلتف النابض. وحين يقترب المكبس من أعلى مشواره يفلت الثقل، فينفض النابض المغناطيس بسرعة، وتأتي الشرارة متأخرة وقوية. وبعد أن يعمل المحرك تدفع القوة الطاردة الثقلين إلى الخارج فلا يعلقان، وتصبح الوصلة قطعة واحدة ويعود التوقيت العادي. الطقة التي تسمعها عند إدارة المروحة ببطء هي صوتها. ويذكر دليل 172S أن تدوير المروحة عكس اتجاهها قبل تشغيل بارد يفصل هذه الوصلات فيقل احتمال الاشتعال. مثال من الشتاء: محرك لا يشتعل صباحاً ولا تُسمع الطقة، والسبب زيت متجمد يمسك الثقلين.",
+ "description_en": "The impulse coupling (ATA 74) carries the rotation from the engine to the magneto's shaft through a spring. Its parts are a body turned by the engine, a coiled spring, and a hub on the magnet's shaft with two moving flyweights. During starting the engine turns slowly; that is not enough for a strong spark, and a spark at the normal early timing could push the piston back. So one of the weights catches on a stop pin in the magneto's housing, and the magnet stands still while the spring winds up. When the piston comes near the top of its stroke the weight is released, the spring snaps the magnet round, and the spark comes late and strong. Once the engine runs, centrifugal force swings the weights outward so that they no longer catch; the coupling becomes one solid piece and the timing returns to normal. The click you hear when the propeller is turned slowly is its sound. The 172S manual says that turning the propeller against its normal direction before a cold start disengages these couplings, which lowers the chance of an unwanted ignition. A winter example: an engine does not fire in the morning and no click is heard, because congealed oil is holding the weights.",
+ "location_ar": "على طرف عمود الماغنيتو الأمامي، بين جسمه وترس إدارته داخل علبة الملحقات. مرسومة على الماغنيتو الأيسر.",
+ "location_en": "On the front end of the magneto's shaft, between its housing and its drive gear inside the accessory housing. It is drawn on the left magneto.",
+ "mesh_nodes": [
+  "impulse_coupling"
+ ],
+ "camera": {
+  "pos": [
+   1.07,
+   1.62,
+   -0.32
+  ],
+  "target": [
+   1.38,
+   1.47,
+   -0.08
+  ]
+ },
+ "explode": [
+  0.15,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "حواف التماس على الجسم والثقلين: اهتراء زائد يمنع التعليق أو يغيّر لحظة الإفلات.",
+  "الثقلان على محوريهما: حركة حرة بلا ارتخاء، وبلا زيت متجمد أو رواسب.",
+  "الجسم حول محاور الثقلين: بلا شقوق.",
+  "المغنطة: ثقل ممغنط لا يعلق بمسمار الإيقاف، فيضيع التشغيل والماغنيتو سليم.",
+  "النابض ومسامير الإيقاف: بلا كسر؛ قطعة مكسورة تسقط بين تروس الملحقات."
+ ],
+ "inspection_en": [
+  "The contact edges of the body and the weights: excess wear prevents catching or changes the moment of release.",
+  "The weights on their axles: free movement without looseness, and no congealed oil or sludge.",
+  "The body round the axles of the weights: no cracks.",
+  "Magnetism: a magnetized weight does not catch on the stop pin, so starting is lost although the magneto is sound.",
+  "The spring and the stop pins: not broken; a broken piece falls among the accessory gears."
+ ],
+ "pilot_notes_ar": [
+  "الطقة عند إدارة المروحة ببطء طبيعية، وهي دليل أن الوصلة تعمل.",
+  "لا تدر المروحة بيدك إلا إذا دُرّبت على ذلك وتأكدت من الإطفاء: هذه الوصلة تكفي وحدها لصنع شرارة قوية بحركة بطيئة.",
+  "تشغيل صعب مع بادئ قوي ووقود صحيح، ولا طقة تُسمع: أخبر الصيانة بذلك تحديداً."
+ ],
+ "pilot_notes_en": [
+  "The click when the propeller is turned slowly is normal and shows that the coupling works.",
+  "Do not turn the propeller by hand unless you are trained for it and sure the ignition is off: this coupling alone can make a strong spark from a slow movement.",
+  "Hard starting with a strong starter and correct fuel, and no click heard: tell maintenance exactly that."
+ ],
+ "related": [
+  "magnetos",
+  "magneto_rotor",
+  "magneto_drive_gear",
+  "accessory_housing",
+  "starter_motor",
+  "propeller"
+ ],
+ "lessons": [
+  "E083",
+  "E071",
+  "P072",
+  "E171",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-49"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-17; p. 4-19 – 4-22, Figures 4-33 – 4-36"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-36"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على أي ماغنيتو توجد الوصلة في هذا المحرك: الأيسر وحده أم الاثنان.",
+   "reason": "NAV III القسم 4 ص 4-49 يذكر الوصلات الدافعة بصيغة الجمع لطائرة 172S ولا يحدد مكانها، وPP ص 4-20 يقول إنها عادة على الأيسر. رُسمت على الأيسر؛ يُطابق مع كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "قطعة مكسورة من الوصلة قد تسقط بين تروس الملحقات.",
+   "reason": "ملاحظة عامة معروفة في الورش؛ لم أجدها في كتب FAA التي قُرئت."
+  }
+ ]
+}

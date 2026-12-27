@@ -1,0 +1,96 @@
+{
+ "id": "distributor_gear",
+ "no": 324,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "ترس الموزّع ودوّاره",
+ "name_en": "Distributor gear and rotor",
+ "function_ar": "ترس كبير يديره ترس المغناطيس، وعليه ذراع معدنية تسلّم الجهد العالي إلى أطراف الأسلاك واحداً بعد الآخر.",
+ "function_en": "A large gear driven by the gear on the magnet's shaft; its metal finger hands the high voltage to the lead terminals one after another.",
+ "description_ar": "ترس الموزّع ودوّاره (Distributor gear and rotor, ATA 74) هو الجزء المتحرك من الموزّع. يعشّق فيه الترس الصغير الذي على عمود المغناطيس. ومادته عازلة، وفيها موصل معدني ينتهي بذراع. يصل الجهد العالي من الملف إلى وسط الترس، ثم إلى الذراع، ومنها يقفز فجوة هواء صغيرة إلى الطرف المقابل في كتلة الموزّع، ثم إلى سلك إشعال واحد. ويدور الموزّع بنصف سرعة عمود المرفق، لأن كل أسطوانة تحتاج إلى شرارة واحدة كل دورتين للمحرك رباعي الأشواط. لذلك يجب أن يعشّق الترسان على العلامة: خطأ سنّ واحدة يجعل الذراع بعيدة عن الطرف لحظة الشرارة، فيضعف الجهد أو يذهب إلى أسطوانة أخرى. وسطح الترس العازل يجب أن يبقى نظيفاً وجافاً. مثال من الورشة: يُجمع ماغنيتو بعد العَمرة ولا يعمل المحرك عليه وحده. يفتحه الفني فيجد علامة الترس الكبير منزاحة عن علامة الصغير، فيعيد التعشيق ثم يتحقق من التوقيت.",
+ "description_en": "The distributor gear and rotor (ATA 74) is the moving part of the distributor. The small gear on the magnet's shaft meshes with it. Its material is an insulator, with a metal conductor in it that ends in a finger. The high voltage goes from the coil to the middle of the gear, then to the finger, and from there jumps a small air gap to the terminal opposite it in the distributor block, and so to one ignition lead. The distributor turns at half the crankshaft's speed, because each cylinder of a four-stroke engine needs one spark every two turns. The two gears must therefore mesh on their marks: an error of a single tooth leaves the finger away from the terminal at the moment of the spark, so the voltage is weakened or goes to another cylinder. The gear's insulating surface must stay clean and dry. A shop example: a magneto is assembled after overhaul and the engine does not run on it alone. The technician opens it, finds the large gear's mark away from the small gear's mark, meshes them again and then checks the timing.",
+ "location_ar": "في أعلى مؤخرة الماغنيتو، فوق محور المغناطيس وخلف الملف، ووجهه نحو كتلة الموزّع. مرسوم في الماغنيتو الأيسر.",
+ "location_en": "At the top of the magneto's rear, above the magnet's axis and behind the coil, facing the distributor block. It is drawn in the left magneto.",
+ "mesh_nodes": [
+  "distributor_gear"
+ ],
+ "camera": {
+  "pos": [
+   1.02,
+   1.63,
+   -0.32
+  ],
+  "target": [
+   1.33,
+   1.49,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.15,
+  0.03,
+  0
+ ],
+ "inspection_ar": [
+  "الأسنان: بلا كسر ولا تشقق ولا اهتراء، ولا لعب زائد مع الترس الصغير.",
+  "الذراع المعدنية: ثابتة وغير محترقة الطرف.",
+  "السطح العازل: بلا زيت ولا وسخ ولا خطوط كربون، ويُنظف ويُشمّع بالمواد المعتمدة.",
+  "علامات التعشيق بين الترسين في مواضعها قبل إغلاق الجسم.",
+  "محاور الدوران: بلا ارتخاء ولا أثر احتكاك في الكتلة المقابلة."
+ ],
+ "inspection_en": [
+  "The teeth: not broken, cracked or worn, and without excess play against the small gear.",
+  "The metal finger: secure, and its tip not burned.",
+  "The insulating surface: free of oil, dirt and carbon lines, cleaned and waxed with the approved materials.",
+  "The meshing marks of the two gears in their places before the housing is closed.",
+  "The pivots: no looseness and no rubbing marks in the block opposite."
+ ],
+ "pilot_notes_ar": [
+  "كل ماغنيتو له موزّعه الخاص، فتعطل أحدهما يُفقدك شمعة واحدة في كل أسطوانة لا الشمعتين.",
+  "محرك يعمل جيداً على أحد الماغنيتوين ويضطرب بشدة على الآخر يُعاد إلى الصيانة ولا يُقلع به."
+ ],
+ "pilot_notes_en": [
+  "Each magneto has its own distributor, so losing one costs you one plug in every cylinder, not both.",
+  "An engine that runs well on one magneto and very roughly on the other goes back to maintenance and does not take off."
+ ],
+ "related": [
+  "magnetos",
+  "distributor_block",
+  "magneto_rotor",
+  "magneto_coil",
+  "ignition_lead"
+ ],
+ "lessons": [
+  "E083",
+  "E142",
+  "E104",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-6, Figure 4-10; p. 4-10, Figure 4-17; p. 4-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "دوّار الموزّع في ماغنيتو هذا المحرك جزء من ترسه، وتعشيقه مع ترس المغناطيس على علامات.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج. عدد الأسنان في المجسّم اختيار للرسم يحقق نسبة نصف السرعة."
+  },
+  {
+   "claim_ar": "خطأ سنّ واحدة في التعشيق يضعف الشرارة أو يوجهها إلى أسطوانة أخرى.",
+   "reason": "نتيجة منطقية من شرح PP ص 4-3 و4-6 (الموزّع أحد ثلاثة شروط للشرارة)؛ لم أجدها بهذا اللفظ."
+  }
+ ]
+}

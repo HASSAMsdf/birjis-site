@@ -1,0 +1,92 @@
+{
+ "id": "magneto_capacitor",
+ "no": 323,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "مكثف الماغنيتو",
+ "name_en": "Magneto capacitor",
+ "function_ar": "مكثف موصول على التوازي مع نقاط القطع: يمنع التقوس عند فتحها ويسرّع انهيار المجال فتقوى الشرارة.",
+ "function_en": "A capacitor connected in parallel with the breaker points: it prevents arcing as they open and speeds up the collapse of the field, so the spark is stronger.",
+ "description_ar": "مكثف الماغنيتو (Magneto capacitor, ATA 74)، ويسمى أيضاً Condenser، علبة معدنية أسطوانية صغيرة في داخلها صفائح رقيقة يفصلها عازل. وهو موصول على التوازي مع نقاط القطع. لحظة فتح النقاط يبحث تيار الملف الأولي عن طريق، ولولا المكثف لقفز قوساً بين التماسين. فيستقبل المكثف هذا التيار، ويتوقف التقوس، وينهار المجال حول الملف أسرع، فيرتفع الجهد في الملف الثانوي. ولذلك يظهر عطل المكثف في مكانين: شرارة ضعيفة عند الشمعة، ونقاط تحترق بسرعة. والمسمار الملولب الخارج من مؤخرته في المجسّم هو الموضع الذي يوصل به سلك التأريض القادم من مفتاح الإشعال. مثال من الورشة: يستبدل الفني نقاط القطع، وبعد مدة قصيرة يجد السطح خشناً متبلوراً وجوانبه سوداء. لم تكن النقاط هي السبب، بل مكثف دائرته مقطوعة. لذلك يُفحص المكثف كلما استُبدلت النقاط.",
+ "description_en": "The magneto capacitor (ATA 74), also called the condenser, is a small cylindrical metal can with thin plates inside it, separated by an insulator. It is connected in parallel with the breaker points. At the moment the points open, the primary current looks for a path, and without the capacitor it would jump as an arc between the contacts. The capacitor takes this current instead, the arcing stops, and the field round the coil collapses faster, so the voltage in the secondary winding rises. A faulty capacitor therefore shows in two places: a weak spark at the plug, and points that burn quickly. The threaded stud that comes out of its back in the model is where the ground wire from the ignition switch is connected. A shop example: a technician replaces the breaker points, and after a short time finds their surface coarse and crystalline, with black sides. The points were not the cause; the capacitor was open-circuited. That is why the capacitor is checked whenever the points are replaced.",
+ "location_ar": "في أسفل مؤخرة الماغنيتو تحت نقاط القطع، ومسماره الملولب يخرج من الغطاء نحو الجدار الناري. مرسوم في الماغنيتو الأيسر، وفي الأيمن يظهر مسماره فقط.",
+ "location_en": "Low at the back of the magneto below the breaker points; its threaded stud comes out through the cover towards the firewall. It is drawn in the left magneto; on the right one only its stud is shown.",
+ "mesh_nodes": [
+  "magneto_capacitor"
+ ],
+ "camera": {
+  "pos": [
+   1.05,
+   1.55,
+   -0.37
+  ],
+  "target": [
+   1.33,
+   1.45,
+   -0.07
+  ]
+ },
+ "explode": [
+  -0.11,
+  -0.06,
+  0
+ ],
+ "inspection_ar": [
+  "السعة والتسرب والمقاومة تُقاس بجهاز فحص المكثفات، وتُقارن بحدود صانع الماغنيتو.",
+  "العلبة والسلك: بلا انبعاج ولا شقوق، والطرف ثابت غير مرتخٍ.",
+  "سطح نقاط القطع دليل عليه: تبلور خشن مع سواد الجوانب يشير إلى مكثف مقطوع.",
+  "نظّفه بقماش مبلل بالمذيب المعتمد ولا تغمره، فقد يتسرب السائل إلى داخله ويقصره.",
+  "وصلة سلك التأريض على المسمار الخارجي: نظيفة ومشدودة ومعزولة عن الجسم."
+ ],
+ "inspection_en": [
+  "Capacity, leakage and resistance are measured with a capacitor tester and compared with the magneto manufacturer's limits.",
+  "The can and its wire: no dents and no cracks, and the terminal secure, not loose.",
+  "The breaker point surface is evidence of its condition: coarse crystals with black sides point to an open-circuited capacitor.",
+  "Clean it with a cloth moistened with the approved solvent and do not immerse it, because the liquid may seep inside and short it.",
+  "The ground wire's connection on the outside stud: clean, tight and insulated from the housing."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه في الفحص الخارجي، لكن هبوطاً كبيراً متكرراً على الماغنيتو نفسه بعد تنظيف الشمعات قد يقود الفني إليه.",
+  "سلك التأريض يصل إلى مؤخرة الماغنيتو؛ إذا انقطع بقي الماغنيتو حياً والمفتاح على OFF، فعامل المروحة دائماً كأنها حية."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the preflight inspection, but a large drop that keeps returning on the same magneto after the plugs are cleaned may lead the technician to it.",
+  "The ground wire ends at the back of the magneto; if it breaks, the magneto stays live with the switch at OFF, so always treat the propeller as live."
+ ],
+ "related": [
+  "magnetos",
+  "breaker_points",
+  "magneto_coil",
+  "ignition_switch",
+  "distributor_block"
+ ],
+ "lessons": [
+  "E083",
+  "E135",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-3, Figure 4-5; p. 4-9, Figures 4-15, 4-16; p. 4-10, Figure 4-17; p. 4-40 – 4-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48; Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المكثف في غطاء الماغنيتو الخلفي، ومسماره الملولب هو موضع سلك التأريض.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج. الشكل 4-17 يبيّن المكثف بمسمار ملولب في مؤخرة الماغنيتو، ولا يقول إن سلك التأريض يوصل به."
+  }
+ ]
+}

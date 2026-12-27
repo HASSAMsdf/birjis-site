@@ -1,0 +1,101 @@
+{
+ "id": "alternator_pulley",
+ "no": 339,
+ "section": 1,
+ "group": "Y",
+ "ata": "24",
+ "name_ar": "بكرة المولّد المتناوب",
+ "name_en": "Alternator pulley",
+ "function_ar": "عجلة بحز على شكل V في مقدمة المولد، يديرها السير فتدير الدوّار أسرع من المحرك.",
+ "function_en": "A wheel with a V-shaped groove at the front of the alternator; the belt turns it, and it turns the rotor faster than the engine.",
+ "description_ar": "بكرة المولّد المتناوب (Alternator pulley, ATA 24) مثبتة بصامولة على طرف عمود الدوّار. يمر سير على شكل V في حزها وفي حز أكبر خلف المروحة، فينتقل دوران المحرك إلى المولد. وجانبا الحز هما اللذان يمسكان السير، لا قعره: كلما شُد السير انحشر بين الجانبين وزاد الاحتكاك. ولأن بكرة المولد أصغر من العجلة التي يديرها المحرك تدور أسرع منه، فيعطي المولد شحناً مفيداً حتى والمحرك على دورات منخفضة. ويجب أن يكون الحزان في مستوى واحد: ميل قليل يأكل حافة السير ويضغط محمل المولد. والبكرة اللامعة من الداخل دليل على سير كان ينزلق. مثال من الساحة: صرير بعد التشغيل يختفي بعد قليل، ثم ينقطع السير بعد أسابيع. يركّب الفني سيراً جديداً، لكنه يفحص البكرة أولاً فيجد جانب الحز مأكولاً، فلو تركها لأكلت السير الجديد أيضاً.",
+ "description_en": "The alternator pulley (ATA 24) is held by a nut on the end of the rotor's shaft. A V-shaped belt runs in its groove and in a larger groove behind the propeller, and so the engine's rotation reaches the alternator. The sides of the groove are what grip the belt, not its bottom: the tighter the belt, the more it wedges between the sides and the greater the friction. Because the alternator's pulley is smaller than the wheel the engine turns, it turns faster than the engine, and the alternator gives a useful charge even when the engine is at low speed. The two grooves must lie in one plane: a small tilt eats the belt's edge and loads the alternator's bearing. A pulley that is shiny inside is evidence of a belt that was slipping. A flight line example: a squeal after starting goes away after a while, and weeks later the belt breaks. The technician installs a new belt but inspects the pulley first and finds one side of the groove worn away; left in place, it would have eaten the new belt too.",
+ "location_ar": "في مقدمة المولد على يسار المحرك من الأمام، في مستوى الحز الذي خلف المروحة. السير نفسه مرسوم مع المولد.",
+ "location_en": "At the front of the alternator, at the front left of the engine, in the plane of the groove behind the propeller. The belt itself is drawn with the alternator.",
+ "mesh_nodes": [
+  "alternator_pulley"
+ ],
+ "camera": {
+  "pos": [
+   2.5,
+   1.39,
+   -0.35
+  ],
+  "target": [
+   2.17,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "جانبا الحز: مستويان بلا أخدود ولا حافة حادة ولا صدأ، وقعره لا يلامس السير.",
+  "الاستقامة: البكرتان في مستوى واحد، بالأداة والطريقة التي يحددها دليل الصيانة.",
+  "التثبيت: الصامولة مشدودة حسب دليل الصيانة، والبكرة لا تتحرك على العمود.",
+  "لا تشقق ولا قطعة مكسورة من الحافة، فعدم الاتزان يتلف المحمل.",
+  "زيت على البكرة: ابحث عن مصدره، ونظفها قبل تركيب سير جديد."
+ ],
+ "inspection_en": [
+  "The sides of the groove: flat, without ridges, sharp edges or rust, and its bottom not touching the belt.",
+  "Alignment: both pulleys in one plane, with the tool and method the maintenance manual specifies.",
+  "Attachment: the nut tightened as in the maintenance manual, and the pulley not moving on the shaft.",
+  "No cracks and no piece broken from the rim, because an imbalance ruins the bearing.",
+  "Oil on the pulley: find where it comes from, and clean it before installing a new belt."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر من فتحة التبريد إلى السير والبكرة إن أمكن، بلا أن تمد يدك وبلا أن تلمس المروحة.",
+  "صرير عند التشغيل أو عند زيادة الأحمال علامة انزلاق: أبلغ عنه قبل أن ينقطع السير."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection look through the cooling inlet at the belt and pulley if you can, without reaching in and without touching the propeller.",
+  "A squeal at starting or when loads are added is a sign of slipping: report it before the belt breaks."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_rotor",
+  "starter_ring_gear",
+  "cowl_upper",
+  "propeller"
+ ],
+ "lessons": [
+  "E091",
+  "E104",
+  "E105",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-38, Figure 9-64"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33; Section 7, p. 7-28; Section 8, p. 8-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مولد هذه الطائرة على يسار مقدمة المحرك، وسيره يمر في حز على القرص الذي يحمل الترس الحلقي.",
+   "reason": "NAV III القسم 7 ص 7-28 يضع المولد المدار بالسير في مقدمة المحرك ولا يذكر الجهة. الجهة والحز مفتوحان في TODO-VERIFY من دفعة سابقة؛ يُطابقان مع كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "نسبة البكرتين، وأن بكرة المولد أصغر فتدور أسرع من المحرك.",
+   "reason": "مبدأ عام معروف في تركيبات المولدات؛ النسبة من كتالوج الصانع، والقياس في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الصرير والحز اللامع علامتا انزلاق.",
+   "reason": "معرفة عامة؛ AFH الفصل 2 يطلب فحص شد السير واهتراءه في الفحص الخارجي."
+  }
+ ]
+}
