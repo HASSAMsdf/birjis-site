@@ -1,0 +1,336 @@
+{
+ "id": "E266",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 266,
+ "title_ar": "الفرق بين نشرة الخدمة ورسالة الخدمة وتوجيه الصلاحية",
+ "title_en": "Service bulletin, service letter and AD: the difference",
+ "ata": [
+  "00"
+ ],
+ "level": "beginner",
+ "duration_min": 14,
+ "objectives_ar": [
+  "تفرّق بين رسالة الخدمة ونشرة الخدمة وتوجيه صلاحية الطيران بمن يكتبها وما فيها.",
+  "تشرح لماذا يُلزم التوجيه المالك ولا تُلزمه النشرة وحدها.",
+  "تذكر الحالات الأربع التي تصير فيها النشرة ملزمة.",
+  "تسأل الأسئلة الصحيحة حين تصلك ورقة، من نوعها إلى قيدها في السجل."
+ ],
+ "objectives_en": [
+  "Tell a service letter, a service bulletin and an airworthiness directive apart by who writes them and what they hold.",
+  "Explain why the directive binds the owner and the bulletin alone does not.",
+  "Name the four cases in which a bulletin becomes binding.",
+  "Ask the right questions when a paper arrives, from its type to its entry in the record."
+ ],
+ "summary_ar": "ثلاث أوراق متشابهة الشكل مختلفة القوة: رسالة الخدمة ونشرة الخدمة من الصانع، وتوجيه الصلاحية من السلطة. من يكتب كل واحدة، وما فيها، ومتى تصير النشرة ملزمة، وماذا تسأل حين تصلك ورقة تخص طائرة 172S.",
+ "summary_en": "Three papers that look alike and differ in force: the service letter and the service bulletin from the manufacturer, and the airworthiness directive from the authority. Who writes each, what is in it, when a bulletin becomes binding, and what to ask when a paper about a 172S reaches you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "طائرة 172S في الورشة لفحصها السنوي. على الطاولة ثلاث أوراق تخصها: رسالة خدمة، ونشرة خدمة، وتوجيه صلاحية طيران. في كل ورقة رقم وتاريخ وعمل، وشكلها متقارب. لكن إهمال واحدة منها بعد موعدها يجعل الطائرة غير صالحة للطيران، وإهمال الأخريين لا يفعل ذلك وحده. من لا يعرف الفرق قد يوقف طائرة بلا سبب، أو يعيد إلى الخدمة طائرة لا يجوز أن تطير.\n\nالفرق ليس في شكل الورقة، بل في سؤالين: من كتبها؟ وهل يُلزمك القانون بها؟ الدرس E002 رتّب وثائق الصيانة، والدرس E006 شرح التوجيه وحده. هنا نضع الأوراق الثلاث جنباً إلى جنب.",
+   "text_en": "A 172S is in the shop for its annual inspection. On the table are three papers about it: a service letter, a service bulletin and an airworthiness directive. Each has a number, a date and some work in it, and they look much alike. But ignoring one of them past its due time makes the airplane unairworthy, and ignoring the other two does not do that by itself. Someone who does not know the difference may ground an airplane for no reason, or return to service one that may not fly.\n\nThe difference is not in the look of the paper but in two questions: who wrote it, and does the law bind you to it? Lesson E002 put the maintenance documents in order, and lesson E006 explained the directive alone. Here we put the three papers side by side."
+  },
+  {
+   "type": "text",
+   "heading": "ورقتان من الصانع",
+   "heading_en": "Two papers from the manufacturer",
+   "text": "يتعلم الصانع من الطائرات بعد تسليمها: عيب في التصنيع، أو شيء ظهر في الخدمة، أو تحسين في التصميم. فيكتب لمن يشغّلونها.\n\nنشرة الخدمة (Service Bulletin) تحمل عملاً محدداً. قد تجد فيها سبب إصدارها، والهيكل أو المحرك أو القطعة التي تنطبق عليها، وخطوات الفحص أو الضبط أو التعديل، ومصدر القطع، وتقدير ساعات العمل.\n\nورسالة الخدمة (Service Letter) تحمل في الغالب معلومة أو طريقة: شرحاً أوفى لإجراء، أو تعديلاً لفقرة في دليل الصيانة (Maintenance Manual)، أو تعليمات تركيب جهاز اختياري. والحد بينهما ليس واحداً عند كل الصانعين، فلا تحكم من العنوان. اقرأ المتن.\n\nوالصانع أكثر من واحد: للهيكل صانع، وللمحرك صانع، وللقطع المركّبة صانعوها. ابحث عن أوراق كل منهم.",
+   "text_en": "The manufacturer keeps learning from airplanes after delivery: a manufacturing defect, something that showed up in service, or a design improvement. So it writes to those who operate them.\n\nA service bulletin carries a definite piece of work. In it you may find the reason for issuing it, the airframe, engine or component it applies to, the steps of the inspection, adjustment or modification, the source of parts, and an estimate of the work hours.\n\nA service letter mostly carries information or a method: a fuller description of a procedure, a change to a section of the maintenance manual, or instructions for installing optional equipment. The line between the two is not the same with every manufacturer, so do not judge by the title. Read the text.\n\nThere is more than one manufacturer: one for the airframe, one for the engine, and those of the installed components. Look for the papers of each."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: لوحة البيانات على يسار مؤخرة مخروط الذيل، وفيها الرقم التسلسلي الذي يبدأ منه كل بحث",
+   "label_en": "Show on the airplane: the data plate on the left of the aft tailcone, with the serial number that every search starts from",
+   "parts": [
+    "data_plate"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ورقة من السلطة",
+   "heading_en": "A paper from the authority",
+   "text": "توجيه صلاحية الطيران (Airworthiness Directive) لا يكتبه الصانع بل السلطة. تصدره حين تجد حالة غير آمنة في منتج (طائرة أو محرك أو مروحة أو جهاز)، ويُرجَّح أن توجد أو تظهر في منتجات أخرى من تصميم النوع نفسه. وهو تعديل على لوائح الطيران نفسها (Part 39). فلا يشغّل أحد منتجاً ينطبق عليه التوجيه إلا كما يقول، والمالك أو المشغّل مسؤول عن تنفيذه.\n\nوللتوجيه مهلة امتثال: قد تكون فورية، أو بالساعات، أو بالتقويم. داخل المهلة تطير الطائرة ما لم يضع التوجيه قيداً آخر، وبعدها لا تطير. في فحص 100 ساعة (100-hour inspection) تسمح اللائحة بساعات قليلة زائدة للوصول إلى مكان الفحص. مهلة التوجيه لا زيادة فيها، إلا إذا كتبها التوجيه نفسه.",
+   "text_en": "An airworthiness directive is written not by the manufacturer but by the authority. It is issued when an unsafe condition is found in a product (an aircraft, an engine, a propeller or an appliance) and is likely to exist or develop in other products of the same type design. It is an amendment to the aviation regulations themselves (Part 39). So no one operates a product that a directive applies to except as the directive says, and the owner or operator is responsible for carrying it out.\n\nA directive has a compliance time: it may be immediate, or in hours, or by the calendar. Within that time the airplane flies unless the directive sets some other limit, and after it the airplane does not fly. For the 100-hour inspection the regulation allows a few extra hours to reach the place of the inspection. The compliance time of a directive has no such extra, unless the directive itself gives it."
+  },
+  {
+   "type": "text",
+   "heading": "متى تصير النشرة ملزمة؟",
+   "heading_en": "When does a bulletin become binding?",
+   "text": "النشرة وحدها ليست قانوناً، حتى لو كتب الصانع عليها «إلزامية». تصير ملزمة في أربع حالات:\n\nأولاً: أن يطلبها توجيه صلاحية، كلها أو جزءاً منها.\n\nثانياً: أن تكون جزءاً من قسم حدود صلاحية الطيران (Airworthiness Limitations section) المعتمد، أو من شهادة النوع (Type certificate).\n\nثالثاً: أن تدخل، بنصها أو بالإحالة إليها، في برنامج فحص معتمد تتبعه الطائرة.\n\nرابعاً: أن تُذكر صيانةً إضافية في مواصفات التشغيل (Operations specifications) لمشغّل تجاري.\n\nوالحالة الأولى أوضحها. يكتب الصانع الحل في نشرة، ثم تحكم السلطة بأن الحالة غير آمنة، فتصدر توجيهاً يقول: نفّذوا العمل المكتوب في تلك النشرة. عندها تتغير قوة الورقة، مع أن حرفاً فيها لم يتغير.",
+   "text_en": "A bulletin alone is not law, even if the manufacturer has written “mandatory” on it. It becomes binding in four cases:\n\nFirst: an airworthiness directive calls for it, all of it or a part.\n\nSecond: it is part of the approved Airworthiness Limitations section, or of the type certificate.\n\nThird: it enters, in its own words or by reference, an approved inspection program that the airplane follows.\n\nFourth: it is listed as additional maintenance in the operations specifications of a commercial operator.\n\nThe first case is the clearest. The manufacturer writes the solution in a bulletin, then the authority finds the condition unsafe and issues a directive that says: do the work written in that bulletin. At that moment the paper's force changes, although not one letter in it has changed."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bulletin_gate",
+   "caption": "ثلاث أوراق وطائرة واحدة: أيها يغلق الطريق؟",
+   "caption_en": "Three papers and one airplane: which one closes the way?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.088,
+     "text": "تصل رسالة الخدمة من الصانع: معلومة وطريقة أوضح للعمل. تقرؤها، والطائرة تطير.",
+     "text_en": "The service letter arrives from the manufacturer: information and a clearer way to do the work. You read it, and the airplane flies."
+    },
+    {
+     "at": 0.165,
+     "show": 0.253,
+     "text": "تصل نشرة الخدمة وفيها مشكلة وعلاجها. لا أحد يُلزم المالك بها بعد، فيبقى الطريق مفتوحاً والقرار له.",
+     "text_en": "The service bulletin arrives with a problem and its cure. Nothing binds the owner to it yet, so the way stays open and the decision is the owner's."
+    },
+    {
+     "at": 0.33,
+     "show": 0.428,
+     "text": "تحكم السلطة بأن الحالة غير آمنة، فتصدر توجيهاً له مهلة. تبدأ المهلة، والطائرة تطير داخلها.",
+     "text_en": "The authority finds the condition unsafe and issues a directive with a compliance time. The time starts, and the airplane flies within it."
+    },
+    {
+     "at": 0.5,
+     "show": 0.588,
+     "text": "التوجيه يطلب العمل المكتوب في النشرة. لم يتغير حرف في النشرة، لكنها صارت ملزمة.",
+     "text_en": "The directive calls for the work written in the bulletin. Not a letter of the bulletin has changed, but it is now binding."
+    },
+    {
+     "at": 0.66,
+     "show": 0.705,
+     "text": "انتهت المهلة ولم يُنفَّذ العمل. الطريق مغلق، والطائرة غير صالحة للطيران مهما كان مظهرها.",
+     "text_en": "The time has run out and the work has not been done. The way is closed, and the airplane is not airworthy, however good it looks."
+    },
+    {
+     "at": 0.715,
+     "text": "ينفّذ الفني العمل بخطوات النشرة، ثم يُكتب الامتثال في السجل ويُوقَّع، فيُفتح الطريق من جديد.",
+     "text_en": "The mechanic does the work by the bulletin's steps, then compliance is written in the record and signed, and the way opens again."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مثال لم يصل إلى توجيه",
+   "heading_en": "An example that did not become a directive",
+   "text": "يعرض كتاب السلطة مثالاً حقيقياً عن طرازين آخرين من سيسنا، لا عن 172S. انكسر حامل حزام مقعد من الألمنيوم حين انقلبت طائرة في حادث. أصدر الصانع نشرة خدمة، ورأت السلطة أن الأمر في ذلك الوقت لا يبلغ حالة غير آمنة تستدعي توجيهاً. فأصدرت نشرة معلومات الصلاحية الخاصة (Special Airworthiness Information Bulletin, SAIB)، وأوصت باستبدال الحامل بآخر فولاذي حسب نشرة الصانع. وكُتب في أعلاها أنها معلومات فقط، وأن توصياتها غير إلزامية.\n\nفليست كل ورقة من السلطة توجيهاً: اقرأ نوعها في أعلاها. ثم اسأل نفسك: هل تترك حاملاً ضعيفاً في الطائرة لأن أحداً لم يُجبرك؟",
+   "text_en": "The authority's handbook shows a real example about two other Cessna models, not the 172S. An aluminum seat belt bracket failed when an airplane overturned in an accident. The manufacturer issued a service bulletin, and the authority judged that at that time it was not an unsafe condition that called for a directive. So it issued a Special Airworthiness Information Bulletin (SAIB) and recommended replacing the bracket with a steel one following the manufacturer's bulletin. At its top it says that it is information only and that its recommendations are not mandatory.\n\nSo not every paper from the authority is a directive: read its type at the top. Then ask yourself: would you leave a weak bracket in the airplane because nobody forced you?"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "غير ملزمة لا تعني غير مهمة",
+   "title_en": "Not binding does not mean not important",
+   "text": "ينصح كتاب السلطة المالك بأن يأخذ نشرات الخدمة بجدية. ويوصي صانع 172S في دليل المعلومات بتنفيذ كل نشرة تنطبق على الطائرة برقمها التسلسلي. فإن أراد المالك التأجيل، فاشرح له الخطر كتابةً، والقرار له.",
+   "text_en": "The authority's handbook advises the owner to consider service bulletins strongly. And in the information manual the manufacturer of the 172S says that every bulletin that applies to the airplane by its serial number should be carried out. If the owner wants to put one off, explain the risk in writing, and the decision is the owner's."
+  },
+  {
+   "type": "steps",
+   "title": "وصلتك ورقة: ستة أسئلة",
+   "title_en": "A paper has arrived: six questions",
+   "items": [
+    "من أصدرها؟ الصانع أم السلطة؟ وما النوع المكتوب في أعلاها؟",
+    "هل تنطبق؟ قارن الطراز والرقم التسلسلي بلوحة بيانات الطائرة (Aircraft data plate)، أو بلوحة المحرك أو القطعة.",
+    "ما المشكلة التي تعالجها؟ وهل ترى أثرها على هذه الطائرة؟",
+    "هل تدخل في واحدة من الحالات الأربع: توجيه، أو حدود الصلاحية أو شهادة النوع، أو برنامج فحص معتمد، أو مواصفات التشغيل؟",
+    "إن كانت ملزمة: ما مهلتها، وهل تتكرر؟ وإن لم تكن: أخبر المالك ليقرر.",
+    "بعد العمل: اكتب في سجل الصيانة (Maintenance record) رقم الورقة ومراجعتها وما نُفّذ منها. راجع الدرس E005."
+   ],
+   "items_en": [
+    "Who issued it? The manufacturer or the authority? And what type is written at its top?",
+    "Does it apply? Compare the model and the serial number with the aircraft data plate, or with the plate of the engine or the component.",
+    "What problem does it deal with? And do you see signs of it on this airplane?",
+    "Is it in one of the four cases: a directive, the airworthiness limitations or the type certificate, an approved inspection program, or the operations specifications?",
+    "If it is binding: what is its compliance time, and does it repeat? If it is not: tell the owner, who decides.",
+    "After the work: write in the maintenance record the number of the paper, its revision and what was done from it. See lesson E005."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين يراها الطيار؟",
+   "heading_en": "Where does the pilot see it?",
+   "text": "الطيار يلتقي بالنشرات أيضاً. في ملاحق القسم 9 من دليل 172S جدول بنشرات الخدمة التي تمس تشغيل الطائرة ودخلت في الملحق. فيه رقم النشرة وعنوانها، والطائرات التي تنطبق عليها، والمراجعة التي أدخلتها، وخانة تبيّن هل نُفّذت في هذه الطائرة. فإن غيّرت نشرة عمل جهاز، عرفت من هذه الخانة أي وصف يخص طائرتك.\n\nويرسل صانع 172S إشعارات بأعمال الخدمة إلى مالك الطائرة المسجلة في الولايات المتحدة، على عنوانه في سجل الطائرات. عنوان قديم يعني ورقة لا تصل. أما المالك في بلد آخر، كالعراق، فلا تصله وحدها: يطلبها بنموذج ويجدد طلبه كل سنة.",
+   "text_en": "The pilot meets bulletins too. The supplements in Section 9 of the 172S handbook have a table of the service bulletins that affect the operation of the airplane and have been worked into that supplement. It gives the bulletin's number and title, the airplanes it applies to, the revision that brought it in, and a column that shows whether it has been done on this airplane. So if a bulletin changed how a unit works, that column tells you which description is your airplane's.\n\nThe manufacturer of the 172S also sends notices of service work to the owner of an airplane registered in the United States, at the address in the aircraft register. An old address means a paper that never arrives. To an owner in another country, such as Iraq, they do not come by themselves: he applies for them on a form and renews his application every year."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "خارج الولايات المتحدة",
+   "title_en": "Outside the United States",
+   "text": "هذا نموذج FAA. قد تجعل سلطة الطيران المدني العراقية نشرة ما ملزمة بطريقتها، فارجع إلى أنظمتها قبل أن تحكم.",
+   "text_en": "This is the FAA model. The Iraqi Civil Aviation Authority may make a bulletin binding in its own way, so check its rules before you judge."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: القول «هذه نشرة فقط» دون البحث عن توجيه يطلبها.\n\nثانياً: إيقاف طائرة بسبب كلمة «إلزامية» على نشرة، دون أن تشرح للمالك أن الكلمة من الصانع لا من القانون.\n\nثالثاً: تنفيذ مراجعة من النشرة غير التي يحددها التوجيه.\n\nرابعاً: كتابة «نُفّذت كل النشرات» في السجل، بلا رقم ولا مراجعة.",
+   "text_en": "First: saying “it is only a bulletin” without looking for a directive that calls for it.\n\nSecond: grounding an airplane because of the word “mandatory” on a bulletin, without explaining to the owner that the word is the manufacturer's, not the law's.\n\nThird: carrying out a revision of the bulletin other than the one the directive names.\n\nFourth: writing “all bulletins complied with” in the record, with no number and no revision."
+  },
+  {
+   "type": "check",
+   "q_ar": "صدرت نشرة خدمة قبل سنة ولم ينفذها المالك، والطائرة لا تتبع برنامجاً يطلبها. اليوم صدر توجيه يطلب العمل المكتوب فيها، ومهلته بعد مدة. ما الذي تغيّر؟",
+   "q_en": "A service bulletin was issued a year ago and the owner has not carried it out; the airplane follows no program that calls for it. Today a directive was issued that calls for the work in it, with a compliance time still ahead. What has changed?",
+   "a_ar": "صار العمل ملزماً بقوة التوجيه، لا بقوة النشرة. تطير الطائرة داخل المهلة ما لم يضع التوجيه قيداً آخر، ثم لا تطير بعدها حتى يُنفَّذ العمل ويُدوَّن.",
+   "a_en": "The work has become binding by the force of the directive, not of the bulletin. The airplane flies within the compliance time unless the directive sets some other limit, and after that it does not fly until the work is done and recorded."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رسالة الخدمة ونشرة الخدمة من الصانع: تخبرك وتنصحك. والتوجيه من السلطة: يُلزمك بمهلة. والنشرة تصير ملزمة حين يطلبها توجيه، أو تدخل في حدود الصلاحية أو شهادة النوع، أو في برنامج الفحص المعتمد أو مواصفات التشغيل. ابدأ دائماً بمن كتب الورقة، ثم بالرقم التسلسلي، ثم ابحث عمن يُلزم بها، وانتهِ بقيد واضح في السجل.",
+   "text_en": "The service letter and the service bulletin come from the manufacturer: they inform and advise you. The directive comes from the authority: it binds you, with a compliance time. A bulletin becomes binding when a directive calls for it, or when it enters the airworthiness limitations or the type certificate, the approved inspection program or the operations specifications. Always start with who wrote the paper, then the serial number, then look for what makes it binding, and finish with a clear entry in the record."
+  }
+ ],
+ "key_terms": [
+  "service_bulletin",
+  "service_letter",
+  "airworthiness_directive",
+  "saib",
+  "airworthiness_limitations",
+  "operations_specifications",
+  "maintenance_manual",
+  "maintenance_record",
+  "airworthiness"
+ ],
+ "facts_used": [],
+ "parts": [
+  "data_plate"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي ورقة من هذه جزء من لوائح الطيران نفسها؟",
+   "q_en": "Which of these papers is part of the aviation regulations themselves?",
+   "choices_ar": [
+    "رسالة الخدمة",
+    "نشرة الخدمة التي كُتب عليها «إلزامية»",
+    "توجيه صلاحية الطيران",
+    "نشرة معلومات الصلاحية الخاصة"
+   ],
+   "choices_en": [
+    "The service letter",
+    "The service bulletin marked “mandatory”",
+    "The airworthiness directive",
+    "The Special Airworthiness Information Bulletin"
+   ],
+   "answer": 2,
+   "explain_ar": "التوجيه تعديل على Part 39 تصدره السلطة. أما الرسالة والنشرة فمن الصانع، ونشرة معلومات الصلاحية الخاصة من السلطة لكنها توصية.",
+   "explain_en": "A directive is an amendment to Part 39 issued by the authority. The letter and the bulletin come from the manufacturer, and the special information bulletin comes from the authority but only recommends."
+  },
+  {
+   "q_ar": "طائرة 172S تعمل تحت Part 91 وتُفحص فحصاً سنوياً. وصلت نشرة خدمة تنطبق على رقمها التسلسلي، ولا توجيه يطلبها ولا قسم حدود ولا برنامج فحص معتمد. من يقرر تنفيذها؟",
+   "q_en": "A 172S operates under Part 91 and is inspected annually. A service bulletin that applies to its serial number has arrived, and no directive, limitations section or approved inspection program calls for it. Who decides whether to carry it out?",
+   "choices_ar": [
+    "المالك، بعد أن يشرح له الفني المشكلة والخطر",
+    "الصانع، لأنه كتب النشرة",
+    "الفني وحده، لأنه يوقّع السجل",
+    "لا أحد، فالطائرة موقوفة حتى تُنفَّذ"
+   ],
+   "choices_en": [
+    "The owner, after the mechanic has explained the problem and the risk",
+    "The manufacturer, because it wrote the bulletin",
+    "The mechanic alone, because he signs the record",
+    "Nobody: the airplane is grounded until it is done"
+   ],
+   "answer": 0,
+   "explain_ar": "النشرة هنا نصيحة قوية من الصانع وليست قانوناً، فالقرار للمالك. وعمل الفني أن يشرح له ويوصي كتابةً.",
+   "explain_en": "Here the bulletin is strong advice from the manufacturer and not law, so the decision is the owner's. The mechanic's job is to explain and to recommend in writing."
+  },
+  {
+   "q_ar": "ماذا تجد في رسالة الخدمة في الغالب؟",
+   "q_en": "What do you mostly find in a service letter?",
+   "choices_ar": [
+    "عقوبة على من لا ينفذها",
+    "رقم تسجيل الطائرة الجديد",
+    "مهلة امتثال تحددها السلطة",
+    "شرحاً أوفى لإجراء، أو تعديلاً لفقرة في دليل الصيانة"
+   ],
+   "choices_en": [
+    "A penalty for those who do not carry it out",
+    "The airplane's new registration number",
+    "A compliance time set by the authority",
+    "A fuller description of a procedure, or a change to a section of the maintenance manual"
+   ],
+   "answer": 3,
+   "explain_ar": "الرسالة من الصانع، وتحمل في الغالب معلومة أو طريقة. والمهلة التي يفرضها القانون تأتي في التوجيه.",
+   "explain_en": "The letter comes from the manufacturer and mostly carries information or a method. A compliance time imposed by law comes in the directive."
+  },
+  {
+   "q_ar": "كيف تعرف أن نشرة الهيكل تنطبق على هذه الطائرة؟",
+   "q_en": "How do you know that an airframe bulletin applies to this airplane?",
+   "choices_ar": [
+    "من لون الطائرة وسنة شرائها",
+    "بمقارنة الطراز والرقم التسلسلي بلوحة بيانات الطائرة",
+    "لأنها وصلت إلى بريد المالك",
+    "لأن طائرة أخرى في الساحة نُفّذت فيها"
+   ],
+   "choices_en": [
+    "From the airplane's color and the year it was bought",
+    "By comparing the model and the serial number with the aircraft data plate",
+    "Because it arrived in the owner's mail",
+    "Because it was carried out on another airplane on the ramp"
+   ],
+   "answer": 1,
+   "explain_ar": "تُكتب النشرات لمجموعات من الأرقام التسلسلية، والرقم الصحيح على لوحة البيانات في يسار مؤخرة مخروط الذيل.",
+   "explain_en": "Bulletins are written for groups of serial numbers, and the right number is on the data plate on the left of the aft tailcone."
+  },
+  {
+   "q_ar": "توجيه يقول: افحص حسب نشرة الصانع. انتهت مهلته ولم يُفحص شيء. ما حال الطائرة؟",
+   "q_en": "A directive says: inspect in accordance with the manufacturer's bulletin. Its compliance time has run out and nothing has been inspected. What is the airplane's status?",
+   "choices_ar": [
+    "صالحة، لأن العمل مكتوب في نشرة لا في لائحة",
+    "صالحة حتى الفحص السنوي التالي",
+    "غير صالحة للطيران حتى يُنفَّذ العمل ويُدوَّن",
+    "صالحة لعشر ساعات إضافية"
+   ],
+   "choices_en": [
+    "Airworthy, because the work is written in a bulletin and not in a regulation",
+    "Airworthy until the next annual inspection",
+    "Not airworthy until the work is done and recorded",
+    "Airworthy for ten more hours"
+   ],
+   "answer": 2,
+   "explain_ar": "التوجيه جعل عمل النشرة ملزماً، ومهلته انتهت. ولا ساعات إضافية بعدها إلا إذا كتبها التوجيه نفسه.",
+   "explain_en": "The directive made the bulletin's work binding, and its time has run out. There are no extra hours after it unless the directive itself gives them."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-26 and 2-27 (airworthiness directives: unsafe condition, content, applicability, no operation except in accordance with the directive, owner responsible, compliance time; the SAIB is not regulatory), p. 2-21 (the 100-hour inspection may be exceeded while en route to the place of the inspection), p. 2-31 (Figure 2-13, sample SAIB: seat belt mounting bracket), p. 2-33 (service bulletins: why they are issued, strongly considered, not required unless called for by a directive or the authorized inspection program); Chapter 10, p. 10-3 (what a bulletin may include, airframe, engine and component manufacturers) and p. 10-4 (directives are regulations, immediate or within a period, one time or recurring)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39 (manufacturer's service information, what service letters may hold), p. 2-58 (service bulletins are not regulatory unless: four cases; directives are amendments to Part 39), p. 2-62 (bulletins, letters and vendor information researched at an inspection)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9, p. 9-12 (directives are regulatory, owner or operator responsible, no flight past the hours of a directive unless it is written in it)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-3 (all bulletins by serial number should be accomplished), p. 8-4 and 8-5 (identification plate on the aft left tailcone, owner advisories mailed to owners of U.S. registered airplanes, by a yearly application elsewhere), p. 8-7 (owner ensures compliance with directives for airplane, engine, propeller and components); Section 9, p. S3-2 (Service Bulletin Configuration List)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كلمة «إلزامية» التي يكتبها الصانع على النشرة لا تجعلها قانوناً.",
+   "reason": "Follows from the four cases of AF p. 2-58 and from GEN p. 2-33; neither page names the word itself. Lesson E002 says the same. Confirm with a current FAA text on mandatory service bulletins."
+  },
+  {
+   "claim_ar": "الحد بين رسالة الخدمة ونشرة الخدمة ليس واحداً عند كل الصانعين.",
+   "reason": "AF p. 2-39 says only what service letters may contain; no page gives one definition that all manufacturers share."
+  },
+  {
+   "claim_ar": "يُنفَّذ من النشرة المراجعة التي يحددها التوجيه، وتُكتب في السجل برقمها ومراجعتها.",
+   "reason": "General practice; the exact record items for directives are 14 CFR 91.417(a)(2)(v): verify in eCFR."
+  },
+  {
+   "claim_ar": "قد تجعل سلطة الطيران المدني العراقية نشرة ما ملزمة بطريقتها.",
+   "reason": "General statement; ICAA rules are not in the project sources."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
