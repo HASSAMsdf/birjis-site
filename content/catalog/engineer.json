@@ -2378,5 +2378,135 @@
   "title_en": "The oil cooler and its bypass valve",
   "title_ar": "مبرد الزيت وصمام التجاوز",
   "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E198",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 239,
+  "title_en": "Finding an induction leak",
+  "title_ar": "البحث عن تسرب في مجرى السحب",
+  "sources_hint": "PP ch3"
+ },
+ {
+  "id": "E199",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 240,
+  "title_en": "What exhaust stains tell you",
+  "title_ar": "ماذا تقول آثار العادم",
+  "sources_hint": "PP ch3"
+ },
+ {
+  "id": "E200",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 241,
+  "title_en": "Inside the magneto: the rotating magnet",
+  "title_ar": "داخل الماغنيتو: المغناطيس الدوار",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E201",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 242,
+  "title_en": "Breaker points, capacitor and coil",
+  "title_ar": "نقاط القطع والمكثف والملف",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E202",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 243,
+  "title_en": "The distributor: one spark to each cylinder",
+  "title_ar": "الموزّع: شرارة لكل أسطوانة",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E203",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 244,
+  "title_en": "The impulse coupling",
+  "title_ar": "الوصلة الدافعة",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E204",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 245,
+  "title_en": "Timing the magneto to the engine",
+  "title_ar": "توقيت الماغنيتو مع المحرك",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E205",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 246,
+  "title_en": "Spark plug heat range and reach",
+  "title_ar": "المدى الحراري لشمعة الإشعال وطول سنّها",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E206",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 247,
+  "title_en": "Reading spark plug deposits",
+  "title_ar": "قراءة رواسب شمعة الإشعال",
+  "sources_hint": "PP ch4"
+ },
+ {
+  "id": "E213",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 248,
+  "title_en": "Propeller types: fixed, ground-adjustable and constant-speed",
+  "title_ar": "أنواع المراوح: ثابتة ومعدَّلة على الأرض وثابتة السرعة",
+  "sources_hint": "PP ch7"
+ },
+ {
+  "id": "E214",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 249,
+  "title_en": "Blade stations and blade angle",
+  "title_ar": "محطات الشفرة وزاويتها",
+  "sources_hint": "PP ch7"
+ },
+ {
+  "id": "E225",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 250,
+  "title_en": "Inside the alternator: rotor, stator and diodes",
+  "title_ar": "داخل المولّد المتناوب: الدوّار والثابت والدايودات",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E249",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 251,
+  "title_en": "Inside an air/oil strut",
+  "title_ar": "داخل الدعامة الهوائية الزيتية",
+  "sources_hint": "AF ch13"
  }
 ]
