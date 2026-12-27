@@ -1,0 +1,87 @@
+{
+ "id": "piston_ring_groove",
+ "no": 548,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "أخدود حلقة المكبس",
+ "name_en": "Piston ring groove",
+ "function_ar": "أخدود محيط بالمكبس تجلس فيه حلقة وتتحرك فيه حركة صغيرة محسوبة.",
+ "function_en": "A channel around the piston in which a ring sits and moves by a small, controlled amount.",
+ "description_ar": "أخدود حلقة المكبس (Piston ring groove, ATA 72) يبدو فراغاً لا قيمة له، لكنه نصف عمل الحلقة. الحلقة لا تُلصق في مكانها: تترك لها فسحة صغيرة من الأعلى ومن العمق، فيدخل ضغط الغاز خلفها ويدفعها إلى جدار الأسطوانة. فلو ضاق الأخدود بالكربون التصقت الحلقة وتوقفت عن السد، ولو اتسع من التآكل تأرجحت وانكسرت. وبين كل أخدودين حافة من معدن المكبس تحمل الحلقة. والأخاديد القريبة من الرأس لحلقات الضغط، والتي تليها نحو التنورة لحلقة الزيت، وفي قاعها ثقوب تعيد الزيت الذي كشطته الحلقة إلى داخل علبة المرفق. فالأخاديد إذن طريق للزيت أيضاً. وهي محفورة في المكبس نفسه، والمجسّم يفصل حزامها للتعليم. مثال من الورشة: أسطوانة تستهلك زيتاً بعد عمرة قريبة، وعند فتحها كانت ثقوب أخدود الزيت مسدودة بالكربون.",
+ "description_en": "The piston ring groove (ATA 72) looks like an empty space of no value, but it does half the work of the ring. The ring is not fixed in place: a small clearance is left above it and behind it, so gas pressure gets in behind the ring and pushes it onto the cylinder wall. If carbon fills the groove, the ring sticks and stops sealing; if wear widens it, the ring rocks and breaks. Between each two grooves is a land, a band of the piston’s own metal that supports the ring. The grooves near the head are for the compression rings, and the one after them, toward the skirt, is for the oil ring; at its bottom are holes that take the oil scraped by the ring back into the crankcase. So the grooves are a path for oil too. They are cut in the piston itself, and the model separates their belt for teaching. A shop example: a cylinder used oil soon after an overhaul, and when it was opened the holes of the oil groove were blocked with carbon.",
+ "location_ar": "على محيط المكبس بين الرأس والتنورة، داخل الأسطوانة.",
+ "location_en": "Around the piston between the head and the skirt, inside the cylinder.",
+ "mesh_nodes": [
+  "piston_ring_groove"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.56,
+   0.49
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.22
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.32
+ ],
+ "inspection_ar": [
+  "نظّف الأخدود من الكربون بأداة لا تأكل المعدن من قاعه أو جانبيه.",
+  "قس الفسحة بين الحلقة وجانب الأخدود وقارنها بحد دليل العمرة.",
+  "افحص الحواف بين الأخاديد بحثاً عن كسر.",
+  "افتح ثقوب الزيت كلها وتأكد أنها سالكة."
+ ],
+ "inspection_en": [
+  "Clean carbon from the groove with a tool that does not cut metal from its bottom or sides.",
+  "Measure the clearance between the ring and the side of the groove and compare it with the limit in the overhaul manual.",
+  "Inspect the lands between the grooves for breaks.",
+  "Clear all the oil holes and make sure they are open."
+ ],
+ "pilot_notes_ar": [
+  "استهلاك زيت يرتفع شهراً بعد شهر يُكتب بالأرقام في السجل، فقد يبدأ من حلقات ملتصقة.",
+  "محرك يقف طويلاً ثم يُشغّل على الأرض فقط يجمع الكربون والرطوبة: الطيران المنتظم أنفع له."
+ ],
+ "pilot_notes_en": [
+  "Write rising oil use in the log with its figures month after month; it may begin with stuck rings.",
+  "An engine that stands for long and is then only run on the ground collects carbon and moisture: regular flying is better for it."
+ ],
+ "related": [
+  "piston_rings",
+  "piston_head",
+  "piston_skirt",
+  "cylinder_assembly",
+  "breather_tube"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E086",
+  "E087",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Pistons and Piston Rings, p. 1-12 to 1-14, Figures 1-13 to 1-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "للمكبس في الرسم ثلاثة أخاديد: اثنان للضغط وواحد للزيت.",
+   "reason": "عدد الأخاديد في هذا المحرك غير مذكور في دليل المعلومات؛ العدد من الحلقات المرسومة بالمجسّم، ويوافق وصف PP ص 1-13 لأكثر محركات الطائرات: حلقتا ضغط وحلقة زيت أو أكثر. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "ثقوب رجوع الزيت في قاع أخدود الزيت.",
+   "reason": "PP ص 1-13 يذكرها عموماً؛ عددها هنا اختيار للرسم."
+  }
+ ]
+}

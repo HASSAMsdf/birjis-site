@@ -1,0 +1,104 @@
+{
+ "id": "crankshaft_flange",
+ "no": 538,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "شفة عمود المرفق للمروحة",
+ "name_en": "Crankshaft propeller flange",
+ "function_ar": "القرص في مقدمة عمود المرفق الذي تُربط عليه المروحة، ومنه يخرج عزم المحرك.",
+ "function_en": "The disc at the front end of the crankshaft on which the propeller is bolted; the engine’s torque leaves through it.",
+ "description_ar": "شفة عمود المرفق (Crankshaft propeller flange, ATA 72) هي النقطة التي ينتهي عندها المحرك وتبدأ المروحة. وليست قطعة تُركّب على العمود، بل طرفه نفسه مطروقاً على شكل قرص فيه دائرة ثقوب لبراغي المروحة، والمجسّم يرفعها وحدها لتراها. وفي ثقوبها جُلَب تدخل فيها البراغي وتبقي القطع التي أمامها في مكانها الصحيح. ولأن المروحة هنا مربوطة مباشرة بلا علبة تروس، فكل ما يصيب طرف الريشة يصل إلى الشفة: ضربة على حجر أو عشب عالٍ تثنيها أو تبدأ شقاً خلفها، والمروحة قد تبدو سليمة. وانحناء في الشفة لا تراه العين يظهر عند طرف الريشة فرقاً في المسار، ومعه اهتزاز. وخلف الشفة مباشرة مانع التسرب الأمامي، فالزيت حولها له معنى. مثال من الورشة: مروحة جديدة على محرك قديم لا يستقيم مسارها، فقاس الفني الانحراف الدوراني للشفة قبل أن يلوم المروحة.",
+ "description_en": "The crankshaft propeller flange (ATA 72) is the point where the engine ends and the propeller begins. It is not a piece fitted to the shaft; it is the end of the shaft itself, forged as a disc with a circle of holes for the propeller bolts, and the model lifts it alone so that you can see it. In its holes are bushings that take the bolts and hold the pieces in front of them in the right place. Because the propeller here is attached directly, with no gearbox, everything that hits the blade tip reaches the flange: a blow on a stone or on tall grass can bend it or start a crack behind it while the propeller still looks sound. A bend in the flange too small for the eye to see shows at the blade tip as a difference in track, and with it comes vibration. Just behind the flange is the front oil seal, so oil around it means something. A shop example: a new propeller on an old engine would not track, so the mechanic measured the run-out of the flange before blaming the propeller.",
+ "location_ar": "في مقدمة المحرك، خارج أنف علبة المرفق، خلف حلقة تروس البادئ والقطعة المباعدة والمروحة.",
+ "location_en": "At the front of the engine, outside the nose of the crankcase, behind the starter ring gear, the spacer and the propeller.",
+ "mesh_nodes": [
+  "crankshaft_flange"
+ ],
+ "camera": {
+  "pos": [
+   2.5,
+   1.51,
+   0.24
+  ],
+  "target": [
+   2.18,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "بعد أي ارتطام للمروحة قس الانحراف الدوراني للشفة (Runout) واتبع تعليمات صانع المحرك قبل أي تشغيل.",
+  "افحص الوجه الأمامي والجُلَب بحثاً عن تآكل أو احتكاك أو استطالة.",
+  "ابحث عن شق في زاوية التقاء القرص بالعمود، فهناك يتركز الإجهاد.",
+  "زيت يُقذف إلى الخارج من خلف الشفة يشير إلى مانع التسرب الأمامي."
+ ],
+ "inspection_en": [
+  "After any propeller strike measure the run-out of the flange and follow the engine manufacturer’s instructions before any run.",
+  "Inspect the front face and the bushings for corrosion, rubbing or elongation.",
+  "Look for a crack in the corner where the disc meets the shaft; the stress concentrates there.",
+  "Oil thrown outward from behind the flange points to the front oil seal."
+ ],
+ "pilot_notes_ar": [
+  "أبلغ عن كل ارتطام للمروحة ولو خفيفاً، ولا تشغّل المحرك بعده حتى يُفحص.",
+  "زيت منتشر على باطن غطاء المحرك الأمامي أو خلف المخروط علامة تُبلغ قبل الرحلة."
+ ],
+ "pilot_notes_en": [
+  "Report every propeller strike, even a light one, and do not run the engine afterward until it is inspected.",
+  "Oil spread inside the front of the cowling or behind the spinner is a sign to report before the flight."
+ ],
+ "related": [
+  "crankshaft",
+  "propeller",
+  "propeller_spacer",
+  "propeller_bolt",
+  "starter_ring_gear",
+  "crankcase"
+ ],
+ "lessons": [
+  "E065",
+  "E089",
+  "E063",
+  "E072",
+  "E088"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Propeller Shafts, p. 1-25; Chapter 7, p. 7-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-76, Propeller hub and flange repair"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Propeller, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد ثقوب الشفة وجُلَبها وقطرها كما في الرسم.",
+   "reason": "اختيار للرسم؛ دليل المعلومات لا يصف الشفة. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "المروحة تُربط على شفة في طرف عمود المرفق نفسه.",
+   "reason": "PP ص 1-25 يقول إن أعمدة المراوح ذات الشفة هي الشائعة؛ لا صفحة تسمي شفة هذا المحرك."
+  },
+  {
+   "claim_ar": "انحناء صغير في الشفة يُقاس انحرافاً دورانياً قبل لوم المروحة.",
+   "reason": "PP ص 7-23 يذكر الشفة المنحنية سبباً لاختلاف المسار؛ حد الانحراف في دليل صانع المحرك."
+  }
+ ]
+}

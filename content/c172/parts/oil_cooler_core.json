@@ -1,0 +1,103 @@
+{
+ "id": "oil_cooler_core",
+ "no": 558,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "قلب مبرد الزيت",
+ "name_en": "Oil cooler core",
+ "function_ar": "الجزء الذي يبرد الزيت فعلاً: قنوات زيت رقيقة بينها صفائح معدنية يمر بينها الهواء.",
+ "function_en": "The part that really cools the oil: thin oil passages with folded metal fins between them for the air.",
+ "description_ar": "قلب مبرد الزيت (Oil cooler core, ATA 79) هو ما تراه إذا نظرت إلى وجه المبرد من جهة الهواء: صفوف من القنوات الرفيعة، وبينها صفائح مطوية كالأكورديون. الزيت داخل القنوات، والهواء بين الصفائح، ولا يلتقيان أبداً. والسر في المساحة: الزيت مقسوم إلى طبقات رقيقة حتى لا يبقى جزء منه بعيداً عن المعدن، والصفائح تعطي الهواء سطحاً أكبر بكثير من وجه المبرد. وهذه الرقة هي أيضاً ضعفه، فالصفائح تنثني من لمسة أو من ماء قوي، والقنوات تتعب من الضغط والاهتزاز. وفي داخله يعلق ما لا يخرج بالتصريف، ولهذا تُسأل عنه الورشة بعد عطل داخلي في المحرك. مثال من الورشة: حرارة زيت مرتفعة والمبرد يبدو نظيفاً، فوضع الفني مصباحاً خلفه، فلم يمر الضوء من نصف القلب، لأن حشرات وزيتاً سدّت وسطه لا وجهه.",
+ "description_en": "The oil cooler core (ATA 79) is what you see when you look at the face of the cooler from the air side: rows of thin passages, with sheets folded like an accordion between them. The oil is inside the passages, the air is between the folds, and the two never meet. The secret is area: the oil is divided into thin layers so that no part of it stays far from the metal, and the folds give the air a surface far larger than the face of the cooler. This thinness is also its weakness: the folds bend at a touch or under strong water, and the passages get tired from pressure and vibration. Inside it, things are trapped that do not come out when the oil is drained, and that is why the shop asks about it after an internal engine failure. A shop example: the oil temperature was high and the cooler looked clean; the mechanic put a lamp behind it and no light came through half of the core, because insects and oil had blocked its middle, not its face.",
+ "location_ar": "داخل مبرد الزيت عند الحاجز الخلفي الأيمن للمحرك، ووجهه في طريق الهواء الخارج من فوق الأسطوانات.",
+ "location_en": "Inside the oil cooler at the right rear engine baffle; its face is in the path of the air that comes from above the cylinders.",
+ "mesh_nodes": [
+  "oil_cooler_core"
+ ],
+ "camera": {
+  "pos": [
+   1.11,
+   1.46,
+   0.51
+  ],
+  "target": [
+   1.46,
+   1.32,
+   0.3
+  ]
+ },
+ "explode": [
+  -0.17,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ضع ضوءاً خلف القلب: المناطق المظلمة مسدودة من الداخل.",
+  "نظّفه بمذيب وهواء خفيف في عكس اتجاه الجريان، ولا تستعمل ماءً قوياً.",
+  "سوِّ الصفائح المنثنية بأداة مناسبة بلا أن تثقب القنوات.",
+  "ابحث عن رطوبة زيت بين الصفائح أو عند أطراف القنوات.",
+  "بعد عطل داخلي اسأل دليل الصيانة: هل يُنظّف القلب أم يُستبدل المبرد؟"
+ ],
+ "inspection_en": [
+  "Put a light behind the core: the dark areas are blocked inside.",
+  "Clean it with solvent and gentle air against the direction of flow, and do not use strong water.",
+  "Straighten bent folds with a suitable tool without piercing the passages.",
+  "Look for oil wetness between the folds or at the ends of the passages.",
+  "After an internal failure ask the maintenance manual whether the core is cleaned or the cooler replaced."
+ ],
+ "pilot_notes_ar": [
+  "حرارة زيت أعلى من المعتاد في طقس معتاد تُبلغ، ولو بقيت دون {{fact:oil.temp_max_f}}.",
+  "عش حشرات أو أوراق داخل فتحات الهواء الأمامية تصل إلى هنا: انظر قبل كل رحلة."
+ ],
+ "pilot_notes_en": [
+  "Report an oil temperature higher than usual in usual weather, even if it stays below {{fact:oil.temp_max_f}}.",
+  "A nest or leaves inside the front air openings end up here: look before every flight."
+ ],
+ "related": [
+  "oil_cooler",
+  "oil_cooler_hose",
+  "oil_cooler_bypass_valve",
+  "cowling_baffling",
+  "cylinder_fins"
+ ],
+ "lessons": [
+  "E086",
+  "E070",
+  "E151",
+  "E087",
+  "P021"
+ ],
+ "facts_used": [
+  "oil.temp_max_f"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, Oil Cooler, p. 6-9, Figure 6-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القلب من قنوات مسطحة بينها صفائح مطوية.",
+   "reason": "PP ص 6-9 يشرح قلباً آخر من أنابيب بشكل خلية النحل؛ شكل قلب مبرد هذه الطائرة يُؤكد من صورة أو كتالوج. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "عدد القنوات والصفائح كما في الرسم.",
+   "reason": "رُسم أقل من الحقيقة ليخف المجسّم."
+  },
+  {
+   "claim_ar": "مثال انسداد الوسط بالحشرات والزيت.",
+   "reason": "مثال تعليمي وليس حادثة موثقة."
+  }
+ ]
+}

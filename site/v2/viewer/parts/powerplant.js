@@ -18,11 +18,11 @@ export function sparks({ HOUSE, plug, add, unit, bolt, turn, pipe }) {
   return { GY, GZ, CAP, tower, TD, lead };
 }
 export function powerplant(K) {
-  const { THREE, V, HP, rad, lerp, steps, at, box, cyl, lathe, sweep, solid, outward, ringSoup, CYL, FX, R, add, unit, along, turn, bolt, pipe, bar, hull, rr, X, Y, Z, slab, band, onX, both, IN, OUT, HOUSE, plug } = forms(K);
-  // ===== the engine mount: a frame of welded tubes, bolted to the firewall at four feet; four cups hold the engine by the corners of its rear end, each with its bolt screwed into one of the four lugs that site/v2/viewer/parts/engine.js draws
+  const { THREE, V, HP, rad, lerp, steps, at, box, cyl, lathe, sweep, solid, outward, ringSoup, merge, CYL, EX, EY, FX, R, add, unit, along, turn, bolt, pipe, bar, hull, rr, X, Y, Z, slab, band, onX, both, IN, OUT, HOUSE, plug } = forms(K);
+  // ===== the engine mount: a frame of welded tubes, bolted to the firewall at four feet; four cups hold the engine by the corners of its rear end, each with its bolt (propulsion.js) screwed into one of the four lugs that site/v2/viewer/parts/engine.js draws
   // on the crankcase (y -0.108 and 0.112, z 0.113 on each side). The rubber isolators before and behind each cup are in exhaust.js: the tubes are welded to the cup's rim, so that they have their room
   const MY = [-0.108, 0.112], MZ1 = 0.122, CUP = -0.334, foot = (u, s) => (u > 0 ? [FX, 0.13, 0.205 * s] : [FX, -0.31, 0.19 * s]), cup = (u, s) => [CUP, MY[u > 0 ? 1 : 0], MZ1 * s], rim = (u, s, q) => { const c = cup(u, s), d = unit([0, q[1] - c[1], q[2] - c[2]]); return add(c, d, 0.0225); };
-  { const G = []; for (const s of [1, -1]) for (const u of [1, -1]) { const c = cup(u, s), f = foot(u, s); G.push(at(lathe([[0.0105, -0.0085], [0.0245, -0.0085], [0.0245, 0.0085], [0.0105, 0.0085], [0.0105, -0.0085]], 14), ...c), at(lathe([[0, -0.0265], [0.0118, -0.0265], [0.0118, -0.0175], [0.0078, -0.0175], [0.0078, 0.034], [0, 0.034]], 6), ...c));
+  { const G = []; for (const s of [1, -1]) for (const u of [1, -1]) { const c = cup(u, s), f = foot(u, s); G.push(at(lathe([[0.0105, -0.0085], [0.0245, -0.0085], [0.0245, 0.0085], [0.0105, 0.0085], [0.0105, -0.0085]], 14), ...c));
       G.push(at(lathe([[0, 0], [0.0195, 0], [0.0195, 0.0055], [0.0125, 0.009], [0, 0.009]], 10), ...f), bolt(add(f, [0.0055, 0, 0]), [1, 0, 0], 0.008, 0.008), bar(add(f, [0.004, 0, 0]), rim(u, s, f), 0.0092)); }
     for (const s of [1, -1]) G.push(bar(add(foot(-1, s), [0.004, 0, 0]), rim(1, s, foot(-1, s)), 0.0085), bar(rim(1, s, cup(-1, s)), rim(-1, s, cup(1, s)), 0.0092, 8, [1, 0, 0]));
     G.push(pipe([rim(-1, 1, [0, -0.2, 0.09]), [CUP, -0.15, 0.07], [CUP, -0.15, -0.07], rim(-1, -1, [0, -0.2, -0.09])], 0.0092, 6, 8, false));
@@ -35,33 +35,32 @@ export function powerplant(K) {
       turn([[0.0115, 0], [0.0115, 0.004], [0, 0.004]], [IN - 0.0345, y + 0.0145, 0], [-1, 0, 0], 12), turn([[0.0085, 0], [0.0085, 0.003], [0, 0.003]], [IN - 0.0345, y - 0.0145, 0], [-1, 0, 0], 12)].flat(9).map((g) => g.translate(-IN, -y, 0).scale(k, k, k).translate(IN, y, 0))]); }
 
   // the sump: an open casting under the whole crankcase, deep behind and shallower ahead where the fuel/air control unit hangs; a flange with its bolts all round; through it run the four intake passages, from the chamber
-  // the metered air comes up into, out to a socket in each side for each intake pipe; behind, the boss of the suction screen; below, the boss of the drain (oil.js draws the screen on its plug, and the drain's plug)
+  // the metered air comes up into, out to a socket in each side for each intake pipe; behind, the boss of the suction screen; below, the boss of the drain (oil.js draws the screen on its plug, and the drain's plug).
+  // The pan with its flange, bosses and sockets is a shape of its own, which propulsion.js makes a part of; the chamber, the passages and the flange's nuts stay the base shape
   const SY = -0.196, SZ = 0.098, sockX = { "-0.2": -0.145, "-0.07": -0.075, "0.07": 0.045, "0.2": 0.105 }, sock = (x, s) => [sockX[x], SY, SZ * s];
   { const U = (yb, hw, r) => [[-0.158, hw], [yb + r, hw - 0.003], [yb + r * 0.3, hw - r * 0.3 - 0.003], [yb, hw - r], [yb, -hw + r], [yb + r * 0.3, -hw + r * 0.3 + 0.003], [yb + r, -hw + 0.003], [-0.158, -hw]], T = 0.0045;
     const ST = [[-0.286, -0.25, 0.09, 0.02], [-0.278, -0.262, SZ, 0.026], [-0.065, -0.262, SZ, 0.026], [-0.03, -0.231, SZ, 0.026], [0.09, -0.226, SZ, 0.026], [0.186, -0.206, SZ - 0.004, 0.02], [0.196, -0.197, 0.088, 0.016]], wall = ([x, b, h, r], e) => slab(X, U(b, h, r), x, x + e);
     const O = rr(-0.043, 0, 0.253, 0.113, 0.022, 3), I = rr(-0.043, 0, 0.237, 0.0935, 0.012, 3), rim = solid(outward(ringSoup([...O, O[0]].map((o, i) => { const q = I[i % 12]; return [[o[0], -0.16, o[1]], [o[0], -0.15, o[1]], [q[0], -0.15, q[1]], [q[0], -0.16, q[1]]]; }), false, false)), 38);
     const nuts = [-0.27, -0.17, -0.07, 0.03, 0.13].flatMap((x) => both((s) => bolt([x, -0.16, 0.1055 * s], [0, -1, 0], 0.0048, 0.0055))).concat(both((s) => bolt([-0.29, -0.16, 0.055 * s], [0, -1, 0], 0.0048, 0.0055)), both((s) => bolt([0.204, -0.16, 0.05 * s], [0, -1, 0], 0.0048, 0.0055)));
-    R("oil_sump_screen", [X(ST.map(([x, b, h, r]) => [[...U(b, h, r), ...U(b + T, h - T, r - T * 0.5).reverse()], x]), false), wall(ST[0], T), wall(ST[6], -T), rim, nuts,
-      turn([[0, 0.034], [0.03, 0.034], [0.037, 0.026], [0.037, 0]], [-0.05, -0.214, 0], [0, 1, 0], 12), CYL.map(([x, s]) => pipe([[-0.05, SY, 0.012 * s], [lerp(-0.05, sockX[x], 0.6), SY, 0.05 * s], sock(x, s)], 0.0165, 4, 7, false, [0, 1, 0])),
-      CYL.map(([x, s]) => turn([[0.0245, 0], [0.0205, 0.006], [0.0205, 0.012], [0.015, 0.012]], add(sock(x, s), [0, 0, -0.004 * s]), [0, 0, s], 10)),
-      turn([[0.0185, 0], [0.0185, 0.007], [0.0124, 0.007], [0.0124, 0.002]], [-0.284, -0.228, -0.045], [-1, 0, 0], 12), turn([[0.016, 0], [0.0145, 0.005], [0.0082, 0.005], [0.0082, 0]], [-0.235, -0.262, 0.045], [0, -1, 0], 12)]); }
+    const host = R("oil_sump_screen", [nuts, turn([[0, 0.034], [0.03, 0.034], [0.037, 0.026], [0.037, 0]], [-0.05, -0.214, 0], [0, 1, 0], 12), CYL.map(([x, s]) => pipe([[-0.05, SY, 0.012 * s], [lerp(-0.05, sockX[x], 0.6), SY, 0.05 * s], sock(x, s)], 0.0165, 4, 7, false, [0, 1, 0]))]);
+    const pan = new THREE.Mesh(merge([X(ST.map(([x, b, h, r]) => [[...U(b, h, r), ...U(b + T, h - T, r - T * 0.5).reverse()], x]), false), wall(ST[0], T), wall(ST[6], -T), rim,
+      CYL.map(([x, s]) => turn([[0.0245, 0], [0.0205, 0.012], [0.015, 0.012]], add(sock(x, s), [0, 0, -0.004 * s]), [0, 0, s], 8, 50)),
+      turn([[0.0185, 0], [0.0185, 0.007], [0.0124, 0.007], [0.0124, 0.002]], [-0.284, -0.228, -0.045], [-1, 0, 0], 8, 50), turn([[0.016, 0], [0.0145, 0.005], [0.0082, 0.005], [0.0082, 0]], [-0.235, -0.262, 0.045], [0, -1, 0], 8, 50)].flat(9)).translate(EX, EY, 0).applyMatrix4(host.parent.matrixWorld.clone().invert()), host.material); pan.name = "oil_sump_pan"; host.parent.add(pan); }
 
-  // the cap of the filler neck at the right rear, under the access door of the cowl; it carries the dipstick, a flat blade that goes down the neck (oil.js) into the sump
+  // the cap of the filler neck at the right rear, under the access door of the cowl; it carries the dipstick, a flat blade (propulsion.js) that goes down the neck (oil.js) into the sump
   { const T = [-0.315, 0.096, 0.243], d = unit([0.02, -0.181, -0.131]), P = (w) => add(T, d, w), up = d.map((v) => -v);
     R("oil_filler_dipstick", [turn([[0.0165, -0.004], [0.0185, -0.002], [0.0185, 0.0085], [0.0155, 0.0115], [0, 0.0115]], P(0), up, 14),
-      along(box(0.0065, 0.013, 0.031), P(-0.0165), up), sweep([P(0.001), P(0.372)], [0.0042, 0.0013], [1, 0, 0], 4), bolt(P(0.366), d, 0.0045, 0.012, 6)]); }
+      along(box(0.0065, 0.013, 0.031), P(-0.0165), up)]); }
 
-  // the spin-on filter on its adapter between the two magnetos: the crimped rim, the can, the hexagon at its closed end
+  // the spin-on filter on its adapter (propulsion.js) between the two magnetos: the crimped rim, the can, the hexagon at its closed end
   { const p = [HOUSE, 0.06, 0];
-    R("oil_filter", [slab(X, rr(p[1], p[2], 0.031, 0.031, 0.01), HOUSE, HOUSE - 0.0075), [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => bolt([HOUSE - 0.0075, p[1] + 0.0265 * a, p[2] + 0.0265 * b], [-1, 0, 0], 0.0036, 0.004)),
-      turn([[0.024, 0.007], [0.024, 0.0095], [0.0335, 0.0095], [0.0345, 0.011], [0.0345, 0.014], [0.0325, 0.0155], [0.0325, 0.05], [0.0295, 0.0565], [0.0215, 0.0605], [0.013, 0.0615]], p, [-1, 0, 0], 20), bolt([HOUSE - 0.061, p[1], p[2]], [-1, 0, 0], 0.013, 0.0085)]); }
+    R("oil_filter", [turn([[0.024, 0.007], [0.024, 0.0095], [0.0335, 0.0095], [0.0345, 0.011], [0.0345, 0.014], [0.0325, 0.0155], [0.0325, 0.05], [0.0295, 0.0565], [0.0215, 0.0605], [0.013, 0.0615]], p, [-1, 0, 0], 20), bolt([HOUSE - 0.061, p[1], p[2]], [-1, 0, 0], 0.013, 0.0085)]); }
 
-  // the cooler on the right rear baffle, behind the rear cylinder (section 7, p. 7-21), with the piece of the baffle's sheet it is bolted to, open in the middle for the air: a tank at each end, flat tubes across between them, folded fins where the air goes through, four ears to hang it by, two hose fittings on the inner tank
-  { const x0 = -0.343, x1 = -0.311, z0 = 0.213, z1 = 0.381, y0 = -0.118, y1 = 0.012, w = 0.019, n = 26, za = z0 + w, zb = z1 - w, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
-    const fold = (x, q) => { const T = []; for (let i = 0; i < n; i++) { const a = lerp(za, zb, i / n), b = lerp(za, zb, (i + 1) / n), A = x + q * (i % 2 ? 0 : -0.005), B = x + q * (i % 2 ? -0.005 : 0), p = [A, y0 + 0.004, a], r = [B, y0 + 0.004, b], t = [B, y1 - 0.004, b], u = [A, y1 - 0.004, a]; if (q > 0) T.push(...p, ...u, ...t, ...p, ...t, ...r); else T.push(...p, ...t, ...u, ...p, ...r, ...t); } return solid(T, 20); };
+  // the cooler on the right rear baffle, behind the rear cylinder (section 7, p. 7-21), with the piece of the baffle's sheet it is bolted to, open in the middle for the air: a tank at each end (the core between them, tubes and fins, is in propulsion.js), four ears to hang it by, two hose fittings on the inner tank
+  { const x0 = -0.343, x1 = -0.311, z0 = 0.213, z1 = 0.381, y0 = -0.118, y1 = 0.012, w = 0.019, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
     const tank = (z) => slab(X, rr(ym, z, (y1 - y0) / 2 + 0.003, w / 2 + 0.001, 0.007), x0, x1), ear = (z, y) => [at(box(0.004, 0.016, 0.02), x1 - 0.002, y, z), bolt([x1, y, z], [1, 0, 0], 0.0045, 0.0035)];
     const sheet = [[y1 - 0.004, y1 + 0.02, z0 - 0.002, z1 + 0.012], [y0 - 0.02, y0 + 0.004, z0 - 0.002, z1 + 0.012], [y0, y1, z0 - 0.002, z0 + 0.012], [y0, y1, z1 - 0.012, z1 + 0.012]].map(([a, b, c, d]) => at(box(0.0012, b - a, d - c), x1 + 0.0006, (a + b) / 2, (c + d) / 2));
-    R("oil_cooler", [sheet, tank(z0 + w / 2), tank(z1 - w / 2), fold(x1 - 0.002, 1), fold(x0 + 0.002, -1), steps(0, 1, 7).map((k) => at(box(x1 - x0, 0.0045, zb - za), xm, lerp(y0 + 0.002, y1 - 0.002, k), (za + zb) / 2)),
+    R("oil_cooler", [sheet, tank(z0 + w / 2), tank(z1 - w / 2),
       [[z0 + 0.01, y1 + 0.009], [z0 + 0.01, y0 - 0.009], [z1 - 0.01, y1 + 0.009], [z1 - 0.01, y0 - 0.009]].map(([z, y]) => ear(z, y)), [y0 + 0.098, y0 + 0.028].map((y) => [turn([[0.0125, 0], [0.0125, 0.004], [0.0075, 0.004], [0.0075, 0.02], [0.0045, 0.02]], [xm, y, z0], [0, 0, -1], 12), bolt([xm, y, z0 - 0.006], [0, 0, -1], 0.0105, 0.007)])]); }
 
   // the thermostatic bypass valve: a hexagon-headed plug screwed into a cast arm of the accessory housing; from the arm's rear face go the two hoses of the cooler

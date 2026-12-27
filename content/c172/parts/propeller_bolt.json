@@ -1,0 +1,103 @@
+{
+ "id": "propeller_bolt",
+ "no": 535,
+ "section": 1,
+ "group": "KK",
+ "ata": "61",
+ "name_ar": "برغي ربط المروحة",
+ "name_en": "Propeller attach bolt",
+ "function_ar": "براغٍ طويلة تمر من المحور والقطعة المباعدة وتشد المروحة على شفة عمود المرفق.",
+ "function_en": "Long bolts that pass through the hub and the spacer and clamp the propeller to the crankshaft flange.",
+ "description_ar": "برغي ربط المروحة (Propeller attach bolt, ATA 61) واحد من مجموعة براغٍ على دائرة حول محور الدوران. يدخل من الوجه الأمامي للمحور، ثم يعبر القطعة المباعدة وصرّة حلقة تروس البادئ، وينتهي سنّه في شفة عمود المرفق. وعمله الأول أن يضغط هذه القطع بعضها على بعض حتى لا تتحرك أبداً. فالعزم ينتقل بالتماسك بين الوجوه المضغوطة، فإذا ارتخى الشد صار البرغي نفسه يحمل ضربات المحرك في كل دورة، فيتآكل ثم ينكسر من التعب. ولهذا تُشد البراغي بالتساوي وبترتيب متقابل، ثم تُؤمَّن حتى لا يفكها الاهتزاز. وعدم التساوي وحده يكفي ليميل قرص المروحة ويخرج مسار الريش عن بعضه. مثال من الورشة: وجد فني في فحص دوري سلك أمان مقطوعاً على برغيين متجاورين، فلم يضع سلكاً جديداً فقط، بل راجع الشد أولاً كما يطلب دليل الصيانة، ثم بحث عن سبب الانقطاع.",
+ "description_en": "The propeller attach bolt (ATA 61) is one of a set of bolts on a circle around the axis of rotation. It goes in at the front face of the hub, passes through the spacer and the hub of the starter ring gear, and its thread ends in the crankshaft flange. Its first job is to press these pieces together so that they never move. The torque passes through the grip between the clamped faces; if the clamping is lost, the bolt itself takes the beats of the engine on every turn, wears, and then breaks from fatigue. That is why the bolts are tightened evenly and in a crossing order, then secured so that vibration cannot loosen them. Uneven tightening alone is enough to tilt the disc of the propeller and put the blades out of track. A shop example: at a periodic inspection a mechanic found the safety wire broken on two neighboring bolts; he did not simply fit new wire, but first checked the tightness as the maintenance manual calls for, then looked for the reason it broke.",
+ "location_ar": "داخل المخروط، رؤوسها على الوجه الأمامي لمحور المروحة، وأطرافها الملولبة في شفة عمود المرفق.",
+ "location_en": "Inside the spinner: the heads are on the front face of the propeller hub and the threaded ends are in the crankshaft flange.",
+ "mesh_nodes": [
+  "propeller_bolt"
+ ],
+ "camera": {
+  "pos": [
+   2.51,
+   1.53,
+   0.33
+  ],
+  "target": [
+   2.25,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.46,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تأمين البراغي: سلك مقطوع أو مرتخٍ يعني مراجعة الشد قبل إعادة التأمين.",
+  "ابحث عن ارتخاء أو شق في الرأس أو عن مسحوق داكن حول البرغي.",
+  "عند إنزال المروحة افحص الساق والسن بحثاً عن تآكل وشقوق، واستبدل المشقوق أو المكسور.",
+  "شد البراغي على مراحل وبترتيب متقابل وبالعزم الذي يحدده الدليل المعتمد لا غير.",
+  "بعد ارتطام المروحة اتبع تعليمات الصانع في البراغي نفسها، لا في المروحة وحدها."
+ ],
+ "inspection_en": [
+  "Check that the bolts are secured: a broken or slack wire means the tightness is checked before the bolts are secured again.",
+  "Look for looseness, a crack in the head or dark powder around the bolt.",
+  "When the propeller is removed, inspect the shank and the thread for wear and cracks, and replace a cracked or broken bolt.",
+  "Tighten the bolts in stages, in a crossing order, to the torque set by the approved manual and no other.",
+  "After a propeller strike follow the manufacturer’s instructions for the bolts themselves, not only for the propeller."
+ ],
+ "pilot_notes_ar": [
+  "لا يراها الطيار في الفحص الخارجي؛ ما يراه هو ثبات المخروط والمروحة، فحرّك المخروط بيدك بلطف، والمفتاح على OFF، وانظر.",
+  "ربط المروحة أو إعادة شدها عمل فني مرخّص يُسجّل، لا عمل طيار."
+ ],
+ "pilot_notes_en": [
+  "The pilot does not see them on the preflight; what can be seen is that the spinner and propeller are secure, so move the spinner gently by hand, with the switch OFF, and look.",
+  "Attaching the propeller or tightening it again is recorded work of a certificated mechanic, not of the pilot."
+ ],
+ "related": [
+  "propeller",
+  "propeller_hub",
+  "propeller_spacer",
+  "crankshaft_flange",
+  "starter_ring_gear",
+  "safety_wire"
+ ],
+ "lessons": [
+  "E089",
+  "E090",
+  "E028",
+  "E030",
+  "E031",
+  "E016"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Propeller Shafts, p. 1-25; Chapter 7, p. 7-23 and p. 7-27"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-76, par. 8-91 to 8-94 (propeller attach bolts)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Propeller, p. 7-23; Section 6, Figure 6-9, p. 6-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد البراغي ودائرتها وطولها كما في الرسم.",
+   "reason": "اختيار للرسم؛ الكتاب العام (ص 7-27) يصف مروحة شفة أخرى بستة مثبتات، ودليل المعلومات لا يذكر العدد. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "البرغي يدخل من الأمام ويعبر المباعدة وصرّة حلقة تروس البادئ وينتهي في الشفة.",
+   "reason": "ترتيب شائع في المراوح الثابتة على هذا النوع من المحركات؛ لم يُؤكد لهذه الطائرة."
+  },
+  {
+   "claim_ar": "هذه البراغي مؤمّنة بسلك.",
+   "reason": "AC 43.13-1B الفقرة 8-76 تذكر أكثر من طريقة للتأمين؛ طريقة هذه الطائرة في دليل الصيانة."
+  }
+ ]
+}

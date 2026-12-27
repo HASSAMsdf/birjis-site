@@ -1,0 +1,92 @@
+{
+ "id": "piston_head",
+ "no": 546,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "رأس المكبس",
+ "name_en": "Piston head",
+ "function_ar": "سطح المكبس الذي يواجه الاحتراق ويحوّل ضغط الغاز إلى دفع على ذراع التوصيل.",
+ "function_en": "The face of the piston that meets the combustion and turns gas pressure into a push on the connecting rod.",
+ "description_ar": "رأس المكبس (Piston head, ATA 72) هو الجدار المتحرك الذي يغلق غرفة الاحتراق. كل ما يصنعه المحرك من قوة يبدأ بضغط غاز على هذا السطح. والمكبس قطعة واحدة من سبيكة ألومنيوم: الرأس فوق، تحته حزام الأخاديد، ثم التنورة، ولا يُفك أحدها عن الآخر. والمجسّم يباعد بينها للتعليم فقط. وسطح الرأس قد يكون مستوياً أو محدباً أو مقعراً حسب المحرك، وقد تكون فيه تجاويف تفسح مكاناً للصمامات. ومن تحته زعانف صغيرة تعطي جزءاً من الحرارة للزيت المتناثر، والباقي يخرج عبر الحلقات إلى جدار الأسطوانة. ولون سطحه يحكي للفني ما جرى: طبقة خفيفة متجانسة طبيعية، أما حافة متآكلة أو بقعة ذائبة فتدل على احتراق غير طبيعي. مثال من الورشة: أدخل فني المنظار الداخلي من ثقب الشمعة، فرأى على الرأس أثر صمام، ففهم سبب ضعف الأسطوانة قبل أن يفكها.",
+ "description_en": "The piston head (ATA 72) is the moving wall that closes the combustion chamber. All the power of the engine begins as gas pressure on this face. The piston is one piece of aluminum alloy: the head on top, the belt of grooves below it, then the skirt, and none of them comes off the others. The model moves them apart only for teaching. The face may be flat, convex or concave depending on the engine, and it may have recesses that leave room for the valves. On its underside small fins give part of the heat to the splashing oil; the rest leaves through the rings to the cylinder wall. The color of the face tells the mechanic what has happened: a light, even coating is normal, but an eroded edge or a melted spot points to abnormal combustion. A shop example: a mechanic put a borescope through the spark plug hole and saw the mark of a valve on the head, so he understood why the cylinder was weak before taking it off.",
+ "location_ar": "داخل الأسطوانة، على طرف المكبس البعيد عن عمود المرفق، مواجهاً للصمامين والشمعتين.",
+ "location_en": "Inside the cylinder, at the end of the piston away from the crankshaft, facing the valves and the spark plugs.",
+ "mesh_nodes": [
+  "piston_head"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.56,
+   0.5
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.22
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.42
+ ],
+ "inspection_ar": [
+  "افحصه بالمنظار الداخلي من ثقب الشمعة: ابحث عن أثر صمام أو حافة متآكلة أو بقعة ذائبة.",
+  "قارن بين رؤوس المكابس كلها، فالمختلف وحده هو الذي يستحق السؤال.",
+  "عند العمرة أزل الكربون بلا خدش، وافحص الشقوق بالطريقة التي يحددها الدليل.",
+  "سجّل موضع كل مكبس واتجاهه قبل إخراجه."
+ ],
+ "inspection_en": [
+  "Inspect it with a borescope through the spark plug hole: look for a valve mark, an eroded edge or a melted spot.",
+  "Compare all the piston heads with one another; the one that differs is the one to ask about.",
+  "At overhaul remove the carbon without scratching, and inspect for cracks by the method the manual sets.",
+  "Record the place and the direction of every piston before taking it out."
+ ],
+ "pilot_notes_ar": [
+  "خليط فقير جداً مع قدرة عالية يرفع حرارة هذا السطح: اضبط الخليط كما يقول الدليل.",
+  "زيادة القدرة بنعومة تفيد هذه القطعة أكثر من أي شيء تفعله باليد."
+ ],
+ "pilot_notes_en": [
+  "A mixture that is too lean at high power raises the temperature of this face: lean as the handbook says.",
+  "Adding power smoothly does more for this piece than anything else you do by hand."
+ ],
+ "related": [
+  "piston_rings",
+  "piston_ring_groove",
+  "piston_skirt",
+  "piston_pin",
+  "cylinder_assembly",
+  "connecting_rod"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E067",
+  "E063",
+  "E152"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Pistons, p. 1-12 and 1-13, Figures 1-13 and 1-14"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine, p. 7-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سطح رأس المكبس في هذا المحرك وتجاويف الصمامات كما في الرسم.",
+   "reason": "PP ص 1-12 يذكر الأشكال الممكنة دون هذا المحرك؛ الشكل يؤكده دليل العمرة."
+  },
+  {
+   "claim_ar": "زعانف التبريد تحت الرأس.",
+   "reason": "وصف عام في PP ص 1-12؛ غير مرسومة وتُؤكد لهذا المحرك."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "propeller_spacer",
+ "no": 536,
+ "section": 1,
+ "group": "KK",
+ "ata": "61",
+ "name_ar": "قطعة مباعدة المروحة",
+ "name_en": "Propeller spacer",
+ "function_ar": "قطعة معدنية بين المروحة والمحرك تُبعد الريشتين عن غطاء المحرك وتنقل العزم إليهما.",
+ "function_en": "A metal piece between the propeller and the engine that keeps the blades clear of the cowling and carries the torque to them.",
+ "description_ar": "القطعة المباعدة (Propeller spacer, ATA 61) أسطوانة معدنية قصيرة تُحصر بين محور المروحة وصرّة حلقة تروس البادئ أمام شفة عمود المرفق. وقائمة المعدات في دليل المعلومات تذكرها قطعة من تركيب المروحة، وأذرع التوازن فيها تضعها خلف المروحة مباشرة. سبب وجودها بسيط: عمود المرفق ينتهي قريباً من مقدمة غطاء المحرك، فلو رُكّبت المروحة عليه مباشرة لاقتربت الريش والمخروط من الغطاء. والمباعدة تدفع المروحة إلى الأمام مسافة سماكتها. لكنها ليست حشوة تملأ فراغاً، بل يمر عبرها عزم المحرك ودفع المروحة كله. ولهذا يجب أن يكون وجهاها مستويين ومتوازيين ونظيفين، فأي ميل في وجه واحد يظهر عند طرف الريشة مضاعفاً، لأن الطرف بعيد عن المحور. مثال من الورشة: بعد تركيب المروحة ظهر فرق في مسار الريشتين، فأنزلها الفني ووجد شظية طلاء عالقة بين المباعدة والمحور، نظّفها فعاد المسار صحيحاً.",
+ "description_en": "The propeller spacer (ATA 61) is a short metal cylinder clamped between the propeller hub and the hub of the starter ring gear, ahead of the crankshaft flange. The equipment list in the Information Manual names it as a piece of the propeller installation, and the balance arms in that list place it just behind the propeller. The reason for it is simple: the crankshaft ends close to the front of the cowling, so a propeller mounted directly on it would bring the blades and the spinner close to the cowling. The spacer moves the propeller forward by its own thickness. But it is not a filler for an empty space: all the engine torque and all the propeller thrust pass through it. That is why its two faces must be flat, parallel and clean; any tilt in one face shows up magnified at the blade tip, because the tip is far from the axis. A shop example: after a propeller was installed the two blades did not track the same; the mechanic took it down and found a chip of paint trapped between the spacer and the hub, cleaned it off, and the track was right again.",
+ "location_ar": "خلف محور المروحة مباشرة وأمام حلقة تروس البادئ، يحيط بها لوح المخروط الخلفي فلا تُرى والمخروط مركّب.",
+ "location_en": "Directly behind the propeller hub and ahead of the starter ring gear; the rear plate of the spinner surrounds it, so it is not seen with the spinner in place.",
+ "mesh_nodes": [
+  "propeller_spacer"
+ ],
+ "camera": {
+  "pos": [
+   2.5,
+   1.5,
+   0.28
+  ],
+  "target": [
+   2.22,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.26,
+  0
+ ],
+ "inspection_ar": [
+  "عند إنزال المروحة نظّف وجهي المباعدة وافحص استواءهما بلا خدوش بارزة.",
+  "ابحث عن شقوق حول ثقوب البراغي وعن استطالة فيها.",
+  "ابحث عن تآكل بين المعادن المختلفة عند السطوح المتلامسة.",
+  "ضع علامة على موضعها قبل الفك إن طلب الدليل المعتمد حفظ ترتيب القطع.",
+  "بعد التركيب افحص مسار الريش قبل أن تسلّم الطائرة."
+ ],
+ "inspection_en": [
+  "When the propeller is removed, clean both faces of the spacer and check that they are flat, with no raised scratches.",
+  "Look for cracks around the bolt holes and for elongation of the holes.",
+  "Look for corrosion between unlike metals where the surfaces touch.",
+  "Mark its position before removal if the approved manual requires the pieces to keep their arrangement.",
+  "After installation check the blade track before returning the airplane."
+ ],
+ "pilot_notes_ar": [
+  "من الخارج راقب الفراغ بين المخروط وغطاء المحرك: إذا تغيّر أو صار غير متساوٍ فأبلغ.",
+  "مروحة من طراز آخر قد تحتاج مباعدة أخرى أو لا تحتاجها؛ لا تفترض أن قطع طائرتين تتبادل."
+ ],
+ "pilot_notes_en": [
+  "From outside, watch the gap between the spinner and the cowling: if it has changed or become uneven, report it.",
+  "A propeller of another model may need another spacer or none; do not assume that pieces of two airplanes interchange."
+ ],
+ "related": [
+  "propeller",
+  "propeller_hub",
+  "propeller_bolt",
+  "starter_ring_gear",
+  "crankshaft_flange",
+  "spinner_bulkhead"
+ ],
+ "lessons": [
+  "E089",
+  "E090",
+  "E016",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List, Figure 6-9 (Sheet 6 of 8), p. 6-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Equipment List, Figure 6-9 (Sheet 5), p. 6-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-76"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المباعدة أسطوانة بخصر، وسماكتها كما في الرسم.",
+   "reason": "الأرجح أن المباعدة الحقيقية أطول: قائمة المعدات (IM ص 6-23) تصفها بمقاس 3.5 بوصة بلا أن تقول إنه الطول، والرسم أقصر لأن المسافة بين المروحة وحلقة تروس البادئ في المجسّم ثابتة وأضيق. والخصر اختيار للرسم. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "خلف المباعدة صرّة حلقة تروس البادئ ثم شفة عمود المرفق.",
+   "reason": "أذرع قائمة المعدات تثبت أن المباعدة خلف المروحة مباشرة؛ أما ما خلفها فمستنتج من شكل المحرك. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "سبب وجودها إبعاد المروحة عن غطاء المحرك.",
+   "reason": "تفسير هندسي عام؛ الدليل لا يذكر السبب."
+  }
+ ]
+}

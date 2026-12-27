@@ -1,0 +1,96 @@
+{
+ "id": "intake_port",
+ "no": 544,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "منفذ سحب الأسطوانة",
+ "name_en": "Cylinder intake port",
+ "function_ar": "ممر داخل رأس الأسطوانة يدخل منه الخليط إلى غرفة الاحتراق عندما يفتح صمام السحب.",
+ "function_en": "A passage in the cylinder head through which the mixture enters the combustion chamber when the intake valve opens.",
+ "description_ar": "منفذ السحب (Cylinder intake port, ATA 72) ليس قطعة تُمسك باليد، بل فراغ مصبوب داخل رأس الأسطوانة: يبدأ من سطح مستوٍ يُربط عليه أنبوب السحب، ثم ينحني وينتهي عند مقعد صمام السحب. والمجسّم يرسم جداره وسطحه وحدهما لترى الانحناءة. وفي محرك هذه الطائرة يلتقي الوقود بالهواء هنا تماماً: بخاخ كل أسطوانة يرش قرب المنفذ، والحرارة تعين الرذاذ على التبخر قبل دخوله. والهواء الداخل بارد نسبياً، فيبقى هذا الجانب من الرأس أبرد من جانب العادم. والمشكلة المعتادة ليست في المنفذ نفسه، بل عند سطحه: إذا ارتخت وصلة الأنبوب أو تلفت حشيتها دخل هواء زائد لم يحسبه منظم الوقود، فصار خليط هذه الأسطوانة وحدها فقيراً. مثال من الورشة: محرك يرتجف عند الخمول ويتحسن مع القدرة، والسبب حشية سحب مشقوقة على أسطوانة واحدة.",
+ "description_en": "The intake port (ATA 72) is not a piece you hold in your hand but a space cast inside the cylinder head: it begins at a flat pad where the intake pipe is bolted, then bends and ends at the seat of the intake valve. The model draws only its wall and its pad so that you can see the bend. In this airplane’s engine the fuel meets the air right here: the nozzle of each cylinder sprays close to the port, and the heat helps the spray to vaporize before it goes in. The incoming air is fairly cool, so this side of the head stays cooler than the exhaust side. The usual trouble is not in the port itself but at its pad: if the joint of the pipe loosens or its gasket fails, extra air enters that the fuel control did not measure, and the mixture of that one cylinder becomes lean. A shop example: an engine shook at idle and improved with power, and the cause was a split intake gasket on one cylinder.",
+ "location_ar": "في رأس كل أسطوانة من الأسفل، حيث يصعد أنبوب السحب من حوض الزيت؛ يُرى على الأسطوانة الأمامية اليمنى المفتوحة.",
+ "location_en": "In the lower side of every cylinder head, where the intake pipe comes up from the oil sump; it is shown on the opened front right cylinder.",
+ "mesh_nodes": [
+  "intake_port"
+ ],
+ "camera": {
+  "pos": [
+   1.58,
+   1.2,
+   0.7
+  ],
+  "target": [
+   1.85,
+   1.33,
+   0.33
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص وصلة أنبوب السحب عند المنفذ: ارتخاء أو صبغة وقود حولها يعني دخول هواء.",
+  "ركّب حشية جديدة في كل مرة يُفك فيها الأنبوب، ونظّف السطح بلا خدش.",
+  "سُد المنفذ فور فك الأنبوب حتى لا تسقط فيه صمولة أو وسخ.",
+  "انظر بالمنظار الداخلي إلى مقعد الصمام وساقه من جهة المنفذ."
+ ],
+ "inspection_en": [
+  "Inspect the joint of the intake pipe at the port: looseness or a fuel stain around it means air is getting in.",
+  "Fit a new gasket every time the pipe is removed, and clean the pad without scratching it.",
+  "Plug the port as soon as the pipe is off, so that no nut or dirt falls in.",
+  "Use a borescope to look at the valve seat and stem from the port side."
+ ],
+ "pilot_notes_ar": [
+  "ارتجاف عند الخمول يختفي مع القدرة قد يكون هواءً زائداً يدخل قرب المنفذ: اكتبه بهذه الصيغة في السجل.",
+  "في محرك بحقن الوقود لا يوجد مكربن، لكن اتبع إجراء التشغيل الساخن كما هو، فالوقود يتبخر في الأنابيب الحارة."
+ ],
+ "pilot_notes_en": [
+  "Shaking at idle that goes away with power may be extra air entering near the port: write it that way in the log.",
+  "An engine with fuel injection has no carburetor, but follow the hot-start procedure as written, because fuel vaporizes in the hot lines."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "intake_pipe",
+  "intake_gasket",
+  "intake_valve",
+  "fuel_injection_nozzle",
+  "exhaust_port"
+ ],
+ "lessons": [
+  "E066",
+  "E079",
+  "E077",
+  "E068",
+  "E067"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Cylinder Heads, p. 1-14 and 1-15, Figure 1-17; Chapter 10, p. 10-41 to 10-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Air Induction System, p. 7-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Air Induction System, p. 7-35; Fuel Injection System, p. 7-36 (an injector nozzle in the intake valve chamber of each cylinder)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "منفذ السحب أسفل الرأس وأبعد عن المحرك من منفذ العادم.",
+   "reason": "ترتيب المنفذين في هذا الرأس سؤال مفتوح في TODO-VERIFY؛ المكان مأخوذ من الأنابيب المرسومة بالمجسّم."
+  },
+  {
+   "claim_ar": "سطح الأنبوب بمسمارين ملولبين وحشية.",
+   "reason": "اختيار للرسم. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "oil_sump",
+ "no": 552,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "حوض الزيت",
+ "name_en": "Oil sump",
+ "function_ar": "الوعاء الكبير تحت المحرك: يجمع الزيت العائد ويحفظه ويمر فيه هواء السحب.",
+ "function_en": "The large pan under the engine: it collects and holds the returning oil, and the intake air passes through it.",
+ "description_ar": "حوض الزيت (Oil sump, ATA 79) في هذا المحرك أكثر من وعاء. نعرف عمله الأول: يعود الزيت إليه بثقله ويُسحب منه من جديد. وعمله الثاني أن هواء السحب يمر عبر ممر داخله قبل أن يتوزع على أنابيب الأسطوانات، فيأخذ الهواء بعض حرارة الزيت. وعمله الثالث أنه جزء من سطح التبريد: جداره المعدني يعطي حرارة للهواء المار تحت غطاء المحرك. ومساحته تهدّئ الزيت أيضاً، فتخرج منه الفقاعات وترسب الشوائب الثقيلة في قاعه. ولهذا تأتي في أسفله فتحات: سدادة التصريف، ومدخل مصفاة الشفط. وهو أخفض قطعة في المحرك، فكل زيت يتسرب من فوق ينتهي عليه، وليس كل حوض مبلل حوضاً متسرباً. مثال من الورشة: اتهم متدرب حشية الحوض، فنظّفه الفني وشغّل المحرك دقائق، فظهر الخيط ينزل من وصلة أعلى منه.",
+ "description_en": "The oil sump (ATA 79) on this engine is more than a container. Its first job is known: oil comes back to it by its own weight and is drawn from it again. Its second is that the intake air goes through a passage inside it before it spreads to the cylinder pipes, so the air takes some heat from the oil. Its third is that it is part of the cooling surface: its metal wall gives heat to the air moving under the cowling. Its size also calms the oil, so the bubbles come out of it and heavy dirt settles at the bottom. That is why there are openings low on it: the drain plug and the entry of the suction screen. It is the lowest piece of the engine, so all the oil that leaks from above ends up on it, and not every wet sump is a leaking sump. A shop example: a trainee blamed the sump gasket; the mechanic cleaned the pan and ran the engine for a few minutes, and the trickle showed itself coming from a joint above it.",
+ "location_ar": "في أسفل المحرك تحت علبة المرفق كلها تقريباً، ومنه تصعد أنابيب السحب إلى الأسطوانات.",
+ "location_en": "At the bottom of the engine under almost the whole crankcase; the intake pipes rise from it to the cylinders.",
+ "mesh_nodes": [
+  "oil_sump"
+ ],
+ "camera": {
+  "pos": [
+   2.41,
+   1.7,
+   -0.9
+  ],
+  "target": [
+   1.75,
+   1.16,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف الحوض ثم شغّل المحرك وراقب من أين يبدأ الزيت، لا أين يقطر.",
+  "افحص حول سدادة التصريف ومدخل المصفاة بحثاً عن تسرب، وتأكد أنهما مؤمّنان.",
+  "ابحث عن شقوق عند زوايا الشفة وقواعد أنابيب السحب.",
+  "افحص ما يخرج مع الزيت من القاع: برادة لامعة تُحفظ وتُعرض على الفني المسؤول."
+ ],
+ "inspection_en": [
+  "Clean the pan, then run the engine and watch where the oil starts, not where it drips.",
+  "Inspect around the drain plug and the screen opening for leaks, and check that both are secured.",
+  "Look for cracks at the corners of the flange and at the bases of the intake pipes.",
+  "Examine what comes out of the bottom with the oil: shiny metal is kept and shown to the mechanic in charge."
+ ],
+ "pilot_notes_ar": [
+  "انظر تحت مقدمة الطائرة قبل الرحلة: بركة زيت جديدة توقفك حتى يُعرف مصدرها.",
+  "حرارة الزيت تتبع حرارة الجو والقدرة، فالحوض يبرد بالهواء أيضاً: راقب المؤشر في الصعود الطويل."
+ ],
+ "pilot_notes_en": [
+  "Look under the nose of the airplane before the flight: a new pool of oil stops you until its source is known.",
+  "Oil temperature follows the outside air and the power, because the pan is cooled by air too: watch the indicator in a long climb."
+ ],
+ "related": [
+  "crankcase",
+  "oil_sump_screen",
+  "oil_sump_gasket",
+  "oil_drain_plug",
+  "intake_pipe",
+  "oil_return_tube"
+ ],
+ "lessons": [
+  "E086",
+  "E087",
+  "E164",
+  "E079",
+  "P021"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-6 and 1-7, Figures 1-5 and 1-6; Chapter 6, p. 6-13, Figures 6-16 and 6-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "هواء السحب يمر عبر ممر داخل حوض هذا المحرك.",
+   "reason": "PP ص 6-13 والشكل 6-17 يظهران حوضاً عاماً بهذا الشكل، ودليل المعلومات (ص 7-22) يقول إن الهواء يمر بوحدة تحت المحرك ثم بأنابيب؛ كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "شكل الحوض وأماكن فتحاته كما في الرسم.",
+   "reason": "رسم تعليمي مبني على مجسّم المحرك."
+  },
+  {
+   "claim_ar": "الكتالوج يضع القطعة تحت علبة المرفق، والرسم يعلّقها على قطعة «حوض الزيت والمصفاة».",
+   "reason": "القطعة الأم كانت تحمل الوعاء مرسوماً أصلاً، فلم يُرسم مرتين."
+  }
+ ]
+}

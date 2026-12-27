@@ -1,0 +1,108 @@
+{
+ "id": "propeller_blade",
+ "no": 533,
+ "section": 1,
+ "group": "KK",
+ "ata": "61",
+ "name_ar": "ريشة المروحة",
+ "name_en": "Propeller blade",
+ "function_ar": "الجناح الدوار: مقطعه الانسيابي يدفع الهواء إلى الخلف فيسحب الطائرة إلى الأمام.",
+ "function_en": "A rotating wing: its airfoil section pushes the air back and so pulls the airplane forward.",
+ "description_ar": "ريشة المروحة (Propeller blade, ATA 61) جناح يدور بدل أن يتقدم. وجهها الذي يراه الطيار من مقعده مسطح، وظهرها المقابل للأمام محدّب مثل سطح الجناح العلوي. وهي سميكة مستديرة قرب المحور لأن القوة الطاردة تشدها هناك أشد ما يكون، ثم ترقّ وتلتوي كلما اقتربت من الطرف. والمهم في هذه الطائرة أن الريشة لا تنفصل عن المحور: المروحة كلها قطعة واحدة مطروقة من سبيكة ألومنيوم، فلا مفصل عند الجذر ولا تغيير لزاوية الريشة. والمجسّم يرفع سطح ريشة واحدة ملوّناً لتعرف حدودها، لا لأنها تُفك. ولهذا فالضرر في ريشة واحدة ضرر في المروحة كلها. وأخطره خدش صغير حاد على الحافة الأمامية قرب الطرف، ففي قاعه يتركز الإجهاد ويبدأ الشق. مثال من الموقف: مرّر طالب ظفره على الحافة فعلق بنقرة لم تلفت نظره، فأبلغ الصيانة قبل الطيران.",
+ "description_en": "The propeller blade (ATA 61) is a wing that turns instead of moving straight ahead. The face the pilot sees from the seat is flat, and the back, which looks forward, is curved like the upper surface of a wing. It is thick and round near the hub, because the centrifugal force pulls hardest there, then it gets thinner and twists toward the tip. What matters on this airplane is that the blade does not come off the hub: the whole propeller is one forging of aluminum alloy, so there is no joint at the root and the blade angle cannot change. The model lifts the surface of one blade as a colored skin so that you know its limits, not because it is removed. That is why damage to one blade is damage to the whole propeller. The most dangerous is a small sharp nick on the leading edge near the tip: stress concentrates at its bottom and a crack starts. A ramp example: a student ran a fingernail along the edge and it caught in a nick the eye had missed, so maintenance was told before the flight.",
+ "location_ar": "في مقدمة الطائرة، من محور المروحة إلى طرفها، ويخرج جذرها من فتحة في جانب المخروط.",
+ "location_en": "At the front of the airplane, from the hub of the propeller to its tip; its root comes out through an opening in the side of the spinner.",
+ "mesh_nodes": [
+  "propeller_blade"
+ ],
+ "camera": {
+  "pos": [
+   3.91,
+   2.04,
+   1.38
+  ],
+  "target": [
+   2.25,
+   1.55,
+   0.47
+  ]
+ },
+ "explode": [
+  0.34,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الحافة الأمامية كلها، وقرب الطرف خاصة، بحثاً عن نقر وحزوز حادة، واستعمل عدسة عند الشك.",
+  "افحص الوجه والظهر والحافة الخلفية: شق عرضي بأي طول يعني رفض المروحة.",
+  "أكّد الشق المشتبه به بسائل نافذ، ولا تصقله حتى يختفي.",
+  "سوِّ النقر الصغيرة مبكراً ضمن حدود صانع المروحة، وأحِل ما يتجاوزها إلى محطة إصلاح معتمدة للمراوح.",
+  "قارن مسار الريشتين: فرق بينهما قد يعني ريشة منحنية أو شفة منحنية أو براغي غير متساوية الشد."
+ ],
+ "inspection_en": [
+  "Inspect the whole leading edge, near the tip above all, for nicks and sharp cuts, and use a magnifying glass when in doubt.",
+  "Inspect the face, the back and the trailing edge: a crack across the blade, of any length, means the propeller is rejected.",
+  "Confirm a suspected crack with dye penetrant; do not polish it until it disappears.",
+  "Dress out small nicks early within the limits of the propeller manufacturer, and send anything beyond them to a certificated propeller repair station.",
+  "Compare the track of the blades: a difference may mean a bent blade, a bent flange or unevenly tightened bolts."
+ ],
+ "pilot_notes_ar": [
+  "افحص المروحة بحثاً عن النقر والثبات في كل فحص خارجي، والمفتاح على OFF، وعاملها دائماً كأنها قد تدور.",
+  "الحصى يُسحب إلى الريشة عند القدرة العالية والطائرة واقفة: اختر أرضاً نظيفة للتشغيل.",
+  "لا تدفع الطائرة ولا تسحبها من طرف الريشة، ولا تطِر بنقرة لم يرها فني."
+ ],
+ "pilot_notes_en": [
+  "Check the propeller for nicks and security on every preflight, with the switch OFF, and always treat it as if it could turn.",
+  "Gravel is drawn into the blade at high power while the airplane stands still: choose clean ground for the run-up.",
+  "Do not push or pull the airplane by the blade tip, and do not fly with a nick that a mechanic has not seen."
+ ],
+ "related": [
+  "propeller",
+  "propeller_hub",
+  "propeller_tip",
+  "spinner",
+  "propeller_bolt"
+ ],
+ "lessons": [
+  "E089",
+  "E090",
+  "E016",
+  "P069",
+  "P073",
+  "P079"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Propeller, p. 7-23; Section 8, Propeller Care, p. 8-23; Section 4, p. 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-3, Figures 7-5 to 7-8; p. 7-21, Metal and Aluminum Propeller Inspection; p. 7-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 5, par. 8-93"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الطرف الملوّن قطعة مستقلة بالمجسّم، وحد الريشة عند المحور اختيار للرسم.",
+   "reason": "المروحة قطعة واحدة بلا حد بين الريشة والمحور؛ الدليل (ص 7-23) لا يذكر أين يبدأ كل منهما."
+  },
+  {
+   "claim_ar": "التواء الريشة وعرضها كما في الرسم.",
+   "reason": "شكل تقريبي من صور عامة؛ لا رسم للمقطع في دليل المعلومات."
+  },
+  {
+   "claim_ar": "شق عرضي بأي طول يعني رفض المروحة.",
+   "reason": "نص عام للمراوح المعدنية في PP ص 7-21؛ حدود هذه المروحة في تعليمات صانعها."
+  }
+ ]
+}

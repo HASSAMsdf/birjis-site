@@ -1,0 +1,100 @@
+{
+ "id": "cylinder_fins",
+ "no": 543,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "زعانف تبريد الأسطوانة",
+ "name_en": "Cylinder cooling fins",
+ "function_ar": "صفائح رقيقة حول الأسطوانة تزيد سطحها الملامس للهواء فتخرج الحرارة أسرع.",
+ "function_en": "Thin plates around the cylinder that increase the surface touching the air, so the heat leaves faster.",
+ "description_ar": "زعانف تبريد الأسطوانة (Cylinder cooling fins, ATA 72) هي جواب محرك بلا ماء تبريد عن سؤال: أين تذهب الحرارة؟ سطح أسطوانة ملساء لا يكفي ليعطي الهواء ما يصنعه الاحتراق من حرارة، فقُطع سطحها صفائح رقيقة عميقة تضاعف مساحته مرات. وليست الزعانف قطعة تُركّب: زعانف الرأس مصبوبة معه من سبيكة الألومنيوم، وزعانف البرميل الفولاذي مخروطة فيه، والمجسّم يرفعها وحدها للتعليم. ولاحظ أنها أكثف في الرأس، وخاصة حول منفذ العادم، لأنه أشد الأماكن حرارة. والزعانف وحدها لا تكفي: الحواجز تجبر الهواء على المرور بينها، فإذا انسد ما بينها بعش أو خرقة صار ذلك الجزء بلا تبريد. وزعنفة مكسورة تترك بقعة ساخنة، ومنها قد يبدأ شق. مثال من الورشة: وجد فني زعنفة مكسورة قرب شمعة، فنظر أولاً هل يمتد الكسر إلى جدار الرأس.",
+ "description_en": "The cylinder cooling fins (ATA 72) are the answer of an engine without cooling water to one question: where does the heat go? The surface of a smooth cylinder is not enough to give the air all the heat that combustion makes, so it is divided into thin, deep plates that multiply its area many times. The fins are not a piece that is fitted on: those of the head are cast with it in aluminum alloy, and those of the steel barrel are machined in it; the model lifts them alone for teaching. Notice that they are denser on the head, and above all around the exhaust port, because that is the hottest place. The fins alone are not enough: the baffles force the air to pass between them, and if the space is blocked by a nest or a rag, that area has no cooling. A broken fin leaves a hot spot, and a crack may start there. A shop example: a mechanic found a broken fin near a spark plug, and the first thing he looked at was whether the break ran into the wall of the head.",
+ "location_ar": "تحيط برأس كل أسطوانة وبرميلها؛ المجسّم يبينها على الأسطوانة الأمامية اليمنى المفتوحة.",
+ "location_en": "Around the head and the barrel of every cylinder; the model shows them on the opened front right cylinder.",
+ "mesh_nodes": [
+  "cylinder_fins"
+ ],
+ "camera": {
+  "pos": [
+   2.57,
+   1.81,
+   0.34
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.26
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الزعانف بحثاً عن كسر أو شق، وتتبع الشق هل يصل إلى جدار الرأس.",
+  "نظّف ما بين الزعانف من الزيت والتراب والأعشاش، فالوسخ يعزل الحرارة.",
+  "لا تقص زعنفة ولا تسوِّها بالمبرد إلا ضمن حدود دليل العمرة.",
+  "ابحث عن تغيّر لون الطلاء، فهو أثر حرارة زائدة.",
+  "افحص الحواجز مع الزعانف، فالهواء يحتاجهما معاً."
+ ],
+ "inspection_en": [
+  "Inspect the fins for breaks and cracks, and follow a crack to see whether it reaches the wall of the head.",
+  "Clean oil, dirt and nests from between the fins; dirt keeps the heat in.",
+  "Do not file or cut a fin except within the limits of the overhaul manual.",
+  "Look for a change in the color of the paint; it is a trace of too much heat.",
+  "Inspect the baffles together with the fins; the air needs both."
+ ],
+ "pilot_notes_ar": [
+  "انظر من فتحتي الهواء الأماميتين قبل الرحلة: عش أو خرقة على الزعانف يوقف التبريد.",
+  "في الصعود الطويل الحار زد السرعة قليلاً ضمن الدليل ليمر هواء أكثر بين الزعانف.",
+  "المحرك الدائر على الأرض يبرد أقل، فوجّهه نحو الريح ولا تطل الانتظار بقدرة عالية."
+ ],
+ "pilot_notes_en": [
+  "Look in through the two front air openings before the flight: a nest or a rag on the fins stops the cooling.",
+  "In a long, hot climb raise the speed a little, within the handbook, so that more air passes between the fins.",
+  "An engine running on the ground is cooled less, so face the wind and do not wait long at high power."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "exhaust_port",
+  "intake_port",
+  "cowling_baffling",
+  "cooling_air_inlet",
+  "cht_probe"
+ ],
+ "lessons": [
+  "E070",
+  "E151",
+  "E066",
+  "E013",
+  "E067"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Cylinders, p. 1-14 and 1-15, Figures 1-17 and 1-18; Chapter 10, p. 10-41 to 10-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine, p. 7-19; Cooling System, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cooling System, p. 7-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الزعانف وعمقها كما في الرسم.",
+   "reason": "رُسمت أقل من الحقيقة ليخف المجسّم؛ مذكور في TODO-VERIFY."
+  },
+  {
+   "claim_ar": "زعانف الرأس مصبوبة من الألومنيوم وزعانف البرميل مخروطة في الفولاذ.",
+   "reason": "وصف عام في PP ص 1-14 و1-15 لأسطوانات المحركات المبردة بالهواء؛ مادة أسطوانة هذا المحرك يؤكدها دليل العمرة."
+  }
+ ]
+}

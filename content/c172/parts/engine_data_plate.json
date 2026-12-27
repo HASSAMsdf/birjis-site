@@ -1,0 +1,92 @@
+{
+ "id": "engine_data_plate",
+ "no": 541,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "لوحة بيانات المحرك",
+ "name_en": "Engine data plate",
+ "function_ar": "لوحة معدنية صغيرة تحمل هوية المحرك: طرازه ورقمه التسلسلي وبياناته المعتمدة.",
+ "function_en": "A small metal plate that carries the identity of the engine: its model, its serial number and its approved data.",
+ "description_ar": "لوحة بيانات المحرك (Engine data plate, ATA 72) أصغر من كف اليد، ولا تفعل شيئاً بالمحرك، لكن بلا رقمها لا يُعرف أي أوراق تخصه. فتوجيهات الصلاحية وتعليمات الصانع تُكتب بمدى أرقام تسلسلية، وكتالوج القطع يفرّق بين محركين من الطراز نفسه بحرف واحد في الاسم. لذلك يقرأ الفني اللوحة نفسها ولا يكتفي بما في السجل، فقد يكون المحرك بُدّل ولم تُعدّل ورقة. واللوحة من معدن يقاوم النار حتى تبقى هوية المحرك بعد حريق. وللطائرة لوحة أخرى خاصة بها، وللمروحة هويتها المسجلة أيضاً، فهي ثلاث هويات لا تُخلط. والمجسّم يترك حقولها فارغة عمداً، فلا رقم فيه حقيقي. مثال من الورشة: طلب فني قطعة بالطراز المكتوب على غلاف السجل، فوصلت لا تناسب، ثم قرأ اللوحة فوجد حرفاً إضافياً في آخر الاسم.",
+ "description_en": "The engine data plate (ATA 72) is smaller than the palm of a hand and does nothing for the engine, but without its number nobody knows which papers belong to that engine. Airworthiness directives and manufacturer’s instructions are written for ranges of serial numbers, and the parts catalog tells two engines of the same model apart by one letter in the name. So the mechanic reads the plate itself and does not rely on the logbook alone, because an engine may have been changed and a paper not corrected. The plate is made of metal that resists fire, so that the identity of the engine survives a fire. The airplane has another plate of its own, and the propeller has a recorded identity too: three identities that must not be mixed. The model leaves its fields empty on purpose, so no number in it is real. A shop example: a mechanic ordered a part for the model written on the logbook cover and it did not fit; then he read the plate and found one more letter at the end of the name.",
+ "location_ar": "على الجانب الأيمن الخلفي لحوض الزيت في المجسّم، تُقرأ بعد فتح غطاء المحرك.",
+ "location_en": "On the right rear side of the oil sump in the model; it is read after the cowling is opened.",
+ "mesh_nodes": [
+  "engine_data_plate"
+ ],
+ "camera": {
+  "pos": [
+   1.47,
+   1.25,
+   0.5
+  ],
+  "target": [
+   1.57,
+   1.17,
+   0.1
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.12
+ ],
+ "inspection_ar": [
+  "طابق الطراز والرقم التسلسلي على اللوحة مع سجل المحرك في كل فحص سنوي.",
+  "تأكد أن اللوحة ثابتة ومقروءة، ولا تدهنها ولا تنظفها بما يمحو الحروف.",
+  "ابحث في توجيهات الصلاحية بالطراز والرقم معاً، لا بالطراز وحده.",
+  "لا تنزع اللوحة ولا تنقلها إلى محرك آخر؛ إن تلفت فاسأل الجهة المختصة عن طريقة استبدالها."
+ ],
+ "inspection_en": [
+  "At every annual inspection compare the model and serial number on the plate with the engine logbook.",
+  "Make sure the plate is secure and readable; do not paint it or clean it with anything that removes the letters.",
+  "Search the airworthiness directives by model and serial number together, not by model alone.",
+  "Do not remove the plate or move it to another engine; if it is damaged, ask the authority how it is replaced."
+ ],
+ "pilot_notes_ar": [
+  "لا يلزمك قراءتها قبل كل رحلة، لكن الرقم في أوراق الطائرة يجب أن يكون رقمها.",
+  "عند شراء طائرة أو استئجارها طويلاً، اطلب أن تُقرأ الهويات الثلاث أمامك: الطائرة والمحرك والمروحة."
+ ],
+ "pilot_notes_en": [
+  "You need not read it before every flight, but the number in the airplane’s papers must be its number.",
+  "When you buy an airplane or rent one for a long time, ask for the three identities to be read in front of you: airplane, engine and propeller."
+ ],
+ "related": [
+  "oil_sump",
+  "crankcase",
+  "engine_io360",
+  "propeller_hub"
+ ],
+ "lessons": [
+  "E063",
+  "E072",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, Regulations, Maintenance Forms and Records, p. 2-8 (fireproof data plate)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine, p. 7-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لوحة هذا المحرك على جانب حوض الزيت الأيمن من الخلف.",
+   "reason": "لا صفحة عامة تذكر مكانها على هذا المحرك؛ المكان اختيار للرسم على سطح مستوٍ ظاهر. ولهذا يعلّقها الرسم على حوض الزيت، والكتالوج يضعها تحت علبة المرفق. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "اللوحة من معدن يقاوم النار.",
+   "reason": "GEN ص 2-8 يذكر اللوحة المقاومة للنار في سياق متطلبات التعريف؛ تُطابق مع 14 CFR Part 45."
+  },
+  {
+   "claim_ar": "مثال الحرف الزائد في اسم الطراز.",
+   "reason": "مثال تعليمي وليس حادثة موثقة."
+  }
+ ]
+}

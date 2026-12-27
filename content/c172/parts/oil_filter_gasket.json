@@ -1,0 +1,95 @@
+{
+ "id": "oil_filter_gasket",
+ "no": 556,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "حشية مرشح الزيت",
+ "name_en": "Oil filter gasket",
+ "function_ar": "حلقة مطاطية في أسفل المرشح تسد الزيت المضغوط بينه وبين قاعدته.",
+ "function_en": "A rubber ring at the base of the filter that seals the pressurized oil between it and its adapter.",
+ "description_ar": "حشية مرشح الزيت (Oil filter gasket, ATA 79) حلقة مطاط سميكة تجلس في مجرى على وجه المرشح. وهي تسد زيتاً مضغوطاً وحاراً لا يفصله عن الخارج غيرها. وعلى عكس الحشية الورقية، تدور هذه الحلقة مع المرشح وهو يُشد، فتنزلق على وجه القاعدة قبل أن تستقر. ولهذا تُدهن بطبقة رقيقة من زيت المحرك قبل التركيب: الجافة تلتصق وتنسحب وتلتوي، فيبدو المرشح مشدوداً وهي غير مستوية. وتأتي مع المرشح الجديد وتُرمى مع القديم. والخطأ المشهور أن تلتصق القديمة على القاعدة ولا ينتبه الفني، فيركّب الجديد فوقها، فتصير حلقتان، والضغط يدفع إحداهما خارجاً ويفرغ المحرك زيته. مثال من الورشة: يضع فني خبير المرشح القديم على الطاولة ووجهه للأعلى قبل أن يلمس الجديد، ليرى الحلقة بعينه فيه.",
+ "description_en": "The oil filter gasket (ATA 79) is a thick rubber ring that sits in a channel on the face of the filter. It holds back hot oil under pressure, and nothing else stands between that oil and the outside. Unlike a flat paper gasket, this ring turns with the filter as it is tightened, so it slides on the face of the adapter before it settles. That is why it is given a thin coat of engine oil before installation: a dry one sticks, drags and twists, and the filter feels tight while the ring is not flat. It comes with the new filter and is thrown away with the old one. The well-known mistake is that the old ring stays stuck on the adapter and the mechanic does not notice; the new filter goes on top of it, there are two rings, the pressure pushes one of them out and the engine empties its oil. A shop example: an experienced mechanic lays the old filter on the bench with its face up before touching the new one, to see the ring in it with his own eyes.",
+ "location_ar": "بين وجه مرشح الزيت ووجه قاعدته في مؤخرة المحرك، لا تُرى والمرشح مركّب.",
+ "location_en": "Between the face of the oil filter and the face of its adapter at the rear of the engine; it is not seen with the filter in place.",
+ "mesh_nodes": [
+  "oil_filter_gasket"
+ ],
+ "camera": {
+  "pos": [
+   1.68,
+   1.56,
+   0.25
+  ],
+  "target": [
+   1.37,
+   1.43,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.15,
+  0
+ ],
+ "inspection_ar": [
+  "عند رفع المرشح تأكد أن الحلقة خرجت معه ولم تبقَ على القاعدة.",
+  "نظّف وجه القاعدة وادهن الحلقة الجديدة بطبقة رقيقة من زيت المحرك.",
+  "شد المرشح كما تقول تعليماته، ثم أمّنه بالسلك.",
+  "شغّل المحرك قليلاً ثم أطفئه وابحث عن زيت حول القاعدة قبل إغلاق الغطاء."
+ ],
+ "inspection_en": [
+  "When the filter comes off, make sure the ring came with it and did not stay on the adapter.",
+  "Clean the face of the adapter and give the new ring a thin coat of engine oil.",
+  "Tighten the filter as its instructions say, then secure it with wire.",
+  "Run the engine briefly, shut it down and look for oil around the base before closing the cowling."
+ ],
+ "pilot_notes_ar": [
+  "في أول رحلة بعد تبديل الزيت افتح باب الفحص وانظر، وراقب الضغط عن قرب.",
+  "هبوط سريع في ضغط الزيت مع زيت على الغطاء حالة طارئة: اتبع قائمة الدليل واهبط."
+ ],
+ "pilot_notes_en": [
+  "Before the first flight after an oil change open the access door and look, and watch the pressure closely.",
+  "A fast drop in oil pressure with oil on the cowling is an emergency: follow the checklist and land."
+ ],
+ "related": [
+  "oil_filter",
+  "oil_filter_adapter",
+  "safety_wire",
+  "oil_filter_element",
+  "oil_sump_gasket"
+ ],
+ "lessons": [
+  "E087",
+  "E086",
+  "E004",
+  "E030",
+  "E026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, Oil Filter Removal and Installation, p. 6-16 to 6-18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21; Section 8, p. 8-15"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المرشح من النوع الملولب بحلقة مطاطية على وجهه.",
+   "reason": "PP ص 6-18 يصف هذا النوع عموماً؛ نوع مرشح هذه الطائرة مذكور للمراجعة في بطاقة مرشح الزيت أيضاً."
+  },
+  {
+   "claim_ar": "خطأ الحلقتين يفرغ المحرك من زيته.",
+   "reason": "تحذير شائع في ورش الصيانة؛ لا صفحة له في الأدلة المفتوحة."
+  }
+ ]
+}

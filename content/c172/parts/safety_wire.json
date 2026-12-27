@@ -1,0 +1,93 @@
+{
+ "id": "safety_wire",
+ "no": 557,
+ "section": 1,
+ "group": "KK",
+ "ata": "20",
+ "name_ar": "سلك الأمان",
+ "name_en": "Safety wire",
+ "function_ar": "سلك رفيع مجدول يمنع المرشح أو البرغي من أن يرتخي بالاهتزاز.",
+ "function_en": "A thin twisted wire that stops a filter or a bolt from loosening through vibration.",
+ "description_ar": "سلك الأمان (Safety wire, ATA 20) لا يشد شيئاً، بل يمنع الارتخاء. القطعة تُشد أولاً بالعزم المطلوب، ثم يُربط السلك بينها وبين نقطة ثابتة، بحيث إذا بدأت تدور نحو الفك شدها السلك نحو الإحكام. واتجاه السحب هو الدرس كله: سلك جميل الجدل يسحب في الاتجاه المعاكس لا فائدة منه، بل يخدع من يفحصه. والمجسّم يبين مثالاً واحداً صحيحاً: سلك من خيطين مجدولين من زاوية السداسي على المرشح إلى رأس برغي في قاعدة التركيب، يسحب المرشح في اتجاه شده. والجدل متساوٍ ومشدود بلا إفراط، وينتهي بذيل قصير يُثنى إلى الداخل حتى لا يجرح يداً أو يعلق بخرقة. والسلك يُستعمل مرة واحدة. مثال من الورشة: طلب الفني من المتدرب أن يدير المرشح بيده نحو الفك، فارتخى السلك بدل أن يشتد، ففهم خطأه وأعاد الربط.",
+ "description_en": "Safety wire (ATA 20) does not tighten anything; it prevents loosening. The piece is first tightened to the required torque, then the wire is tied between it and a fixed point, so that if it starts to turn toward loose, the wire pulls it toward tight. The direction of the pull is the whole lesson: a beautifully twisted wire that pulls the other way is useless, and it also fools the person who inspects it. The model shows one correct example: a wire of two twisted strands from a corner of the hexagon on the filter to the head of a bolt in the adapter, pulling the filter in the direction it is tightened. The twist is even and taut without being overdone, and it ends in a short tail bent inward so that it does not cut a hand or catch a rag. The wire is used once. A shop example: the mechanic asked the trainee to turn the filter by hand toward loose; the wire went slack instead of tight, so he understood his mistake and tied it again.",
+ "location_ar": "في مؤخرة المحرك، بين مرشح الزيت ورأس برغي في قاعدته؛ وأمثاله في أماكن كثيرة من الطائرة.",
+ "location_en": "At the rear of the engine, between the oil filter and the head of a bolt in its adapter; there are others like it in many places on the airplane.",
+ "mesh_nodes": [
+  "safety_wire"
+ ],
+ "camera": {
+  "pos": [
+   1.09,
+   1.45,
+   0.36
+  ],
+  "target": [
+   1.34,
+   1.41,
+   0.02
+  ]
+ },
+ "explode": [
+  -0.05,
+  -0.05,
+  0.13
+ ],
+ "inspection_ar": [
+  "تخيّل القطعة تدور نحو الفك: يجب أن يشتد السلك، لا أن يرتخي.",
+  "افحص الجدل: متساوٍ، مشدود، بلا خدوش أو التواء زائد يضعفه.",
+  "تأكد أن الذيل القصير مثني إلى الداخل.",
+  "سلك مقطوع يعني أن تراجع شد القطعة نفسها قبل سلك جديد.",
+  "ضع سلكاً جديداً في كل مرة، بالمادة والقطر اللذين يحددهما الدليل المعتمد."
+ ],
+ "inspection_en": [
+  "Imagine the piece turning toward loose: the wire must become tight, not slack.",
+  "Inspect the twist: even, taut, with no scratches or overtwisting that weakens it.",
+  "Make sure the short tail is bent inward.",
+  "A broken wire means you check the tightness of the piece itself before fitting a new wire.",
+  "Fit new wire every time, of the material and the diameter the approved manual sets."
+ ],
+ "pilot_notes_ar": [
+  "ما تراه مؤمّناً بسلك لا تفكه ولا تشده بنفسك إن لم يكن ذلك من أعمالك المسموحة.",
+  "سلك مقطوع أو متدلٍ تراه من باب فحص الزيت يُبلغ قبل الرحلة."
+ ],
+ "pilot_notes_en": [
+  "Do not loosen or tighten by yourself what you see secured with wire, unless it is work you are allowed to do.",
+  "Report before the flight a broken or hanging wire that you see through the oil access door."
+ ],
+ "related": [
+  "oil_filter",
+  "oil_filter_adapter",
+  "oil_filter_gasket",
+  "propeller_bolt",
+  "oil_drain_plug"
+ ],
+ "lessons": [
+  "E030",
+  "E087",
+  "E028",
+  "E031",
+  "E004"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, Safetying Methods, p. 7-76 to 7-80, Figure 7-72"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-8, Figure 6-9; p. 6-16 to 6-18"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سلك المرشح في هذه الطائرة يُربط إلى رأس برغي في قاعدة التركيب.",
+   "reason": "PP ص 6-18 يقول إن المرشح يُؤمّن دون نقطة الربط؛ النقطة هنا اختيار للرسم وتُؤكد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "قطر السلك وعدد لفاته كما في الرسم.",
+   "reason": "مكبّر قليلاً ليُرى؛ القواعد العامة في GEN الفصل 7."
+  }
+ ]
+}
