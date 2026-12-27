@@ -1,0 +1,352 @@
+{
+ "id": "P247",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 247,
+ "title_ar": "المجال الجوي Class C",
+ "title_en": "Class C airspace",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف الفئة C بجزأيها: قلب يصل إلى الأرض، ورفّ أوسع منه يبدأ أعلى.",
+  "أن يشرح معنى «اتصال لاسلكي باتجاهين قائم»، ويحكم من الرد هل صار قائماً.",
+  "أن يفرق بين ثلاثة ردود: بلا نداء، وبنداء مع «انتظر»، وبنداء مع «ابقَ خارجها».",
+  "أن يحضّر النداء الأول ويختار مكانه قبل الحد بوقت كافٍ.",
+  "أن يذكر ممّن يفصله المراقب داخل الفئة C، وممّن لا يفصله."
+ ],
+ "objectives_en": [
+  "Describe the two parts of Class C: a core that reaches the ground, and a wider shelf that starts higher.",
+  "Explain what \"two-way radio communication established\" means, and judge from the reply whether it is.",
+  "Tell three replies apart: without a call sign, with the call sign and \"standby\", and with the call sign and \"remain outside\".",
+  "Prepare the first call and choose its place well before the boundary.",
+  "State from whom the controller separates him inside Class C, and from whom not."
+ ],
+ "summary_ar": "الفئة C قلب ورفّ حول مطار فيه برج ورادار. لا تحتاج تصريحاً، بل اتصالاً باتجاهين قائماً قبل الدخول، وعلامته أن تسمع نداء طائرتك في الرد. الأرقام من قواعد الولايات المتحدة.",
+ "summary_en": "Class C is a core and a shelf around an airport with a tower and radar. It needs no clearance, but two-way radio communication established before entry; the sign of it is your own call sign in the reply. The numbers are from the rules of the United States.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تقترب بطائرة 172S من مطار متوسط الازدحام. ناديت المراقبة، وسمعت صوتاً يقول «انتظر». هل تكمل نحو المطار أم تدور؟ الجواب في كلمة واحدة ربما سمعتها وربما لم تسمعها: نداء طائرتك.\n\nقدّم لك الدرس P006 الفئة C بين أخواتها. وهنا نقف عند بابها: كيف يُفتح، ومتى يبقى مغلقاً.",
+   "text_en": "You approach an airport of medium traffic in a 172S. You called ATC, and you heard a voice say \"standby\". Do you continue toward the airport, or do you circle? The answer lies in one item that you may or may not have heard: your call sign.\n\nLesson P006 introduced Class C among its sisters. Here we stop at its door: how it opens, and when it stays shut."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "هذا الدرس من كتب FAA، أي قواعد الولايات المتحدة، ونستعمله مثالاً. دولتك تنشر فئاتها وأبعادها وشروطها في دليل معلومات الطيران الخاص بها (AIP). فإن اختلف الاثنان، فدليل بلدك هو الحكم.",
+   "text_en": "This lesson comes from the FAA books, that is, the rules of the United States, and we use it as an example. Your country publishes its own classes, sizes and conditions in its Aeronautical Information Publication (AIP). If the two differ, your country's publication decides."
+  },
+  {
+   "type": "text",
+   "heading": "قلب ورفّ",
+   "heading_en": "A core and a shelf",
+   "text": "الفئة C تحيط بمطار فيه برج يعمل، ومراقبة اقتراب بالرادار، وعدد كافٍ من رحلات الأجهزة أو الركاب. وهي أصغر من الفئة B وأبسط: طبقتان في العادة.\n\nالقلب (Core) أسطوانة نصف قطرها نحو {{fact:aim.c_core}}، من الأرض إلى {{fact:airspace.class_c_ceiling_typical}}. والرفّ (Shelf) حلقة حول القلب تمتد إلى نحو {{fact:aim.c_shelf}}، أي ضعف نصف قطر القلب. أرضيته لا تقل عن {{fact:aim.c_shelf_floor}} فوق ارتفاع المطار، وسقفه سقف القلب نفسه. لكن لكل مطار رسمه الخاص، فالحكم للخريطة.\n\nانتبه إلى نقطة القياس: هذه الارتفاعات تُحسب فوق المطار. أما الخريطة فتكتبها جاهزة فوق متوسط مستوى سطح البحر، كي تقارنها مباشرة بمقياس الارتفاع.",
+   "text_en": "Class C surrounds an airport that has a working tower, a radar approach control, and enough instrument flights or passengers. It is smaller and simpler than Class B: normally two layers.\n\nThe core is a cylinder with a radius of about {{fact:aim.c_core}}, from the ground to {{fact:airspace.class_c_ceiling_typical}}. The shelf is a ring around the core that reaches out to about {{fact:aim.c_shelf}}, twice the radius of the core. Its floor is no lower than {{fact:aim.c_shelf_floor}} above the airport elevation, and its ceiling is the ceiling of the core. But each airport has its own drawing, so the chart decides.\n\nNote where the measuring starts: these heights are counted above the airport. The chart, however, prints them ready-made above mean sea level, so that you can compare them directly with the altimeter."
+  },
+  {
+   "type": "text",
+   "heading": "ما معنى «اتصال قائم»؟",
+   "heading_en": "What does \"established\" mean?",
+   "text": "القاعدة تطلب اتصالاً لاسلكياً باتجاهين (Two-way radio communication) قائماً قبل الدخول، ثم محفوظاً طوال وجودك فيها. كلامك وحده اتجاه واحد. والرد لا يصير «اتجاهاً ثانياً» إليك إلا إذا كان موجهاً إليك، وعلامته نداء طائرتك (Call sign).\n\nفالردود ثلاثة. «الطائرة المنادية، انتظر»: ربما لم يفهم المراقب من أنت، والاتصال غير قائم، فابقَ خارجها. و«نداء طائرتك، انتظر»: الاتصال قائم، ويجوز لك الدخول ولو لم يقل شيئاً آخر. و«نداء طائرتك، ابقَ خارج الفئة C وانتظر»: الاتصال قائم، لكنه تعليم صريح بالبقاء خارجها، فتلتزم به.\n\nلاحظ الفرق عن الفئة B: هناك تنتظر تصريحاً بالدخول، وهنا يكفي اتصال قائم بلا تعليم يمنعك.",
+   "text_en": "The rule asks for two-way radio communication, established before you enter and then kept up for as long as you are inside. Your own words are only one way. The reply becomes \"the second way\" to you only if it is addressed to you, and the sign of that is your call sign.\n\nSo there are three replies. \"Aircraft calling, standby\": the controller may not have understood who you are; communication is not established, so stay outside. \"Your call sign, standby\": communication is established, and you may enter even if he says nothing more. \"Your call sign, remain outside the Class C airspace and standby\": communication is established, but this is an explicit instruction to stay outside, and you follow it.\n\nNote the difference from Class B: there you wait for a clearance to enter; here an established contact is enough, without an instruction that stops you."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "two_way_thread",
+   "caption": "متى يصير الاتصال باتجاهين؟ (الارتفاع مكبّر)",
+   "caption_en": "When does the contact become two-way? (height is stretched)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "الفئة C من فوق، ومقطعها تحتها. القلب يصل إلى الأرض، والرفّ حوله يبدأ أعلى.",
+     "text_en": "Class C from above, with its cut below. The core reaches the ground, and the shelf around it starts higher."
+    },
+    {
+     "at": 0.16,
+     "show": 0.3,
+     "text": "تنادي من خارج الحلقة: خيط واحد يصل إلى المراقب. هذا اتجاه واحد فقط.",
+     "text_en": "You call from outside the ring: one strand reaches the controller. This is one way only."
+    },
+    {
+     "at": 0.31,
+     "show": 0.455,
+     "text": "رد بلا نداء طائرتك: الخيط الثاني لا يصل إليك. تدور وتبقى خارجها.",
+     "text_en": "A reply without your call sign: the second strand does not reach you. You circle and stay outside."
+    },
+    {
+     "at": 0.47,
+     "show": 0.615,
+     "text": "جاء نداؤك فارتبط الخيطان، لكن معه «ابقَ خارجها». الاتصال قائم والباب مغلق.",
+     "text_en": "Your call sign came, so the two strands are tied, but with \"remain outside\". Contact is established and the door is shut."
+    },
+    {
+     "at": 0.63,
+     "show": 0.8,
+     "text": "لو جاء نداؤك مع «انتظر» فقط، فالاتصال قائم والباب مفتوح: تدخل.",
+     "text_en": "If your call sign came with \"standby\" only, contact is established and the door is open: you enter."
+    },
+    {
+     "at": 0.81,
+     "text": "في الداخل يبعدك المراقب عن طائرة IFR. وطائرة VFR تتجنبها أنت بعينك.",
+     "text_en": "Inside, the controller keeps you from the IFR airplane. You avoid the VFR airplane with your own eyes."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "النداء الأول",
+   "title_en": "The first call",
+   "items": [
+    "استمع قبل أن تتكلم، ثم نادِ على التردد المنشور للمراقبة.",
+    "قل من أنت، وموقعك، وارتفاعك، ورمز المرسل المجيب، ووجهتك، واطلب خدمة الفئة C.",
+    "نادِ من بعيد، كي يتسع الوقت لرد ضائع ونداء ثانٍ قبل الحد.",
+    "إن اقترب الحد ولم تسمع نداء طائرتك، فدُر خارجه.",
+    "بعد الدخول ابقَ على التردد حتى يحوّلك المراقب أو تخرج."
+   ],
+   "items_en": [
+    "Listen before you talk, then call on the published frequency.",
+    "Say who you are, your position, your altitude, your transponder code, your destination, and request Class C service.",
+    "Call from far out, so that there is time for a lost reply and a second call before the boundary.",
+    "If the boundary comes near and you have not heard your call sign, circle outside it.",
+    "After entry, stay on the frequency until the controller hands you over or you leave."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا «من بعيد»؟",
+   "heading_en": "Why \"from far out\"?",
+   "text": "احسبها على طائرتك. عرض الرفّ من حدّه الخارجي إلى القلب نحو {{fact:aim.c_core}}. وسرعة التطواف في 172S تصل إلى {{fact:perf.cruise_ktas}}. فتقطع الرفّ كله في دقائق قليلة، وقد يكون المراقب مشغولاً بغيرك في نصفها. لذلك حضّر التردد قبل الوصول، وضع التردد التالي، وهو البرج، في خانة الاحتياط.",
+   "text_en": "Work it out for your airplane. The shelf, from its outer edge to the core, is about {{fact:aim.c_core}} wide. The cruise speed of a 172S reaches {{fact:perf.cruise_ktas}}. So you cross the whole shelf in a few minutes, and the controller may be busy with others for half of them. So have the frequency ready before you arrive, and put the next one, the tower, in the standby window."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: خانتا التردد العامل والاحتياطي، ومفتاح التبديل بينهما، ولوحة الصوت التي تختار الراديو",
+   "label_en": "Show in the cockpit: the active and standby frequency windows, the key that swaps them, and the audio panel that selects the radio",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "audio_panel"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي الاتصال الذي يحمل نداءك، وهوائي المرسل المجيب الذي يحمل ارتفاعك إلى الرادار",
+   "label_en": "Show on the airplane: the communication antenna that carries your call, and the transponder antenna that carries your altitude to the radar",
+   "parts": [
+    "com_antenna",
+    "transponder_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يلزمك، وماذا تأخذ؟",
+   "heading_en": "What do you need, and what do you get?",
+   "text": "يلزمك راديو باتجاهين، ومرسل مجيب يرسل الارتفاع، وADS-B Out. والجهازان الأخيران لازمان أيضاً إذا مررت فوق سقفها. ولا تطلب الفئة C شهادة معينة، فللطالب أن يدخلها ضمن حدود تدريبه. وانتبه إلى الطقس: الرؤية المطلوبة هي نفسها في الفئة B، لكن هنا تلزمك مسافات محددة عن السحب (الدرس P008).\n\nوتأخذ في المقابل خدمة: يضعك المراقب في الدور نحو المطار، ويفصلك عن الطائرات التي تطير بقواعد الأجهزة (IFR). أما الطائرات التي تطير بالرؤية مثلك فلا يعدك بفصلك عنها، فعينك هي التي تبعدك عنها. والخدمة قائمة على الرادار، فإن توقف الرادار توقفت.\n\nوحول الفئة C منطقة خارجية (Outer area) تصل عادة إلى {{fact:aim.c_outer}} من المطار. لا تُرسم على الخريطة، والاشتراك فيها اختياري، لكنها مكان ممتاز للنداء الأول.",
+   "text_en": "You need a two-way radio, a transponder that sends altitude, and ADS-B Out. The last two are also required if you pass above its ceiling. Class C asks for no particular certificate, so a student may enter within the limits of his training. Watch the weather: the required visibility is the same as in Class B, but here you must keep set distances from clouds (lesson P008).\n\nIn return you get a service: the controller places you in the sequence toward the airport, and separates you from aircraft flying under instrument flight rules (IFR). He does not promise to separate you from aircraft that fly visually like you; your own eyes keep you away from those. The service depends on radar, so if the radar stops, the service stops.\n\nAround Class C there is an outer area, which normally reaches {{fact:aim.c_outer}} from the airport. It is not drawn on the chart and taking part is voluntary, but it is an excellent place for the first call."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الإقلاع من مطار صغير بلا برج",
+   "title_en": "Taking off from a small airport without a tower",
+   "text": "إن كان المطار الصغير داخل الفئة C نفسها، فإنك تقلع ثم تتصل بمراقبتها في أقرب وقت ممكن عملياً بعد المغادرة. أما إن كان تحت الرفّ فأنت تقلع خارجها، وعليك أن تقيم الاتصال قبل أن تصعد إلى أرضية الرفّ. وفي الحالتين جهّز التردد على الأرض، ولا تبحث عنه وأنت تصعد.",
+   "text_en": "If the small airport lies inside Class C itself, you take off and then contact the Class C controller as soon as practicable after departing. If it lies under the shelf, you take off outside Class C, and you must establish contact before you climb to the floor of the shelf. In both cases set the frequency on the ground; do not search for it while you climb."
+  },
+  {
+   "type": "check",
+   "q_ar": "سمعت: نداء طائرتك، ثم «ابقَ خارج الفئة C وانتظر». زميلك يقول: سمعنا نداءنا، إذن ندخل. هل هو محق؟",
+   "q_en": "You heard your call sign, then \"remain outside the Class C airspace and standby\". Your friend says: we heard our call sign, so we go in. Is he right?",
+   "a_ar": "لا. الاتصال قائم فعلاً، لكن معه تعليماً صريحاً بالبقاء خارجها. أبقى خارج الحد حتى يسمح المراقب، أو أغيّر مساري فأمر بعيداً عنها.",
+   "a_en": "No. Communication is indeed established, but it came with an explicit instruction to stay outside. I stay outside the boundary until the controller allows entry, or I change my route and pass clear of it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تعدّ كل صوت تسمعه رداً عليك.\n• أن تنادي قرب الحد، فتعبره قبل أن يأتي الرد.\n• أن تظن أن المراقب يفصلك عن كل الطائرات كما في الفئة B.\n• أن تنزل أو تصعد تحت الرفّ دون أن تراقب أرضيته.",
+   "text_en": "• Taking every voice you hear for a reply to you.\n• Calling close to the boundary, and crossing it before the reply comes.\n• Thinking that the controller separates you from all aircraft, as in Class B.\n• Climbing or descending under the shelf without watching its floor."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الفئة C قلب يصل إلى الأرض ورفّ أوسع منه. بابها اتصال باتجاهين قائم قبل الدخول، وعلامته نداء طائرتك في الرد، ما لم يأتِ معه «ابقَ خارجها». نادِ من بعيد، واحفظ الاتصال، وابقَ أنت المسؤول عن رؤية الطائرات التي تطير بالرؤية مثلك.",
+   "text_en": "Class C is a core that reaches the ground and a wider shelf. Its door is two-way communication established before entry, and the sign of it is your call sign in the reply, unless \"remain outside\" comes with it. Call from far out, keep the contact, and remain responsible for seeing the aircraft that fly visually like you."
+  }
+ ],
+ "key_terms": [
+  "airspace_class",
+  "controlled_airspace",
+  "approach_control",
+  "control_tower",
+  "transponder",
+  "ads_b",
+  "msl",
+  "see_and_avoid"
+ ],
+ "facts_used": [
+  "aim.c_core",
+  "airspace.class_c_ceiling_typical",
+  "aim.c_shelf",
+  "aim.c_shelf_floor",
+  "perf.cruise_ktas",
+  "aim.c_outer"
+ ],
+ "parts": [
+  "com_antenna",
+  "transponder_antenna"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "audio_panel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي رد يعني أن الاتصال قائم وأن الدخول جائز؟",
+   "q_en": "Which reply means that communication is established and that you may enter?",
+   "choices_ar": [
+    "«نداء طائرتك، انتظر»",
+    "«الطائرة المنادية، انتظر»",
+    "«نداء طائرتك، ابقَ خارج الفئة C»",
+    "سماع المراقب يكلم طائرة أخرى"
+   ],
+   "choices_en": [
+    "\"Your call sign, standby\"",
+    "\"Aircraft calling, standby\"",
+    "\"Your call sign, remain outside the Class C airspace\"",
+    "Hearing the controller talk to another aircraft"
+   ],
+   "answer": 0,
+   "explain_ar": "نداء طائرتك يقيم الاتصال، ولا تعليم يمنعك. الثاني بلا نداء، والثالث فيه منع صريح.",
+   "explain_en": "Your call sign establishes communication, and no instruction stops you. The second has no call sign, and the third holds an explicit stop."
+  },
+  {
+   "q_ar": "ما أول شيء تفعله إذا اقترب حد الفئة C ولم تسمع نداء طائرتك؟",
+   "q_en": "The Class C boundary is near and you have not heard your call sign. What do you do first?",
+   "choices_ar": [
+    "تدخل وتنادي من الداخل",
+    "تطفئ المرسل المجيب",
+    "تبقى خارج الحد وتنادي ثانية",
+    "تنزل إلى أدنى ارتفاع ممكن"
+   ],
+   "choices_en": [
+    "Enter and call from inside",
+    "Switch off the transponder",
+    "Stay outside the boundary and call again",
+    "Descend as low as possible"
+   ],
+   "answer": 2,
+   "explain_ar": "الاتصال يجب أن يقوم قبل الدخول. فتدور خارج الحد وتعيد النداء.",
+   "explain_en": "Communication must be established before entry. So you circle outside the boundary and call again."
+  },
+  {
+   "q_ar": "داخل الفئة C، عن أي طائرات يفصلك المراقب وأنت تطير بالرؤية؟",
+   "q_en": "Inside Class C, from which aircraft does the controller separate you while you fly VFR?",
+   "choices_ar": [
+    "عن كل الطائرات بلا استثناء",
+    "عن الطائرات التي تطير بقواعد الأجهزة",
+    "عن الطائرات التي تطير بالرؤية فقط",
+    "لا يفصلك عن أحد"
+   ],
+   "choices_en": [
+    "From all aircraft without exception",
+    "From aircraft flying under instrument flight rules",
+    "Only from aircraft flying VFR",
+    "From none"
+   ],
+   "answer": 1,
+   "explain_ar": "الفصل هنا عن طائرات IFR. أما طائرات الرؤية فتتجنبها أنت بعينك.",
+   "explain_en": "Separation here is from IFR aircraft. You avoid the visual ones with your own eyes."
+  },
+  {
+   "q_ar": "تطير تحت أرضية الرفّ، خارج القلب. هل يلزمك اتصال بمراقبة الفئة C؟",
+   "q_en": "You fly below the floor of the shelf, outside the core. Must you contact the Class C controller?",
+   "choices_ar": [
+    "نعم، ويلزمك تصريح أيضاً",
+    "نعم، لأن الحلقة مرسومة على الخريطة",
+    "نعم، إن كنت طالباً فقط",
+    "لا، فأنت خارج الفئة C، لكن الاتصال مفيد"
+   ],
+   "choices_en": [
+    "Yes, and you need a clearance too",
+    "Yes, because the ring is drawn on the chart",
+    "Yes, but only if you are a student",
+    "No, you are outside Class C, but contact is useful"
+   ],
+   "answer": 3,
+   "explain_ar": "تحت الرفّ مجال آخر. لا يلزمك الاتصال هناك بسبب الفئة C، ويبقى طلب الخدمة فكرة جيدة.",
+   "explain_en": "Below the shelf is other airspace. Class C does not oblige you to make contact there, though asking for the service remains a good idea."
+  },
+  {
+   "q_ar": "الخريطة تكتب سقف الفئة C فوق متوسط مستوى سطح البحر. لماذا هذا مفيد لك؟",
+   "q_en": "The chart prints the Class C ceiling above mean sea level. Why is this useful to you?",
+   "choices_ar": [
+    "لأن المطارات كلها عند سطح البحر",
+    "لأنك تقارنه مباشرة بقراءة مقياس الارتفاع المضبوط",
+    "لأن الرادار يقيس فوق الأرض",
+    "لأن السقف لا يتغير بين مطار وآخر"
+   ],
+   "choices_en": [
+    "Because all airports are at sea level",
+    "Because you compare it directly with the reading of a correctly set altimeter",
+    "Because radar measures above the ground",
+    "Because the ceiling is the same at every airport"
+   ],
+   "answer": 1,
+   "explain_ar": "السقف يُحدَّد فوق ارتفاع المطار، ثم يُكتب على الخريطة بمرجع مقياس الارتفاع نفسه.",
+   "explain_en": "The ceiling is set above the airport elevation, and is then printed on the chart with the same reference as the altimeter."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Class C Airspace, p. 15-2; Airspace entry requirements, p. 15-9; departures, p. 15-10"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-2-4, Class C Airspace, pp. 3-2-5 to 3-2-8"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, TBL 3-1-1, p. 3-1-2; 3-2-1d, p. 3-2-1; 4-1-20f, pp. 4-1-24 to 4-1-25"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-2-2, Radio Technique, p. 4-2-1; 4-2-3, Contact Procedures, p. 4-2-2"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii (facts only)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Antennas, p. 7-67 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نصف قطر القلب {{fact:aim.c_core}}، والرفّ {{fact:aim.c_shelf}}، وأرضية الرفّ {{fact:aim.c_shelf_floor}} فوق ارتفاع المطار",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "المنطقة الخارجية {{fact:aim.c_outer}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

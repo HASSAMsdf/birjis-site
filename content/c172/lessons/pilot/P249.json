@@ -1,0 +1,370 @@
+{
+ "id": "P249",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 249,
+ "title_ar": "المجال الجوي Class E وبداياته",
+ "title_en": "Class E airspace and its floors",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا تُسمى الفئة E مجالاً مراقباً، مع أنها لا تطلب ممن يطير بالرؤية اتصالاً ولا تصريحاً.",
+  "أن يعدّ البدايات الأربع للفئة E، وأن يربط كل واحدة برمزها على الخريطة.",
+  "أن يحسب أرضية الفئة E فوق متوسط مستوى سطح البحر حين تُعطى فوق سطح الأرض.",
+  "أن يحدد أين يعبر مساره من الفئة G إلى الفئة E، وما الذي يتغير هناك."
+ ],
+ "objectives_en": [
+  "Explain why Class E is called controlled airspace although it asks a VFR pilot for no contact and no clearance.",
+  "List the four places where Class E starts, and match each one with its symbol on the chart.",
+  "Work out the floor of Class E above mean sea level when it is given above ground level.",
+  "Find where a route passes from Class G into Class E, and what changes there."
+ ],
+ "summary_ar": "الفئة E مجال مراقب بلا باب: لا اتصال ولا تصريح لمن يطير بالرؤية، لكن حدود الطقس أشد. الصعوبة في معرفة أين تبدأ: من الأرض، أو فوقها بقليل، أو عالياً جداً. الأرقام من قواعد الولايات المتحدة.",
+ "summary_en": "Class E is controlled airspace without a door: no contact and no clearance for a VFR pilot, but stricter weather minimums. The hard part is knowing where it starts: at the ground, a little above it, or very high. The numbers are from the rules of the United States.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تطير نهاراً بطائرة 172S فوق الأرياف على ارتفاع ثابت. لا برج تناديه، ولا خط ترى أنك عبرته. ومع ذلك مرّ جناحك قبل دقيقة من مجال غير مراقب إلى مجال مراقب، وصارت الرؤية المطلوبة منك ثلاثة أضعاف ما كانت. الحد الذي عبرته اسمه أرضية الفئة E.\n\nقدّم الدرس P006 الفئة E في سطرين. وهنا نتعلم شيئاً واحداً بدقة: أين تبدأ؟",
+   "text_en": "By day you fly a 172S over the countryside at a constant altitude. There is no tower to call, and no line that you saw yourself cross. Yet a minute ago your wing passed from uncontrolled into controlled airspace, and the visibility required of you became three times what it was. The boundary you crossed is called the floor of Class E.\n\nLesson P006 introduced Class E in two lines. Here we learn one thing exactly: where does it start?"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "الأرضيات والألوان في هذا الدرس من كتب FAA، أي من قواعد الولايات المتحدة وخرائطها، ونستعملها مثالاً. في بلدك قد تبدأ الفئة E من ارتفاع آخر، أو تُرسم بلون آخر، أو لا تُستعمل. راجع دليل معلومات الطيران (AIP) في بلدك وخريطته.",
+   "text_en": "The floors and colors in this lesson come from the FAA books, that is, from the rules and charts of the United States, and we use them as an example. In your country Class E may start at another height, be drawn in another color, or not be used at all. Check your country's Aeronautical Information Publication (AIP) and its chart."
+  },
+  {
+   "type": "text",
+   "heading": "مجال مراقب بلا باب",
+   "heading_en": "Controlled airspace without a door",
+   "text": "الفئة E مجال جوي خاضع للمراقبة (Controlled airspace)، ونقول هنا «مجال مراقب» اختصاراً. وهي كل مجال مراقب ليس من الفئات A وB وC وD. وهي تملأ جزءاً كبيراً من السماء التي تطير فيها، حتى أسفل {{fact:airspace.class_a_floor}} حيث تبدأ الفئة A.\n\nمن يراقب المراقب هناك؟ الطائرات التي تطير بقواعد الأجهزة (IFR)، ومنها ما يطير داخل السحب ولا يراك. أما أنت فلا يلزمك تصريح ولا اتصال ولا شهادة معينة، ولا يفصلك أحد عن غيرك.\n\nفما معنى «مراقب» لك إذن؟ معناه الطقس: رؤية أوسع، ومسافة عن السحب، كي ترى الطائرة التي تخرج من سحابة وتتجنبها. ومعناه أيضاً أن المرسل المجيب، إن كان في طائرتك، يجب أن يعمل ويرسل الارتفاع. أما من {{fact:vfr.high_altitude}} فصاعداً فيصير المرسل المجيب وADS-B Out شرطاً، إلا قريباً من سطح الأرض.",
+   "text_en": "Class E is all controlled airspace that is not Class A, B, C or D. It fills a large part of the sky in which you fly, up to just below {{fact:airspace.class_a_floor}}, where Class A starts.\n\nWhom does the controller control there? The aircraft that fly under instrument flight rules (IFR), some of them inside clouds, where they cannot see you. You need no clearance, no contact and no particular certificate, and no one separates you from others.\n\nSo what does \"controlled\" mean for you? It means weather: a wider visibility, and a distance from clouds, so that you can see the airplane that comes out of a cloud and avoid it. It also means that a transponder, if your airplane has one, must be on and sending altitude. From {{fact:vfr.high_altitude}} up, the transponder and ADS-B Out become a requirement, except close to the surface."
+  },
+  {
+   "type": "text",
+   "heading": "أربع بدايات",
+   "heading_en": "Four places to start",
+   "text": "الغرض من الأرضية المنخفضة أن تبقى الطائرة التي تقترب بالأجهزة داخل مجال مراقب وهي تنزل. لذلك تنزل الأرضية معها قرب المطار الذي له إجراء اقتراب آلي.\n\n• {{fact:aim.e_default}}: هنا تبدأ E خارج حدود الظل الأزرق، حيث لا تعطي الخريطة أي بداية أخرى. وهذا قليل، فأكثر المناطق أرضيتها أخفض من ذلك.\n• {{fact:aim.e_blue}}: يحدّها ظل أزرق متدرج. وهي أكثر الأرضيات انتشاراً، وتُستعمل للطرق الجوية وللانتقال بين الطريق والمطار.\n• {{fact:aim.e_magenta}}: علامتها ظل أرجواني متدرج حول مطار له إجراء اقتراب آلي.\n• سطح الأرض: علامتها خط أرجواني متقطع حول المطار. إنها منطقة سطحية (Surface area)، وشرطها رصد جوي، واتصال لاسلكي يصل إلى سطح المدرج.\n\nوقد تبدأ E من ارتفاع آخر، فتكتبه الخريطة رقماً.",
+   "text_en": "A low floor is there so that an airplane approaching on instruments stays inside controlled airspace while it descends. So the floor comes down with it near an airport that has an instrument approach procedure.\n\n• {{fact:aim.e_default}}: E starts here outside the limits of the blue shading, where the chart gives no other start. This is the rarer case: in most areas the floor is lower.\n• {{fact:aim.e_blue}}: its limit is drawn with blue shading. It is the most common floor, used for airways and for the transition between the route and the airport.\n• {{fact:aim.e_magenta}}: its sign is magenta shading around an airport with an instrument approach procedure.\n• The ground: its sign is a broken magenta line around the airport. This is a surface area, and it needs weather reporting, and radio communication that reaches down to the runway.\n\nE may also start at another altitude, and then the chart prints the number."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "كيف تقرأ الظل؟",
+   "title_en": "How do you read the shading?",
+   "text": "الظل شريط على الحد، وليس لوناً يملأ المنطقة. له حافة حادة، وجهة يتلاشى نحوها اللون، وفي هذه الجهة تبدأ E أخفض. في الظل الأرجواني تكون الحافة الحادة إلى الخارج، واللون يتلاشى نحو المطار.\n\nلذلك لا يكفي أن تقول: لا لون فوق مساري. قد تكون بعيداً عن الشريط وأنت داخل حدوده. ابحث عن أقرب شريط، وانظر في أي جهة منه أنت.",
+   "text_en": "The shading is a strip along a boundary, not a color that fills the area. It has a sharp edge and a side toward which the color fades, and on that side E starts lower. In the magenta shading the sharp edge is on the outside, and the color fades toward the airport.\n\nSo it is not enough to say: there is no color over my route. You may be far from the strip and still inside its limits. Find the nearest strip, and see which side of it you are on."
+  },
+  {
+   "type": "text",
+   "heading": "الأرضية تمشي مع الأرض",
+   "heading_en": "The floor walks with the ground",
+   "text": "انتبه إلى الحرفين بعد الرقم. AGL تعني فوق مستوى سطح الأرض، وMSL فوق متوسط مستوى سطح البحر. البداية العالية وحدها مقيسة فوق البحر، فهي مستوى ثابت. أما الأرضيتان المنخفضتان فمقيستان فوق الأرض التي تحتك: ترتفعان فوق التل وتنخفضان في الوادي.\n\nومقياس الارتفاع في طائرتك يقرأ فوق البحر، فعليك أن تجمع. في صورة خريطة من كتاب PHAK أرض ارتفاعها {{fact:chart.ex_ground}} فوق البحر. لو كانت الأرضية هناك {{fact:aim.e_blue}} لبدأت E عند قراءة {{fact:aim.e_ex_blue}}. ولو كانت {{fact:aim.e_magenta}} لبدأت عند {{fact:aim.e_ex_magenta}}.\n\nولهذا قد تطير على ارتفاع واحد، فتكون في E فوق السهل، وفي G فوق التل، ثم في E ثانية.",
+   "text_en": "Watch the letters after the number. AGL means above ground level, and MSL means above mean sea level. Only the high start is measured above the sea, so it is a fixed level. The two low floors are measured above the ground under you: they rise over a hill and drop into a valley.\n\nThe altimeter of your airplane reads above the sea, so you have to add. In a chart picture in the PHAK there is ground that lies {{fact:chart.ex_ground}} above the sea. If the floor there were {{fact:aim.e_blue}}, E would start at a reading of {{fact:aim.e_ex_blue}}. If it were {{fact:aim.e_magenta}}, it would start at {{fact:aim.e_ex_magenta}}.\n\nThat is why you may fly at one altitude and be in E over the plain, in G over the hill, and then in E again."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "floor_of_e",
+   "caption": "أرضية الفئة E فوق الأرض، ورموزها على الخريطة تحتها (الارتفاع مكبّر)",
+   "caption_en": "The floor of Class E above the ground, and its chart symbols below it (height is stretched)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "فوق: مقطع من الجنب. تحت: الخريطة للأماكن نفسها. مع كل رمز تنزل أرضية E درجة.",
+     "text_en": "Top: a cut from the side. Bottom: the chart of the same places. With each symbol the floor of E comes down a step."
+    },
+    {
+     "at": 0.17,
+     "show": 0.325,
+     "text": "أنت خارج الظل الأزرق، ولا رمز هنا: تبدأ E أعلى بكثير. أنت في G، وتكفيك نهاراً رؤية {{fact:vfr.class_g_day_vis}}.",
+     "text_en": "You are outside the blue shading, and there is no symbol here: E starts far above. You are in G, and by day a visibility of {{fact:vfr.class_g_day_vis}} is enough."
+    },
+    {
+     "at": 0.33,
+     "show": 0.495,
+     "text": "عبرت الظل الأزرق على الارتفاع نفسه، فصرت في E. الرؤية المطلوبة الآن {{fact:vfr.vis_basic}}.",
+     "text_en": "You crossed the blue shading at the same altitude, and now you are in E. The visibility required is now {{fact:vfr.vis_basic}}."
+    },
+    {
+     "at": 0.5,
+     "show": 0.655,
+     "text": "ارتفعت الأرض فارتفعت معها الأرضية. لم تغيّر ارتفاعك، لكنك فوق التل في G ثانية.",
+     "text_en": "The ground rose, and the floor rose with it. You did not change your altitude, but over the hill you are in G again."
+    },
+    {
+     "at": 0.66,
+     "show": 0.835,
+     "text": "داخل الظل الأرجواني تبدأ E أخفض. وداخل الخط المتقطع تبدأ من الأرض، فتنزل إلى المطار وأنت في E.",
+     "text_en": "Inside the magenta shading E starts lower. Inside the broken line it starts at the ground, so you descend to the airport in E."
+    },
+    {
+     "at": 0.84,
+     "text": "وصلت إلى المدرج، وما زلت في E. الطقس هو الذي يسمح لك هنا، لا نداء ولا تصريح.",
+     "text_en": "You have reached the runway, and you are still in E. Here it is the weather that allows you, not a call or a clearance."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ارسم الأرضية على مسارك",
+   "title_en": "Draw the floor on your route",
+   "items": [
+    "اتبع مسارك على الخريطة، وضع علامة عند كل ظل أو خط متقطع يعبره.",
+    "اكتب بين كل علامتين أين تبدأ E.",
+    "إن كانت الأرضية مقيسة فوق سطح الأرض، فأضف إليها ارتفاع أخفض أرض في تلك القطعة.",
+    "إن كان ارتفاع تطوافك تحت الناتج، فأنت في G في القطعة كلها. وإن كان فوقه، فاعمل بحدود E، لأنك تدخلها فوق الأرض المنخفضة على الأقل.",
+    "اجعل حد الطقس الأشد على المسار حداً للرحلة كلها، فلا تفاجئك أرضية نازلة."
+   ],
+   "items_en": [
+    "Follow your route on the chart, and mark every shading or broken line that it crosses.",
+    "Between each pair of marks, write where E starts.",
+    "If the floor is given above ground level, add to it the elevation of the lowest ground in that stretch.",
+    "If your cruising altitude is below the result, you are in G over the whole stretch. If it is above, use the minimums of E, because you enter it at least over the low ground.",
+    "Make the strictest weather minimum on the route the minimum for the whole flight, so that no descending floor surprises you."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع الذي تقارنه بالأرضية، ومقبض ضغط الارتفاع، والخريطة على الشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the altitude tape that you compare with the floor, the altimeter setting knob, and the map on the multi-function display",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "crs_baro",
+    "mfd"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: فتحة الضغط الساكن التي يقرأ منها مقياس الارتفاع، وهوائي المرسل المجيب",
+   "label_en": "Show on the airplane: the static port from which the altimeter reads, and the transponder antenna",
+   "parts": [
+    "static_port",
+    "transponder_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يتغير لحظة العبور؟",
+   "heading_en": "What changes at the moment you cross?",
+   "text": "نهاراً، وتحت {{fact:vfr.high_altitude}}، ترتفع الرؤية المطلوبة من {{fact:vfr.class_g_day_vis}} في G إلى {{fact:vfr.vis_basic}} في E. ويلزمك أن تبقى {{fact:vfr.cloud_below}} تحت السحب، و{{fact:vfr.cloud_above}} فوقها، و{{fact:vfr.cloud_horizontal}} أفقياً عنها.\n\nوفي المنطقة السطحية شرط آخر: لا طيران بالرؤية تحت سقف سحب أقل من {{fact:vfr.ceiling_surface_area}}، إلا بتصريح خاص (الدرس P251).\n\nولا يتغير شيء في الراديو: لا نداء لازم. لكن في مطار بلا برج تعلن موقعك على التردد المشترك (الدرس P159)، وعلى الطريق تفيدك متابعة الرحلة (الدرس P061).",
+   "text_en": "By day, below {{fact:vfr.high_altitude}}, the required visibility goes from {{fact:vfr.class_g_day_vis}} in G to {{fact:vfr.vis_basic}} in E. You must also stay {{fact:vfr.cloud_below}} below the clouds, {{fact:vfr.cloud_above}} above them and {{fact:vfr.cloud_horizontal}} away from them horizontally.\n\nA surface area adds another condition: no VFR flight beneath a cloud ceiling lower than {{fact:vfr.ceiling_surface_area}}, except with a special clearance (lesson P251).\n\nNothing changes on the radio: no call is required. But at an airport without a tower you announce your position on the common frequency (lesson P159), and en route flight following helps you (lesson P061)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الظل الأرجواني طريق نزول",
+   "title_en": "Magenta shading is a way down",
+   "text": "داخل الظل الأرجواني طائرات تنزل بالأجهزة، وقد تخرج واحدة من السحب أمامك بلا إنذار. فلا تطِر ملتصقاً بقاعدة السحب هناك، ولو كنت تحت الأرضية بقليل وكان ذلك جائزاً.",
+   "text_en": "Inside the magenta shading, airplanes descend on instruments, and one of them may come out of the clouds in front of you without warning. So do not fly right under the cloud base there, even if you are a little below the floor and it is allowed."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسارك يعبر ظلاً أرجوانياً نحو مطاره، والرؤية أقل بقليل من {{fact:vfr.vis_basic}}. أنت نهاراً، وتحت الأرضية. هل أنت مخالف؟ وماذا لو صعدت قليلاً؟",
+   "q_en": "Your route crosses magenta shading toward its airport, and the visibility is a little less than {{fact:vfr.vis_basic}}. It is daytime and you are below the floor. Are you breaking the rule? And what if you climb a little?",
+   "a_ar": "تحت الأرضية أنت في G، ويكفي هناك نهاراً {{fact:vfr.class_g_day_vis}} مع البقاء خارج السحب، فلست مخالفاً. لكن إن صعدت فوق الأرضية صرت في E، ورؤيتك أقل من حدها. والأسلم أن تعود أو تهبط قبل أن يضيق الهامش أكثر.",
+   "a_en": "Below the floor you are in G, where by day {{fact:vfr.class_g_day_vis}} and staying clear of clouds is enough, so you are not breaking the rule. But if you climb above the floor you are in E, with less visibility than its minimum. The safer choice is to turn back or land before the margin shrinks further."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تفهم «مراقب» بمعنى أن أحداً يراقبك ويفصلك.\n• أن تقارن الأرضية المقيسة فوق الأرض بمقياس الارتفاع مباشرة، بلا جمع.\n• أن تخلط الظل الأرجواني بالخط الأرجواني المتقطع: الأول يبدأ فوق الأرض، والثاني من الأرض.\n• أن تظن أن غياب اللون يعني أنه لا توجد E فوقك، أو أنها عالية حتماً. قد تكون داخل حدود الظل الأزرق وأنت بعيد عنه.",
+   "text_en": "• Taking \"controlled\" to mean that someone watches you and separates you.\n• Comparing a floor given above ground level directly with the altimeter, without adding.\n• Mixing up the magenta shading with the broken magenta line: the first starts above the ground, the second at the ground.\n• Thinking that no color means no E above you, or that E must be high. You may be inside the limits of the blue shading and far from the strip itself."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الفئة E مراقبة من أجل من يطير بالأجهزة، وحصتك منها حدود طقس أشد. تبدأ عالياً خارج الظل الأزرق، وتنزل داخل حدوده، ثم داخل حدود الأرجواني، حتى تلمس الأرض داخل الخط المتقطع. والأرضيات المنخفضة تتبع الأرض، فاجمع قبل أن تقارن. وما تحت الأرضية هو الفئة G، وهي موضوع الدرس P250.",
+   "text_en": "Class E is controlled for the sake of those who fly on instruments, and your share of it is stricter weather minimums. It starts high outside the blue shading, comes down inside its limits, then inside the limits of the magenta shading, and touches the ground inside the broken line. The low floors follow the ground, so add before you compare. What lies below the floor is Class G, the subject of lesson P250."
+  }
+ ],
+ "key_terms": [
+  "airspace_class",
+  "controlled_airspace",
+  "uncontrolled_airspace",
+  "surface_area",
+  "agl",
+  "msl",
+  "victor_airway",
+  "sectional_chart",
+  "flight_visibility",
+  "cloud_clearance",
+  "ceiling"
+ ],
+ "facts_used": [
+  "airspace.class_a_floor",
+  "vfr.high_altitude",
+  "aim.e_default",
+  "aim.e_blue",
+  "aim.e_magenta",
+  "chart.ex_ground",
+  "aim.e_ex_blue",
+  "aim.e_ex_magenta",
+  "vfr.class_g_day_vis",
+  "vfr.vis_basic",
+  "vfr.cloud_below",
+  "vfr.cloud_above",
+  "vfr.cloud_horizontal",
+  "vfr.ceiling_surface_area",
+  "airspace.class_e_floor_common"
+ ],
+ "parts": [
+  "static_port",
+  "transponder_antenna"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "crs_baro",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يلزمك كي تدخل الفئة E نهاراً على ارتفاع منخفض وأنت تطير بالرؤية؟",
+   "q_en": "What do you need in order to enter Class E by day at low altitude under VFR?",
+   "choices_ar": [
+    "تصريح من المراقبة",
+    "اتصال قائم باتجاهين",
+    "طقس يحقق حدودها فقط",
+    "خطة طيران مقبولة"
+   ],
+   "choices_en": [
+    "A clearance from ATC",
+    "Two-way communication established",
+    "Only weather that meets its minimums",
+    "An accepted flight plan"
+   ],
+   "answer": 2,
+   "explain_ar": "الفئة E لا تطلب ممن يطير بالرؤية تصريحاً ولا اتصالاً. الذي يتغير هو حد الرؤية والبعد عن السحب.",
+   "explain_en": "Class E asks a VFR pilot for no clearance and no contact. What changes is the minimum visibility and the distance from clouds."
+  },
+  {
+   "q_ar": "ترى على الخريطة ظلاً أرجوانياً يتلاشى نحو المطار. ماذا يعني داخله؟",
+   "q_en": "On the chart you see magenta shading that fades toward the airport. What does it mean inside?",
+   "choices_ar": [
+    "أن E تبدأ من سطح الأرض",
+    "أن E تبدأ على الأرضية الأخفض من الأرضيتين الشائعتين",
+    "أن الدخول ممنوع بلا إذن",
+    "أن المجال كله من الفئة G"
+   ],
+   "choices_en": [
+    "That E starts at the ground",
+    "That E starts at the lower of the two common floors",
+    "That entry without permission is forbidden",
+    "That all the airspace is Class G"
+   ],
+   "answer": 1,
+   "explain_ar": "الأرجواني المتدرج للأرضية الأخفض، والأزرق للأعلى. أما البداية من الأرض فخطها متقطع.",
+   "explain_en": "Magenta shading marks the lower floor, and blue marks the higher one. A start at the ground is drawn with a broken line."
+  },
+  {
+   "q_ar": "مسارك خارج حدود الظل الأزرق والأرجواني، ولا خط متقطع عليه ولا رقم لأرضية. أين تبدأ E؟",
+   "q_en": "Your route lies outside the limits of the blue and the magenta shading, and it has no broken line and no printed floor. Where does E start?",
+   "choices_ar": [
+    "عند {{fact:aim.e_default}}",
+    "من سطح الأرض",
+    "لا توجد E هناك أبداً",
+    "عند سقف الفئة D"
+   ],
+   "choices_en": [
+    "At {{fact:aim.e_default}}",
+    "At the ground",
+    "There is no E there at all",
+    "At the ceiling of Class D"
+   ],
+   "answer": 0,
+   "explain_ar": "حيث لا تعطي الخريطة بداية أخرى، تبدأ E عند هذا الارتفاع العالي. لكن تأكد أولاً أنك خارج حدود الظل الأزرق، لا بعيد عن شريطه فقط.",
+   "explain_en": "Where the chart gives no other start, E starts at this high altitude. But first make sure that you are outside the limits of the blue shading, not only far from its strip."
+  },
+  {
+   "q_ar": "تطير على ارتفاع ثابت فوق سهل ثم فوق تل، والظل الأزرق يشملهما. ما الذي قد يحدث؟",
+   "q_en": "You fly at a constant altitude over a plain and then over a hill, all inside the blue shading. What may happen?",
+   "choices_ar": [
+    "لا شيء، فالأرضية مستوى ثابت",
+    "تدخل الفئة A",
+    "تصير في منطقة سطحية",
+    "تصير فوق التل في G، لأن الأرضية ارتفعت معه"
+   ],
+   "choices_en": [
+    "Nothing, because the floor is a fixed level",
+    "You enter Class A",
+    "You are in a surface area",
+    "Over the hill you are in G, because the floor rose with it"
+   ],
+   "answer": 3,
+   "explain_ar": "الأرضية مقيسة فوق سطح الأرض. ترتفع مع التل، وقد تصير أعلى من ارتفاعك.",
+   "explain_en": "The floor is measured above the ground. It rises with the hill, and it may become higher than your altitude."
+  },
+  {
+   "q_ar": "لماذا تنزل أرضية E قرب مطار له إجراء اقتراب آلي؟",
+   "q_en": "Why does the floor of E come down near an airport with an instrument approach procedure?",
+   "choices_ar": [
+    "لأن الهواء هناك أكثف",
+    "كي تبقى الطائرة النازلة بالأجهزة داخل مجال مراقب",
+    "كي يقل عدد الطائرات",
+    "لأن الخريطة لا تتسع لغير ذلك"
+   ],
+   "choices_en": [
+    "Because the air is denser there",
+    "So that an airplane descending on instruments stays inside controlled airspace",
+    "To reduce the number of airplanes",
+    "Because the chart has no room for anything else"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة تنخفض كلما اقتربت، فيجب أن ينزل المجال المراقب معها.",
+   "explain_en": "The airplane gets lower as it gets closer, so controlled airspace must come down with it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Class E Airspace, pp. 15-2 to 15-3; Figure 15-1, p. 15-2; Figure 15-8, p. 15-8; Airspace entry requirements, p. 15-9"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-2-6, Class E Airspace, pp. 3-2-9 to 3-2-11"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, Basic VFR Weather Minimums, TBL 3-1-1, pp. 3-1-2 to 3-1-3"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-1-20a4, p. 4-1-22; 4-1-20f, pp. 4-1-24 to 4-1-25"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Figure 16-1, sectional chart, p. 16-2; Figure 16-25, p. 16-19"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 1, Class E, p. 1-2; Figure 1-1, p. 1-3"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بدايات الفئة E: {{fact:aim.e_default}}، و{{fact:aim.e_blue}}، و{{fact:aim.e_magenta}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال الجمع: {{fact:aim.e_ex_blue}} و{{fact:aim.e_ex_magenta}}",
+   "reason": "محسوب من رقمين مقروءين: ارتفاع الأرض في مثال PHAK وأرضية الفئة E؛ ينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

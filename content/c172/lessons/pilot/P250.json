@@ -1,0 +1,369 @@
+{
+ "id": "P250",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 250,
+ "title_ar": "المجال الجوي Class G نهاراً وليلاً",
+ "title_en": "Class G airspace by day and by night",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يحدد أين تقع الفئة G، وأين تنتهي.",
+  "أن يذكر متى يبدأ الليل في حدود الطقس، ولماذا لا يبدأ عند الغروب.",
+  "أن يقارن حدود الرؤية والبعد عن السحب على الرفوف الثلاثة، نهاراً وليلاً.",
+  "أن يخطط رحلة تبدأ نهاراً وتنتهي ليلاً بالحد الأشد."
+ ],
+ "objectives_en": [
+  "State where Class G lies and where it ends.",
+  "State when night begins for the weather minimums, and why it does not begin at sunset.",
+  "Compare the visibility and cloud distance minimums on the three shelves, by day and by night.",
+  "Plan a flight that starts by day and ends at night with the stricter minimum."
+ ],
+ "summary_ar": "الفئة G مجال غير مراقب، لكنه ليس بلا قواعد. حدود الطقس فيها ثلاثة رفوف بحسب الارتفاع، والليل يشدد اثنين منها. الأرقام من قواعد الولايات المتحدة.",
+ "summary_en": "Class G is uncontrolled airspace, but it is not without rules. Its weather minimums come in three shelves by height, and night tightens two of them. The numbers are from the rules of the United States.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تقلع بطائرة 172S من مهبط ترابي قبل المغيب، وتعود إليه بعد ساعة. الطقس لم يتغير، والارتفاع نفسه، والمكان نفسه. ومع ذلك قد تكون رحلة الذهاب جائزة ورحلة العودة مخالفة. الذي تغير هو الضوء.\n\nأعطاك الدرس P008 جدول حدود الطقس. وهنا نأخذ منه الجزء الذي يسهل الخطأ فيه، لأنه الوحيد الذي يفرق بين النهار والليل.",
+   "text_en": "You take off in a 172S from a dirt strip before sunset, and you come back to it an hour later. The weather has not changed, and the height and the place are the same. Even so, the way out may be legal and the way back may break the rule. What changed is the light.\n\nLesson P008 gave you the table of weather minimums. Here we take the part of it that is easiest to get wrong, because it is the only one that separates day from night."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "الأرقام في هذا الدرس من كتب FAA، أي من قواعد الولايات المتحدة، ونستعملها مثالاً. في بلدك قد تختلف الأرقام، وقد يختلف تعريف الليل، وقد لا يُسمح بالطيران بالرؤية ليلاً إلا بشروط أخرى. راجع دليل معلومات الطيران (AIP) في بلدك.",
+   "text_en": "The numbers in this lesson come from the FAA books, that is, from the rules of the United States, and we use them as an example. In your country the numbers may differ, the definition of night may differ, and VFR flight at night may be allowed only under other conditions. Check your country's Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "أين تقع الفئة G؟",
+   "heading_en": "Where is Class G?",
+   "text": "الفئة G مجال جوي غير خاضع للمراقبة (Uncontrolled airspace)، ونقول هنا «غير مراقب» اختصاراً. وهي ما بقي: كل مجال لم يُصنف A أو B أو C أو D أو E. تبدأ من سطح الأرض وتنتهي عند أرضية الفئة E التي فوقها (الدرس P249). وهي في أكثر الأماكن طبقة رقيقة قرب الأرض، ولا تعلو إلا حيث تبدأ E عالياً.\n\nلا سلطة للمراقبة الجوية هنا، ولا مسؤولية عليها، فلا أحد يفصلك عن غيرك. لكن حدود الطقس باقية، لأن الرؤية والتجنب (See and avoid) هما وسيلتك الوحيدة. وقد تجد برجاً عاملاً داخل G، وعندها يلزمك الاتصال به (الدرس P248).",
+   "text_en": "Class G is uncontrolled airspace. It is what is left: all airspace that has not been designated A, B, C, D or E. It starts at the ground and ends at the floor of the Class E above it (lesson P249). In most places it is a thin layer near the ground, and it reaches high only where E starts high.\n\nATC has no authority here and no responsibility, so no one separates you from others. But the weather minimums remain, because see and avoid is your only means. You may find an operating tower inside G, and then you must talk to it (lesson P248)."
+  },
+  {
+   "type": "text",
+   "heading": "متى يبدأ الليل؟",
+   "heading_en": "When does night begin?",
+   "text": "لا يبدأ الليل عند الغروب. بعد الغروب يبقى ضوء في السماء، واسم هذه المدة الشفق المدني (Civil twilight). وهي تنتهي مساءً حين تصير الشمس {{fact:afh.civil_twilight_sun}} تحت الأفق، وهناك يبدأ الليل. وينتهي الليل صباحاً حين يبدأ الشفق المدني قبل الشروق.\n\nوانتبه: قواعد أخرى تستعمل ساعات أخرى. فحداثة حمل الركاب ليلاً تُحسب من {{fact:reg.night_currency_offset}} بعد الغروب (الدرس P093). فاسأل دائماً: أي ليل تقصد هذه القاعدة؟",
+   "text_en": "Night does not begin at sunset. After sunset there is still light in the sky, and this period is called civil twilight. It ends in the evening when the sun is {{fact:afh.civil_twilight_sun}} below the horizon, and there night begins. Night ends in the morning when civil twilight begins, before sunrise.\n\nTake care: other rules use other hours. Recent experience for carrying passengers at night is counted from {{fact:reg.night_currency_offset}} after sunset (lesson P093). So always ask: which night does this rule mean?"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة رفوف",
+   "heading_en": "Three shelves",
+   "text": "• الرف المنخفض، حتى {{fact:vfr.class_g_low}}، مهما كان ارتفاع الأرض فوق البحر. نهاراً: رؤية {{fact:vfr.class_g_day_vis}}، وأن تبقى خارج السحب. ليلاً: رؤية {{fact:vfr.vis_basic}}، و{{fact:vfr.cloud_below}} تحت السحب، و{{fact:vfr.cloud_above}} فوقها، و{{fact:vfr.cloud_horizontal}} أفقياً.\n\n• الرف الأوسط، أعلى من ذلك وتحت {{fact:vfr.high_altitude}}. المسافات الثلاث لازمة نهاراً وليلاً. والرؤية {{fact:vfr.class_g_day_vis}} نهاراً، و{{fact:vfr.vis_basic}} ليلاً.\n\n• الرف العالي، من {{fact:vfr.high_altitude}} فصاعداً، وأنت أعلى من {{fact:vfr.class_g_low}}. رؤية {{fact:vfr.vis_high}}، و{{fact:vfr.high_cloud_vertical}} تحت السحب وفوقها، و{{fact:vfr.high_cloud_horizontal}} أفقياً، نهاراً وليلاً.\n\nولتحفظها بسهولة: ليلاً تصير حدود الرفين المنخفض والأوسط مثل حدود الفئة E تحت {{fact:vfr.high_altitude}}. ويذكر الجدول استثناءً محدوداً في الفقرة 91.155(b)، فلا تعتمد عليه قبل أن تقرأه مع مدربك.",
+   "text_en": "• The low shelf, up to {{fact:vfr.class_g_low}}, whatever the elevation of the ground above the sea. By day: visibility of {{fact:vfr.class_g_day_vis}}, and stay clear of clouds. At night: visibility of {{fact:vfr.vis_basic}}, {{fact:vfr.cloud_below}} below clouds, {{fact:vfr.cloud_above}} above them and {{fact:vfr.cloud_horizontal}} horizontally.\n\n• The middle shelf, higher than that and below {{fact:vfr.high_altitude}}. The three distances are required by day and by night. The visibility is {{fact:vfr.class_g_day_vis}} by day and {{fact:vfr.vis_basic}} at night.\n\n• The high shelf, from {{fact:vfr.high_altitude}} up, when you are higher than {{fact:vfr.class_g_low}}. Visibility of {{fact:vfr.vis_high}}, {{fact:vfr.high_cloud_vertical}} below and above clouds, and {{fact:vfr.high_cloud_horizontal}} horizontally, by day and by night.\n\nAn easy way to remember: at night the minimums of the low and middle shelves become the same as those of Class E below {{fact:vfr.high_altitude}}. The table mentions a limited exception in section 91.155(b), so do not rely on it before you read it with your instructor."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "three_shelves_dusk",
+   "caption": "مساء واحد على رفوف الفئة G الثلاثة. لكل جزء من الصورة مقياسه، والطائرة والبيوت مكبّرة",
+   "caption_en": "One evening on the three shelves of Class G. Each part of the picture has its own scale; the airplane and houses are enlarged",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "سلّم الارتفاع إلى اليسار: ثلاثة رفوف من G فوق الأرض، ثم E. وبجانبه ما تطلبه القاعدة: كم ترى، وكم تبتعد السحابة.",
+     "text_en": "The height ladder is on the left: three shelves of G above the ground, then E. Beside it is what the rule asks: how far you see, and how far the cloud stays."
+    },
+    {
+     "at": 0.16,
+     "show": 0.285,
+     "text": "نهاراً على الرف المنخفض: ترى حتى البيت الأول، {{fact:vfr.class_g_day_vis}}، وتمر قرب السحابة ما دمت خارجها.",
+     "text_en": "By day on the low shelf: you see as far as the first house, {{fact:vfr.class_g_day_vis}}, and you pass near the cloud as long as you stay clear of it."
+    },
+    {
+     "at": 0.31,
+     "show": 0.45,
+     "text": "صعدت فوق {{fact:vfr.class_g_low}}. الرؤية كما هي، لكن حول السحابة صارت منطقة لا تدخلها.",
+     "text_en": "You climbed above {{fact:vfr.class_g_low}}. The visibility is the same, but around the cloud there is now a zone that you do not enter."
+    },
+    {
+     "at": 0.46,
+     "show": 0.61,
+     "text": "من {{fact:vfr.high_altitude}} فصاعداً: خمسة بيوت لا بيت واحد، والمنطقة حول السحابة أوسع بكثير، نهاراً وليلاً.",
+     "text_en": "From {{fact:vfr.high_altitude}} up: five houses, not one, and the zone around the cloud is much wider, by day and by night."
+    },
+    {
+     "at": 0.62,
+     "show": 0.81,
+     "text": "نزلت إلى الأوسط وغربت الشمس. لم تتغير القاعدة في الشفق. وحين نزلت الشمس إلى الخط المتقطع بدأ الليل، وصارت الرؤية {{fact:vfr.vis_basic}}.",
+     "text_en": "You came down to the middle and the sun set. In twilight the rule did not change. When the sun reached the broken line night began, and the visibility became {{fact:vfr.vis_basic}}."
+    },
+    {
+     "at": 0.82,
+     "text": "عدت إلى الرف المنخفض نفسه. كان يكفيك نهاراً بيت واحد وسحابة قريبة، والآن ثلاثة بيوت وسحابة بعيدة.",
+     "text_en": "You are back on the same low shelf. By day one house and a near cloud were enough; now it takes three houses and a cloud far away."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المسافة وقت",
+   "heading_en": "Distance is time",
+   "text": "لماذا يطلب الليل أكثر؟ تطوّف طائرة 172S بسرعة {{fact:perf.cruise_ktas}}، فتقطع {{fact:vfr.class_g_day_vis}} في أقل من نصف دقيقة. وإن جاءت نحوك طائرة بالسرعة نفسها انقسم هذا الوقت إلى نصفين. نهاراً قد يكفي هذا إن كنت بطيئاً ومنخفضاً وعيناك إلى الخارج. أما ليلاً فلا ترى جسم الطائرة، بل أضواءها، والسحابة يصعب أن تراها، وقد لا تنتبه إليها إلا حين تختفي أضواء الأرض. لذلك تأخذ القاعدة مسافة أكبر، أي وقتاً أطول.",
+   "text_en": "Why does night ask for more? A 172S cruises at {{fact:perf.cruise_ktas}}, so it covers {{fact:vfr.class_g_day_vis}} in less than half a minute. If an airplane comes toward you at the same speed, that time is cut in half. By day this may be enough if you are slow and low and your eyes are outside. At night you do not see the body of the airplane but its lights, and a cloud is hard to see: you may notice it only when the lights on the ground disappear. So the rule takes more distance, which means more time."
+  },
+  {
+   "type": "steps",
+   "title": "قبل رحلة تنتهي بعد الغروب",
+   "title_en": "Before a flight that ends after sunset",
+   "items": [
+    "احسب نهاية الشفق المدني في مكان الهبوط ويومه، ولا تكتفِ بوقت الغروب.",
+    "قارنها بوقت وصولك، وأضف هامشاً للتأخير.",
+    "حدد على الخريطة أين أنت في G وأين في E، وعلى أي رف ستكون.",
+    "إن كان الوصول قريباً من الليل، فخطط الرحلة كلها بحدود الليل.",
+    "ضع حدك الشخصي فوق حد القاعدة، واختر مطاراً بديلاً مضاءً."
+   ],
+   "items_en": [
+    "Work out the end of civil twilight for the place and day of the landing, not only the time of sunset.",
+    "Compare it with your arrival time, and add a margin for delay.",
+    "Mark on the chart where you are in G and where in E, and on which shelf you will be.",
+    "If the arrival is close to night, plan the whole flight with the night minimums.",
+    "Set your personal minimum above the rule's, and choose a lighted alternate airport."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع الذي يخبرك على أي رف أنت، ومفاتيح الأضواء",
+   "label_en": "Show in the cockpit: the altitude tape that tells you which shelf you are on, and the light switches",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضواء التي يراك بها غيرك ليلاً",
+   "label_en": "Show on the airplane: the lights by which others see you at night",
+   "parts": [
+    "navigation_lights",
+    "beacon_light",
+    "landing_taxi_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "المطار الذي لا يراقبه أحد",
+   "heading_en": "The airport that no one controls",
+   "text": "أكثر ما تلتقي بالفئة G عند مطار بلا برج عامل. حين تقترب للهبوط فيه اجعل كل دوراتك إلى اليسار، إلا إذا أظهر المطار إشارات أو علامات تطلب الدوران إلى اليمين. وأعلن موقعك على التردد المشترك (الدرس P159).",
+   "text_en": "You meet Class G most often at an airport without an operating tower. When you approach to land there, make all your turns to the left, unless the airport shows signals or markings that call for turns to the right. Announce your position on the common frequency (lesson P159)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الحد القانوني ليس هامش أمان",
+   "title_en": "The legal minimum is not a safety margin",
+   "text": "رؤية {{fact:vfr.class_g_day_vis}} تحت سحب منخفضة قد تكون جائزة، لكنها لا تترك لك إلا وقتاً قصيراً لترى وتقرر. ومن يدخل سحابة ليلاً وهو غير مؤهل للأجهزة يفقد الأفق في لحظة. إن بدأ الطقس يقترب من الحد، فعد أو اهبط، ولا تنتظر حتى تبلغه.",
+   "text_en": "A visibility of {{fact:vfr.class_g_day_vis}} under low clouds may be legal, but it leaves you only a short time to see and to decide. A pilot without an instrument rating who enters a cloud at night loses the horizon in a moment. If the weather starts to come near the minimum, turn back or land, and do not wait until you reach it."
+  },
+  {
+   "type": "check",
+   "q_ar": "تطير نهاراً فوق هضبة عالية. مقياس الارتفاع يقرأ أكثر من {{fact:vfr.high_altitude}}، لكنك قريب من الأرض، تحت {{fact:vfr.class_g_low}}، وفي الفئة G. أي رف ينطبق عليك؟",
+   "q_en": "You fly by day over a high plateau. The altimeter reads more than {{fact:vfr.high_altitude}}, but you are close to the ground, below {{fact:vfr.class_g_low}}, and in Class G. Which shelf applies to you?",
+   "a_ar": "الرف المنخفض. القاعدة تقيسه من سطح الأرض مهما كان الارتفاع فوق البحر، فتكفي {{fact:vfr.class_g_day_vis}} مع البقاء خارج السحب. والرف العالي يحتاج الشرطين معاً: فوق {{fact:vfr.class_g_low}}، وعند {{fact:vfr.high_altitude}} أو أعلى.",
+   "a_en": "The low shelf. The rule measures it from the ground, whatever the altitude above the sea, so {{fact:vfr.class_g_day_vis}} and staying clear of clouds is enough. The high shelf needs both conditions together: above {{fact:vfr.class_g_low}}, and at or above {{fact:vfr.high_altitude}}."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تفهم «غير مراقب» بمعنى «بلا قواعد».\n• أن تبدأ حدود الليل عند الغروب، أو تنساها حتى يظلم كل شيء.\n• أن تحمل حد النهار «خارج السحب» إلى الرف الأوسط، وهو للرف المنخفض وحده.\n• أن تخطط الذهاب وتنسى أن العودة ليلاً لها حد آخر.",
+   "text_en": "• Taking \"uncontrolled\" to mean \"without rules\".\n• Starting the night minimums at sunset, or forgetting them until everything is dark.\n• Carrying the daytime \"clear of clouds\" up to the middle shelf, when it belongs to the low shelf alone.\n• Planning the way out and forgetting that the way back at night has another minimum."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الفئة G من الأرض إلى أرضية E، بلا مراقبة لكن بحدود طقس. اسأل سؤالين: كم أنت فوق الأرض؟ وهل انتهى الشفق المدني؟ نهاراً وقرب الأرض يكفي القليل. وكلما علوت أو أظلم الجو زادت الرؤية المطلوبة وابتعدت السحب. والقاعدة أقل المسموح، وقرارك يجب أن يكون فوقها.",
+   "text_en": "Class G runs from the ground to the floor of E, without control but with weather minimums. Ask two questions: how far are you above the ground? And has civil twilight ended? By day and near the ground, little is enough. The higher you go or the darker it gets, the more visibility is required and the farther the clouds must be. The rule is the least that is allowed, and your decision should be above it."
+  }
+ ],
+ "key_terms": [
+  "airspace_class",
+  "uncontrolled_airspace",
+  "civil_twilight",
+  "agl",
+  "msl",
+  "flight_visibility",
+  "cloud_clearance",
+  "see_and_avoid",
+  "ctaf"
+ ],
+ "facts_used": [
+  "afh.civil_twilight_sun",
+  "reg.night_currency_offset",
+  "vfr.class_g_low",
+  "vfr.class_g_day_vis",
+  "vfr.vis_basic",
+  "vfr.cloud_below",
+  "vfr.cloud_above",
+  "vfr.cloud_horizontal",
+  "vfr.high_altitude",
+  "vfr.vis_high",
+  "vfr.high_cloud_vertical",
+  "vfr.high_cloud_horizontal",
+  "perf.cruise_ktas"
+ ],
+ "parts": [
+  "navigation_lights",
+  "beacon_light",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى تبدأ حدود الطقس الليلية في الفئة G؟",
+   "q_en": "When do the night weather minimums begin in Class G?",
+   "choices_ar": [
+    "عند الغروب",
+    "حين تشعل أضواء الطائرة",
+    "بعد الغروب بمدة {{fact:reg.night_currency_offset}}",
+    "عند نهاية الشفق المدني المسائي"
+   ],
+   "choices_en": [
+    "At sunset",
+    "When you switch on the airplane's lights",
+    "{{fact:reg.night_currency_offset}} after sunset",
+    "At the end of evening civil twilight"
+   ],
+   "answer": 3,
+   "explain_ar": "الليل يمتد من نهاية الشفق المدني مساءً إلى بدايته صباحاً. والمدة بعد الغروب تخص حداثة حمل الركاب.",
+   "explain_en": "Night runs from the end of evening civil twilight to the beginning of morning civil twilight. The period after sunset belongs to recent experience for carrying passengers."
+  },
+  {
+   "q_ar": "أنت نهاراً على الرف المنخفض من الفئة G. ما الذي يكفيك من السحب؟",
+   "q_en": "By day you are on the low shelf of Class G. What distance from clouds is enough?",
+   "choices_ar": [
+    "أن تبقى خارجها",
+    "{{fact:vfr.cloud_horizontal}} من كل جهة",
+    "{{fact:vfr.high_cloud_horizontal}} أفقياً",
+    "أن يفصلك عنها المراقب"
+   ],
+   "choices_en": [
+    "Staying clear of them",
+    "{{fact:vfr.cloud_horizontal}} on every side",
+    "{{fact:vfr.high_cloud_horizontal}} horizontally",
+    "Having the controller separate you from them"
+   ],
+   "answer": 0,
+   "explain_ar": "قرب الأرض نهاراً يكفي أن تبقى خارج السحب مع رؤية {{fact:vfr.class_g_day_vis}}. هذا أخف حد في الجدول.",
+   "explain_en": "Near the ground by day it is enough to stay clear of clouds with a visibility of {{fact:vfr.class_g_day_vis}}. This is the lightest minimum in the table."
+  },
+  {
+   "q_ar": "صعدت نهاراً من الرف المنخفض إلى الأوسط وبقيت في G. ما الذي تغير؟",
+   "q_en": "By day you climbed from the low shelf to the middle one and stayed in G. What changed?",
+   "choices_ar": [
+    "الرؤية المطلوبة فقط",
+    "لا شيء",
+    "صارت المسافات الثلاث عن السحب لازمة، وبقيت الرؤية كما هي",
+    "صار التصريح لازماً"
+   ],
+   "choices_en": [
+    "Only the required visibility",
+    "Nothing",
+    "The three distances from clouds became required, and the visibility stayed the same",
+    "A clearance became required"
+   ],
+   "answer": 2,
+   "explain_ar": "على الرف الأوسط نهاراً تبقى الرؤية {{fact:vfr.class_g_day_vis}}، لكن عبارة «خارج السحب» لا تعود كافية.",
+   "explain_en": "On the middle shelf by day the visibility stays at {{fact:vfr.class_g_day_vis}}, but \"clear of clouds\" is no longer enough."
+  },
+  {
+   "q_ar": "على أي رف لا يغيّر الليل شيئاً في حدود الطقس؟",
+   "q_en": "On which shelf does night change nothing in the weather minimums?",
+   "choices_ar": [
+    "المنخفض",
+    "العالي",
+    "الأوسط",
+    "يغيّرها على الرفوف كلها"
+   ],
+   "choices_en": [
+    "The low one",
+    "The high one",
+    "The middle one",
+    "It changes them on all the shelves"
+   ],
+   "answer": 1,
+   "explain_ar": "الرف العالي له حد واحد، نهاراً وليلاً: رؤية {{fact:vfr.vis_high}} ومسافات أكبر عن السحب.",
+   "explain_en": "The high shelf has one minimum, by day and by night: visibility of {{fact:vfr.vis_high}} and larger distances from clouds."
+  },
+  {
+   "q_ar": "تعود ليلاً على ارتفاع منخفض في الفئة G، وما زلت بعيداً عن المطار، والرؤية بين {{fact:vfr.class_g_day_vis}} و{{fact:vfr.vis_basic}}. ما الصحيح؟",
+   "q_en": "You return at night at low height in Class G, still far from the airport, and the visibility is between {{fact:vfr.class_g_day_vis}} and {{fact:vfr.vis_basic}}. What is correct?",
+   "choices_ar": [
+    "يجوز، لأن G بلا قواعد",
+    "يجوز، لأنه كان جائزاً في الذهاب",
+    "الرؤية أقل من حد الليل، فلا تكمل",
+    "يجوز إذا أشعلت كل الأضواء"
+   ],
+   "choices_en": [
+    "It is allowed, because G has no rules",
+    "It is allowed, because it was allowed on the way out",
+    "The visibility is below the night minimum, so do not continue",
+    "It is allowed if you switch on all the lights"
+   ],
+   "answer": 2,
+   "explain_ar": "ليلاً يصير الحد على الرف المنخفض {{fact:vfr.vis_basic}} مع المسافات الثلاث عن السحب. القرار الصحيح أن تهبط قبل ذلك أو لا تبدأ.",
+   "explain_en": "At night the minimum on the low shelf becomes {{fact:vfr.vis_basic}} with the three distances from clouds. The right decision is to land before that, or not to start."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Uncontrolled Airspace, Class G Airspace, p. 15-3; Figure 15-8, p. 15-8; Class G, p. 15-10; Uncontrolled Airspace, p. 15-11"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, Basic VFR Weather Minimums, TBL 3-1-1, pp. 3-1-2 to 3-1-3"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-3-1 and 3-3-2, Class G Airspace, p. 3-3-1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Night Operations, introduction, p. 11-1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Orientation and Navigation, p. 11-9"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يبدأ الليل مساءً حين تكون الشمس {{fact:afh.civil_twilight_sun}} تحت الأفق",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "تقطع الطائرة {{fact:vfr.class_g_day_vis}} في أقل من نصف دقيقة بسرعة {{fact:perf.cruise_ktas}}",
+   "reason": "محسوب من رقمين مؤكدين، وغير مطبوع في كتاب؛ ينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مصطلح «الشفق المدني» اقتراح ترجمة",
+   "reason": "لا يوجد في المعجم؛ أضيف إلى content/glossary.d وينتظر المطابقة مع المعجم الموحد."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

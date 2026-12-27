@@ -1,0 +1,323 @@
+{
+ "id": "P248",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 248,
+ "title_ar": "المجال الجوي Class D",
+ "title_en": "Class D airspace",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف الفئة D: أسطوانة واحدة من الأرض حول مطار يعمل برجه.",
+  "أن يجهّز نداء الدخول إلى البرج ويعرف متى يجوز له أن يعبر الحد.",
+  "أن يشرح ماذا يفعل البرج لطائرة تطير بالرؤية، وماذا لا يفعل.",
+  "أن يعرف من دليل المطارات ماذا يصير المجال حين يغلق البرج: E أم G.",
+  "أن يذكر ما يتغير في الراديو وفي الطقس بعد الإغلاق."
+ ],
+ "objectives_en": [
+  "Describe Class D: a single cylinder from the ground around an airport whose tower is working.",
+  "Prepare the entry call to the tower and know when he may cross the boundary.",
+  "Explain what the tower does for a VFR airplane, and what it does not.",
+  "Find in the Chart Supplement what the airspace becomes when the tower closes: E or G.",
+  "State what changes in the radio and in the weather rules after closing."
+ ],
+ "summary_ar": "الفئة D أسطوانة حول مطار يعمل برجه، ولا تدخلها إلا باتصال قائم مع البرج. وحين يغلق البرج يصير المكان نفسه فئة E من السطح أو فئة G، فتقرأ الساعات قبل أن تطير. الأرقام من قواعد الولايات المتحدة.",
+ "summary_en": "Class D is a cylinder around an airport whose tower is working, and you enter it only with established contact with the tower. When the tower closes, the same place becomes a Class E surface area or Class G, so you read the hours before you fly. The numbers are from the rules of the United States.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "كثير من المدارس تطير من مطار صغير فيه برج. تخرج منه نهاراً وتعود إليه بعد الغروب، والمدرج هو نفسه. لكن المجال الجوي حوله ربما لم يعد هو نفسه: البرج أغلق، ومعه تغيرت القواعد.\n\nالدرس P153 شرح كيف تتصرف في مطار ببرج وبلا برج. وهنا ننظر إلى السماء فوق ذلك المطار: ما شكلها، ومتى تتغير، وماذا تطلب منك.",
+   "text_en": "Many schools fly from a small airport with a tower. You leave it by day and come back after sunset, and the runway is the same. But the airspace around it may no longer be the same: the tower has closed, and the rules have changed with it.\n\nLesson P153 explained how to act at an airport with a tower and without one. Here we look at the sky above that airport: what shape it has, when it changes, and what it asks of you."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "ما تقرؤه هنا من كتب FAA، أي قواعد الولايات المتحدة، ونستعمله مثالاً. في بلدك قد تكون للمجال حول البرج فئة أخرى أو أبعاد أخرى، وربما لا يُستعمل المطار خارج ساعات البرج. راجع دليل معلومات الطيران (AIP) في بلدك.",
+   "text_en": "What you read here comes from the FAA books, that is, the rules of the United States, and we use it as an example. In your country the airspace around a tower may have another class or other sizes, and the airport may not be used outside the tower's hours at all. Check your country's Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "أسطوانة واحدة",
+   "heading_en": "A single cylinder",
+   "text": "الفئة D أبسط من B وC: لا قلب ولا رفوف. أسطوانة واحدة ترتفع من الأرض حتى {{fact:airspace.class_d_ceiling_typical}} في الغالب. وارتفاع دائرة المطار المعتاد {{fact:pattern.altitude_typical}}، فهي كلها داخل الأسطوانة.\n\nترسمها الخريطة بخط أزرق متقطع، وتكتب سقفها داخلها فوق متوسط مستوى سطح البحر. وقد يخرج من الأسطوانة امتداد (Extension) يحمي مسار الاقتراب الآلي. إن كان الامتداد قصيراً بقي من الفئة D، وإن طال صار من الفئة E، فلا يُطلب فيه اتصال ممن يطير بالرؤية.\n\nوليس كل برج معه فئة D. بعض المطارات فيها برج بلا رصد جوي، فلا تُعطى مجالاً مراقباً يبدأ من الأرض. ومع ذلك يلزمك هناك أن تتصل بالبرج، قبل {{fact:phak.tower_nm}} من المطار، حتى {{fact:phak.tower_agl}} فوق الأرض.",
+   "text_en": "Class D is simpler than B and C: no core and no shelves. One cylinder rises from the ground to {{fact:airspace.class_d_ceiling_typical}} in most cases. The usual height of the traffic pattern is {{fact:pattern.altitude_typical}}, so all of it lies inside the cylinder.\n\nThe chart draws it with a broken blue line, and prints its ceiling inside, above mean sea level. An extension may stick out of the cylinder to protect the path of an instrument approach. If the extension is short it stays Class D; if it is long it becomes Class E, and then a VFR pilot is not asked for contact in it.\n\nNot every tower comes with Class D. Some airports have a tower but no weather reporting, so they are not given controlled airspace that starts at the ground. Even so, you must contact the tower there, before {{fact:phak.tower_nm}} from the airport, up to {{fact:phak.tower_agl}} above the ground."
+  },
+  {
+   "type": "text",
+   "heading": "باب الأسطوانة",
+   "heading_en": "The door of the cylinder",
+   "text": "القاعدة هي نفسها التي شرحها الدرس P247: اتصال باتجاهين قائم قبل الدخول، وعلامته نداء طائرتك في الرد. فإن سمعت «ابقَ خارج الفئة D» التزمت، ولو سمعت نداءك.\n\nوالطرف الآخر هنا هو البرج نفسه، لا مراقبة الرادار. ناده على بعد نحو {{fact:tower.initial_call_distance}} من المطار: من أنت، وموقعك، وارتفاعك، ووجهتك، وما تريد. ولا يلزم الفئة D من الأجهزة إلا راديو باتجاهين. لكن إن كان في طائرتك مرسل مجيب، فأبقه يعمل.\n\nوإن لم يكن هدفك المطار، فمرّ فوق السقف. مثال التخطيط في كتاب PHAK يختار {{fact:chart.ex_cruise}} فوق سطح البحر، ومن أسباب ذلك أن يعبر فوق مجالين من الفئتين C وD.",
+   "text_en": "The rule is the one that lesson P247 explained: two-way communication established before entry, and the sign of it is your call sign in the reply. If you hear \"remain outside the Class D airspace\", you follow it, even though you heard your call sign.\n\nHere the other side is the tower itself, not the radar controller. Call it about {{fact:tower.initial_call_distance}} from the airport: who you are, your position, your altitude, your destination, and what you want. The only equipment that Class D requires is a two-way radio. But if your airplane has a transponder, keep it on.\n\nIf the airport is not your destination, pass above the ceiling. The planning example in the PHAK chooses {{fact:chart.ex_cruise}} above sea level, and one reason is to cross above two areas of Class C and Class D."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل البرج لك؟",
+   "heading_en": "What does the tower do for you?",
+   "text": "البرج يرتب الدور على المدرج: أنت الأول أو الثاني، ولا هبوط ولا إقلاع بلا إذنه. لكن قواعد الفئة D لا تعد من يطير بالرؤية بخدمة فصل في الجو. فسماع صوت المراقب لا يعني أن أحداً يحرس الهواء حولك. أنت تنظر وتتجنب، من لحظة الدخول حتى تقف على الأرض.",
+   "text_en": "The tower arranges the order for the runway: you are first or second, and there is no landing or takeoff without its permission. But the rules of Class D do not promise a VFR pilot any separation service in the air. So hearing the controller's voice does not mean that someone guards the air around you. You see and avoid, from the moment you enter until you stop on the ground."
+  },
+  {
+   "type": "text",
+   "heading": "حين يغلق البرج",
+   "heading_en": "When the tower closes",
+   "text": "بعض الأبراج تعمل جزءاً من اليوم. والأسطوانة تعمل بساعات البرج، فإذا أغلق لم تعد من الفئة D. ماذا تصير؟ جواب ذلك في دليل المطارات (Chart Supplement)، في سطر المطار، وله احتمالان.\n\nالأول «other times CLASS E»: يبقى المجال مراقباً من الأرض. لا يلزمك اتصال كي تدخله وأنت تطير بالرؤية، لكن حدود طقس المجال المراقب باقية: رؤية {{fact:vfr.vis_basic}}، ولا طيران بالرؤية تحت سقف سحب أقل من {{fact:vfr.ceiling_surface_area}} إلا بتصريح خاص (الدرس P251).\n\nالثاني «other times CLASS G»: يصير المجال غير مراقب من الأرض حتى أرضية الفئة E التي فوقه، وهي في العادة {{fact:airspace.class_e_floor_common}}. وتنطبق تحت تلك الأرضية حدود طقس الفئة G (الدرس P250). ولا تظن أنها خفيفة دائماً: فكثيراً ما يغلق البرج ليلاً، وليلاً تصير الرؤية المطلوبة في G والبعد عن السحب مثل ما في E. الذي يزول هو شرط السقف.\n\nوفي الحالتين تعلن موقعك على التردد المشترك (الدرس P159)، لأن غيرك قد يكون قادماً في الوقت نفسه. وقد يكون هذا التردد هو تردد البرج نفسه، فاقرأه من الدليل.",
+   "text_en": "Some towers work only part of the day. The cylinder keeps the tower's hours, so when the tower closes it is no longer Class D. What does it become? The answer is in the Chart Supplement, in the airport's entry, and there are two possibilities.\n\nThe first is \"other times CLASS E\": the airspace stays controlled from the ground. You need no contact to enter it under VFR, but the weather minimums of controlled airspace remain: a visibility of {{fact:vfr.vis_basic}}, and no VFR flight beneath a cloud ceiling lower than {{fact:vfr.ceiling_surface_area}}, except with a special clearance (lesson P251).\n\nThe second is \"other times CLASS G\": the airspace becomes uncontrolled from the ground up to the floor of the Class E above it, which is usually {{fact:airspace.class_e_floor_common}}. Below that floor the weather minimums of Class G apply (lesson P250). Do not think that they are always light: a tower often closes at night, and at night the visibility and the distance from clouds required in G are the same as in E. What goes away is the ceiling condition.\n\nIn both cases you announce your position on the common frequency (lesson P159), because someone else may be arriving at the same time. It may be the tower frequency itself, so read it in the book."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "cylinder_hours",
+   "caption": "الأسطوانة تعمل بساعات البرج (الارتفاع مكبّر)",
+   "caption_en": "The cylinder keeps the tower's hours (height is stretched)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "البرج يعمل. أسطوانة واحدة ترتفع من الأرض، وحدّها على الخريطة خط أزرق متقطع.",
+     "text_en": "The tower is open. One cylinder rises from the ground, and on the chart its edge is a broken blue line."
+    },
+    {
+     "at": 0.18,
+     "show": 0.345,
+     "text": "تنادي البرج من بعيد، فيرد بنداء طائرتك. الاتصال قائم قبل الحد بوقت طويل.",
+     "text_en": "You call the tower from far out, and it answers with your call sign. Contact is established long before the boundary."
+    },
+    {
+     "at": 0.36,
+     "show": 0.54,
+     "text": "دخلت، والبرج يرتب الدور على المدرج: طائرة أولى وأنت الثاني.",
+     "text_en": "You have entered, and the tower arranges the order for the runway: another airplane is first and you are second."
+    },
+    {
+     "at": 0.55,
+     "show": 0.755,
+     "text": "أغلق البرج، وفي الدليل CLASS E: بقي المجال مراقباً حتى الأرض، لكن فئته تغيرت. لا اتصال لازم، وطقس المجال المراقب باقٍ.",
+     "text_en": "The tower has closed and the book says CLASS E: the airspace is still controlled down to the ground, but its class has changed. No contact is needed, and the weather of controlled airspace remains."
+    },
+    {
+     "at": 0.77,
+     "text": "في مطار آخر يقول الدليل CLASS G: اختفت الأسطوانة، والمجال غير مراقب حتى أرضية الفئة E، وتحتها طقس الفئة G.",
+     "text_en": "At another airport the book says CLASS G: the cylinder is gone, and the airspace is uncontrolled up to the floor of Class E, with the weather of Class G below it."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: زر التردد ومفتاح التبديل اللذان تضع بهما تردد البرج في الخانة العاملة، وشريط الارتفاع الذي تقارنه بالسقف",
+   "label_en": "Show in the cockpit: the frequency knob and the transfer key with which you put the tower frequency in the active window, and the altitude tape that you compare with the ceiling",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائيا الاتصال على السقف، وأضواء الهبوط التي تجعل البرج وغيرك يرونك",
+   "label_en": "Show on the airplane: the two communication antennas on the roof, and the landing lights that help the tower and others to see you",
+   "parts": [
+    "com_antenna",
+    "landing_taxi_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "تعطّل الراديو قبل الدخول",
+   "title_en": "The radio fails before you enter",
+   "text": "لا تدخل الأسطوانة على الفور. ابقَ خارجها أو فوقها حتى تعرف اتجاه الحركة، ثم انضم إليها وأنت ترى البرج وتراقب إشارات مصباحه الضوئي. ولا تهبط قبل إشارة الإذن بالهبوط. الإشارات ومعانيها في الدرس P065.",
+   "text_en": "Do not enter the cylinder at once. Stay outside or above it until you know the direction of the traffic, then join it while you keep the tower in sight and watch for its light signals. Do not land before the signal that clears you to land. The signals and their meanings are in lesson P065."
+  },
+  {
+   "type": "check",
+   "q_ar": "تعود ليلاً، والبرج أغلق، وفي الدليل «other times CLASS E». الرؤية جيدة لكن سقف السحب منخفض جداً. البرج مغلق، فهل صار الطقس لا يهم؟",
+   "q_en": "You return at night, the tower is closed, and the book says \"other times CLASS E\". The visibility is good but the cloud ceiling is very low. The tower is closed, so does the weather no longer matter?",
+   "a_ar": "بل يهم. زال شرط الاتصال بالبرج فقط. المجال ما زال مراقباً من الأرض، فلا أطير بالرؤية تحت سقف أقل من {{fact:vfr.ceiling_surface_area}}.",
+   "a_en": "It does matter. Only the need to contact the tower has gone. The airspace is still controlled from the ground, so I do not fly VFR beneath a ceiling lower than {{fact:vfr.ceiling_surface_area}}."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تظن أن إغلاق البرج يحوّل المجال إلى الفئة G دائماً.\n• أن تنادي عند الحد بدل أن تنادي قبله بمسافة.\n• أن تعتمد على البرج ليرى الطائرات بدلاً منك.\n• أن تقرأ السقف كأنه فوق الأرض، وهو على الخريطة فوق سطح البحر.",
+   "text_en": "• Thinking that a closed tower always turns the airspace into Class G.\n• Calling at the boundary instead of well before it.\n• Relying on the tower to see the traffic for you.\n• Reading the ceiling as if it were above the ground, when the chart gives it above sea level."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الفئة D أسطوانة واحدة حول برج يعمل. تدخلها براديو واتصال قائم، ويضعك المراقب في دور المدرج، وعينك تحرسك في الجو. وحين يغلق البرج، اقرأ الدليل: E تعني بلا اتصال مع طقس المجال المراقب، وG تعني مجالاً غير مراقب حتى أرضية E.",
+   "text_en": "Class D is a single cylinder around a working tower. You enter with a radio and established contact; the controller orders you for the runway, and your eyes guard you in the air. When the tower closes, read the book: E means no contact but the weather of controlled airspace, and G means uncontrolled airspace up to the floor of E."
+  }
+ ],
+ "key_terms": [
+  "airspace_class",
+  "controlled_airspace",
+  "control_tower",
+  "chart_supplement",
+  "ctaf",
+  "ceiling",
+  "flight_visibility",
+  "atc_light_signals",
+  "see_and_avoid"
+ ],
+ "facts_used": [
+  "airspace.class_d_ceiling_typical",
+  "pattern.altitude_typical",
+  "phak.tower_nm",
+  "phak.tower_agl",
+  "tower.initial_call_distance",
+  "chart.ex_cruise",
+  "vfr.vis_basic",
+  "vfr.ceiling_surface_area",
+  "airspace.class_e_floor_common"
+ ],
+ "parts": [
+  "com_antenna",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الجهاز الذي تشترطه الفئة D نفسها لمن يطير بالرؤية؟",
+   "q_en": "Which equipment does Class D itself require of a VFR pilot?",
+   "choices_ar": [
+    "راديو باتجاهين",
+    "رادار طقس",
+    "طيار آلي",
+    "جهاز قياس المسافة"
+   ],
+   "choices_en": [
+    "A two-way radio",
+    "Weather radar",
+    "An autopilot",
+    "Distance measuring equipment"
+   ],
+   "answer": 0,
+   "explain_ar": "الشرط هو راديو باتجاهين. والمرسل المجيب إن وُجد يبقى يعمل، لكنه ليس شرط الفئة D.",
+   "explain_en": "The requirement is a two-way radio. A transponder, if fitted, stays on, but it is not a requirement of Class D."
+  },
+  {
+   "q_ar": "أغلق البرج، وفي دليل المطارات «other times CLASS E». ما الذي تغير لك وأنت تطير بالرؤية؟",
+   "q_en": "The tower has closed, and the Chart Supplement says \"other times CLASS E\". What has changed for you under VFR?",
+   "choices_ar": [
+    "لا شيء",
+    "زالت كل القواعد",
+    "زال شرط الاتصال، وبقي طقس المجال المراقب",
+    "صار التصريح لازماً"
+   ],
+   "choices_en": [
+    "Nothing",
+    "All the rules have gone",
+    "The contact requirement has gone, and the weather of controlled airspace remains",
+    "A clearance is now required"
+   ],
+   "answer": 2,
+   "explain_ar": "يبقى المجال مراقباً من الأرض. فحدود الطقس كما هي، والدخول بلا شرط اتصال.",
+   "explain_en": "The airspace stays controlled from the ground. So the weather minimums are the same, and entry needs no contact."
+  },
+  {
+   "q_ar": "أين تعرف ماذا يصير المجال بعد ساعات البرج؟",
+   "q_en": "Where do you find what the airspace becomes after the tower's hours?",
+   "choices_ar": [
+    "من لون مبنى البرج",
+    "من الرد على تردد البرج",
+    "من مقياس الارتفاع",
+    "من سطر المطار في دليل المطارات"
+   ],
+   "choices_en": [
+    "From the color of the tower building",
+    "From the reply on the tower frequency",
+    "From the altimeter",
+    "From the airport's entry in the Chart Supplement"
+   ],
+   "answer": 3,
+   "explain_ar": "الدليل يكتب ساعات البرج وما يحل محل الفئة D خارجها.",
+   "explain_en": "The book gives the tower's hours and what replaces Class D outside them."
+  },
+  {
+   "q_ar": "تطير بالرؤية داخل الفئة D والبرج يعمل. من يبعدك في الجو عن طائرة أخرى تطير بالرؤية؟",
+   "q_en": "You fly VFR inside Class D with the tower working. Who keeps you away in the air from another VFR airplane?",
+   "choices_ar": [
+    "الرادار",
+    "أنت بعينك",
+    "مراقب الفئة B",
+    "جهاز المرسل المجيب"
+   ],
+   "choices_en": [
+    "The radar",
+    "You, with your own eyes",
+    "The Class B controller",
+    "The transponder"
+   ],
+   "answer": 1,
+   "explain_ar": "البرج يرتب الدور على المدرج، ولا يقدم خدمة فصل لطائرات الرؤية في هذه الفئة.",
+   "explain_en": "The tower arranges the order for the runway, and gives no separation service to VFR aircraft in this class."
+  },
+  {
+   "q_ar": "تريد أن تعبر المنطقة دون أن تكلم البرج. ما الطريق الصحيح؟",
+   "q_en": "You want to cross the area without talking to the tower. What is the right way?",
+   "choices_ar": [
+    "عبر الأسطوانة بسرعة",
+    "فوق السقف المكتوب على الخريطة، بهامش",
+    "داخلها على ارتفاع دائرة المطار",
+    "داخلها مع أضواء مطفأة"
+   ],
+   "choices_en": [
+    "Through the cylinder, quickly",
+    "Above the ceiling printed on the chart, with a margin",
+    "Inside it at pattern height",
+    "Inside it with the lights off"
+   ],
+   "answer": 1,
+   "explain_ar": "فوق السقف أنت خارج الفئة D. وفي داخلها يلزم الاتصال مهما كان مرورك قصيراً.",
+   "explain_en": "Above the ceiling you are outside Class D. Inside it, contact is required however short your passage."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Class D Airspace, p. 15-2; Figure 15-8, p. 15-8; Airspace entry requirements, p. 15-9; Class D and Class E, p. 15-10"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-2-5, Class D Airspace, pp. 3-2-8 to 3-2-9; 3-2-6e1, pp. 3-2-10 to 3-2-11"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-2, Airports with an Operating Control Tower, p. 4-3-1"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, TBL 3-1-1, pp. 3-1-2 to 3-1-3; 4-1-9b1, CTAF, pp. 4-1-3 to 4-1-4; 4-1-20a4, p. 4-1-22"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Lost Communication Procedures, p. 14-23; Chapter 16, Figure 16-25 and Charting the Course, pp. 16-19 to 16-20"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مطار فيه برج داخل الفئة E أو G: الاتصال قبل {{fact:phak.tower_nm}} وحتى {{fact:phak.tower_agl}} فوق الأرض",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
