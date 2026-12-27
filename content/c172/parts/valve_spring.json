@@ -1,0 +1,95 @@
+{
+ "id": "valve_spring",
+ "no": 269,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "نوابض الصمام",
+ "name_en": "Valve springs",
+ "function_ar": "نابضان متداخلان يغلقان الصمام ويضغطانه على مقعده بعد أن يمر نتوء الكامة.",
+ "function_en": "Two springs, one inside the other, that close the valve and press it on its seat after the cam lobe has passed.",
+ "description_ar": "نوابض الصمام (Valve springs, ATA 72) هي التي تغلق الصمام؛ الكامة تفتحه فقط. تجلس النوابض بين قاع صندوق الأذرع وصحن مثبت على ساق الصمام، فتشد الساق إلى الخارج وتُبقي رأس الصمام على مقعده. ولماذا نابضان لا واحد؟ لكل نابض سرعة يهتز عندها من نفسه، فإذا بلغها المحرك تموجت لفاته ولم يعد يتبع الكامة. ونابضان مختلفان يهتزان عند سرعتين مختلفتين، فيخمد أحدهما اهتزاز الآخر. والفائدة الثانية هي السلامة: إذا انكسر واحد بقي الثاني يمسك الصمام، فلا يسقط في الأسطوانة. وتضعف النوابض مع الحرارة والزمن، والصدأ يبدأ فيها حفرة صغيرة ينطلق منها الكسر. والنابض الضعيف يؤخر الإغلاق في الدورات العالية ويقلل الضغط على المقعد. مثال من الورشة: يرفع الفني غطاء الصندوق فيجد لفة مكسورة من النابض الخارجي، والمحرك كان يعمل. لا يكتفي بتبديل القطعة، بل يفحص الصحن والمشبك وطرف الساق، لأنها حملت اهتزاز الكسر.",
+ "description_en": "The valve springs (ATA 72) are what closes the valve; the cam only opens it. The springs sit between the floor of the rocker box and a retainer fixed on the valve's stem, so they pull the stem outward and keep the valve's head on its seat. Why two springs and not one? Every spring has a speed at which it vibrates by itself, and when the engine reaches it the coils surge and no longer follow the cam. Two different springs vibrate at two different speeds, so one damps the vibration of the other. The second benefit is safety: if one breaks, the other still holds the valve, and it does not drop into the cylinder. Springs weaken with heat and time, and rust begins a small pit in them from which a break starts. A weak spring delays closing at high rpm and lowers the pressure on the seat. A shop example: the technician lifts the cover of the box and finds a broken coil in the outer spring, although the engine was running. He does not settle for replacing it, but inspects the retainer, the keepers and the tip of the stem, because they took the shaking of the break.",
+ "location_ar": "في صندوق الأذرع المتأرجحة، حول ساق كل صمام. مرسومة في الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the rocker box, round the stem of each valve. Drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "valve_spring"
+ ],
+ "camera": {
+  "pos": [
+   2.06,
+   1.56,
+   0.72
+  ],
+  "target": [
+   1.86,
+   1.4,
+   0.39
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.27
+ ],
+ "inspection_ar": [
+  "مع رفع الغطاء انظر إلى كل لفة: كسر أو صدأ أو أثر احتكاك.",
+  "افحص طرفي كل نابض، فالطرف المكسور يختفي بسهولة تحت الصحن.",
+  "عند العَمرة تُضغط النوابض على جهاز القياس إلى الطول المحدد وتُقارن قوتها بحدود دليل الصانع.",
+  "عند نزع النابض ثبّت الصمام من الداخل واستعمل أداة الضغط الصحيحة وواقي العين، فالنابض يخزن قوة كبيرة."
+ ],
+ "inspection_en": [
+  "With the cover off look at every coil: a break, rust or a rubbing mark.",
+  "Inspect both ends of each spring; a broken end hides easily under the retainer.",
+  "At overhaul the springs are compressed in a tester to the length specified and their force is compared with the limits in the manufacturer's manual.",
+  "When removing a spring hold the valve from inside, use the correct compressor tool and wear eye protection, because the spring stores a large force."
+ ],
+ "pilot_notes_ar": [
+  "لا تتجاوز حد الدورات: فوقه قد لا تلحق النوابض بالكامة.",
+  "إذا تجاوزت الدورات في انحدار فسجّل ذلك وأبلغ الصيانة، حتى لو بدا المحرك سليماً."
+ ],
+ "pilot_notes_en": [
+  "Do not exceed the rpm limit: above it the springs may not keep up with the cam.",
+  "If the rpm limit was exceeded in a descent, record it and tell maintenance, even if the engine seems sound."
+ ],
+ "related": [
+  "valves",
+  "valve_spring_retainer",
+  "valve_keeper",
+  "intake_valve",
+  "exhaust_valve",
+  "rocker_arm"
+ ],
+ "lessons": [
+  "E066",
+  "E145",
+  "E068",
+  "E017"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-18 – 1-19, Figure 1-26; p. 1-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11 – 10-12, Figure 10-15"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لكل صمام في هذا المحرك نابضان، داخلي وخارجي.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-21 يقول نابضان أو ثلاثة لكل صمام؛ نتيجة بحث عن كتالوج الصانع تذكر نابضاً داخلياً وآخر خارجياً ومقعدين لهما، ولم تُفتح الصفحة. عدد اللفات في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الصدأ يبدأ حفرة ينطلق منها الكسر.",
+   "reason": "هندسة عامة معروفة عن التعب؛ PP ص 10-11 يطلب البحث عن الصدأ والشقوق ولا يشرح السبب."
+  }
+ ]
+}

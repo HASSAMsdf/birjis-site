@@ -1,0 +1,98 @@
+{
+ "id": "idler_gear",
+ "no": 281,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "الترس الوسيط",
+ "name_en": "Idler gear",
+ "function_ar": "ترس يدور على محور ثابت في علبة الملحقات، ينقل الحركة من ترس عمود المرفق إلى ترس ملحق.",
+ "function_en": "A gear that turns on a fixed shaft in the accessory housing and carries motion from the crankshaft gear to an accessory's gear.",
+ "description_ar": "الترس الوسيط (Idler gear, ATA 72) لا يدير ملحقاً بنفسه؛ يأخذ الحركة من ترس ويعطيها لآخر. وفائدته اثنتان. الأولى المسافة: المغنيط والمضخة بعيدان عن مركز العمود، وترس واحد كبير يصل إليهما يكون ثقيلاً ويأخذ مكاناً، أما ترس صغير بينهما فيملأ الفراغ. والثانية الاتجاه: ترسان متعاشقان يدوران عكس بعضهما، وبإضافة ثالث بينهما يرجع الاتجاه كما كان. أما نسبة السرعة بين الأول والأخير فلا يغيرها الترس البسيط بينهما مهما كان عدد أسنانه. يدور هذا الترس على محور ثابت، وبينهما جلبة يصلها زيت المحرك بضغطه. فإذا اهترأت الجلبة مال الترس قليلاً، وظهر الأثر على جهة واحدة من الأسنان، وتغير توقيت الملحق الذي يديره تغيراً صغيراً. مثال من الورشة: شظايا معدنية في مرشح الزيت، وأسنان ترس المغنيط سليمة. يرجع الفني خطوة في السلسلة، فيجد الترس الوسيط يتأرجح على محوره.",
+ "description_en": "The idler gear (ATA 72) does not drive an accessory itself; it takes motion from one gear and gives it to another. It has two uses. The first is distance: the magneto and the pump are away from the centre of the shaft, and one large gear reaching them would be heavy and take up room, while a small gear between them fills the gap. The second is direction: two meshed gears turn opposite ways, and with a third between them the direction returns to what it was. The speed ratio between the first and the last is not changed by a simple gear between them, whatever its number of teeth. This gear turns on a fixed shaft, with a bushing between them that engine oil reaches under pressure. If the bushing wears, the gear tilts slightly, the mark appears on one side of the teeth, and the timing of the accessory it drives changes a little. A shop example: there are metal chips in the oil filter, but the teeth of the magneto's gear are sound. The technician goes back one step in the chain and finds the idler gear rocking on its shaft.",
+ "location_ar": "داخل علبة الملحقات في مؤخرة المحرك، على جانبي ترس عمود المرفق. مرسوم اثنان، واحد لكل مغنيط.",
+ "location_en": "Inside the accessory housing at the rear of the engine, on both sides of the crankshaft gear. Two are drawn, one for each magneto.",
+ "mesh_nodes": [
+  "idler_gear"
+ ],
+ "camera": {
+  "pos": [
+   1.09,
+   1.56,
+   0.29
+  ],
+  "target": [
+   1.41,
+   1.42,
+   0.05
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأسنان: حفر أو تقشر أو شق عند الجذر أو اهتراء في جهة واحدة.",
+  "قِس خلوص الجلبة على المحور وقارنه بحدود دليل الصانع، وحرك الترس باليد لتحس بالتأرجح.",
+  "تأكد أن ثقب الزيت في المحور مفتوح.",
+  "افحص تثبيت المحور في العلبة، والعلبة حوله بحثاً عن شق.",
+  "طابق علامات التوقيت إن وُجدت على هذا الترس قبل إغلاق العلبة."
+ ],
+ "inspection_en": [
+  "Inspect the teeth: pits, flaking, a crack at the root or wear on one side.",
+  "Measure the bushing's clearance on the shaft and compare it with the limits in the manufacturer's manual, and move the gear by hand to feel any rocking.",
+  "Make sure that the oil hole in the shaft is open.",
+  "Inspect how the shaft is fixed in the case, and the case round it for a crack.",
+  "Match the timing marks, if this gear has them, before the housing is closed."
+ ],
+ "pilot_notes_ar": [
+  "لا علامة له في المقصورة غير ما يظهر على ملحق يديره: هبوط غير معتاد في فحص المغنيطات يُبلَّغ دائماً.",
+  "تحليل الزيت والمرشح هما ما يكشفه مبكراً، فلا تؤجل موعد تغييره."
+ ],
+ "pilot_notes_en": [
+  "It gives no sign in the cabin except what shows on an accessory it drives: an unusual drop in the magneto check is always reported.",
+  "Oil analysis and the filter are what find it early, so do not put off the oil change."
+ ],
+ "related": [
+  "accessory_housing",
+  "crankshaft_gear",
+  "camshaft_gear",
+  "magneto_drive_gear",
+  "oil_filter"
+ ],
+ "lessons": [
+  "E104",
+  "E065",
+  "E087",
+  "E013"
+ ],
+ "facts_used": [
+  "ignition.magnetos"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12, Figure 6-15"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-3 – 10-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في هذا المحرك ترسان وسيطان، واحد لكل مغنيط، يعشقان مع ترس عمود المرفق.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 6-12 يرسم محور ترس وسيط في محرك متقابل ولا يذكر العدد. نتيجة بحث عن كتالوج الصانع تذكر محوري ترسين وسيطين، ولم تُفتح الصفحة. العدد والموضع وعدد الأسنان في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الترس الوسيط البسيط لا يغير نسبة السرعة ويعيد الاتجاه.",
+   "reason": "قاعدة تروس عامة معروفة (الدرس E104)؛ إن كان ترس هذا المحرك مزدوجاً بصفين من الأسنان فهو يغير النسبة."
+  }
+ ]
+}

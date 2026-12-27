@@ -1,0 +1,90 @@
+{
+ "id": "cam_lobe",
+ "no": 278,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "نتوء الكامة",
+ "name_en": "Cam lobe",
+ "function_ar": "بروز بيضوي على عمود الكامات يرفع الرافعة، وشكله يحدد متى يفتح الصمام وكم يفتح وكم يبقى.",
+ "function_en": "An egg-shaped rise on the camshaft that lifts the lifter; its shape sets when the valve opens, how far and for how long.",
+ "description_ar": "نتوء الكامة (Cam lobe, ATA 72) هو الأمر المكتوب بالمعدن: شكله هو الذي يقرر حركة الصمام. وهو قطعة واحدة مع العمود، يُشكَّل فيه ولا يُفك عنه. جزؤه المستدير لا يرفع شيئاً، وعنده يبقى الصمام مغلقاً. ثم يبدأ منحدر لطيف يلغي الفراغات قبل الرفع الحقيقي، فلا تأتي الدفعة كطرقة. بعده الجانب الصاعد، ثم الأنف حيث يبلغ الصمام أوسع فتحة، ثم الجانب النازل حيث ترجعه النوابض. ارتفاع الأنف يحدد مقدار الفتح، واتساع جزئه البارز حول العمود يحدد مدته، وزاويته على العمود تحدد موعده. وتماس النتوء مع الرافعة ضيق وضغطه كبير، ولا يفصل بينهما إلا طبقة زيت رقيقة وسطح مقسّى. فإذا بدأ الصدأ أو التقشر في هذا السطح أكله بسرعة، ويقصر الأنف شيئاً فشيئاً، فيفتح الصمام أقل وتضعف الأسطوانة بلا صوت واضح. مثال من الورشة: أسطوانة ضعيفة واختبار انضغاطها جيد. يقيس الفني حركة الذراع فيجدها أقل من جارتها، فيتجه الشك إلى النتوء والرافعة.",
+ "description_en": "The cam lobe (ATA 72) is an order written in metal: its shape is what decides the valve's movement. It is one piece with the shaft, formed on it, and does not come off it. Its round part lifts nothing, and there the valve stays shut. Then a gentle ramp begins, which takes up the gaps before the real lift, so the push does not come as a blow. After it comes the rising side, then the nose, where the valve is open widest, then the falling side, where the springs bring it back. The height of the nose sets how far the valve opens, how far its raised part reaches round the shaft sets for how long, and its angle on the shaft sets when. The contact between lobe and lifter is narrow and its pressure is high, and only a thin film of oil and a hardened surface separate them. If rust or flaking begins in this surface it eats it quickly, and the nose grows shorter little by little; the valve opens less and the cylinder weakens with no clear sound. A shop example: a cylinder is weak, yet its compression test is good. The technician measures the rocker's travel and finds it less than its neighbour's, so the suspicion turns to the lobe and the lifter.",
+ "location_ar": "على عمود الكامات داخل علبة المرفق. مرسوم النتوءان اللذان يعملان صمامَي الأسطوانة الأمامية اليمنى.",
+ "location_en": "On the camshaft inside the crankcase. The two lobes that work the valves of the front right cylinder are drawn.",
+ "mesh_nodes": [
+  "cam_lobe"
+ ],
+ "camera": {
+  "pos": [
+   2.09,
+   1.66,
+   0.31
+  ],
+  "target": [
+   1.86,
+   1.48,
+   0.01
+  ]
+ },
+ "explode": [
+  0,
+  0.13,
+  0
+ ],
+ "inspection_ar": [
+  "افحص السطح عند العَمرة أو كلما ظهر النتوء: حفر أو تقشر أو صدأ أو أنف أقصر من غيره.",
+  "افحص الرافعة المقابلة معه دائماً: السطحان يتلفان معاً.",
+  "افتح مرشح الزيت وابحث عن شظايا تلتصق بالمغناطيس، فمعدن النتوء يصل إليه أولاً.",
+  "عند الشك قِس رفع الصمامات وقارنها ببعضها وبحدود دليل الصانع."
+ ],
+ "inspection_en": [
+  "Inspect the surface at overhaul or whenever the lobe can be seen: pits, flaking, rust or a nose shorter than the others.",
+  "Always inspect the lifter that faces it: the two surfaces fail together.",
+  "Open the oil filter and look for chips that stick to a magnet; metal from a lobe reaches it first.",
+  "When in doubt measure the lift of the valves and compare them with each other and with the limits in the manufacturer's manual."
+ ],
+ "pilot_notes_ar": [
+  "الطائرة التي تقف أسابيع يفقد نتوءها طبقة الزيت ويبدأ الصدأ: طيران منتظم حتى يسخن الزيت خير من تشغيل قصير على الأرض.",
+  "دورات أقل من المعتاد عند الإقلاع الكامل علامة ضعف بطيء، فقارنها كل مرة بما في دليل الطيران."
+ ],
+ "pilot_notes_en": [
+  "On an aircraft that stands for weeks the lobe loses its film of oil and rust begins: regular flying until the oil is warm is better than a short run on the ground.",
+  "Lower rpm than usual at full take-off power is a sign of slow weakening, so compare it each time with the flight manual."
+ ],
+ "related": [
+  "camshaft",
+  "hydraulic_lifter",
+  "camshaft_gear",
+  "pushrod",
+  "oil_filter"
+ ],
+ "lessons": [
+  "E065",
+  "E145",
+  "E087",
+  "E066"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-18, Figure 1-23; p. 1-20 – 1-21, Figures 1-28 – 1-30"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لكل صمام في المجسّم نتوء خاص به.",
+   "reason": "عدد نتوءات عمود هذا المحرك بند مفتوح في TODO-VERIFY: قد يشترك صمامان من أسطوانتين متقابلتين في نتوء واحد في بعض المحركات، ولا يذكر PP ذلك. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ يُحسم به."
+  },
+  {
+   "claim_ar": "النتوء قطعة واحدة مع العمود؛ المجسّم يرفعه عنه ليظهر شكله فقط.",
+   "reason": "وصف عام لعمود كامات المحركات المتقابلة، ولم يُفتح كتالوج هذا المحرك."
+  },
+  {
+   "claim_ar": "الصدأ من الوقوف، وقصر الأنف، وقياس حركة الذراع.",
+   "reason": "ممارسة معروفة ومذكورة في بطاقة عمود الكامات؛ نشرات صانع المحرك عن الحفظ وفحص الرافعات لم تُفتح من هذا الجهاز."
+  }
+ ]
+}

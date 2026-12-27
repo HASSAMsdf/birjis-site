@@ -1,0 +1,116 @@
+{
+ "id": "cht_probe",
+ "no": 282,
+ "section": 1,
+ "group": "V",
+ "ata": "77",
+ "name_ar": "مجس حرارة رأس الأسطوانة",
+ "name_en": "Cylinder head temperature probe",
+ "function_ar": "مزدوج حراري في رأس كل أسطوانة يولّد إشارة كهربائية صغيرة تزيد مع الحرارة، فتظهر على شاشة المحرك.",
+ "function_en": "A thermocouple in each cylinder head that makes a small electrical signal which grows with heat and is shown on the engine display.",
+ "description_ar": "مجس حرارة رأس الأسطوانة (Cylinder head temperature probe, ATA 77) يقيس حرارة المعدن لا حرارة الغاز. هو مزدوج حراري: سلكان من معدنين مختلفين يلتقيان عند الطرف، وحين يسخن هذا الالتقاء ينشأ بينهما جهد صغير جداً يكبر مع فرق الحرارة بينه وبين الطرف الآخر. لا يحتاج إلى تغذية كهربائية، لكن جهده الضئيل يجعله حساساً لكل وصلة رديئة. ولأن الأسلاك جزء من القياس لا يجوز قص الزائد منها أو وصلها بسلك عادي؛ يُلف الزائد ويُربط. في الطائرة ذات الشاشات المضيئة مجس في رأس كل أسطوانة، ويرسل إشارته إلى وحدة تجمع بيانات المحرك وتعرضها. وفائدته المقارنة: أسطوانة تسخن وحدها تخبرك أن هواءها قليل أو خليطها أفقر أو صمامها لا يغلق. مثال من الورشة: تظهر علامة X حمراء مكان قراءة أسطوانة واحدة. يبدل الفني مكان المجس مع جاره إن سمح الدليل: إن انتقلت العلامة فالمجس هو السبب، وإن بقيت فالسلك.",
+ "description_en": "The cylinder head temperature probe (ATA 77) measures the temperature of the metal, not of the gas. It is a thermocouple: two wires of different metals meet at the tip, and when this junction is heated a very small voltage appears between them, which grows with the temperature difference between it and the other end. It needs no electrical supply, but its tiny voltage makes it sensitive to every poor connection. Because the wires are part of the measurement, the excess must not be cut off or joined with ordinary wire; it is coiled and tied. In the aircraft with the lit displays there is a probe in the head of every cylinder, and it sends its signal to a unit that gathers the engine's data and shows them. Its use is comparison: a cylinder that heats alone tells you that it gets little air, or a leaner mixture, or that its valve does not close. A shop example: a red X appears in place of one cylinder's reading. If the manual allows it, the technician exchanges the probe with its neighbour: if the X moves, the probe is the cause; if it stays, it is the wiring.",
+ "location_ar": "مجس في رأس كل أسطوانة، وسلكه يصل إلى وحدة بيانات المحرك. المجسات الأربعة مرسومة تحت الرأس، جنب فتحتي السحب والعادم وقرب الشمعة السفلى.",
+ "location_en": "One probe in each cylinder head, with its lead going to the engine data unit. The four probes are drawn under the head, beside the intake and exhaust openings and near the lower plug.",
+ "mesh_nodes": [
+  "cht_probe"
+ ],
+ "camera": {
+  "pos": [
+   2.14,
+   1.07,
+   0.55
+  ],
+  "target": [
+   1.93,
+   1.29,
+   0.26
+  ]
+ },
+ "explode": [
+  0,
+  -0.13,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تثبيت المجس في مكانه: مجس مرتخٍ يقرأ أقل من الحقيقة.",
+  "افحص السلك: احتكاك أو احتراق قرب أنبوب عادم أو شد عند المجس.",
+  "نظّف الوصلات وشدها إذا كانت القراءة تقفز، فالمقاومة الزائدة تشوه الإشارة.",
+  "لا تقص السلك الزائد ولا تبدله بسلك عادي؛ لفه واربطه.",
+  "والمحرك بارد يجب أن تقرأ المجسات كلها قريباً من حرارة الجو."
+ ],
+ "inspection_en": [
+  "Check that the probe is firm in its place: a loose probe reads lower than the truth.",
+  "Inspect the lead: rubbing, burning near an exhaust pipe, or a pull at the probe.",
+  "Clean and tighten the connections if the reading jumps, because extra resistance spoils the signal.",
+  "Do not cut the excess lead or replace it with ordinary wire; coil it and tie it.",
+  "With the engine cold all the probes should read close to the outside air temperature."
+ ],
+ "pilot_notes_ar": [
+  "افتح صفحة الخليط في شاشة المحرك وقارن الأسطوانات: الشاذة عن جاراتها أهم من الرقم وحده.",
+  "علامة X حمراء مكان القراءة تعني مجساً أو سلكاً معطلاً، لا أسطوانة باردة: سجّلها وراقب بقية العدادات.",
+  "إذا ارتفعت الحرارة نحو الخط الأحمر فاتبع دليل الطيران: خليط أغنى وسرعة أكبر وقدرة أقل من الوسائل المعروفة للتبريد."
+ ],
+ "pilot_notes_en": [
+  "Open the lean page on the engine display and compare the cylinders: the one that differs from its neighbours matters more than the number alone.",
+  "A red X in place of the reading means a failed probe or lead, not a cold cylinder: record it and watch the other gauges.",
+  "If the temperature climbs toward the red line follow the flight manual: a richer mixture, more speed and less power are the known ways to cool."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_head",
+  "oil_temperature_probe",
+  "spark_plug"
+ ],
+ "lessons": [
+  "P031",
+  "E151",
+  "P135",
+  "E071",
+  "E106"
+ ],
+ "facts_used": [
+  "engine.cylinders"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cylinder Head Temperature, p. 7-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, item 77-04-S, p. 6-23 – 6-24"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-37 – 6-38, Figures 6-58 – 6-59"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-23 – 10-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-38, Figures 10-71 – 10-72"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المجس تحت الرأس، قرب الشمعة السفلى.",
+   "reason": "NAV3-IM ص 7-33 يقول إن في كل رأس مزدوجاً حرارياً ولا يحدد الموضع؛ PP ص 10-23 يذكر حفرة خاصة أعلى الرأس أو خلفه عموماً. نتيجة بحث من منتدى لبنّائي طائرات بمحركات من هذه العائلة تضعها أسفل الرأس قرب الشمعة، ولم تُفتح الصفحة. يُطابق مع كتالوج القطع أو صورة."
+  },
+  {
+   "claim_ar": "الطائرات ذات العدادات الدائرية لا مجس حرارة رأس فيها.",
+   "reason": "دليل IM (2004) لا يذكر هذا المؤشر؛ المجسات في المجسّم تخص طراز NAV III."
+  },
+  {
+   "claim_ar": "معدنا المجس في هذه الطائرة.",
+   "reason": "PP ص 6-37 يذكر الكونستنتان والحديد مثالاً عاماً؛ النوع هنا من وثائق الصانع، ولذلك لم نسمهما في الوصف."
+  },
+  {
+   "claim_ar": "إذا ارتفعت الحرارة: خليط أغنى وسرعة أكبر وقدرة أقل.",
+   "reason": "قاعدة عامة معروفة؛ خطوات هذه الطائرة من دليل الطيران وحده."
+  }
+ ]
+}
