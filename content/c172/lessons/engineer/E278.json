@@ -1,0 +1,337 @@
+{
+ "id": "E278",
+ "track": "engineer",
+ "section": 1,
+ "module": "E31",
+ "order": 278,
+ "title_ar": "الكابل المحوري",
+ "title_en": "The coaxial cable",
+ "ata": [
+  "23",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمّي طبقات الكابل المحوري من الداخل إلى الخارج، ويذكر عمل كل واحدة",
+  "أن يشرح لماذا لا يصلح سلك عادي بين الهوائي والجهاز",
+  "أن يفسّر كيف يُضعف الانثناء الحاد أو العصر إشارةً، والغلاف سليم من الخارج",
+  "أن يصف ما تفعله وصلة رطبة أو مرتخية",
+  "أن يمرّر كابل هوائي ويفحصه في 172S دون أن يتلفه"
+ ],
+ "objectives_en": [
+  "Name the layers of a coaxial cable from the inside out, and say what each one does",
+  "Explain why an ordinary wire is not good enough between the antenna and the unit",
+  "Explain how a sharp bend or a crush weakens a signal while the jacket looks healthy",
+  "Describe what a wet or loose connector does",
+  "Route and inspect an antenna cable in a 172S without damaging it"
+ ],
+ "summary_ar": "الهوائي سليم والجهاز سليم والصوت ضعيف. بينهما كابل من أربع طبقات، والمهم فيه هو المسافة بين طبقتين. تعرف لماذا يفسده انثناء حاد أو مشبك مشدود أو قطرة ماء، ولماذا لا يظهر شيء من ذلك على غلافه.",
+ "summary_en": "The antenna is healthy, the unit is healthy, and the voice is weak. Between them is a cable of four layers, and what matters in it is the distance between two of them. You learn why a sharp bend, a tight clamp or a drop of water spoils it, and why its jacket shows none of this.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "أنهى فني عملاً في مخروط الذيل، وأسند يده إلى كابل أسود ليقف. بعد يومين كتب الطيار: الجهاز الأول ضعيف. الهوائي سليم، والجهاز سليم، والكابل يبدو جديداً.\n\nالكابل المحوري (Coaxial cable) من القطع القليلة التي تتلف من الداخل ولا يظهر عليها شيء. في الدرس E277 رأيت الهوائي، وهنا نتبع الإشارة منه إلى الجهاز.",
+   "text_en": "A mechanic finished a job in the tailcone and leaned on a black cable to stand up. Two days later the pilot wrote: the first radio is weak. The antenna is healthy, the unit is healthy, and the cable looks new.\n\nThe coaxial cable is one of the few parts that fail on the inside with nothing to see on the outside. In lesson E277 you saw the antenna, and here we follow the signal from it to the unit."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يكفي سلك؟",
+   "heading_en": "Why is a wire not enough?",
+   "text": "تصل من الهوائي إشارة ضعيفة جداً، سريعة التناوب. لو وضعت لها سلكاً عادياً لحدث أمران. يصير السلك نفسه هوائياً، فتخرج منه الإشارة في الطريق. ويدخل إليه كل تشويش حوله: من المولد، ومن المحركات الكهربائية، ومن الأجهزة المجاورة.\n\nفالإشارة تحتاج إلى طريق مغلق على نفسه: لا يخرج منه شيء ولا يدخله شيء.",
+   "text_en": "A very weak signal comes from the antenna, and it alternates very fast. If you gave it an ordinary wire, two things would happen. The wire would become an antenna itself, and the signal would leave it on the way. And all the noise around would enter it: from the alternator, from electric motors, from the units nearby.\n\nSo the signal needs a road that is closed on itself: nothing leaves it and nothing enters it."
+  },
+  {
+   "type": "text",
+   "heading": "أربع طبقات على محور واحد",
+   "heading_en": "Four layers on one axis",
+   "text": "النواة (Center conductor): موصل في الوسط يحمل الإشارة. وهي في كابل الطائرة أسلاك رفيعة مجدولة، لا سلك واحد صلب.\n\nالعازل (Insulator): طبقة شبه صلبة حول النواة. عملها أن تفصل، وأن تحفظ المسافة أيضاً.\n\nالضفيرة (Braid): شبكة من أسلاك رفيعة تلف العازل من أول الكابل إلى آخره. هي الموصل الثاني، وهي التدريع (Shielding) في الوقت نفسه. التشويش القادم من الخارج ينتهي عندها، وما في الداخل يبقى في الداخل.\n\nالغلاف (Jacket): طبقة خارجية تمنع الماء. لا علاقة لها بالإشارة.\n\nوالإشارة لا تسير في النواة وحدها، بل في المجال الكهربائي بينها وبين الضفيرة، أي في العازل. لذلك فالطريق الحقيقي هو تلك المسافة.",
+   "text_en": "The core (center conductor): a conductor in the middle that carries the signal. In an aircraft cable it is made of thin twisted wires, not of one solid wire.\n\nThe insulator: a semirigid layer around the core. Its work is to separate, and also to hold the distance.\n\nThe braid: a net of thin wires that wraps the insulator from one end of the cable to the other. It is the second conductor, and it is the shielding at the same time. Noise from outside ends in it, and what is inside stays inside.\n\nThe jacket: an outer layer that keeps water out. It has nothing to do with the signal.\n\nThe signal does not travel in the core alone, but in the electric field between the core and the braid, which means in the insulator. So the real road is that distance."
+  },
+  {
+   "type": "text",
+   "heading": "المسافة هي السر",
+   "heading_en": "The distance is the secret",
+   "text": "لكل كابل محوري ممانعة (Impedance) ثابتة، يحددها قطر النواة وقطر الضفيرة وما بينهما. والهوائي والجهاز مصنوعان ليعملا مع هذه الممانعة. حين تتوافق الثلاثة تعبر الإشارة كلها تقريباً.\n\nفإن انثنى الكابل بحدة، أو عصره مشبك، تحركت النواة نحو الضفيرة وتغيرت الممانعة عند تلك النقطة وحدها. يصطدم بها جزء من الإشارة ويعود من حيث أتى، ويكمل الباقي ضعيفاً. وإن لامست النواة الضفيرة انقطع الطريق كله.\n\nوالعازل البلاستيكي لا يعود دائماً إلى شكله. لذلك قد يبقى الضعف بعد أن تفرد الكابل وترخي المشبك. والحرارة تليّن بعض الأنواع، فتتحرك النواة فيها من دون انثناء يُذكر.",
+   "text_en": "Every coaxial cable has a fixed impedance, set by the diameter of the core, the diameter of the braid and what lies between them. The antenna and the unit are made to work with this impedance. When the three match, almost all of the signal passes.\n\nIf the cable is bent sharply, or crushed by a clamp, the core moves towards the braid and the impedance changes at that one point. Part of the signal hits it and goes back where it came from, and the rest goes on, weaker. If the core touches the braid, the whole road is cut.\n\nThe plastic insulator does not always return to its shape. So the weakness may stay after you have straightened the cable and loosened the clamp. Heat softens some kinds, and then the core moves in them with hardly any bend."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "coax_inside",
+   "caption": "كابل هوائي مفكوك ثم مقطوع على طوله. المقاسات والارتداد مبالغ فيها، والصورة المستديرة مقطع عند الخط المتقطع.",
+   "caption_en": "An antenna cable taken apart, then cut along its length. The sizes and the return are exaggerated, and the round picture is a slice at the dashed line.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.25,
+     "text": "نزيح الطبقات واحدة بعد واحدة: الغلاف، ثم الضفيرة، ثم العازل، وفي الوسط النواة من أسلاك رفيعة.",
+     "text_en": "We move the layers back one after another: the jacket, then the braid, then the insulator, and in the middle the core of thin wires."
+    },
+    {
+     "at": 0.29,
+     "show": 0.39,
+     "text": "الكابل الآن مقطوع على طوله. الإشارة تسير في العازل، والأسهم في المقطع هي المجال بين النواة والضفيرة.",
+     "text_en": "The cable is now cut along its length. The signal travels in the insulator, and the arrows in the slice are the field between the core and the braid."
+    },
+    {
+     "at": 0.41,
+     "show": 0.48,
+     "text": "يأتي تشويش من الخارج فينتهي في الضفيرة ويسري فيها. لا يصل منه شيء إلى النواة.",
+     "text_en": "Noise comes from outside, ends in the braid and runs along it. None of it reaches the core."
+    },
+    {
+     "at": 0.53,
+     "show": 0.68,
+     "text": "انثناء حاد: اقتربت النواة من الضفيرة. يرتد جزء من الإشارة ويكمل الباقي أضعف، والغلاف سليم.",
+     "text_en": "A sharp bend: the core has come close to the braid. Part of the signal turns back and the rest goes on weaker, and the jacket looks fine."
+    },
+    {
+     "at": 0.77,
+     "show": 0.95,
+     "text": "طرف الكابل في وصلته: إبرة للنواة وجسم معدني للضفيرة. دخل الماء بينهما، فضاعت الإشارة في آخر خطوة من طريقها.",
+     "text_en": "The end of the cable in its connector: a pin for the core and a metal body for the braid. Water got in between them, and the signal is lost in the last step of its road."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الوصلة: حيث تنتهي الطبقات",
+   "heading_en": "The connector: where the layers end",
+   "text": "أكثر الضرر يقع عند الوصلتين أو قربهما. هناك تُفتح الطبقات، ولا يعود الغلاف يحمي أحداً. الوصلة المحورية (Coaxial connector) تكمل ما بدأه الكابل: إبرة في الوسط للنواة، وجسم معدني حولها للضفيرة.\n\nوصلة مرتخية: الضفيرة لا تلامس جسم الوصلة جيداً، فينفتح الدرع عند تلك النقطة، ويضعف الصوت أو يتقطع مع الاهتزاز.\n\nوصلة رطبة: يملأ الماء الفراغ بين الإبرة والجسم. والماء ليس عازلاً جيداً، فتضيع فيه الإشارة. وحين يجف يترك تآكلاً يبقى. لذلك تُترك قبل الوصلة حلقة التقطير (Drip loop): ينزل الكابل ثم يصعد إلى الوصلة، فيقطر الماء من أسفل الحلقة ولا يصل إليها.",
+   "text_en": "Most of the damage happens at the connectors or near them. There the layers are opened, and the jacket no longer protects anything. A coaxial connector completes what the cable began: a pin in the middle for the core, and a metal body around it for the braid.\n\nA loose connector: the braid does not touch the body of the connector well, so the shield is open at that point, and the voice is weak or cuts out with vibration.\n\nA wet connector: water fills the gap between the pin and the body. Water is not a good insulator, so the signal is lost in it. When it dries it leaves corrosion, and that stays. That is why a drip loop is left before the connector: the cable goes down and then up to the connector, so water drips from the bottom of the loop and does not reach it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الكابل من هوائي السقف إلى مخروط الذيل، ووصلته",
+   "label_en": "Show on the airplane: the cable from the roof antenna to the tailcone, and its connector",
+   "parts": [
+    "coax_cable",
+    "coax_connector",
+    "com_antenna",
+    "avionics_rack"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "على 172S",
+   "heading_en": "On the 172S",
+   "text": "في نسخة اللوحة الرقمية توجد وحدتا الاتصال والملاحة في مخروط الذيل (راجع الدرس E096)، والهوائيان على سقف المقصورة. فيمر كابل كل هوائي فوق بطانة السقف إلى الخلف، ثم ينزل إلى مخروط الذيل. طريقه طويل، وفيه منعطف حيث يترك السقف، ويعمل قربه كثيرون: من يبدّل البطانة، ومن يفحص كابلات التحكم، ومن يصل إلى جهاز ELT.\n\nوفي طراز العدادات الدائرية الأجهزة في لوحة العدادات، فتذهب الكابلات إلى الأمام.\n\nوللمرسل المجيب كابل محوري أيضاً، ينزل إلى نصله تحت المقصورة.",
+   "text_en": "In the glass-panel version, the two com and nav units are in the tailcone (see lesson E096), and the two antennas are on the cabin roof. So the cable of each antenna passes above the headliner towards the back, and then goes down into the tailcone. Its road is long, it has a turn where it leaves the roof, and many people work around it: the one who changes the headliner, the one who inspects the control cables, the one who reaches the ELT.\n\nIn the round-gauge model the units are in the instrument panel, so the cables go forward.\n\nThe transponder has a coaxial cable too, which goes down to its blade under the cabin."
+  },
+  {
+   "type": "steps",
+   "title": "مرّر الكابل، ثم افحصه",
+   "title_en": "Route the cable, then inspect it",
+   "items": [
+    "ثبّته على طوله بمشابك تمسكه ولا تعصره، ولا تربطه مع حزم الأسلاك الأخرى.",
+    "اجعل كل انحناء واسعاً. وأصغر انحناء مسموح تعطيه تعليمات صانع الجهاز ودليل الصيانة، ويُقاس بمضاعفات قطر الكابل.",
+    "لا تقصر كابلاً ولا تطله. بعض كابلات الهوائيات لها طول محدد، ومنها كابلات المرسل المجيب وDME.",
+    "تتبع الكابل بيدك: ابحث عن موضع مفلطح تحت مشبك، أو زاوية حادة، وخصوصاً قرب الوصلتين.",
+    "افصل الوصلة وانظر إلى الإبرة: في مكانها ومستقيمة، بلا ماء ولا أثر أخضر أو أبيض. وضع علامة على كل كابل قبل أن تفصل اثنين متشابهين.",
+    "إن بدا كل شيء سليماً وبقي الضعف، فالحكم للقياس: جهاز يرسل نبضة في الكابل ويقيس متى يعود جزء منها، فيدلّك على مكان العيب."
+   ],
+   "items_en": [
+    "Secure it along its length with clamps that hold it without crushing it, and do not tie it to other wire bundles.",
+    "Make every bend wide. The tightest bend allowed comes from the equipment maker's instructions and the maintenance manual, and it is given in multiples of the cable's diameter.",
+    "Do not shorten a cable or make it longer. Some antenna cables have a set length, among them those of the transponder and the DME.",
+    "Follow the cable with your hand: look for a flat place under a clamp, or a sharp corner, above all near the connectors.",
+    "Open the connector and look at the pin: in its place and straight, with no water and no green or white trace. Mark each cable before you open two that look alike.",
+    "If everything looks healthy and the weakness stays, a measurement decides: an instrument sends a pulse down the cable and measures when part of it comes back, and this shows you where the defect is."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ليس مقبضاً",
+   "title_en": "Not a handle",
+   "text": "لا تتكئ على الكابل المحوري، ولا تدس عليه، ولا تعلق عليه مصباحاً، ولا تُسقط عليه أداة، ولا تسحبه إلا في خط مستقيم. وإن حدث شيء من ذلك فاكتبه، حتى لو بدا الكابل سليماً: الذي بعدك لن يراه.",
+   "text_en": "Do not lean on a coaxial cable, do not step on it, do not hang a lamp on it, do not drop a tool on it, and do not pull it except in a straight line. If any of this happens, write it down, even if the cable looks healthy: the person after you will not see it."
+  },
+  {
+   "type": "check",
+   "q_ar": "ضعف جهاز الاتصال الأول بعد تغيير البطانة. وجدت مشبكاً يعصر الكابل فأرخيته، فعاد الكابل مستديراً من الخارج، وبقي الصوت ضعيفاً. لماذا؟ وماذا تفعل؟",
+   "q_en": "The first com radio became weak after the headliner was changed. You found a clamp that crushes the cable and loosened it. The cable is round again from outside, and the voice is still weak. Why? What do you do?",
+   "a_ar": "ما رجع إلى شكله هو الغلاف. أما العازل فبقي مضغوطاً، فبقيت النواة قريبة من الضفيرة، وما زال جزء من الإشارة يرتد هناك. أثبت العيب بالقياس، ثم استبدل الكابل بمثله، وجرّب الجهاز إرسالاً واستقبالاً قبل التسليم.",
+   "a_en": "What went back to its shape is the jacket. The insulator stayed pressed, so the core is still close to the braid, and part of the signal still turns back there. Prove the defect by measurement, then replace the cable with one of the same kind, and test the radio, transmitting and receiving, before you hand the airplane over."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الغلاف سليم، إذن الكابل سليم.» أسوأ ضرر في هذا الكابل لا يُرى من الخارج.\n\n«أي سلك مدرّع يقوم مقامه.» الدرع وحده لا يكفي، فالمسافة الثابتة هي التي تعطي الممانعة.\n\n«ألف الطول الزائد لفة صغيرة وأربطها.» اللفة الضيقة انثناء حاد في كل نقطة منها.\n\n«الجهاز ضعيف، فأبدأ به.» ابدأ بالهوائي والوصلتين والكابل. فكثير من أعطال الإلكترونيات سببه وصلة مرتخية أو كابلان تبادلا مكانيهما.",
+   "text_en": "“The jacket is healthy, so the cable is healthy.” The worst damage in this cable cannot be seen from outside.\n\n“Any shielded wire can take its place.” The shield alone is not enough, because the fixed distance is what gives the impedance.\n\n“I coil the spare length into a small loop and tie it.” A tight loop is a sharp bend at every point of it.\n\n“The unit is weak, so I start with it.” Start with the antenna, the two connectors and the cable. Many avionics troubles come from a loose connector or from two cables that changed places."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "نواة، وعازل، وضفيرة، وغلاف. الإشارة تعيش بين النواة والضفيرة، والضفيرة تمنع التشويش، والمسافة بينهما هي التي تُحفظ. الانثناء الحاد والعصر يغيّرانها، والماء يملؤها، والغلاف لا يقول شيئاً. عامله برفق، وثق بالقياس لا بالمنظر.",
+   "text_en": "Core, insulator, braid, jacket. The signal lives between the core and the braid, the braid keeps noise out, and the distance between them is what must be protected. A sharp bend and a crush change it, water fills it, and the jacket says nothing. Handle it gently, and trust the measurement, not the looks."
+  }
+ ],
+ "key_terms": [
+  "coaxial_cable",
+  "center_conductor",
+  "coax_insulator",
+  "cable_braid",
+  "cable_jacket",
+  "shielding",
+  "coil_impedance",
+  "coaxial_connector",
+  "drip_loop",
+  "antenna"
+ ],
+ "facts_used": [],
+ "parts": [
+  "coax_cable",
+  "coax_connector",
+  "com_antenna",
+  "avionics_rack"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أين تسير الإشارة في الكابل المحوري؟",
+   "q_en": "Where does the signal travel in a coaxial cable?",
+   "choices_ar": [
+    "في الغلاف",
+    "على سطح الكابل الخارجي",
+    "في الهواء حول الكابل",
+    "في المجال بين النواة والضفيرة"
+   ],
+   "choices_en": [
+    "In the jacket",
+    "On the outer surface of the cable",
+    "In the air around the cable",
+    "In the field between the core and the braid"
+   ],
+   "answer": 3,
+   "explain_ar": "النواة والضفيرة موصلان، والإشارة في المجال بينهما، أي في العازل. لذلك تهم المسافة بينهما.",
+   "explain_en": "The core and the braid are two conductors, and the signal is in the field between them, which is in the insulator. That is why the distance between them matters."
+  },
+  {
+   "q_ar": "ما عمل الضفيرة؟",
+   "q_en": "What does the braid do?",
+   "choices_ar": [
+    "تمنع الماء",
+    "تحجز التشويش في الخارج والإشارة في الداخل",
+    "تقوي الكابل ليُحمل منه",
+    "تبرّد النواة"
+   ],
+   "choices_en": [
+    "It keeps water out",
+    "It keeps noise outside and the signal inside",
+    "It makes the cable strong enough to be carried by",
+    "It cools the core"
+   ],
+   "answer": 1,
+   "explain_ar": "الضفيرة تدريع وموصل ثان معاً. أما الماء فيمنعه الغلاف.",
+   "explain_en": "The braid is a shield and a second conductor at once. The jacket is what keeps water out."
+  },
+  {
+   "q_ar": "كابل محوري انثنى بحدة ثم فُرد، وغلافه سليم. ماذا تتوقع؟",
+   "q_en": "A coaxial cable was bent sharply and then straightened, and its jacket is healthy. What do you expect?",
+   "choices_ar": [
+    "قد يبقى الضرر في الداخل، فيُفحص بالقياس",
+    "هو سليم ما دام الغلاف سليماً",
+    "ستصير الإشارة أقوى",
+    "سيفصل قاطع الدائرة"
+   ],
+   "choices_en": [
+    "The damage may remain inside, so it is checked by measurement",
+    "It is healthy as long as the jacket is healthy",
+    "The signal will become stronger",
+    "The circuit breaker will open"
+   ],
+   "answer": 0,
+   "explain_ar": "قد يبقى العازل مضغوطاً والنواة قريبة من الضفيرة، فيرتد جزء من الإشارة عند تلك النقطة.",
+   "explain_en": "The insulator may stay pressed and the core close to the braid, so part of the signal turns back at that point."
+  },
+  {
+   "q_ar": "أين يقع أكثر الضرر في هذه الكابلات؟",
+   "q_en": "Where does most of the damage in these cables happen?",
+   "choices_ar": [
+    "في منتصف الطول",
+    "تحت الأرضية",
+    "عند الوصلتين أو قربهما",
+    "داخل الهوائي"
+   ],
+   "choices_en": [
+    "In the middle of the length",
+    "Under the floor",
+    "At the connectors or near them",
+    "Inside the antenna"
+   ],
+   "answer": 2,
+   "explain_ar": "هناك تُفتح الطبقات، وهناك يُثنى الكابل ويدخل الماء وترتخي الوصلة.",
+   "explain_en": "The layers are opened there, and there the cable gets bent, water gets in and the connector comes loose."
+  },
+  {
+   "q_ar": "كابل هوائي أطول مما تحتاج. ماذا تفعل؟",
+   "q_en": "An antenna cable is longer than you need. What do you do?",
+   "choices_ar": [
+    "تقصه إلى الطول المناسب",
+    "تلفه لفة ضيقة وتربطه",
+    "تمرره بانحناءات واسعة كما في تعليمات التركيب، ولا تقصه",
+    "تربطه مع أقرب حزمة أسلاك"
+   ],
+   "choices_en": [
+    "Cut it to a suitable length",
+    "Wind it into a tight loop and tie it",
+    "Route it in wide bends as the installation instructions show, and do not cut it",
+    "Tie it to the nearest wire bundle"
+   ],
+   "answer": 2,
+   "explain_ar": "بعض كابلات الهوائيات لها طول محدد في التركيب. واللفة الضيقة انثناء حاد، والربط مع حزمة أخرى يقربه من التشويش.",
+   "explain_en": "Some antenna cables have a set length in the installation. A tight loop is a sharp bend, and tying it to another bundle brings it close to noise."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-39 to 11-41, Figure 11-94 (transmission lines)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-74 to 11-76, Figure 11-164 (installation and connector)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-95, Figure 9-163 (damage and precautions); pp. 9-79 and 9-80, Figure 9-134 (bends, heat, drip loop)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-120 and 11-121, p. 11-52 (coaxial cable); Chapter 12, par. 12-9, pp. 12-3 and 12-4 (length of antenna cables, test with a reflectometer); par. 12-22, p. 12-8 (center pins)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67 (places of the antennas, transponder antenna cable)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, p. 6-18 (the radio in the panel and its antenna cable in the round-gauge model)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تغيّر المسافة بين النواة والضفيرة يغيّر ممانعة الكابل في تلك النقطة، فيرتد جزء من الإشارة.",
+   "reason": "The handbooks say that the cable is damaged inside by a crush or a sharp bend (AF p. 9-95), that the impedance of line and antenna should be equal (AF p. 11-40), and that a cable is tested with a reflectometer (AC 43.13-1B p. 12-4). That a changed spacing is the cause of the reflection is standard line theory; no page in our library writes it in one sentence."
+  },
+  {
+   "claim_ar": "الماء في الوصلة المحورية يضعف الإشارة ثم يترك تآكلاً.",
+   "reason": "AC 43.13-1B ch. 12 asks for a coax connector without corrosion and AF ch. 9 for connectors that drain; the loss in the water itself is general physics, not printed on those pages."
+  },
+  {
+   "claim_ar": "طريق الكابل من السقف فوق البطانة إلى مخروط الذيل في نسخة اللوحة الرقمية.",
+   "reason": "Taken from our part card coax_cable and from the places of the antennas and of the units (NAV3-IM p. 7-67); the exact routing is in the maintenance manual, which we do not have. For the round-gauge model the equipment list gives the arm of the radio, which is that of the instrument panel (IM p. 6-18), and no drawing of the cable."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

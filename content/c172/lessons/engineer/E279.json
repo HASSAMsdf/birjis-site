@@ -1,0 +1,360 @@
+{
+ "id": "E279",
+ "track": "engineer",
+ "section": 1,
+ "module": "E31",
+ "order": 279,
+ "title_ar": "كيف تحرك مؤازرة الطيار الآلي سطح التحكم",
+ "title_en": "How an autopilot servo moves a control",
+ "ata": [
+  "22",
+  "27"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يتتبع الحركة من أمر الحاسوب إلى الجنيح: محرك، تروس، بكرة، كابل ربط، كابل تحكم",
+  "أن يشرح كيف تتوقف المؤازرة عند الزاوية المطلوبة بإشارة المتابعة",
+  "أن يبيّن لماذا تستطيع يد الطيار أن تغلب المؤازرة، ولماذا لا يفعل ذلك في الجو",
+  "أن يذكر ما الذي يتغير حين يُفصل الطيار الآلي",
+  "أن يحدد من وثائق الطائرة هل فيها طيار آلي، وبكم محور"
+ ],
+ "objectives_en": [
+  "Follow the movement from the computer's order to the aileron: motor, gears, capstan, bridle cable, control cable",
+  "Explain how the servo stops at the ordered angle by means of the follow-up signal",
+  "Show why the pilot's hand can overpower the servo, and why he does not do that in the air",
+  "State what changes when the autopilot is disconnected",
+  "Find in the airplane's documents whether it has an autopilot, and with how many axes"
+ ],
+ "summary_ar": "عجلة التحكم تدور وحدها ولا أحد يمسكها. تعرف كيف يسحب محرك صغير داخل الجناح كابل الجنيح نفسه الذي تسحبه يدك، ولماذا يقف في مكانه الصحيح، وكيف تغلبه يدك، وكيف يصير كأنه غير موجود حين تفصله.",
+ "summary_en": "The control wheel turns by itself and nobody holds it. You learn how a small motor inside the wing pulls the same aileron cable that your hand pulls, why it stops at the right place, how your hand wins over it, and how it becomes as if it were not there when you disconnect it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "الطيار الآلي مشغّل، والعجلة تدور قليلاً ثم تعود. من يديرها؟ ليس خلف لوحة العدادات محرك لها. محركها في الجناح: يسحب الكابل، والكابل يدير العجلة.\n\nوهنا سؤال مهم: إن كان المحرك ممسكاً بالكابل، فكيف تتحرك العجلة بحرية حين يُفصل؟ وماذا لو علق؟ عرفت حلقة الكابل في الدرس E047، وأنماط الطيار الآلي في الدرس P034. وهذا الدرس عن القطعة التي بينهما: المؤازرة (Servo)، وتسميها بطاقة القطعة عندنا «محرك الالتفاف للطيار الآلي».",
+   "text_en": "The autopilot is on, and the wheel turns a little and comes back. Who turns it? There is no motor for it behind the instrument panel. Its motor is in the wing: it pulls the cable, and the cable turns the wheel.\n\nAnd here is an important question: if the motor holds the cable, how can the wheel move freely when the autopilot is off? And what if it jams? You know the cable loop from lesson E047, and the modes of the autopilot from lesson P034. This lesson is about the piece between them: the servo, which our part card calls the “autopilot roll servo”."
+  },
+  {
+   "type": "text",
+   "heading": "من إشارة إلى قوة",
+   "heading_en": "From a signal to a force",
+   "text": "الحاسوب يقارن ما تفعله الطائرة بما طُلب منها، ثم يرسل إشارة كهربائية. والمؤازرة تحول هذه الإشارة إلى قوة.\n\nفي داخلها محرك صغير يدور في الاتجاهين. سرعته كبيرة وعزمه قليل، فتبطئه التروس وتزيد عزمه (راجع نسبة التروس في الدرس E112). وفي نوع آخر يدور المحرك في اتجاه واحد دائماً، وبينه وبين المخرج قابضان كهرومغناطيسيان: يعمل أحدهما فتدور البكرة يميناً، ويعمل الآخر فتدور يساراً.",
+   "text_en": "The computer compares what the airplane is doing with what was asked of it, and then sends an electrical signal. The servo turns this signal into a force.\n\nInside it is a small motor that turns in both directions. It is fast and its torque is small, so gears slow it down and raise its torque (see gear ratio in lesson E112). In another kind, the motor always turns in one direction, and between it and the output there are two electromagnetic clutches: one of them works and the drum turns right, the other works and the drum turns left."
+  },
+  {
+   "type": "text",
+   "heading": "بكرة، وكابل قصير",
+   "heading_en": "A drum and a short cable",
+   "text": "على مخرج التروس بكرة سحب صغيرة (Capstan). يلتف عليها كابل قصير اسمه كابل الربط (Bridle cable)، ويمسك طرفاه بمشبكين على كابل الجنيح.\n\nتدور البكرة، فيشد أحد طرفي كابل الربط ويلين الآخر. فيسير كابل الجنيح معه، ويدور الذراع الزاوي، ويتحرك الجنيح. وتدور العجلة أيضاً، لأنها على الحلقة نفسها.\n\nلاحظ ما لم يحدث: كابل التحكم لم يُقطع، ولم يمر في داخل المحرك. المؤازرة تتعلق به من جانبه. فيدك تصل إلى الجنيح من الطريق نفسه دائماً.",
+   "text_en": "On the output of the gears there is a small drum, the capstan. A short cable called the bridle cable is wound on it, and its two ends are held by two clamps on the aileron cable.\n\nThe drum turns, so one end of the bridle cable pulls and the other gives way. The aileron cable goes with it, the bellcrank turns, and the aileron moves. The wheel turns too, because it is on the same loop.\n\nNote what did not happen: the control cable was not cut, and it does not run through the motor. The servo holds on to it from the side. So your hand always reaches the aileron by the same road."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تعرف متى تقف؟",
+   "heading_en": "How does it know when to stop?",
+   "text": "لو بقي المحرك يسحب لوصل الجنيح إلى نهايته. لذلك تعود من المؤازرة أو من السطح إشارة تقول أين وصل. هذه هي إشارة المتابعة (Follow-up signal).\n\nكلما تحرك الجنيح كبرت هذه الإشارة. وحين تساوي الأمر يقف المحرك. ثم تميل الطائرة نحو ما طُلب، فيصغر الأمر، فيدور المحرك في الاتجاه الآخر ويعيد الجنيح إلى الوسط قبل أن تتجاوز الطائرة الميلان المطلوب.",
+   "text_en": "If the motor kept pulling, the aileron would go to its stop. So a signal comes back from the servo or from the surface and says how far it has gone. This is the follow-up signal.\n\nThe more the aileron moves, the bigger this signal grows. When it equals the order, the motor stops. Then the airplane rolls towards what was asked, the order becomes smaller, and the motor turns the other way and brings the aileron back to the middle before the airplane goes past the ordered bank."
+  },
+  {
+   "type": "text",
+   "heading": "يدك أقوى منها",
+   "heading_en": "Your hand is stronger",
+   "text": "في كثير من المؤازرات يقع بين التروس والبكرة قابض (Clutch). حين يعمل الطيار الآلي يمسك القابض، فتدور البكرة مع التروس. لكن قوته محدودة عمداً. فإن شددت العجلة بأكثر منها انزلق، ودارت البكرة مع يدك والتروس واقفة. هذا هو التغلب على الطيار الآلي (Overpower)، وهو الضمان إن علق المحرك.\n\nوحين تفصل الطيار الآلي يترك القابض البكرة. تدور البكرة الآن مع الكابل بلا مقاومة تُذكر، كأن المحرك غير موجود. وهذا شرط في كل مؤازرة: ألا تعيق السطح وهي مفصولة.",
+   "text_en": "In many servos there is a clutch between the gears and the drum. When the autopilot is on, the clutch holds, and the drum turns with the gears. But its force is limited on purpose. If you pull the wheel with more than that, it slips, and the drum turns with your hand while the gears stand still. This is to overpower the autopilot, and it is the safeguard if the motor jams.\n\nWhen you disconnect the autopilot, the clutch lets go of the drum. The drum now turns with the cable with hardly any resistance, as if the motor were not there. This is a condition for every servo: it must not hinder the surface when it is disconnected."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "servo_and_hand",
+   "caption": "مؤازرة طيار آلي تحت كابل الجنيح، وفي الأعلى الجنيح من الجنب. نموذج للفكرة، وليس صورة قطعة هذه الطائرة.",
+   "caption_en": "An autopilot servo under the aileron cable, and above it the aileron from the side. A model of the idea, not a picture of this airplane's part.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "محرك تحت اللوح، وترس عليه بكرة السحب. كابل الربط الأزرق يلتف عليها، ويمسك كابل الجنيح بمشبكين.",
+     "text_en": "A motor under the plate, and a gear with the capstan on it. The blue bridle cable is wound on it and holds the aileron cable with two clamps."
+    },
+    {
+     "at": 0.17,
+     "show": 0.25,
+     "text": "وصل أمر. يدور المحرك، فتدور البكرة، فيسير الكابل يميناً ويرتفع الجنيح نحو الخط الأزرق.",
+     "text_en": "An order has come. The motor turns, the drum turns, the cable goes right and the aileron rises towards the blue line."
+    },
+    {
+     "at": 0.31,
+     "show": 0.35,
+     "text": "بلغ الجنيح الزاوية المطلوبة. ساوت إشارة المتابعة الأمر، فوقف المحرك.",
+     "text_en": "The aileron has reached the ordered angle. The follow-up signal equals the order, and the motor stops."
+    },
+    {
+     "at": 0.38,
+     "show": 0.46,
+     "text": "مالت الطائرة كما طُلب، فعاد الأمر إلى الوسط. يدور المحرك في الاتجاه الآخر ويعيد الجنيح.",
+     "text_en": "The airplane has banked as asked, and the order goes back to the middle. The motor turns the other way and brings the aileron back."
+    },
+    {
+     "at": 0.55,
+     "show": 0.69,
+     "text": "يد الطيار تشد أقوى. ينزلق القابض: البكرة تدور مع اليد، والتروس تحتها واقفة.",
+     "text_en": "The pilot's hand pulls harder. The clutch slips: the drum turns with the hand, and the gears below it stand still."
+    },
+    {
+     "at": 0.81,
+     "show": 0.93,
+     "text": "ضغط زر الفصل. ترك القابض البكرة، فيتحرك الكابل ذهاباً وإياباً بلا مقاومة، والمحرك ساكن.",
+     "text_en": "The disconnect button is pressed. The clutch has let the drum go, so the cable moves to and fro without resistance, and the motor is still."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: محرك الالتفاف على كابل الجنيح، ومحرك الانحدار على كابل دفة الارتفاع",
+   "label_en": "Show on the airplane: the roll servo on the aileron cable, and the pitch servo on the elevator cable",
+   "parts": [
+    "roll_servo",
+    "aileron_cable",
+    "pitch_servo",
+    "elevator_cable"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "هل هي في طائرتك؟",
+   "heading_en": "Is it in your airplane?",
+   "text": "ليس في كل 172S طيار آلي. افتح قائمة معدات طائرتك، فالجواب فيها.\n\nفي دليل العدادات الدائرية هو تجهيز اختياري من نوعين. الأول بمحور واحد: فيه مؤازرة واحدة للجنيحين، فيضبط الميلان ولا يمسك الارتفاع. والثاني بمحورين: فيه مؤازرة ثانية لدفة الارتفاع في مخروط الذيل، وقد يُضاف إليه محرك ثالث للسان الموازنة يخفف الحمل عنها.\n\nوفي دليل اللوحة الرقمية الذي رجعنا إليه يرد النوع ذو المحورين تجهيزاً أساسياً، ومعه محرك الموازنة. وفي الطائرات الأحدث طيار آلي آخر متصل بالشاشتين. الفكرة واحدة، لكن الخطوات والحدود من ملحق طائرتك أنت.",
+   "text_en": "Not every 172S has an autopilot. Open the equipment list of your airplane: the answer is there.\n\nIn the round-gauge manual it is optional equipment, of two kinds. The first is single-axis: it has one servo, for the ailerons, so it controls the bank and does not hold altitude. The second is two-axis: it has a second servo, for the elevator, in the tailcone, and a third motor may be added for the trim tab to take the load off it.\n\nIn the glass-panel manual that we used, the two-axis kind is listed as standard equipment, with the trim motor. Newer airplanes have another autopilot, connected to the two displays. The idea is the same, but the steps and the limits come from the supplement of your own airplane."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: زر الفصل، ومفاتيح الطيار الآلي، وقواطع ناقل الإلكترونيات 2",
+   "label_en": "Show in the cockpit: the disconnect button, the autopilot keys and the breakers of avionics bus 2",
+   "panel": "nxi",
+   "hotspots": [
+    "ap_trim_disconnect",
+    "afcs_keys",
+    "cb_avn_bus2"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "افحصها على الأرض",
+   "title_en": "Check it on the ground",
+   "items": [
+    "والطيار الآلي مفصول: حرّك العجلة إلى نهايتيها. لا خشونة، ولا مشبك يصل إلى بكرة أو ضلع.",
+    "شغّله، ثم حرّك العجلة برفق عكسه في كل محور يعمل فيه. يجب أن تغلبه يدك.",
+    "اضغط زر الفصل. تتحرر العجلة، ويُسمع صوت الفصل.",
+    "في الجناح ومخروط الذيل: كابل الربط بلا أسلاك مقطوعة، والمشبكان لا ينزلقان، والحامل مؤمّن، والموصل جاف.",
+    "شد كابل الربط وقوة انزلاق القابض يُقاسان كما في دليل الصيانة، وقيمتاهما منه وحده."
+   ],
+   "items_en": [
+    "With the autopilot off: move the wheel to both stops. No roughness, and no clamp reaches a pulley or a rib.",
+    "Engage it, then move the wheel gently against it in each axis that it works in. Your hand must win.",
+    "Press the disconnect button. The wheel is free, and the disconnect sound is heard.",
+    "In the wing and in the tailcone: the bridle cable has no broken wires, the clamps do not slip, the bracket is secure, and the connector is dry.",
+    "The tension of the bridle cable and the slipping force of the clutch are measured as the maintenance manual says, and their values come from it alone."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "في الجو: افصل، ولا تصارع",
+   "title_en": "In the air: disconnect, do not wrestle",
+   "text": "اختبار التغلب على الأرض فقط. أما في الجو فالملحق يمنع أن تدفع العجلة ضد الطيار الآلي، لأنه يحرك الموازنة عكس يدك. وحين تفصله تجد على العجلة قوة كبيرة، فيقفز الأنف. افصل أولاً ثم حرّك.\n\nوإن تحركت العجلة حركة لم تطلبها من الطيار الآلي، فأمسكها بثبات، واضغط زر الفصل وأبقه مضغوطاً، ووازن باليد، ثم افتح قاطع الطيار الآلي.",
+   "text_en": "The overpower test is for the ground only. In the air, the supplement forbids you to push the wheel against the autopilot, because it moves the trim against your hand. When you disconnect, you find a large force on the wheel, and the nose jumps. Disconnect first, then move.\n\nIf the wheel makes a movement that you did not ask of the autopilot, hold it firmly, press the disconnect button and keep it pressed, trim by hand, and then open the autopilot breaker."
+  },
+  {
+   "type": "check",
+   "q_ar": "الطائرة تتأرجح ببطء يميناً ويساراً والطيار الآلي مشغّل، وتطير مستقيمة حين تفصله. المحرك يعمل والحاسوب بلا عطل مسجّل. أين تنظر أولاً؟",
+   "q_en": "The airplane rocks slowly right and left with the autopilot on, and flies straight when you disconnect it. The motor works and the computer has no recorded fault. Where do you look first?",
+   "a_ar": "في كابل الربط ومشبكيه. إن كان الكابل مرتخياً دارت البكرة قليلاً قبل أن يتحرك كابل الجنيح. فيتأخر كل أمر، وتتجاوز الطائرة ما طُلب، ثم يعيدها أمر متأخر آخر. والفصل يُخفي العيب لأن البكرة تصير حرة.",
+   "a_en": "At the bridle cable and its clamps. If the cable is loose, the drum turns a little before the aileron cable moves. So every order is late, the airplane goes past what was asked, and another late order brings it back. Disconnecting hides the defect, because the drum becomes free."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المؤازرة تحرك الجنيح مباشرة.» هي تسحب الكابل، والكابل يحرك الجنيح والعجلة معاً.\n\n«مفصول، إذن لا يهمني.» كابل الربط يبقى مشبوكاً على كابل التحكم. فإن انقطع أو علق مشبكه أعاق العجلة والطيار الآلي مفصول.\n\n«غلبته بيدي، فهو ضعيف.» هذا هو المطلوب. الخطر في مؤازرة لا تغلبها.\n\n«عملت على كابل الجنيح فقط.» المشبكان عليه. فبعد أي عمل هناك يُختبر الطيار الآلي أيضاً.",
+   "text_en": "“The servo moves the aileron directly.” It pulls the cable, and the cable moves the aileron and the wheel together.\n\n“It is disconnected, so I do not care about it.” The bridle cable stays clamped to the control cable. If it breaks or its clamp catches, it hinders the wheel with the autopilot off.\n\n“I overpowered it by hand, so it is weak.” That is what is wanted. The danger is a servo that you cannot overpower.\n\n“I only worked on the aileron cable.” The clamps are on it. So after any work there, the autopilot is tested too."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "إشارة، ثم محرك، ثم تروس، ثم قابض، ثم بكرة، ثم كابل ربط يسحب كابل التحكم. إشارة المتابعة توقفها في مكانها. والقابض ينزلق أمام يد أقوى، ويترك البكرة حين تفصل. وليس في كل 172S طيار آلي، فابدأ بقائمة معدات طائرتك وملحقها.",
+   "text_en": "A signal, then a motor, then gears, then a clutch, then a drum, then a bridle cable that pulls the control cable. The follow-up signal stops it in its place. The clutch slips before a stronger hand, and lets the drum go when you disconnect. Not every 172S has an autopilot, so start with the equipment list and the supplement of your airplane."
+  }
+ ],
+ "key_terms": [
+  "autopilot_servo",
+  "capstan",
+  "bridle_cable",
+  "servo_clutch",
+  "follow_up_signal",
+  "autopilot",
+  "control_cable",
+  "bellcrank",
+  "gear_ratio",
+  "circuit_breaker"
+ ],
+ "facts_used": [],
+ "parts": [
+  "roll_servo",
+  "pitch_servo",
+  "aileron_cable",
+  "elevator_cable"
+ ],
+ "cockpit": [
+  "ap_trim_disconnect",
+  "afcs_keys",
+  "cb_avn_bus2"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يصل بكرة المؤازرة بكابل الجنيح؟",
+   "q_en": "What connects the drum of the servo to the aileron cable?",
+   "choices_ar": [
+    "قضيب دفع",
+    "كابل ربط قصير بمشبكين",
+    "أنبوب هيدروليكي",
+    "سلسلة وترس"
+   ],
+   "choices_en": [
+    "A push rod",
+    "A short bridle cable with two clamps",
+    "A hydraulic tube",
+    "A chain and a sprocket"
+   ],
+   "answer": 1,
+   "explain_ar": "يلتف كابل الربط على البكرة، ويُثبت طرفاه بمشبكين على كابل الجنيح، فلا يُقطع كابل التحكم.",
+   "explain_en": "The bridle cable is wound on the drum, and its two ends are clamped to the aileron cable, so the control cable is not cut."
+  },
+  {
+   "q_ar": "لماذا تتحرك عجلة التحكم وحدها والطيار الآلي مشغّل؟",
+   "q_en": "Why does the control wheel move by itself when the autopilot is on?",
+   "choices_ar": [
+    "لأن فيها محركاً صغيراً",
+    "لأن الهواء يهزها",
+    "لأن الموازنة تديرها",
+    "لأنها على حلقة الكابل نفسها التي تسحبها المؤازرة"
+   ],
+   "choices_en": [
+    "Because there is a small motor in it",
+    "Because the air shakes it",
+    "Because the trim turns it",
+    "Because it is on the same cable loop that the servo pulls"
+   ],
+   "answer": 3,
+   "explain_ar": "المؤازرة تسحب كابل الجنيح، والكابل موصول بالجنيح وبالعجلة معاً.",
+   "explain_en": "The servo pulls the aileron cable, and the cable is connected to the aileron and to the wheel."
+  },
+  {
+   "q_ar": "ما الذي يوقف المؤازرة عند الزاوية المطلوبة؟",
+   "q_en": "What stops the servo at the ordered angle?",
+   "choices_ar": [
+    "إشارة المتابعة حين تساوي الأمر",
+    "مصدّ الجنيح",
+    "قاطع الدائرة",
+    "يد الطيار"
+   ],
+   "choices_en": [
+    "The follow-up signal, when it equals the order",
+    "The aileron stop",
+    "The circuit breaker",
+    "The pilot's hand"
+   ],
+   "answer": 0,
+   "explain_ar": "تكبر إشارة المتابعة مع حركة السطح، وحين تساوي الأمر يقف المحرك.",
+   "explain_en": "The follow-up signal grows as the surface moves, and when it equals the order, the motor stops."
+  },
+  {
+   "q_ar": "الطيار الآلي مفصول والعجلة ثقيلة في الميلان. ما الاستنتاج الصحيح؟",
+   "q_en": "The autopilot is disconnected and the wheel is heavy in roll. What is the right conclusion?",
+   "choices_ar": [
+    "هذا طبيعي، فالمحرك يقاوم دائماً",
+    "يُستعمل الطيار الآلي بدل اليد",
+    "المؤازرة أو كابل الربط قد يعيقان الكابل، فلا طيران قبل الفحص",
+    "يُزاد شد كابل الجنيح"
+   ],
+   "choices_en": [
+    "This is normal, the motor always resists",
+    "Use the autopilot instead of the hand",
+    "The servo or its bridle cable may be hindering the cable, so no flight before an inspection",
+    "Increase the tension of the aileron cable"
+   ],
+   "answer": 2,
+   "explain_ar": "المؤازرة المفصولة يجب ألا تعيق السطح. فأي مقاومة تُفحص قبل الطيران.",
+   "explain_en": "A disconnected servo must not hinder the surface. Any resistance is inspected before flight."
+  },
+  {
+   "q_ar": "متى تختبر أن يدك تغلب الطيار الآلي؟",
+   "q_en": "When do you test that your hand overpowers the autopilot?",
+   "choices_ar": [
+    "في الجو عند كل تغيير ارتفاع",
+    "في الاقتراب الأخير",
+    "على الأرض قبل الرحلة، كما في الملحق",
+    "لا يُختبر أبداً"
+   ],
+   "choices_en": [
+    "In the air at every change of altitude",
+    "On final approach",
+    "On the ground before the flight, as in the supplement",
+    "It is never tested"
+   ],
+   "answer": 2,
+   "explain_ar": "هو جزء من فحص ما قبل الطيران. وفي الجو يمنع الملحق دفع العجلة ضده: افصله أولاً.",
+   "explain_en": "It is part of the preflight check. In the air the supplement forbids pushing the wheel against it: disconnect first."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-59 and 10-60 (axes, servos); p. 10-62, Figures 10-109 and 10-111 (capstan, bridle cable, feedback)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-61 to 10-63 (disconnect switch, follow-up signal); pp. 10-83 and 10-84 (ground check: free controls, overpower, disconnect)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-12 (autopilot, manual override)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-18, p. 12-7 (inspection of autopilot systems)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, p. 6-18 (single-axis and two-axis autopilots); Supplement 7, p. S7-14; Supplement 15, limitation 9, p. S15-14, and p. S15-26 (trim against the hand)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, p. 6-18 (two-axis autopilot, standard equipment); Section 9, Supplement 3, p. S3-7 (breaker), p. S3-15 (limitation 9), pp. S3-16 to S3-18 (malfunction), p. S3-25 (ground test), p. S3-29 (trim against the hand)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "التغلب على المؤازرة باليد يعمل بقابض محدود القوة ينزلق بين التروس والبكرة.",
+   "reason": "AF p. 10-84 and the supplements ask to verify that the autopilot can be overpowered, and AF p. 10-60 describes magnetic clutches in one kind of servo; no page in our library says how the servo of the 172S gives way. A clutch between gears and capstan is common practice; to be checked in the maintenance manual of the autopilot."
+  },
+  {
+   "claim_ar": "الطيار الآلي اختياري في طراز العدادات الدائرية، وأساسي في قائمة معدات اللوحة الرقمية.",
+   "reason": "IM p. 6-18 lists it with the letter A (optional), NAV3-IM p. 6-18 with the letter S (standard; the letters are explained on p. 6-17). Section 7 of the NAV III manual still says \"if installed\", so the list of the airplane itself decides."
+  },
+  {
+   "claim_ar": "مكان مؤازرة الالتفاف في الجناح الأيمن ومؤازرة الانحدار في مخروط الذيل.",
+   "reason": "Taken from our part cards; the equipment list gives only the arms (p. 6-18), which agree with the wing area and with the tailcone."
+  },
+  {
+   "claim_ar": "ارتخاء كابل الربط يؤخر الأمر فتتأرجح الطائرة.",
+   "reason": "AC 43.13-1B par. 12-18 asks to check the tension of the bridle cable; the rocking as its result is workshop reasoning, not printed there."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
