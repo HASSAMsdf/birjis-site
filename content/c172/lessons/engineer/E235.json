@@ -1,0 +1,309 @@
+{
+  "id": "E235",
+  "track": "engineer",
+  "section": 1,
+  "module": "E26",
+  "order": 202,
+  "title_ar": "أرقام سبائك الألمنيوم ورموز معالجتها",
+  "title_en": "Aluminum alloy numbers and tempers",
+  "ata": [
+    "51"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يذكر ما يقوله الرقم الأول عن السبيكة",
+    "أن يشرح لماذا لا يدل الرقمان الأخيران على نسبة",
+    "أن يفرّق بين الرموز O وH وT ويقرأ H14 وT3 وT6",
+    "أن يشرح كيف تحمي الكسوة القلب عند الخدش"
+  ],
+  "objectives_en": [
+    "Say what the first digit tells about the alloy",
+    "Explain why the last two digits are not a percentage",
+    "Tell the tempers O, H and T apart and read H14, T3 and T6",
+    "Explain how the cladding protects the core at a scratch"
+  ],
+  "summary_ar": "ثلاثة ألواح فضية متشابهة، وواحد فقط يصلح للإصلاح. تقرأ السطر المطبوع جزءاً جزءاً: ماذا يقول الرقم الأول، ولماذا لا يعني الرقمان الأخيران نسبة، وما معنى الحرفين T وH، وماذا تفعل الطبقة النقية عند الخدش.",
+  "summary_en": "Three silver sheets look alike, and only one is right for the repair. You read the printed line piece by piece: what the first digit says, why the last two digits are not a percentage, what the letters T and H mean, and what the pure layer does at a scratch.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "سطر مطبوع على اللوح",
+      "heading_en": "A line printed on the sheet",
+      "text": "رسم إصلاح يطلب منك قطعة من لوح 2024-T3 مكسو. على الرف ثلاثة ألواح متشابهة: 2024-T3 و2024-O و3003-H14. كلها ألومنيوم، وكلها فضية، وواحد فقط قد يصلح.\n\nعرّفك الدرس E036 بقائمة السبائك وحالاتها. هذا الدرس يعلّمك أن تقرأ السطر المطبوع جزءاً جزءاً، فتعرف ماذا أضيف إلى الألومنيوم وماذا حدث له بعد ذلك.",
+      "text_en": "A repair drawing asks you for a piece of clad 2024-T3 sheet. On the shelf are three sheets that look alike: 2024-T3, 2024-O and 3003-H14. All are aluminum, all are silver in color, and only one may be right.\n\nLesson E036 introduced the list of alloys and their tempers. This lesson teaches you to read the printed line piece by piece, so that you know what was added to the aluminum and what was done to it afterward."
+    },
+    {
+      "type": "text",
+      "heading": "الرقم الأول: من الشريك؟",
+      "heading_en": "The first digit: who is the partner?",
+      "text": "الأرقام الأربعة للسبيكة المشكّلة (Wrought alloy)، أي التي تأخذ شكلها بالدرفلة أو السحب أو الطرق، مثل القشرة والأضلاع والمقويات. أما سبيكة الصب (Casting alloy) فلها ترقيم آخر.\n\nالرقم الأول يدل على العنصر الرئيسي المضاف. النحاس في 2xxx يعطي متانة عالية ويُضعف مقاومة التآكل. والمنغنيز في 3xxx متانته متوسطة وتشكيله سهل. والمغنيسيوم في 5xxx يقاوم التآكل ويُلحم جيداً. والمغنيسيوم مع السيليكون في 6xxx متانة متوسطة وتشكيل جيد. والزنك مع المغنيسيوم في 7xxx متانة عالية جداً. أما 1xxx فألومنيوم نقي تقريباً: يقاوم التآكل لكنه ضعيف.\n\nوكمية الشريك صغيرة. أغلب المعدن ألومنيوم في كل الأحوال.",
+      "text_en": "The four digits belong to a wrought alloy, meaning one that takes its shape by rolling, drawing or forging, such as the skin, the ribs and the stringers. A casting alloy has a different numbering.\n\nThe first digit names the main element added. Copper in 2xxx gives high strength and weakens corrosion resistance. Manganese in 3xxx gives moderate strength and easy forming. Magnesium in 5xxx resists corrosion and welds well. Magnesium with silicon in 6xxx gives medium strength and good forming. Zinc with magnesium in 7xxx gives very high strength. And 1xxx is nearly pure aluminum: it resists corrosion but is weak.\n\nThe amount of the partner is small. Most of the metal is aluminum in every case."
+    },
+    {
+      "type": "text",
+      "heading": "بقية الأرقام: اسم لا نسبة",
+      "heading_en": "The other digits: a name, not a percentage",
+      "text": "الرقم الثاني يخبرك هل السبيكة أصلية أم معدّلة. الصفر يعني الأصل، وغيره تعديل عليه.\n\nوالرقمان الأخيران اسم السبيكة داخل عائلتها. فالرقمان 24 في 2024 لا يعنيان نسبة نحاس، بل يميزانها من 2014 و2017. الاستثناء هو العائلة 1xxx: فيها يدل الرقمان الأخيران على درجة النقاء.",
+      "text_en": "The second digit tells you whether the alloy is the original or a modified one. Zero means the original; any other digit is a modification of it.\n\nThe last two digits are the alloy's name within its family. The 24 in 2024 is not a percentage of copper; it tells the alloy apart from 2014 and 2017. The exception is the 1xxx family: there the last two digits show the degree of purity."
+    },
+    {
+      "type": "text",
+      "heading": "بعد الشرطة: ماذا حدث للمعدن؟",
+      "heading_en": "After the dash: what was done to the metal?",
+      "text": "الحرف بعد الشرطة هو رمز حالة المعالجة (Temper designation, ATA 51). والحرف يتبع طريقة التقسية.\n\nعائلات 1xxx و3xxx و5xxx تتقسى بالتشكيل على البارد، فحرفها H. الرقم الأول بعد H يصف الطريقة: 1 تشكيل فقط، و2 تشكيل ثم تليين جزئي، و3 تشكيل ثم تثبيت. والرقم الثاني درجة القساوة، من 0 للملدّن اللين إلى 8 للأقسى. فالرمز H14 يعني تشكيلاً فقط، ودرجة في منتصف السلّم.\n\nوعائلات 2xxx و6xxx و7xxx تتقسى بالحرارة، فحرفها T. الرمز T3 معالجة بالمحلول ثم تشكيل على البارد. وT4 معالجة بالمحلول ثم تعتيق طبيعي حتى تستقر. وT6 معالجة بالمحلول ثم تعتيق صناعي في الفرن. ولماذا تعمل هذه الخطوات؟ هذا موضوع الدرس E236.\n\nويبقى حرفان: O ملدّن، أي في أضعف حالاته وألينها، وF كما خرج من التصنيع بلا ضبط خاص.",
+      "text_en": "The letter after the dash is the temper designation (ATA 51). The letter follows the way the metal is hardened.\n\nThe 1xxx, 3xxx and 5xxx families harden by cold working, so their letter is H. The first digit after H describes the method: 1 worked only, 2 worked and then partly softened, 3 worked and then stabilized. The second digit is the degree of hardness, from 0 for soft annealed metal to 8 for the hardest. So H14 means worked only, to a degree halfway up the scale.\n\nThe 2xxx, 6xxx and 7xxx families harden by heat, so their letter is T. T3 is solution heat treatment followed by cold working. T4 is solution heat treatment and then natural ageing until it is stable. T6 is solution heat treatment and then artificial ageing in an oven. Why do these steps work? That is the subject of lesson E236.\n\nTwo letters remain: O is annealed, meaning at its weakest and softest, and F is as it came from manufacture, with no special control."
+    },
+    {
+      "type": "text",
+      "heading": "المكسو: ثلاث طبقات في لوح واحد",
+      "heading_en": "Clad: three layers in one sheet",
+      "text": "النحاس الذي يقوّي 2024 يجعلها أسهل تآكلاً. لذلك تُصنع منها ألواح مكسوة (Alclad): القلب (Core) سبيكة قوية، وعلى كل وجه طبقة رقيقة من ألومنيوم نقي.\n\nتحمي الكسوة بطريقتين. الأولى أنها حاجز يمنع الماء والهواء عن القلب. والثانية كهربائية: عند خدش يصل إلى القلب تتآكل الكسوة حوله بدلاً منه. لذلك لا تُكشط الكسوة بلا ضرورة (راجع الدرس E033). وتسخين اللوح المكسو طويلاً أو مرات كثيرة يجعل النحاس ينتقل من القلب إلى الكسوة، فتضعف حمايتها.",
+      "text_en": "The copper that strengthens 2024 makes it easier to corrode. So it is made into clad sheets (Alclad): the core is the strong alloy, and on each face is a thin layer of pure aluminum.\n\nThe cladding protects in two ways. First, it is a barrier that keeps water and air from the core. Second, it protects electrically: at a scratch that reaches the core, the cladding around it corrodes instead of it. So cladding is not scraped away without need (see lesson E033). And heating a clad sheet for long, or many times, lets copper move from the core into the cladding, which weakens its protection."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "read_the_mark",
+      "caption": "العلامة على اللوح تُقرأ جزءاً جزءاً. عدد الذرات المضافة وسماكة الكسوة مكبّران في الرسم.",
+      "caption_en": "The mark on the sheet, read piece by piece. The number of added atoms and the thickness of the cladding are enlarged in the drawing.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.1,
+          "text": "العلامة مطبوعة في صفوف على اللوح كله. اقرأها كجملة: السبيكة، ثم الشرطة، ثم الحالة.",
+          "text_en": "The mark is printed in rows over the whole sheet. Read it as a sentence: the alloy, then the dash, then the temper."
+        },
+        {
+          "at": 0.15,
+          "show": 0.3,
+          "text": "الرقم الأول يسمي الشريك المضاف إلى الألومنيوم. غيّر الرقم فيتغير الشريك. والرقم 2 نحاس.",
+          "text_en": "The first digit names the partner added to the aluminum. Change the digit and the partner changes. The digit 2 is copper."
+        },
+        {
+          "at": 0.32,
+          "show": 0.43,
+          "text": "بقية الأرقام اسم السبيكة داخل عائلتها. فالرقمان 24 ليسا نسبة نحاس، وذرات النحاس قليلة بين ذرات الألومنيوم.",
+          "text_en": "The other digits are the alloy's name within its family. The 24 is not a percentage of copper, and the copper atoms are few among the aluminum atoms."
+        },
+        {
+          "at": 0.465,
+          "show": 0.64,
+          "text": "الرمز T3 يحكي ما حدث للوح: سُخّن في الفرن، ثم بُرّد بسرعة في الماء، ثم شُكّل على البارد.",
+          "text_en": "T3 tells what happened to the sheet: it was heated in a furnace, cooled quickly in water, then worked cold."
+        },
+        {
+          "at": 0.665,
+          "show": 0.81,
+          "text": "لوح آخر رمزه H14: لا فرن هنا. قسّته الدرفلة على البارد وحدها، إلى منتصف السلّم بين اللين والأقسى.",
+          "text_en": "Another sheet is marked H14: no furnace here. Cold rolling alone hardened it, to the middle of the scale between soft and hardest."
+        },
+        {
+          "at": 0.835,
+          "show": 1,
+          "text": "وكلمة ALCLAD تراها على الحافة: قلب قوي بين طبقتين نقيتين. عند الخدش تتآكل الكسوة ويبقى القلب سليماً.",
+          "text_en": "The word ALCLAD shows at the edge: a strong core between two pure layers. At a scratch the cladding corrodes and the core stays sound."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: قشرة الجناح والضلع والمقوي الطولي، صفائح مشكّلة من سبائك الألومنيوم",
+      "label_en": "Show on the aircraft: the wing skin, the rib and the stringer, formed sheet of aluminum alloys",
+      "parts": [
+        "wing_skin",
+        "wing_rib",
+        "stringer"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "في الورشة: احفظ العلامة",
+      "heading_en": "In the shop: keep the mark",
+      "text": "تُطبع العلامة على اللوح في صفوف متكررة، حتى تبقى على القصاصات. فاقطع من الطرف الذي لا علامة عليه، أو انقل العلامة إلى الباقي قبل أن تعيده إلى الرف.\n\nقطعة بلا علامة لا تدخل في إصلاح. يذكر كتاب المهندس العام اختباراً كيميائياً يسودّ فيه سطح السبيكة ذات النحاس، ويُظهر الحافة الداكنة بين طبقتين لامعتين في المكسو. لكنه لا يخبرك بحالة المعالجة، فلا يغني عن وثيقة المادة.",
+      "text_en": "The mark is printed on the sheet in repeated rows, so that it stays on the offcuts. Cut from the end that has no mark, or copy the mark onto what is left before you put it back on the shelf.\n\nA piece with no mark does not go into a repair. The general handbook describes a chemical test in which an alloy with copper turns black, and a clad sheet shows a dark edge between two bright layers. But it does not tell you the temper, so it does not replace the material's document."
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "الاسم كله، لا نصفه",
+      "title_en": "The whole name, not half of it",
+      "text": "2024-O و2024-T3 سبيكة واحدة، لكن الأولى لينة والثانية قوية. إذا طلبت بيانات الإصلاح رقماً ورمزاً وكسوة، فالثلاثة شروط. أما مادة كل قطعة في 172S فمن دليل الإصلاح الهيكلي للصانع، لا من هذا الدرس.",
+      "text_en": "2024-O and 2024-T3 are one alloy, but the first is soft and the second is strong. If the repair data ask for a number, a temper and cladding, all three are conditions. As for the material of each part of the 172S, it comes from the manufacturer's structural repair manual, not from this lesson."
+    },
+    {
+      "type": "check",
+      "q_ar": "وجدت لوحاً مكتوباً عليه 3003-H18، وتحتاج 2024-T3. يقول زميلك إن الرقم 8 يعني أنه الأقسى، فهو يصلح. ما ردك؟",
+      "q_en": "You find a sheet marked 3003-H18, and you need 2024-T3. Your colleague says the 8 means it is the hardest, so it will do. What do you answer?",
+      "a_ar": "لا يصلح. الرقم 8 أقسى درجة لسبيكة 3003 نفسها، لا لكل السبائك. والسبيكة مختلفة وطريقة التقسية مختلفة. تلزمك المادة المكتوبة في بيانات الإصلاح.",
+      "a_en": "It will not do. The 8 is the hardest degree of the 3003 alloy itself, not of all alloys. The alloy is different, and so is the way it is hardened. You need the material written in the repair data."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أولاً: قراءة الرقمين الأخيرين على أنهما نسبة.\n\nثانياً: طلب «لوح 2024» ونسيان الرمز بعد الشرطة.\n\nثالثاً: عدّ الكسوة طلاءً يمكن كشطه.\n\nرابعاً: قطع الجزء الذي عليه العلامة ورمي الباقي على الرف بلا اسم.",
+      "text_en": "First: reading the last two digits as a percentage.\n\nSecond: asking for \"a 2024 sheet\" and forgetting what comes after the dash.\n\nThird: treating the cladding as paint that can be scraped off.\n\nFourth: cutting away the part with the mark and leaving the rest on the shelf without a name."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "العلامة جملة من ثلاث كلمات: السبيكة، والحالة، والكسوة. الرقم الأول يسمي الشريك، والباقي يميز السبيكة. والحرف H يعني تقسية بالتشكيل، والحرف T يعني معالجة حرارية، والحرف O يعني ليناً. والكسوة ألومنيوم نقي يحمي القلب. اقرأ الجملة كاملة، ثم قارنها ببيانات الإصلاح.",
+      "text_en": "The mark is a sentence of three words: the alloy, the temper and the cladding. The first digit names the partner, and the rest tell the alloy apart. The letter H means hardened by working, the letter T means heat treated, and the letter O means soft. The cladding is pure aluminum that protects the core. Read the whole sentence, then compare it with the repair data."
+    }
+  ],
+  "key_terms": [
+    "aluminum_alloy",
+    "temper_designation",
+    "alclad",
+    "wrought_alloy",
+    "casting_alloy",
+    "cold_rolling",
+    "alclad_core",
+    "heat_treatment",
+    "strain_hardening",
+    "corrosion"
+  ],
+  "facts_used": [],
+  "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "على ماذا يدل الرقم 2 في أول 2024؟",
+      "q_en": "What does the 2 at the start of 2024 tell you?",
+      "choices_ar": [
+        "سماكة اللوح",
+        "عدد طبقات الكسوة",
+        "أن النحاس هو العنصر الرئيسي المضاف",
+        "درجة القساوة"
+      ],
+      "choices_en": [
+        "The thickness of the sheet",
+        "The number of cladding layers",
+        "That copper is the main element added",
+        "The degree of hardness"
+      ],
+      "answer": 2,
+      "explain_ar": "الرقم الأول يسمي العنصر الرئيسي المضاف، والرقم 2 للنحاس.",
+      "explain_en": "The first digit names the main element added, and 2 is for copper."
+    },
+    {
+      "q_ar": "ماذا يعني الرقمان 24 في 2024؟",
+      "q_en": "What does the 24 in 2024 mean?",
+      "choices_ar": [
+        "اسم السبيكة داخل عائلتها",
+        "نسبة النحاس",
+        "سنة تسجيل السبيكة",
+        "نسبة الألومنيوم النقي"
+      ],
+      "choices_en": [
+        "The alloy's name within its family",
+        "The percentage of copper",
+        "The year the alloy was registered",
+        "The percentage of pure aluminum"
+      ],
+      "answer": 0,
+      "explain_ar": "الرقمان الأخيران يميزان السبيكة من أخواتها. لا يدلان على درجة النقاء إلا في العائلة 1xxx.",
+      "explain_en": "The last two digits tell the alloy apart from others in the family. They show the degree of purity only in the 1xxx family."
+    },
+    {
+      "q_ar": "لوح مكتوب عليه 3003-H14. كيف اكتسب قساوته؟",
+      "q_en": "A sheet is marked 3003-H14. How did it get its hardness?",
+      "choices_ar": [
+        "بالتسخين ثم التبريد السريع",
+        "بطبقة ألومنيوم نقي على وجهيه",
+        "بتركه أياماً في الفرن",
+        "بالتشكيل على البارد"
+      ],
+      "choices_en": [
+        "By heating and rapid cooling",
+        "By a layer of pure aluminum on both faces",
+        "By leaving it in an oven for days",
+        "By cold working"
+      ],
+      "answer": 3,
+      "explain_ar": "الحرف H للتقسية بالتشكيل. سبائك المنغنيز مثل 3003 لا تتقسى بالمعالجة الحرارية.",
+      "explain_en": "The letter H is for hardening by working. Manganese alloys such as 3003 do not harden by heat treatment."
+    },
+    {
+      "q_ar": "خدش صغير في لوح مكسو وصل إلى القلب. ماذا تفعل الكسوة حوله؟",
+      "q_en": "A small scratch in a clad sheet has reached the core. What does the cladding around it do?",
+      "choices_ar": [
+        "تنتفخ وتغلق الخدش",
+        "تتآكل هي بدلاً من القلب",
+        "تفقد فائدتها كلها",
+        "تزيد قساوة القلب"
+      ],
+      "choices_en": [
+        "It swells and closes the scratch",
+        "It corrodes instead of the core",
+        "It loses all its use",
+        "It makes the core harder"
+      ],
+      "answer": 1,
+      "explain_ar": "الألومنيوم النقي يحمي السبيكة كهربائياً: يتآكل قبلها. لهذا لا تُكشط الكسوة.",
+      "explain_en": "Pure aluminum protects the alloy electrically: it corrodes first. That is why cladding is not scraped off."
+    },
+    {
+      "q_ar": "بيانات الإصلاح تطلب 2024-T3، وعندك 2024-O بالسماكة نفسها. ما الصحيح؟",
+      "q_en": "The repair data call for 2024-T3, and you have 2024-O of the same thickness. What is right?",
+      "choices_ar": [
+        "تستعمله لأن السبيكة واحدة",
+        "تستعمل لوحين منه",
+        "لا تستعمله، فهو ملدّن لين وليس بالحالة المطلوبة",
+        "تطرقه حتى يصير T3"
+      ],
+      "choices_en": [
+        "Use it, because the alloy is the same",
+        "Use two layers of it",
+        "Do not use it; it is soft annealed metal and not in the required temper",
+        "Hammer it until it becomes T3"
+      ],
+      "answer": 2,
+      "explain_ar": "الحرف O يعني أضعف حالة وألينها. الحالة جزء من المواصفة مثل رقم السبيكة.",
+      "explain_en": "The letter O means the weakest and softest condition. The temper is part of the specification, just like the alloy number."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 7, Aluminum and Aluminum Alloys, p. 7-5 and 7-6 (wrought and casting alloys, non-heat-treatable and heat-treatable), p. 7-7 (four digits, effect of the alloying element, letters F, O and H), p. 7-8 (H1, H2, H3, degree 0 to 8; Figure 7-4, composition)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 7, p. 7-21 (T tempers, marking of sheets, caustic soda test, Alclad: barrier and electrolytic protection), p. 7-22 (T3 and T4; diffusion of copper into the cladding, limited reheat treatment)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 8, p. 8-18 (a clad surface: avoid unnecessary mechanical removal)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 4, Aluminum Alloys, p. 4-29 and 4-30 (rows of marks on sheet, uses of the alloys, cold working and heat treatment)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Airframe, p. 7-5 (aluminum skin, formed sheet metal ribs, bulkheads and stringers)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "سبيكة قشرة 172S وحالتها غير مذكورتين هنا.",
+      "reason": "دليل المعلومات لا يذكر السبيكة. المصدر الملزم دليل الإصلاح الهيكلي للصانع، ولم يُفتح."
+    },
+    {
+      "claim_ar": "لا تُكشط طبقة الكسوة بلا ضرورة.",
+      "reason": "كتاب المهندس العام ينصح بتجنب إزالة الكسوة ميكانيكياً بلا ضرورة. طريقة تنظيف كل سطح في دليل الصانع."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}
