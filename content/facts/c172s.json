@@ -6461,5 +6461,239 @@
   "loc": "Chapter 17, p. 17-18",
   "note": "أقل انتظار بعد أول جرعة من دواء جديد قبل الطيران، للتأكد من غياب الآثار الجانبية",
   "status": "verified"
+ },
+ {
+  "key": "afh.flare_height",
+  "value": "10–20",
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Round Out (Flare), p. 9-8",
+  "note": "الارتفاع فوق الأرض الذي تبدأ عنده التسوية في نزول عادي (approaches 10 to 20 feet above the ground)",
+  "status": "verified"
+ },
+ {
+  "key": "afh.flare_look_down",
+  "value": "10–15",
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Estimating Airplane Movement and Height, p. 9-7",
+  "note": "زاوية النظر المركزي إلى الأسفل بالنسبة إلى المدرج عند بداية التسوية (shallow downward angle from 10° to 15° relative to the runway)",
+  "status": "verified"
+ },
+ {
+  "key": "afh.rect_course_offset",
+  "value": "½–¾",
+  "unit": "mi",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Rectangular Course, p. 7-5",
+  "status": "verified",
+  "note": "How far outside the field boundaries the rectangular course is flown: an equal distance between one-half and three-fourths of a mile on every side."
+ },
+ {
+  "key": "afh.ground_ref_bank_max",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-5; also p. 7-2",
+  "status": "verified",
+  "note": "Ground reference maneuvers: bank angles greater than this are avoided because of the higher stall speed. If the bank gets too steep, leave the maneuver and start again farther from the reference."
+ },
+ {
+  "key": "afh.sturn_ex_wca",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: the wind correction angle at the point where the airplane is directly crosswind."
+ },
+ {
+  "key": "afh.sturn_ex_first",
+  "value": 100,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: heading change over the first quarter circle of ground track, from downwind to crosswind (90 + 10)."
+ },
+ {
+  "key": "afh.sturn_ex_last",
+  "value": 80,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: heading change over the last quarter circle of ground track, from crosswind to upwind (90 - 10)."
+ },
+ {
+  "key": "afh.turn_ex_air",
+  "value": 90,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example of a turn at a constant ground radius: the airspeed."
+ },
+ {
+  "key": "afh.turn_ex_wind",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example of a turn at a constant ground radius: the wind (100 kt groundspeed downwind, 80 kt upwind)."
+ },
+ {
+  "key": "afh.turn_ex_r1",
+  "value": 890,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius (approximately)."
+ },
+ {
+  "key": "afh.turn_ex_r1_down",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius: the bank directly downwind."
+ },
+ {
+  "key": "afh.turn_ex_r1_up",
+  "value": 33,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius: the bank directly upwind (approximately). Recomputed from the groundspeeds: 32.6."
+ },
+ {
+  "key": "afh.turn_ex_r2",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius."
+ },
+ {
+  "key": "afh.turn_ex_r2_down",
+  "value": 24,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius: the bank directly downwind (approximately). Recomputed: 23.9."
+ },
+ {
+  "key": "afh.turn_ex_r2_up",
+  "value": 16,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius: the bank directly upwind (approximately). Recomputed: 15.8."
+ },
+ {
+  "key": "afh.es_ex_speed_slow",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the slower airplane, at 6,000 ft."
+ },
+ {
+  "key": "afh.es_ex_alt_slow",
+  "value": 6000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the altitude of the slower airplane."
+ },
+ {
+  "key": "afh.es_ex_speed_fast",
+  "value": 240,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the faster airplane, at 4,000 ft."
+ },
+ {
+  "key": "afh.es_ex_alt_fast",
+  "value": 4000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the altitude of the faster airplane."
+ },
+ {
+  "key": "afh.es_ex_height",
+  "value": 6500,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example: the energy height of both airplanes, the height each would reach if it traded all its speed for altitude. Recomputed with h + V squared / 2g: about 6,440 and 6,550 ft, so the page rounds."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank30",
+  "value": 52,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank45",
+  "value": 57,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank60",
+  "value": 68,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "phak.accel_ex_vs",
+  "value": 50,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: normal unaccelerated stall speed. No particular airplane."
+ },
+ {
+  "key": "phak.accel_ex_n",
+  "value": 4,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: the load factor that is induced."
+ },
+ {
+  "key": "phak.accel_ex_v",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: the speed at which the same airplane then stalls; the square root of 4 is 2, and 2 times 50 is 100."
  }
 ]
