@@ -19,13 +19,13 @@ export function sparks({ HOUSE, plug, add, unit, bolt, turn, pipe }) {
 }
 export function powerplant(K) {
   const { THREE, V, HP, rad, lerp, steps, at, box, cyl, lathe, sweep, solid, outward, ringSoup, CYL, FX, R, add, unit, along, turn, bolt, pipe, bar, hull, rr, X, Y, Z, slab, band, onX, both, IN, OUT, HOUSE, plug } = forms(K);
-  // ===== the engine mount: a frame of welded tubes, bolted to the firewall at four feet; four cups with rubber inside hold the engine by the corners of its rear end,
-  // each with its bolt screwed into one of the four lugs that site/v2/viewer/parts/engine.js draws on the crankcase (y -0.108 and 0.112, z 0.113 on each side)
-  const MY = [-0.108, 0.112], MZ1 = 0.122, CUP = -0.334, foot = (u, s) => (u > 0 ? [FX, 0.13, 0.205 * s] : [FX, -0.31, 0.19 * s]), cup = (u, s) => [CUP, MY[u > 0 ? 1 : 0], MZ1 * s];
-  { const G = []; for (const s of [1, -1]) for (const u of [1, -1]) { const c = cup(u, s), f = foot(u, s); G.push(at(lathe([[0, -0.021], [0.009, -0.021], [0.009, -0.014], [0.0235, -0.014], [0.0235, 0.013], [0.0125, 0.013], [0.0125, 0.018], [0, 0.018]], 12), ...c), bolt(add(c, [0.0175, 0, 0]), [1, 0, 0], 0.0078, 0.0165));
-      G.push(at(lathe([[0, 0], [0.0195, 0], [0.0195, 0.0055], [0.0125, 0.009], [0, 0.009]], 10), ...f), bolt(add(f, [0.0055, 0, 0]), [1, 0, 0], 0.008, 0.008), bar(add(f, [0.004, 0, 0]), add(c, [-0.004, 0, 0]), 0.0092)); }
-    for (const s of [1, -1]) G.push(bar(add(foot(-1, s), [0.004, 0, 0]), add(cup(1, s), [-0.004, 0, 0]), 0.0085), bar(cup(1, s), cup(-1, s), 0.0092, 8, [1, 0, 0]));
-    G.push(pipe([cup(-1, 1), [CUP, -0.144, 0.07], [CUP, -0.144, -0.07], cup(-1, -1)], 0.0092, 6, 8, false));
+  // ===== the engine mount: a frame of welded tubes, bolted to the firewall at four feet; four cups hold the engine by the corners of its rear end, each with its bolt screwed into one of the four lugs that site/v2/viewer/parts/engine.js draws
+  // on the crankcase (y -0.108 and 0.112, z 0.113 on each side). The rubber isolators before and behind each cup are in exhaust.js: the tubes are welded to the cup's rim, so that they have their room
+  const MY = [-0.108, 0.112], MZ1 = 0.122, CUP = -0.334, foot = (u, s) => (u > 0 ? [FX, 0.13, 0.205 * s] : [FX, -0.31, 0.19 * s]), cup = (u, s) => [CUP, MY[u > 0 ? 1 : 0], MZ1 * s], rim = (u, s, q) => { const c = cup(u, s), d = unit([0, q[1] - c[1], q[2] - c[2]]); return add(c, d, 0.0225); };
+  { const G = []; for (const s of [1, -1]) for (const u of [1, -1]) { const c = cup(u, s), f = foot(u, s); G.push(at(lathe([[0.0105, -0.0085], [0.0245, -0.0085], [0.0245, 0.0085], [0.0105, 0.0085], [0.0105, -0.0085]], 14), ...c), at(lathe([[0, -0.0265], [0.0118, -0.0265], [0.0118, -0.0175], [0.0078, -0.0175], [0.0078, 0.034], [0, 0.034]], 6), ...c));
+      G.push(at(lathe([[0, 0], [0.0195, 0], [0.0195, 0.0055], [0.0125, 0.009], [0, 0.009]], 10), ...f), bolt(add(f, [0.0055, 0, 0]), [1, 0, 0], 0.008, 0.008), bar(add(f, [0.004, 0, 0]), rim(u, s, f), 0.0092)); }
+    for (const s of [1, -1]) G.push(bar(add(foot(-1, s), [0.004, 0, 0]), rim(1, s, foot(-1, s)), 0.0085), bar(rim(1, s, cup(-1, s)), rim(-1, s, cup(1, s)), 0.0092, 8, [1, 0, 0]));
+    G.push(pipe([rim(-1, 1, [0, -0.2, 0.09]), [CUP, -0.15, 0.07], [CUP, -0.15, -0.07], rim(-1, -1, [0, -0.2, -0.09])], 0.0092, 6, 8, false));
     R("engine_mount", G); }
 
   // ===== oil
@@ -109,11 +109,10 @@ export function powerplant(K) {
   R("exhaust_riser", CYL.map(([x, s]) => { const p = OUT(x, s), e = stub(x, s, 0.104), o = [0, Math.sin(tilt), s * Math.cos(tilt)], z = (v) => v * s;
     return [flange(p, 0.0222, 0.028, 0.0065), pipe([add(p, [0, -0.004, 0]), add(p, [0, -0.055, z(-0.001)]), [lerp(p[0], e[0], 0.3), -0.25, z(0.277)], [lerp(p[0], e[0], 0.8), -0.332, z(0.2)], add(e, o, 0.005)], 0.0178, 8, 9),
       turn([[0.0232, -0.013], [0.0232, -0.003], [0.0215, -0.002], [0.0215, 0.007], [0.0178, 0.0095]], e, o, 10), bolt(add(e, [-0.0085, 0.022, 0.009 * s]), [1, 0, 0], 0.0045, 0.017)]; }));
-  // the muffler, and round it the sheet jacket in two halves that heats the cabin's air: the four stubs come out through it, the seam runs along each side, one round neck takes fresh air in and one sends it on to the cabin; the outlet goes down to the tailpipe
-  { const neck = (x, g, l) => { const d = [0, Math.sin(rad(g)), Math.cos(rad(g))]; return turn([[0.0245, QR - 0.004], [0.0235, QR + l - 0.005], [0.0252, QR + l - 0.003], [0.0235, QR + l], [0.0205, QR + l], [0.0205, QR + 0.004], [0, QR + 0.004]], [x, QY, 0], d, 10); };
-    R("muffler_heat_shroud", [at(lathe([[0, -0.206], [0.044, -0.2], [0.057, -0.187], [0.0585, -0.157], [0.0715, -0.1545], [0.0735, -0.147], [QR, -0.138], [QR, 0.119], [0.0735, 0.128], [0.0715, 0.1355], [0.0585, 0.138], [0.057, 0.152], [0.044, 0.163], [0, 0.167]], 18), 0, QY, 0),
-      CYL.map(([x, s]) => turn([[0.026, QR - 0.004], [0.0222, QR + 0.002], [0.0222, QR + 0.026]], [stubX[x], QY, 0], [0, Math.sin(tilt), s * Math.cos(tilt)], 10)), both((s) => [at(box(0.262, 0.0022, 0.013), -0.0095, QY - 0.006, (QR + 0.005) * s), [-0.11, -0.01, 0.09].map((x) => bolt([x, QY - 0.0049, (QR + 0.0065) * s], [0, 1, 0], 0.0034, 0.003))]),
-      neck(-0.02, 200, 0.028), neck(-0.105, 97, 0.024), pipe([[-0.18, QY - 0.03, 0.018], [-0.166, QY - 0.058, 0.07], [-0.133, QY - 0.09, 0.142], [-0.1095, QY - 0.119, 0.189], [-0.1225, QY - 0.1415, 0.19]], 0.0255, 8, 10), turn([[0.0285, -0.012], [0.0315, -0.011], [0.0315, 0.0], [0.0285, 0.001]], [-0.12, QY - 0.137, 0.19], [-0.08, -0.14, 0], 12)]); }
+  // the muffler: a can with rolled end plates and the four stubs the risers go on; the outlet goes down to the tailpipe. The jacket round it that heats the cabin's air, and what is inside it, are in exhaust.js
+  R("muffler_heat_shroud", [at(lathe([[0, -0.206], [0.044, -0.2], [0.0545, -0.19], [0.0605, -0.186], [0.0605, -0.181], [0.0585, -0.178], [0.0585, 0.142], [0.0605, 0.145], [0.0605, 0.15], [0.0545, 0.154], [0.044, 0.163], [0, 0.167]], 18), 0, QY, 0),
+    CYL.map(([x, s]) => turn([[0.0245, 0.054], [0.0222, 0.06], [0.0222, QR + 0.026]], [stubX[x], QY, 0], [0, Math.sin(tilt), s * Math.cos(tilt)], 10)),
+    pipe([[-0.18, QY - 0.03, 0.018], [-0.166, QY - 0.058, 0.07], [-0.133, QY - 0.09, 0.142], [-0.1095, QY - 0.119, 0.189], [-0.1225, QY - 0.1415, 0.19]], 0.0255, 8, 10), turn([[0.0285, -0.012], [0.0315, -0.011], [0.0315, 0.0], [0.0285, 0.001]], [-0.12, QY - 0.137, 0.19], [-0.08, -0.14, 0], 12)]);
 
   // ===== ignition
   // a magneto on the back of the accessory housing: the flange held by two clamps, the round neck, the square-shouldered housing in two halves, the cap with the four lead sockets, the boss the condenser's stud comes out of (the left magneto's condenser, stud and all, is in ignition.js) and the vent

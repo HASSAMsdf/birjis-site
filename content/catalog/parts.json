@@ -5231,20 +5231,6 @@
    "schematic": false,
    "show": "PANEL",
    "parent": "trim_wheel_indicator"
-  },
-  {
-   "no": 387,
-   "id": "control_column_chain",
-   "group": "CC",
-   "group_title_ar": "الهيكل والتحكم من الداخل",
-   "name_en": "Control column chain and sprocket",
-   "name_ar": "سلسلة عمود التحكم وترسه",
-   "ata": "27",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "PANEL",
-   "parent": "control_column"
   }
  ],
  "alternates_ar": "البدائل (كلها مؤكدة في IM أو IPC أو CRG): أضواء الملاحة، والمنارة الوامضة، وأضواء strobe، وضوء الهبوط/التاكسي؛ ومدخل منبه الانهيار وبوقه؛ ومقبض فرامل الوقوف؛ ولوحة الصوت والترانسبوندر؛ والقواطع الكهربائية؛ وأنابيب تصريف رؤوس الأسطوانات؛ ووصلة التنفس (breather)؛ ومضخة الفاكيوم ومؤشرا الموقف والاتجاه (النسخ التناظرية)؛ وأذرع الخانق والخليط."

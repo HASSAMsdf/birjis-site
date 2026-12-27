@@ -24,6 +24,7 @@ export function materials() {
     glass: new THREE.MeshStandardMaterial({ color: 0x223040, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.38, depthWrite: false, name: "glass" }),
     metal: new THREE.MeshStandardMaterial({ color: 0xc3c8ce, roughness: 0.3, metalness: 1, name: "metal" }),                 // bare aluminium and steel
     plate: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "plate" }),               // small covers and fairings in the body colour (they are not on the painted skin's detail sheet)
+    pale: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "pale" }),                 // the same on a part inside: the inside view turns the body colour to glass, and this stays solid
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.55, metalness: 0.3, name: "dark" }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
@@ -509,7 +510,7 @@ function addDetails(A) {
   const { part, parts, root, twins } = A, find = (n) => root.getObjectByName(n), G = (p) => (typeof p === "string" ? parts.get(p) || find(p) : p);
   root.updateMatrixWorld(true);
   const toFrame = (o) => { const inv = o.matrixWorld.clone().invert(); return (g) => g.applyMatrix4(inv); };
-  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
+  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), g.userData.internal && mat === A.M.plate ? A.M.pale : mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
   // a new part mounted on `on` (a part id, or the name of a group such as the pivot "aileron_r"). always: big enough to be drawn in every view
   const detail = (id, on, meshes, o = {}) => { const host = G(on); if (!host) throw new Error(`parts: ${id} is mounted on ${on}, which is not there`);
     const g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always; g.updateMatrixWorld(true); return put(g, meshes, toFrame(g)); };

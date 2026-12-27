@@ -857,3 +857,66 @@
 - `alternator_pulley`: Which side of the engine is the alternator on? NAV III p. 7-28 says only that it is at the front; it is drawn on the left. The side and the pulley ratio need the engine parts catalogue (in needs_review and TODO-VERIFY).
 
 **المختبر:** ترس عمود الكامات مركّب على ترس عمود المرفق مباشرة (PP ص 1-20)، فصار يدور بعكسه بالموقع وبالتطبيق (قبل كان وياه بنفس الاتجاه). عدد أسنان التروس اختيار للرسم، فنسبة سرعة المغناطيس بالمختبر مو نسبة هذا المحرك.
+
+## 47 قطعة داخلية: العادم والكهرباء والهيكل ووصلات التحكم (القائمة الثانية، 2026-12-27)
+
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. `control_column_chain` متوقفة لنفس السبب. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+**العادم والسحب والتدفئة**
+
+- `intake_gasket`: The aircraft manuals do not name this gasket. Its existence, outline and material need the engine maker's parts catalogue, which could not be opened from here (already in needs_review).
+- `exhaust_gasket`: The metal gasket with a raised ring needs the parts catalogue (in needs_review).
+- `egt_probe`: The exact distance below the flange and the lead's route are choices of the picture (in needs_review).
+- `muffler_core`: The muffler is drawn about 0.1 m further aft than the equipment-list arm suggests, and no public page says whether it lies along or across the engine. Moving it also means moving the risers, tailpipe and hose, so it needs a decision and a photo or the maintenance manual.
+- `heat_shroud`: Same place and direction question as the muffler. The incoming ram-air hose is not drawn. The number of halves needs the parts catalogue.
+- `cabin_heat_valve`: Whether the 172S valve has the overboard outlet, and its exact height on the firewall, need the maintenance manual.
+- `cabin_heat_duct`: The hose curve and diameter and the number of holes are choices of the picture. The two windshield ducts are not drawn in this part. In the close-up only the hose is highlighted, because the manifold is the second node.
+- `baffle_seal`: The aircraft manuals do not name the seal, and riveting it to the baffle is common practice rather than sourced (in needs_review). The baffle sheets themselves are drawn only as a top edge.
+- `engine_mount_isolator`: The isolator type and whether the pads are angled need the parts catalogue. In the exploded view the pads move sideways, which in the workshop is possible only after the bolt is out.
+
+**الكهرباء والإلكترونيات**
+
+- `battery_relay`: Its exact place inside the module is not in the public manuals; the card says so in needs_review.
+- `starter_relay`: Its exact place inside the module is not in the public manuals; the card says so in needs_review.
+- `external_power_relay`: Its exact place inside the module is not in the public manuals; the card says so in needs_review.
+- `current_sensor`: The transducer's real shape (shunt or ring) should be confirmed from the parts catalogue.
+- `ground_strap`: No page of the two airplane manuals shows this strap on the 172S. Its existence, number and side need the parts catalogue; the card says so.
+- `standby_battery`: True dimensions and side of the airplane need the parts catalogue.
+- `bus_bar`: The shape and exact place behind the breaker panel need the parts catalogue.
+- `wire_harness`: The automatic close-up stands far back, because model.js takes the whole length as one piece. A focus option for long parts in model.js would give a clear view behind the panel; I may not change that file.
+- `avionics_rack`: The rack's shape and attachment need the parts catalogue.
+- `ahrs_unit`: The side of the tailcone is not in the manual; the card says so.
+- `engine_airframe_unit`: The side of the airplane is not in the manual; the card says so.
+- `magnetometer`: The rib and the distance from the root need the parts catalogue.
+- `tailcone_cooling_fan`: The direction of the air is not in the manual; the card says so.
+- `roll_servo`: Which wing holds it is not in the manuals; it is drawn in the right wing and the card says so.
+- `pitch_servo`: The side of the tailcone and the bracket need the parts catalogue; the card says so.
+
+**الهيكل تحت القشرة**
+
+- `wing_attach_fitting`: Lug form, number and direction of bolts need the maker's parts catalogue (in needs_review).
+- `strut_attach_fitting`: Form of the ears, bolt, plate and arm, and whether the real hole has a bushing, need the maker's parts catalogue. AD 2020-18-01 stays unverified in needs_review and is not in the card text.
+- `wing_stringer`: Real number, section, spacing and how they pass the integral tank are not in a public source (in needs_review). The automatic close-up shows the whole wing, so one stringer looks thin on a phone; the framing is computed in model.js, which I may not change.
+- `carry_through_spar`: Section, stiffeners and exact height are drawing choices. Corrosion from roof leaks on this aircraft has no public source opened here (in needs_review, as in TODO-VERIFY).
+- `door_post`: The base model's main gear stands about 0.35 to 0.4 m ahead of the rear door post, while the manual puts its bulkhead and forgings at the base of that post. This needs a correction in model.js. The joint between posts and beams is an engineering assumption (in needs_review).
+- `stabilizer_spar`: Fore-aft position, section, one piece or spliced, and where the elevator hinge brackets are fixed need the maker's parts catalogue (in needs_review).
+- `stabilizer_rib`: Number and position of the ribs, the lightening holes and the nose ribs on this aircraft need the maker's parts catalogue (in needs_review).
+- `fin_spar`: Fore-aft position of the spar, its foot and bolts, and the hinge brackets on the fin side are drawing choices (in needs_review).
+- `fin_rib`: Number, height and slope of the ribs, their holes, and the wire route inside the fin need the maker's documents (in needs_review). The catalogue name of beacon_light still says red in Arabic; I did not change it.
+
+**وصلات التحكم**
+
+- `elevator_bellcrank`: The part is mounted on the elevator so that it turns with it, while the catalogue gives fuselage as the parent. Decide whether to keep this. The exact shape and size need the parts catalogue.
+- `flap_jackscrew`: Figure 7-3 shows only a straight link from motor to bellcrank, and no text I opened calls it a screw. It stays in needs_review and in TODO-VERIFY.md until the parts catalogue is opened.
+- `flap_bellcrank`: The real parts may be drive pulleys with arms on both sides, not bellcranks. The parts catalogue or maintenance manual must decide the shape and perhaps the name.
+- `flap_cable`: The number and exact place of the pulleys on the middle line are my reading of a small drawing. The cable is drawn thicker than the real one so that it can be seen, and it still looks thin when the whole 3 m part is in view.
+- `trim_actuator`: The part is mounted on the horizontal stabilizer, while the catalogue gives the trim tab as the parent; the manual supports the stabilizer. Whether the cable turns the actuator by a pulley or by a sprocket and short chain is not shown in any source I opened, and is in needs_review.
+- `trim_chain`: No source I opened names a chain here. Figure 7-1 sheet 2 only shows a double line looped round the wheel hub. Confirm it in the parts catalogue.
+
+**قطع قديمة انرسمت من جديد أو انراجعت**
+
+- `control_lock`: The same pages say the flag falls over the ignition switch. The drawn flag does not cover the switch, because the place of the base part was kept. Someone must decide whether to move it.
+- `master_avionics_switches`: The photo shows the switches at the upper left of the panel and the model draws them lower. This is the old base place and I did not move it.
+- `fuel_shutoff_valve`: No public source shows the valve body itself, so its outline is a general shape.
+
+**خامة القطع الداخلية:** القطعة الداخلية المرسومة بلون البدن كانت تصير زجاج بمنظر الداخل فما تبين ولا تنضغط (عازل الشمعة أولها)؛ صار إلها خامة `pale` بنفس اللون تبقى ثابتة.

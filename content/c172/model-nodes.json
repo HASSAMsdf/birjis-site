@@ -3,11 +3,13 @@
  "model": "procedural (site/v2/viewer/model.js)",
  "nodes": [
   "accessory_housing",
+  "ahrs_unit",
   "aileron",
   "aileron_balance_weight",
   "aileron_hinge",
   "aileron_pushrod",
   "air_box",
+  "air_data_computer",
   "alternate_air_door",
   "alternate_static_knob",
   "alternator_belt",
@@ -22,12 +24,16 @@
   "aux_fuel_pump",
   "aux_pump_motor",
   "aux_pump_vanes",
+  "avionics_rack",
+  "baffle_seal",
   "baggage_compartment",
   "baggage_door",
   "baggage_door_latch",
   "baggage_net",
   "baggage_tiedown_ring",
   "battery",
+  "battery_box",
+  "battery_relay",
   "beacon_light",
   "bearing_cup",
   "bellcrank",
@@ -43,16 +49,20 @@
   "brake_torque_plate",
   "breaker_points",
   "breather_tube",
+  "bus_bar",
   "cabin_air_inlet",
   "cabin_door",
   "cabin_heat_air_controls",
+  "cabin_heat_duct",
   "cabin_heat_outlet",
+  "cabin_heat_valve",
   "cabin_placards",
   "cabin_speaker",
   "cabin_step",
   "cam_lobe",
   "camshaft",
   "camshaft_gear",
+  "carry_through_spar",
   "center_pedestal",
   "cht_probe",
   "circuit_breaker",
@@ -76,6 +86,7 @@
   "crankshaft",
   "crankshaft_gear",
   "crankshaft_oil_seal",
+  "current_sensor",
   "cylinder_assembly",
   "cylinder_barrel",
   "cylinder_base_nut",
@@ -92,29 +103,43 @@
   "door_handle_exterior",
   "door_handle_interior",
   "door_hinge",
+  "door_post",
   "door_seal",
   "door_stop",
   "door_window",
   "dorsal_fin",
+  "egt_probe",
   "electric_trim_switch",
   "elevator",
+  "elevator_bellcrank",
   "elevator_hinge",
   "elevator_horn_balance",
+  "elevator_torque_tube",
   "elevator_trim_tab",
   "elt",
   "elt_antenna",
   "elt_remote_switch",
+  "engine_airframe_unit",
   "engine_fuel_pump",
   "engine_io360",
   "engine_mount",
+  "engine_mount_isolator",
   "engine_pump_diaphragm",
   "engine_pump_valves",
+  "exhaust_gasket",
   "exhaust_riser",
   "exhaust_valve",
   "external_power_receptacle",
+  "external_power_relay",
+  "fin_rib",
+  "fin_spar",
   "fin_tip",
   "fire_extinguisher",
   "firewall",
+  "flap_bellcrank",
+  "flap_cable",
+  "flap_jackscrew",
+  "flap_motor",
   "flap_pushrod",
   "flap_switch_indicator",
   "floor_panel",
@@ -146,10 +171,12 @@
   "glareshield",
   "gps_antenna",
   "grease_seal",
+  "ground_strap",
   "hand_microphone",
   "headliner",
   "headrest",
   "headset_jacks",
+  "heat_shroud",
   "horizontal_stabilizer",
   "hour_meter",
   "hydraulic_lifter",
@@ -163,8 +190,10 @@
   "injector_line",
   "inner_tube",
   "instrument_panel",
+  "intake_gasket",
   "intake_pipe",
   "intake_valve",
+  "integrated_avionics_unit",
   "intercylinder_baffle",
   "landing_taxi_lights",
   "light_lens",
@@ -174,6 +203,7 @@
   "magneto_coil",
   "magneto_drive_gear",
   "magneto_rotor",
+  "magnetometer",
   "magnetos",
   "main_axle",
   "main_bearing",
@@ -185,6 +215,7 @@
   "master_cylinder_piston",
   "mfd_screen",
   "mixture_control",
+  "muffler_core",
   "muffler_heat_shroud",
   "nav_antenna",
   "navigation_lights",
@@ -216,6 +247,7 @@
   "oil_sump_screen",
   "oil_temperature_probe",
   "overhead_vent",
+  "panel_cooling_fan",
   "parking_brake_handle",
   "pfd_screen",
   "pilot_seat",
@@ -223,6 +255,7 @@
   "piston_pin_bushing",
   "piston_pin_plug",
   "piston_rings",
+  "pitch_servo",
   "pitot_heat_switch",
   "pitot_mast",
   "pitot_static",
@@ -252,6 +285,7 @@
   "rod_bearing",
   "rod_bolt",
   "rod_cap",
+  "roll_servo",
   "rudder",
   "rudder_fixed_tab",
   "rudder_hinge",
@@ -277,14 +311,19 @@
   "spark_plug",
   "spinner",
   "spinner_bulkhead",
+  "stabilizer_rib",
+  "stabilizer_spar",
   "stabilizer_tip",
   "stall_horn",
   "stall_warning_inlet",
+  "standby_battery",
+  "standby_battery_controller",
   "standby_battery_switch",
   "standby_indicator",
   "starter_armature",
   "starter_motor",
   "starter_pinion",
+  "starter_relay",
   "starter_ring_gear",
   "static_port",
   "steering_bungee",
@@ -293,6 +332,7 @@
   "strainer_screen",
   "stringer",
   "strobe_lights",
+  "strut_attach_fitting",
   "strut_fairing_lower",
   "strut_fairing_upper",
   "strut_orifice",
@@ -303,6 +343,7 @@
   "tail_static_wicks",
   "tail_tiedown_ring",
   "tailcone_bulkhead",
+  "tailcone_cooling_fan",
   "tailpipe",
   "tank_crossover_vent",
   "tank_outlet_screen",
@@ -313,6 +354,9 @@
   "torque_links",
   "tow_bar_pins",
   "transponder_antenna",
+  "transponder_unit",
+  "trim_actuator",
+  "trim_chain",
   "trim_tab_hinge",
   "trim_tab_pushrod",
   "trim_wheel_indicator",
@@ -333,6 +377,7 @@
   "windshield",
   "windshield_retainer",
   "wing",
+  "wing_attach_fitting",
   "wing_flaps",
   "wing_fuel_line",
   "wing_inspection_plate",
@@ -340,9 +385,11 @@
   "wing_root_fairing",
   "wing_skin",
   "wing_static_wicks",
+  "wing_stringer",
   "wing_strut",
   "wing_tiedown_ring",
-  "wingtip"
+  "wingtip",
+  "wire_harness"
  ],
  "geometry": {
   "fuselage": {
@@ -399,12 +446,12 @@
   "front_spar": {
    "center": [
     0.23,
-    2.02,
+    2.01,
     0
    ],
    "size": [
-    0.08,
-    0.19,
+    0.07,
+    0.27,
     10.4
    ],
    "explode": [
@@ -415,13 +462,13 @@
   },
   "rear_spar": {
    "center": [
-    -0.36,
-    2.02,
+    -0.35,
+    2.01,
     0
    ],
    "size": [
-    0.28,
-    0.2,
+    0.26,
+    0.25,
     10.4
    ],
    "explode": [
@@ -467,13 +514,13 @@
   "wing_strut": {
    "center": [
     0.46,
-    1.31,
+    1.3,
     0
    ],
    "size": [
-    0.48,
-    1.33,
-    5.2
+    0.36,
+    1.23,
+    5.02
    ],
    "explode": [
     0,
@@ -653,14 +700,14 @@
   },
   "control_lock": {
    "center": [
-    0.85,
-    1.22,
-    -0.3
+    0.84,
+    1.2,
+    -0.29
    ],
    "size": [
-    0.18,
-    0.02,
-    0.03
+    0.1,
+    0.06,
+    0.05
    ],
    "explode": [
     -0.3,
@@ -862,7 +909,7 @@
     0.08
    ],
    "size": [
-    0.02,
+    0.03,
     0.06,
     0.03
    ],
@@ -1759,12 +1806,12 @@
   "muffler_heat_shroud": {
    "center": [
     1.77,
-    0.93,
+    0.91,
     0.06
    ],
    "size": [
     0.37,
-    0.25,
+    0.22,
     0.32
    ],
    "explode": [
@@ -1843,13 +1890,13 @@
   },
   "ignition_switch": {
    "center": [
-    0.9,
+    0.91,
     1.14,
     -0.37
    ],
    "size": [
-    0.02,
-    0.04,
+    0.03,
+    0.03,
     0.04
    ],
    "explode": [
@@ -1984,7 +2031,7 @@
     -0.29
    ],
    "size": [
-    0.02,
+    0.03,
     0.05,
     0.07
    ],
@@ -8695,6 +8742,1369 @@
      2.17,
      1.28,
      -0.12
+    ]
+   }
+  },
+  "intake_gasket": {
+   "center": [
+    1.72,
+    1.26,
+    0.35
+   ],
+   "size": [
+    0.34,
+    0,
+    0.04
+   ],
+   "explode": [
+    0,
+    -0.05,
+    0.1
+   ],
+   "camera": {
+    "pos": [
+     2,
+     1.02,
+     0.66
+    ],
+    "target": [
+     1.86,
+     1.26,
+     0.35
+    ]
+   }
+  },
+  "exhaust_gasket": {
+   "center": [
+    1.73,
+    1.26,
+    0.3
+   ],
+   "size": [
+    0.34,
+    0,
+    0.05
+   ],
+   "explode": [
+    0.1,
+    -0.05,
+    0
+   ],
+   "camera": {
+    "pos": [
+     2.02,
+     1.02,
+     0.61
+    ],
+    "target": [
+     1.86,
+     1.26,
+     0.3
+    ]
+   }
+  },
+  "egt_probe": {
+   "center": [
+    1.75,
+    1.22,
+    0.3
+   ],
+   "size": [
+    0.38,
+    0.03,
+    0.07
+   ],
+   "explode": [
+    0.12,
+    0,
+    0.07
+   ],
+   "camera": {
+    "pos": [
+     2.17,
+     1.15,
+     0.6
+    ],
+    "target": [
+     1.89,
+     1.22,
+     0.3
+    ]
+   }
+  },
+  "heat_shroud": {
+   "center": [
+    1.78,
+    1.02,
+    0
+   ],
+   "size": [
+    0.29,
+    0.07,
+    0.15
+   ],
+   "explode": [
+    0,
+    0.13,
+    0
+   ],
+   "camera": {
+    "pos": [
+     2.14,
+     1.35,
+     0.6
+    ],
+    "target": [
+     1.78,
+     1.02,
+     0
+    ]
+   }
+  },
+  "muffler_core": {
+   "center": [
+    1.77,
+    0.96,
+    0
+   ],
+   "size": [
+    0.29,
+    0.11,
+    0.12
+   ],
+   "explode": [
+    0.33,
+    0,
+    0
+   ],
+   "camera": {
+    "pos": [
+     2.2,
+     1.22,
+     0.58
+    ],
+    "target": [
+     1.77,
+     0.96,
+     0
+    ]
+   }
+  },
+  "cabin_heat_valve": {
+   "center": [
+    1.33,
+    0.9,
+    0.23
+   ],
+   "size": [
+    0.09,
+    0.1,
+    0.11
+   ],
+   "explode": [
+    0.05,
+    0,
+    0.12
+   ],
+   "camera": {
+    "pos": [
+     1.61,
+     1,
+     0.53
+    ],
+    "target": [
+     1.33,
+     0.9,
+     0.23
+    ]
+   }
+  },
+  "cabin_heat_duct": {
+   "center": [
+    1.56,
+    0.99,
+    0.14
+   ],
+   "size": [
+    0.4,
+    0.24,
+    0.25
+   ],
+   "explode": [
+    0,
+    -0.22,
+    0
+   ],
+   "camera": {
+    "pos": [
+     2.12,
+     1.29,
+     1.17
+    ],
+    "target": [
+     1.56,
+     0.99,
+     0.14
+    ]
+   }
+  },
+  "baffle_seal": {
+   "center": [
+    1.78,
+    1.49,
+    0
+   ],
+   "size": [
+    0.59,
+    0.1,
+    0.72
+   ],
+   "explode": [
+    0,
+    0.16,
+    0
+   ],
+   "camera": {
+    "pos": [
+     2.88,
+     2.6,
+     1.47
+    ],
+    "target": [
+     1.78,
+     1.49,
+     0
+    ]
+   }
+  },
+  "engine_mount_isolator": {
+   "center": [
+    1.46,
+    1.37,
+    0.12
+   ],
+   "size": [
+    0.03,
+    0.26,
+    0.04
+   ],
+   "explode": [
+    -0.03,
+    0,
+    0.12
+   ],
+   "camera": {
+    "pos": [
+     1.22,
+     1.62,
+     0.44
+    ],
+    "target": [
+     1.46,
+     1.48,
+     0.12
+    ]
+   }
+  },
+  "battery_box": {
+   "center": [
+    1.4,
+    1.35,
+    -0.3
+   ],
+   "size": [
+    0.19,
+    0.17,
+    0.15
+   ],
+   "explode": [
+    0.2,
+    -0.02,
+    -0.16
+   ],
+   "camera": {
+    "pos": [
+     1.84,
+     1.68,
+     -0.7
+    ],
+    "target": [
+     1.4,
+     1.35,
+     -0.3
+    ]
+   }
+  },
+  "external_power_relay": {
+   "center": [
+    1.33,
+    1.07,
+    -0.35
+   ],
+   "size": [
+    0.04,
+    0.06,
+    0.04
+   ],
+   "explode": [
+    0.2,
+    -0.04,
+    -0.09
+   ],
+   "camera": {
+    "pos": [
+     1.54,
+     1.21,
+     -0.69
+    ],
+    "target": [
+     1.33,
+     1.07,
+     -0.35
+    ]
+   }
+  },
+  "battery_relay": {
+   "center": [
+    1.33,
+    1.07,
+    -0.29
+   ],
+   "size": [
+    0.04,
+    0.06,
+    0.04
+   ],
+   "explode": [
+    0.24,
+    -0.04,
+    0
+   ],
+   "camera": {
+    "pos": [
+     1.54,
+     1.21,
+     -0.62
+    ],
+    "target": [
+     1.33,
+     1.07,
+     -0.29
+    ]
+   }
+  },
+  "starter_relay": {
+   "center": [
+    1.33,
+    1.07,
+    -0.25
+   ],
+   "size": [
+    0.04,
+    0.06,
+    0.04
+   ],
+   "explode": [
+    0.2,
+    -0.04,
+    0.09
+   ],
+   "camera": {
+    "pos": [
+     1.54,
+     1.21,
+     -0.58
+    ],
+    "target": [
+     1.33,
+     1.07,
+     -0.25
+    ]
+   }
+  },
+  "current_sensor": {
+   "center": [
+    1.32,
+    1.14,
+    -0.24
+   ],
+   "size": [
+    0.03,
+    0.07,
+    0.01
+   ],
+   "explode": [
+    0.18,
+    0.08,
+    0.1
+   ],
+   "camera": {
+    "pos": [
+     1.67,
+     1.25,
+     -0.03
+    ],
+    "target": [
+     1.32,
+     1.14,
+     -0.24
+    ]
+   }
+  },
+  "ground_strap": {
+   "center": [
+    1.45,
+    1.2,
+    0.13
+   ],
+   "size": [
+    0.11,
+    0.09,
+    0.06
+   ],
+   "explode": [
+    0.05,
+    -0.18,
+    0.12
+   ],
+   "camera": {
+    "pos": [
+     1.58,
+     1.09,
+     0.51
+    ],
+    "target": [
+     1.45,
+     1.2,
+     0.13
+    ]
+   }
+  },
+  "standby_battery": {
+   "center": [
+    1.04,
+    1.28,
+    -0.34
+   ],
+   "size": [
+    0.12,
+    0.13,
+    0.18
+   ],
+   "explode": [
+    0.24,
+    0.05,
+    -0.12
+   ],
+   "camera": {
+    "pos": [
+     1.48,
+     1.55,
+     -0.58
+    ],
+    "target": [
+     1.04,
+     1.28,
+     -0.34
+    ]
+   }
+  },
+  "standby_battery_controller": {
+   "center": [
+    1,
+    1.28,
+    -0.19
+   ],
+   "size": [
+    0.03,
+    0.07,
+    0.09
+   ],
+   "explode": [
+    0.24,
+    0.02,
+    0.02
+   ],
+   "camera": {
+    "pos": [
+     1.34,
+     1.43,
+     -0.02
+    ],
+    "target": [
+     1,
+     1.28,
+     -0.19
+    ]
+   }
+  },
+  "air_data_computer": {
+   "center": [
+    1.04,
+    1.32,
+    0.1
+   ],
+   "size": [
+    0.11,
+    0.1,
+    0.06
+   ],
+   "explode": [
+    0.24,
+    0.04,
+    0.02
+   ],
+   "camera": {
+    "pos": [
+     1.35,
+     1.47,
+     0.33
+    ],
+    "target": [
+     1.04,
+     1.32,
+     0.1
+    ]
+   }
+  },
+  "engine_airframe_unit": {
+   "center": [
+    1.04,
+    1.32,
+    0.22
+   ],
+   "size": [
+    0.11,
+    0.16,
+    0.06
+   ],
+   "explode": [
+    0.26,
+    0.04,
+    0.12
+   ],
+   "camera": {
+    "pos": [
+     1.39,
+     1.49,
+     0.48
+    ],
+    "target": [
+     1.04,
+     1.32,
+     0.22
+    ]
+   }
+  },
+  "bus_bar": {
+   "center": [
+    0.97,
+    1.07,
+    -0.25
+   ],
+   "size": [
+    0.04,
+    0.06,
+    0.28
+   ],
+   "explode": [
+    0.2,
+    -0.05,
+    0
+   ],
+   "camera": {
+    "pos": [
+     1.6,
+     0.93,
+     -0.06
+    ],
+    "target": [
+     0.97,
+     1.07,
+     -0.25
+    ]
+   }
+  },
+  "panel_cooling_fan": {
+   "center": [
+    1.03,
+    1.41,
+    -0.03
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.11
+   ],
+   "explode": [
+    0.22,
+    0.06,
+    0
+   ],
+   "camera": {
+    "pos": [
+     1.28,
+     1.72,
+     0.11
+    ],
+    "target": [
+     1.03,
+     1.41,
+     -0.03
+    ]
+   }
+  },
+  "avionics_rack": {
+   "center": [
+    -1.92,
+    0.85,
+    0
+   ],
+   "size": [
+    0.58,
+    0.21,
+    0.88
+   ],
+   "explode": [
+    0.16,
+    -0.1,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.59,
+     2.09,
+     -1.66
+    ],
+    "target": [
+     -1.92,
+     0.85,
+     0
+    ]
+   }
+  },
+  "integrated_avionics_unit": {
+   "center": [
+    -1.76,
+    0.85,
+    0
+   ],
+   "size": [
+    0.25,
+    0.14,
+    0.18
+   ],
+   "explode": [
+    0.32,
+    0.05,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -1.2,
+     1.18,
+     -0.44
+    ],
+    "target": [
+     -1.76,
+     0.85,
+     0
+    ]
+   }
+  },
+  "tailcone_cooling_fan": {
+   "center": [
+    -1.72,
+    0.96,
+    0.02
+   ],
+   "size": [
+    0.16,
+    0.03,
+    0.14
+   ],
+   "explode": [
+    0.02,
+    0.2,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -1.46,
+     1.34,
+     -0.17
+    ],
+    "target": [
+     -1.72,
+     0.96,
+     0.02
+    ]
+   }
+  },
+  "transponder_unit": {
+   "center": [
+    -2.12,
+    0.85,
+    -0.04
+   ],
+   "size": [
+    0.19,
+    0.14,
+    0.05
+   ],
+   "explode": [
+    0.2,
+    0.08,
+    -0.14
+   ],
+   "camera": {
+    "pos": [
+     -1.8,
+     1.08,
+     -0.44
+    ],
+    "target": [
+     -2.12,
+     0.85,
+     -0.04
+    ]
+   }
+  },
+  "ahrs_unit": {
+   "center": [
+    -2.12,
+    0.8,
+    0.27
+   ],
+   "size": [
+    0.16,
+    0.09,
+    0.24
+   ],
+   "explode": [
+    0,
+    0.18,
+    0.05
+   ],
+   "camera": {
+    "pos": [
+     -1.8,
+     1.2,
+     0.72
+    ],
+    "target": [
+     -2.12,
+     0.8,
+     0.27
+    ]
+   }
+  },
+  "roll_servo": {
+   "center": [
+    -0.09,
+    2.01,
+    3
+   ],
+   "size": [
+    0.07,
+    0.08,
+    0.2
+   ],
+   "explode": [
+    0.02,
+    -0.22,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.36,
+     2.28,
+     3.34
+    ],
+    "target": [
+     -0.09,
+     2.01,
+     3
+    ]
+   }
+  },
+  "pitch_servo": {
+   "center": [
+    -3.06,
+    0.8,
+    -0.16
+   ],
+   "size": [
+    0.18,
+    0.08,
+    0.23
+   ],
+   "explode": [
+    0.02,
+    0.16,
+    -0.12
+   ],
+   "camera": {
+    "pos": [
+     -2.78,
+     1.23,
+     -0.63
+    ],
+    "target": [
+     -3.06,
+     0.8,
+     -0.16
+    ]
+   }
+  },
+  "magnetometer": {
+   "center": [
+    -0.05,
+    2.05,
+    -4.24
+   ],
+   "size": [
+    0.1,
+    0.08,
+    0.14
+   ],
+   "explode": [
+    0,
+    -0.22,
+    0
+   ],
+   "camera": {
+    "pos": [
+     0.21,
+     1.87,
+     -4.53
+    ],
+    "target": [
+     -0.05,
+     2.05,
+     -4.24
+    ]
+   }
+  },
+  "wire_harness": {
+   "center": [
+    -0.46,
+    0.93,
+    -0.09
+   ],
+   "size": [
+    3.57,
+    0.74,
+    0.64
+   ],
+   "explode": [
+    0,
+    0.25,
+    -0.2
+   ],
+   "camera": {
+    "pos": [
+     1.99,
+     5.12,
+     -7.08
+    ],
+    "target": [
+     -0.46,
+     0.93,
+     -0.09
+    ]
+   }
+  },
+  "carry_through_spar": {
+   "center": [
+    -0.11,
+    1.97,
+    0
+   ],
+   "size": [
+    0.73,
+    0.18,
+    1
+   ],
+   "explode": [
+    0,
+    0.35,
+    0
+   ],
+   "camera": {
+    "pos": [
+     1.63,
+     3.09,
+     1.5
+    ],
+    "target": [
+     0.23,
+     1.97,
+     0
+    ]
+   }
+  },
+  "wing_attach_fitting": {
+   "center": [
+    -0.12,
+    1.97,
+    0
+   ],
+   "size": [
+    0.74,
+    0.12,
+    1.5
+   ],
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "camera": {
+    "pos": [
+     0.92,
+     2.48,
+     0.26
+    ],
+    "target": [
+     0.23,
+     1.97,
+     0.56
+    ]
+   }
+  },
+  "wing_stringer": {
+   "center": [
+    0.04,
+    2.01,
+    0
+   ],
+   "size": [
+    0.81,
+    0.28,
+    10.28
+   ],
+   "explode": [
+    0,
+    0.3,
+    0
+   ],
+   "camera": {
+    "pos": [
+     5.34,
+     8.08,
+     9.71
+    ],
+    "target": [
+     0.04,
+     2.01,
+     2.88
+    ]
+   }
+  },
+  "door_post": {
+   "center": [
+    0.07,
+    1.19,
+    0
+   ],
+   "size": [
+    1.07,
+    1.39,
+    1.1
+   ],
+   "explode": [
+    0,
+    -0.5,
+    0
+   ],
+   "camera": {
+    "pos": [
+     3.05,
+     2.35,
+     2.98
+    ],
+    "target": [
+     0.4,
+     1.19,
+     0
+    ]
+   }
+  },
+  "strut_attach_fitting": {
+   "center": [
+    0.44,
+    1.32,
+    0
+   ],
+   "size": [
+    0.41,
+    1.54,
+    5.16
+   ],
+   "explode": [
+    0,
+    0.3,
+    0
+   ],
+   "camera": {
+    "pos": [
+     0.76,
+     2.15,
+     2.95
+    ],
+    "target": [
+     0.3,
+     1.98,
+     2.52
+    ]
+   }
+  },
+  "stabilizer_spar": {
+   "center": [
+    -4.29,
+    0.88,
+    0
+   ],
+   "size": [
+    0.49,
+    0.1,
+    2.9
+   ],
+   "explode": [
+    0,
+    -0.3,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.65,
+     4.78,
+     4.16
+    ],
+    "target": [
+     -4.29,
+     0.88,
+     0
+    ]
+   }
+  },
+  "stabilizer_rib": {
+   "center": [
+    -4.19,
+    0.88,
+    0
+   ],
+   "size": [
+    0.67,
+    0.09,
+    2.09
+   ],
+   "explode": [
+    0,
+    0.3,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -3.54,
+     1.69,
+     1.32
+    ],
+    "target": [
+     -4.25,
+     0.88,
+     0.62
+    ]
+   }
+  },
+  "fin_spar": {
+   "center": [
+    -4.8,
+    1.53,
+    0
+   ],
+   "size": [
+    0.82,
+    1.19,
+    0.09
+   ],
+   "explode": [
+    0,
+    0,
+    0.35
+   ],
+   "camera": {
+    "pos": [
+     -2.73,
+     2.35,
+     2.48
+    ],
+    "target": [
+     -4.8,
+     1.53,
+     0
+    ]
+   }
+  },
+  "fin_rib": {
+   "center": [
+    -4.55,
+    1.58,
+    0
+   ],
+   "size": [
+    1.17,
+    0.86,
+    0.1
+   ],
+   "explode": [
+    0,
+    0,
+    -0.35
+   ],
+   "camera": {
+    "pos": [
+     -3.63,
+     2.73,
+     1.01
+    ],
+    "target": [
+     -4.5,
+     1.58,
+     0
+    ]
+   }
+  },
+  "flap_bellcrank": {
+   "center": [
+    -0.55,
+    1.96,
+    0
+   ],
+   "size": [
+    0.15,
+    0.08,
+    3.23
+   ],
+   "explode": [
+    0,
+    -0.22,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.69,
+     2.37,
+     1.78
+    ],
+    "target": [
+     -0.55,
+     1.96,
+     1.55
+    ]
+   }
+  },
+  "flap_motor": {
+   "center": [
+    -0.56,
+    2,
+    1.93
+   ],
+   "size": [
+    0.15,
+    0.06,
+    0.1
+   ],
+   "explode": [
+    0,
+    -0.28,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.43,
+     2.33,
+     1.66
+    ],
+    "target": [
+     -0.56,
+     2,
+     1.93
+    ]
+   }
+  },
+  "flap_jackscrew": {
+   "center": [
+    -0.61,
+    1.99,
+    1.71
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.39
+   ],
+   "explode": [
+    0,
+    -0.16,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -0.93,
+     2.71,
+     2.11
+    ],
+    "target": [
+     -0.61,
+     1.99,
+     1.71
+    ]
+   }
+  },
+  "flap_cable": {
+   "center": [
+    -0.55,
+    1.95,
+    0
+   ],
+   "size": [
+    0.15,
+    0.04,
+    3.06
+   ],
+   "explode": [
+    0,
+    0.3,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -4.75,
+     7.55,
+     0.84
+    ],
+    "target": [
+     -0.55,
+     1.95,
+     0
+    ]
+   }
+  },
+  "elevator_torque_tube": {
+   "center": [
+    -4.55,
+    0.88,
+    0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "explode": [
+    -0.3,
+    0.06,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -4.8,
+     1.19,
+     0.31
+    ],
+    "target": [
+     -4.55,
+     0.88,
+     0
+    ]
+   }
+  },
+  "elevator_bellcrank": {
+   "center": [
+    -4.51,
+    0.88,
+    -0.05
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.03
+   ],
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -4.39,
+     1.04,
+     -0.46
+    ],
+    "target": [
+     -4.51,
+     0.88,
+     -0.05
+    ]
+   }
+  },
+  "trim_actuator": {
+   "center": [
+    -4.39,
+    0.86,
+    0.2
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.17
+   ],
+   "explode": [
+    0,
+    -0.26,
+    0
+   ],
+   "camera": {
+    "pos": [
+     -4.19,
+     1.38,
+     0.61
+    ],
+    "target": [
+     -4.39,
+     0.86,
+     0.2
+    ]
+   }
+  },
+  "trim_chain": {
+   "center": [
+    0.71,
+    0.82,
+    0.02
+   ],
+   "size": [
+    0.05,
+    0.17,
+    0.05
+   ],
+   "explode": [
+    0,
+    0,
+    0.16
+   ],
+   "camera": {
+    "pos": [
+     0.51,
+     0.97,
+     0.35
+    ],
+    "target": [
+     0.71,
+     0.82,
+     0.02
     ]
    }
   }
