@@ -1,0 +1,315 @@
+{
+ "id": "E200",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 241,
+ "title_ar": "داخل الماغنيتو: المغناطيس الدوار",
+ "title_en": "Inside the magneto: the rotating magnet",
+ "ata": [
+  "74",
+  "74-10"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمّي القطع الثلاث التي يمر فيها المجال: المغناطيس الدوّار وحذاءا القطبين والقلب الحديدي.",
+  "أن يصف كيف يكبر المجال في القلب ويصغر وينقلب مع دوران المغناطيس.",
+  "أن يعرّف وضع التعادل ويشرح لماذا يكون القلب فيه فارغاً والمغناطيس بكامل قوته.",
+  "أن يشرح لماذا تنتظر النقاط فجوة E ولا تفتح عند التعادل."
+ ],
+ "objectives_en": [
+  "Name the three parts that the field passes through: the rotating magnet, the pole shoes and the iron core.",
+  "Describe how the field in the core grows, falls and reverses as the magnet turns.",
+  "Define the neutral position and explain why the core is empty there while the magnet is at full strength.",
+  "Explain why the points wait for the E-gap and do not open at neutral."
+ ],
+ "summary_ar": "قطعة واحدة تدور في مؤخرة المحرك وتصنع المجال الذي تولد منه الشرارة. كيف يعبر هذا المجال القلب الحديدي، ولماذا يختفي منه عند التعادل، ولماذا ينتظر الماغنيتو خطوة بعده.",
+ "summary_en": "One turning part at the back of the engine makes the field that the spark is born from. How that field crosses the iron core, why it leaves the core at neutral, and why the magneto waits one step more.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شرارة لا تعرف البطارية",
+   "heading_en": "A spark that does not know the battery",
+   "text": "لو انقطعت كهرباء الطائرة كلها في الجو لبقي المحرك يعمل. من أين تأتي الشرارة إذن؟ من مغناطيس دائم يدور في مؤخرة المحرك، ولا يحتاج إلا إلى من يديره.\n\nشرح الدرس E083 الماغنيتو (Magneto) كله، وشرح الدرس E134 الحث. هنا ندخل إلى قلب الجهاز ونتابع شيئاً واحداً: ماذا يفعل المغناطيس بالحديد من حوله وهو يدور.\n\nوتنبيه عن الاسم: سمّت دروس سابقة الجهاز كله «المغناطيس». هنا نسمي الجهاز «الماغنيتو»، ونترك كلمة «المغناطيس» للقطعة التي تدور في داخله.",
+   "text_en": "If all the airplane's electricity failed in flight, the engine would keep running. So where does the spark come from? From a permanent magnet that turns at the back of the engine and needs nothing but something to turn it.\n\nLesson E083 explained the whole magneto, and lesson E134 explained induction. Here we go into the heart of the device and follow one thing only: what the magnet does to the iron around it as it turns.\n\nA note on the name: in Arabic, earlier lessons used the word for \"magnet\" for the whole device. Here the device is the magneto, and \"magnet\" means only the part that turns inside it."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث قطع وطريقان",
+   "heading_en": "Three parts and two ways",
+   "text": "المغناطيس الدوّار (Rotating magnet) مغناطيس دائم على عمود يديره المحرك بتروس. يدور في فجوة ضيقة بين قطعتين من الحديد هما حذاءا القطبين (Pole shoes). ويصل بين الحذاءين من فوق قلب حديدي (Iron core) يمر داخل الملف.\n\nخطوط المجال المغناطيسي (Magnetic field) تخرج من القطب الشمالي وتعود إلى الجنوبي، وتفضّل الحديد على الهواء. وأمامها طريقان. الطريق الطويل يصعد في حذاء، ويعبر القلب، وينزل في الحذاء الآخر. والطريق المختصر يمر في أطراف الحذاءين ولا يصل إلى القلب.\n\nوضع المغناطيس هو الذي يختار الطريق. وهذا كل السر.",
+   "text_en": "The rotating magnet is a permanent magnet on a shaft that the engine turns through gears. It turns in a narrow gap between two pieces of iron, the pole shoes. Above them an iron core joins the two shoes and passes through the coil.\n\nThe lines of the magnetic field leave the north pole and return to the south pole, and they prefer iron to air. They have two ways to go. The long way goes up one shoe, across the core and down the other shoe. The short way goes through the ends of the shoes and never reaches the core.\n\nThe magnet's position chooses the way. That is the whole secret."
+  },
+  {
+   "type": "text",
+   "heading": "من المواجهة الكاملة إلى التعادل",
+   "heading_en": "From full register to neutral",
+   "text": "حين يقف القطب الشمالي أمام حذاء والجنوبي أمام الحذاء الآخر تماماً يعبر القلب أكبر قدر من المجال. هذا وضع المواجهة الكاملة (Full register).\n\nثم يدور المغناطيس، فيبتعد القطبان عن الحذاءين، ويأخذ عدد متزايد من الخطوط الطريق المختصر، فينقص المجال في القلب. وحين يقف قطب في الوسط بين الحذاءين تأخذ الخطوط كلها الطريق المختصر، ولا يعبر القلب شيء. هذا وضع التعادل (Neutral position). المغناطيس لم يضعف، لكن مجاله لا يمر حيث الملف.\n\nوبعد التعادل يعود المجال إلى القلب من الجهة المعاكسة، لأن كل قطب صار أقرب إلى الحذاء الآخر. فالمجال في القلب يكبر، ثم يصغر إلى الصفر، ثم ينقلب.\n\nكم مرة في الدورة؟ يرسم كتاب المحركات (PP) مغناطيساً بأربعة أقطاب، فينقلب المجال أربع مرات في الدورة الواحدة. ومجسمنا يرسم قطبين، فينقلب مرتين. الفكرة واحدة، وعدد الأقطاب في ماغنيتو طائرتك في دليل صانعه.",
+   "text_en": "When the north pole stands exactly in front of one shoe and the south pole in front of the other, the most field crosses the core. This is the full register position.\n\nThen the magnet turns, the poles move away from the shoes, more and more lines take the short way, and the field in the core falls. When a pole stands in the middle between the two shoes, all the lines take the short way and nothing crosses the core. This is the neutral position. The magnet has not become weaker, but its field does not pass where the coil is.\n\nAfter neutral the field comes back to the core from the opposite side, because each pole is now nearer to the other shoe. So the field in the core grows, falls to zero, and reverses.\n\nHow often in one turn? The powerplant handbook (PP) draws a magnet with four poles, so the field reverses four times in one turn. Our model draws two poles, so it reverses twice. The idea is the same, and the number of poles in your airplane's magneto is in its maker's manual."
+  },
+  {
+   "type": "text",
+   "heading": "الملف لا يرى إلا التغيّر",
+   "heading_en": "The coil sees only change",
+   "text": "تذكّر شرط الدرس E134: الجهد يظهر حين يتغير المجال في اللفات، لا حين يكون قوياً. عند المواجهة الكاملة المجال في أعلى قيمة، لكنه في تلك اللحظة يكاد لا يتغير. وحول التعادل المجال صغير، لكنه يتغير بأسرع ما يكون لأنه ينقلب.\n\nوللسرعة حساب أيضاً. مغناطيس يدور ببطء يغيّر المجال ببطء، فيكون الجهد قليلاً. لهذا يحتاج التشغيل إلى مساعدة تراها في الدرس E203.",
+   "text_en": "Remember the condition in lesson E134: a voltage appears when the field in the turns changes, not when it is strong. At full register the field is at its highest, but at that moment it hardly changes. Around neutral the field is small, but it changes at its fastest, because it is reversing.\n\nSpeed counts too. A magnet that turns slowly changes the field slowly, so the voltage is small. That is why starting needs help, which you will see in lesson E203."
+  },
+  {
+   "type": "text",
+   "heading": "فجوة E: امسك المجال ثم اتركه",
+   "heading_en": "The E-gap: hold the field, then let it go",
+   "text": "لو تُرك المغناطيس وحده لانقلب المجال بالتدريج، والشرارة تحتاج انقلاباً مفاجئاً. الحل أن نمسك المجال ثم نتركه.\n\nقرب المواجهة الكاملة تُغلق نقاط القطع (Breaker points)، فتكتمل دائرة الملف. وما إن يبدأ المجال بالنقصان حتى يسري في الملف تيار يقاوم النقصان، كما يقول قانون لنز (Lenz's law). فيبقى المجال في القلب عالياً في اتجاهه القديم، بينما يتجاوز المغناطيس التعادل ويشدّه إلى الاتجاه المعاكس.\n\nبعد التعادل ببضع درجات يأتي أفضل موضع للترك. اسمه فجوة E (E-gap)، والحرف من كلمة Efficiency أي الكفاءة. هناك تفتح النقاط، فينقطع التيار، وينقلب المجال دفعة واحدة. ومن هذا الانقلاب المفاجئ تولد نبضة الجهد العالي. أما كيف تفتح النقاط وما دور المكثف فموضوع الدرس E201.",
+   "text_en": "Left alone, the magnet would reverse the field little by little, and a spark needs a sudden reversal. The answer is to hold the field and then let it go.\n\nNear full register the breaker points close and complete the coil's circuit. As soon as the field starts to fall, a current runs in the coil that resists the fall, as Lenz's law says. So the field in the core stays high in its old direction, while the magnet goes past neutral and pulls it the opposite way.\n\nA few degrees past neutral comes the best place to let go. It is called the E-gap, and the letter stands for efficiency. There the points open, the current stops, and the field reverses all at once. The high-voltage pulse is born from this sudden reversal. How the points open and what the capacitor does is the subject of lesson E201."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "magnet_flux",
+   "caption": "المغناطيس يدور والمجال في القلب يكبر ويختفي وينقلب، ثم يمسكه تيار الملف حتى فجوة E",
+   "caption_en": "The magnet turns; the field in the core grows, disappears and reverses, and then the coil's current holds it until the E-gap",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "يصير جسم الماغنيتو شفافاً: المغناطيس الدوّار على العمود، والملف فوقه مباشرة.",
+     "text_en": "The magneto's housing turns to glass: the rotating magnet on its shaft, and the coil right above it."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "ننظر الآن في اتجاه العمود. القطبان أمام الحذاءين: خطوط المجال كلها تعبر القلب داخل الملف.",
+     "text_en": "Now we look along the shaft. The poles face the shoes: all the field lines cross the core inside the coil."
+    },
+    {
+     "at": 0.4,
+     "show": 0.53,
+     "text": "التعادل: كل قطب في الوسط بين الحذاءين. تأخذ الخطوط الطريق المختصر، والمنحنى يصل إلى الصفر.",
+     "text_en": "Neutral: each pole is in the middle between the shoes. The lines take the short way, and the curve reaches zero."
+    },
+    {
+     "at": 0.57,
+     "show": 0.7,
+     "text": "يكمل المغناطيس دورانه، فيعود المجال إلى القلب بالاتجاه المعاكس، وينزل المنحنى تحت الخط.",
+     "text_en": "The magnet goes on turning; the field comes back to the core in the opposite direction, and the curve goes below the line."
+    },
+    {
+     "at": 0.75,
+     "show": 0.91,
+     "text": "الآن والنقاط مغلقة: تيار الملف يمسك المجال، والمغناطيس يتجاوز التعادل بقليل. هذه الزاوية هي فجوة E.",
+     "text_en": "Now with the points closed: the coil's current holds the field while the magnet goes a little past neutral. This angle is the E-gap."
+    },
+    {
+     "at": 0.935,
+     "show": 0.99,
+     "text": "تفتح النقاط: ينقطع التيار، وينقلب المجال دفعة واحدة. من هذه القفزة تولد الشرارة.",
+     "text_en": "The points open: the current stops and the field reverses all at once. The spark is born from this jump."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المغناطيس الدوّار داخل الماغنيتو، والملف على قلبه الحديدي فوقه",
+   "label_en": "Show on the airplane: the rotating magnet inside the magneto, and the coil on its iron core above it",
+   "parts": [
+    "magneto_rotor",
+    "magneto_coil",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "كيف يعرف الفني أن المغناطيس في فجوة E؟",
+   "title_en": "How does the mechanic know that the magnet is at the E-gap?",
+   "items": [
+    "يأخذ الزاوية من دليل صانع الماغنيتو. تختلف من طراز إلى طراز، ولا تصلح زاوية جهاز لجهاز آخر.",
+    "يضع المغناطيس في الموضع بالعلامة التي وضعها الصانع: سن مشطوف يقابل علامة، أو درجة مقطوعة في طرف الكامة، أو مسمار توقيت.",
+    "يتأكد أن النقاط تبدأ بالفتح في هذا الموضع بالذات. هذا هو التوقيت الداخلي.",
+    "بعدها فقط يوقّت الماغنيتو مع المحرك، كما في الدرس E204."
+   ],
+   "items_en": [
+    "He takes the angle from the magneto maker's manual. It differs from model to model, and one unit's angle does not suit another.",
+    "He sets the magnet with the mark that the maker provided: a chamfered tooth against a mark, a step cut in the end of the cam, or a timing pin.",
+    "He makes sure that the points begin to open at exactly this place. This is the internal timing.",
+    "Only then does he time the magneto to the engine, as in lesson E204."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حركة يد تكفي",
+   "title_en": "A push by hand is enough",
+   "text": "المغناطيس الدائم لا يُطفأ. كل حركة للمروحة تديره، وفي الوصلة الدافعة ما يجعل الحركة البطيئة شرارة. لا يمنع الشرارة إلا السلك الأرضي، وقد يكون مقطوعاً. عامل المروحة كأنها حية دائماً.",
+   "text_en": "A permanent magnet cannot be switched off. Every movement of the propeller turns it, and the impulse coupling can make a spark out of a slow movement. Only the P-lead prevents the spark, and it may be broken. Always treat the propeller as live."
+  },
+  {
+   "type": "check",
+   "q_ar": "ماغنيتو منزوع على الطاولة. تدير عموده بأصابعك فيتوقف من نفسه في مواضع معينة، كأن شيئاً يمسكه. هل هو تالف؟",
+   "q_en": "A magneto is off the engine, on the bench. You turn its shaft with your fingers and it stops by itself at certain places, as if something held it. Is it damaged?",
+   "a_ar": "ليس بالضرورة. المغناطيس يمسك نفسه في وضع التعادل، حيث يجد مجاله أقصر طريق في أطراف الحذاءين. ويستعمل الفني هذه الصفة نفسها ليجد نقطة البداية قبل قياس فجوة E.",
+   "a_en": "Not necessarily. The magnet holds itself at the neutral position, where its field finds the shortest way through the ends of the shoes. The mechanic uses this very habit to find the starting point before measuring the E-gap."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الشرارة تأتي حين يكون المجال في القلب أقوى ما يكون.» تأتي حين ينقلب المجال فجأة، والنقاط تفتح بعد التعادل لا عند المواجهة الكاملة.\n\n«عند التعادل يفقد المغناطيس قوته.» قوته كما هي، ومجاله يمر في الطريق المختصر.\n\n«فجوة E مسافة تُقاس بشريحة.» هي زاوية بعد التعادل، وليست الفتحة بين التماسين.",
+   "text_en": "\"The spark comes when the field in the core is at its strongest.\" It comes when the field reverses suddenly, and the points open after neutral, not at full register.\n\n\"At neutral the magnet loses its strength.\" Its strength is the same, and its field takes the short way.\n\n\"The E-gap is a distance measured with a feeler gauge.\" It is an angle past neutral, not the opening between the contacts."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المغناطيس الدوّار يرسل مجاله في القلب عند المواجهة الكاملة، ويحرمه منه عند التعادل، ثم يعيده بالاتجاه المعاكس. وتيار الملف يمسك المجال حتى فجوة E، وهناك تفتح النقاط فينقلب المجال دفعة واحدة. كل ما بعد ذلك في الدروس القادمة يعمل على هذه اللحظة.",
+   "text_en": "The rotating magnet sends its field through the core at full register, takes it away at neutral, and gives it back in the opposite direction. The coil's current holds the field until the E-gap, where the points open and the field reverses all at once. Everything in the next lessons works on this moment."
+  }
+ ],
+ "key_terms": [
+  "magneto",
+  "rotating_magnet",
+  "pole_shoe",
+  "magnetic_field",
+  "magnetic_pole",
+  "full_register",
+  "neutral_position",
+  "e_gap",
+  "breaker_points",
+  "lenz_law",
+  "electromagnetic_induction"
+ ],
+ "facts_used": [],
+ "parts": [
+  "magneto_rotor",
+  "magneto_coil",
+  "magnetos",
+  "breaker_points",
+  "magneto_drive_gear"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "المغناطيس في وضع التعادل. ماذا يعبر القلب الحديدي داخل الملف؟",
+   "q_en": "The magnet is at the neutral position. What crosses the iron core inside the coil?",
+   "choices_ar": [
+    "أكبر قدر من المجال",
+    "نصف المجال من كل جهة",
+    "لا شيء، فالخطوط كلها في أطراف الحذاءين",
+    "تيار الملف الثانوي"
+   ],
+   "choices_en": [
+    "The most field",
+    "Half of the field from each side",
+    "Nothing; all the lines are in the ends of the shoes",
+    "The secondary coil's current"
+   ],
+   "answer": 2,
+   "explain_ar": "عند التعادل يقف قطب في الوسط بين الحذاءين، فتأخذ الخطوط كلها الطريق المختصر ولا تصل إلى القلب.",
+   "explain_en": "At neutral a pole stands in the middle between the shoes, so all the lines take the short way and do not reach the core."
+  },
+  {
+   "q_ar": "ماذا يحدث للمجال في القلب بعد أن يتجاوز المغناطيس التعادل؟",
+   "q_en": "What happens to the field in the core after the magnet has passed neutral?",
+   "choices_ar": [
+    "يعود بالاتجاه المعاكس",
+    "يعود بالاتجاه نفسه",
+    "يبقى صفراً حتى تكمل الدورة",
+    "ينتقل إلى الموزّع"
+   ],
+   "choices_en": [
+    "It comes back in the opposite direction",
+    "It comes back in the same direction",
+    "It stays zero until the turn is complete",
+    "It moves to the distributor"
+   ],
+   "answer": 0,
+   "explain_ar": "كل قطب صار أقرب إلى الحذاء الآخر، فتدخل الخطوط القلب من الجهة المعاكسة.",
+   "explain_en": "Each pole is now nearer to the other shoe, so the lines enter the core from the opposite side."
+  },
+  {
+   "q_ar": "لماذا لا تفتح النقاط عند التعادل بالذات؟",
+   "q_en": "Why do the points not open exactly at neutral?",
+   "choices_ar": [
+    "لأن المغناطيس يكون ضعيفاً هناك",
+    "لأن الكامة لا تصل إلى التماسين",
+    "لأن الموزّع يكون بين قطبين",
+    "لأن الانقلاب المفاجئ يكون أكبر بعد التعادل بقليل، والتيار ما زال يمسك المجال القديم"
+   ],
+   "choices_en": [
+    "Because the magnet is weak there",
+    "Because the cam does not reach the contacts",
+    "Because the distributor is between two electrodes",
+    "Because the sudden reversal is greatest a little after neutral, while the current still holds the old field"
+   ],
+   "answer": 3,
+   "explain_ar": "التيار يمسك المجال في اتجاهه القديم، والمغناطيس بعد التعادل يشد إلى الاتجاه الجديد. عند فجوة E يكون التغيّر لحظة الفتح أقوى ما يكون.",
+   "explain_en": "The current holds the field in its old direction, and past neutral the magnet pulls it to the new one. At the E-gap the change at the moment of opening is at its strongest."
+  },
+  {
+   "q_ar": "ماذا يعني الحرف E في فجوة E، وما الذي تصفه الفجوة؟",
+   "q_en": "What does the E in E-gap stand for, and what does the gap describe?",
+   "choices_ar": [
+    "الكهرباء، والمسافة بين التماسين",
+    "الكفاءة، وزاوية المغناطيس بعد التعادل حين تفتح النقاط",
+    "المحرك، وزاوية عمود المرفق قبل القمة",
+    "القطب الكهربائي، والمسافة في الشمعة"
+   ],
+   "choices_en": [
+    "Electricity, and the distance between the contacts",
+    "Efficiency, and the magnet's angle past neutral when the points open",
+    "Engine, and the crankshaft angle before the top",
+    "Electrode, and the distance in the spark plug"
+   ],
+   "answer": 1,
+   "explain_ar": "هي زاوية للمغناطيس داخل الماغنيتو، يحددها صانعه لكل طراز. أما فتحة التماسين وفجوة الشمعة فشيئان آخران.",
+   "explain_en": "It is an angle of the magnet inside the magneto, set by its maker for each model. The opening of the contacts and the plug's gap are two other things."
+  },
+  {
+   "q_ar": "مغناطيس الماغنيتو يدور ببطء شديد. لماذا تكون الشرارة ضعيفة أو غائبة؟",
+   "q_en": "The magneto's magnet turns very slowly. Why is the spark weak or missing?",
+   "choices_ar": [
+    "لأن القطبين يفقدان المجال مع البطء",
+    "لأن المجال في القلب يتغير ببطء، فيكون الجهد قليلاً",
+    "لأن البطارية لا تساعد إلا في السرعة العالية",
+    "لأن القلب يصير مغناطيساً دائماً"
+   ],
+   "choices_en": [
+    "Because the poles lose their field when slow",
+    "Because the field in the core changes slowly, so the voltage is small",
+    "Because the battery helps only at high speed",
+    "Because the core becomes a permanent magnet"
+   ],
+   "answer": 1,
+   "explain_ar": "الجهد المستحث يتبع سرعة تغيّر المجال، لا قوته وحدها. لذلك تساعد الوصلة الدافعة عند التشغيل.",
+   "explain_en": "The induced voltage follows how fast the field changes, not its strength alone. That is why the impulse coupling helps when starting."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-1 to 4-2 (magneto as an engine-driven generator with a permanent magnet; magnetic circuit, full register and neutral positions), Figure 4-3; p. 4-3 (four reversals a turn of a four-pole magnet, primary current, Lenz's law, E-gap), Figure 4-4; p. 4-4 (static and resultant flux), Figure 4-7; p. 4-10, Figure 4-17 (cutaway); p. 4-17 (low voltage at cranking speed); p. 4-29 (E-gap angle and its marks, the magnet holds itself at neutral)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-44 to 12-45 (induced voltage, Lenz's law); p. 12-56 (the voltage follows the rate of change of the flux)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (two engine-driven magnetos); Section 4, p. 4-48 (treat the propeller as if the ignition switch were ON)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مغناطيس بقطبين في الرسم والمجسم، وشكل حذاءي القطبين.",
+   "reason": "A choice of the 3D model: the parts catalog of this engine's magneto was not opened. PP Figure 4-3 draws a four-pole magnet. The lesson says both and sends the reader to the maker's manual."
+  },
+  {
+   "claim_ar": "حول التعادل يتغير المجال أسرع ما يكون.",
+   "reason": "Follows from the reversal at neutral that PP p. 4-2 to 4-3 describes and from the shape of the curve in Figure 4-4; the book does not print the sentence."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
