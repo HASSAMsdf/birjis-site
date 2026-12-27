@@ -8505,5 +8505,248 @@
   "loc": "Chapter 4, 4-5-8 d2(c), p. 4-5-20",
   "status": "verified",
   "note": "حسب نوع الرادار في منطقة التغطية؛ ويقابله في ADS-B نحو مرة كل ثانية"
+ },
+ {
+  "key": "aim.b_low_floor",
+  "value": 3000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-2-3f, Proximity Operations, p. 3-2-5",
+  "status": "verified",
+  "note": "ارتفاع أرضية الفئة B فوق السطح الذي يشتد عنده التحذير من الطيران قرب الحد؛ مقروء من الصفحة"
+ },
+ {
+  "key": "aim.c_core",
+  "value": 5,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-2-4a, p. 3-2-5; see also PHAK Chapter 15, p. 15-2",
+  "status": "verified",
+  "note": "نصف قطر المنطقة السطحية (القلب) المعتاد للفئة C؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.c_shelf",
+  "value": 10,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-2-4a, p. 3-2-5; see also PHAK Chapter 15, p. 15-2",
+  "status": "verified",
+  "note": "نصف قطر الرفّ المعتاد للفئة C؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.c_shelf_floor",
+  "value": 1200,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-2-4a, p. 3-2-5; see also PHAK Chapter 15, p. 15-2",
+  "status": "verified",
+  "note": "أدنى أرضية للرفّ، مقيسة فوق ارتفاع المطار؛ مقروءة من الصفحتين"
+ },
+ {
+  "key": "aim.c_outer",
+  "value": 20,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-2-4c3, Note 4, p. 3-2-6",
+  "status": "verified",
+  "note": "المدى المعتاد للمنطقة الخارجية الإجرائية حول المطار الرئيسي للفئة C، ولا تُرسم على الخريطة؛ مقروء من الصفحة"
+ },
+ {
+  "key": "phak.tower_nm",
+  "value": 4,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 15, Class E and Class G, pp. 15-10 to 15-11",
+  "status": "verified",
+  "note": "المسافة من مطار فيه برج يعمل داخل الفئة E أو G التي يجب أن يقوم الاتصال قبلها؛ مقروءة من الصفحتين"
+ },
+ {
+  "key": "phak.tower_agl",
+  "value": 2500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 15, Class E and Class G, pp. 15-10 to 15-11",
+  "status": "verified",
+  "note": "الارتفاع فوق الأرض الذي يبقى شرط الاتصال قائماً حتى بلوغه، والقيمة نفسها داخلة؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.e_default",
+  "value": 14500,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-2-6d1, p. 3-2-10; see also PHAK Chapter 15, p. 15-3",
+  "status": "verified",
+  "note": "حيث لا تصور الخريطة بداية أخرى للفئة E؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.e_blue",
+  "value": 1200,
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "3-2-6e3(a), p. 3-2-11; see also PHAK Chapter 15, p. 15-3",
+  "status": "verified",
+  "note": "أرضية الفئة E المرسومة بظل أزرق متدرج، وأكثر الأرضيات انتشاراً حسب PHAK؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.e_magenta",
+  "value": 700,
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "3-2-6e3(a), p. 3-2-11; see also PHAK Chapter 15, p. 15-3",
+  "status": "verified",
+  "note": "أرضية الفئة E المرسومة بظل أرجواني متدرج؛ مقروء من الصفحتين"
+ },
+ {
+  "key": "aim.e_ex_blue",
+  "value": 2304,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-2-6e3(a), p. 3-2-11; PHAK Chapter 16, Figure 16-25, p. 16-19",
+  "status": "verified",
+  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 1200"
+ },
+ {
+  "key": "aim.e_ex_magenta",
+  "value": 1804,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-2-6e3(a), p. 3-2-11; PHAK Chapter 16, Figure 16-25, p. 16-19",
+  "status": "verified",
+  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 700"
+ },
+ {
+  "key": "afh.civil_twilight_sun",
+  "value": 6,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 11, Night Operations, introduction, p. 11-1",
+  "status": "verified",
+  "note": "مركز الشمس الهندسي تحت الأفق بهذه الزاوية عند نهاية الشفق المدني المسائي وبداية الصباحي؛ مقروء من الصفحة"
+ },
+ {
+  "key": "sua.warning_from_coast",
+  "value": 3,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-4-4, Warning Areas, p. 3-4-2",
+  "status": "verified",
+  "note": "مقروء من الصفحة: منطقة التحذير تمتد من هذه المسافة عن الساحل نحو البحر؛ والرقم نفسه في PHAK صفحة 15-4"
+ },
+ {
+  "key": "sua.moa_speed",
+  "value": 250,
+  "unit": "kt",
+  "source_id": "AIM",
+  "loc": "3-4-5b, Military Operations Areas, p. 3-4-2",
+  "status": "verified",
+  "note": "مقروء من الصفحة: قد تتجاوز الطائرات العسكرية هذه السرعة المبينة تحت 10,000 قدم داخل منطقة عمليات نشطة"
+ },
+ {
+  "key": "notam.airshow_top",
+  "value": 5000,
+  "unit": "ft MSL",
+  "source_id": "PHAK",
+  "loc": "Chapter 1, Figure 1-19 (AIRSPACE), p. 1-13; altitudes written without MSL, p. 1-14",
+  "status": "verified",
+  "note": "مقروء من صورة الصفحة: مثال العرض الجوي 5000/BLW، وشرحه في العمود الثالث من الجدول نفسه؛ والصفحة 1-14 تقول إن الارتفاع يُكتب بلا وحدة ومن مستوى سطح البحر"
+ },
+ {
+  "key": "notam.airshow_radius",
+  "value": 5,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 1, Figure 1-19 (AIRSPACE), p. 1-13",
+  "status": "verified",
+  "note": "مقروء من صورة الصفحة: نصف قطر الدائرة حول المطار في مثال العرض الجوي (NMR AIRPORT)"
+ },
+ {
+  "key": "notam.tfr_radius",
+  "value": 4,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-5-3i, EXAMPLE 2, p. 3-5-5",
+  "status": "verified",
+  "note": "مقروء من الصفحة: نصف قطر القيد المؤقت في مثال إطفاء الحريق"
+ },
+ {
+  "key": "notam.tfr_top",
+  "value": 3500,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-5-3i, EXAMPLE 2, p. 3-5-5",
+  "status": "verified",
+  "note": "مقروء من الصفحة: أعلى ارتفاع يشمله القيد المؤقت في مثال إطفاء الحريق (at and below)"
+ },
+ {
+  "key": "ditch.power_speed",
+  "value": 55,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, Ditching, item 6, p. 3-8",
+  "status": "verified",
+  "note": "سرعة الاقتراب إلى الماء والمحرك يعطي قدرة، كما في القائمة المطبوعة؛ والرقم نفسه في IM ص 3-6"
+ },
+ {
+  "key": "ditch.power_descent",
+  "value": 300,
+  "unit": "ft/min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, Ditching, item 6, p. 3-8",
+  "status": "verified",
+  "note": "معدل النزول الذي يُثبَّت بالقدرة حتى ملامسة الماء، كما في القائمة المطبوعة؛ والرقم نفسه في IM ص 3-6"
+ },
+ {
+  "key": "door.trim_speed",
+  "value": 75,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 7, Entrance Doors and Cabin Windows, note, p. 7-26",
+  "status": "verified",
+  "note": "سرعة تقريبية تُوازَن عندها الطائرة قبل محاولة إغلاق الباب في الجو، كما في الدليل المطبوع؛ والرقم نفسه في IM ص 7-18"
+ },
+ {
+  "key": "speed.no_elevator_trim",
+  "value": 65,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3, Landing Without Elevator Control, p. 3-15",
+  "status": "verified",
+  "note": "نحو؛ السرعة التي يوازن عليها الطيار طيراناً مستوياً مع قلابات 20° حين لا تعمل دفة الارتفاع، بكتاب معلومات 172S. الرقم نفسه في كتاب NAV III (ص 3-25). للتدريب فقط؛ ارجع إلى POH الطائرة"
+ },
+ {
+  "key": "afh.imc_control_time",
+  "value": 10,
+  "unit": "min",
+  "source_id": "AFH",
+  "loc": "Chapter 18, Inadvertent VFR Flight Into IMC, p. 18-17",
+  "status": "verified",
+  "note": "نحو؛ المدة التي يفقد بعدها السيطرة طيار غير مدرب على الأجهزة، أو ضعفت مهارته، حين لا يبقى له إلا الأجهزة، كما ينقلها الكتاب عن إحصاءات الحوادث"
+ },
+ {
+  "key": "afh.imc_turn_bank",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 18, Inadvertent VFR Flight Into IMC, Turns, p. 18-19",
+  "status": "verified",
+  "note": "أكبر ميلان يوصي به الكتاب لطيار رؤية ينعطف داخل الغيم؛ والأصغر منه أفضل. إجراء 172S عند تعطل مصدر الموقف له ميلان ووقت خاصان في كتابها"
+ },
+ {
+  "key": "aim.bird_strike_low_share",
+  "value": 90,
+  "unit": "%",
+  "source_id": "AIM",
+  "loc": "7-5-1b, p. 7-5-1",
+  "status": "verified",
+  "note": "أكثر من هذه النسبة من ضربات الطيور المبلّغ عنها تقع عند aim.bird_strike_low_alt أو تحته. إحصاء أمريكي"
+ },
+ {
+  "key": "aim.bird_strike_low_alt",
+  "value": 3000,
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "7-5-1b, p. 7-5-1",
+  "status": "verified",
+  "note": "الارتفاع فوق الأرض الذي تقع عنده أو تحته أكثر ضربات الطيور المبلّغ عنها؛ وتكثر الضربات الأعلى منه في موسم الهجرة"
  }
 ]

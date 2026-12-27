@@ -1,0 +1,30 @@
+[
+ {
+  "id": "notam_keyword",
+  "en": "Keyword (of a NOTAM)",
+  "ar": "الكلمة المفتاحية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أول كلمة في نص النوتام بعد رمز الموقع، وتحدد موضوعه: RWY أو AIRSPACE أو غيرهما"
+ },
+ {
+  "id": "accountability_location",
+  "en": "Accountability location",
+  "ar": "الموقع المسؤول",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رمز الموقع الذي يُسجَّل النوتام باسمه"
+ },
+ {
+  "id": "affected_location",
+  "en": "Affected location",
+  "ar": "الموقع المتأثر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رمز المطار أو المحطة أو المنطقة التي يتحدث عنها النوتام"
+ },
+ {
+  "id": "flight_data_center",
+  "en": "Flight Data Center (FDC)",
+  "ar": "مركز بيانات الطيران",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يصدر النوتام التنظيمي في الولايات المتحدة، ومنه قيود الطيران المؤقتة"
+ }
+]

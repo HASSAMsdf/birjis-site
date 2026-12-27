@@ -1,0 +1,16 @@
+[
+ {
+  "id": "controlling_agency",
+  "en": "Controlling agency",
+  "ar": "الجهة المسيطرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الجهة التي تأذن بدخول المنطقة أو تخبر بحالتها، والكلمة مستعملة في الدرس P007"
+ },
+ {
+  "id": "military_training_route",
+  "en": "Military training route (MTR)",
+  "ar": "مسار التدريب العسكري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خط على الخريطة تطير عليه طائرات عسكرية سريعة على ارتفاع منخفض، بالحرفين IR أو VR ورقم"
+ }
+]
