@@ -1,0 +1,322 @@
+{
+ "id": "E223",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 191,
+ "title_ar": "داخل البطارية الرصاصية",
+ "title_en": "Inside a lead-acid battery",
+ "ata": [
+  "24"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يسمّي أجزاء الخلية الرصاصية ويذكر عمل كل جزء.",
+  "أن يصف ما يحدث للوحين وللسائل عند التفريغ وعند الشحن.",
+  "أن يشرح لماذا يحدد عدد الخلايا الجهد، وتحدد مساحة الألواح السعة.",
+  "أن يربط سوء الاستعمال بما يتلف داخل الخلية."
+ ],
+ "objectives_en": [
+  "Name the parts of a lead-acid cell and say what each one does.",
+  "Describe what happens to the two plates and the liquid on discharge and on charge.",
+  "Explain why the number of cells sets the voltage while the plate area sets the capacity.",
+  "Link misuse of a battery to what it damages inside the cell."
+ ],
+ "summary_ar": "صندوق ساكن بلا جزء متحرك يدير محركاً. لوحان مختلفان وسائل بينهما: ماذا يتغير على اللوحين حين تفرغ البطارية، وكيف يعيده الشحن، ولماذا تتلف بطارية تُركت فارغة.",
+ "summary_en": "A still box with no moving part turns an engine. Two different plates and a liquid between them: what changes on the plates when the battery runs down, how charging puts it back, and why a battery left flat is spoiled.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "بقي المفتاح الرئيسي مشغلاً ليلة كاملة. شحنت البطارية في الصباح فأدارت المحرك، وظننت أن الأمر انتهى. وبعد أسابيع صارت تتعب من تشغيل واحد. ماذا تغيّر في صندوق لم يفتحه أحد؟\n\nالبطارية لا تخزن الكهرباء كما يخزن الخزان الوقود. إنها تخزن مواد مستعدة للتفاعل. فإذا عرفت ما تفعله هذه المواد وأنت تسحب التيار، وما تفعله وأنت تشحن، عرفت لماذا تموت بطارية تُركت فارغة، ولماذا ينقص ماء بعضها، ولماذا يكشف السائل حالتها.",
+   "text_en": "The master switch stayed on for a whole night. You charged the battery in the morning, it turned the engine, and you thought that was the end of it. Weeks later it is tired after a single start. What changed in a box that nobody opened?\n\nA battery does not store electricity the way a tank stores fuel. It stores materials that are ready to react. Once you know what these materials do while you draw current, and what they do while you charge, you know why a battery left flat dies, why some batteries lose water, and why the liquid gives away their condition."
+  },
+  {
+   "type": "text",
+   "heading": "الخلية: لوحان وسائل",
+   "heading_en": "The cell: two plates and a liquid",
+   "text": "الوحدة الأساسية هي خلية البطارية (Battery cell). فيها لوح موجب مادته ثاني أكسيد الرصاص (Lead dioxide)، ولوح سالب مادته الرصاص الإسفنجي (Spongy lead)، أي رصاص مليء بالمسام. وحولهما الكهرل (Electrolyte): ماء فيه حمض الكبريتيك. والمادة التي تتفاعل على اللوحين نسميها المادة الفعالة (Active material).\n\nمادتان مختلفتان في سائل واحد تعطيان فرق جهد، وهو هنا نحو {{fact:ex.lead_cell}}. وهذا الجهد لا يكبر إن كبرت الخلية، لأن المواد نفسها لم تتغير.",
+   "text_en": "The basic unit is the battery cell. It has a positive plate made of lead dioxide and a negative plate made of spongy lead, which is lead full of pores. Around them is the electrolyte: water with sulfuric acid in it. The material that reacts on the plates is called the active material.\n\nTwo different materials in one liquid give a voltage, here about {{fact:ex.lead_cell}}. This voltage does not grow when the cell is made larger, because the materials are still the same."
+  },
+  {
+   "type": "text",
+   "heading": "ألواح كثيرة وفواصل",
+   "heading_en": "Many plates and separators",
+   "text": "لوحان وحدهما لا يكفيان لإدارة محرك. لذلك تصطف في الخلية ألواح كثيرة متقاربة: كل الموجبة موصولة معاً، وكل السالبة موصولة معاً. كلما كبرت المساحة التي تلمس الكهرل كبر التيار الذي تقدر عليه الخلية. وكل لوح موجب يقف بين لوحين سالبين، فتجد السالبة أكثر من الموجبة بواحد.\n\nولو تلامس لوحان متجاوران لحدث قصر داخل الخلية. لذلك يقف بينهما الفاصل (Separator): حاجز رقيق مسامي يمنع التلامس ويترك الكهرل يمر. وعلى وجهه المقابل للّوح الموجب أضلاع عمودية، فيدور السائل حول اللوح بحرية، وتنزل الرواسب إلى القاع بدل أن تعلق بين الألواح.",
+   "text_en": "Two plates alone are not enough to turn an engine. So a cell holds many plates standing close together: all the positive ones are joined, and all the negative ones are joined. The larger the area that touches the electrolyte, the larger the current the cell can give. Every positive plate stands between two negative ones, so there is one more negative plate than positive.\n\nIf two neighboring plates touched, there would be a short circuit inside the cell. So a separator stands between them: a thin porous wall that keeps them apart and lets the electrolyte through. The face toward the positive plate has vertical ribs, so the liquid moves freely around the plate and the sediment sinks to the bottom instead of lodging between the plates."
+  },
+  {
+   "type": "text",
+   "heading": "حين تسحب التيار",
+   "heading_en": "When you draw current",
+   "text": "تصل مصباحاً فتنغلق الدائرة. تخرج الإلكترونات من اللوح السالب، وتمر في المصباح، وتدخل اللوح الموجب. أما التيار الاصطلاحي على المخططات فاتجاهه معاكس، من الموجب إلى السالب (راجع الدرس E128).\n\nوفي الداخل يحدث أمران معاً. الأول أن الكبريتات تترك الحمض وتتحد مع رصاص اللوحين، فتظهر على الاثنين مادة واحدة هي كبريتات الرصاص (Lead sulfate). والثاني أن الأكسجين الذي كان في اللوح الموجب يتحد مع هيدروجين الحمض فيصير ماء.\n\nاحفظ النتيجة هكذا: اللوحان يتشابهان، والحمض يضعف، والماء يزيد. وكلما تشابه اللوحان قلّ ما بقي ليتفاعل.",
+   "text_en": "You connect a lamp and the circuit closes. Electrons leave the negative plate, pass through the lamp and enter the positive plate. The conventional current on the diagrams points the other way, from positive to negative (see lesson E128).\n\nInside, two things happen together. First, the sulfate leaves the acid and joins the lead of both plates, so the same material appears on both of them: lead sulfate. Second, the oxygen that was in the positive plate joins the hydrogen of the acid and becomes water.\n\nRemember the result like this: the two plates become alike, the acid gets weaker, and there is more water. The more alike the plates are, the less is left to react."
+  },
+  {
+   "type": "text",
+   "heading": "حين تشحن",
+   "heading_en": "When you charge",
+   "text": "الآن يدفع مصدر جهده أعلى تياراً في الاتجاه المعاكس، فينعكس التفاعل. تترك الكبريتات اللوحين وتعود إلى الماء حمضاً، ويعود كل لوح إلى مادته الأولى. ولأن التفاعل ينعكس نسميها خلية ثانوية (Secondary cell)، بخلاف بطارية المصباح اليدوي العادية التي تُستعمل مرة واحدة.\n\nوحين لا تبقى كبريتات كثيرة على اللوحين يبدأ التيار بتفكيك الماء: يخرج الأكسجين عند الألواح الموجبة والهيدروجين عند السالبة. هكذا تفقد البطارية المفتوحة ماءها مع كثرة الشحن. ولهذا في كل خلية منها سدادة التهوية (Vent cap)، تُخرج الغاز وتمنع السائل من الخروج قدر الإمكان.",
+   "text_en": "Now a source with a higher voltage pushes current the other way, and the reaction reverses. The sulfate leaves the plates and returns to the water as acid, and each plate goes back to its first material. Because the reaction reverses, we call it a secondary cell, unlike the ordinary flashlight battery, which is used once.\n\nWhen little sulfate is left on the plates, the current starts to split the water: oxygen leaves at the positive plates and hydrogen at the negative ones. This is how an open battery loses its water after much charging. That is also why each of its cells has a vent cap, which lets the gas out and keeps the liquid in as far as possible."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "battery_cell_ions",
+   "caption": "خلية واحدة في مقطع، وفيها لوح من كل نوع للتبسيط. تابع الكبريتات: من الحمض إلى اللوحين، ثم عودتها.",
+   "caption_en": "One cell in section, with one plate of each kind to keep it simple. Follow the sulfate: from the acid to the plates, and back.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "خلية مشحونة: لوحان من مادتين مختلفتين، وفاصل مسامي بينهما، وحمض قوي فيه كبريتات كثيرة.",
+     "text_en": "A charged cell: two plates of different materials, a porous separator between them, and strong acid full of sulfate."
+    },
+    {
+     "at": 0.14,
+     "show": 0.33,
+     "text": "تصل المصباح: تخرج الإلكترونات من اللوح السالب وتدور عبره إلى الموجب، وتبدأ الكبريتات تترك الحمض نحو اللوحين.",
+     "text_en": "You connect the lamp: electrons leave the negative plate and go around through it to the positive, and sulfate starts to leave the acid for the plates."
+    },
+    {
+     "at": 0.42,
+     "show": 0.5,
+     "text": "فرغت الخلية: الكبريتات على اللوحين فتشابها، وصار ماء مكان الحمض، وخفت المصباح.",
+     "text_en": "The cell is flat: the sulfate is on both plates, so they look alike, water has taken the place of the acid, and the lamp is dim."
+    },
+    {
+     "at": 0.56,
+     "show": 0.72,
+     "text": "الشاحن يدفع الإلكترونات في الاتجاه المعاكس: تعود الكبريتات إلى السائل، ويقوى الحمض من جديد.",
+     "text_en": "The charger pushes the electrons the other way: the sulfate returns to the liquid, and the acid grows strong again."
+    },
+    {
+     "at": 0.84,
+     "show": 0.95,
+     "text": "امتلأت، والشحن مستمر: التيار يفكك الماء. أكسجين عند اللوح الموجب وهيدروجين عند السالب، يخرجان من السدادة.",
+     "text_en": "It is full and still on charge: the current splits water. Oxygen at the positive plate and hydrogen at the negative leave through the cap."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حمض يحرق وغاز ينفجر",
+   "title_en": "Acid that burns and gas that explodes",
+   "text": "الكهرل يحرق الجلد والعين، والغاز الخارج عند الشحن ينفجر من شرارة. لا تفتح سدادة ولا تفحص سائلاً بما تعلمته هنا فقط. ترتيب العمل الآمن في الدرس E224، ووسائل الحماية في E169.",
+   "text_en": "The electrolyte burns skin and eyes, and the gas that comes out on charge explodes from one spark. Do not open a cap or check the liquid with this lesson alone. The safe order of work is in lesson E224 and the protection in E169."
+  },
+  {
+   "type": "text",
+   "heading": "بطارية 172S",
+   "heading_en": "The battery of the 172S",
+   "text": "صِل اثنتي عشرة خلية على التوالي فتُجمع جهودها وتحصل على {{fact:elec.battery}} (راجع الدرس E130). زيادة الخلايا على التوالي ترفع الجهد ولا تزيد السعة. ومساحة الألواح تزيد السعة ولا ترفع الجهد.\n\nوبطارية 172S رصاص حمضية، في حجرة المحرك أمام الجدار الناري من جهة اليسار. ونظام الطائرة يعمل عند {{fact:elec.system}}، أعلى من جهد البطارية، ولهذا يشحنها المولد المتناوب (Alternator) وهو يعمل (راجع الدرس E091).\n\nوبطاريات الرصاص نوعان. المفتوحة (Vented) كهرلها سائل، ولها سدادات، ويُعوَّض ماؤها. والمغلقة (Sealed) يمسك كهرلها حصير من ألياف زجاجية بين الألواح، ويعود الأكسجين فيها ويتحد من جديد، فلا تُفتح ولا يُضاف إليها ماء. اقرأ الملصق على البطارية التي أمامك قبل أن تقرر كيف تعاملها.",
+   "text_en": "Connect twelve cells in series and their voltages add up to {{fact:elec.battery}} (see lesson E130). More cells in series raise the voltage and do not add capacity. More plate area adds capacity and does not raise the voltage.\n\nThe battery of the 172S is a lead-acid one, in the engine compartment, ahead of the firewall on the left side. The airplane's system works at {{fact:elec.system}}, higher than the battery's voltage, which is why the alternator charges it while it runs (see lesson E091).\n\nLead-acid batteries come in two kinds. A vented one has liquid electrolyte and caps, and its water is replaced. In a sealed one a glass-fiber mat between the plates holds the electrolyte, and the oxygen combines again inside, so it is never opened and never needs water. Read the label on the battery in front of you before you decide how to treat it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية أمام الجدار الناري، والمولد وسيره الذي يشحنها",
+   "label_en": "Show on the airplane: the battery ahead of the firewall, and the alternator with its belt that charges it",
+   "parts": [
+    "battery",
+    "firewall",
+    "alternator_belt"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفتاح الرئيسي الذي يصل البطارية بالنظام، وشريط بيانات المحرك حيث تيارها",
+   "label_en": "Show in the cockpit: the master switch that connects the battery to the system, and the engine strip that shows its current",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أربع طرق تتلف خلية سليمة",
+   "title_en": "Four ways to ruin a good cell",
+   "items": [
+    "تفريغ أكثر من اللازم، أو تركها فارغة: تزيد كبريتات الرصاص على اللوحين. هذه هي الكبرتة (Sulfation)، وقد لا تقبل الخلية الشحن بعدها.",
+    "شحن أو تفريغ أسرع مما تحتمل: تسخن الألواح وتتساقط عنها المادة الفعالة، فتصغر السعة.",
+    "تيار تفريغ كبير مدة طويلة: تتقوس الألواح حتى تتلامس.",
+    "تراكم ما تساقط: يرتفع حتى يصل بين لوحين، فيصنع قصراً داخلياً وتفرغ الخلية من تلقاء نفسها."
+   ],
+   "items_en": [
+    "Discharging it too far, or leaving it flat: the lead sulfate on the plates grows. This is sulfation, and afterwards the cell may no longer accept a charge.",
+    "Charging or discharging faster than it can stand: the plates heat up and shed their active material, so the capacity shrinks.",
+    "A large discharge current for a long time: the plates warp until they touch.",
+    "A buildup of what was shed: it rises until it bridges two plates, makes an internal short, and the cell runs down by itself."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "في بطارية من اثنتي عشرة خلية أصاب القصر الداخلي خلية واحدة. ماذا يحدث لجهد البطارية؟",
+   "q_en": "One cell in a battery of twelve has an internal short. What happens to the battery voltage?",
+   "a_ar": "ينقص جهد خلية واحدة، أي نحو {{fact:ex.lead_cell}}، لأن الخلايا على التوالي وجهودها تُجمع. وقد تظن البطارية فارغة وتشحنها، ولن يعيد الشحن خلية تالفة.",
+   "a_en": "It loses the voltage of one cell, about {{fact:ex.lead_cell}}, because the cells are in series and their voltages add up. You may think the battery is only flat and charge it, but charging does not bring back a dead cell."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«البطارية خزان مملوء بالكهرباء.» فيها مواد تتفاعل، والتيار يخرج ما دام عندها ما يتفاعل.\n\n«البطارية الأكبر جهدها أعلى.» الحجم يزيد مساحة الألواح، فتزيد السعة. وعدد الخلايا على التوالي هو الذي يرفع الجهد.\n\n«نقص السائل، فأضيف حمضاً.» الذي ضاع في الشحن ماء، والحمض بقي في الخلية. لذلك يُعوَّض النقص بالماء المقطر وحده، وفي النوع المفتوح فقط.",
+   "text_en": "\"A battery is a tank full of electricity.\" It holds materials that react, and current comes out as long as there is something left to react.\n\n\"A bigger battery has a higher voltage.\" Size adds plate area, and so capacity. The number of cells in series is what raises the voltage.\n\n\"The level is low, so I add acid.\" What was lost on charge is water; the acid stayed in the cell. So the loss is made up with distilled water only, and only in the vented kind."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في الخلية لوحان مختلفان وكهرل وفاصل. عند التفريغ تنتقل الكبريتات من الحمض إلى اللوحين ويتكوّن ماء، وعند الشحن تعود. عدد الخلايا يصنع الجهد، ومساحة الألواح تصنع السعة. ويقتل الخلية تركها فارغة، أو تيار أكبر مما تحتمل. وفي الدرس E224 تقيس ما بقي فيها.",
+   "text_en": "A cell has two different plates, an electrolyte and a separator. On discharge the sulfate moves from the acid to both plates and water forms; on charge it goes back. The number of cells makes the voltage, and the plate area makes the capacity. What kills a cell is being left flat, or a current larger than it can stand. In lesson E224 you measure what is left in it."
+  }
+ ],
+ "key_terms": [
+  "lead_acid_battery",
+  "battery_cell",
+  "electrolyte",
+  "lead_dioxide",
+  "spongy_lead",
+  "active_material",
+  "plate_separator",
+  "lead_sulfate",
+  "sulfation",
+  "secondary_cell",
+  "vent_cap",
+  "short_circuit"
+ ],
+ "facts_used": [
+  "ex.lead_cell",
+  "elec.battery",
+  "elec.system"
+ ],
+ "parts": [
+  "battery",
+  "firewall",
+  "alternator_belt"
+ ],
+ "cockpit": [
+  "master_switch",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يحدث للّوحين حين تفرغ الخلية الرصاصية؟",
+   "q_en": "What happens to the two plates when a lead-acid cell runs down?",
+   "choices_ar": [
+    "يذوب اللوح السالب ويبقى الموجب كما هو",
+    "يتبادل اللوحان مادتيهما",
+    "تتكون كبريتات الرصاص على الاثنين فيتشابهان",
+    "يصير الاثنان ثاني أكسيد الرصاص"
+   ],
+   "choices_en": [
+    "The negative plate dissolves and the positive stays as it is",
+    "The two plates exchange their materials",
+    "Lead sulfate forms on both, so they become alike",
+    "Both turn into lead dioxide"
+   ],
+   "answer": 2,
+   "explain_ar": "الكبريتات تترك الحمض وتتحد مع رصاص اللوحين كليهما. لذلك يضعف الحمض ويتشابه اللوحان.",
+   "explain_en": "The sulfate leaves the acid and joins the lead of both plates. So the acid gets weaker and the plates become alike."
+  },
+  {
+   "q_ar": "تريد بطارية رصاصية جهدها أعلى. ماذا تغيّر؟",
+   "q_en": "You want a lead-acid battery with a higher voltage. What do you change?",
+   "choices_ar": [
+    "تزيد عدد الخلايا الموصولة على التوالي",
+    "تكبّر الألواح",
+    "تصل خلايا أكثر على التوازي",
+    "تزيد كمية الكهرل في كل خلية"
+   ],
+   "choices_en": [
+    "Add more cells in series",
+    "Make the plates larger",
+    "Connect more cells in parallel",
+    "Put more electrolyte in each cell"
+   ],
+   "answer": 0,
+   "explain_ar": "جهد الخلية تحدده موادها، والتوالي يجمع الجهود. المساحة والتوازي يزيدان السعة لا الجهد.",
+   "explain_en": "The materials set the voltage of a cell, and a series connection adds the voltages. Plate area and a parallel connection add capacity, not voltage."
+  },
+  {
+   "q_ar": "لماذا توجد أضلاع عمودية على وجه الفاصل المقابل للّوح الموجب؟",
+   "q_en": "Why does the separator have vertical ribs on the face toward the positive plate?",
+   "choices_ar": [
+    "لتوصل التيار من لوح إلى لوح",
+    "لتزيد جهد الخلية",
+    "لتمنع الكهرل من الوصول إلى اللوح",
+    "ليدور الكهرل بحرية وتنزل الرواسب إلى القاع"
+   ],
+   "choices_en": [
+    "To carry current from plate to plate",
+    "To raise the voltage of the cell",
+    "To keep the electrolyte away from the plate",
+    "So that the electrolyte moves freely and sediment sinks to the bottom"
+   ],
+   "answer": 3,
+   "explain_ar": "الفاصل يعزل اللوحين، والأضلاع تترك بينه وبين اللوح ممراً للسائل وللرواسب.",
+   "explain_en": "The separator keeps the plates apart, and the ribs leave a passage for the liquid and the sediment."
+  },
+  {
+   "q_ar": "بطارية مفتوحة تُشحن كثيراً، وينقص سائلها بلا أي تسرب. ما الذي ضاع؟",
+   "q_en": "A vented battery is charged a lot and its level falls without any leak. What was lost?",
+   "choices_ar": [
+    "حمض تبخر من السدادات",
+    "ماء تفكك إلى أكسجين وهيدروجين",
+    "كبريتات نزلت إلى القاع",
+    "رصاص ذاب من الألواح"
+   ],
+   "choices_en": [
+    "Acid that evaporated through the caps",
+    "Water that was split into oxygen and hydrogen",
+    "Sulfate that sank to the bottom",
+    "Lead that dissolved from the plates"
+   ],
+   "answer": 1,
+   "explain_ar": "حين تقل الكبريتات على اللوحين يفكك تيار الشحن الماء إلى غازين يخرجان من السدادة. لذلك يُعوَّض بماء مقطر لا بحمض.",
+   "explain_en": "When little sulfate is left on the plates, the charging current splits water into two gases that leave through the cap. So it is made up with distilled water, not acid."
+  },
+  {
+   "q_ar": "خلية تفرغ وحدها والبطارية مفصولة عن كل حمل. أي سبب داخلي يفسر ذلك؟",
+   "q_en": "A cell runs down by itself with the battery disconnected from every load. Which cause inside it explains that?",
+   "choices_ar": [
+    "ألواحها السالبة أكثر من الموجبة بواحد",
+    "كهرلها حمض قوي",
+    "مادة متساقطة وصلت بين لوحين",
+    "فاصلها مسامي"
+   ],
+   "choices_en": [
+    "It has one more negative plate than positive",
+    "Its electrolyte is strong acid",
+    "Shed material has bridged two plates",
+    "Its separator is porous"
+   ],
+   "answer": 2,
+   "explain_ar": "الرواسب التي تصل بين لوحين تصنع قصراً داخلياً، فيمر التيار داخل الخلية بلا حمل. أما الخيارات الأخرى فصفات خلية سليمة.",
+   "explain_en": "Sediment that bridges two plates makes an internal short, and current flows inside the cell without a load. The other choices describe a healthy cell."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-87 to 12-89 (primary and secondary cells, plates, separators, vent cap, what happens on discharge, battery ratings, life cycle, Figure 12-191)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-20 to 9-21 (gas and loss of water on charge, sealed batteries), p. 9-24 (distilled water only, warped plates, batteries that no longer accept a charge)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 (28 V system, 24 V battery on the left forward side of the firewall)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

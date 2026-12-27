@@ -1,0 +1,334 @@
+{
+ "id": "E228",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 195,
+ "title_ar": "ترقيم الأسلاك ومساراتها",
+ "title_en": "Wire marking and routing",
+ "ata": [
+  "20",
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يقرأ رمز السلك على أنه عنوان في مخطط الأسلاك، لا كلام يُفسَّر بالتخمين.",
+  "أن يذكر أين توضع الرموز على السلك، ولماذا تُحفظ عند الاستبدال.",
+  "أن يشرح لماذا تمر الأسلاك فوق أنبوب الوقود لا تحته.",
+  "أن يعدد الأماكن التي لا تمر فيها حزمة: تحت البطارية، وقرب الحرارة، وفي طريق كابلات التحكم."
+ ],
+ "objectives_en": [
+  "Read the mark on a wire as an address in the wiring diagram, not as something to guess at.",
+  "Say where the marks stand on a wire, and why they are kept when it is replaced.",
+  "Explain why wires run above a fuel line and not below it.",
+  "List the places where a bundle does not go: below the battery, near heat, and in the way of the control cables."
+ ],
+ "summary_ar": "خلف لوحة الأجهزة عشرات الأسلاك بلون واحد. الرمز المطبوع يقول لك أي سلك في يدك، والمسار الصحيح يقول لك لماذا هو هنا بالذات. كيف تقرأ الأول، وكيف تحكم على الثاني بسؤال واحد.",
+ "summary_en": "Behind the instrument panel there are dozens of wires of one color. The printed mark tells you which wire you are holding, and the right route tells you why it is here and nowhere else. How to read the first, and how to judge the second with one question.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "مددت يدك خلف لوحة الأجهزة في 172S وأمسكت سلكاً أبيض. بجانبه أسلاك كثيرة بيضاء مثله. أي واحد منها يغذي ضوء الهبوط؟ لو كان عليك أن تتبعه بيدك من أوله إلى آخره لأمضيت اليوم كله.\n\nوسؤال آخر من حجرة المحرك: لماذا تصعد حزمة الأسلاك فوق أنبوب الوقود ثم تنزل، والطريق المستقيم من تحته أقصر؟ الجواب الأول مطبوع على السلك، والثاني في قواعد المسار. ومن لا يعرفهما يركّب سلكاً سليماً في مكان خطر.",
+   "text_en": "You reach behind the instrument panel of a 172S and take hold of a white wire. Beside it are many more white wires. Which one feeds the landing light? If you had to trace it by hand from end to end it would take you all day.\n\nAnother question, from the engine compartment: why would a wire bundle climb over a fuel line and come down again, when the straight way beneath it is shorter? The first answer is printed on the wire, and the second is in the rules of routing. Whoever does not know them fits a good wire in a dangerous place."
+  },
+  {
+   "type": "text",
+   "heading": "الرمز عنوان",
+   "heading_en": "A mark is an address",
+   "text": "رمز تعريف السلك (Wire identification mark) حروف وأرقام مطبوعة عليه، تربطه بخط واحد في مخطط الأسلاك (Wiring diagram). مثال الكتاب {{fact:wiremark.example}}. في هذا المثال يدل الجزء الأول على الدائرة والسلك، والرقمان الأخيران على مقاس السلك، وقد عرفت المقاس في الدرس E227.\n\nوانظر إلى جهتي برغي واحد في لوحة أطراف. في جهة {{fact:wiremark.example}}، وفي الأخرى {{fact:wiremark.example_other_side}}. الدائرة نفسها والمقاس نفسه، وحرف واحد تغيّر، لأن السلك الذي بعد البرغي قطعة أخرى.\n\nلكن انتبه: لا يوجد نظام واحد للجميع. كل صانع يضع رموزه. فلا تفسر حرفاً من ذاكرتك، بل ابحث عن الرمز كاملاً في مخطط طائرتك.",
+   "text_en": "A wire identification mark is a group of letters and digits printed on the wire that ties it to one line in the wiring diagram. The handbook's example is {{fact:wiremark.example}}. In this example the first part stands for the circuit and the wire, and the last two digits for the wire size, which you met in lesson E227.\n\nNow look at the two sides of one stud on a terminal block. On one side is {{fact:wiremark.example}}, and on the other {{fact:wiremark.example_other_side}}. The same circuit and the same size, and one letter has changed, because the wire after the stud is another piece.\n\nBut take care: there is no single system for everyone. Each manufacturer makes its own code. So do not explain a letter from memory; look for the whole mark in the diagram of your airplane."
+  },
+  {
+   "type": "text",
+   "heading": "أين يُكتب، ولماذا تحفظه؟",
+   "heading_en": "Where it is written, and why you keep it",
+   "text": "الرمز في وسط السلك لا ينفعك إن كان الطرف وحده ظاهراً. لذلك يُكتب قرب كل نهاية، على بعد لا يزيد على {{fact:wiremark.from_end}}، ويتكرر على الطول كل {{fact:wiremark.interval}} أو أقل. ويوضع بحيث تقرؤه دون فك شيء.\n\nوبعض الأسلاك لا يُطبع عليها مباشرة، فيُلبس السلك كم ترقيم (Marker sleeve) عليه الرمز. الختم الساخن مثلاً قد يشق العازل الرقيق ويصل إلى النحاس.\n\nوعلى السلك كتابة ثانية: نوعه. هي التي تمنعك من وضع سلك أضعف مكانه. وحين تستبدل سلكاً تعيد الرمز نفسه، فمن يأتي بعدك سيبحث عنه.",
+   "text_en": "A mark in the middle of the wire is no help if only the end can be seen. So it is written near each end, no farther than {{fact:wiremark.from_end}} from it, and repeated along the length every {{fact:wiremark.interval}} or less. It is placed so that you can read it without taking anything apart.\n\nSome wires are not printed on directly, and the wire wears a marker sleeve with the mark on it. Hot stamping, for example, can crack thin insulation and reach the copper.\n\nThere is a second text on the wire: its type. That is what keeps you from fitting a weaker wire in its place. And when you replace a wire you put the same mark back, because whoever comes after you will look for it."
+  },
+  {
+   "type": "text",
+   "heading": "المسار: ماذا لو انكسر هذا هنا؟",
+   "heading_en": "The route: what if this breaks here?",
+   "text": "كل قواعد مسار الأسلاك (Wire routing) تخرج من سؤال واحد: لو تسرب الأنبوب أو انقطع السلك في هذه النقطة، ماذا يحدث؟\n\nالسائل ينزل. فإذا مرت الحزمة تحت أنبوب وقود وتسربت منه قطرة، سقطت على الأسلاك. وعازل متآكل واحد مع قوس كهربائي (Electrical arc) يكفي لحريق، والقوس نفسه قد يثقب الأنبوب. لذلك تمر الأسلاك فوق أنابيب السوائل القابلة للاشتعال أو بمستواها، لا تحتها. وتبتعد عنها {{fact:route.line_gap}} كلما أمكن، ولا تقترب منها أبداً أقل من {{fact:route.line_never}}. وكلما ضاقت المسافة لزمت مشابك تثبّتها، حتى لا يغلقها الاهتزاز. ولا تتعلق بأنبوب وقود، فالأنبوب ليس حاملاً.\n\nوالسلك المقطوع يتدلى. لذلك تتقارب المشابك هناك حتى لا يصل طرفه إلى الأنبوب.",
+   "text_en": "All the rules of wire routing come from one question: if the line leaks or the wire breaks at this point, what happens?\n\nLiquid runs down. If a bundle passes below a fuel line and a drop leaks out, it falls on the wires. One worn piece of insulation and an electrical arc are enough for a fire, and the arc itself may burn a hole in the line. So wires run above lines that carry flammable fluid, or level with them, and not below. They stay {{fact:route.line_gap}} away wherever that is possible, and never come nearer than {{fact:route.line_never}}. The smaller the gap, the more it needs clamps that hold it, so that vibration cannot close it. And they never hang from a fuel line: a line is not a support.\n\nA broken wire hangs down. So the clamps stand close together there, and its end cannot reach the line."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bundle_route",
+   "caption": "فتحة بين إطارين من الهيكل: أنبوب وقود، وحزمة أسلاك، وكابل تحكم. غيّر المسار واسأل كل مرة: ماذا لو انكسر شيء هنا؟",
+   "caption_en": "A bay between two frames: a fuel line, a wire bundle and a control cable. Change the route and ask each time: what if something breaks here?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "مسار سيئ: الحزمة تحت أنبوب الوقود. وصلة الأنبوب تقطر، فتسقط كل قطرة على الأسلاك.",
+     "text_en": "A bad route: the bundle is below the fuel line. The fitting on the line drips, and every drop falls on the wires."
+    },
+    {
+     "at": 0.18,
+     "show": 0.31,
+     "text": "العازل متآكل في هذه النقطة، فقفز قوس كهربائي إلى المعدن. وقود وشرارة في المكان نفسه.",
+     "text_en": "The insulation is worn at this point, and an arc has jumped to the metal. Fuel and a spark in the same place."
+    },
+    {
+     "at": 0.34,
+     "show": 0.5,
+     "text": "المسار الصحيح: الحزمة فوق الأنبوب وبعيدة عنه. القطرة نفسها تسقط ولا تلمس سلكاً.",
+     "text_en": "The right route: the bundle is above the line and well clear of it. The same drop falls and touches no wire."
+    },
+    {
+     "at": 0.53,
+     "show": 0.66,
+     "text": "لو انقطع سلك فوق الأنبوب والمشابك متباعدة، تدلى طرفه حتى يلمس الأنبوب.",
+     "text_en": "If a wire breaks above the line and the clamps are far apart, its end hangs down until it touches the line."
+    },
+    {
+     "at": 0.69,
+     "show": 0.79,
+     "text": "قرّب المشابك: يتدلى الطرف نفسه قليلاً ويبقى بعيداً عن الأنبوب.",
+     "text_en": "Bring the clamps closer: the same end hangs only a little and stays clear of the line."
+    },
+    {
+     "at": 0.82,
+     "show": 0.95,
+     "text": "وكابل التحكم يروح ويجيء في كل رحلة، فتترك له الحزمة مسافة، أو يفصل بينهما حاجز.",
+     "text_en": "And the control cable runs back and forth on every flight, so the bundle leaves it a clear space, or a guard stands between them."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "خمسة أماكن تتجنبها الحزمة",
+   "title_en": "Five places that a bundle avoids",
+   "items": [
+    "تحت البطارية: الحمض يقطر عليها، وبخاره يأكل العازل.",
+    "قرب الحرارة: أنابيب العادم وقنوات التدفئة تقسّي العازل حتى يتشقق.",
+    "قرب كابلات التحكم: الكابل يتحرك في كل رحلة. كتاب المحرك يطلب {{fact:route.control_gap}}، أو حاجزاً واقياً.",
+    "أسفل البدن: هناك يتجمع الماء وما تسرب من سوائل.",
+    "حيث تصل اليد أو القدم أو الأمتعة: ما يُمسك به يُشد، وما يُداس عليه ينقطع."
+   ],
+   "items_en": [
+    "Below the battery: acid drips on it, and its fumes eat the insulation.",
+    "Near heat: exhaust pipes and heating ducts harden the insulation until it cracks.",
+    "Near the control cables: the cable moves on every flight. The powerplant handbook asks for {{fact:route.control_gap}}, or a guard.",
+    "The bottom of the fuselage: that is where water and leaked fluids collect.",
+    "Where a hand, a foot or baggage can reach: what is held on to gets pulled, and what is stepped on breaks."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على 172S",
+   "heading_en": "On the 172S",
+   "text": "كل هذه القواعد تجتمع في مكان واحد: الجدار الناري. البطارية ووحدة توزيع الطاقة عليه، ومصفاة الوقود في أسفله، وأنابيب العادم أمامه، وتعبره أسلاك إلى القمرة. وخلف لوحة الأجهزة تمر كابلات التحكم قرب الأسلاك. لذلك يطلب دليل المعلومات، عند فحص حجرة المحرك مع تبديل الزيت، أن تنظر إلى تثبيت الأسلاك واحتكاكها واحتراقها وتلف عازلها، وإلى تسرب الأنابيب ومسارها. وقبل أن تلمس سلكاً افصل الطاقة كما يقول دليل الصيانة.",
+   "text_en": "All these rules meet in one place: the firewall. The battery and the power distribution module are on it, the fuel strainer is at its bottom, the exhaust pipes are in front of it, and wires pass through it to the cockpit. Behind the instrument panel the control cables run near the wires. That is why the information manual asks you, when the engine compartment is inspected at an oil change, to look at the security of the wires, at chafing, burning and damaged insulation, and at the leaks and the routing of the lines. And before you touch a wire, disconnect the power as the maintenance manual says."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مسافتان في مرجعين",
+   "title_en": "Two distances in two references",
+   "text": "مسافة كابلات التحكم ليست واحدة في كل المراجع. مرجع آخر يقبل مسافة أصغر بكثير، لكنه يقيسها وأنت تدفع الحزمة بيدك برفق نحو الكابل، ويشترط مثبتات فولاذية موزعة بحيث لا يصل السلك إلى الكابل إن انكسر واحد منها. لا تختر الأسهل: الذي يحكم هو دليل صيانة 172S. والمشابك والحلقات الواقية نفسها شرحها الدرس E231.",
+   "text_en": "The distance from control cables is not the same in every reference. Another one accepts much less, but it measures the gap while you push the bundle lightly by hand toward the cable, and it asks for steel hardware, spaced so that the wires cannot reach the cable if one attachment breaks. Do not pick the easier one: the maintenance manual of the 172S decides. The clamps and grommets themselves are explained in lesson E231."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية والجدار الناري ومصفاة الوقود وكابلات التحكم: جيران الأسلاك",
+   "label_en": "Show on the airplane: the battery, the firewall, the fuel strainer and the control cables: the neighbors of the wires",
+   "parts": [
+    "battery",
+    "firewall",
+    "fuel_strainer",
+    "control_cable",
+    "exhaust_riser"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "حزمة تمر تحت أنبوب وقود جاف تماماً، لا تسرب فيه ولا بقعة. هل تتركها؟",
+   "q_en": "A bundle passes below a fuel line that is perfectly dry, with no leak and no stain. Do you leave it?",
+   "a_ar": "لا تحكم بما تراه اليوم. المسار يُختار ليوم التسرب. قارن المكان بمخطط الأسلاك ودليل الصيانة، فقد يكون فني سابق أعادها من الجهة الخطأ. وإن كانت كذلك تعود إلى مسارها الأصلي.",
+   "a_en": "Do not judge by what you see today. A route is chosen for the day of the leak. Compare the place with the wiring diagram and the maintenance manual, since an earlier mechanic may have put it back on the wrong side. If so, it goes back to its original route."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الأسلاك تحت الأنبوب حتى لا تسقط عليه.» العكس. القطرة تسقط كل يوم فيه تسرب، والسلك المقطوع تمسكه المشابك.\n\n«أعرف معنى هذا الحرف، فهو للأضواء دائماً.» عند صانع واحد ربما. افتح المخطط.\n\n«غيّرت السلك ولم أجد وقتاً للرمز.» سلك بلا رمز يصبح لغزاً لمن بعدك، وقد يُوصل في المكان الخطأ.",
+   "text_en": "\"Wires go below the line so that they do not fall on it.\" The opposite. A drop falls on every day that there is a leak, and a broken wire is held by its clamps.\n\n\"I know what this letter means, it is always the lights.\" At one manufacturer, perhaps. Open the diagram.\n\n\"I changed the wire and had no time for the mark.\" A wire without a mark is a riddle for whoever comes next, and may be connected in the wrong place."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رمز السلك عنوان في المخطط، ولكل صانع نظامه. يُكتب قرب النهايات ويتكرر على الطول، ويُعاد مع كل سلك جديد. والمسار يجيب عن سؤال واحد: ماذا لو انكسر شيء هنا؟ فوق أنابيب الوقود، وبعيداً عن البطارية والحرارة وكابلات التحكم وأسفل البدن.",
+   "text_en": "The mark on a wire is an address in the diagram, and each manufacturer has its own system. It is written near the ends, repeated along the length, and put back with every new wire. The route answers one question: what if something breaks here? Above fuel lines, and away from the battery, the heat, the control cables and the bottom of the fuselage."
+  }
+ ],
+ "key_terms": [
+  "wire_identification_mark",
+  "wiring_diagram",
+  "marker_sleeve",
+  "american_wire_gauge",
+  "wire_routing",
+  "wire_bundle",
+  "fluid_line_separation",
+  "arcing",
+  "wire_chafing",
+  "cushion_clamp"
+ ],
+ "facts_used": [
+  "wiremark.example",
+  "wiremark.example_other_side",
+  "wiremark.from_end",
+  "wiremark.interval",
+  "route.line_gap",
+  "route.line_never",
+  "route.control_gap"
+ ],
+ "parts": [
+  "battery",
+  "firewall",
+  "fuel_strainer",
+  "control_cable",
+  "exhaust_riser"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "وجدت سلكاً عليه رمز لا تعرفه. ما أول ما تفعله؟",
+   "q_en": "You find a wire with a mark that you do not know. What do you do first?",
+   "choices_ar": [
+    "تبحث عن الرمز كاملاً في مخطط أسلاك هذه الطائرة",
+    "تخمّن معنى الحرف الأول من طائرة أخرى",
+    "تقطع السلك وترى ما الذي توقف",
+    "تقيس طوله"
+   ],
+   "choices_en": [
+    "Look for the whole mark in the wiring diagram of this airplane",
+    "Guess the meaning of the first letter from another airplane",
+    "Cut the wire and see what stops working",
+    "Measure its length"
+   ],
+   "answer": 0,
+   "explain_ar": "لا نظام واحد للرموز بين الصانعين. المخطط وحده يقول أي دائرة هذه.",
+   "explain_en": "There is no single code shared by all manufacturers. Only the diagram says which circuit this is."
+  },
+  {
+   "q_ar": "لماذا تمر الأسلاك فوق أنبوب الوقود؟",
+   "q_en": "Why do wires run above a fuel line?",
+   "choices_ar": [
+    "لأن الأنبوب يحمل وزنها",
+    "لأن الهواء أبرد في الأعلى",
+    "حتى لا يسقط عليها ما يتسرب منه",
+    "لأن السلك أقصر من فوق"
+   ],
+   "choices_en": [
+    "Because the line carries their weight",
+    "Because the air is cooler up there",
+    "So that what leaks from it does not fall on them",
+    "Because the wire is shorter that way"
+   ],
+   "answer": 2,
+   "explain_ar": "السائل ينزل. وأي تلف في عازل مبلل بالوقود قد يصنع قوساً وحريقاً.",
+   "explain_en": "Liquid runs down. Any damage in insulation that is wet with fuel can make an arc and a fire."
+  },
+  {
+   "q_ar": "أي مكان يناسب حزمة أسلاك؟",
+   "q_en": "Which place suits a wire bundle?",
+   "choices_ar": [
+    "تحت البطارية مباشرة",
+    "في أخفض نقطة من البدن",
+    "مربوطة على أنبوب الوقود",
+    "بمحاذاة عناصر الهيكل، بعيداً عن الحرارة والأجزاء المتحركة"
+   ],
+   "choices_en": [
+    "Directly below the battery",
+    "At the lowest point of the fuselage",
+    "Tied to the fuel line",
+    "Along the structural members, away from heat and moving parts"
+   ],
+   "answer": 3,
+   "explain_ar": "القاعدة أن تسير الحزمة موازية لعناصر الهيكل أو عمودية عليها، مثبتة، بعيداً عما يتلفها.",
+   "explain_en": "The rule is that a bundle runs parallel with the structural members or at right angles to them, supported, and away from whatever would damage it."
+  },
+  {
+   "q_ar": "على جهتي برغي في لوحة أطراف رمزان يختلفان في حرف واحد. ما التفسير الأقرب؟",
+   "q_en": "On the two sides of a stud on a terminal block are two marks that differ in one letter. What is the likeliest explanation?",
+   "choices_ar": [
+    "أحدهما مطبوع بالخطأ",
+    "دائرة واحدة، وسلكان: واحد قبل البرغي وواحد بعده",
+    "سلكان من طائرتين مختلفتين",
+    "الحرف هو لون السلك"
+   ],
+   "choices_en": [
+    "One of them was printed by mistake",
+    "One circuit and two wires: one before the stud and one after it",
+    "Two wires from two different airplanes",
+    "The letter is the color of the wire"
+   ],
+   "answer": 1,
+   "explain_ar": "كل قطعة سلك لها رمزها. الدائرة نفسها تستمر عبر البرغي في قطعة جديدة.",
+   "explain_en": "Every piece of wire has its own mark. The same circuit goes on through the stud in a new piece."
+  },
+  {
+   "q_ar": "استبدلت سلكاً تالفاً بسلك من المقاس والنوع نفسيهما. ماذا بقي قبل أن تغلق اللوح؟",
+   "q_en": "You replaced a damaged wire with one of the same size and type. What is left before you close the panel?",
+   "choices_ar": [
+    "أن تعيد الرمز نفسه، والمسار نفسه",
+    "أن تختصر المسار ليصير السلك أقصر",
+    "أن تكتب عليه اسمك",
+    "لا شيء ما دام الجهاز يعمل"
+   ],
+   "choices_en": [
+    "To put back the same mark and the same route",
+    "To shorten the route so that the wire is shorter",
+    "To write your name on it",
+    "Nothing, as long as the equipment works"
+   ],
+   "answer": 0,
+   "explain_ar": "الرمز يربطه بالمخطط، والمسار جزء من التصميم. طريق أقصر قد يمر تحت أنبوب أو قرب كابل.",
+   "explain_en": "The mark ties it to the diagram, and the route is part of the design. A shorter way may pass below a line or near a cable."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-53 to 4-54 (identifying wire and cable, Figures 4-88 and 4-89), p. 4-55 to 4-57 (routing, chafing, heat, fluids, battery, lines and control cables)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-76 to 9-77 (placement and types of wire marks), p. 9-78 to 9-82 (routing precautions)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-53 to 11-54 (heat, movable controls, flammable fluids), p. 11-83 to 11-84 (wire marking)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-23 to 12-24 (wire numbers differ between organizations)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-16 (general inspection of the engine compartment: lines, routing, wiring)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "رمزا المثال {{fact:wiremark.example}} و{{fact:wiremark.example_other_side}}، وأن الحرف المتغيّر يعني قطعة سلك أخرى.",
+   "reason": "The marks are printed in FAA-H-8083-32B Figures 4-88 and 4-89. The page says that a mark names the wire, the circuit and the gauge; it does not explain the changed letter in words, so that reading comes from the drawing and an avionics technician should confirm it."
+  },
+  {
+   "claim_ar": "مسافات الرموز والمسار: {{fact:wiremark.from_end}} و{{fact:wiremark.interval}} و{{fact:route.line_gap}} و{{fact:route.line_never}} و{{fact:route.control_gap}}.",
+   "reason": "General practice, read on FAA-H-8083-32B p. 4-53 and 4-57 and compared with AC 43.13-1B p. 11-53 and FAA-H-8083-31B p. 9-76. The clearance from control cables differs between these texts; the maintenance manual of the airplane decides."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
