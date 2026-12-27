@@ -1,0 +1,109 @@
+{
+ "id": "seat_cushion",
+ "no": 620,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "وسادة المقعد",
+ "name_en": "Seat cushion",
+ "function_ar": "السطح الذي تجلس عليه: حشوة داخل غطاء مخيط، وسماكتها جزء من ارتفاع عينك فوق اللوحة.",
+ "function_en": "The surface you sit on: padding inside a sewn cover, whose thickness is part of your eye height above the panel.",
+ "description_ar": "وسادة المقعد (Seat cushion, ATA 25) هي الجزء الذي يلمسه جسمك طوال الرحلة. في رسم الدليل لها خياطات عرضية تقسم سطحها، وحافة مخيطة تدور حولها. ويأتي غطاء المقعد من القماش، أو من الجلد في بعض الطائرات. وعملها أكثر من الراحة. فهي ترفع جسمك فوق الهيكل، فإذا هبطت مع السنين نزلت عينك معها، وتغيّر ما تراه من المدرج فوق اللوحة. وهي أيضاً مادة داخل المقصورة، ومواد المقصورة تخضع لشروط مقاومة النار. لذلك لا تُستبدل بإسفنج أو قماش من السوق. وللتنظيف قاعدة خاصة: قليل من الماء، لأن الماء الزائد قد يحمل أملاحاً من القماش إلى المعدن تحته. مثال من الورشة: انفتحت خياطة الحافة الأمامية وظهرت الحشوة. لم يغلقها الفني بشريط لاصق، بل طلب غطاءً معتمداً، ثم نظر تحت الوسادة ووجد قلماً قريباً من السكة.",
+ "description_en": "The seat cushion (ATA 25) is the part your body touches for the whole flight. In the manual's drawing it has cross seams that divide its surface and a sewn border around it. The seat cover comes in cloth, or in leather on some airplanes. It does more than give comfort. It holds your body above the frame, so if it sinks over the years your eye goes down with it, and what you see of the runway over the panel changes. It is also a material inside the cabin, and cabin materials must meet fire-resistance requirements. So it is not replaced with foam or cloth from the market. Cleaning has its own rule: little water, because extra water can carry salts from the cloth to the metal under it. A shop example: the seam of the front edge opened and the padding showed. The technician did not close it with tape. He asked for an approved cover, then looked under the cushion and found a pen close to the rail.",
+ "location_ar": "فوق هيكل مقعد الطيار، أمام أسفل ظهر المقعد.",
+ "location_en": "On top of the pilot seat's frame, ahead of the foot of the seat back.",
+ "mesh_nodes": [
+  "seat_cushion"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.05,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الغطاء والخياطة، وخصوصاً الحافة الأمامية: لا تمزق ولا خياطة مفتوحة ولا حشوة ظاهرة.",
+  "اضغط الوسادة بيدك: ترجع إلى شكلها، ولا تحس بمعدن الهيكل تحتها.",
+  "تأكد أنها ثابتة على الهيكل ولا تنزلق إلى الأمام أو إلى الجانب.",
+  "انظر تحتها وحولها: لا قلم ولا قطعة نقد ولا أي شيء ساقط قرب السكة أو مسمار القفل.",
+  "عند تغيير الغطاء أو الحشوة تأكد أن المادة معتمدة لمقصورة هذه الطائرة وأن العمل مسجل."
+ ],
+ "inspection_en": [
+  "Inspect the cover and the seams, especially the front edge: no tear, no open seam and no padding showing.",
+  "Press the cushion with your hand: it returns to its shape and you do not feel the metal of the frame under it.",
+  "Make sure it is held on the frame and does not slide forward or sideways.",
+  "Look under it and around it: no pen, no coin and nothing dropped near the rail or the lock pin.",
+  "When the cover or the padding is changed, make sure the material is approved for this airplane's cabin and the work is recorded."
+ ],
+ "pilot_notes_ar": [
+  "اضبط ارتفاع المقعد حتى ترى المشهد نفسه فوق اللوحة في كل رحلة، فبه تحكم على الهبوط.",
+  "إن احتجت وسادة إضافية تحتك أو خلف ظهرك فاسأل مدربك أولاً، ثم جرّب أن عجلة التحكم والدواسات تتحرك إلى آخر مداها.",
+  "إذا سقط منك شيء عند المقعد فأخرجه قبل تشغيل المحرك، لا أثناء الدرجان."
+ ],
+ "pilot_notes_en": [
+  "Adjust the seat height until you see the same picture over the panel on every flight, because you judge the landing by it.",
+  "If you need an extra cushion under you or behind your back, ask your instructor first, then check that the control wheel and the pedals move to the end of their travel.",
+  "If you drop something at the seat, take it out before engine start, not while taxiing."
+ ],
+ "related": [
+  "pilot_seat",
+  "seat_frame",
+  "seat_height_crank",
+  "headrest",
+  "front_passenger_seat"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-4, p. 7-16; Section 6, equipment list, pp. 6-19 and 6-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-4, p. 7-25; Section 6, equipment list, p. 6-19"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 17, p. 17-10 (cabin materials)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-25"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ما في داخل الوسادة وطريقة تثبيتها بالهيكل.",
+   "reason": "الدليلان يذكران نوع الغطاء ويرسمان شكل الوسادة فقط؛ الحشوة والتثبيت يُطابقان مع كتالوج القطع أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "عدد أقسام الوسادة ولونها في المجسّم.",
+   "reason": "الخياطات العرضية والحافة من Figure 7-4، أما عدد الأقسام واللون فاختيار للرسم؛ وتختلف الطائرات في غطائها."
+  },
+  {
+   "claim_ar": "الوثائق المطلوبة عند تغيير غطاء المقعد أو حشوته.",
+   "reason": "شرط مقاومة النار من كتاب FAA العام؛ ما يلزم لهذه الطائرة يُطابق مع دليل صيانتها وأنظمة السلطة المحلية."
+  }
+ ]
+}

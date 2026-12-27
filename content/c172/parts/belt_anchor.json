@@ -1,0 +1,109 @@
+{
+ "id": "belt_anchor",
+ "no": 624,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "نقطة تثبيت الحزام",
+ "name_en": "Belt anchor fitting",
+ "function_ar": "القطعة المعدنية التي يُربط بها طرف الحزام ببنية ثابتة، ومنها يمر كل شد الحزام.",
+ "function_en": "The metal fitting that joins the end of the belt to solid structure; all of the belt's pull goes through it.",
+ "description_ar": "نقطة تثبيت الحزام (Belt anchor fitting, ATA 25) هي الطرف الذي لا تلمسه يدك. عندها ينتهي النسيج في قطعة معدنية، والقطعة مربوطة ببنية ثابتة. حين يشد الحزام جسمك في توقف مفاجئ يمر هذا الشد كله من هنا. لذلك لا يكفي حزام جديد وإبزيم سليم إذا كان التثبيت ضعيفاً. وكتاب التدريب يطلب في الفحص الداخلي ثلاثة أشياء من الحزام: نسيج بلا تنسّل، وقفل يعمل، وتثبيت محكم. وفي رسم الدليل ينتهي شريط إبزيم المقعد الأمامي عند زاوية المقعد الخلفية من جهة الباب، وهذه هي النقطة المرسومة هنا لمقعد الطيار. وللحزام نقاط أخرى لم تُرسم. مثال من سجل السلامة: في طراز أقدم غير هذه الطائرة انكسرت قطعة تثبيت حزام من الألمنيوم بعد أن انقلبت الطائرة. لم يُحدَّد سبب الانكسار، لكن سلطة الطيران الأمريكية (FAA) أوصت بتبديل قطع الألمنيوم فيه بقطع من الفولاذ. الدرس: انظر إلى المعدن أيضاً، لا إلى النسيج وحده.",
+ "description_en": "The belt anchor fitting (ATA 25) is the end your hand never touches. There the webbing ends in a metal fitting, and the fitting is attached to solid structure. When the belt pulls on your body in a sudden stop, all of that pull goes through here. So a new belt and a good buckle are not enough if the attachment is weak. The training handbook asks for three things from the belt in the inside inspection: webbing without fraying, a latch that works, and a secure attachment. In the manual's drawing, the buckle strap of a front seat ends at the rear corner of the seat on the door side, and that is the point drawn here for the pilot's seat. The belt has other points that are not drawn. An example from the safety record: on an older model, not this airplane, an aluminum belt mounting bracket broke after the airplane overturned. The cause of the break was not determined, but the U.S. aviation authority (FAA) recommended replacing that model's aluminum brackets with steel ones. The lesson: look at the metal too, not only at the webbing.",
+ "location_ar": "عند الزاوية الخلفية الخارجية لمقعد الطيار، من جهة الباب، أسفل شريط الإبزيم.",
+ "location_en": "At the rear outboard corner of the pilot's seat, on the door side, at the foot of the buckle strap.",
+ "mesh_nodes": [
+  "belt_anchor"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  -0.03,
+  0.02,
+  -0.22
+ ],
+ "inspection_ar": [
+  "افحص القطعة المعدنية وما تُربط به: لا شق ولا انثناء ولا صدأ ولا تآكل.",
+  "أمسك الشريط قرب التثبيت وشده بقوة: لا حركة ولا صوت، والبرغي موجود ومحكم.",
+  "افحص النسيج حيث يلتف على القطعة المعدنية: هناك يحتك أكثر من أي مكان، فابحث عن التنسّل.",
+  "تأكد أن القطعة تتبع اتجاه الشد بحرية ولا يضغط عليها المقعد أو البطانة.",
+  "بعد إخراج المقعد أو الحزام وإعادته افحص كل نقاط التثبيت، واستعمل القطع المعتمدة وحدها."
+ ],
+ "inspection_en": [
+  "Inspect the metal fitting and what it is attached to: no crack, no bend, no rust and no corrosion.",
+  "Hold the strap near the attachment and pull hard: no movement and no sound, and the bolt is present and tight.",
+  "Inspect the webbing where it wraps around the metal fitting: it rubs there more than anywhere else, so look for fraying.",
+  "Make sure the fitting can follow the direction of the pull freely and the seat or the trim does not press on it.",
+  "After the seat or the belt was taken out and put back, inspect all the attachment points, and use only approved parts."
+ ],
+ "pilot_notes_ar": [
+  "في فحص المقصورة اتبع الشريط بيدك من الإبزيم إلى آخره، ولا تتوقف عند الإبزيم.",
+  "إذا رأيت برغياً أو حلقة معدنية على الأرض قرب المقعد فاسأل الصيانة قبل الطيران.",
+  "حرّك المقعد إلى موضعك أولاً ثم اربط الحزام، وتأكد أن الشريط ليس محشوراً بين المقعد والباب."
+ ],
+ "pilot_notes_en": [
+  "In the cabin check follow the strap with your hand from the buckle to its end; do not stop at the buckle.",
+  "If you see a bolt or a metal washer on the floor near the seat, ask maintenance before the flight.",
+  "Move the seat to your position first, then fasten the belt, and make sure the strap is not caught between the seat and the door."
+ ],
+ "related": [
+  "safety_belts",
+  "belt_buckle",
+  "shoulder_harness",
+  "seat_frame",
+  "pilot_seat"
+ ],
+ "lessons": [
+  "P018",
+  "E012",
+  "P071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, Figure 2-13, p. 2-31; Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شريط إبزيم المقعد الأمامي يُثبت بزاوية المقعد الخلفية الخارجية.",
+   "reason": "من Figure 7-4، والنص لا يذكره؛ يُطابق مع كتالوج القطع أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل القطعة المعدنية والبرغي والحامل المرسومين ومادتها.",
+   "reason": "الرسم لا يبيّن تفاصيلها، فرُسم شكل معتاد لأطراف الأحزمة؛ لا مقاس فيه من مصدر."
+  },
+  {
+   "claim_ar": "أماكن نقاط التثبيت الأخرى لأحزمة المقاعد الأربعة.",
+   "reason": "لم تظهر في الصفحات المفتوحة، ولذلك لم تُرسم."
+  }
+ ]
+}

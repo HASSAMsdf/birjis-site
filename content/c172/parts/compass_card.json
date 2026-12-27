@@ -1,0 +1,108 @@
+{
+ "id": "compass_card",
+ "no": 626,
+ "section": 1,
+ "group": "OO",
+ "ata": "34",
+ "name_ar": "قرص البوصلة المدرج",
+ "name_en": "Compass card",
+ "function_ar": "الشريط المدرج حول عوامة البوصلة، تقرأ عليه الاتجاه عند خط ثابت على الزجاج.",
+ "function_en": "The graduated scale around the compass float, on which you read the heading at a fixed line on the glass.",
+ "description_ar": "قرص البوصلة المدرج (Compass card, ATA 34) شريط يلتف حول عوامة صغيرة داخل السائل. تحت العوامة مغناطيسان يجعلانها تتجه مع مجال الأرض، وهي ترتكز على رأس دقيق فتدور بلا احتكاك يُذكر. وعلى الزجاج خط عمودي ثابت اسمه خط القراءة (Lubber line)، وما يقع خلفه من القرص هو اتجاهك. الحروف N وE وS وW للجهات الأربع، وبينها أرقام حُذف منها الصفر الأخير. والمهم أن تفهمه: القرص يبقى ثابتاً والطائرة هي التي تدور حوله. وأنت تراه من جهته الخلفية، فتبدو أرقامه معكوسة: على يمين N تجد 33، وهو في الحقيقة إلى الغرب من الشمال. مثال من الطيران: طالب يتجه شمالاً، وطُلب منه الاتجاه 3 الذي يقع شرق الشمال. رأى الرقم على يسار الخط فانعطف يساراً، فابتعد عنه. الصحيح أن تقرر جهة الانعطاف من معرفتك بالاتجاهات، لا من مكان الرقم على القرص.",
+ "description_en": "The compass card (ATA 34) is a scale wrapped around a small float inside the liquid. Two magnets under the float make it line up with the Earth's field, and it rests on a fine pivot, so it turns with hardly any friction. On the glass there is a fixed vertical line called the lubber line, and what stands behind it on the card is your heading. The letters N, E, S and W are the four directions, and between them are numbers with the last zero left out. The thing to understand is this: the card stays still and the airplane turns around it. You also see it from its back side, so its numbers look reversed: to the right of N you find 33, which is really to the west of north. A flight example: a student was heading north and was asked for heading 3, which lies east of north. He saw the number to the left of the line, turned left, and moved away from it. The right way is to decide the direction of the turn from your knowledge of directions, not from the place of the number on the card.",
+ "location_ar": "داخل علبة البوصلة، خلف زجاجها مباشرة، في وسط الزجاج الأمامي أمام الطيارين.",
+ "location_en": "Inside the compass case, directly behind its glass, at the middle of the windshield in front of the pilots.",
+ "mesh_nodes": [
+  "compass_card"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الأرقام والحروف واضحة تُقرأ من مقعد الطيار، ولم يبهت لونها.",
+  "تأكد أن السائل صافٍ ويملأ العلبة: العكر أو الفقاعة يخفي القراءة ويقلل تخميد القرص.",
+  "راقب القرص حين تنعطف الطائرة أثناء الدرجان: يدور بحرية ولا يعلق، ثم يهدأ بعد الانعطاف.",
+  "تأكد أن خط القراءة مستقيم وفي مكانه على وسط الزجاج.",
+  "قارن القراءة على اتجاهات معروفة، فإن زاد الفرق على ما في بطاقة التصحيح أُعيدت معايرة البوصلة."
+ ],
+ "inspection_en": [
+  "Make sure the numbers and letters are clear, can be read from the pilot's seat, and have not faded.",
+  "Make sure the liquid is clear and fills the case: cloudiness or a bubble hides the reading and reduces the damping of the card.",
+  "Watch the card while the airplane turns during taxi: it turns freely and does not stick, then it settles after the turn.",
+  "Make sure the lubber line is straight and in its place at the middle of the glass.",
+  "Compare the reading on known headings; if the difference is larger than the correction card shows, the compass is adjusted again."
+ ],
+ "pilot_notes_ar": [
+  "اقرأ القرص والجناحان مستويان والسرعة ثابتة. عند الميل الكبير يلامس القرص حدّه فتصير قراءته غير موثوقة.",
+  "قبل الانعطاف قل لنفسك: الشرق على يميني حين أتجه شمالاً. ثم انعطف.",
+  "على المدرج قارن القراءة برقم المدرج؛ فحص سريع لا يكلفك شيئاً."
+ ],
+ "pilot_notes_en": [
+  "Read the card with the wings level and the speed steady. In a steep bank the card reaches its limit and its reading cannot be trusted.",
+  "Before a turn tell yourself: east is on my right when I head north. Then turn.",
+  "On the runway compare the reading with the runway number; it is a quick check that costs you nothing."
+ ],
+ "related": [
+  "magnetic_compass",
+  "compass_lamp",
+  "compass_compensator"
+ ],
+ "lessons": [
+  "P133",
+  "P169",
+  "P112",
+  "P029"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-23 and 8-24 and Figure 8-32"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, p. 5-37 (compass check before takeoff)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-41 to 10-43 and Figure 10-79; p. 10-82"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, ATA 34; Section 7, p. 7-56"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, ATA 34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القرص والعوامة والمغناطيسين في المجسّم.",
+   "reason": "من Figure 10-79 و Figure 8-32، وهما لبوصلة نموذجية؛ بوصلة هذه الطائرة تُطابق مع كتالوج صانعها."
+  },
+  {
+   "claim_ar": "القرص في المجسّم بلا حروف ولا أرقام.",
+   "reason": "رُسمت العلامات الطويلة والقصيرة وحدها حتى لا يُقرأ منها اتجاه؛ القرص الحقيقي مكتوب عليه."
+  },
+  {
+   "claim_ar": "لون خط القراءة ولون القرص.",
+   "reason": "اختيار للرسم حتى يظهر الخط بوضوح؛ المصدر لا يذكر الألوان."
+  }
+ ]
+}

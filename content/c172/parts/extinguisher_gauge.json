@@ -1,0 +1,99 @@
+{
+ "id": "extinguisher_gauge",
+ "no": 629,
+ "section": 1,
+ "group": "OO",
+ "ata": "26",
+ "name_ar": "عداد ضغط المطفأة",
+ "name_en": "Extinguisher pressure gauge",
+ "function_ar": "عداد صغير في أعلى المطفأة يبيّن هل ضغطها كافٍ لإخراج المادة المطفئة.",
+ "function_en": "A small gauge at the top of the extinguisher that shows whether its pressure is enough to push the agent out.",
+ "description_ar": "عداد ضغط المطفأة (Extinguisher pressure gauge, ATA 26) هو الجزء الذي تنظر إليه قبل كل رحلة. المادة المطفئة لا تخرج إلا بضغط داخل الأسطوانة، وهذا العداد وحده يقول لك إن الضغط موجود. القراءة سهلة: الإبرة داخل القوس الأخضر أو خارجه. إذا كانت تحت الأخضر فقد تسرب الضغط وقد لا تعمل المطفأة. وإذا كانت فوقه فالضغط أعلى من المطلوب، وهذا أيضاً سبب للبلاغ. لكن العداد لا يقول كل شيء. لا يخبرك متى فُحصت المطفأة آخر مرة، ولا يخبرك هل مسمار الأمان في مكانه، ولا هل الأسطوانة مثبتة في حاملها. مثال من الساحة: فتح طالب قائمة الفحص وقال «المطفأة موجودة» ثم انتقل إلى البند التالي. أوقفه المدرب وسأله أين تقف الإبرة. لم يكن قد نظر إليها، والبند يطلب المؤشر لا وجود الأسطوانة.",
+ "description_en": "The extinguisher pressure gauge (ATA 26) is the part you look at before every flight. The agent comes out only because of pressure inside the bottle, and this gauge alone tells you the pressure is there. The reading is easy: the pointer is inside the green arc or outside it. If it is below the green, pressure has leaked and the extinguisher may not work. If it is above, the pressure is higher than it should be, and that is a reason for a report too. But the gauge does not tell you everything. It does not tell you when the extinguisher was last inspected, whether the safety pin is in its place, or whether the bottle is held in its bracket. A ramp example: a student opened the checklist, said \"extinguisher present\" and went on to the next item. The instructor stopped him and asked where the pointer stood. He had not looked, and the item asks for the pointer, not for the presence of the bottle.",
+ "location_ar": "في أعلى المطفأة عند صمامها، والمطفأة على الأرضية بين المقعدين الأماميين.",
+ "location_en": "At the top of the extinguisher by its valve; the extinguisher is on the floor between the two front seats.",
+ "mesh_nodes": [
+  "extinguisher_gauge"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "اقرأ الإبرة قبل كل طيران: داخل القوس الأخضر.",
+  "انقر الزجاج نقرة خفيفة: الإبرة العالقة قد تتحرك وتكشف القراءة الصحيحة.",
+  "افحص زجاج العداد ووجهه: لا كسر ولا رطوبة ولا لون باهت يصعّب القراءة.",
+  "افحص مكان العداد على الصمام: لا انثناء ولا أثر تسرب.",
+  "إذا خرجت الإبرة عن الأخضر تُسحب المطفأة إلى جهة مؤهلة، ولا يُعاد تعبئتها في الورشة باجتهاد."
+ ],
+ "inspection_en": [
+  "Read the pointer before every flight: inside the green arc.",
+  "Tap the glass lightly: a stuck pointer may move and show the true reading.",
+  "Inspect the gauge's glass and face: no break, no moisture and no faded color that makes it hard to read.",
+  "Inspect the place of the gauge on the valve: no bend and no trace of leakage.",
+  "If the pointer is out of the green, the extinguisher goes to a qualified agency; it is not recharged in the shop by guesswork."
+ ],
+ "pilot_notes_ar": [
+  "قل القراءة بصوتك في الفحص الداخلي: «المؤشر في الأخضر»، لا «المطفأة موجودة».",
+  "بعد أي استعمال، ولو قصيراً، لا تعتمد على ما بقي. أبلغ عنها حتى تُعاد تعبئتها.",
+  "قد يتغير الضغط مع حرارة المقصورة. إذا كانت الإبرة على الحافة فلا تفسرها لنفسك، بل اسأل الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Say the reading aloud in the inside check: \"pointer in the green\", not \"extinguisher present\".",
+  "After any use, even a short one, do not count on what is left. Report it so it can be recharged.",
+  "The pressure can change with the cabin's temperature. If the pointer is on the edge, do not explain it to yourself; ask maintenance."
+ ],
+ "related": [
+  "fire_extinguisher",
+  "extinguisher_bracket",
+  "floor_panel"
+ ],
+ "lessons": [
+  "E099",
+  "P069",
+  "P096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-71; Section 4, p. 4-8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-49 and 7-50"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل وجه العداد: قوس أخضر في الوسط ومنطقتان حمراوان على الجانبين.",
+   "reason": "الدليلان يذكران القوس الأخضر وحده؛ المنطقتان الحمراوان شكل معتاد يُطابق مع المطفأة نفسها."
+  },
+  {
+   "claim_ar": "مكان العداد على الصمام ومعدن علبته.",
+   "reason": "دليل NAV III يقول إنه في أعلى المطفأة؛ جهته ولونه اختيار للرسم."
+  },
+  {
+   "claim_ar": "النقر الخفيف على الزجاج وأثر الحرارة في القراءة.",
+   "reason": "ممارسة عامة وفيزياء عامة؛ تُطابق مع تعليمات صانع المطفأة ومدى الحرارة المكتوب عليها."
+  }
+ ]
+}

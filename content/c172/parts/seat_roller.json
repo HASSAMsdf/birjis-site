@@ -1,0 +1,120 @@
+{
+ "id": "seat_roller",
+ "no": 621,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "بكرة المقعد",
+ "name_en": "Seat roller",
+ "function_ar": "عجلة صغيرة تحت هيكل المقعد تدور فوق السكة، فيتحرك المقعد إلى الأمام والخلف بدفعة خفيفة.",
+ "function_en": "A small wheel under the seat frame that rolls on top of the rail, so the seat moves forward and back with a light push.",
+ "description_ar": "بكرة المقعد (Seat roller, ATA 25) عجلة صغيرة تقف بين هيكل المقعد والسكة. ترفع المقبض فيخرج مسمار القفل من ثقبه، فلا يبقى ما يمنع الحركة، وتدور البكرات فوق السكة ويتحرك المقعد معها. البكرة لا تقفل شيئاً، وهذا ما ينبغي أن يفهمه الطالب: كلما سهل دورانها سهل انزلاق المقعد إن لم يدخل المسمار في ثقبه. القفل عمل المسمار، والحد الأخير عمل المصد، والبكرة للحركة وحدها. يجلس محور البكرة في بيت معدني له لسانان ينزلان على جانبي السكة وينثنيان تحتها، فيمنعان المقعد من أن يرتفع عنها. لذلك لا يُنظر إلى العجلة وحدها، بل إلى البيت ولسانيه أيضاً، لأن اللسان المهترئ لا يمسك السكة جيداً. مثال من الورشة: اشتكى طيار من مقعد ثقيل الحركة يتوقف ثم يقفز. رفع الفني المقعد فوجد وسخاً متجمعاً على السكة وبكرة لا تدور، بل تُسحب سحباً على المعدن. نظّف السكة وعالج البكرة بحسب دليل الصيانة، ثم جرّب القفل في كل موضع قبل أن يعيد الطائرة.",
+ "description_en": "The seat roller (ATA 25) is a small wheel that stands between the seat frame and the rail. You lift the handle and the lock pin comes out of its hole, so nothing holds the seat any more; the rollers turn on top of the rail and the seat moves with them. The roller locks nothing, and this is what a student should understand: the more easily it turns, the more easily the seat slides if the pin has not entered its hole. Locking is the work of the pin, the last limit is the work of the stop, and the roller is for movement only. The roller's axle sits in a metal housing with two tangs that go down the sides of the rail and bend under it, and they keep the seat from lifting off it. So you do not look at the wheel alone but at the housing and its tangs too, because a worn tang does not hold the rail well. A shop example: a pilot complained of a seat that was heavy to move, stopping and then jumping. The technician lifted the seat out and found dirt collected on the rail and a roller that did not turn but was dragged along the metal. He cleaned the rail, dealt with the roller as the maintenance manual says, and then tried the lock in every position before returning the airplane.",
+ "location_ar": "تحت هيكل مقعد الطيار، بين أسفل الهيكل وأعلى السكة المثبتة على أرضية المقصورة.",
+ "location_en": "Under the pilot's seat frame, between the bottom of the frame and the top of the rail fixed to the cabin floor.",
+ "mesh_nodes": [
+  "seat_roller"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  -0.45,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك المقعد على طول السكة: حركته ناعمة ومتساوية، بلا توقف ولا قفز ولا صوت احتكاك.",
+  "افحص كل بكرة: تدور على محورها ولا تُسحب على السكة، وسطحها مستدير بلا تآكل في جهة واحدة.",
+  "افحص بيت البكرة ولسانيه: لا شق ولا انثناء ولا ترقق، واللسانان تحت السكة من الجانبين.",
+  "افحص محور البكرة وما يثبته: موجود وغير مرتخٍ.",
+  "افحص سطح السكة حيث تمر البكرة: نظيف بلا وسخ ولا خدوش عميقة، ولا تضع عليه مادة تزييت إلا إذا طلبها دليل الصيانة.",
+  "ارجع إلى توجيهات الصلاحية السارية على مقاعد هذه الطائرة وسككها، وقارن الاهتراء بالحدود المكتوبة فيها."
+ ],
+ "inspection_en": [
+  "Move the seat along the rail: its movement is smooth and even, with no stopping, no jumping and no rubbing sound.",
+  "Inspect each roller: it turns on its axle and is not dragged along the rail, and its surface is round, not worn on one side.",
+  "Inspect the roller housing and its two tangs: no crack, no bend and no thinning, and the tangs are under the rail on both sides.",
+  "Inspect the roller's axle and what holds it: present and not loose.",
+  "Inspect the surface of the rail where the roller passes: clean, with no dirt and no deep scratches, and put no lubricant on it unless the maintenance manual asks for it.",
+  "Go to the airworthiness directives in force for the seats and rails of this airplane, and compare the wear with the limits written there."
+ ],
+ "pilot_notes_ar": [
+  "سهولة حركة المقعد لا تعني أنه مقفول. اترك المقبض ثم ادفع بجسمك إلى الأمام والخلف.",
+  "إذا صار المقعد ثقيلاً أو يقفز في حركته فبلّغ الصيانة، ولا تعالجه بالقوة.",
+  "إذا ارتفع المقعد عن السكة أو مال عند الدفع فلا تطِر به قبل أن يفحصه فني."
+ ],
+ "pilot_notes_en": [
+  "A seat that moves easily is not a locked seat. Release the handle, then push with your body forward and back.",
+  "If the seat becomes heavy or jumps as it moves, tell maintenance and do not force it.",
+  "If the seat lifts off the rail or tilts when you push it, do not fly with it before a technician has inspected it."
+ ],
+ "related": [
+  "pilot_seat",
+  "seat_frame",
+  "seat_lock_pin",
+  "seats_rails",
+  "seat_rail_stop",
+  "seat_position_handle"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  },
+  {
+   "id": "SAFO10016",
+   "loc": "p. 1"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقعد 172S يتحرك على بكرات.",
+   "reason": "لا يذكر دليلا المعلومات إلا أن المقعد ينزلق على السكة، ولا يسميان بكرة. الاسم من مجلة FAA Safety Briefing، عدد July/August 2011، صفحة 3: توجيه الصلاحية AD 2011-10-09 يضيف فحص لساني بيت بكرة المقعد (seat roller housing) في طائرات مختارة من الصانع نفسه، ولا تسمي المجلة 172S. وتقول ملخصات نتائج البحث إن التوجيه يشمل 172S، لكن نصه لم يُفتح عند كتابة البطاقة. المجلة ليست في قائمة مصادر الموقع بعد. يُطابق مع نص التوجيه وكتالوج قطع الطائرة قبل الاعتماد."
+  },
+  {
+   "claim_ar": "شكل البكرة وبيتها ولسانيها وعددها ومادتها ومكانها على الهيكل.",
+   "reason": "لا رسم لها في مصدر مفتوح. المجسّم يرسم بكرتين فوق السكة المبسطة الواحدة، وهذا اختيار للرسم لا عدد من مصدر."
+  },
+  {
+   "claim_ar": "اللسانان ينثنيان تحت السكة ويمنعان المقعد من الارتفاع عنها.",
+   "reason": "المجلة تذكر فحص سماكة اللسان وطوله ولا تشرح عمله؛ الشرح استنتاج من شكل السكة يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "بنود فحص البكرة ومحورها.",
+   "reason": "كُتبت من الفحص العام للاهتراء والارتخاء في الملحق D؛ حدود الاهتراء وخطوات الفحص الدقيقة في توجيه الصلاحية ودليل الصيانة، ولم تُذكر هنا."
+  },
+  {
+   "claim_ar": "لا تزييت للسكة إلا بطلب من دليل الصيانة.",
+   "reason": "تحذير احتياطي؛ لم تُفتح صفحة تقول ما يوضع على السكة أو البكرة في هذه الطائرة."
+  }
+ ]
+}

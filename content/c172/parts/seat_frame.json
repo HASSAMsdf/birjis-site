@@ -1,0 +1,112 @@
+{
+ "id": "seat_frame",
+ "no": 619,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "هيكل المقعد",
+ "name_en": "Seat frame",
+ "function_ar": "الهيكل المعدني المفتوح تحت القماش، يحمل الوسادة والظهر وأدوات الضبط ويقف على السكة.",
+ "function_en": "The open metal structure under the cloth that carries the cushion, the back and the adjusters, and stands on the rail.",
+ "description_ar": "هيكل المقعد (Seat frame, ATA 25) هو الجزء الذي لا تراه وأنت جالس. يحمل الوسادة والظهر، وتُركَّب عليه أدوات الضبط الثلاث: مقبض المسافة تحت وسطه، وذراع الارتفاع تحت زاويته، وزر الظهر في مقدمته. وفي رسم الدليل يظهر تحت الوسادة هيكلاً مفتوحاً: قوائم في المقدمة، وصفيحة طويلة عند أسفل كل جانب، وأنابيب عرضية بين الجانبين. منه يمر وزنك إلى السكة ثم إلى الأرضية، ويمر عبره أيضاً جزء من شد الحزام. وله خصمان. الأول الصدم والحمل الزائد، فقد ينثني عضو أو يرتخي برغي. والثاني الماء: حين يُنظَّف القماش بماء كثير قد ينقل الماء أملاحاً إلى المعدن فيتآكل. مثال من الورشة: قال طيار إن المقعد يميل قليلاً إلى جهة مع أنه مقفل. رفع الفني الوسادة ونظر بالمصباح، فوجد برغياً مرتخياً في جانب الهيكل لم يكن يظهر من فوق.",
+ "description_en": "The seat frame (ATA 25) is the part you do not see when you sit down. It carries the cushion and the back, and the three adjusters are mounted on it: the fore-and-aft handle under its center, the height crank under its corner, and the seat back button at its front. In the manual's drawing it appears under the cushion as an open structure: posts at the front, a long plate along the foot of each side, and cross tubes between the sides. Your weight goes through it to the rail and then to the floor, and part of the belt's pull goes through it too. It has two enemies. The first is impact and overload, which can bend a member or loosen a bolt. The second is water: when the cloth is cleaned with a lot of water, the water can carry salts to the metal and corrode it. A shop example: a pilot said the seat leaned a little to one side although it was locked. The technician lifted the cushion, looked with a flashlight, and found a loose bolt in the side of the frame that could not be seen from above.",
+ "location_ar": "تحت وسادة المقعد الأمامي وداخل ظهره، فوق السكة المثبتة بأرضية المقصورة.",
+ "location_en": "Under the front seat's cushion and inside its back, above the rail that is fixed to the cabin floor.",
+ "mesh_nodes": [
+  "seat_frame"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.55
+ ],
+ "inspection_ar": [
+  "افحص القوائم والأنابيب والصفائح الجانبية بالمصباح: لا شق ولا انثناء ولا تآكل.",
+  "افحص البراغي والمفاصل: كلها موجودة، ولا ارتخاء ولا حركة زائدة.",
+  "ادفع المقعد وظهره باليد إلى الجانبين وهو مقفل: لا يهتز الهيكل ولا يصدر صوت معدن مرتخٍ.",
+  "ابحث عن بقع بيضاء أو تآكل تحت الوسادة وقرب السكة، وخصوصاً بعد تنظيف القماش أو بلله.",
+  "حرّك أدوات الضبط الثلاث: كل واحدة تعمل، ولا تحتك أجزاؤها بالهيكل."
+ ],
+ "inspection_en": [
+  "Inspect the posts, the tubes and the side plates with a flashlight: no crack, no bend and no corrosion.",
+  "Inspect the bolts and the joints: all present, not loose, and with no extra play.",
+  "Push the locked seat and its back sideways by hand: the frame does not shake and there is no sound of loose metal.",
+  "Look for white spots or corrosion under the cushion and near the rail, especially after the cloth was cleaned or got wet.",
+  "Move the three adjusters: each one works, and its pieces do not rub on the frame."
+ ],
+ "pilot_notes_ar": [
+  "لا تضع حقيبة أو قارورة تحت المقعد: قد تعيق أداة الضبط أو تقف على السكة.",
+  "إذا مال المقعد أو اهتز وهو مقفل فبلّغ الصيانة قبل الطيران، ولا تكتفِ بتغيير موضعه.",
+  "بعد هبوط قاسٍ اذكر المقعد أيضاً في بلاغك، فالهيكل حمل جسمك في تلك اللحظة."
+ ],
+ "pilot_notes_en": [
+  "Do not put a bag or a bottle under the seat: it can block an adjuster or lie on the rail.",
+  "If the seat leans or shakes while it is locked, tell maintenance before the flight; do not just move it to another position.",
+  "After a hard landing mention the seat in your report too, because the frame carried your body at that moment."
+ ],
+ "related": [
+  "pilot_seat",
+  "seat_cushion",
+  "seat_lock_pin",
+  "seat_roller",
+  "seat_position_handle",
+  "seat_height_crank",
+  "seat_recline_lever",
+  "seats_rails"
+ ],
+ "lessons": [
+  "P018",
+  "E012",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-25; Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل أعضاء الهيكل وعددها وطريقة وصلها.",
+   "reason": "من الرسم الصغير في Figure 7-4، وهو لا يبيّن المقاسات ولا ما في داخل ظهر المقعد؛ الإطار داخل الظهر اختيار للرسم. يُطابق مع كتالوج قطع الطائرة."
+  },
+  {
+   "claim_ar": "الهيكل من الألمنيوم.",
+   "reason": "كتاب FAA العام يتكلم عن هياكل مقاعد من الألمنيوم في الطائرات عموماً، ودليلا المعلومات لا يذكران مادة هذا الهيكل."
+  },
+  {
+   "claim_ar": "الهيكل يقف فوق سكة واحدة في المجسّم.",
+   "reason": "المجسّم يرسم سكة مبسطة واحدة تحت كل مقعد أمامي. عدد السكك وما يحمل الهيكل عليها يُطابقان مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "جزء من شد الحزام يمر عبر هيكل المقعد.",
+   "reason": "استُنتج من Figure 7-4، حيث ينتهي شريط الإبزيم عند زاوية المقعد الخلفية؛ النص لا يذكره، ويُطابق مع دليل الصيانة."
+  }
+ ]
+}
