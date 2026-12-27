@@ -1,0 +1,352 @@
+{
+ "id": "E248",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 215,
+ "title_ar": "إخراج الهواء من المكابح",
+ "title_en": "Bleeding air out of the brakes",
+ "ata": [
+  "32",
+  "32-40"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا تجعل فقاعة صغيرة دواسة المكبح لينة وعميقة.",
+  "أن يرتب خطوات إخراج الهواء من الأسفل إلى الأعلى بوعاء الضغط.",
+  "أن يرتب خطوات إخراج الهواء من الأعلى إلى الأسفل بالدواسة، ويعرف متى يُغلق المنفذ.",
+  "أن يتأكد من النتيجة قبل إعادة الطائرة إلى الطيران."
+ ],
+ "objectives_en": [
+  "Explain why a small bubble makes the brake pedal soft and deep.",
+  "Put in order the steps of bleeding from the bottom up with a pressure pot.",
+  "Put in order the steps of bleeding from the top down with the pedal, and know when the port is closed.",
+  "Check the result before the airplane goes back to flying."
+ ],
+ "summary_ar": "دواسة تنزل كالإسفنج ولا توقف الطائرة، ووراءها فقاعة هواء. لماذا ينضغط الهواء ولا ينضغط السائل، وطريقتان لطرده من مكابح سيسنا 172S، والخطأ الذي يعيده في لحظة.",
+ "summary_en": "A pedal that sinks like a sponge and does not stop the airplane, and behind it a bubble of air. Why air compresses and fluid does not, two ways to drive it out of the brakes of the Cessna 172S, and the mistake that lets it back in at once.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "غيّرت خرطوم المكبح الأيسر، وكل الوصلات جافة. تضغط الدواسة فتنزل بلا مقاومة تقريباً. تضغط ثانية فتتحسن قليلاً. لا شيء مكسور ولا شيء يتسرب. في الخط هواء.\n\nهذا العطل يصنعه الإصلاح نفسه. كلما فتحت دائرة المكابح دخلها هواء، وعليك أن تخرجه قبل أن تدور المروحة. رأيت في الدرس E060 سطراً واحداً عن التنفيس. هنا العمل كله.",
+   "text_en": "You have changed the left brake hose and every fitting is dry. You press the pedal and it goes down with almost no resistance. You press again and it improves a little. Nothing is broken and nothing leaks. There is air in the line.\n\nThe repair itself makes this fault. Each time you open the brake circuit, air gets in, and you must take it out before the propeller turns. Lesson E060 gave bleeding one line. Here is the whole job."
+  },
+  {
+   "type": "text",
+   "heading": "نابض صغير في الخط",
+   "heading_en": "A small spring in the line",
+   "text": "السائل لا ينضغط تقريباً. تدفع قطرة من أعلى، فتخرج قطرة عند المكبح. لذلك يصل ضغط قدمك كاملاً، كما شرح الدرس E245.\n\nأما الهواء فينضغط. الفقاعة في الخط كنابض: تضغط الدواسة فتصغر الفقاعة، ومشوار قدمك يضيع في تصغيرها. يتحرك السائل فوقها، ولا يصل إلى الكالبر إلا القليل. ترفع قدمك فتكبر من جديد. هذا هو الإحساس الإسفنجي (Spongy pedal).\n\nوللهواء أذى آخر. حين يسخن المكبح يتمدد الهواء داخل الخط، فيدفع البطانات نحو القرص وقدمك مرفوعة. فقاعة واحدة إذن قد تضعف المكبح، وقد تجعله يجرّ.",
+   "text_en": "Fluid hardly compresses. You push a drop in at the top, and a drop comes out at the brake. So the whole pressure of your foot arrives, as lesson E245 explained.\n\nAir does compress. A bubble in the line is like a spring: you press the pedal, the bubble shrinks, and the travel of your foot is spent on shrinking it. The fluid above it moves, and little reaches the caliper. You lift your foot and it grows again. That is the feel of a spongy pedal.\n\nAir does harm in another way too. When the brake gets hot, the air in the line expands and pushes the linings toward the disc while your foot is off the pedal. So a single bubble may weaken the brake, or make it drag."
+  },
+  {
+   "type": "text",
+   "heading": "دواسة إسفنجية أم بطانة مهترئة؟",
+   "heading_en": "Spongy pedal or worn lining?",
+   "text": "ميّز قبل أن تفتح شيئاً. الدواسة الإسفنجية تلين تحت قدمك في كل المشوار، وتتحسن إذا ضغطتها مرات سريعة. أما الدواسة التي تنزل كثيراً ثم تصير صلبة فتسأل عن البطانات وعن مستوى السائل.\n\nودليل معلومات 172S يذكر الدواسة اللينة بين علامات عطل قريب، ويقول إن الضخ يبني ضغطاً. هذا حل للحظة على المدرج. لم يخرج الهواء، والطائرة تحتاج إلى عناية فورية.",
+   "text_en": "Tell them apart before you open anything. A spongy pedal gives under your foot through all its travel, and improves if you press it several times quickly. A pedal that goes down a long way and then turns hard asks about the linings and the fluid level.\n\nThe 172S information manual lists a soft pedal among the signs of a coming failure, and says that pumping builds pressure. That is help for one moment on the runway. The air is still there, and the airplane needs immediate attention."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الطريق من الأسطوانة الرئيسية في الأعلى إلى الكالبر في الأسفل",
+   "label_en": "Show on the airplane: the way from the master cylinder at the top to the caliper at the bottom",
+   "parts": [
+    "brake_master_cylinder",
+    "brake_line",
+    "brake_caliper"
+   ],
+   "mode": "system"
+  },
+  {
+   "type": "text",
+   "heading": "طريقان لإخراجه",
+   "heading_en": "Two ways out",
+   "text": "في 172S دائرتان منفصلتان. لكل مكبح خط، ولكل خط أسطوانة رئيسية على دواسة الطيار في جهتها. والأسطوانة أعلى الدائرة، والكالبر أسفلها وفيه منفذ التنفيس (Bleed port). فتعمل على كل جهة وحدها.\n\nمن الأسفل إلى الأعلى: وعاء فيه سائل نقي تحت ضغط (Pressure pot) يدفع السائل من منفذ الكالبر صعوداً. الفقاعات تصعد بطبعها، فالسائل يحملها في الاتجاه الذي تريده. وتخرج من خزان السائل في الأعلى عبر خرطوم شفاف. واترك الدواسة حرة، فبهذا تبقى فتحة التعويض مفتوحة بين الأسطوانة وخزانها.\n\nمن الأعلى إلى الأسفل: لا وعاء. قدم شخص على الدواسة تدفع السائل، وزميله عند العجلة يفتح المنفذ ويغلقه. هنا تدفع الفقاعات إلى أسفل عكس طبعها، فتحتاج إلى مرات كثيرة.\n\nأيهما تختار؟ لا تختار. بعض الأسطوانات الرئيسية لا يخرج الهواء من خلف مكبسها إلا بالطريقة الثانية. دليل صيانة الطائرة يحدد الطريقة.",
+   "text_en": "The 172S has two separate circuits. Each brake has its line, and each line has a master cylinder on the pilot's pedal on its side. The cylinder is the top of the circuit, and the caliper is the bottom and carries the bleed port. So you work on each side by itself.\n\nFrom the bottom up: a tank of pure fluid under pressure, the pressure pot, pushes fluid upward from the port of the caliper. Bubbles rise by nature, so the fluid carries them the way you want. They leave through the fluid reservoir at the top, by a clear hose. Leave the pedal free, because that keeps the compensating port open between the cylinder and its reservoir.\n\nFrom the top down: no pot. One person's foot on the pedal pushes the fluid, and a helper at the wheel opens and closes the port. Here you push the bubbles down, against their nature, so it takes many strokes.\n\nWhich one do you choose? You do not choose. With some master cylinders, the air behind the piston comes out only by the second way. The airplane's maintenance manual names the method."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "soft_pedal",
+   "caption": "دائرة مكبح واحدة من الدواسة إلى العجلة. الأطوال ليست بمقياس الطائرة، والسائل الجديد أفتح لوناً من القديم.",
+   "caption_en": "One brake circuit from the pedal to the wheel. The lengths are not to the scale of the airplane, and the new fluid is drawn lighter than the old.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "تضغط الدواسة فتصل إلى آخر مشوارها، والفقاعات تصغر فقط. الضغط عند المكبح ضعيف والعجلة ما زالت تدور.",
+     "text_en": "You press the pedal and it reaches the end of its travel, but only the bubbles shrink. The pressure at the brake is weak and the wheel still turns."
+    },
+    {
+     "at": 0.25,
+     "show": 0.37,
+     "text": "من الأسفل: وعاء الضغط يدفع سائلاً نقياً من منفذ الكالبر، فتصعد الفقاعات معه وتخرج من الخزان.",
+     "text_en": "From below: the pressure pot pushes pure fluid in at the port of the caliper, and the bubbles rise with it and leave through the reservoir."
+    },
+    {
+     "at": 0.52,
+     "show": 0.57,
+     "text": "انقطعت الفقاعات في الخرطوم الشفاف: تغلق المنفذ وصمام الوعاء، ثم تصحح مستوى الخزان.",
+     "text_en": "The bubbles have stopped in the clear hose: you close the port and the valve of the pot, then correct the level of the reservoir."
+    },
+    {
+     "at": 0.62,
+     "show": 0.7355,
+     "text": "الطريق الثاني، والهواء في الخط كما كان. من الأعلى: الدواسة مضغوطة والمنفذ مفتوح، فيخرج السائل ومعه الهواء إلى الوعاء عند العجلة.",
+     "text_en": "The second way, with the air in the line as it was. From above: the pedal is pressed and the port is open, so the fluid leaves with the air into the jar at the wheel."
+    },
+    {
+     "at": 0.75,
+     "show": 0.765,
+     "text": "تغلق المنفذ قبل أن ترفع قدمك، فيأتي السائل الجديد من الخزان لا من الأسفل. وتكمل الخزان كلما نقص.",
+     "text_en": "You close the port before you lift your foot, so new fluid comes from the reservoir and no air from below. You top up the reservoir each time it drops."
+    },
+    {
+     "at": 0.9,
+     "show": 0.985,
+     "text": "لا هواء: تتحرك الدواسة قليلاً ثم تصير صلبة، فيعلو الضغط ويمسك المكبح العجلة.",
+     "text_en": "No air: the pedal moves a little and turns firm, the pressure rises and the brake holds the wheel."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من الأسفل إلى الأعلى بوعاء الضغط",
+   "title_en": "From the bottom up with the pressure pot",
+   "items": [
+    "تأكد من نوع السائل في الوعاء: {{fact:fluid.hydraulic}} نظيف، لا غيره.",
+    "صل خرطوم الوعاء بمنفذ التنفيس في الكالبر.",
+    "صل خرطوماً شفافاً بفتحة تهوية الخزان، وضع طرفه الآخر تحت سطح سائل نظيف في وعاء جمع.",
+    "افتح المنفذ أولاً، ثم صمام الوعاء.",
+    "راقب الخرطوم الشفاف حتى تنقطع الفقاعات تماماً.",
+    "أغلق المنفذ وصمام الوعاء، ثم افصل الخرطومين، وصحح مستوى الخزان إن امتلأ أكثر من اللازم."
+   ],
+   "items_en": [
+    "Check the type of fluid in the pot: clean {{fact:fluid.hydraulic}} and nothing else.",
+    "Connect the hose of the pot to the bleed port of the caliper.",
+    "Connect a clear hose to the vent port of the reservoir, and put its other end below the surface of clean fluid in a collecting jar.",
+    "Open the port first, then the valve of the pot.",
+    "Watch the clear hose until the bubbles stop completely.",
+    "Close the port and the valve of the pot, then remove both hoses, and correct the level of the reservoir if it is too full."
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من الأعلى إلى الأسفل بالدواسة",
+   "title_en": "From the top down with the pedal",
+   "items": [
+    "املأ الخزان، وصل خرطوماً شفافاً بمنفذ الكالبر، وطرفه الآخر تحت سطح سائل نظيف.",
+    "اضغط الدواسة، ثم يفتح زميلك المنفذ. تنزل الدواسة إلى آخرها ويخرج السائل ومعه الهواء.",
+    "أبقِ الدواسة مضغوطة حتى يغلق المنفذ. هذه هي الخطوة التي تُنسى.",
+    "ارفع قدمك وضخ الدواسة ليأتي سائل جديد من الخزان.",
+    "أكمل الخزان كلما نقص، ثم أعد الدورة حتى يخرج سائل بلا هواء."
+   ],
+   "items_en": [
+    "Fill the reservoir, and connect a clear hose to the port of the caliper, its other end below the surface of clean fluid.",
+    "Press the pedal, then your helper opens the port. The pedal goes all the way down, and the fluid leaves with the air.",
+    "Keep the pedal pressed until the port is closed. This is the step that people forget.",
+    "Lift your foot and pump the pedal to bring new fluid from the reservoir.",
+    "Top up the reservoir each time it drops, then repeat the cycle until fluid comes out with no air."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "خطأ واحد يعيد الهواء كله",
+   "title_en": "One mistake brings all the air back",
+   "text": "إن رفعت قدمك والمنفذ مفتوح سحب المكبس الهواء من الأسفل. وإن فرغ الخزان سحبه من الأعلى. لذلك اتفق مع زميلك على كلمتين بصوت مسموع: «ضغطت» و«أغلقت»، ولا ترفع قدمك قبل الثانية.",
+   "text_en": "If you lift your foot while the port is open, the piston draws air in from below. If the reservoir runs empty, it draws air in from above. So agree on two words with your helper, said aloud: \"pressed\" and \"closed\", and never lift your foot before the second."
+  },
+  {
+   "type": "text",
+   "heading": "هل انتهيت؟",
+   "heading_en": "Are you finished?",
+   "text": "اضغط الدواستين معاً. يجب أن تكونا صلبتين ومتساويتين. أبقِ قدمك مدة، وانظر إلى المنفذ والوصلات: لا قطرة. أغلق المنفذ بالعزم الذي يذكره الدليل، وتأكد من مستوى الخزان.\n\nثم نظّف. السائل على البطانات يقلل احتكاكها بالقرص، وعلى الإطار يلين المطاط. والسائل الذي خرج في وعاء الجمع لا يعود إلى الطائرة.\n\nوإن اكتشفت أن سائلاً من نوع آخر دخل النظام فالتنفيس لا يكفي: يُفرغ السائل كله وتُغيّر كل الحلقات والحشوات، كما في الدرسين E246 وE247.\n\nآخر فحص على الأرض: درج بطيء، ومكبحان يمسكان بالتساوي. ثم التوقيع في السجل.",
+   "text_en": "Press both pedals together. They must be firm and equal. Keep your foot on for a while and look at the port and the fittings: not a drop. Tighten the port to the torque the manual gives, and check the level of the reservoir.\n\nThen clean up. Fluid on the linings lowers their friction on the disc, and on the tire it softens the rubber. The fluid that came out into the collecting jar never goes back into the airplane.\n\nIf you find that a fluid of another type has entered the system, bleeding is not enough: all the fluid is drained and every ring and packing is replaced, as in lessons E246 and E247.\n\nThe last check is on the ground: a slow taxi, and two brakes that hold equally. Then the entry in the logbook."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض فرامل الوقوف. حرره قبل التنفيس، وضع حواجز أمام العجلات",
+   "label_en": "Show in the cockpit: the parking brake handle. Release it before bleeding, and put chocks at the wheels",
+   "panel": "nxi",
+   "hotspots": [
+    "parking_brake"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "نفّست المكبح الأيسر من الأعلى مرات كثيرة، والفقاعات لا تنقطع. أين تبحث؟",
+   "q_en": "You have bled the left brake from the top many times and the bubbles never stop. Where do you look?",
+   "a_ar": "الهواء يدخل من مكان ما. ابدأ بمستوى الخزان: هل فرغ أثناء العمل؟ ثم زميلك: هل يغلق المنفذ قبل أن ترفع قدمك؟ ثم وصلة الخرطوم الشفاف على المنفذ. ثم وصلة أو حشوة تسمح بدخول الهواء.",
+   "a_en": "Air is getting in somewhere. Start with the level of the reservoir: did it run empty during the work? Then your helper: does he close the port before you lift your foot? Then the clear hose where it sits on the port. Then a fitting or a packing that lets air in."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الضخ أعاد الدواسة، إذن شُفيت.» الهواء ما زال في الخط، وسيعود اللين بعد أول وقفة.\n\n«أنفّس جهة واحدة والأخرى مثلها.» دائرتان منفصلتان. ما فتحته هو ما تنفّسه، ثم تقارن الدواستين.\n\n«أكمل من علبة مفتوحة منذ أشهر.» سائل ملوث يتلف الحشوات. استعمل سائلاً نظيفاً من النوع المحدد.",
+   "text_en": "\"Pumping brought the pedal back, so it is cured.\" The air is still in the line, and the softness will return after the first stop.\n\n\"I bleed one side and the other is the same.\" The two circuits are separate. What you opened is what you bleed, and then you compare the pedals.\n\n\"I top up from a can that has been open for months.\" Contaminated fluid ruins the packings. Use clean fluid of the specified type."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهواء ينضغط والسائل لا ينضغط تقريباً، فالفقاعة تأكل مشوار الدواسة. من الأسفل يرفع وعاء الضغط السائل والفقاعات معاً إلى الخزان. ومن الأعلى تدفعها قدمك إلى المنفذ، والمنفذ يُغلق قبل أن ترتفع القدم. الخزان لا يفرغ أبداً، والسائل من النوع المحدد. والنتيجة دواستان صلبتان متساويتان.",
+   "text_en": "Air compresses and fluid hardly does, so a bubble eats the travel of the pedal. From below, the pressure pot lifts the fluid and the bubbles together to the reservoir. From above, your foot pushes them to the port, and the port is closed before the foot comes up. The reservoir never runs empty, and the fluid is of the specified type. The result is two firm and equal pedals."
+  }
+ ],
+ "key_terms": [
+  "brake_bleeding",
+  "spongy_pedal",
+  "bleed_port",
+  "pressure_pot",
+  "master_cylinder",
+  "brake_caliper",
+  "compensating_port",
+  "hydraulic_fluid",
+  "brake_lining",
+  "parking_brake"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "brake_master_cylinder",
+  "brake_line",
+  "brake_caliper"
+ ],
+ "cockpit": [
+  "parking_brake"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تنزل الدواسة عميقاً حين يكون في الخط هواء؟",
+   "q_en": "Why does the pedal go down deep when there is air in the line?",
+   "choices_ar": [
+    "لأن الهواء أثقل من السائل فيسحبه إلى أسفل",
+    "لأن مشوار القدم يُصرف في ضغط الفقاعة بدل دفع مكبس الكالبر",
+    "لأن الهواء يفتح فتحة التعويض",
+    "لأن الهواء يلين البطانات"
+   ],
+   "choices_en": [
+    "Because air is heavier than the fluid and pulls it down",
+    "Because the travel of the foot is spent on squeezing the bubble instead of pushing the caliper piston",
+    "Because air opens the compensating port",
+    "Because air softens the linings"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء ينضغط كنابض. تصغر الفقاعة أولاً، ولا يصل إلى الكالبر إلا القليل من السائل والضغط.",
+   "explain_en": "Air compresses like a spring. The bubble shrinks first, and little fluid and pressure reach the caliper."
+  },
+  {
+   "q_ar": "في التنفيس من الأعلى، متى يُغلق منفذ الكالبر؟",
+   "q_en": "When bleeding from the top, when is the port of the caliper closed?",
+   "choices_ar": [
+    "بعد أن ترتفع الدواسة كاملة",
+    "لا يُغلق حتى ينتهي العمل كله",
+    "قبل أن تضغط الدواسة في كل مرة ولا يُفتح بعدها",
+    "والدواسة ما زالت مضغوطة"
+   ],
+   "choices_en": [
+    "After the pedal has come up fully",
+    "It is not closed until the whole job is done",
+    "Before each press, and it is not opened after that",
+    "While the pedal is still pressed"
+   ],
+   "answer": 3,
+   "explain_ar": "لو ارتفعت الدواسة والمنفذ مفتوح لسحب المكبس الهواء من طرف الخط. لذلك: ضغط، فتح، إغلاق، ثم رفع القدم.",
+   "explain_en": "If the pedal came up with the port open, the piston would draw air in from the end of the line. So: press, open, close, then lift the foot."
+  },
+  {
+   "q_ar": "أين يخرج الهواء حين تستعمل وعاء الضغط؟",
+   "q_en": "Where does the air leave when you use the pressure pot?",
+   "choices_ar": [
+    "من خزان السائل في الأعلى، عبر الخرطوم الشفاف",
+    "من منفذ الكالبر",
+    "من صمام وعاء الضغط",
+    "من وصلة الخط بالأسطوانة الرئيسية بعد إرخائها"
+   ],
+   "choices_en": [
+    "From the fluid reservoir at the top, through the clear hose",
+    "From the port of the caliper",
+    "From the valve of the pressure pot",
+    "From the fitting of the line at the master cylinder, after it is loosened"
+   ],
+   "answer": 0,
+   "explain_ar": "الوعاء يدفع السائل من منفذ الكالبر صعوداً، والفقاعات تصعد معه إلى أعلى نقطة في الدائرة.",
+   "explain_en": "The pot pushes fluid upward from the port of the caliper, and the bubbles rise with it to the highest point of the circuit."
+  },
+  {
+   "q_ar": "دواسة تنزل كثيراً ثم تصير صلبة، ولا تتغير بالضخ. ما الذي تفحصه أولاً؟",
+   "q_en": "A pedal goes down a long way and then turns hard, and pumping changes nothing. What do you check first?",
+   "choices_ar": [
+    "هواء في الخط",
+    "ضغط الإطار",
+    "سماكة البطانات ومستوى السائل",
+    "محاذاة العجلات"
+   ],
+   "choices_en": [
+    "Air in the line",
+    "The tire pressure",
+    "The thickness of the linings and the fluid level",
+    "The wheel alignment"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء يعطي دواسة لينة تتحسن بالضخ. أما المشوار الطويل الصلب فمن بطانات مهترئة أو سائل ناقص.",
+   "explain_en": "Air gives a soft pedal that improves with pumping. A long travel that ends hard comes from worn linings or low fluid."
+  },
+  {
+   "q_ar": "بعد التنفيس وجدت في النظام سائلاً من نوع غير المحدد. ماذا يلزم؟",
+   "q_en": "After bleeding you find that the system holds a fluid that is not the specified type. What is needed?",
+   "choices_ar": [
+    "تنفيس إضافي حتى يصفو اللون",
+    "تفريغ السائل كله وتغيير كل الحشوات",
+    "خلطه بكمية مساوية من السائل الصحيح",
+    "لا شيء إن كانت الدواسة صلبة"
+   ],
+   "choices_en": [
+    "More bleeding until the color clears",
+    "Drain all the fluid and replace all the seals",
+    "Mix it with an equal amount of the correct fluid",
+    "Nothing, if the pedal is firm"
+   ],
+   "answer": 1,
+   "explain_ar": "الحشوات صُنعت لسائل بعينه وتفسد في غيره. النظام الملوث يُفرغ وتُغيّر حشواته قبل أن تطير الطائرة.",
+   "explain_en": "The seals were made for one particular fluid and are ruined in another. A contaminated system is drained and its seals are replaced before the airplane flies."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 (operational check: firm pedals, equal braking while taxiing), p. 13-53 (why air makes the brakes spongy, some master cylinders are bled from the top down), p. 13-67 to 13-69 (pressure pot, bottom-up and top-down bleeding, checks after bleeding, fluid type, Figures 13-118 to 13-120), p. 13-73 (air that expands with heat makes the brake drag) and p. 13-83 (fluid softens tire rubber)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-7g, p. 9-5 (bleeding as the manufacturer specifies)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 (one brake on each main wheel, a line to a master cylinder on each of the pilot's pedals, signs of a coming failure, pumping); Section 8, p. 8-21 (brake fluid)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تُترك الدواسة حرة وفرامل الوقوف محررة أثناء التنفيس من الأسفل، حتى تبقى فتحة التعويض مفتوحة.",
+   "reason": "Follows from the working of the compensating port on FAA-H-8083-31B p. 13-53 (the port is open while the pedal is released); the bleeding text on p. 13-68 does not say it. Confirm in the maintenance manual."
+  },
+  {
+   "claim_ar": "دليل صيانة الطائرة يحدد طريقة التنفيس في 172S.",
+   "reason": "The information manual names no bleeding method, and the maintenance manual was not opened. The lesson teaches both methods of FAA-H-8083-31B p. 13-68 and sends the student to the maintenance manual."
+  },
+  {
+   "claim_ar": "السائل الهيدروليكي على البطانات يقلل احتكاكها بالقرص.",
+   "reason": "General knowledge of friction brakes. The opened pages of FAA-H-8083-31B, chapter 13, speak of fluid on the tire (p. 13-83) but not of fluid on the linings. Confirm in the maintenance manual, which also decides whether a wet lining is cleaned or replaced."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,321 @@
+{
+ "id": "E242",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 209,
+ "title_ar": "ثني الصفيحة: نصف قطر الثني واتجاه الحبيبات",
+ "title_en": "Bending sheet metal: bend radius and grain",
+ "ata": [
+  "51"
+ ],
+ "level": "advanced",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح ما يحدث للوجه الخارجي والداخلي وللخط المحايد عند الثني",
+  "أن يربط بين نصف القطر الصغير وتشقق الوجه الخارجي",
+  "أن يختار اتجاه خط الثني بالنسبة إلى حبيبات اللوح ويعلل اختياره",
+  "أن يشرح معنى مسافة التراجع ولماذا تكون الصفيحة أقصر من مجموع أبعاد الرسم"
+ ],
+ "objectives_en": [
+  "Explain what happens to the outer face, the inner face and the neutral line in a bend",
+  "Connect a small radius with cracking of the outer face",
+  "Choose the direction of the bend line against the grain of the sheet and give the reason",
+  "Explain what setback means and why the sheet is shorter than the sum of the drawing's dimensions"
+ ],
+ "summary_ar": "صفيحة انثنت كما تريد، وعلى ظهرها خط كالشعرة. تنظر إلى داخل الثنية: وجه يطول ووجه يقصر وخط بينهما لا يتغير. ومنه تفهم لماذا يُحدد نصف القطر، ولماذا يقطع خط الثني الحبيبات، ومن أين تبدأ.",
+ "summary_en": "A sheet has bent just as you wanted, and on its back is a line like a hair. You look inside the bend: one face grows, one shrinks, and a line between them does not change. From it you understand why the radius is set, why the bend line crosses the grain, and where to start.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حافة صغيرة وخط كالشعرة",
+   "heading_en": "A small edge and a line like a hair",
+   "text": "ضلع جناح 172S صفيحة ألومنيوم مشكّلة: وجه يحفظ شكل المقطع، وحافة مثنية تُبرشم بها القشرة. تتدرب على حافة مثلها، فتمسك صفيحة في ملزمة حادة الزاوية وتطرقها حتى تنثني. الشكل صحيح، وعلى الوجه الخارجي من الثنية خط رفيع كالشعرة. هذا شق.\n\nعرّفك الدرس E044 بسماح الثني وبأصغر نصف قطر، وشرح الدرس E236 لماذا يقسو المعدن حين تثنيه. هنا تنظر إلى داخل الثنية نفسها: أين يطول المعدن، وأين يقصر. من هذا تفهم ثلاثة قرارات: نصف القطر، واتجاه القطعة على اللوح، والمكان الذي تبدأ منه الثني.",
+   "text_en": "A wing rib of the 172S is a formed aluminum sheet: a face that holds the shape of the section, and a bent edge to which the skin is riveted. You practice on an edge like it, so you clamp a sheet in a vise with a sharp corner and hammer it over. The shape is right, and on the outer face of the bend there is a line as fine as a hair. That is a crack.\n\nLesson E044 introduced the bend allowance and the minimum radius, and lesson E236 explained why metal hardens as you bend it. Here you look inside the bend itself: where the metal grows longer and where it grows shorter. From this you understand three decisions: the radius, the way the part lies on the sheet, and the place where you start the bend."
+  },
+  {
+   "type": "text",
+   "heading": "وجه يطول ووجه يقصر",
+   "heading_en": "One face grows longer, the other shorter",
+   "text": "اثنِ ممحاة بين إصبعيك. وجهها الخارجي يتمدد، ووجهها الداخلي ينضغط. والصفيحة مثلها، مع أن سماكتها قليلة: خارج الثنية مشدود، وداخلها مضغوط.\n\nوبينهما طبقة لا تطول ولا تقصر. اسمها الخط المحايد (Neutral line)، وطوله بعد الثني هو طوله قبله. لذلك يُحسب سماح الثني (Bend allowance) عليه: تحتاج الثنية من المعدن بقدر طول هذا الخط داخلها. ولتسهيل الحساب يُفترض أنه في منتصف السماكة. وهو في الحقيقة أقرب إلى الداخل قليلاً، لأن المعدن يرق حيث انثنى.",
+   "text_en": "Bend an eraser between your fingers. Its outer face stretches and its inner face is squeezed. A sheet does the same, thin as it is: the outside of the bend is in tension and the inside is in compression.\n\nBetween them is a layer that grows neither longer nor shorter. It is called the neutral line, and its length after the bend is its length before it. That is why the bend allowance is worked out along it: the bend needs as much metal as the length of this line inside it. To keep the sum simple, the line is taken to be in the middle of the thickness. In truth it lies a little nearer the inside, because the metal gets thinner where it has bent."
+  },
+  {
+   "type": "text",
+   "heading": "نصف القطر يقرر كم يُشد الوجه الخارجي",
+   "heading_en": "The radius decides how far the outer face is stretched",
+   "text": "نصف قطر الثني (Bend radius) يُقاس من مركز الثنية إلى وجهها الداخلي، لا الخارجي. وكلما صغر طال الوجه الخارجي أكثر بالنسبة إلى طوله الأول. وبعد حد معين يضعف المعدن، وقد يتشقق. هذا الحد هو أصغر نصف قطر للثني (Minimum bend radius).\n\nثلاثة أشياء تحدده: السبيكة، وحالة معالجتها، والسماكة. الصفيحة الأرق والألين تقبل ثنية أضيق. في مثال كتاب هيكل الطائرة تحتاج صفيحة رقيقة من 2024-T3 إلى نصف قطر يساوي أربعة أمثال سماكتها. أما الصفيحة الملدّنة، أي التي ليّنها التسخين والتبريد الهادئ، فتكاد تُثنى على نصف قطر يساوي سماكتها. هذان مثالان للفكرة، لا حدان لطائرتك.",
+   "text_en": "The bend radius is measured from the center of the bend to its inside face, not its outside one. The smaller it is, the more the outer face grows compared with its first length. Past a certain limit the metal is weakened and may crack. That limit is the minimum bend radius.\n\nThree things set it: the alloy, its temper and its thickness. A thinner and softer sheet takes a sharper bend. In the airframe handbook's example, a thin sheet of 2024-T3 needs a radius of four times its thickness. An annealed sheet, one made soft by heating and slow cooling, can be bent to a radius about equal to its thickness. These are two examples of the idea, not two limits for your aircraft."
+  },
+  {
+   "type": "text",
+   "heading": "اتجاه الحبيبات",
+   "heading_en": "The direction of the grain",
+   "text": "يُصنع اللوح بالدرفلة: يمر المعدن بين أسطوانتين تضغطانه فيرق ويطول. وتمتد حبيبات المعدن مع هذا الاتجاه. هذا هو اتجاه الحبيبات (Grain direction). والمراجع تطلب أن يقطعه خط الثني، والأفضل أن يتعامد معه.\n\nانظر إلى الوجه الخارجي لتفهم الفرق. الشد يلتف حول الثنية، أي يعبر خط الثني ولا يسير على طوله. فإذا تعامد الخط مع الحبيبات، شُدّت كل حبيبة على طولها. وإذا وازاها، وقع الشد بين كل حبيبة وجارتها. لذلك تقرر كيف تضع القطعة على اللوح قبل أن تقصها.",
+   "text_en": "Sheet is made by rolling: the metal passes between two rollers that press it, so it grows thinner and longer. The grains of the metal run along this direction. This is the grain direction. The references ask for the bend line to cross it, best of all at a right angle.\n\nLook at the outer face to see the difference. The pull goes around the bend, that is, across the bend line and not along it. If the line is at a right angle to the grain, each grain is pulled along its length. If the line runs with the grain, the pull falls between each grain and its neighbor. So you decide how the part lies on the sheet before you cut it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bend_fibres",
+   "caption": "صفيحة في آلة الثني تراها من حافتها، ثم وجهها الخارجي من الأمام. السماكة مكبّرة، وحد المعدن علامة للفكرة لا قيمة.",
+   "caption_en": "A sheet in a bending machine seen on its edge, then its outer face from the front. The thickness is enlarged, and the metal's limit is a mark for the idea, not a value.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "صفيحة مستوية تحت أنف الآلة. القطعة المعلّمة لها الطول نفسه على الوجهين وفي الوسط.",
+     "text_en": "A flat sheet under the machine's nose. The marked piece has the same length on both faces and in the middle."
+    },
+    {
+     "at": 0.16,
+     "show": 0.38,
+     "text": "ترفع الآلة طرف الصفيحة حول الأنف. الوجه الخارجي يطول، والداخلي يقصر، والخط المحايد يبقى بطوله.",
+     "text_en": "The machine lifts the end of the sheet around the nose. The outer face grows, the inner one shrinks, and the neutral line keeps its length."
+    },
+    {
+     "at": 0.43,
+     "show": 0.62,
+     "text": "صفيحة جديدة وأنف أضيق. لم تكتمل الزاوية بعد، والوجه الخارجي وصل إلى حد المعدن.",
+     "text_en": "A new sheet and a sharper nose. The corner is not complete yet, and the outer face has reached the metal's limit."
+    },
+    {
+     "at": 0.65,
+     "show": 0.77,
+     "text": "تكمل الثني، فيتجاوز الوجه الخارجي الحد وينفتح شق من الخارج إلى الداخل.",
+     "text_en": "You finish the bend, so the outer face goes past the limit and a crack opens from the outside inward."
+    },
+    {
+     "at": 0.79,
+     "show": 0.95,
+     "text": "الوجه الخارجي من الأمام: خط يقطع الحبيبات يشد كل حبيبة على طولها. وخط يوازيها يباعد بين الحبيبات.",
+     "text_en": "The outer face from the front: a line across the grain pulls each grain along its length. A line along the grain moves the grains apart."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من أين تبدأ الثني؟",
+   "heading_en": "Where does the bend start?",
+   "text": "الرسم يعطيك طول الحافة إلى زاوية لا وجود لها: النقطة التي كان الوجهان الخارجيان يلتقيان فيها لو كانت الزاوية حادة. امتداد كل وجه يسمى خط القالب (Mold line). لكن ثنيتك مدوّرة، فهي تبدأ قبل هذه النقطة. والمسافة من خط القالب إلى بداية الثني هي مسافة التراجع (Setback).\n\nفي ثنية قائمة تساوي هذه المسافة نصف القطر زائد السماكة. نصف قطر أكبر يعني أن تبدأ أبكر. وللزوايا الأخرى معامل من جدول. والمعدن يدور بقوس ولا يصل إلى رأس الزاوية، فيكون عرض الصفيحة قبل الثني أقل من مجموع أبعاد القطعة على الرسم. إن خرج حسابك أكبر، ففيه خطأ.",
+   "text_en": "The drawing gives you the length of the edge up to a corner that does not exist: the point where the two outer faces would meet if the corner were sharp. The extension of each face is called a mold line. But your bend is round, so it starts before that point. The distance from the mold line to the start of the bend is the setback.\n\nIn a right-angle bend this distance equals the radius plus the thickness. A larger radius means that you start earlier. For other angles there is a factor from a chart. The metal goes round in an arc and does not reach the tip of the corner, so the width of the sheet before bending is less than the sum of the part's dimensions on the drawing. If your sum comes out larger, there is a mistake in it."
+  },
+  {
+   "type": "steps",
+   "title": "من الجدول إلى الثنية",
+   "title_en": "From the chart to the bend",
+   "items": [
+    "اقرأ من بيانات الإصلاح السبيكة وحالتها والسماكة ونصف القطر، وقارنه بجدول أصغر نصف قطر في دليل الصانع.",
+    "حدد اتجاه الحبيبات على اللوح، وضع القطعة بحيث يقطعه خط الثني.",
+    "نعّم الحواف وأزل النتوءات. وحيث يلتقي خطا ثني اثقب ثقب تخفيف الإجهاد (Relief hole) بالقطر الذي في الرسم، فمن هذه الأماكن تبدأ الشقوق.",
+    "ارسم الخطوط بقلم ليفي الرأس. المخطاط المعدني (Scribe) يترك خدشاً يضعف الصفيحة، فلا يُستعمل إلا حيث سيُقص المعدن أو يُثقب.",
+    "اضبط آلة الثني، وجرّبها على قصاصة من اللوح نفسه.",
+    "اثنِ مرة واحدة، ثم افحص الوجه الخارجي بعدسة. القطعة التي فيها شق أو خدش عند الثنية لا تُركّب."
+   ],
+   "items_en": [
+    "Read the alloy, its temper, the thickness and the radius from the repair data, and compare the radius with the minimum bend radius chart in the maker's manual.",
+    "Find the grain direction on the sheet, and lay the part so that the bend line crosses it.",
+    "Smooth the edges and remove the burrs. Where two bend lines meet, drill a relief hole of the diameter on the drawing, because these are the places where cracks start.",
+    "Draw the lines with a fiber-tipped pen. A metal scribe leaves a scratch that weakens the sheet, so it is used only where the metal will be cut or drilled away.",
+    "Set the bending machine, and try it on a scrap of the same sheet.",
+    "Bend once, then examine the outer face with a magnifier. A part with a crack or a scratch at the bend is not installed."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضلاع المشكّلة داخل الجناح والقشرة التي تُبرشم بحوافها",
+   "label_en": "Show on the aircraft: the formed ribs inside the wing and the skin riveted to their edges",
+   "parts": [
+    "wing_rib",
+    "wing_skin"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "كلمة واحدة لشيئين",
+   "title_en": "One word for two things",
+   "text": "في كتب الصفائح كلمة Brake تعني آلة الثني، لا المكبح. فإذا قرأت أن الصفيحة توضع في الـ Brake، فالمقصود الآلة التي تمسك الصفيحة وترفع طرفها حول أنف مدوّر.",
+   "text_en": "In sheet metal books the word brake means the bending machine, not the wheel brake. When you read that the sheet goes into the brake, it means the machine that clamps the sheet and lifts its free side around a rounded nose."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الجدول يخص المعدن الذي بيدك",
+   "title_en": "The chart belongs to the metal in your hand",
+   "text": "لا تأخذ نصف قطر من هذا الدرس ولا من ثنية قديمة على الطائرة. القيمة في رسم الإصلاح وفي جداول دليل الصانع، وتتغير مع السبيكة والحالة والسماكة. ولا تفتح ثنية ضيقة بالطرق لتعيدها: كل ثني جديد في المكان نفسه يقسّي المعدن أكثر.",
+   "text_en": "Do not take a radius from this lesson or from an old bend on the aircraft. The value is in the repair drawing and in the charts of the maker's manual, and it changes with the alloy, the temper and the thickness. And do not hammer a tight bend open to make it again: each new bend at the same place hardens the metal more."
+  },
+  {
+   "type": "check",
+   "q_ar": "الرسم يطلب نصف قطر معيناً، وعلى الآلة أنف أضيق منه. يقول زميلك: جربته ولم أر شقاً، والفرق صغير. ماذا تقول؟",
+   "q_en": "The drawing asks for a certain radius, and the machine has a sharper nose on it. Your colleague says: I tried it and saw no crack, and the difference is small. What do you say?",
+   "a_ar": "نغيّر الأنف. الثنية الأضيق تشد الوجه الخارجي أكثر، وقد يضعف المعدن قبل أن يظهر شق تراه العين. ويتغير معها سماح الثني ومسافة التراجع، فلا تخرج الحافة بالطول المطلوب.",
+   "a_en": "We change the nose. A sharper bend stretches the outer face more, and the metal may be weakened before a crack appears that the eye can see. The bend allowance and the setback change with it too, so the edge does not come out at the length required."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: قياس نصف القطر إلى الوجه الخارجي. هو إلى الوجه الداخلي.\n\nثانياً: قص القطعة كيفما اتفق، ثم اكتشاف أن خط الثني يوازي الحبيبات.\n\nثالثاً: جمع أبعاد الرسم كما هي وقص الصفيحة بهذا العرض، فتخرج القطعة أكبر من المطلوب.\n\nرابعاً: اختيار صفيحة ملدّنة لأنها أسهل ثنياً، ثم تركيبها كما هي. هي أضعف، ومعالجتها بعد التشكيل جزء من العمل (الدرس E236).",
+   "text_en": "First: measuring the radius to the outside face. It is measured to the inside face.\n\nSecond: cutting the part any way it fits, then finding that the bend line runs with the grain.\n\nThird: adding the drawing's dimensions as they are and cutting the sheet to that width, so the part comes out larger than required.\n\nFourth: choosing an annealed sheet because it bends more easily, then installing it as it is. It is weaker, and its heat treatment after forming is part of the work (lesson E236)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الثني يشد الوجه الخارجي ويضغط الداخلي، وبينهما خط محايد لا يتغير طوله. نصف القطر الأصغر يشد أكثر، وتحت حد السبيكة وحالتها وسماكتها يتشقق المعدن. اجعل خط الثني يقطع الحبيبات، وابدأ الثني قبل الزاوية بمسافة التراجع، وخذ كل قيمة من دليل الصانع.",
+   "text_en": "Bending pulls the outer face and presses the inner one, and between them is a neutral line whose length does not change. A smaller radius pulls more, and below the limit for the alloy, its temper and its thickness the metal cracks. Let the bend line cross the grain, start the bend before the corner by the setback, and take every value from the maker's manual."
+  }
+ ],
+ "key_terms": [
+  "neutral_line",
+  "bend_radius",
+  "minimum_bend_radius",
+  "bend_allowance",
+  "grain_direction",
+  "mold_line",
+  "setback",
+  "relief_hole",
+  "annealing",
+  "temper_designation",
+  "deburring",
+  "rib"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_rib",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يميز الخط المحايد؟",
+   "q_en": "What is special about the neutral line?",
+   "choices_ar": [
+    "يقع على الوجه الخارجي للثنية",
+    "يصير أقصر بعد الثني",
+    "يبقى طوله بعد الثني كما كان",
+    "هو الخط الذي تُقص عليه الصفيحة"
+   ],
+   "choices_en": [
+    "It lies on the outer face of the bend",
+    "It becomes shorter after bending",
+    "Its length after bending stays what it was",
+    "It is the line on which the sheet is cut"
+   ],
+   "answer": 2,
+   "explain_ar": "الخارج يطول والداخل يقصر، والخط المحايد بينهما لا يتغير. لذلك يُحسب عليه سماح الثني.",
+   "explain_en": "The outside grows longer and the inside shorter, and the neutral line between them does not change. That is why the bend allowance is worked out along it."
+  },
+  {
+   "q_ar": "لماذا تتشقق ثنية ضيقة جداً من الخارج؟",
+   "q_en": "Why does a very sharp bend crack on the outside?",
+   "choices_ar": [
+    "لأن الوجه الخارجي يُشد أكثر مما يحتمل المعدن",
+    "لأن الوجه الخارجي يُضغط بين فكي الآلة",
+    "لأن الخط المحايد ينتقل إلى الخارج",
+    "لأن الصفيحة تصير أسمك عند الثنية"
+   ],
+   "choices_en": [
+    "Because the outer face is stretched more than the metal can take",
+    "Because the outer face is squeezed between the jaws of the machine",
+    "Because the neutral line moves to the outside",
+    "Because the sheet becomes thicker at the bend"
+   ],
+   "answer": 0,
+   "explain_ar": "كلما صغر نصف القطر طال الوجه الخارجي أكثر بالنسبة إلى طوله الأول. والصفيحة ترق عند الثنية ولا تسمك.",
+   "explain_en": "The smaller the radius, the more the outer face grows compared with its first length. And the sheet gets thinner at the bend, not thicker."
+  },
+  {
+   "q_ar": "أي صفيحة تقبل أضيق ثنية؟",
+   "q_en": "Which sheet takes the sharpest bend?",
+   "choices_ar": [
+    "سميكة ومقسّاة",
+    "رقيقة ومقسّاة",
+    "سميكة وملدّنة",
+    "رقيقة وملدّنة"
+   ],
+   "choices_en": [
+    "Thick and hard",
+    "Thin and hard",
+    "Thick and annealed",
+    "Thin and annealed"
+   ],
+   "answer": 3,
+   "explain_ar": "السماكة الأقل والمعدن الألين كلاهما يسمحان بنصف قطر أصغر. لكن الملدّنة أضعف، فلا تُركّب قبل معالجتها.",
+   "explain_en": "Less thickness and softer metal both allow a smaller radius. But annealed sheet is weaker, so it is not installed before its heat treatment."
+  },
+  {
+   "q_ar": "كيف تضع خط الثني على اللوح؟",
+   "q_en": "How do you place the bend line on the sheet?",
+   "choices_ar": [
+    "موازياً لاتجاه الحبيبات",
+    "متعامداً مع اتجاه الحبيبات ما أمكن",
+    "في أي اتجاه، فالمعدن واحد",
+    "على الحافة التي قُصت أولاً"
+   ],
+   "choices_en": [
+    "Parallel to the grain direction",
+    "At a right angle to the grain direction if possible",
+    "In any direction, since the metal is the same",
+    "On the edge that was cut first"
+   ],
+   "answer": 1,
+   "explain_ar": "عندها يشد الثني كل حبيبة على طولها. لذلك تقرر اتجاه القطعة قبل القص.",
+   "explain_en": "Then the bend pulls each grain along its length. That is why you decide the direction of the part before cutting."
+  },
+  {
+   "q_ar": "في ثنية قائمة، ما الذي يحدد مسافة التراجع؟",
+   "q_en": "In a right-angle bend, what sets the setback?",
+   "choices_ar": [
+    "طول الحافة المطلوبة وحده",
+    "عدد البرشام على الحافة",
+    "نصف القطر زائد السماكة",
+    "عرض آلة الثني"
+   ],
+   "choices_en": [
+    "The required length of the edge alone",
+    "The number of rivets on the edge",
+    "The radius plus the thickness",
+    "The width of the bending machine"
+   ],
+   "answer": 2,
+   "explain_ar": "الثنية المدوّرة تبدأ قبل الزاوية بهذه المسافة. وللزوايا الأخرى يُضرب المجموع في معامل من جدول.",
+   "explain_en": "A round bend starts before the corner by this distance. For other angles the sum is multiplied by a factor from a chart."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-58 (grain of the metal, bend allowance along the neutral line), p. 4-59 (bend radius to the inside surface, minimum radius charts in the maker's manual, neutral axis, thinning at the bend, mold line, setback, flat), p. 4-60 and 4-61 (minimum radius, thin and soft metal, annealed sheet, 2024-T3 example), p. 4-64 (Figure 4-126: stretching and shrinking)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-66 (developed width less than the mold line dimensions), p. 4-70 and 4-71 (trial with scrap and test strips, relief holes), p. 4-4 (fiber-tipped pen, scribe)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-12 (temper for forming, finished parts free from cracks and scratches), p. 4-13 (inside radius, change of grain structure and hardness, smooth edges, relief holes, bend line across the grain, setback), p. 4-14 (Table 4-6)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airframe, p. 7-5 (formed sheet metal ribs, aluminum skin)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لأضلاع جناح 172S حافة مثنية تُبرشم بها القشرة.",
+   "reason": "دليل المعلومات يقول إن الأضلاع صفائح مشكّلة ولا يصف حوافها؛ يُطابق مع دليل الإصلاح الهيكلي للصانع."
+  },
+  {
+   "claim_ar": "سبب تفضيل التعامد مع الحبيبات: الشد يقع على طول الحبيبة لا بين حبيبتين.",
+   "reason": "المرجعان يطلبان التعامد ولا يطبعان السبب؛ الشرح هنا هندسي من اتجاه الشد حول الثنية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

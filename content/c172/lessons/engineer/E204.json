@@ -1,0 +1,342 @@
+{
+ "id": "E204",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 245,
+ "title_ar": "توقيت الماغنيتو مع المحرك",
+ "title_en": "Timing the magneto to the engine",
+ "ata": [
+  "74",
+  "74-10"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين التوقيت الداخلي للماغنيتو وتوقيته مع المحرك، ويذكر أيهما أولاً.",
+  "أن يذكر الشروط الأربعة التي يجب أن تجتمع في لحظة واحدة.",
+  "أن يميز شوط الانضغاط من شوط العادم في الأسطوانة الأولى قبل أن يستعمل العلامات.",
+  "أن يشرح لماذا يوقف المحرك على العلامة وهو يدور في اتجاهه العادي.",
+  "أن يصف كيف يُضبط الماغنيتوان في شقوقهما، وكيف يُتحقق من أنهما يعملان معاً."
+ ],
+ "objectives_en": [
+  "Tell the internal timing of a magneto from its timing to the engine, and say which comes first.",
+  "Name the four conditions that must meet at one instant.",
+  "Tell the compression stroke from the exhaust stroke in the first cylinder before using the marks.",
+  "Explain why the engine is stopped at the mark while turning in its normal direction.",
+  "Describe how the two magnetos are set in their slots, and how to verify that they work together."
+ ],
+ "summary_ar": "ماغنيتو سليم في الوقت الخطأ يُضعف المحرك ويسخّنه. تتعلم كيف يجد الفني القمة الصحيحة، ويوقف المحرك على علامته، ثم يدير الماغنيتو في شقوقه حتى تفتح نقاطه تماماً في تلك اللحظة.",
+ "summary_en": "A sound magneto at the wrong time weakens the engine and overheats it. Learn how the mechanic finds the right top, stops the engine at its mark, then turns the magneto in its slots until its points open at exactly that moment.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شرارة ممتازة في الوقت الخطأ",
+   "heading_en": "An excellent spark at the wrong time",
+   "text": "عاد الماغنيتو من الورشة بشرارة قوية. رُكّب على المحرك، فاشتغل، لكنه ضعيف والأسطوانات أسخن من عادتها. لا شيء مكسور. الشرارة تأتي قبل وقتها فقط.\n\nإذا بكّرت الشرارة كثيراً قاوم الاحتراق كله مكبساً ما زال صاعداً: قدرة أقل، وسخونة، وربما تفجر (الدرس E146). وإذا تأخرت كثيراً لم يبقَ وقت ليكتمل الاحتراق، فتضيع القدرة أيضاً. لذلك لا يكفي أن تكون الشرارة قوية.",
+   "text_en": "The magneto came back from the shop with a strong spark. It was fitted to the engine, and the engine ran, but it is weak and the cylinders are hotter than usual. Nothing is broken. The spark only comes before its time.\n\nIf the spark is much too early, the full force of burning works against a piston that is still rising: less power, overheating, and perhaps detonation (lesson E146). If it is much too late, there is no time left for the burning to finish, and power is lost again. So a strong spark is not enough."
+  },
+  {
+   "type": "text",
+   "heading": "توقيتان لا توقيت واحد",
+   "heading_en": "Two timings, not one",
+   "text": "التوقيت الأول داخل الماغنيتو نفسه: تفتح النقاط والمغناطيس عند فجوة E (الدرسان E200 وE201). يُضبط والماغنيتو منزوع. وهو أولاً دائماً، لأنه يحدد قوة الشرارة.\n\nوالثاني هو توقيت الماغنيتو مع المحرك (Magneto timing)، ويحدد متى تأتي. ومعناه أن تجتمع أربعة شروط في لحظة واحدة: مكبس الأسطوانة الأولى قبل النقطة الميتة العليا بالزاوية المقررة في شوط الانضغاط، والمغناطيس عند فجوة E، والنقاط تبدأ بالفتح، وذراع الموزّع عند قطب الأسطوانة الأولى.",
+   "text_en": "The first timing is inside the magneto itself: the points open when the magnet is at the E-gap (lessons E200 and E201). It is set with the magneto off the engine. It always comes first, because it decides how strong the spark is.\n\nThe second is magneto timing to the engine, and it decides when the spark comes. It means that four conditions meet at one instant: the piston of the first cylinder is at the prescribed angle before top dead center on the compression stroke, the magnet is at the E-gap, the points are just opening, and the distributor's arm is at the first cylinder's electrode."
+  },
+  {
+   "type": "text",
+   "heading": "أي قمة؟",
+   "heading_en": "Which top?",
+   "text": "يصل المكبس إلى القمة مرتين في كل دورة عمل (الدرس E141). والشرارة لواحدة منهما فقط. فكيف تعرفها؟\n\nقبل أي حركة: المفتاح على OFF، والسلك الأرضي (P-lead) لكل ماغنيتو سليم. ومع ذلك عامل المروحة كأنها ستدور.\n\nانزع أسهل شمعة وصولاً في الأسطوانة الأولى، وضع إبهامك فوق ثقبها، لا داخله. يدير زميلك المروحة ببطء في اتجاهها. في شوط العادم يخرج الهواء من صمامه ولا تشعر بشيء. وفي شوط الانضغاط الصمامان مغلقان، فيدفع الهواء إبهامك. هذه هي القمة التي تريدها. وإذا أخطأتها جاءت الشرارة بعد دورة كاملة من موعدها.",
+   "text_en": "The piston reaches the top twice in each working cycle (lesson E141). The spark belongs to only one of them. How do you know which?\n\nBefore any movement: the switch is at OFF, and the P-lead of each magneto is sound. Even so, treat the propeller as if it will turn.\n\nTake out the plug of the first cylinder that is easiest to reach, and hold your thumb over its hole, not in it. Your partner turns the propeller slowly in its own direction. On the exhaust stroke the air leaves by its valve and you feel nothing. On the compression stroke both valves are closed, and the air pushes your thumb. This is the top you want. If you take the wrong one, the spark comes a whole turn away from its time."
+  },
+  {
+   "type": "text",
+   "heading": "العلامة، واتجاه الدوران",
+   "heading_en": "The mark, and the direction of turning",
+   "text": "المكبس لا يصلح مقياساً دقيقاً: قرب القمة يدور عمود المرفق والمكبس يكاد لا يتحرك. لذلك تُقرأ الزاوية من علامات التوقيت (Timing marks). في محركات من نوع محرك السيسنا 172S هي على قرص حلقة تروس البادئ، ويقابلها على البادئ نقطة. انظر إليها باستقامة، فالنظر المائل يعطي قراءة خاطئة.\n\nوتوقف عند العلامة وأنت تدير في الاتجاه العادي. السبب خلوص الأسنان (Backlash): فراغ صغير بين كل ترسين. إذا تجاوزت العلامة ورجعت إليها، يتحرك المرفق قليلاً والماغنيتو لم يتحرك بعد. فإذا تجاوزتها فارجع مسافة كافية، ثم تقدّم إليها من جديد.",
+   "text_en": "The piston is not a precise measure: near the top the crankshaft turns while the piston hardly moves. So the angle is read from the timing marks. On engines of the kind in the Cessna 172S they are on the disc of the starter ring gear, and opposite them there is a dot on the starter. Look at them straight on; a slanted look gives a false reading.\n\nAnd stop at the mark while turning in the normal direction. The reason is backlash: a small space between every two gears. If you pass the mark and come back to it, the crankshaft moves a little while the magneto has not moved yet. If you pass it, go back far enough, and then come forward to it again."
+  },
+  {
+   "type": "text",
+   "heading": "الماغنيتو يدور في شقوقه",
+   "heading_en": "The magneto turns in its slots",
+   "text": "المحرك الآن واقف على العلامة. يوضع الماغنيتو، وهو مضبوط على إشعال الأسطوانة الأولى، في منتصف شقوق شفته، وتُشد صواميله شداً خفيفاً. ويوصل به ضوء التوقيت (Timing light)، وهو مصباح يخبرك هل النقاط مغلقة أم مفتوحة.\n\nعمود الماغنيتو وكامته واقفان مع المحرك. فإذا أدرت الجسم حول العمود اقتربت النقاط من بروز الكامة أو ابتعدت عنه. أدره قليلاً حتى تفتح النقاط للتو ويتغير الضوء. افعل ذلك بالماغنيتو الثاني، ثم شد الصواميل. وللتأكد أرجع المروحة شفرة واحدة وتقدّم بها: يجب أن يتغير الضوءان معاً، وعند العلامة.",
+   "text_en": "The engine now stands at the mark. The magneto, set to fire the first cylinder, is placed in the middle of its flange's slots, and its nuts are tightened only slightly. A timing light is connected to it, a lamp that tells you whether the points are closed or open.\n\nThe magneto's shaft and its cam stand still with the engine. So when you turn the housing about the shaft, the points come nearer to the cam's lobe or go away from it. Turn it a little until the points just open and the lamp changes. Do this with the second magneto, then tighten the nuts. To verify, move the propeller one blade back and come forward again: both lamps must change together, and at the mark."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "mag_timing",
+   "caption": "ضبط توقيت الماغنيتوين مع المحرك: القمة الصحيحة، ثم العلامة، ثم الشقوق، ثم الفحص",
+   "caption_en": "Timing both magnetos to the engine: the right top, then the mark, then the slots, then the check",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "علامات الزاوية في مقدمة المحرك على حلقة تروس البادئ، والماغنيتوان في مؤخرته، وعمود المرفق بينهما.",
+     "text_en": "The angle marks are at the front of the engine on the starter ring gear, the magnetos are at the back, and the crankshaft runs between them."
+    },
+    {
+     "at": 0.18,
+     "show": 0.265,
+     "text": "المكبس الأول يصعد، لكن صمام العادم مفتوح: الهواء يخرج منه ولا يدفع الإبهام. ليست هذه القمة.",
+     "text_en": "The first piston rises, but the exhaust valve is open: the air leaves there and does not push the thumb. This is not the top you want."
+    },
+    {
+     "at": 0.33,
+     "show": 0.42,
+     "text": "الصعود التالي: الصمامان مغلقان، والهواء المضغوط يدفع الإبهام. هذا شوط الانضغاط.",
+     "text_en": "The next rise: both valves are closed, and the squeezed air pushes the thumb. This is the compression stroke."
+    },
+    {
+     "at": 0.46,
+     "show": 0.565,
+     "text": "أكمل ببطء في الاتجاه العادي حتى تقابل علامة التوقيت نقطة البادئ. المكبس لم يبلغ القمة بعد.",
+     "text_en": "Go on slowly in the normal direction until the timing mark meets the starter's dot. The piston has not reached the top yet."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "المحرك واقف. أدر جسم الماغنيتو في شقوقه حتى تفتح نقاطه للتو فيضيء مصباحه، ثم افعل ذلك بالثاني.",
+     "text_en": "The engine stands still. Turn the magneto's housing in its slots until its points just open and its lamp lights, then do the same with the second."
+    },
+    {
+     "at": 0.8,
+     "show": 0.92,
+     "text": "للتأكد: شفرة واحدة إلى الوراء، ثم إلى الأمام ببطء. النقاط مغلقة والمصباحان مطفآن قبل العلامة.",
+     "text_en": "To verify: one blade back, then slowly forward. Before the mark the points are closed and both lamps are out."
+    },
+    {
+     "at": 0.94,
+     "show": 0.985,
+     "text": "عند العلامة يضيء المصباحان معاً: الماغنيتوان مضبوطان مع المحرك.",
+     "text_en": "At the mark both lamps light together: the two magnetos are timed to the engine."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: حلقة التروس والبادئ في المقدمة، والماغنيتوان في المؤخرة",
+   "label_en": "Show on the airplane: the ring gear and the starter at the front, the magnetos at the back",
+   "parts": [
+    "starter_ring_gear",
+    "starter_motor",
+    "crankshaft",
+    "magnetos",
+    "breaker_points"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الوصلة الدافعة تمسك المغناطيس وأنت تدير ببطء",
+   "title_en": "The impulse coupling holds the magnet while you turn slowly",
+   "text": "تعلمت في الدرس E203 أنها تعلق في الدوران البطيء. فالماغنيتو الذي يحملها قد يتأخر عن المحرك أثناء التدوير باليد، ولا تفتح نقاطه عند العلامة، وهو مضبوط سليم. لا تحكم على الضوء والوصلة عالقة: دليل الماغنيتو يبيّن كيف تتجاوز ذلك.",
+   "text_en": "In lesson E203 you learned that it catches at slow turning. So the magneto that carries it may fall behind the engine while you turn by hand, and its points do not open at the mark although it is set correctly. Do not judge the lamp while the coupling is caught: the magneto's manual shows how to get past it."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "أين رقم الزاوية؟",
+   "title_en": "Where is the angle's number?",
+   "text": "على لوحة بيانات المحرك وفي وثائق صانعه، لا في هذا الدرس. ولا تنقل زاوية محرك إلى محرك آخر، ولا تقدّم التوقيت على المقرر أبداً. وفي بعض المحركات القديمة لكل ماغنيتو زاوية تخصه.",
+   "text_en": "On the engine's data plate and in its maker's documents, not in this lesson. Never carry one engine's angle over to another, and never set the timing in advance of what is specified. On some older engines each magneto has its own angle."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفتاح على BOTH أثناء استعمال الضوء. على OFF تتصل النقاط بالأرض فلا يرى الضوء فتحها",
+   "label_en": "Show in the cockpit: the switch at BOTH while the light is used. At OFF the points are joined to ground, so the light cannot see them open",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفتاح على BOTH، والمروحة تتحرك باليد",
+   "title_en": "The switch at BOTH, and a propeller moved by hand",
+   "text": "هذا العمل يجمع أخطر شيئين حول المحرك. اتبع احتياطات دليل الصيانة كلها قبل أول حركة، ولا يقف أحد في قرص المروحة، وأعد المفتاح إلى OFF فور انتهاء القراءة.",
+   "text_en": "This work brings together the two most dangerous things around an engine. Take every precaution of the maintenance manual before the first movement, let nobody stand in the propeller's arc, and put the switch back to OFF as soon as the reading is done."
+  },
+  {
+   "type": "check",
+   "q_ar": "في فحص المغانيط لم تهبط الدورات على R ولا على L. فحص الفني الأسلاك الأرضية فوجدها سليمة. ماذا يفحص الآن؟",
+   "q_en": "At the magneto check the RPM did not drop on R nor on L. The mechanic inspected the P-leads and found them sound. What does he check now?",
+   "a_ar": "التوقيت. دليل 172S يذكر سببين لغياب الهبوط: عيب في التأريض، أو توقيت متقدم على الزاوية المقررة. غياب الهبوط ليس علامة ممتازة، بل سبب للفحص.",
+   "a_en": "The timing. The 172S handbook names two causes for a missing drop: a fault in the grounding, or timing in advance of the specified angle. No drop is not an excellent sign; it is a reason to inspect."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المكبس فوق، إذن أبدأ.» قد يكون فوق في شوط العادم. الإبهام يقرر.\n\n«تجاوزت العلامة قليلاً فأرجعته إليها.» الخلوص يفسد القراءة. ارجع كثيراً ثم تقدّم.\n\n«الضوء يضيء دائماً عند الفتح.» بعض الأجهزة تعمل بالعكس وتنطفئ. اقرأ تعليمات جهازك.\n\n«الماغنيتو مضبوط مع المحرك، فلا داعي للتوقيت الداخلي.» عندها تأتي الشرارة في وقتها وهي ضعيفة.",
+   "text_en": "\"The piston is up, so I start.\" It may be up on the exhaust stroke. The thumb decides.\n\n\"I passed the mark a little, so I brought it back.\" Backlash spoils the reading. Go well back, then come forward.\n\n\"The lamp always lights when the points open.\" Some instruments work the other way and go out. Read your instrument's instructions.\n\n\"The magneto is timed to the engine, so the internal timing does not matter.\" Then the spark comes on time, and weak."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التوقيت الداخلي أولاً. ثم الأسطوانة الأولى في شوط الانضغاط، والمرفق واقف على علامته بعد دوران في اتجاهه العادي. ثم يُدار كل ماغنيتو في شقوقه حتى تفتح نقاطه للتو. ثم شد وإعادة فحص حتى يتغير الضوءان معاً عند العلامة. والزاوية من لوحة بيانات المحرك.",
+   "text_en": "The internal timing first. Then the first cylinder on its compression stroke, with the crankshaft standing at its mark after turning in its normal direction. Then each magneto is turned in its slots until its points just open. Then tighten and check again until both lamps change together at the mark. And the angle comes from the engine's data plate."
+  }
+ ],
+ "key_terms": [
+  "magneto_timing",
+  "timing_marks",
+  "timing_light",
+  "backlash",
+  "e_gap",
+  "top_dead_center",
+  "compression_stroke",
+  "engine_data_plate",
+  "impulse_coupling",
+  "detonation"
+ ],
+ "facts_used": [],
+ "parts": [
+  "magnetos",
+  "starter_ring_gear",
+  "starter_motor",
+  "crankshaft",
+  "breaker_points",
+  "impulse_coupling",
+  "spark_plug",
+  "propeller",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يُضبط قبل تركيب الماغنيتو على المحرك؟",
+   "q_en": "What is set before the magneto is fitted to the engine?",
+   "choices_ar": [
+    "زاوية المروحة",
+    "موضع البادئ",
+    "توقيته الداخلي: النقاط تفتح عند فجوة E",
+    "سرعة التباطؤ"
+   ],
+   "choices_en": [
+    "The propeller's angle",
+    "The starter's position",
+    "Its internal timing: the points open at the E-gap",
+    "The idle speed"
+   ],
+   "answer": 2,
+   "explain_ar": "التوقيت الداخلي يعطي أقوى شرارة. بعده فقط يُضبط وقتها بالنسبة إلى المكبس.",
+   "explain_en": "The internal timing gives the strongest spark. Only then is its time set against the piston."
+  },
+  {
+   "q_ar": "إبهامك فوق ثقب شمعة الأسطوانة الأولى، والمكبس يصعد ولا تشعر بدفع. ماذا يعني ذلك؟",
+   "q_en": "Your thumb is over the first cylinder's plug hole, the piston rises, and you feel no push. What does it mean?",
+   "choices_ar": [
+    "شوط العادم: أكمل الدوران حتى الصعود التالي",
+    "شوط الانضغاط: توقف هنا",
+    "النقاط مفتوحة",
+    "الماغنيتو معطل"
+   ],
+   "choices_en": [
+    "The exhaust stroke: go on turning until the next rise",
+    "The compression stroke: stop here",
+    "The points are open",
+    "The magneto has failed"
+   ],
+   "answer": 0,
+   "explain_ar": "صمام العادم مفتوح فيخرج الهواء منه. في الصعود التالي يُغلق الصمامان ويدفع الضغط الإبهام.",
+   "explain_en": "The exhaust valve is open and the air leaves through it. On the next rise both valves are closed and the pressure pushes the thumb."
+  },
+  {
+   "q_ar": "تجاوزت العلامة قليلاً. ما الصحيح؟",
+   "q_en": "You passed the mark a little. What is right?",
+   "choices_ar": [
+    "أرجع المرفق إلى العلامة وتوقف",
+    "اترك الفرق، فهو صغير",
+    "أدر الماغنيتو ليعوّض الفرق",
+    "ارجع مسافة كافية ثم تقدّم إلى العلامة في الاتجاه العادي"
+   ],
+   "choices_en": [
+    "Bring the crankshaft back to the mark and stop",
+    "Leave the difference, it is small",
+    "Turn the magneto to make up for it",
+    "Go back far enough, then come forward to the mark in the normal direction"
+   ],
+   "answer": 3,
+   "explain_ar": "التقدم في الاتجاه العادي يُغلق خلوص الأسنان كما يكون والمحرك دائر، فيتبع الماغنيتو المرفق بلا فراغ.",
+   "explain_en": "Coming forward in the normal direction takes up the gear play as it is in the running engine, so the magneto follows the crankshaft with no free space."
+  },
+  {
+   "q_ar": "المرفق واقف على العلامة. لماذا تفتح النقاط حين تدير جسم الماغنيتو؟",
+   "q_en": "The crankshaft stands at the mark. Why do the points open when you turn the magneto's housing?",
+   "choices_ar": [
+    "لأن المكبس يتحرك",
+    "لأن النقاط تدور مع الجسم حول كامة واقفة",
+    "لأن الضوء يدفعها",
+    "لأن الصواميل تضغط على النابض"
+   ],
+   "choices_en": [
+    "Because the piston moves",
+    "Because the points turn with the housing about a cam that stands still",
+    "Because the light pushes them",
+    "Because the nuts press on the spring"
+   ],
+   "answer": 1,
+   "explain_ar": "الكامة على العمود، والعمود مع المحرك. الجسم وحده يتحرك في شقوقه، ومعه النقاط.",
+   "explain_en": "The cam is on the shaft, and the shaft belongs to the engine. Only the housing moves in its slots, and the points with it."
+  },
+  {
+   "q_ar": "في الفحص الأخير تغيّر أحد الضوءين عند العلامة، وتغيّر الآخر بعدها. ماذا تستنتج؟",
+   "q_en": "At the last check one lamp changed at the mark and the other after it. What do you conclude?",
+   "choices_ar": [
+    "العمل صحيح ما دام أحدهما عند العلامة",
+    "البادئ مركب خطأ",
+    "الماغنيتو الثاني متأخر ويُعاد ضبطه في شقوقه",
+    "الشمعات من نوع خاطئ"
+   ],
+   "choices_en": [
+    "The work is right as long as one is at the mark",
+    "The starter is fitted wrongly",
+    "The second magneto is late and is set again in its slots",
+    "The plugs are of the wrong type"
+   ],
+   "answer": 2,
+   "explain_ar": "النقاط فتحت بعد العلامة، فشرارته متأخرة. في محرك زاويته واحدة للماغنيتوين يجب أن يتغير الضوءان معاً.",
+   "explain_en": "Its points opened after the mark, so its spark is late. On an engine with one angle for both magnetos, both lamps must change together."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-26 (four conditions, early and late ignition, sighting the marks, No. 1 cylinder); p. 4-27 to 4-28 (marks on the starter ring gear, Figure 4-43, backlash, top dead center, timing lights, Figure 4-47); p. 4-29 to 4-31 (internal timing first, timing to the engine, slots, re-check, both magnetos, switch on BOTH)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-20, p. 8-17 (normal direction of rotation, gear backlash, never advance the timing beyond the specification)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Magneto Check, p. 4-29 (no RPM drop: faulty ground or timing set in advance)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصلة الدافعة قد تعلق أثناء التدوير باليد فلا تفتح النقاط عند العلامة.",
+   "reason": "Follows from PP p. 4-19 to 4-20 (the flyweight catches at low speed and holds the magnet until about top dead center); the timing procedure of PP p. 4-30 does not mention it. The magneto maker's manual was not opened."
+  },
+  {
+   "claim_ar": "علامات التوقيت في محرك 172S على قرص حلقة تروس البادئ، ويقابلها على البادئ نقطة.",
+   "reason": "PP p. 4-26 and Figure 4-43 (p. 4-27) show this arrangement for engines of the same maker; the operator's manual of this engine was not opened. The angle between the marks in the motion is the drawing's choice."
+  },
+  {
+   "claim_ar": "رقم زاوية الإشعال على لوحة بيانات المحرك.",
+   "reason": "PP sends to the engine maker's instructions for the prescribed angle; that this engine's data plate carries it must be checked on an engine."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

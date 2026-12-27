@@ -1,0 +1,355 @@
+{
+ "id": "E192",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 228,
+ "title_ar": "بنزين الطيران: التطاير والقفل البخاري",
+ "title_en": "Aviation gasoline: volatility and vapor lock",
+ "ata": [
+  "73",
+  "28",
+  "12"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح التطاير وضغط البخار ولماذا يُضبط تطاير بنزين الطيران بين حدين.",
+  "أن يستعمل قاعدة الضغطين ليحدد متى يغلي الوقود في الأنبوب.",
+  "أن يصف ما يحدث لأنابيب الفوهات في 172S بعد إيقاف محرك حار.",
+  "أن يربط علامة بخار الوقود في القمرة بالعلاجين: ضغط أعلى ووقود أبرد."
+ ],
+ "objectives_en": [
+  "Explain volatility and vapor pressure, and why the volatility of aviation gasoline is kept between two limits.",
+  "Use the rule of the two pressures to tell when fuel boils in a line.",
+  "Describe what happens to the injector lines of the 172S after a hot engine is shut down.",
+  "Link the sign of fuel vapor in the cockpit to the two remedies: more pressure and cooler fuel."
+ ],
+ "summary_ar": "لماذا يغلي بنزين الطيران داخل الأنابيب أحياناً: ضغطان يتنافسان، والحرارة والشفط يقرّبان بينهما. ماذا يحدث لأنابيب الفوهات في محرك 172S بعد إيقافه وهو حار، وماذا يرى الطيار، ولماذا ينفع رفع الدورات والمضخة الإضافية.",
+ "summary_en": "Why aviation gasoline sometimes boils inside the lines: two pressures compete, and heat and suction bring them together. What happens to the injector lines of the 172S engine after a hot shutdown, what the pilot sees, and why raising the engine speed and the auxiliary pump help.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "محرك سليم لا يريد أن يعمل",
+   "heading_en": "A healthy engine that will not keep running",
+   "text": "ظهيرة حارة. أوقف الطيار محرك سيسنا 172S وذهب إلى الغداء، ثم عاد ليشغّله. اشتغل المحرك لحظة ثم مات. لا عطل فيه، والخزانان فيهما وقود كثير. الذي تغيّر هو حال البنزين داخل الأنابيب: لم يعد سائلاً كله.\n\nعرفت في الدرس E162 درجات الوقود وألوانها، وفي الدرس E076 عمل المضختين. هنا ننظر إلى خاصية واحدة في بنزين الطيران: سهولة تحوله إلى بخار.",
+   "text_en": "A hot afternoon. The pilot shut down the engine of a Cessna 172S, went to lunch, then came back to start it. The engine ran for a moment and died. Nothing is wrong with it, and there is plenty of fuel in both tanks. What has changed is the state of the gasoline inside the lines: it is no longer all liquid.\n\nLesson E162 showed you the fuel grades and their colors, and lesson E076 the work of the two pumps. Here we look at one property of aviation gasoline: how easily it turns to vapor."
+  },
+  {
+   "type": "text",
+   "heading": "نحتاج إلى البخار، لكن في مكانه",
+   "heading_en": "We need the vapor, but in its place",
+   "text": "البنزين السائل لا يحترق. الذي يحترق هو بخاره المختلط بالهواء. لذلك يجب أن يتحول الوقود إلى بخار بسهولة، وهذه السهولة هي التطاير (Volatility).\n\nبنزين الطيران خليط من مركبات كثيرة، ولكل منها درجة غليان. ما يتبخر بسهولة منها يشغّل المحرك البارد. فإذا كان التطاير قليلاً صعب التشغيل، وطال الإحماء، وساء توزيع الوقود على الأسطوانات. وإذا كان كثيراً تبخر الوقود قبل أن يصل. لهذا يُضبط التطاير عند إنتاج الوقود بين الحدين.",
+   "text_en": "Liquid gasoline does not burn. What burns is its vapor mixed with air. So the fuel must turn to vapor easily, and this ease is its volatility.\n\nAviation gasoline is a blend of many compounds, each with its own boiling point. Those that vaporize easily start the cold engine. If the volatility is too low, starting is hard, the warm-up is long, and the fuel is distributed badly among the cylinders. If it is too high, the fuel vaporizes before it arrives. So the volatility is kept between the two limits when the fuel is made."
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة: ضغطان يتنافسان",
+   "heading_en": "The rule: two pressures in competition",
+   "text": "ضع بنزيناً في وعاء مغلق. يتجمع فوق السائل بخار يضغط على ما حوله، وهذا هو ضغط البخار (Vapor pressure). كلما سخن السائل ارتفع ضغط بخاره.\n\nيبقى الوقود سائلاً ما دام الضغط الواقع عليه أكبر من ضغط بخاره. فإذا تساوى الضغطان بدأ الغليان، وظهرت الفقاعات في داخل السائل. هناك إذن طريقان إلى الغليان: أن يسخن الوقود، أو أن ينخفض الضغط عليه. وفي الطائرة قد يجتمع الطريقان.\n\nمثال بالأرقام: عند حرارة {{fact:avgas.vp_temp}} يكون ضغط بخار بنزين الطيران {{fact:avgas.vp}}، والضغط الجوي عند سطح البحر {{fact:atm.sl_psi}}. فالهامش جيد. لكن الأنابيب تحت غطاء المحرك تسخن في اليوم الحار أكثر من ذلك، فيضيق الهامش حتى يختفي.",
+   "text_en": "Put gasoline in a closed container. Vapor collects above the liquid and presses on what is around it: this is the vapor pressure. The hotter the liquid, the higher its vapor pressure.\n\nFuel stays liquid as long as the pressure on it is greater than its vapor pressure. When the two pressures become equal, boiling begins, and bubbles appear inside the liquid. So there are two roads to boiling: the fuel gets hotter, or the pressure on it falls. In an airplane the two can come together.\n\nAn example in numbers: at {{fact:avgas.vp_temp}} the vapor pressure of aviation gasoline is {{fact:avgas.vp}}, and atmospheric pressure at sea level is {{fact:atm.sl_psi}}. That is a good margin. But on a hot day the lines under the engine cowling get hotter than that, and the margin shrinks until it is gone."
+  },
+  {
+   "type": "text",
+   "heading": "القفل البخاري: فقاعة تأخذ مكان الوقود",
+   "heading_en": "Vapor lock: a bubble takes the fuel's place",
+   "text": "القفل البخاري، وتسميه دروس سابقة الانسداد البخاري (Vapor lock)، هو أن يتجمع البخار في أنبوب أو مضخة فيقل الوقود الواصل أو ينقطع. فالمضخة صُنعت لتدفع سائلاً، والبخار ينضغط في داخلها بدل أن يتقدم.\n\nيذكر دليل المحركات ثلاثة أسباب: ضغط منخفض على الوقود، وحرارة عالية، واضطراب شديد، مثل ارتجاج الوقود في الخزان والانحناء الحاد في الأنبوب. وأضعف موضع هو مدخل مضخة المحرك، لأنها تشفط، والشفط يخفض الضغط. لذلك تساعد المضخة الإضافية: مكانها قبل مضخة المحرك، بعد الخزان الاحتياطي الصغير (Fuel reservoir tank) مباشرة، فتدفع الوقود إليها بدل أن يُشفط.\n\nومن أصعب الأوقات صعود سريع في يوم حار: ينخفض ضغط الجو على الوقود في الخزان، والوقود نفسه لا يبرد بالسرعة نفسها.",
+   "text_en": "Vapor lock, which earlier Arabic lessons call by a slightly different name, is vapor collecting in a line or a pump so that less fuel arrives, or none. A pump is made to push a liquid, and vapor is squeezed inside it instead of moving on.\n\nThe powerplant handbook gives three causes: low pressure on the fuel, high temperature, and strong turbulence, such as fuel sloshing in the tank or a sharp bend in a line. The weakest place is the inlet of the engine-driven pump, because the pump sucks, and suction lowers the pressure. That is why the auxiliary pump helps: it stands ahead of the engine-driven pump, right after the small fuel reservoir tank, and pushes the fuel to it instead of leaving it to be sucked.\n\nOne of the hardest times is a rapid climb on a hot day: the air pressure on the fuel in the tank falls, while the fuel itself does not cool as fast."
+  },
+  {
+   "type": "text",
+   "heading": "محرك 172S بعد الإيقاف",
+   "heading_en": "The 172S engine after shutdown",
+   "text": "أنابيب الوقود إلى الفوهات (Fuel injector lines) رفيعة، وتمر فوق الأسطوانات. والمحرك يعمل، يجري فيها وقود جديد بلا توقف، ويبرّد الهواء ما حولها. بعد الإيقاف يتوقف الاثنان، وتبقى الأسطوانات ساخنة. يسخن الوقود الواقف في الأنابيب ويتبخر ويخرج إلى مجمّع السحب (Intake manifold).\n\nلذلك يفرّق دليل الطائرة بين حالين. بعد وقفة لا تزيد على نحو {{fact:nav3.hot_restart}} يكفي البخار الباقي في مجمّع السحب ليعمل المحرك حتى تمتلئ الأنابيب الفارغة. وبعد مدة أطول يكون هذا البخار قد ذهب تقريباً، فقد يحتاج المحرك إلى تحضير خفيف. أما في الجو البارد فتبقى الأنابيب ممتلئة تقريباً.",
+   "text_en": "The fuel injector lines are thin, and they pass above the cylinders. While the engine runs, new fuel keeps flowing through them and the air cools what is around them. After shutdown both stop, and the cylinders stay hot. The fuel standing in the lines heats up, vaporizes and escapes into the intake manifold.\n\nThat is why the airplane's manual separates two cases. After a stop of no more than about {{fact:nav3.hot_restart}}, the vapor left in the intake manifold is enough to run the engine until the empty lines fill. After a longer time most of this vapor is gone, and the engine may need a slight prime. In cool weather the lines stay nearly full."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "line_boils_dry",
+   "caption": "أنبوب الفوهة بعد إيقاف محرك حار، ثم التشغيل التالي",
+   "caption_en": "The injector line after a hot shutdown, then the next start",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "المحرك يعمل: وقود جديد يجري في الأنبوب والهواء يبرّد ما حوله. الضغط على الوقود أكبر بكثير من ضغط بخاره.",
+     "text_en": "The engine runs: new fuel flows through the line and air cools what is around it. The pressure on the fuel is far above its vapor pressure."
+    },
+    {
+     "at": 0.19,
+     "show": 0.385,
+     "text": "توقف المحرك: يقف الوقود والهواء، وتصعد حرارة الأسطوانة. يرتفع ضغط البخار حتى يلتقي بالضغط على الوقود، فتظهر الفقاعات.",
+     "text_en": "The engine stops: fuel and air stand still, and the cylinder's heat rises. The vapor pressure climbs until it meets the pressure on the fuel, and bubbles appear."
+    },
+    {
+     "at": 0.41,
+     "show": 0.58,
+     "text": "تكبر الفقاعات وتدفع ما بقي من الوقود أمامها. يخرج البخار إلى مجمّع السحب، ويبقى الأنبوب شبه فارغ.",
+     "text_en": "The bubbles grow and push what is left of the fuel ahead of them. The vapor goes out into the intake manifold, and the line is left almost empty."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "عند التشغيل يعمل المحرك أولاً على بخار المجمّع، والوقود الجديد ما زال يملأ الأنبوب. إن نفد البخار قبل ذلك مات المحرك.",
+     "text_en": "At the next start the engine first runs on the vapor in the manifold while new fuel is still filling the line. If the vapor runs out first, the engine dies."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "امتلأ الأنبوب وعاد الجريان. الوقود أبرد والضغط عليه أعلى، فعاد الهامش بين الضغطين واسعاً وابتعد الغليان.",
+     "text_en": "The line is full and the flow is back. The fuel is cooler and the pressure on it is higher: the margin between the two pressures is wide again, and boiling is far away."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: موزّع الوقود وأنابيب الفوهات فوق الأسطوانات، ثم المضختان والخزان الاحتياطي الصغير",
+   "label_en": "Show on the airplane: the flow divider and the injector lines above the cylinders, then the two pumps and the small reservoir tank",
+   "parts": [
+    "injector_line",
+    "fuel_distribution_valve",
+    "engine_fuel_pump",
+    "aux_fuel_pump",
+    "fuel_reservoir_tank"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ما يراه الطيار، ولماذا ينفع العلاج",
+   "heading_en": "What the pilot sees, and why the remedy works",
+   "text": "يظهر بخار الوقود غالباً على الأرض، في درج طويل أو انتظار، حين تكون الحرارة فوق {{fact:nav3.vapor_oat}} والتدفق قليلاً. العلامة هي تأرجح مؤشر تدفق الوقود بأكثر من {{fact:nav3.vapor_swing}}، وقد تتذبذب معه دورات الخمول.\n\nفي إجراء الدليل أداتان، وكل واحدة تعالج أحد السببين. رفع الدورات مدة قصيرة يمرر وقوداً أكثر، فيطرد البخار ويبرّد الأنابيب. وتشغيل المضخة الإضافية يرفع الضغط على الوقود. وفي الطائرات الأحدث من هذا الطراز وسيلة ثالثة تعمل وحدها: خط يعيد قدراً محدداً من الوقود من وحدة التحكم إلى الخزان الاحتياطي الصغير، فيبقى الوقود في الخط متحركاً وأبرد.",
+   "text_en": "Fuel vapor shows up mostly on the ground, during a long taxi or a wait, when the temperature is above {{fact:nav3.vapor_oat}} and the flow is low. The sign is a fuel flow indicator that swings by more than {{fact:nav3.vapor_swing}}, and the idle speed may fluctuate with it.\n\nThe manual's procedure has two tools, and each one treats one of the causes. Raising the engine speed for a short time passes more fuel, which drives the vapor out and cools the lines. Switching on the auxiliary pump raises the pressure on the fuel. The later airplanes of this model have a third means that works on its own: a line that returns a measured amount of fuel from the control unit to the small fuel reservoir tank, so that the fuel in the line keeps moving and stays cooler."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: تدفق الوقود على شريط المؤشرات، والخليط والخانق",
+   "label_en": "Show in the cockpit: fuel flow on the indication strip, the mixture and the throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "mixture",
+    "throttle"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تقلع وتدفق الوقود يتأرجح",
+   "title_en": "Do not take off with a swinging fuel flow",
+   "text": "البخار الذي يهز المؤشر على الأرض قد يقطع القدرة بعد الإقلاع. اتبع إجراء بخار الوقود في دليل طائرتك كاملاً، وتأكد من عمل المحرك بهدوء قبل الإقلاع. وأنت فني، لا تفتح أنبوب وقود والمحرك ساخن: قد يخرج منه وقود وبخار فوق معدن حار.",
+   "text_en": "The vapor that shakes the indicator on the ground can cut the power after takeoff. Follow the whole fuel vapor procedure in your airplane's manual, and make sure the engine runs smoothly before takeoff. As a technician, do not open a fuel line while the engine is hot: fuel and vapor may come out over hot metal."
+  },
+  {
+   "type": "text",
+   "heading": "عين الفني",
+   "heading_en": "The technician's eye",
+   "text": "التصميم يقاوم القفل البخاري بأشياء تراها بعينك: أنابيب بعيدة عن العادم، وانحناءات واسعة، ودروع حرارة ومشابك في أماكنها. فأنبوب أُعيد تركيبه قرب العادم، أو درع لم يُركّب بعد عمل، قد يصير سبب شكوى لا تظهر إلا في الصيف. وإذا تكررت الشكوى في الجو البارد أيضاً فابحث عن سبب آخر: هواء يدخل من وصلة قبل المضخة، أو مصفاة شبه مسدودة، أو مضخة ضعيفة.",
+   "text_en": "The design resists vapor lock with things you can see: lines away from the exhaust, wide bends, and heat shields and clamps in their places. A line put back close to the exhaust, or a shield left off after a job, can cause a complaint that appears only in summer. If the complaint comes back in cool weather too, look for another cause: air entering through a fitting ahead of the pump, a strainer that is nearly blocked, or a weak pump."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: معاملة المحرك الحار كالبارد، فيُحضَّر تحضيراً كاملاً ويغرق بالوقود. اتبع إجراء التشغيل الحار في الدليل.\n\nالثاني: الظن أن محرك الحقن لا يعرف القفل البخاري لأن وقوده تحت ضغط. الضغط يذهب بعد الإيقاف، ومدخل المضخة ضغطه منخفض دائماً.\n\nالثالث: الظن أن اليوم الحار وحده هو السبب. صعود سريع أو أنبوب ملتوٍ بحدة يصنع الفقاعات أيضاً.",
+   "text_en": "First: treating a hot engine like a cold one, so that it gets a full prime and floods. Follow the hot start procedure in the manual.\n\nSecond: thinking that a fuel-injected engine knows no vapor lock because its fuel is under pressure. The pressure goes away after shutdown, and the pump inlet is always a place of low pressure.\n\nThird: thinking that a hot day is the only cause. A rapid climb or a sharply bent line makes bubbles too."
+  },
+  {
+   "type": "check",
+   "q_ar": "يتأرجح تدفق الوقود وأنت تنتظر دورك في يوم حار. أي سبب من سببي الغليان يعالجه تشغيل المضخة الإضافية، وأيهما يعالجه رفع الدورات؟",
+   "q_en": "The fuel flow swings while you wait your turn on a hot day. Which of the two causes of boiling does the auxiliary pump treat, and which one does raising the engine speed treat?",
+   "a_ar": "المضخة ترفع الضغط على الوقود فوق ضغط بخاره. ورفع الدورات يمرر وقوداً أكثر وأبرد، فيخفض حرارته ويطرد الفقاعات.",
+   "a_en": "The pump raises the pressure on the fuel above its vapor pressure. Raising the engine speed passes more and cooler fuel, which lowers its temperature and drives the bubbles out."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الوقود يبقى سائلاً ما دام الضغط عليه أكبر من ضغط بخاره. الحرارة ترفع ضغط البخار، والشفط والارتفاع يخفضان الضغط عليه، فتظهر الفقاعات وتأخذ مكان السائل. في 172S تجد ذلك في أنابيب الفوهات بعد إيقاف محرك حار، وفي الدرج الطويل صيفاً. والعلاج واحد من اثنين: ضغط أعلى أو وقود أبرد، وترتيب الخطوات من دليل الطائرة.",
+   "text_en": "Fuel stays liquid as long as the pressure on it is greater than its vapor pressure. Heat raises the vapor pressure, and suction and altitude lower the pressure on the fuel, so bubbles appear and take the place of the liquid. In the 172S you meet this in the injector lines after a hot engine is shut down, and in a long summer taxi. The remedy is one of two: more pressure or cooler fuel, and the order of the steps comes from the airplane's manual."
+  }
+ ],
+ "key_terms": [
+  "avgas",
+  "volatility",
+  "vapor_pressure",
+  "vapor_lock",
+  "fuel_injection",
+  "fuel_injector_line",
+  "intake_manifold",
+  "auxiliary_fuel_pump",
+  "engine_driven_fuel_pump",
+  "fuel_reservoir_tank",
+  "fuel_flow"
+ ],
+ "facts_used": [
+  "avgas.vp_temp",
+  "avgas.vp",
+  "atm.sl_psi",
+  "nav3.hot_restart",
+  "nav3.vapor_oat",
+  "nav3.vapor_swing"
+ ],
+ "parts": [
+  "injector_line",
+  "fuel_distribution_valve",
+  "engine_fuel_pump",
+  "aux_fuel_pump",
+  "fuel_reservoir_tank"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى تظهر الفقاعات في الوقود داخل الأنبوب؟",
+   "q_en": "When do bubbles appear in the fuel inside a line?",
+   "choices_ar": [
+    "حين يمتلئ الخزان إلى آخره",
+    "حين يزيد الضغط عليه كثيراً",
+    "حين يصل ضغط بخاره إلى الضغط الواقع عليه",
+    "حين تقل حرارته عن حرارة الهواء"
+   ],
+   "choices_en": [
+    "When the tank is filled to the top",
+    "When the pressure on it becomes very high",
+    "When its vapor pressure reaches the pressure on it",
+    "When it becomes colder than the air"
+   ],
+   "answer": 2,
+   "explain_ar": "عند تساوي الضغطين يبدأ الغليان. أما زيادة الضغط على الوقود فتمنع الفقاعات، وتبريده يبعده عن الغليان.",
+   "explain_en": "Boiling begins when the two pressures are equal. More pressure on the fuel prevents bubbles, and cooling takes it away from boiling."
+  },
+  {
+   "q_ar": "لماذا يموت محرك حقن حار أحياناً بعد لحظة من تشغيله؟",
+   "q_en": "Why does a hot fuel-injected engine sometimes die a moment after it starts?",
+   "choices_ar": [
+    "لأن الوقود في أنابيب الفوهات تبخر بعد الإيقاف ولم تمتلئ من جديد بعد",
+    "لأن المغناطيسين يفقدان مغناطيسيتهما بالحرارة",
+    "لأن الوقود يتجمد عند خصر الفنتوري",
+    "لأن الأسطوانات الحارة لا تسحب هواء"
+   ],
+   "choices_en": [
+    "Because the fuel in the injector lines vaporized after shutdown and they have not filled again yet",
+    "Because the two magnetos lose their magnetism with heat",
+    "Because the fuel freezes at the venturi throat",
+    "Because hot cylinders do not draw in air"
+   ],
+   "answer": 0,
+   "explain_ar": "يشتغل المحرك أولاً على البخار الباقي في مجمّع السحب، ويحتاج أن تمتلئ الأنابيب قبل أن ينفد هذا البخار.",
+   "explain_en": "The engine first runs on the vapor left in the intake manifold, and the lines must fill before that vapor runs out."
+  },
+  {
+   "q_ar": "ما الموضع الأكثر عرضة للفقاعات في خط الوقود والمحرك يعمل؟",
+   "q_en": "Which place in the fuel line is most exposed to bubbles while the engine runs?",
+   "choices_ar": [
+    "غطاء الخزان",
+    "مخرج مضخة المحرك",
+    "مخرج المضخة الإضافية وهي تعمل",
+    "مدخل مضخة المحرك"
+   ],
+   "choices_en": [
+    "The tank cap",
+    "The outlet of the engine-driven pump",
+    "The outlet of the auxiliary pump while it runs",
+    "The inlet of the engine-driven pump"
+   ],
+   "answer": 3,
+   "explain_ar": "المضخة تشفط عند مدخلها، والشفط يخفض الضغط على الوقود. وعند المخرج يكون الضغط أعلى.",
+   "explain_en": "The pump sucks at its inlet, and suction lowers the pressure on the fuel. At the outlet the pressure is higher."
+  },
+  {
+   "q_ar": "في الدرج الطويل يتأرجح مؤشر تدفق الوقود. لماذا يساعد رفع الدورات مدة قصيرة كما في الدليل؟",
+   "q_en": "During a long taxi the fuel flow indicator swings. Why does raising the engine speed for a short time, as in the manual, help?",
+   "choices_ar": [
+    "لأنه يقلل الهواء الداخل إلى المحرك",
+    "لأن وقوداً أكثر يمر فيطرد البخار ويبرّد الأنابيب",
+    "لأنه يخفض الضغط في الخزان",
+    "لأنه يوقف مضخة المحرك"
+   ],
+   "choices_en": [
+    "Because it reduces the air entering the engine",
+    "Because more fuel passes, which drives out the vapor and cools the lines",
+    "Because it lowers the pressure in the tank",
+    "Because it stops the engine-driven pump"
+   ],
+   "answer": 1,
+   "explain_ar": "الوقود القليل الجريان يبقى مدة أطول قرب الحرارة. زيادة الجريان تطرد الفقاعات وتخفض حرارة الوقود.",
+   "explain_en": "Fuel that flows slowly stays longer near the heat. More flow drives the bubbles out and lowers the fuel's temperature."
+  },
+  {
+   "q_ar": "ماذا يحدث لو كان تطاير البنزين قليلاً جداً؟",
+   "q_en": "What happens if the gasoline has too little volatility?",
+   "choices_ar": [
+    "يصعب تشغيل المحرك البارد ويسوء توزيع الوقود",
+    "يكثر القفل البخاري في الصيف",
+    "ينخفض الضغط في الخزان",
+    "يتبخر الوقود في المضخة"
+   ],
+   "choices_en": [
+    "The cold engine is hard to start and the fuel is distributed badly",
+    "Vapor lock becomes more frequent in summer",
+    "The pressure in the tank falls",
+    "The fuel vaporizes in the pump"
+   ],
+   "answer": 0,
+   "explain_ar": "نحتاج إلى بخار ليحترق الوقود. القفل البخاري والتبخر في المضخة يأتيان من تطاير زائد لا من نقصه.",
+   "explain_en": "Vapor is needed for the fuel to burn. Vapor lock and vaporizing in the pump come from too much volatility, not too little."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-3 (volatility, vapor lock, vapor pressure of AVGAS)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-1 to 2-2 (vapor lock and its causes, booster pumps)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, p. 16-43 (vapor pressure, boiling point and pressure)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25 (starting engine, hot weather) and p. 4-38 (fuel vapor procedures)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-32 (excessive fuel vapor)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-39 (auxiliary fuel pump, vapor suppression) and p. 7-41 (fuel return system)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-24 (fuel return system: later airplanes of the model and those modified)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-12 (disadvantages of fuel injection)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ضغط بخار بنزين الطيران وحرارة قياسه.",
+   "reason": "من AF ص 14-3؛ المفتاحان avgas.vp وavgas.vp_temp جديدان وينتظران مراجعة بشرية."
+  },
+  {
+   "claim_ar": "حرارة الجو التي يبدأ فوقها بخار الوقود عادةً، ومقدار التأرجح الذي يدل عليه، ومدة الوقفة في التشغيل الحار.",
+   "reason": "من NAV3-IM ص 4-38 و3-32 و4-25؛ المفاتيح nav3.vapor_oat وnav3.vapor_swing وnav3.hot_restart جديدة وتنتظر مراجعة بشرية."
+  },
+  {
+   "claim_ar": "أعطال أخرى تشبه القفل البخاري في الجو البارد: هواء من وصلة قبل المضخة ومصفاة شبه مسدودة ومضخة ضعيفة.",
+   "reason": "تشخيص عام مبني على عمل المضخة؛ يُطابق مع دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

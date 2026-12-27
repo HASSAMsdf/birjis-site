@@ -1,0 +1,9 @@
+[
+ {"id": "strain_hardening", "en": "Strain hardening (work hardening)", "ar": "التقسية بالتشكيل", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يزداد المعدن قساوة وهشاشة كلما شُكّل وهو بارد"},
+ {"id": "solution_heat_treatment", "en": "Solution heat treatment", "ar": "المعالجة بالمحلول", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تسخين ثم إبقاء ثم تبريد سريع يحبس العناصر المضافة موزعة"},
+ {"id": "solid_solution", "en": "Solid solution", "ar": "المحلول الصلب", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ذرات عنصر موزعة داخل معدن آخر وهو صلب"},
+ {"id": "quenching", "en": "Quenching", "ar": "التبريد السريع", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ غمر المعدن الساخن في الماء مثلاً قبل أن يبرد ببطء"},
+ {"id": "ageing", "en": "Ageing", "ar": "التعتيق", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقسّي السبيكة مع الزمن حين تتكون فيها جسيمات دقيقة"},
+ {"id": "annealing", "en": "Annealing", "ar": "التلدين", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تسخين ثم إبقاء ثم تبريد هادئ يجعل المعدن ليناً قابلاً للتشكيل"},
+ {"id": "icebox_rivet", "en": "Icebox rivet", "ar": "برشامة الثلاجة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ برشامة معالجة تُحفظ باردة حتى تبقى طرية إلى وقت الدق"}
+]

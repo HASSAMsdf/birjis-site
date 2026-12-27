@@ -1,0 +1,5 @@
+[
+ {"id": "mineral_base_fluid", "en": "Mineral-base hydraulic fluid", "ar": "السائل الهيدروليكي المعدني", "ata": "12", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من البترول، يُصبغ بالأحمر"},
+ {"id": "phosphate_ester_fluid", "en": "Phosphate ester-base hydraulic fluid", "ar": "سائل إستر الفوسفات", "ata": "12", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سائل معظم طائرات النقل الكبيرة، مقاوم للحريق"},
+ {"id": "polyalphaolefin_fluid", "en": "Polyalphaolefin-base hydraulic fluid", "ar": "سائل البولي ألفا أوليفين", "ata": "12", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سائل صناعي مقاوم للحريق يعمل مع حشوات السائل المعدني"}
+]

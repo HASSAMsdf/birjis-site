@@ -1,0 +1,322 @@
+{
+ "id": "E250",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 216,
+ "title_ar": "تركيب الإطار وأنماط تآكله",
+ "title_en": "Tire construction and wear patterns",
+ "ata": [
+  "32",
+  "32-40"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمّي طبقات إطار الطائرة من الداخل إلى الخارج، ويذكر ما تحمله كل واحدة.",
+  "أن يقرأ على جانب الإطار مقاسه وتصنيف طبقاته، ويعرف ما لا يُقرأ هناك.",
+  "أن يستنتج من نمط التآكل هل كان الضغط ناقصاً أو زائداً أو كانت المشكلة في غير الضغط.",
+  "أن يميّز بقعة مسطحة يمكن أن تبقى من بقعة تُخرج الإطار من الخدمة."
+ ],
+ "objectives_en": [
+  "Name the layers of an aircraft tire from the inside out, and say what each one carries.",
+  "Read the size and the ply rating on the side of a tire, and know what is not to be read there.",
+  "Work out from the wear pattern whether the pressure was too low or too high, or whether the problem was not the pressure.",
+  "Tell a flat spot that may stay from one that takes the tire out of service."
+ ],
+ "summary_ar": "إطار تآكل وسطه وإطار تآكلت كتفاه، من المقاس نفسه وعلى الطائرة نفسها. كيف يُبنى الإطار من الحافة إلى المداس، ولماذا يكتب الضغط قصته على المطاط، ومتى تصير البقعة المسطحة نهاية الإطار.",
+ "summary_en": "One tire worn in the middle and one worn on its shoulders, of the same size and on the same airplane. How a tire is built from the bead to the tread, why pressure writes its story on the rubber, and when a flat spot is the end of the tire.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "إطاران من المقاس نفسه على سيسنا واحدة. الأيمن صار وسطه أملس، والأيسر صارت كتفاه ملساوين. الطيار واحد والمدرج واحد. ما الذي اختلف؟ الضغط.\n\nالإطار سجل. من يعرف كيف بُني يقرأ ما حدث له قبل أن يسأل أحداً. الدرس E059 عرّفك بأجزائه وبقائمة عيوبه. هنا تفتحه وتنظر إلى داخله.",
+   "text_en": "Two tires of the same size on one Cessna. The middle of the right one has gone smooth, and on the left one both shoulders have gone smooth. The pilot is the same and so is the runway. What was different? The pressure.\n\nA tire is a record. If you know how it was built, you can read what happened to it before you ask anyone. Lesson E059 introduced its parts and the list of its defects. Here you open it and look inside."
+  },
+  {
+   "type": "text",
+   "heading": "ابدأ من الحافة لا من المداس",
+   "heading_en": "Start from the bead, not from the tread",
+   "text": "حافة الإطار (Bead) حزمة من أسلاك الفولاذ مغلفة بالمطاط. هي التي تمسك العجلة، وعبرها تنتقل صدمة الهبوط من الإطار إلى العجلة. من دونها لا شيء يثبت.\n\nحولها تلتف طبقات الهيكل (Carcass plies). كل طبقة نسيج قوي، أكثره نايلون، بين طبقتين من المطاط. تخرج من حافة، وتعبر الإطار، وتلتف حول الحافة الأخرى ثم تعود إلى أعلى. هكذا يصير الإطار قطعة واحدة مربوطة من الجانبين. الذي يحمل الطائرة هو هذا النسيج المشدود بالهواء، لا المطاط.\n\nوفوق الهيكل، تحت المداس مباشرة، الطبقة المقوّية (Reinforcing ply). تثبت شكل المداس وتقف في وجه ما يثقبه. تذكرها جيداً: إن رأيتها فالمداس انتهى.\n\nثم المداس (Tread)، وهو الذي يلمس الأرض. أخاديده تبرّده وتصرّف الماء. والجدار الجانبي (Sidewall) يحمي الطبقات من الجو، ولا يعطي قوة تُذكر.",
+   "text_en": "The bead is a bundle of steel wires covered in rubber. It holds the wheel, and the shock of the landing passes through it from the tire to the wheel. Without it nothing stays in place.\n\nAround it wrap the carcass plies. Each ply is a strong fabric, usually nylon, between two layers of rubber. It leaves one bead, crosses the tire, wraps around the other bead and turns back up. So the tire becomes one piece, tied at both sides. What carries the airplane is this fabric, stretched by the air, and not the rubber.\n\nAbove the carcass, directly under the tread, is the reinforcing ply. It keeps the shape of the tread steady and stands in the way of whatever would puncture it. Remember it well: if you can see it, the tread is finished.\n\nThen comes the tread, which touches the ground. Its grooves cool it and carry water away. And the sidewall protects the plies from the weather, and gives almost no strength."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول جانب الإطار؟",
+   "heading_en": "What does the side of the tire say?",
+   "text": "على الإطار الرئيسي في 172S تقرأ {{fact:tire.main_size}}. الأول عرض الإطار، والثاني قطر العجلة التي يركب عليها، وكلاهما بالإنش. وعلى إطار الأنف {{fact:tire.nose_size}}، فلا يركب أحدهما مكان الآخر.\n\nوتقرأ تصنيف الطبقات (Ply rating). هو درجة قوة، وليس عدد الطبقات التي تجدها لو قطعته.\n\nولا تجد كلمة Tubeless على إطار يحتاج إلى أنبوب داخلي (Inner tube). وقائمة معدات 172S تذكر أنبوباً مع كل إطار. فالهواء هنا يمسكه الأنبوب، والإطار يمسك الأنبوب.\n\nأما ضغط النفخ فلا تأخذه من جانب الإطار أبداً. تأخذه من دليل الطائرة، كما في الدرس E165.",
+   "text_en": "On the main tire of the 172S you read {{fact:tire.main_size}}. The first is the width of the tire and the second is the diameter of the wheel it fits, both in inches. On the nose tire it is {{fact:tire.nose_size}}, so one cannot take the place of the other.\n\nYou also read the ply rating. It is a grade of strength, and not the number of plies you would find if you cut the tire.\n\nYou do not find the word Tubeless on a tire that needs an inner tube. The equipment list of the 172S names a tube with every tire. So here the tube holds the air, and the tire holds the tube.\n\nThe inflation pressure, however, is never taken from the side of the tire. You take it from the airplane's manual, as in lesson E165."
+  },
+  {
+   "type": "text",
+   "heading": "الضغط يختار من يحمل",
+   "heading_en": "The pressure chooses who carries",
+   "text": "الحمل نفسه، والأرض نفسها. الذي يتغير هو الجزء الذي يلمس.\n\nإن نقص الضغط تهبط العجلة وينتفخ الجانبان، ويرتفع الوسط قليلاً. فتحمل الكتفان (Shoulders) وتتآكلان. وهناك ما هو أسوأ ولا تراه: الجدار ينثني أكثر مما صُمم له في كل دورة، والانثناء حرارة، والحرارة تضعف الهيكل من الداخل. وقد ينزلق الإطار على العجلة عند الفرملة.\n\nإن زاد الضغط يستدير المداس فيقف على وسطه. يتآكل الوسط، ويقل التماسك مع الأرض، ويصير الإطار المشدود أسهل جرحاً وانفجاراً.\n\nوإن صح الضغط يتآكل المداس بالتساوي، ويصل الوسط إلى الحد قبل غيره بقليل. هذا طبيعي.\n\nوما الحد؟ لا تنتظر حتى تظهر الطبقة المقوّية. إذا وصل التآكل إلى قاع أحد الأخاديد فقد حان وقت استبدال الإطار، ودليل الصيانة يذكر الحد بالضبط.",
+   "text_en": "The load is the same and the ground is the same. What changes is the part that touches.\n\nIf the pressure is too low, the wheel sinks, the sides bulge and the middle lifts a little. The shoulders carry the load and wear away. And there is something worse that you do not see: the sidewall bends further than it was designed to on every turn, bending makes heat, and heat weakens the carcass from inside. The tire may also slip on the wheel when you brake.\n\nIf the pressure is too high, the tread rounds out and stands on its middle. The middle wears, the grip on the ground falls, and the tight tire is easier to cut and to burst.\n\nIf the pressure is right, the tread wears evenly, and the middle reaches its limit slightly before the rest. That is normal.\n\nAnd what is the limit? Do not wait until the reinforcing ply shows. When the wear has reached the bottom of any groove, it is time to replace the tire, and the maintenance manual gives the exact limit."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tire_layers",
+   "caption": "مقطع في الإطار: تبنيه من الداخل إلى الخارج، ثم تضعه على المدرج بثلاثة ضغوط. الأشكال مبالغ فيها لتراها.",
+   "caption_en": "A cut through the tire: you build it from the inside out, then stand it on the runway at three pressures. The shapes are drawn stronger than they are so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "تبدأ بالحافتين: حزمتان من أسلاك الفولاذ تجلسان على العجلة.",
+     "text_en": "You start with the two beads: two bundles of steel wire that sit on the wheel."
+    },
+    {
+     "at": 0.11,
+     "show": 0.245,
+     "text": "تعبر طبقات النسيج من حافة إلى الأخرى، وتلتف حول كل حافة ثم تعود إلى أعلى.",
+     "text_en": "The fabric plies cross from one bead to the other, wrap around each bead and turn back up."
+    },
+    {
+     "at": 0.25,
+     "show": 0.38,
+     "text": "يُضاف المطاط: جدار جانبي يحمي، ومداس بأخاديد، وتحته الطبقة المقوّية. والأنبوب الداخلي يحبس الهواء.",
+     "text_en": "The rubber is added: a sidewall that protects, a tread with grooves, and the reinforcing ply under it. The inner tube keeps the air in."
+    },
+    {
+     "at": 0.4,
+     "show": 0.5,
+     "text": "ضغط صحيح: يلمس المداس الأرض بعرضه، فيتوزع الحمل. وترى المداس أيضاً من تحته.",
+     "text_en": "Right pressure: the tread touches the ground across its width and the load is spread. You also see the tread from below."
+    },
+    {
+     "at": 0.52,
+     "show": 0.64,
+     "text": "ضغط ناقص: ينتفخ الجانبان ويرتفع الوسط، فتحمل الكتفان وتختفي أخاديدهما.",
+     "text_en": "Too little pressure: the sides bulge and the middle lifts, so the shoulders carry the load and their grooves disappear."
+    },
+    {
+     "at": 0.67,
+     "show": 0.79,
+     "text": "ضغط زائد: يستدير المداس ويقف على وسطه، فيتآكل الوسط وحده.",
+     "text_en": "Too much pressure: the tread rounds out and stands on its middle, so only the middle wears away."
+    },
+    {
+     "at": 0.84,
+     "show": 0.98,
+     "text": "عجلة انزلقت ولم تدر: إن بقيت البقعة داخل المداس فقد يبقى الإطار، وإن ظهرت الطبقة المقوّية استُبدل.",
+     "text_en": "A wheel slid without turning: if the flat spot stays inside the tread the tire may stay, and if the reinforcing ply shows it is replaced."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الإطار الرئيسي وعجلته، وإطار الأنف",
+   "label_en": "Show on the airplane: the main tire with its wheel, and the nose tire",
+   "parts": [
+    "main_wheel_tire",
+    "wheel_half",
+    "nose_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "تآكل لا علاقة له بالضغط",
+   "heading_en": "Wear that has nothing to do with pressure",
+   "text": "جانب واحد متآكل والآخر سليم: انظر إلى محاذاة العجلات (الدرس E055)، أو إلى من ينعطف بسرعة على الأرض. وإن كان الإطار سليماً في كل شيء آخر فقد يُقلب على العجلة ليتساوى تآكله، إن سمحت بذلك تعليمات الصيانة.\n\nبقعة مسطحة (Flat spot): عجلة انزلقت وهي لا تدور. اسأل: هل بقيت داخل المداس، أم ظهرت الطبقة المقوّية؟ الأولى قد تبقى إن لم تسبب اهتزازاً. الثانية تُخرج الإطار فوراً. وأسوأ البقع تأتي من الهبوط والقدم على المكبح، وقد ينفجر الإطار عندها.\n\nانتفاخ في مكان واحد: ربما انفصل المداس عن الهيكل، أو انفصلت الطبقات بعضها عن بعض. لا حد هنا ولا قياس، يُستبدل الإطار حالاً.",
+   "text_en": "One side worn and the other sound: look at the wheel alignment (lesson E055), or at someone who turns fast on the ground. If the tire is sound in everything else, it may be turned around on the wheel to even out its wear, if the maintenance instructions allow it.\n\nA flat spot: a wheel that slid without turning. Ask whether it stayed inside the tread, or whether the reinforcing ply shows. The first may stay if it causes no vibration. The second takes the tire out at once. The worst flat spots come from landing with a foot on the brake, and the tire may even burst.\n\nA bulge in one place: the tread may have separated from the carcass, or the plies from one another. There is no limit and no measurement here, the tire is replaced at once."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تلمس إطاراً ساخناً ولا متضرراً",
+   "title_en": "Do not touch a hot or damaged tire",
+   "text": "انتظر حتى يبرد، واقترب من أمامه أو من خلفه، لا من جانبه. لا تنزع مسماراً أو حجراً عميقاً والإطار منفوخ. علّم مكان العيب بالطباشير أولاً، لأن الانتفاخ يختفي حين يخرج الهواء. ثم يُفرغ الإطار كما في الدرس E251.",
+   "text_en": "Wait until it cools, and approach from the front or from behind, never from the side. Do not pull out a deep nail or stone while the tire is inflated. Mark the place of the defect with chalk first, because a bulge disappears when the air is let out. Then the tire is deflated as in lesson E251."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ الإطار في دقيقة",
+   "title_en": "Read a tire in a minute",
+   "items": [
+    "الأخاديد: انظر إليها في الوسط ثم على الكتفين، وقارن.",
+    "الجانبان: هل تآكل الداخلي مثل الخارجي؟ تحتاج إلى أن تنحني لترى الداخلي.",
+    "المحيط كله: ادفع الطائرة قليلاً، فالبقعة المسطحة قد تختبئ تحت العجلة.",
+    "الجدار الجانبي: شق أو انتفاخ أو خيط ظاهر. الخيط الظاهر نهاية الإطار.",
+    "علامة الانزلاق: هل بقي الإطار في مكانه على العجلة؟",
+    "بقع الزيت والسائل الهيدروليكي: اغسلها حالاً بما يسمح به الدليل، فهي تلين المطاط، ثم ابحث عن مصدرها. والإطار الذي صار مطاطه إسفنجياً يخرج من الخدمة."
+   ],
+   "items_en": [
+    "The grooves: look at them in the middle and then on the shoulders, and compare.",
+    "The two sides: is the inner one worn like the outer one? You have to bend down to see the inner one.",
+    "The whole circumference: push the airplane a little, because a flat spot may hide under the wheel.",
+    "The sidewall: a crack, a bulge or a cord that shows. A cord that shows is the end of the tire.",
+    "The slippage mark: has the tire stayed in its place on the wheel?",
+    "Spots of oil and hydraulic fluid: wash them off at once with what the manual allows, because they soften rubber, then look for their source. A tire whose rubber has gone spongy leaves service."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "وسط الإطارين الرئيسيين أملس، وأخاديد الكتفين ما زالت عميقة. ماذا تفحص غير الإطار؟",
+   "q_en": "The middle of both main tires is smooth, and the grooves on the shoulders are still deep. What do you check besides the tire?",
+   "a_ar": "المقياس ومن يستعمله. الإطاران معاً يقولان إن الضغط زائد في كل مرة: مقياس يقرأ أقل من الحقيقة، أو رقم أُخذ من جانب الإطار بدل دليل الطائرة. إن لم تصلح السبب تآكل الإطاران الجديدان بالطريقة نفسها.",
+   "a_en": "The gauge, and whoever uses it. Both tires together say that the pressure is too high every time: a gauge that reads below the truth, or a figure taken from the side of the tire instead of the airplane's manual. If you do not correct the cause, the new tires will wear in the same way."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«إطار ناقص الضغط ألين على الهبوط.» ينثني أكثر من حده، ويسخن، ويضعف من داخل لا تراه.\n\n«المطاط هو الذي يحمل.» الذي يحمل نسيج الطبقات. المطاط يحميه ويمسك الأرض.\n\n«إطار سيارة من المقاس نفسه يكفي.» إطار الطائرة مبني لينضغط عند الهبوط أكثر من ضعف ما ينضغط إطار السيارة. يُركّب ما يحدده صانع الطائرة وحده.",
+   "text_en": "\"A tire with low pressure is softer on landing.\" It bends beyond its limit, heats up, and weakens inside where you cannot see.\n\n\"The rubber does the carrying.\" The fabric of the plies does the carrying. The rubber protects it and grips the ground.\n\n\"A car tire of the same size will do.\" An aircraft tire is built to deflect on landing more than twice as much as a car tire. Only what the airplane's maker specifies is fitted."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "حافة تمسك العجلة، وطبقات تلتف حولها وتحمل، وطبقة مقوّية تحمي، ومداس يلمس الأرض. ضغط ناقص يأكل الكتفين ويسخّن الهيكل. ضغط زائد يأكل الوسط. جانب واحد يسأل عن المحاذاة. وقاع الأخدود هو الحد، فإن ظهرت الطبقة المقوّية فقد تأخرت.",
+   "text_en": "A bead that holds the wheel, plies that wrap around it and carry, a reinforcing ply that protects, and a tread that touches the ground. Too little pressure eats the shoulders and heats the carcass. Too much eats the middle. One worn side asks about the alignment. The bottom of the groove is the limit, and if the reinforcing ply shows you are already late."
+  }
+ ],
+ "key_terms": [
+  "tire_bead",
+  "carcass_ply",
+  "reinforcing_ply",
+  "tread",
+  "tire_sidewall",
+  "tire_shoulder",
+  "ply_rating",
+  "inner_tube",
+  "flat_spot",
+  "wheel_alignment",
+  "slippage_mark"
+ ],
+ "facts_used": [
+  "tire.main_size",
+  "tire.nose_size"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "wheel_half",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "إطار تآكلت كتفاه وبقي وسطه جيداً. ما الذي حدث على الأرجح؟",
+   "q_en": "Both shoulders of a tire are worn and the middle is still good. What has most likely happened?",
+   "choices_ar": [
+    "كان الضغط زائداً مدة طويلة",
+    "انزلقت العجلة وهي لا تدور",
+    "كان الضغط ناقصاً مدة طويلة",
+    "المحاذاة خاطئة في عجلة واحدة"
+   ],
+   "choices_en": [
+    "The pressure was too high for a long time",
+    "The wheel slid without turning",
+    "The pressure was too low for a long time",
+    "The alignment of one wheel is wrong"
+   ],
+   "answer": 2,
+   "explain_ar": "عند نقص الضغط ينتفخ الجانبان ويخف حمل الوسط، فتحمل الكتفان وتتآكلان. والمحاذاة تأكل جانباً واحداً.",
+   "explain_en": "With low pressure the sides bulge and the middle carries less, so the shoulders carry the load and wear away. Poor alignment eats one side only."
+  },
+  {
+   "q_ar": "ما الذي يحمل الحمل داخل الإطار المنفوخ؟",
+   "q_en": "What carries the load in an inflated tire?",
+   "choices_ar": [
+    "طبقات النسيج المشدودة بين الحافتين",
+    "مطاط المداس",
+    "الجدار الجانبي وحده",
+    "الأنبوب الداخلي"
+   ],
+   "choices_en": [
+    "The fabric plies stretched between the two beads",
+    "The rubber of the tread",
+    "The sidewall alone",
+    "The inner tube"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء يشد النسيج، والنسيج مربوط بالحافتين الفولاذيتين. المطاط يحمي ويمسك الأرض، والأنبوب يحبس الهواء.",
+   "explain_en": "The air stretches the fabric, and the fabric is tied to the two steel beads. The rubber protects and grips, and the tube keeps the air in."
+  },
+  {
+   "q_ar": "بقعة مسطحة ظهرت فيها الطبقة المقوّية، ولا يشعر الطيار باهتزاز. ما القرار؟",
+   "q_en": "The reinforcing ply shows in a flat spot, and the pilot feels no vibration. What is the decision?",
+   "choices_ar": [
+    "تبقى لأن الاهتزاز غائب",
+    "يُرفع الضغط حتى تختفي",
+    "يُقلب الإطار على العجلة",
+    "يُستبدل الإطار"
+   ],
+   "choices_en": [
+    "It stays, because there is no vibration",
+    "The pressure is raised until it disappears",
+    "The tire is turned around on the wheel",
+    "The tire is replaced"
+   ],
+   "answer": 3,
+   "explain_ar": "الشرطان معاً: لا طبقة مقوّية ظاهرة ولا اهتزاز. إن سقط واحد منهما خرج الإطار من الخدمة.",
+   "explain_en": "Both conditions are needed: no reinforcing ply showing and no vibration. If either one fails, the tire goes out of service."
+  },
+  {
+   "q_ar": "ماذا يعني تصنيف الطبقات المكتوب على جانب الإطار؟",
+   "q_en": "What does the ply rating on the side of a tire mean?",
+   "choices_ar": [
+    "عدد طبقات النسيج فيه بالضبط",
+    "درجة قوته بالمقارنة",
+    "ضغط النفخ المطلوب",
+    "عدد مرات الهبوط المسموحة"
+   ],
+   "choices_en": [
+    "The exact number of fabric plies in it",
+    "A grade of its strength for comparison",
+    "The inflation pressure required",
+    "The number of landings allowed"
+   ],
+   "answer": 1,
+   "explain_ar": "هو مؤشر على القوة، والعدد الفعلي للطبقات قد يختلف. والضغط يؤخذ من دليل الطائرة.",
+   "explain_en": "It is an index of strength, and the actual number of plies may differ. The pressure comes from the airplane's manual."
+  },
+  {
+   "q_ar": "وجدت انتفاخاً في جانب إطار منفوخ. ما أول ما تفعله؟",
+   "q_en": "You find a bulge in the side of an inflated tire. What do you do first?",
+   "choices_ar": [
+    "تعلّم مكانه وهو منفوخ، ثم يُفرغ ويُستبدل",
+    "تفرغه حالاً حتى يختفي الانتفاخ ثم تنفخه",
+    "تطير رحلة واحدة وتراقبه",
+    "تضغط عليه بمفك لتعرف عمقه"
+   ],
+   "choices_en": [
+    "Mark its place while it is inflated, then have it deflated and replaced",
+    "Deflate it at once until the bulge disappears, then inflate it",
+    "Fly one flight and watch it",
+    "Press on it with a screwdriver to find its depth"
+   ],
+   "answer": 0,
+   "explain_ar": "الانتفاخ يختفي حين يخرج الهواء، فلا يجد أحد مكانه بعد ذلك. والإطار المنتفخ يخرج من الخدمة في كل حال.",
+   "explain_en": "A bulge disappears when the air is let out, and nobody can find its place afterwards. A tire with a bulge leaves service in any case."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-74 to 13-78 (size code, ply rating, tubeless and tube-type tires, bead, carcass plies, reinforcing plies, tread, sidewall, inflation, Figure 13-131), p. 13-79 to 13-83 (under- and overinflation, wear patterns, marking damage, flat spots, bulges, contamination, Figures 13-135 to 13-141)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-14, p. 9-10 (tread wear, uneven wear, flat spots) and par. 9-16, p. 9-11 (standing in front of or behind a wheel)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-21 (wheel, brake, tire and tube in the equipment list); Section 8, p. 8-21 (tire sizes and pressures)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قائمة معدات 172S تذكر أنبوباً داخلياً مع كل إطار.",
+   "reason": "Read in the equipment list of the Information Manual, p. 6-21. A given airplane may carry other tires: check its own equipment list."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

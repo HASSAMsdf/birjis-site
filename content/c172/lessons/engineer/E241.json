@@ -1,0 +1,322 @@
+{
+ "id": "E241",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 208,
+ "title_ar": "البراشيم العمياء",
+ "title_en": "Blind rivets",
+ "ata": [
+  "51",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح كيف يكوّن سحب القضيب رأساً في جهة لا تُرى",
+  "أن يبين لماذا تزيد الحشوة الباقية مقاومة القص كثيراً",
+  "أن يفرق بين قفل الاحتكاك والقفل الميكانيكي",
+  "أن يعدد الأماكن التي لا توضع فيها البرشامة العمياء ومن يأذن بها"
+ ],
+ "objectives_en": [
+  "Explain how pulling the stem forms a head on a side that cannot be seen",
+  "Say why the plug that stays adds so much shear strength",
+  "Tell the friction lock from the mechanical lock",
+  "List the places where a blind rivet must not go, and who authorizes it"
+ ],
+ "summary_ar": "برشامة تُركَّب من جهة واحدة: قضيب يُسحب داخل جلبة فيكوّن رأساً لا تراه، ثم ينكسر ويبقى حشوة تملؤها. تتعلم ما يمسك الحشوة، وماذا يحدث إن سقطت، والأماكن التي لا توضع فيها هذه البرشامة.",
+ "summary_en": "A rivet installed from one side: a stem is pulled inside a sleeve, forms a head you cannot see, then breaks and stays as a plug that fills it. You learn what holds the plug, what happens if it falls out, and the places where this rivet must not go.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حين لا تصل يدك إلى الجهة الأخرى",
+   "heading_en": "When your hand cannot reach the other side",
+   "text": "في الدرس E239 كانت مطرقة البرشام أمام الصفيحتين، والسندان خلفهما. الآن انظر إلى جنيح 172S. جلداه المضلّعان يلتقيان عند الحافة الخلفية، فهو علبة شبه مغلقة. أين تضع السندان؟\n\nلمثل هذه الأماكن صُنعت البرشامة العمياء (Blind rivet). تُركَّب من جهة واحدة، ويتكون رأسها الثاني في مكان لا تراه. تعرّفت إليها بسطرين في الدرس E029. هنا ترى ما يحدث في داخلها، ولماذا يمنعها الكتاب في أماكن كثيرة، والجنيح نفسه منها.",
+   "text_en": "In lesson E239 the rivet gun was in front of the sheets and the bucking bar behind them. Now look at an aileron of the 172S. Its two corrugated skins meet at the trailing edge, so it is an almost closed box. Where would you put the bucking bar?\n\nFor places like this the blind rivet was made. It is installed from one side, and its second head forms where you cannot see it. You met it in a few words in lesson E029. Here you see what happens inside it, and why the handbook keeps it away from many places, the aileron itself among them."
+  },
+  {
+   "type": "text",
+   "heading": "قطعتان: جلبة وقضيب",
+   "heading_en": "Two pieces: a sleeve and a stem",
+   "text": "البرشامة العمياء ليست قطعة واحدة. الأولى جلبة البرشامة (Rivet sleeve): أنبوب قصير له رأس جاهز. والثانية قضيب السحب (Rivet stem): يمر في وسط الأنبوب، وطرفه البعيد أعرض من الفتحة.\n\nلا طرق هنا، بل سحب. تمسك أداة السحب بالقضيب وتشده نحوك، وتضغط رأس الجلبة على الصفيحة في اللحظة نفسها. الطرف العريض لا يستطيع أن يمر، فيدفع نهاية الجلبة ويوسعها. هكذا يتكون الرأس الأعمى (Blind head) خلف الصفيحة، ويشد الصفيحتين إحداهما إلى الأخرى.",
+   "text_en": "A blind rivet is not one piece. The first is the rivet sleeve: a short tube with a ready-made head. The second is the rivet stem: it runs through the middle of the tube, and its far end is wider than the bore.\n\nThere is no hammering here, only pulling. The pulling tool grips the stem and draws it toward you, and at the same moment presses the head of the sleeve against the sheet. The wide end cannot pass, so it pushes on the end of the sleeve and spreads it. That is how the blind head forms behind the sheet, and how the two sheets are drawn together."
+  },
+  {
+   "type": "text",
+   "heading": "القضيب يصير حشوة",
+   "heading_en": "The stem becomes a plug",
+   "text": "استمر في السحب. يدخل الجزء الغليظ من القضيب في الجلبة فتنتفخ وتملأ الثقب. ثم ينكسر القضيب عند حز رفيع صُنع فيه لهذا الغرض. يخرج أعلاه مع الأداة، ويبقى أسفله حشوة في وسط الجلبة.\n\nهذه الحشوة هي سر القوة. الأنبوب الفارغ يسهل أن ينبعج حين تنزلق الصفيحتان إحداهما على الأخرى. أما الأنبوب الممتلئ فيقاوم القص (الدرس E154) أكثر بكثير. فمتى ضاعت الحشوة ضاع معها جزء كبير من قوة البرشامة.",
+   "text_en": "Keep pulling. The thick part of the stem enters the sleeve, which swells and fills the hole. Then the stem breaks at a thin groove made in it for this purpose. Its upper part comes away with the tool, and its lower part stays as a plug in the middle of the sleeve.\n\nThis plug is the secret of the strength. An empty tube is easily crushed when the two sheets slide over each other. A filled tube resists shear (lesson E154) far better. Once the plug is lost, a large part of the rivet's strength is lost with it."
+  },
+  {
+   "type": "text",
+   "heading": "من يمسك الحشوة؟",
+   "heading_en": "What holds the plug?",
+   "text": "في نوع قفل الاحتكاك (Friction lock) لا يمسك الحشوة إلا ضغط الجلبة عليها. ومع اهتزاز الطائرة قد ترتخي وتسقط، فيبقى الأنبوب فارغاً.\n\nوفي نوع القفل الميكانيكي (Mechanical lock) حلقة صغيرة اسمها طوق القفل (Locking collar). تُكبس في تجويف الرأس حول القضيب في آخر السحب، فلا تخرج الحشوة بالاهتزاز. لهذا حل هذا النوع محل الأول في معظم الأعمال.\n\nوهناك نوع ثالث يمر قضيبه كله ويخرج، فيبقى أنبوبه فارغاً من البداية. لا يُستعمل إلا في أجزاء غير إنشائية.",
+   "text_en": "In the friction lock type, only the squeeze of the sleeve holds the plug. With the vibration of the aircraft it can loosen and fall out, and the tube is left empty.\n\nIn the mechanical lock type there is a small ring called the locking collar. At the end of the pull it is pressed into a recess in the head around the stem, so vibration does not bring the plug out. That is why this type has replaced the first in most work.\n\nIn a third type the whole stem is pulled through and comes out, so its tube is hollow from the start. It is used only in nonstructural parts."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "blind_pull",
+   "caption": "مقطع في برشامة عمياء فوق مكان مغلق. الفجوة بين الصفيحتين والانزلاق مكبّران.",
+   "caption_en": "A blind rivet cut through, above a closed space. The gap between the sheets and the sliding are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "الجلبة في الثقب، وقضيب السحب في وسطها. تحت الصفيحتين مكان مغلق لا تصله اليد.",
+     "text_en": "The sleeve is in the hole, and the stem is in the middle of it. Below the two sheets is a closed space no hand can reach."
+    },
+    {
+     "at": 0.14,
+     "show": 0.27,
+     "text": "الأداة تشد القضيب إلى أعلى وتضغط الرأس إلى أسفل. الطرف العريض يوسع نهاية الجلبة، فيتكون الرأس الأعمى وتنضم الصفيحتان.",
+     "text_en": "The tool pulls the stem up and presses the head down. The wide end spreads the end of the sleeve, so the blind head forms and the sheets come together."
+    },
+    {
+     "at": 0.32,
+     "show": 0.43,
+     "text": "امتلأ الثقب، ثم انكسر القضيب عند الحز. بقي أسفله حشوة في الجلبة، وخرج أعلاه مع الأداة.",
+     "text_en": "The hole is filled, then the stem breaks at the groove. Its lower part stays as a plug in the sleeve, and its upper part comes away with the tool."
+    },
+    {
+     "at": 0.48,
+     "show": 0.59,
+     "text": "نوعان: على اليسار يمسك الاحتكاك وحده الحشوة، وعلى اليمين طوق قفل مكبوس في الرأس.",
+     "text_en": "Two types: on the left only friction holds the plug, on the right a locking collar is pressed into the head."
+    },
+    {
+     "at": 0.63,
+     "show": 0.77,
+     "text": "مع الاهتزاز ارتخت الحشوة اليسرى وسقطت في المكان المغلق. اليمنى باقية.",
+     "text_en": "With vibration the plug on the left has loosened and fallen into the closed space. The one on the right stays."
+    },
+    {
+     "at": 0.82,
+     "show": 0.95,
+     "text": "حين تنزلق الصفيحتان ينبعج الأنبوب الفارغ، ويصمد الأنبوب الممتلئ. القوة في الحشوة.",
+     "text_en": "When the sheets try to slide, the empty tube is crushed and the filled one holds. The strength is in the plug."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تبرد وسط الرأس",
+   "title_en": "Do not file the middle of the head",
+   "text": "قد يبقى طرف القضيب المكسور خشناً في وسط رأس ذي قفل ميكانيكي. لا تبرده ليصير أملس. البرد يضعف طوق القفل، فقد تسقط الحشوة. أما نوع الاحتكاك فمن أنواعه ما يُقص طرفه ويُسوّى. تعليمات البرشامة نفسها هي التي تحكم.",
+   "text_en": "On a head with a mechanical lock, the broken end of the stem may stay rough in the middle. Do not file it smooth. Filing weakens the locking collar, and the plug may fall out. In the friction type there are rivets whose stem end is trimmed and leveled. The instructions of the rivet itself decide."
+  },
+  {
+   "type": "text",
+   "heading": "طول يناسب السماكة",
+   "heading_en": "A length to match the thickness",
+   "text": "لكل برشامة عمياء مدى قبضة: أقل سماكة وأكبر سماكة تعمل بينهما. تُقاس سماكة الصفائح بمقياس خاص من داخل الثقب، وكثيراً ما تُعلَّم القبضة القصوى على رأس البرشامة.\n\nالجلبة الأقصر من اللازم لا يبقى منها ما يكفي لرأس أعمى سليم. والأطول من اللازم قد لا تشد الصفيحتين. والأصعب أنك لا ترى النتيجة، فاختيار الطول الصحيح هو فحصك الأول.",
+   "text_en": "Every blind rivet has a grip range: the least and the greatest thickness between which it works. The thickness of the sheets is measured with a special gauge through the hole, and the maximum grip is often marked on the head of the rivet.\n\nA sleeve that is too short does not leave enough for a sound blind head. One that is too long may not draw the sheets together. The hard part is that you cannot see the result, so choosing the right length is your first inspection."
+  },
+  {
+   "type": "steps",
+   "title": "أين لا توضع؟",
+   "title_en": "Where must it not go?",
+   "items": [
+    "في منطقة يجب أن تمنع التسرب، مثل خزان الوقود الذي هو جزء من جناح 172S.",
+    "في مجرى هواء السحب، حيث قد يبتلع المحرك حشوة ساقطة.",
+    "في أسطح التحكم ومفصلاتها وحوامل مفصلاتها، وفي آليات تحريكها.",
+    "في وصلات تثبيت الجناح والهبوط، وكل موضع شديد التحميل."
+   ],
+   "items_en": [
+    "In an area that must not leak, such as the fuel tank that is part of the wing of the 172S.",
+    "In the intake air path, where the engine could swallow a plug that has fallen out.",
+    "In the control surfaces, their hinges and hinge brackets, and in the mechanisms that move them.",
+    "In the fittings that attach the wing and the landing gear, and in every heavily loaded place."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من يسمح بها؟",
+   "heading_en": "Who allows it?",
+   "text": "حيث يمكن دق برشامة مصمتة، تبقى المصمتة أولى. وفي إصلاح هيكل معدني لا توضع العمياء إلا إذا أذن بها صانع الطائرة صراحة، أو وافق عليها ممثل لإدارة الطيران الفيدرالية (FAA). صعوبة الوصول وحدها ليست إذناً.\n\nوبراشيم السحب التي تُباع في متجر الأدوات المنزلية تشبهها شكلاً، لكنها غير مقبولة في هيكل طائرة مرخصة.",
+   "text_en": "Where a solid rivet can be driven, the solid one comes first. In a metal airframe repair the blind rivet goes in only if the aircraft manufacturer expressly authorizes it, or a representative of the FAA approves it. Difficult access alone is not permission.\n\nThe pull rivets sold in a household tool shop look much the same, but they are not accepted in the structure of a certificated aircraft."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أماكن لا توضع فيها البرشامة العمياء إلا بإذن صريح",
+   "label_en": "Show on the aircraft: places where no blind rivet goes without express permission",
+   "parts": [
+    "aileron",
+    "aileron_hinge",
+    "fuel_tank",
+    "air_box",
+    "wing_strut"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "في فحص قطعة ثانوية رأيت رأس برشامة في وسطه ثقب صغير فارغ، وجارتها من النوع نفسه وفي وسطها طرف قضيب. ماذا حدث، وأين تبحث؟",
+   "q_en": "Inspecting a secondary part, you see a rivet head with a small empty hole in the middle, while its neighbor of the same type shows the end of a stem. What has happened, and where do you look?",
+   "a_ar": "سقطت الحشوة، والبرشامة الآن أنبوب فارغ ضعيف في القص، فتُستبدل حسب الدليل. وابحث عن الحشوة نفسها، فهي جسم غريب داخل القطعة المغلقة.",
+   "a_en": "The plug has fallen out, and the rivet is now an empty tube, weak in shear, so it is replaced according to the manual. Look for the plug itself too: it is a foreign object inside the closed part."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: وضع عمياء مكان مصمتة لأن الدق صعب.\n\nثانياً: اختيار الطول بالعين.\n\nثالثاً: برد طرف القضيب في رأس ذي قفل ميكانيكي.\n\nرابعاً: ثقب الرأس عند الخلع قبل إخراج الحشوة. القضيب من معدن صلب، فقد تنزلق الريشة عنه. يُفك القفل، ثم تُطرد الحشوة، ثم تُكمل كما في الدرس E240.",
+   "text_en": "First: putting a blind rivet in place of a solid one because driving is difficult.\n\nSecond: choosing the length by eye.\n\nThird: filing the stem end on a head with a mechanical lock.\n\nFourth: drilling the head for removal before the plug is out. The stem is a hard metal, so the drill may slide off it. The lock is undone, then the plug is driven out, and then you go on as in lesson E240."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "البرشامة العمياء أنبوب وقضيب. السحب يكوّن رأساً خلفياً، ويضم الصفيحتين، ويملأ الثقب، ثم ينكسر القضيب وتبقى حشوته. الحشوة تعطي القوة، وطوق القفل يحفظها. واستعمالها إذن مكتوب لا اختيار شخصي. في الدرس E242 تترك البراشيم إلى الصفيحة نفسها، وكيف تُثنى دون أن تتشقق.",
+   "text_en": "A blind rivet is a tube and a stem. The pull forms a head at the back, draws the sheets together and fills the hole; then the stem breaks and its plug stays. The plug gives the strength, and the locking collar keeps it there. Its use is a written permission, not a personal choice. In lesson E242 you leave rivets for the sheet itself, and how it is bent without cracking."
+  }
+ ],
+ "key_terms": [
+  "blind_rivet",
+  "rivet_sleeve",
+  "rivet_stem",
+  "blind_head",
+  "locking_collar",
+  "solid_rivet",
+  "bucking_bar",
+  "grip_length",
+  "fod"
+ ],
+ "facts_used": [],
+ "parts": [
+  "aileron",
+  "aileron_hinge",
+  "fuel_tank",
+  "air_box",
+  "wing_strut"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يكوّن الرأس الأعمى خلف الصفيحة؟",
+   "q_en": "What forms the blind head behind the sheet?",
+   "choices_ar": [
+    "ضربات مطرقة على رأس الجلبة",
+    "سحب القضيب الذي يدفع طرفه العريض نهاية الجلبة",
+    "سندان يُدخل من ثقب مجاور",
+    "حرارة الاحتكاك أثناء الثقب"
+   ],
+   "choices_en": [
+    "Hammer blows on the head of the sleeve",
+    "The pull on the stem, whose wide end pushes on the end of the sleeve",
+    "A bucking bar put in through a nearby hole",
+    "The heat of friction during drilling"
+   ],
+   "answer": 1,
+   "explain_ar": "الطرف العريض لا يمر من الفتحة، فيوسع نهاية الجلبة حين يُسحب القضيب.",
+   "explain_en": "The wide end cannot pass through the bore, so it spreads the end of the sleeve when the stem is pulled."
+  },
+  {
+   "q_ar": "لماذا تضعف البرشامة كثيراً إذا سقطت الحشوة؟",
+   "q_en": "Why does the rivet become much weaker if the plug falls out?",
+   "choices_ar": [
+    "لأن الرأس الجاهز يسقط معها",
+    "لأن الثقب يصدأ فوراً",
+    "لأن الصفيحتين تلتصقان",
+    "لأن ما يبقى أنبوب فارغ يسهل انبعاجه تحت القص"
+   ],
+   "choices_en": [
+    "Because the ready-made head falls off with it",
+    "Because the hole corrodes at once",
+    "Because the two sheets stick together",
+    "Because what is left is an empty tube that is easily crushed in shear"
+   ],
+   "answer": 3,
+   "explain_ar": "القضيب الباقي في الوسط يشارك في حمل القص. من دونه تحمل الجلبة وحدها.",
+   "explain_en": "The stem left in the middle shares the shear load. Without it the sleeve carries the load alone."
+  },
+  {
+   "q_ar": "ما عمل طوق القفل؟",
+   "q_en": "What does the locking collar do?",
+   "choices_ar": [
+    "يمسك القضيب في الرأس فلا يخرجه الاهتزاز",
+    "يكسر القضيب عند الحز",
+    "يمنع تسرب الوقود",
+    "يحدد قطر الثقب"
+   ],
+   "choices_en": [
+    "It holds the stem in the head so that vibration does not bring it out",
+    "It breaks the stem at the groove",
+    "It stops fuel from leaking",
+    "It sets the diameter of the hole"
+   ],
+   "answer": 0,
+   "explain_ar": "يُكبس الطوق في تجويف الرأس حول القضيب، ولهذا لا يُبرد وسط الرأس.",
+   "explain_en": "The collar is pressed into the recess of the head around the stem, and that is why the middle of the head is not filed."
+  },
+  {
+   "q_ar": "برشامة معيبة في جلد الجنيح، ولا مكان للسندان خلفها. ما القرار الصحيح؟",
+   "q_en": "A faulty rivet in the skin of the aileron, with no room for a bucking bar behind it. What is the right decision?",
+   "choices_ar": [
+    "أضع عمياء بالقطر نفسه لأن الوصول صعب",
+    "أضع عمياء أكبر للتعويض",
+    "لا أضع عمياء من نفسي، وأرجع إلى دليل الإصلاح وما يأذن به الصانع",
+    "أترك الثقب فارغاً حتى الفحص القادم"
+   ],
+   "choices_en": [
+    "I put in a blind one of the same diameter because access is difficult",
+    "I put in a larger blind one to make up for it",
+    "I do not put in a blind one on my own; I go to the repair manual and what the manufacturer authorizes",
+    "I leave the hole empty until the next inspection"
+   ],
+   "answer": 2,
+   "explain_ar": "أسطح التحكم من الأماكن الممنوعة في القاعدة العامة. وحده الإذن المكتوب يغير ذلك.",
+   "explain_en": "Control surfaces are among the places the general rule excludes. Only a written authorization changes that."
+  },
+  {
+   "q_ar": "اخترت برشامة قبضتها أقل من سماكة الصفائح. ما النتيجة المتوقعة؟",
+   "q_en": "You chose a rivet whose grip is less than the thickness of the sheets. What result do you expect?",
+   "choices_ar": [
+    "رأس أعمى أكبر من المعتاد",
+    "رأس أعمى ناقص، لأن ما يبرز من الجلبة لا يكفي",
+    "لا فرق، فالقضيب يعوض الطول",
+    "ينكسر الرأس الجاهز دائماً"
+   ],
+   "choices_en": [
+    "A blind head larger than usual",
+    "A poor blind head, because too little of the sleeve sticks out",
+    "No difference; the stem makes up for the length",
+    "The ready-made head always breaks off"
+   ],
+   "answer": 1,
+   "explain_ar": "الرأس الأعمى يتكون من الجزء البارز خلف الصفائح. إن قصر لم يكف لرأس سليم.",
+   "explain_en": "The blind head is formed from the part that sticks out behind the sheets. If that is short, there is not enough for a sound head."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-45 to 4-49, Figures 4-101 to 4-103; p. 4-56"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-19 to 4-24"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-56 to 7-59, Figures 7-39 to 7-41"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لا توضع البرشامة العمياء في أسطح التحكم ومناطق الخزان وغيرها إلا بإذن صريح",
+   "reason": "قاعدة عامة من كتاب هيكل الطائرة وAC 43.13. لم نفتح دليل الإصلاح الإنشائي لطائرة 172S لنعرف أين يأذن الصانع بها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

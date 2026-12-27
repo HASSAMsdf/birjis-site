@@ -1,0 +1,339 @@
+{
+ "id": "E203",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 244,
+ "title_ar": "الوصلة الدافعة",
+ "title_en": "Impulse coupling",
+ "ata": [
+  "74",
+  "74-10"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر المشكلتين اللتين تحلهما الوصلة الدافعة عند التشغيل.",
+  "أن يرتب ما يحدث داخل الوصلة: تعليق، ثم لفّ النابض، ثم إفلات.",
+  "أن يشرح لماذا لا تعمل الوصلة بعد أن يدور المحرك.",
+  "أن يربط غياب الطقة عند التدوير البطيء بأسبابه.",
+  "أن يشرح لماذا تكفي حركة بطيئة للمروحة لصنع شرارة قوية."
+ ],
+ "objectives_en": [
+  "Name the two problems that the impulse coupling solves at starting.",
+  "Put in order what happens inside the coupling: the catch, the winding of the spring, the release.",
+  "Explain why the coupling does nothing once the engine runs.",
+  "Connect a missing click at slow turning with its causes.",
+  "Explain why a slow movement of the propeller is enough to make a strong spark."
+ ],
+ "summary_ar": "عند التشغيل يدور المحرك ببطء، والماغنيتو يحتاج إلى السرعة. الوصلة الدافعة تمسك المغناطيس، وتلفّ نابضاً، ثم تفلته بنفضة. ترى كيف تخرج شرارة قوية ومتأخرة، ومتى تصمت الوصلة.",
+ "summary_en": "At starting the engine turns slowly, and a magneto needs speed. The impulse coupling holds the magnet, winds a spring, and lets go with a snap. See how a strong, late spark is made, and when the coupling falls silent.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "محرك يشتعل من حركة يد",
+   "heading_en": "An engine that fires from the push of a hand",
+   "text": "يحرّك رجل المروحة ببطء ليبعدها عن طريقه. البادئ لا يعمل، والبطارية مفصولة. وفجأة يشتعل المحرك. قرأت في الدرس P022 نصف السبب: سلك أرضي مقطوع ترك الماغنيتو حياً. لكن يبقى سؤال: تعلمت في الدرس E200 أن المغناطيس البطيء يعطي جهداً ضعيفاً. فمن أين جاءت شرارة قوية من حركة يد؟\n\nالجواب قطعة صغيرة بين المحرك والماغنيتو: الوصلة الدافعة (Impulse coupling)، وهي وصلة الدفع في الدرس E083. صُنعت لتشغيل المحرك، وهي لا تفرّق بين بادئ ويد.",
+   "text_en": "A man slowly moves the propeller to get it out of his way. The starter is not running and the battery is disconnected. Suddenly the engine fires. In lesson P022 you read half of the reason: a broken P-lead left the magneto alive. But a question remains. In lesson E200 you learned that a slow magnet gives a weak voltage. So where did a strong spark come from, out of the push of a hand?\n\nThe answer is a small part between the engine and the magneto: the impulse coupling, which you met in lesson E083. It is made for starting the engine, and it does not know a starter from a hand."
+  },
+  {
+   "type": "text",
+   "heading": "مشكلتان عند التشغيل",
+   "heading_en": "Two problems at starting",
+   "text": "الأولى هي السرعة. البادئ يدير المحرك ببطء، والمغناطيس معه. فيتغير المجال ببطء، وقد لا يكفي الجهد ليعبر فجوة الشمعة.\n\nوالثانية هي الوقت. في المحرك الدائر تأتي الشرارة قبل أن يبلغ المكبس النقطة الميتة العليا، لأن الاحتراق يحتاج إلى وقت. أما والمحرك بطيء فالاحتراق أسرع من المكبس: يرتفع الضغط والمكبس ما زال صاعداً، فيدفعه إلى الوراء. هذا هو ارتداد المحرك (Kickback)، وهو خطر على البادئ وعلى اليد.\n\nإذن نريد عند التشغيل شرارة أقوى وأكثر تأخراً. والوصلة الدافعة تعطي الاثنتين بحركة واحدة.",
+   "text_en": "The first is speed. The starter turns the engine slowly, and the magnet with it. The field changes slowly, and the voltage may not be enough to cross the plug's gap.\n\nThe second is time. In a running engine the spark comes before the piston reaches top dead center, because burning takes time. When the engine is slow, the burning is quicker than the piston: the pressure rises while the piston is still on its way up, and pushes it back. This is kickback, and it is a danger to the starter and to a hand.\n\nSo at starting we want a stronger and a later spark. The impulse coupling gives both in one movement."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا في داخلها؟",
+   "heading_en": "What is inside it?",
+   "text": "لا يدير المحرك المغناطيس مباشرة. يدير الجسم، وهو كأس معدنية. وعلى عمود المغناطيس صرّة عليها ثقلان (Flyweights)، كل ثقل يتأرجح حول محور صغير. وبين الكأس والصرّة نابض ملفوف مثل نابض الساعة: طرف على الكأس وطرف على الصرّة.\n\nفالمحرك يشد النابض، والنابض يشد المغناطيس. وخارج هذا كله، في جسم الماغنيتو الثابت، مسامير إيقاف (Stop pins) قريبة من مسار الثقلين.",
+   "text_en": "The engine does not turn the magnet directly. It turns the body, a metal cup. On the magnet's shaft there is a hub with two flyweights, and each swings about a small axle. Between the cup and the hub lies a coiled spring like a clock's: one end on the cup, the other on the hub.\n\nSo the engine pulls the spring, and the spring pulls the magnet. Outside all this, in the magneto's fixed housing, there are stop pins close to the path of the flyweights."
+  },
+  {
+   "type": "text",
+   "heading": "تعليق، لفّ، إفلات",
+   "heading_en": "Catch, wind, release",
+   "text": "والمحرك بطيء، يصل طرف أحد الثقلين إلى مسمار الإيقاف ويعلق به. يقف المغناطيس. لكن المحرك لا يقف، فتستمر الكأس في الدوران ويلتف النابض أكثر فأكثر، بينما يصعد المكبس.\n\nوحين يبلغ المكبس أعلى مشواره تقريباً، يصل بروز في الكأس إلى الثقل ويدفعه، فيفلت طرفه من المسمار. عندها ينفض النابض المغناطيس إلى الأمام دفعة واحدة. لحظة قصيرة يدور فيها المغناطيس كأن المحرك سريع. فتفتح النقاط، وتخرج شرارة قوية. وقد جاءت متأخرة لأن المغناطيس كان ممسوكاً.\n\nثم يتكرر ذلك للأسطوانة التالية.",
+   "text_en": "While the engine is slow, the tip of one flyweight meets the stop pin and catches on it. The magnet stops. But the engine does not stop, so the cup goes on turning and the spring winds tighter and tighter, while the piston rises.\n\nWhen the piston is about at the top of its stroke, a lug in the cup reaches the flyweight and pushes it, and its tip comes free of the pin. Now the spring snaps the magnet forward all at once. For a short moment the magnet turns as if the engine were fast. The points open and a strong spark comes out. And it came late, because the magnet was held.\n\nThen the same happens for the next cylinder."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "impulse_snap",
+   "caption": "الوصلة الدافعة من جهة المحرك: تمسك المغناطيس، تلف النابض، ثم تفلته",
+   "caption_en": "The impulse coupling from the engine's side: it holds the magnet, winds the spring, then lets go",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الوصلة الدافعة بين المحرك والمغناطيس. لننظر الآن من جهة المحرك، على طول العمود.",
+     "text_en": "The impulse coupling sits between the engine and the magnet. Now let us look from the engine's side, along the shaft."
+    },
+    {
+     "at": 0.17,
+     "show": 0.36,
+     "text": "المحرك بطيء: يعلق طرف الثقل بمسمار الإيقاف، فيقف المغناطيس بينما المكبس ما زال صاعداً.",
+     "text_en": "The engine is slow: the tip of a flyweight catches on the stop pin, and the magnet stands still while the piston is still rising."
+    },
+    {
+     "at": 0.38,
+     "show": 0.485,
+     "text": "الجسم يستمر مع المحرك، فيلتف النابض أكثر، وتكبر المسافة بين المحرك والمغناطيس.",
+     "text_en": "The body goes on with the engine, the spring winds tighter, and the distance between engine and magnet grows."
+    },
+    {
+     "at": 0.5,
+     "show": 0.522,
+     "text": "عند القمة يدفع بروز الجسم الثقل فيفلت: ينفض النابض المغناطيس، وتخرج شرارة قوية متأخرة.",
+     "text_en": "At the top the body's lug pushes the flyweight free: the spring snaps the magnet forward, and a strong, late spark comes out."
+    },
+    {
+     "at": 0.65,
+     "show": 0.75,
+     "text": "المحرك دائر: القوة الطاردة تؤرجح الثقلين إلى الخارج، فلا يلمس طرف أي منهما المسمار، ويدور الكل قطعة واحدة.",
+     "text_en": "The engine runs: centrifugal force swings the flyweights out, neither tip touches the pin, and everything turns as one piece."
+    },
+    {
+     "at": 0.88,
+     "show": 0.96,
+     "text": "الشرارة العادية تأتي قبل القمة، وشرارة التشغيل جاءت عندها. الفرق صنعته الوصلة.",
+     "text_en": "The normal spark comes before the top; the starting spark came at the top. The coupling made the difference."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الوصلة الدافعة بين ترس الإدارة والمغناطيس",
+   "label_en": "Show on the airplane: the impulse coupling between the drive gear and the magnet",
+   "parts": [
+    "impulse_coupling",
+    "magneto_drive_gear",
+    "magneto_rotor",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "المحرك يدور فتصمت الوصلة",
+   "heading_en": "The engine runs and the coupling falls silent",
+   "text": "حين يشتعل المحرك تزيد السرعة، فتدفع القوة الطاردة (Centrifugal force) الطرف الثقيل من كل ثقل إلى الخارج. فيدخل الطرف الآخر نحو المركز ولا يصل إلى المسمار. تدور الكأس والنابض والصرّة قطعة واحدة، وتعود الشرارة إلى وقتها المبكر العادي.\n\nلا يأمرها أحد بذلك. السرعة نفسها تشغّل الوصلة وتوقفها.",
+   "text_en": "When the engine fires, the speed rises, and centrifugal force swings the heavy end of each flyweight outward. The other end moves in toward the center and no longer reaches the pin. The cup, the spring and the hub turn as one piece, and the spark goes back to its normal, early time.\n\nNobody commands this. Speed itself switches the coupling on and off."
+  },
+  {
+   "type": "steps",
+   "title": "اسمع الطقة وافهم صمتها",
+   "title_en": "Hear the click and understand its silence",
+   "items": [
+    "طقة حادة كلما مرت أسطوانة من أعلى مشوارها والمحرك يدور ببطء: الوصلة تعمل.",
+    "لا طقة في صباح بارد: زيت متجمد أو رواسب تمسك الثقلين فلا يعلقان. لا تعليق يعني لا شرارة تشغيل.",
+    "لا طقة والجو دافئ: ثقل ممغنط، أو حواف مهترئة لا تمسك.",
+    "إذا وصلت إلى الوصلة فافحص حواف التماس على الكأس والثقلين، وارتخاء الثقلين على محوريهما، والشقوق حول برشام المحورين.",
+    "أي إصلاح كما يقول دليل الصانع."
+   ],
+   "items_en": [
+    "A sharp click each time a cylinder passes the top while the engine turns slowly: the coupling works.",
+    "No click on a cold morning: congealed oil or sludge holds the flyweights so they do not catch. No catch means no starting spark.",
+    "No click in warm weather: a magnetized flyweight, or worn edges that do not hold.",
+    "If you can reach the coupling, inspect the contact edges of the cup and the flyweights, the flyweights for looseness on their axles, and the body for cracks around the axle rivets.",
+    "Any repair is done as the maker's manual says."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الإشعال على START ثم يعود إلى BOTH. تعمل الوصلة في ثواني التشغيل هذه، ثم تصمت حين يدور المحرك",
+   "label_en": "Show in the cockpit: the ignition switch at START, then back to BOTH. The coupling works during these seconds of starting, then falls silent once the engine runs",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المروحة حيّة ولو كان المفتاح OFF",
+   "title_en": "The propeller is live even with the switch at OFF",
+   "text": "عامل المروحة دائماً كأن المفتاح على ON، لأن سلكاً أرضياً مرتخياً أو مقطوعاً يترك الماغنيتو حياً، والوصلة تصنع من حركة بطيئة شرارة كاملة. لا يديرها بيده إلا من تدرّب على ذلك، وبإجراء الدليل.",
+   "text_en": "Always treat the propeller as if the switch were ON: a loose or broken P-lead leaves the magneto alive, and the coupling makes a full spark from a slow movement. Only a person trained for it turns the propeller by hand, following the handbook's procedure."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا عكس الدوران في الصباح البارد؟",
+   "heading_en": "Why backward on a cold morning?",
+   "text": "قبل تشغيل بارد يذكر دليل 172S تدوير المروحة باليد عدة أشواط انضغاط لترخية الزيت، ويقول: أدرها عكس اتجاه المحرك. الآن تفهم السبب. الثقل يعلق بالمسمار في اتجاه واحد فقط. فإذا دارت بالعكس لم يعلق، ولم يلتف النابض، ولم تأتِ النفضة. والدليل يقول إن هذا أسلم، ولا يقول إنه بلا خطر.",
+   "text_en": "Before a cold start the 172S handbook mentions turning the propeller by hand through several compression strokes to loosen the oil, and it says: turn it opposite to the engine's direction. Now you understand the reason. The flyweight catches on the pin in one direction only. Turned backward it does not catch, the spring is not wound, and no snap comes. The handbook says this is safer; it does not say it is without danger."
+  },
+  {
+   "type": "check",
+   "q_ar": "اشتعل المحرك بصعوبة ثم دار سليماً، وفحص المغانيط عادي. ولم يسمع الفني طقة عند التدوير البطيء. هل يُبعد الوصلة عن الشك لأن المحرك يدور جيداً؟",
+   "q_en": "The engine was hard to start, then ran well, and the magneto check is normal. The mechanic heard no click at slow turning. Does he clear the coupling of suspicion because the engine runs well?",
+   "a_ar": "لا. في الدوران العادي لا عمل للوصلة إلا نقل الحركة، فلا يكشف فحص المغانيط ثقلاً لا يعلق. العيب يظهر عند التشغيل فقط: لا تأخير ولا نفضة. غياب الطقة دليل يكفي لفحصها.",
+   "a_en": "No. In normal running the coupling does nothing but pass on the turning, so the magneto check does not show a flyweight that fails to catch. The fault shows only at starting: no delay and no snap. The missing click is reason enough to inspect it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الوصلة تقوّي الشرارة طوال الوقت.» تعمل عند التدوير البطيء فقط.\n\n«الطقة عطل.» الطقة في التدوير البطيء علامة سلامة.\n\n«الوصلة تقدّم الشرارة.» بل تؤخرها إلى أعلى المشوار تقريباً. التقديم في الدوران العادي يأتي من توقيت الماغنيتو نفسه.",
+   "text_en": "\"The coupling strengthens the spark all the time.\" It works only at slow turning.\n\n\"The click is a fault.\" At slow turning the click is a sign of health.\n\n\"The coupling advances the spark.\" It delays it to about the top of the stroke. The early spark of normal running comes from the timing of the magneto itself."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عند التشغيل يعلق ثقل بمسمار الإيقاف، فيقف المغناطيس ويلتف النابض. ثم يفلت قرب النقطة الميتة العليا، فتأتي شرارة قوية لأنها سريعة، وآمنة لأنها متأخرة. وبعد التشغيل تُبعد القوة الطاردة الثقلين فتدور الوصلة قطعة واحدة. لكن من يحدد وقت الشرارة العادي؟ هذا هو توقيت الماغنيتو مع المحرك في الدرس E204.",
+   "text_en": "At starting a flyweight catches on the stop pin, so the magnet stops and the spring winds. Then it lets go near top dead center, and the spark is strong because it is quick, and safe because it is late. After the start centrifugal force swings the flyweights out, and the coupling turns as one piece. But who sets the time of the normal spark? That is the timing of the magneto to the engine, in lesson E204."
+  }
+ ],
+ "key_terms": [
+  "impulse_coupling",
+  "flyweight",
+  "stop_pin",
+  "kickback",
+  "centrifugal_force",
+  "top_dead_center",
+  "magneto",
+  "p_lead",
+  "spark_plug_gap",
+  "compression_stroke"
+ ],
+ "facts_used": [],
+ "parts": [
+  "impulse_coupling",
+  "magneto_rotor",
+  "magneto_drive_gear",
+  "magnetos",
+  "starter_motor",
+  "propeller",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تعطيه الوصلة الدافعة عند التشغيل؟",
+   "q_en": "What does the impulse coupling give at starting?",
+   "choices_ar": [
+    "شرارة مبكرة وضعيفة",
+    "شرارة أقوى ومتأخرة إلى قرب النقطة الميتة العليا",
+    "جهداً من البطارية للملف",
+    "سرعة أعلى لعمود المرفق"
+   ],
+   "choices_en": [
+    "An early, weak spark",
+    "A stronger spark, delayed to near top dead center",
+    "Battery voltage for the coil",
+    "A higher crankshaft speed"
+   ],
+   "answer": 1,
+   "explain_ar": "النفضة تدير المغناطيس بسرعة فيقوى الجهد، والمسك قبلها يؤخر الشرارة فلا يرتد المكبس.",
+   "explain_en": "The snap turns the magnet fast, so the voltage is high, and the hold before it delays the spark, so the piston does not kick back."
+  },
+  {
+   "q_ar": "أين تُخزن الطاقة التي تنفض المغناطيس؟",
+   "q_en": "Where is the energy stored that snaps the magnet?",
+   "choices_ar": [
+    "في المكثف",
+    "في الثقلين",
+    "في مسمار الإيقاف",
+    "في النابض الذي يلتف والمغناطيس ممسوك"
+   ],
+   "choices_en": [
+    "In the capacitor",
+    "In the flyweights",
+    "In the stop pin",
+    "In the spring that winds while the magnet is held"
+   ],
+   "answer": 3,
+   "explain_ar": "المحرك يستمر في الدوران والمغناطيس واقف، فيلتف النابض بينهما ثم يعطي ما خزنه دفعة واحدة.",
+   "explain_en": "The engine goes on turning while the magnet stands still, so the spring between them winds up and then gives back all at once what it stored."
+  },
+  {
+   "q_ar": "لماذا لا يعلق الثقلان بالمسامير والمحرك دائر؟",
+   "q_en": "Why do the flyweights not catch on the pins while the engine runs?",
+   "choices_ar": [
+    "لأن القوة الطاردة تؤرجحهما فيبتعد الطرف الذي يعلق عن المسمار",
+    "لأن الزيت يحملهما",
+    "لأن المفتاح يسحب المسامير",
+    "لأن النابض ينكسر بعد التشغيل"
+   ],
+   "choices_en": [
+    "Because centrifugal force swings them, and the end that catches moves away from the pin",
+    "Because oil carries them",
+    "Because the switch pulls the pins back",
+    "Because the spring breaks after the start"
+   ],
+   "answer": 0,
+   "explain_ar": "السرعة وحدها تكفي. حين تهبط السرعة عند الإطفاء يعود الثقلان إلى التعليق.",
+   "explain_en": "Speed alone is enough. When the speed drops at shutdown, the flyweights go back to catching."
+  },
+  {
+   "q_ar": "صباح بارد: البادئ يدير المحرك جيداً، والوقود صحيح، ولا طقة تُسمع. ما التفسير الأقرب؟",
+   "q_en": "A cold morning: the starter turns the engine well, the fuel is right, and no click is heard. What is the likeliest explanation?",
+   "choices_ar": [
+    "الشمعات كلها جديدة",
+    "المكثف مشحون أكثر من اللازم",
+    "زيت متجمد يمسك الثقلين فلا يعلقان",
+    "الموزّع يدور بنصف السرعة"
+   ],
+   "choices_en": [
+    "All the plugs are new",
+    "The capacitor is charged too much",
+    "Congealed oil holds the flyweights so that they do not catch",
+    "The distributor turns at half speed"
+   ],
+   "answer": 2,
+   "explain_ar": "بلا تعليق لا يُمسك المغناطيس ولا يلتف النابض، فلا شرارة تشغيل. التسخين المسبق يرخي الزيت.",
+   "explain_en": "Without the catch the magnet is not held and the spring is not wound, so there is no starting spark. Preheating loosens the oil."
+  },
+  {
+   "q_ar": "لماذا يقول الدليل بتدوير المروحة باليد عكس اتجاه المحرك في البرد؟",
+   "q_en": "Why does the handbook say to turn the propeller by hand opposite to the engine's direction in the cold?",
+   "choices_ar": [
+    "لأن الزيت يسخن أسرع",
+    "لأن الوصلة لا تعلق بالعكس فلا تأتي النفضة",
+    "لأن البادئ يحتاج إلى ذلك",
+    "لأن الضغط يصير صفراً"
+   ],
+   "choices_en": [
+    "Because the oil warms faster",
+    "Because the coupling does not catch backward, so no snap comes",
+    "Because the starter needs it",
+    "Because the compression becomes zero"
+   ],
+   "answer": 1,
+   "explain_ar": "الثقل يعلق بالمسمار في اتجاه الدوران وحده. ومع ذلك تبقى المروحة خطرة وتُعامل كأن المفتاح ON.",
+   "explain_en": "The flyweight catches on the pin only in the direction of rotation. Even so the propeller stays dangerous and is treated as if the switch were ON."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-17 to 4-18 (low voltage at cranking speed, retarded spark against kickback); p. 4-19 to 4-21 (impulse coupling: parts, catch, release, running, click, faults), Figures 4-33 to 4-35; p. 4-22, Figure 4-36 (body frees the flyweight)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19, p. 8-16 (inspection of the body, the flyweights and their axles)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48 to 4-49 (propeller by hand, opposite direction, impulse couplings); Section 7, p. 7-35 (START position and spring return)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الوصلة وأي ماغنيتو في محرك 172S يحملها.",
+   "reason": "NAV III p. 4-49 speaks of impulse couplings in the plural for this airplane and does not say where; PP p. 4-20 says generally the left magneto. The engine's parts catalog was not opened."
+  },
+  {
+   "claim_ar": "الثقل لا يعلق حين تدور المروحة بالعكس.",
+   "reason": "NAV III p. 4-49 says that opposite rotation disengages the couplings; that the catch works in one direction only follows from the shape in PP Figures 4-35 and 4-36."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

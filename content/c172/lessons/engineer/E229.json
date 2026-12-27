@@ -1,0 +1,326 @@
+{
+ "id": "E229",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 196,
+ "title_ar": "كبس طرف السلك",
+ "title_en": "Crimping a terminal",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي أجزاء الطرف المكبوس ويقول ماذا يمسك كل منها.",
+  "أن يحكم على طول التقشير: لا نحاس ظاهر، ولا عازل داخل الماسورة.",
+  "أن يختار فك الكبس المناسب ويشرح عمل السقاطة.",
+  "أن يميز بين كبسة ضحلة وصحيحة وعميقة، ويعرف ماذا يثبت اختبار الشد وماذا لا يثبت."
+ ],
+ "objectives_en": [
+  "Name the parts of a crimped terminal and say what each one holds.",
+  "Judge the stripped length: no bare copper showing, and no insulation inside the barrel.",
+  "Choose the right crimping nest and explain what the ratchet does.",
+  "Tell a shallow crimp from a right one and a deep one, and know what a pull test proves and what it does not."
+ ],
+ "summary_ar": "كبسة سيئة تعمل على الأرض وتنفصل بعد شهور في الهواء، وغلافها الملون يخفي عيبها. كيف تقشّر وتدخل وتكبس بحيث يصبح الطرف بقوة السلك نفسه، وكيف تفحص ما صنعته يدك قبل أن تركّبه.",
+ "summary_en": "A bad crimp works on the ground and lets go months later in the air, and its colored sleeve hides the fault. How to strip, insert and crimp so that the end is as strong as the wire itself, and how to check your own work before you install it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "في 172S يهتز كل ما في حجرة المحرك ساعة بعد ساعة. وعند نهايات كثير من الأسلاك حلقة معدنية صغيرة تحت صمولة: الطرف المكبوس (Crimped terminal lug). إن كانت كبسته رخوة فالجهاز يعمل اليوم في الهنغار. وبعد شهور يدخل الهواء الرطب بين النحاس والمعدن، فتزيد المقاومة، ويسخن الطرف، أو ينزلق السلك منه.\n\nلهذا يطلب دليل معلومات الطائرة، عند فحص حجرة المحرك مع تبديل الزيت، أن تبحث عن أطراف رخوة أو مكسورة أو متآكلة. لكن العيب لا يظهر دائماً، لأن الغلاف الملون يغطيه. لذلك جودة الكبسة تُصنع بالخطوات والأداة، قبل أن تُفحص بالعين.",
+   "text_en": "In a 172S everything in the engine compartment shakes, hour after hour. At the end of many wires there is a small metal ring under a nut: the crimped terminal lug. If its crimp is loose, the equipment works today in the hangar. Months later damp air has worked in between the copper and the metal, the resistance rises and the terminal gets hot, or the wire slides out.\n\nThis is why the airplane's information manual asks you, when the engine compartment is inspected at an oil change, to look for loose, broken or corroded terminals. But the fault does not always show, because the colored sleeve covers it. That is why the quality of a crimp is made by the steps and the tool, before it is checked by eye."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أجزاء، وكبستان",
+   "heading_en": "Three parts, two crimps",
+   "text": "انظر إلى الطرف من نهايته. اللسان (Tongue) هو الحلقة التي تدخل في البرغي. وماسورة الطرف (Barrel) أنبوب قصير يدخل فيه النحاس. وتحت الغلاف الملون ماسك العازل (Insulation grip)، وهو كم معدني حول عازل السلك.\n\nضغطة واحدة تصنع كبستين معاً. كبسة الماسورة تمسك النحاس وتحمل التيار. وكبسة الماسك تمسك العازل، فلا ينثني السلك في كل اهتزاز عند النقطة التي ينتهي فيها النحاس العاري. ولا لحام هنا: الضغط وحده يجعل النحاس والماسورة كتلة واحدة.\n\nوالمطلوب جملة واحدة: أن تكون الوصلة بقوة السلك نفسه على الأقل، وأن تكون مقاومتها مهملة.",
+   "text_en": "Look at the terminal from its end. The tongue is the ring that goes on the stud. The barrel is a short tube that takes the copper. And under the colored sleeve is the insulation grip, a metal sleeve around the insulation of the wire.\n\nOne squeeze makes two crimps at once. The crimp of the barrel holds the copper and carries the current. The crimp of the grip holds the insulation, so the wire does not bend with every vibration at the point where the bare copper ends. There is no solder here: pressure alone makes the copper and the barrel one mass.\n\nWhat is asked for is one sentence: the joint must be at least as strong as the wire itself, and its resistance must be negligible."
+  },
+  {
+   "type": "text",
+   "heading": "التقشير: الطول الصحيح",
+   "heading_en": "Stripping: the right length",
+   "text": "طول التقشير (Wire stripping) هو طول الماسورة، لا أكثر ولا أقل. إن قشّرت أكثر بقي نحاس عارٍ خارج الطرف، ينثني مع الاهتزاز وقد يلمس جاره. وإن قشّرت أقل دخل العازل إلى الماسورة، فتكبس عليه بدل أن تكبس على النحاس.\n\nأمسك السلك عمودياً على الشفرتين، في فتحة مقاسه بالضبط. فتحة أصغر تجرح الشعيرات (Strands)، والشعيرة المجروحة تنكسر لاحقاً. وعدد الشعيرات المسموح بجرحها تحدده تعليمات الصانع. إن زاد الجرح فاقطع الطرف وقشّر من جديد. وبعض الأسلاك له طبقة عازلة شفافة تحت الأولى: أزلها أيضاً، فهي لا تُرى بسهولة.",
+   "text_en": "The length to strip is the length of the barrel, no more and no less. Strip too much and bare copper is left outside the terminal, where it bends with vibration and may touch its neighbor. Strip too little and insulation goes into the barrel, so you crimp on that and not on the copper.\n\nHold the wire square to the blades, in the slot for exactly its size. A smaller slot nicks the strands, and a nicked strand breaks later. How many strands may be nicked is set by the maker's instructions. If there are more, cut the end off and strip again. And some wires have a transparent layer of insulation under the first: remove that too, since it is not easy to see."
+  },
+  {
+   "type": "text",
+   "heading": "الأداة تقرر العمق",
+   "heading_en": "The tool decides the depth",
+   "text": "غلاف الطرف ملون ليقول لك أي مقاسات سلك يقبلها. وكماشة الكبس (Crimping tool) فيها فك (Nest) لكل مقاس. الطرف والسلك والفك ثلاثة يجب أن تتطابق، وأي واحد خطأ يفسد الكبسة.\n\nلماذا لا تكفي زردية عادية؟ لأنها تكبس بقدر قوة يدك أنت. أما كماشة الكبس ففيها سقاطة لا تفتح حتى يكتمل المشوار، فتكون كل كبسة بالعمق نفسه، سواء كنت متعباً أم نشيطاً. ولهذا يُفحص عمقها هي أيضاً بمقياس «تدخل ولا تدخل» الذي عرفته في الدرس E118. والكماشة التي تفشل فيه تذهب إلى الإصلاح، ولا يضبطها الفني بنفسه.",
+   "text_en": "The sleeve of the terminal is colored to tell you which wire sizes it takes. And the crimping tool has a nest for each size. Terminal, wire and nest are three things that must match, and any one that is wrong spoils the crimp.\n\nWhy is an ordinary pair of pliers not enough? Because it crimps as hard as your own hand. A crimping tool has a ratchet that does not open until the stroke is complete, so every crimp has the same depth whether you are tired or fresh. That is why the tool's own depth is checked too, with the go / no-go gauge that you met in lesson E118. A tool that fails it goes for repair; the mechanic does not adjust it himself."
+  },
+  {
+   "type": "steps",
+   "title": "الكبسة خطوة بخطوة",
+   "title_en": "The crimp, step by step",
+   "items": [
+    "طابق الطرف مع مقاس السلك ومقاس البرغي، واختر الفك.",
+    "قشّر بطول الماسورة، وانظر إلى الشعيرات بعدسة.",
+    "أعد لف الشعيرات برفق كما كانت، فلا تخرج واحدة منها.",
+    "أدخل الطرف في الكماشة من لسانه حتى تقف الماسورة على المصد، واللسان أفقي.",
+    "أدخل السلك حتى يقف العازل على حافة الماسورة.",
+    "اضغط حتى تُفلت السقاطة وحدها. لا تتوقف في منتصف المشوار.",
+    "أخرجه وافحصه قبل أن تركّبه."
+   ],
+   "items_en": [
+    "Match the terminal to the wire size and the stud size, and choose the nest.",
+    "Strip the length of the barrel, and look at the strands through a magnifier.",
+    "Gently twist the strands back the way they lay, so that none sticks out.",
+    "Put the terminal into the tool tongue first until the barrel stands against the stop, with the tongue level.",
+    "Push the wire in until its insulation stands against the edge of the barrel.",
+    "Squeeze until the ratchet lets go by itself. Do not stop half way.",
+    "Take it out and check it before you install it."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "crimp_section",
+   "caption": "الطرف مقطوع بالطول لترى ما في داخله. وفي الأسفل مقطع عرضي لثلاث كبسات من الخارج متشابهة.",
+   "caption_en": "The terminal is cut open along its length to show what is inside. Below are cross-sections of three crimps that look alike from outside.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "قشّر من العازل طولاً يساوي طول الماسورة، دون أن تجرح شعيرة.",
+     "text_en": "Strip a length of insulation equal to the length of the barrel, without nicking a strand."
+    },
+    {
+     "at": 0.14,
+     "show": 0.3,
+     "text": "أدخل السلك حتى يقف العازل على حافة الماسورة. النحاس يملؤها، ولا شيء منه خارجها.",
+     "text_en": "Push the wire in until the insulation stands at the edge of the barrel. The copper fills it, and none is left outside."
+    },
+    {
+     "at": 0.33,
+     "show": 0.485,
+     "text": "يكبس الفك الماسورة على النحاس والماسك على العازل معاً. والسقاطة لا تُفلت قبل آخر سن.",
+     "text_en": "The nest presses the barrel on the copper and the grip on the insulation together. The ratchet does not let go before its last tooth."
+    },
+    {
+     "at": 0.52,
+     "show": 0.69,
+     "text": "في الكبسة الضحلة فراغات يدخلها الهواء الرطب. في الصحيحة كتلة واحدة. وفي العميقة شعيرات مقطوعة.",
+     "text_en": "In the shallow crimp there are gaps for damp air. The right one is a single mass. The deep one has cut strands."
+    },
+    {
+     "at": 0.72,
+     "show": 0.83,
+     "text": "اسحب عينة صحيحة: السلك مشدود والطرف لا يتركه.",
+     "text_en": "Pull a good sample: the wire is tight and the terminal does not let it go."
+    },
+    {
+     "at": 0.86,
+     "show": 0.97,
+     "text": "اسحب عينة ضحلة: ينزلق السلك وتخرج شعيراته كاملة.",
+     "text_en": "Pull a shallow sample: the wire slides, and its strands come out whole."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "كبسة ثانية لا تصلح الأولى",
+   "title_en": "A second crimp does not mend the first",
+   "text": "إن شككت في كبسة فلا تضغطها مرة أخرى في مكان آخر من الماسورة. اقطع الطرف وابدأ بطرف جديد. ولهذا يُترك في آخر كل حزمة طول يكفي لذلك، كما شرح الدرس E231. ولا تكبس طرف نحاس على سلك ألمنيوم.",
+   "text_en": "If you doubt a crimp, do not squeeze it again at another place on the barrel. Cut the terminal off and start with a new one. This is why every bundle keeps enough length at its end, as lesson E231 explains. And do not crimp a copper terminal on an aluminum wire."
+  },
+  {
+   "type": "text",
+   "heading": "انظر، ثم اسحب",
+   "heading_en": "Look, then pull",
+   "text": "ابدأ بالعين. العازل واقف عند حافة الماسورة، ولا شعيرة خارجها. أثر الفك في وسط الماسورة لا على طرفها. والغلاف سليم لم ينشق، واللسان لم ينثنِ.\n\nثم اختبار الشد (Pull test). الفكرة من الشرط نفسه: وصلة بقوة السلك يجب ألا تترك السلك حين يُسحب. قوة السحب وطريقته تأخذهما من وثيقة صانع الطرف أو الكماشة، ولا تخمنهما. ويُجرى على عينة تصنعها بالسلك والطرف والكماشة نفسها قبل العمل، لأن شداً قوياً على الطرف الذي ستركّبه قد يضعفه.\n\nوتذكر حدوده: الشد يكشف الكبسة الرخوة. أما الشعيرات المقطوعة في كبسة عميقة فقد لا يكشفها شد خفيف باليد.",
+   "text_en": "Begin with your eyes. The insulation stands at the edge of the barrel, and no strand is outside it. The mark of the nest is in the middle of the barrel and not at its end. The sleeve is whole and has not split, and the tongue is not bent.\n\nThen the pull test. The idea comes from the same requirement: a joint as strong as the wire must not let the wire go when it is pulled. The force and the method come from the document of the terminal's or the tool's maker, and you do not guess them. It is done on a sample that you make with the same wire, terminal and tool before the job, because a hard pull on the terminal that you are going to install may weaken it.\n\nAnd remember its limits: a pull finds a loose crimp. Strands that were cut in a deep crimp may not be found by a light tug of the hand."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أماكن تنتهي فيها أسلاك وكابلات: وحدة توزيع الطاقة، والبطارية، والبادئ",
+   "label_en": "Show on the airplane: places where wires and cables end: the power distribution module, the battery and the starter",
+   "parts": [
+    "power_distribution_jbox",
+    "battery",
+    "starter_motor"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "سحبت العينة فخرج السلك من الطرف نظيفاً، وشعيراته كلها كاملة. ماذا كان الخطأ؟",
+   "q_en": "You pulled the sample and the wire came out of the terminal clean, with all its strands whole. What was wrong?",
+   "a_ar": "الكبسة لم تمسك النحاس: فك أكبر من اللازم، أو طرف لمقاس أغلظ، أو سلك لم يصل إلى آخر الماسورة. لو كانت عميقة أكثر من اللازم لوجدت شعيرات مقطوعة بقيت في الداخل. راجع التطابق الثلاثي قبل أن تكبس ثانية.",
+   "a_en": "The crimp did not grip the copper: a nest that is too large, a terminal for a thicker wire, or a wire that did not reach the end of the barrel. If it were too deep you would find cut strands left inside. Check the three-way match before you crimp again."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«كلما كبست أعمق كان أقوى.» العمق الزائد يقطع الشعيرات، فيصبح السلك عند الطرف أرفع مما اخترته.\n\n«الجهاز اشتغل، فالكبسة جيدة.» شعيرات قليلة تكفي لتشغيل مصباح. الاهتزاز والرطوبة هما الامتحان.\n\n«زدت التقشير قليلاً حتى أرى النحاس.» النحاس الظاهر خارج الماسورة عيب، لا دليل على كبسة جيدة.",
+   "text_en": "\"The deeper I crimp, the stronger it is.\" Too much depth cuts strands, so the wire at the terminal becomes thinner than the one you chose.\n\n\"The equipment works, so the crimp is good.\" A few strands are enough to light a lamp. Vibration and damp are the real examination.\n\n\"I stripped a little more so that I can see the copper.\" Copper showing outside the barrel is a fault, not proof of a good crimp."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الماسورة تمسك النحاس، والماسك يمسك العازل. قشّر بطول الماسورة ولا تجرح الشعيرات. طابق الطرف والسلك والفك، واضغط حتى تُفلت السقاطة. ثم انظر، واسحب عينة بالقوة التي تحددها وثيقة الصانع. وكبسة تشك فيها تُقطع وتُعاد.",
+   "text_en": "The barrel holds the copper and the grip holds the insulation. Strip the length of the barrel and do not nick the strands. Match terminal, wire and nest, and squeeze until the ratchet lets go. Then look, and pull a sample with the force that the maker's document gives. A crimp that you doubt is cut off and done again."
+  }
+ ],
+ "key_terms": [
+  "crimp_terminal",
+  "crimping",
+  "terminal_barrel",
+  "terminal_tongue",
+  "insulation_grip",
+  "wire_stripping",
+  "wire_strand",
+  "crimping_tool",
+  "crimp_nest",
+  "go_no_go",
+  "crimp_pull_test"
+ ],
+ "facts_used": [],
+ "parts": [
+  "power_distribution_jbox",
+  "battery",
+  "starter_motor"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما عمل ماسك العازل في الطرف؟",
+   "q_en": "What does the insulation grip of a terminal do?",
+   "choices_ar": [
+    "يحمل التيار من السلك إلى اللسان",
+    "يمسك عازل السلك فلا ينثني النحاس عند نهاية التقشير",
+    "يحدد مقاس البرغي",
+    "يبرّد الطرف"
+   ],
+   "choices_en": [
+    "It carries the current from the wire to the tongue",
+    "It holds the insulation of the wire, so the copper does not bend where the stripping ends",
+    "It sets the size of the stud",
+    "It cools the terminal"
+   ],
+   "answer": 1,
+   "explain_ar": "التيار يمر في كبسة الماسورة. والماسك يحمي السلك من الانثناء مع الاهتزاز.",
+   "explain_en": "The current goes through the crimp of the barrel. The grip protects the wire from bending with vibration."
+  },
+  {
+   "q_ar": "بعد الكبس ترى نحاساً عارياً بين العازل والماسورة. ما السبب الأقرب؟",
+   "q_en": "After crimping you see bare copper between the insulation and the barrel. What is the likeliest cause?",
+   "choices_ar": [
+    "السقاطة فتحت مبكراً",
+    "الطرف من الألمنيوم",
+    "الفك أصغر من اللازم",
+    "قشّرت أطول من الماسورة، أو لم تدفع السلك إلى آخره"
+   ],
+   "choices_en": [
+    "The ratchet opened early",
+    "The terminal is made of aluminum",
+    "The nest was too small",
+    "You stripped more than the length of the barrel, or did not push the wire all the way in"
+   ],
+   "answer": 3,
+   "explain_ar": "العازل يجب أن يقف عند حافة الماسورة. الفراغ يعني طولاً زائداً أو إدخالاً ناقصاً.",
+   "explain_en": "The insulation must stand at the edge of the barrel. A gap means too much length or not enough insertion."
+  },
+  {
+   "q_ar": "لماذا لا تفتح كماشة الكبس في منتصف الضغطة؟",
+   "q_en": "Why does a crimping tool not open in the middle of the squeeze?",
+   "choices_ar": [
+    "لأن السقاطة تضمن اكتمال العمق في كل كبسة",
+    "لأنها تالفة",
+    "لتوفر جهد يدك",
+    "حتى لا يسقط السلك"
+   ],
+   "choices_en": [
+    "Because the ratchet makes sure that every crimp reaches its full depth",
+    "Because it is broken",
+    "To save the effort of your hand",
+    "So that the wire does not fall out"
+   ],
+   "answer": 0,
+   "explain_ar": "لو فتحت مبكراً لبقيت الكبسة ضحلة دون أن تعرف. المشوار الكامل هو الضمان.",
+   "explain_en": "If it opened early the crimp would stay shallow without your knowing. The full stroke is the guarantee."
+  },
+  {
+   "q_ar": "ماذا تفعل الكبسة الأعمق من اللازم؟",
+   "q_en": "What does a crimp that is too deep do?",
+   "choices_ar": [
+    "تجعل الوصلة أقوى من السلك",
+    "تقلل المقاومة إلى الصفر",
+    "تقطع بعض الشعيرات أو تضعفها",
+    "تغيّر لون الغلاف فقط"
+   ],
+   "choices_en": [
+    "It makes the joint stronger than the wire",
+    "It brings the resistance down to zero",
+    "It cuts some strands or weakens them",
+    "It only changes the color of the sleeve"
+   ],
+   "answer": 2,
+   "explain_ar": "الشعيرات المقطوعة لا تحمل تياراً ولا شداً، فيضعف السلك عند الطرف بالذات.",
+   "explain_en": "Cut strands carry neither current nor pull, so the wire is weakened exactly at the terminal."
+  },
+  {
+   "q_ar": "من أين تأتي قوة الشد التي تختبر بها عينة الكبس؟",
+   "q_en": "Where does the force for the pull test of a crimp sample come from?",
+   "choices_ar": [
+    "من تقديرك وخبرتك",
+    "من وثيقة صانع الطرف أو الكماشة",
+    "من وزن الجهاز",
+    "من تيار الدائرة"
+   ],
+   "choices_en": [
+    "From your own judgment and experience",
+    "From the document of the terminal's or the tool's maker",
+    "From the weight of the equipment",
+    "From the current of the circuit"
+   ],
+   "answer": 1,
+   "explain_ar": "القوة تتبع مقاس السلك ونوع الطرف. لا تُخمَّن، وتُطبَّق على عينة لا على الطرف الذي ستركّبه.",
+   "explain_en": "The force depends on the wire size and the type of terminal. It is not guessed, and it is applied to a sample and not to the terminal that you will install."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-61 (stripping), p. 4-62 to 4-63 (preinsulated terminals, crimping tools, crimping steps, Figures 4-110 and 4-111)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-87 to 9-88 (stripping), p. 9-90 (strength and resistance of the joint, Figure 9-154), p. 9-91 (crimp depth, crimping tools)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-61 to 11-62 (stripping, nicked strands), p. 11-67 to 11-70 (terminal selection, crimp depth, ratchet, gauges)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-16 (engine compartment inspection: loose, broken or corroded terminals)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اختبار الشد يُجرى على عينة، بالقوة والطريقة التي تحددها وثيقة صانع الطرف أو الكماشة.",
+   "reason": "The FAA pages that were read (FAA-H-8083-31B p. 9-90, AC 43.13-1B p. 11-67) ask for a joint at least as strong as the wire, but describe no pull test. An avionics technician should confirm the procedure and its document."
+  },
+  {
+   "claim_ar": "لا تُكبس الماسورة مرة ثانية، بل يُقطع الطرف ويُستبدل.",
+   "reason": "Common shop practice that follows from the full-cycle ratchet and the set crimp depth (AC 43.13-1B p. 11-69); the pages do not state it in these words."
+  },
+  {
+   "claim_ar": "علامات الكبسة الجيدة التي تُرى بالعين: أثر الفك في وسط الماسورة، والغلاف غير منشق، واللسان غير منثنٍ.",
+   "reason": "FAA-H-8083-32B p. 4-62 to 4-63 says where the barrel and the insulation stand and asks for a check of the finished crimp, but does not list these marks. They are common shop practice; an avionics technician should confirm them against the tool maker's instructions."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

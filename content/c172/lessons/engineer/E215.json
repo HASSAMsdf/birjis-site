@@ -1,0 +1,327 @@
+{
+ "id": "E215",
+ "track": "engineer",
+ "section": 1,
+ "module": "E24",
+ "order": 183,
+ "title_ar": "العمرة الجزئية والعمرة الكاملة",
+ "title_en": "Top overhaul and major overhaul",
+ "ata": [
+  "72",
+  "05"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحدد أي أجزاء المحرك تشملها العَمرة الجزئية وأيها يبقى مغلقاً.",
+  "أن يرتّب خطوات العَمرة الكاملة من فحص الاستلام إلى الاختبار.",
+  "أن يشرح لماذا تُعد المدة بين العَمرات نصيحة من الصانع، ومتى تصبح إلزاماً.",
+  "أن يكتب في السجل ما عُمل فعلاً، ويعرف أي عداد ساعات يبدأ من جديد."
+ ],
+ "objectives_en": [
+  "Say which parts of the engine a top overhaul covers and which stay closed.",
+  "Put the steps of a major overhaul in order, from the receiving inspection to the test.",
+  "Explain why the time between overhauls is the maker's advice, and when it becomes an obligation.",
+  "Write in the record what was really done, and know which count of hours starts again."
+ ],
+ "summary_ar": "الفرق بين عَمرة الأسطوانات وعَمرة المحرك كله: ماذا يُفتح في كل منهما، وماذا يبقى مغلقاً بلا فحص، وما الذي يحق لك أن تكتبه في السجل بعد كل عمل.",
+ "summary_en": "The difference between overhauling the cylinders and overhauling the whole engine: what each one opens, what stays closed and uninspected, and what you may write in the record afterwards.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "عرضان لمحرك واحد",
+   "heading_en": "Two offers for one engine",
+   "text": "أظهرت أسطوانتان في محرك 172S انضغاطاً منخفضاً، والمحرك في منتصف عمره. عرضت ورشة على المالك عَمرة جزئية، ونصحته ورشة أخرى بعَمرة كاملة. الكلمة متشابهة، لكن العملين يختلفان في ما يُفتح، وما يُفحص، وما يُكتب في السجل بعد ذلك.\n\nعرفت في الدرس E017 معنى العَمرة (Overhaul)، وما يفرّقها عن إعادة البناء. هنا نفتح المحرك نفسه لنرى أين يقف كل عمل.",
+   "text_en": "Two cylinders of a 172S engine show low compression, and the engine is halfway through its life. One shop offers the owner a top overhaul; another advises a major overhaul. The word is much the same, but the two jobs differ in what is opened, what is inspected, and what is written in the record afterwards.\n\nLesson E017 explained what an overhaul is and how it differs from rebuilding. Here we open the engine itself to see where each job stops."
+  },
+  {
+   "type": "text",
+   "heading": "الحد الفاصل: علبة المرفق",
+   "heading_en": "The dividing line: the crankcase",
+   "text": "العَمرة الجزئية (Top overhaul) تشمل الأسطوانات وما فيها، وتبقى علبة المرفق (Crankcase) مغلقة. يُرفع أولاً ما يمنع الوصول إلى الأسطوانات: أنابيب العادم والسحب وأسلاك الإشعال. ثم تُنزع الأسطوانات، فتُجدَّد المكابس وحلقاتها أو تُستبدل، ويُعالج جدار الأسطوانة، وتُجدَّد آلية الصمامات، وأدلة الصمامات إن احتاجت.\n\nأما عمود المرفق وعمود الكامات والمحامل الرئيسية فتبقى في أماكنها ولا يقيسها أحد. لذلك يرى كتاب محركات الطائرات أن الاسم مضلل قليلاً: العمل إصلاح في حقيقته، وسببه الغالب أن الصمامات أو الحلقات تآكلت قبل أوانها. ويرى كثيرون أن محركاً يحتاج إلى هذا القدر من الفك أولى به أن يُفتح كله.",
+   "text_en": "A top overhaul covers the cylinders and what is in them, and the crankcase stays closed. First comes off what stands in the way of the cylinders: the exhaust and intake pipes and the ignition leads. Then the cylinders are removed. The pistons and their rings are reconditioned or replaced, the cylinder wall is reconditioned, and so is the valve mechanism, with the valve guides if they need it.\n\nThe crankshaft, the camshaft and the main bearings stay in place, and nobody measures them. That is why the powerplant handbook finds the name a little misleading: the job is really a repair, and its usual reason is that valves or rings have worn before their time. Many hold that an engine that needs this much dismantling would be better opened completely."
+  },
+  {
+   "type": "text",
+   "heading": "العَمرة الكاملة: لا شيء يبقى مغلقاً",
+   "heading_en": "Major overhaul: nothing stays closed",
+   "text": "العَمرة الكاملة (Major overhaul) تفتح علبة المرفق نفسها. يُفك المحرك كله، وتُفحص كل قطعة، ثم تُصلح أو تُستبدل كل قطعة خرجت عن مواصفات الصانع. وتُنزع الملحقات، كالمغناطيسين والمضخات، وتُعمَّر وتُختبر وفق تعليمات صانعها. والسبب بسيط: لا سبيل إلى كشف كل قطعة غير صالحة والمحرك مغلق.\n\nمحرك 172S يسحب هواءه بلا شاحن، ومروحته مركّبة على عمود المرفق مباشرة. لهذا لا يُعد تعميره الكامل في العادة إصلاحاً كبيراً (Major repair) في النظام الأمريكي، ويجوز لفني محركات مجاز أن يجريه أو يشرف عليه.",
+   "text_en": "A major overhaul opens the crankcase itself. The whole engine is taken apart, every part is inspected, and every part that no longer meets the maker's specification is repaired or replaced. The accessories, such as the magnetos and the pumps, come off and are overhauled and tested to their own makers' instructions. The reason is simple: there is no way to find every unairworthy part while the engine is closed.\n\nThe engine of the 172S draws its air without a supercharger, and its propeller is mounted directly on the crankshaft. So its major overhaul is not normally a major repair in the American system, and a certificated powerplant mechanic may perform or supervise it."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "two_overhauls",
+   "caption": "المحرك نفسه يُفتح مرتين: عَمرة جزئية ثم عَمرة كاملة",
+   "caption_en": "The same engine opened twice: a top overhaul, then a major overhaul",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "محرك بأربع أسطوانات مركّبة على علبة المرفق. لم يمر بعَمرة كاملة بعد، فالعدادان متساويان.",
+     "text_en": "An engine with four cylinders mounted on its crankcase. It has not had a major overhaul yet, so the two counts are equal."
+    },
+    {
+     "at": 0.14,
+     "show": 0.4,
+     "text": "العَمرة الجزئية: تُرفع الأنابيب، ثم تُنزع الأسطوانات والمكابس وتُجدَّد. علبة المرفق تبقى مغلقة.",
+     "text_en": "Top overhaul: the pipes come off, then the cylinders and pistons are removed and renewed. The crankcase stays closed."
+    },
+    {
+     "at": 0.43,
+     "show": 0.575,
+     "text": "يعود المحرك إلى العمل بأسطوانات مجددة، والعدادان معاً يستمران في الزيادة.",
+     "text_en": "The engine goes back to work with renewed cylinders, and both counts go on rising."
+    },
+    {
+     "at": 0.585,
+     "show": 0.835,
+     "text": "العَمرة الكاملة: تُنزع الملحقات، وتنفتح علبة المرفق نفسها، فيخرج عمود المرفق وعمود الكامات ويُفحص كل شيء.",
+     "text_en": "Major overhaul: the accessories come off and the crankcase itself opens, so the crankshaft and the camshaft come out and everything is inspected."
+    },
+    {
+     "at": 0.85,
+     "show": 1,
+     "text": "بعد التجميع والاختبار تبدأ الساعات منذ العَمرة من جديد، أما الساعات الكلية فتكمل ولا ترجع.",
+     "text_en": "After reassembly and testing the time since overhaul starts again, while the total time goes on and never turns back."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "العَمرة الكاملة في عشر خطوات",
+   "title_en": "A major overhaul in ten steps",
+   "items": [
+    "فحص الاستلام (Receiving inspection): حال المحرك وملحقاته، وسجله، وتوجيهات الصلاحية ونشرات الخدمة التي تخصه.",
+    "الفك: تُرتَّب القطع بنظام على الطاولة، ويُصفّى الزيت عبر قماش نظيف بحثاً عن المعدن.",
+    "الفحص بالنظر، قبل أن يمحو التنظيف الأثر.",
+    "التنظيف.",
+    "الفحص الإنشائي: البحث عن شقوق وتلف في جسم القطعة.",
+    "الفحص غير الإتلافي (NDT) الذي عرفته في الدرس E034.",
+    "القياس، وهو موضوع الدرس E216.",
+    "الإصلاح والاستبدال.",
+    "إعادة التجميع وفق دليل العَمرة.",
+    "الاختبار والتشغيل الأولي (Break-in)، وقد مرّ في الدرس E072."
+   ],
+   "items_en": [
+    "Receiving inspection: the state of the engine and its accessories, its records, and the airworthiness directives and service bulletins that concern it.",
+    "Disassembly: the parts are laid out in order on the bench, and the oil is strained through a clean cloth to look for metal.",
+    "Visual inspection, before cleaning wipes out the traces.",
+    "Cleaning.",
+    "Structural inspection: a search for cracks and damage in the body of the part.",
+    "Nondestructive testing (NDT), which you met in lesson E034.",
+    "Dimensional inspection, the subject of lesson E216.",
+    "Repair and replacement.",
+    "Reassembly by the overhaul manual.",
+    "Testing and break-in, covered in lesson E072."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى؟ نصيحة لها أساس",
+   "heading_en": "When? Advice with a basis",
+   "text": "المدة بين العَمرات (TBO) رقم من الساعات يضعه الصانع من خبرة الخدمة، ومعناه أن المحرك إن شُغّل وصين كما يوصي فلن يبلى ما فيه إلى حد الخطر قبلها. هي نصيحة لأغلب مالكي الطائرات الخاصة، وتصبح إلزاماً لبعض المشغّلين التجاريين لأنها مكتوبة في دليل عملياتهم. وفي الحالتين لا يكفي العداد: محرك أُهمل قد يحتاج إلى العَمرة قبل المدة بكثير. الرقم الخاص بهذا المحرك في التعليمات الحالية لصانعه، فاطلبه منها.",
+   "text_en": "The time between overhauls (TBO) is a number of hours that the maker sets from service experience. It means that an engine run and maintained as he recommends will not wear to a dangerous state before then. For most owners of private airplanes it is advice; for some commercial operators it is an obligation, because it is written into their operations manual. In both cases the hour count is not enough: a neglected engine may need its overhaul long before. The number for this engine is in its maker's current instructions, so look for it there."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تكتب «عُمّر المحرك» بعد عَمرة جزئية",
+   "title_en": "Do not write \"engine overhauled\" after a top overhaul",
+   "text": "في النظام الأمريكي لا يوصف شيء في السجل بأنه مُعمَّر إلا إذا فُكّ ونُظّف وفُحص وأُصلح منه ما يلزم وجُمع واختُبر وفق معايير مقبولة. بعد العَمرة الجزئية ينطبق ذلك على الأسطوانات وحدها، فاكتب أي أسطوانات، وماذا جُدّد فيها، وماذا استُبدل. ومن يقرأ «عُمّر المحرك» بعد سنين سيظن أن عمود المرفق قد قيس.",
+   "text_en": "In the American system nothing may be described in the record as overhauled unless it was disassembled, cleaned, inspected, repaired as necessary, reassembled and tested to accepted standards. After a top overhaul that is true of the cylinders alone, so write which cylinders, what was reconditioned in them and what was replaced. Whoever reads \"engine overhauled\" years later will believe that the crankshaft was measured."
+  },
+  {
+   "type": "text",
+   "heading": "العدادان في السجل",
+   "heading_en": "The two counts in the record",
+   "text": "احفظ عددين منفصلين. الأول ساعات المحرك الكلية (Total time in service)، وهي لا تعود إلى الوراء بأي عَمرة. والثاني الساعات منذ العَمرة (Time since overhaul)، وهي تبدأ من جديد بعد العَمرة الكاملة، وتستمر بعد العَمرة الجزئية كأن شيئاً لم يكن.\n\nوهناك حالة واحدة يُفتح فيها للمحرك سجل جديد بلا تاريخ سابق، ويقال إنه «ساعاته صفر» (Zero time): حين يعيد بناءه الصانع نفسه أو جهة يعتمدها، وبحدود القطع الجديدة. أما العَمرة فيُقبل فيها ما بقي ضمن حدود الخدمة. لذلك اسأل دائماً: بأي حدود عُمّر هذا المحرك؟",
+   "text_en": "Keep two separate counts. The first is the engine's total time in service, and no overhaul turns it back. The second is the time since overhaul: it starts again after a major overhaul, and after a top overhaul it runs on as if nothing had happened.\n\nThere is one case in which an engine gets a new record without any earlier history and is called \"zero time\": when its own maker, or an agency the maker approves, rebuilds it to the limits of new parts. In an overhaul, parts that are still within the service limits are accepted. So always ask: to which limits was this engine overhauled?"
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ما تصل إليه العَمرة الجزئية، وما تكشفه العَمرة الكاملة وحدها",
+   "label_en": "Show on the airplane: what a top overhaul reaches, and what only a major overhaul uncovers",
+   "parts": [
+    "cylinder_assembly",
+    "piston_rings",
+    "valves",
+    "crankcase",
+    "crankshaft",
+    "camshaft",
+    "accessory_housing"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: اختيار العَمرة الجزئية لأنها أرخص، مع وجود معدن في المرشح. الأسطوانات الجديدة لا تعالج محملاً يتلف في الداخل.\n\nالثاني: تصفير عداد الساعات منذ العَمرة بعد تجديد الأسطوانات.\n\nالثالث: الحكم بالعداد وحده: تشغيل محرك متعب لأنه لم يبلغ المدة بعد، أو تجاوز المدة دون سؤال عن حال المحرك وعن تعليمات صانعه.\n\nالرابع: إهمال أوراق الفحص. قياسات العَمرة تُحفظ مع سجل المحرك، وهي نقطة البداية لمن يفتحه بعدك.",
+   "text_en": "First: choosing the top overhaul because it is cheaper while there is metal in the filter. New cylinders do not cure a bearing that is failing inside.\n\nSecond: setting the time since overhaul back to zero after renewing the cylinders.\n\nThird: judging by the count alone: running a tired engine because it has not reached the TBO yet, or going past the TBO without asking about the engine's state and its maker's instructions.\n\nFourth: neglecting the inspection papers. The measurements of an overhaul are kept with the engine records; they are the starting point for whoever opens it after you."
+  },
+  {
+   "type": "check",
+   "q_ar": "مالك يقول: «جددت الأسطوانات الأربع، فمحركي مُعمَّر حديثاً». بماذا تجيبه؟",
+   "q_en": "An owner says: \"I renewed all four cylinders, so my engine is freshly overhauled.\" What do you answer?",
+   "a_ar": "الأسطوانات وحدها هي التي جُدّدت. علبة المرفق لم تُفتح، فعمود المرفق وعمود الكامات والمحامل ما زالت بساعاتها القديمة، والساعات منذ العَمرة تستمر في العد.",
+   "a_en": "Only the cylinders were renewed. The crankcase was not opened, so the crankshaft, the camshaft and the bearings still carry their old hours, and the time since overhaul goes on counting."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العَمرة الجزئية تجدد الأسطوانات وما فيها والعلبة مغلقة، والعَمرة الكاملة تفتح كل شيء وتفحصه وتقيسه وتختبره. المدة بين العَمرات نصيحة من الصانع إلا لمن أُلزم بها، وحال المحرك يُقرأ معها. والسجل يقول ما عُمل فعلاً: ساعات كلية لا تعود، وساعات منذ العَمرة لا تبدأ من جديد إلا بعد عَمرة كاملة.",
+   "text_en": "A top overhaul renews the cylinders and what is in them with the case closed; a major overhaul opens, inspects, measures and tests everything. The time between overhauls is the maker's advice, except for those who are bound by it, and the state of the engine is read along with it. The record says what was really done: total hours that never go back, and hours since overhaul that start again only after a major overhaul."
+  }
+ ],
+ "key_terms": [
+  "top_overhaul",
+  "major_overhaul",
+  "overhaul_tbo",
+  "crankcase",
+  "crankshaft",
+  "cylinder",
+  "main_bearing",
+  "valve_guide",
+  "time_since_overhaul",
+  "rebuilt_engine",
+  "maintenance_record",
+  "engine_break_in"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cylinder_assembly",
+  "piston_rings",
+  "valves",
+  "crankcase",
+  "crankshaft",
+  "camshaft",
+  "accessory_housing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي قطعة يستطيع المهندس أن يقيسها في عَمرة كاملة ولا يقيسها في عَمرة جزئية؟",
+   "q_en": "Which part can the engineer measure in a major overhaul but not in a top overhaul?",
+   "choices_ar": [
+    "جدار الأسطوانة",
+    "حلقات المكبس",
+    "عمود المرفق",
+    "دليل الصمام"
+   ],
+   "choices_en": [
+    "The cylinder wall",
+    "The piston rings",
+    "The crankshaft",
+    "The valve guide"
+   ],
+   "answer": 2,
+   "explain_ar": "عمود المرفق داخل علبة المرفق، والعلبة لا تُفتح في العَمرة الجزئية. القطع الثلاث الأخرى تصل إليها حين تُنزع الأسطوانة.",
+   "explain_en": "The crankshaft is inside the crankcase, which is not opened in a top overhaul. The other three are within reach once the cylinder is off."
+  },
+  {
+   "q_ar": "بلغ محرك طائرة خاصة المدة بين العَمرات، وحاله جيدة بكل الأدلة. ما الصحيح؟",
+   "q_en": "The engine of a private airplane has reached its TBO, and all the evidence says it is in good condition. What is right?",
+   "choices_ar": [
+    "المدة نصيحة من الصانع، والقرار يُبنى على حال المحرك وتعليمات صانعه",
+    "يتوقف المحرك عن الصلاحية في الساعة التالية حتماً",
+    "تكفي عَمرة جزئية ليبدأ العد من جديد",
+    "المدة لا معنى لها، فلا حاجة إلى متابعتها"
+   ],
+   "choices_en": [
+    "The TBO is the maker's advice, and the decision rests on the state of the engine and its maker's instructions",
+    "The engine is bound to become unairworthy in the next hour",
+    "A top overhaul is enough to start the count again",
+    "The TBO means nothing, so there is no need to follow it"
+   ],
+   "answer": 0,
+   "explain_ar": "المدة موضوعة من خبرة الخدمة فلها معنى، لكنها ليست إلزاماً إلا لمن كُتبت في دليل عملياته أو فُرضت عليه.",
+   "explain_en": "The TBO is set from service experience, so it has a meaning; but it binds only those who have it in their operations manual or are otherwise required to follow it."
+  },
+  {
+   "q_ar": "أي جملة يصح كتابتها بعد عَمرة جزئية للأسطوانة الثالثة؟",
+   "q_en": "Which sentence may be written after a top overhaul of the third cylinder?",
+   "choices_ar": [
+    "عُمّر المحرك، والساعات منذ العَمرة صفر",
+    "أُعيد بناء المحرك",
+    "فُحص عمود المرفق ووُجد سليماً",
+    "نُزعت الأسطوانة الثالثة، وجُدّدت حلقاتها وصماماتها، ورُكّبت واختُبرت"
+   ],
+   "choices_en": [
+    "Engine overhauled, time since overhaul zero",
+    "Engine rebuilt",
+    "Crankshaft inspected and found good",
+    "Third cylinder removed, its rings and valves renewed, refitted and tested"
+   ],
+   "answer": 3,
+   "explain_ar": "السجل يصف ما عُمل فعلاً. لا يوصف المحرك بأنه معمَّر إلا إذا فُكّ كله وفُحص وجُمع واختُبر.",
+   "explain_en": "The record describes what was really done. The engine may be called overhauled only if all of it was taken apart, inspected, reassembled and tested."
+  },
+  {
+   "q_ar": "ما الذي يحدث لساعات المحرك الكلية بعد العَمرة الكاملة؟",
+   "q_en": "What happens to the engine's total time in service after a major overhaul?",
+   "choices_ar": [
+    "تعود إلى الصفر",
+    "تستمر من حيث وصلت",
+    "تُخصم منها ساعات القطع المستبدلة",
+    "تتوقف حتى ينتهي التشغيل الأولي"
+   ],
+   "choices_en": [
+    "It goes back to zero",
+    "It goes on from where it was",
+    "The hours of the replaced parts are taken off",
+    "It stops until the break-in is over"
+   ],
+   "answer": 1,
+   "explain_ar": "الساعات الكلية تاريخ لا يُمحى. الذي يبدأ من جديد هو الساعات منذ العَمرة. والسجل الجديد بلا تاريخ لا يكون إلا لمحرك أعاد الصانع بناءه أو جهة يعتمدها.",
+   "explain_en": "Total time is history that is not wiped out. What starts again is the time since overhaul. A new record without history is only for an engine rebuilt by its maker or an agency the maker approves."
+  },
+  {
+   "q_ar": "لماذا يأتي الفحص بالنظر قبل التنظيف في العَمرة؟",
+   "q_en": "Why does the visual inspection come before cleaning in an overhaul?",
+   "choices_ar": [
+    "لأن التنظيف أصعب خطوة",
+    "لأن القطع النظيفة لا تُفحص",
+    "لأن الأوساخ وآثار الزيت والحرارة دليل يضيع بالغسل",
+    "لأن العيوب لا تُرى إلا بالمغناطيس"
+   ],
+   "choices_en": [
+    "Because cleaning is the hardest step",
+    "Because clean parts are not inspected",
+    "Because the dirt and the traces of oil and heat are evidence that washing removes",
+    "Because defects can be seen only with a magnet"
+   ],
+   "answer": 2,
+   "explain_ar": "أثر تسرب أو لون حرارة أو برادة في زاوية يخبرك بما جرى قبل أن تُغسل القطعة. بعد التنظيف يأتي البحث الدقيق عن الشقوق ثم القياس.",
+   "explain_en": "The trace of a leak, a heat color or filings in a corner tell you what happened before the part is washed. After cleaning comes the close search for cracks, and then the measuring."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-1 (reciprocating engine overhaul, top overhaul, major overhaul and major repairs), p. 10-2 (receiving inspection, disassembly, inspection process), p. 10-3 (visual inspection before cleaning)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-1 (engine or component lifespan exceeded)"
+  },
+  {
+   "id": "PP",
+   "loc": "Glossary, pp. G-17 (major overhaul), G-23 (rebuilt engine), G-25 (serviceable limits), G-27 (TBO), G-28 (top overhaul)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-14 (section 43.2, records of overhaul and rebuilding), pp. 2-22 to 2-23 (sections 91.417 and 91.421, maintenance records and rebuilt engines)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-4 (engine type: normally aspirated, direct drive)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

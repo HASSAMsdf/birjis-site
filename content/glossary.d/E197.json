@@ -1,0 +1,4 @@
+[
+ {"id": "idle_valve_term", "en": "Idle valve", "ar": "صمام الخمول", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "idle_speed_stop", "en": "Idle speed stop (screw)", "ar": "برغي سرعة الخمول", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

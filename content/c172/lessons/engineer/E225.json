@@ -1,0 +1,331 @@
+{
+ "id": "E225",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 250,
+ "title_ar": "داخل المولّد المتناوب: الدوّار والثابت والدايودات",
+ "title_en": "Inside the alternator: rotor, stator and diodes",
+ "ata": [
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تفرّق داخل المولد بين ما يدور وما يقف، وتعلل ذلك.",
+  "أن تشرح كيف يصنع ملف واحد أقطاباً كثيرة حول الدوّار.",
+  "أن تتابع التيار في لحظة واحدة من ملف إلى ملف عبر دايودين.",
+  "أن تقول ما عمل تيار المجال، وما يحدث إذا انقطع."
+ ],
+ "objectives_en": [
+  "Tell what turns and what stands still inside the alternator, and give the reason.",
+  "Explain how one winding makes many poles around the rotor.",
+  "Follow the current at one moment from winding to winding through two diodes.",
+  "Say what the field current does, and what happens when it is cut."
+ ],
+ "summary_ar": "داخل المولد مغناطيس كهربائي يدور وثلاثة ملفات واقفة. تيار صغير يصنع المغناطيس، والملفات تعطي تياراً متناوباً، وستة دايودات تخرجه مستمراً.",
+ "summary_en": "Inside the alternator an electromagnet turns and three windings stand still. A small current makes the magnet, the windings give alternating current, and six diodes bring it out as direct current.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "البكرة تدور ولا كهرباء",
+   "heading_en": "The pulley turns and there is no electricity",
+   "text": "السير سليم، والبكرة تدور، ومع ذلك تهبط بطارية السيسنا. كيف يدور المولد ولا يعطي شيئاً؟ لأن المغناطيس الذي في داخله لا يعمل من نفسه. إنه مغناطيس كهربائي يحتاج إلى تيار صغير، فإن انقطع هذا التيار دار الحديد بلا فائدة.\n\nالدرس E091 يضع المولد المتناوب (Alternator) في النظام الكهربائي، والدرس E137 يشرح موجته. هنا نفتح جسمه ونتابع التيار قطعة قطعة، من التيار الصغير الداخل إلى التيار الكبير الخارج.",
+   "text_en": "The belt is sound and the pulley turns, and still the Cessna's battery runs down. How can the alternator turn and give nothing? Because the magnet inside it does not work by itself. It is an electromagnet that needs a small current, and if this current is cut, the iron turns to no purpose.\n\nLesson E091 puts the alternator in the electrical system, and lesson E137 explains its wave. Here we open its body and follow the current part by part, from the small current that goes in to the large current that comes out."
+  },
+  {
+   "type": "text",
+   "heading": "ما يدور وما يقف",
+   "heading_en": "What turns and what stands still",
+   "text": "قسم أجزاء المولد إلى مجموعتين. المجموعة الأولى تدور: البكرة في المقدمة، والدوّار (Rotor) على العمود نفسه. والثانية واقفة في الجسم: الثابت (Stator) حول الدوّار، ثم في الخلف الفحمتان (Brushes) والدايودات. والدايود (Diode) هو الثنائي الذي عرفته في الدرس E136.\n\nلماذا يدور المغناطيس ويقف السلك الذي يولّد؟ لأن تيار الخرج كبير. لو كان يخرج من سلك يدور لمرّ كله عبر تماس منزلق يسخن ويهترئ. أما هنا فيخرج من ملفات واقفة بأسلاك مثبتة، ولا يعبر التماس المنزلق إلا التيار الصغير الذي يصنع المغناطيس.",
+   "text_en": "Sort the parts of the alternator into two groups. The first group turns: the pulley at the front, and the rotor on the same shaft. The second stands still in the body: the stator around the rotor, and then at the back the two brushes and the diodes. The diode is the one-way part that you know from lesson E136.\n\nWhy does the magnet turn while the wire that generates stands still? Because the output current is large. If it came out of a turning wire, all of it would pass through a sliding contact that heats up and wears. Here it comes out of standing windings through fixed wires, and only the small current that makes the magnet crosses the sliding contact."
+  },
+  {
+   "type": "text",
+   "heading": "ملف واحد وأقطاب كثيرة",
+   "heading_en": "One winding and many poles",
+   "text": "في قلب الدوّار ملف واحد يلتف حول العمود، هو ملف المجال (Field winding). على كل جانب منه قطعة حديد لها أصابع تنثني فوقه، وأصابع إحداهما تدخل بين أصابع الأخرى. حين يمر التيار في الملف يصير أحد الجانبين شمالياً والآخر جنوبياً. وهكذا ترى حول المحيط شمالاً ثم جنوباً ثم شمالاً، من ملف واحد فقط.\n\nيصل التيار إلى هذا الملف الدوّار عبر حلقتي الانزلاق (Slip rings): حلقتان ملساوان على العمود، تضغط على كل واحدة منهما فحمة صغيرة بنابض. الحلقة كاملة غير مقطعة، بعكس مبدّل البادئ في الدرس E207. فالمبدّل يقلب التيار، والحلقة تنقله كما هو.",
+   "text_en": "In the heart of the rotor one winding goes around the shaft: the field winding. On each side of it there is a piece of iron with fingers that bend over it, and the fingers of one piece go in between the fingers of the other. When current flows in the winding, one side becomes north and the other south. So around the edge you see north, then south, then north, from one winding only.\n\nThe current reaches this turning winding through the slip rings: two smooth rings on the shaft, and on each one a spring presses a small brush. The ring is whole and not cut, unlike the commutator of the starter in lesson E207. The commutator reverses the current, and the ring passes it on as it is."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة ملفات واقفة",
+   "heading_en": "Three standing windings",
+   "text": "الثابت حلقة من حديد في داخلها مجارٍ، وفي المجاري ثلاثة ملفات من النحاس. يمر أمام السلك إصبع شمالي فيندفع التيار في اتجاه، ثم يمر إصبع جنوبي فينعكس. وكلما زادت الأصابع أو زادت السرعة أسرع هذا الانعكاس.\n\nوالملفات الثلاثة مزاحة بعضها عن بعض، فلا تبلغ ذروتها في لحظة واحدة. هذا هو التيار ثلاثي الطور (Three-phase). في كل لحظة يكون أحد الملفات هو الأعلى جهداً، وآخر هو الأدنى.",
+   "text_en": "The stator is a ring of iron with slots on the inside, and in the slots there are three copper windings. A north finger passes the wire and pushes the current one way, then a south finger passes and the current reverses. The more fingers there are, or the higher the speed, the faster it reverses.\n\nThe three windings are shifted from each other, so they do not reach their peak at one moment. This is three-phase current. At every moment one of the windings has the highest voltage, and another has the lowest."
+  },
+  {
+   "type": "text",
+   "heading": "ستة دايودات تختار الطريق",
+   "heading_en": "Six diodes choose the way",
+   "text": "لكل ملف دايودان: واحد نحو الطرف الموجب، وواحد من الطرف السالب. يخرج التيار من الملف الأعلى جهداً عبر دايوده الموجب، يمر في أحمال الطائرة، ثم يعود عبر الدايود السالب للملف الأدنى. اثنان من الستة يعملان، والأربعة الباقية تمنع. ومع الدوران ينتقل الدور من زوج إلى زوج. والستة معاً اسمها المقوّم (Rectifier).\n\nفلا يتقطع الخرج، بل يبقى تياراً مستمراً (DC) فيه تموج خفيف. ويُثبَّت الدايود على معدن الجسم أو على صفيحة، لأنه يسخن ويحتاج إلى ما يأخذ حرارته. ولهذا يحتاج المولد إلى هواء تبريد نظيف.\n\nفي 172S يخرج من هذا المولد حتى {{fact:elec.alternator}} لنظام جهده {{fact:elec.system}}. أما شكل الأصابع وعدد المجاري في المجسّم فمن الشكل العام لمولدات الطائرات الخفيفة. وما في طائرتك يحدده كتالوج قطعها.",
+   "text_en": "Each winding has two diodes: one towards the positive side, and one from the negative side. The current leaves the winding with the highest voltage through its positive diode, flows through the aircraft's loads, then returns through the negative diode of the lowest winding. Two of the six are working, and the other four are blocking. As the rotor turns, the duty passes from pair to pair. The six together are called the rectifier.\n\nSo the output does not break. It stays a direct current (DC) with a light ripple. A diode is mounted on the metal of the body or on a plate, because it gets hot and needs something to take its heat away. That is why the alternator needs clean cooling air.\n\nIn the 172S this alternator gives up to {{fact:elec.alternator}} to a system of {{fact:elec.system}}. The shape of the fingers and the number of slots in our model follow the general form of light aircraft alternators. What your aircraft has is set by its parts catalog."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "claws_to_dc",
+   "caption": "من قطع المولد الحقيقية إلى طريق التيار فيه. عدد الأصابع والمجاري للتوضيح، والدوران مبطّأ.",
+   "caption_en": "From the real parts of the alternator to the way of the current in it. The numbers of fingers and slots are only illustrative, and the turning is slowed down.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "قطع المولد على عمود واحد. البكرة والدوّار يدوران، والثابت والدايودات والفحمتان واقفة في الجسم.",
+     "text_en": "The parts of the alternator on one shaft. The pulley and the rotor turn; the stator, the diodes and the brushes stand still in the body."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "تيار صغير يدخل من فحمة ويدور في الملف ويخرج من الأخرى. فصارت الأصابع شمالاً وجنوباً بالتعاقب.",
+     "text_en": "A small current goes in through one brush, round the winding, and out through the other. So the fingers became north and south in turn."
+    },
+    {
+     "at": 0.4,
+     "show": 0.53,
+     "text": "تمر الأصابع أمام ملف واقف: إصبع شمالي يدفع التيار في جهة، والجنوبي بعده يعكسه. هذا تيار متناوب.",
+     "text_en": "The fingers pass a standing winding: a north finger pushes the current one way, and the south one after it reverses it. This is alternating current."
+    },
+    {
+     "at": 0.59,
+     "show": 0.71,
+     "text": "ثلاثة ملفات وستة دايودات. في هذه اللحظة يخرج التيار من ملف عبر دايود، ويعود إلى ملف آخر عبر دايود ثانٍ.",
+     "text_en": "Three windings and six diodes. At this moment the current leaves one winding through a diode, and returns to another winding through a second diode."
+    },
+    {
+     "at": 0.74,
+     "show": 0.815,
+     "text": "دار الدوّار قليلاً فانتقل الدور إلى زوج آخر، والتيار في الأحمال بقي في اتجاه واحد.",
+     "text_en": "The rotor turned a little and the duty passed to another pair, while the current in the loads kept one direction."
+    },
+    {
+     "at": 0.84,
+     "show": 1,
+     "text": "انقطع تيار المجال. الدوّار ما زال يدور، لكن لا مغناطيس ولا خرج. البطارية تغذي الأحمال وحدها.",
+     "text_en": "The field current is cut. The rotor still turns, but there is no magnet and no output. The battery feeds the loads alone."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا نحتاج إلى تيار المجال؟",
+   "heading_en": "What is the field current for?",
+   "text": "تيار المجال (Field current) هو يد التحكم. دورات المحرك تتغير والأحمال تتغير، والجهد يجب أن يبقى ثابتاً. سرعة السير تتبع المحرك، أما قوة المغناطيس فمن السهل تغييرها. وحدة تحكم المولد (Alternator control unit) تزيد هذا التيار أو تنقصه، وتفاصيلها في الدرس E226.\n\nويأتي هذا التيار أولاً من البطارية. وتجد هذه الصلة في مفتاح السيسنا الرئيسي: لا يصير نصفه ALT على ON إلا ونصفه BAT على ON أيضاً. وإذا فتح قاطع ALT FIELD انقطع تيار المجال فتوقف الخرج، والسير ما زال يدور.",
+   "text_en": "The field current is the control hand. The engine's RPM changes and the loads change, and the voltage must stay steady. The speed of the belt follows the engine, but the strength of the magnet is easy to change. The alternator control unit raises or lowers this current, and its details are in lesson E226.\n\nThis current comes first from the battery. You find this link in the Cessna's master switch: its ALT half cannot be set to ON unless its BAT half is ON too. And if the ALT FIELD circuit breaker opens, the field current is cut and the output stops, while the belt is still turning."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ العطل من داخل المولد",
+   "title_en": "Read the fault from inside the alternator",
+   "items": [
+    "البكرة لا تدور: ابدأ بالسير، فبلا دوران لا توليد.",
+    "البكرة تدور ولا خرج أبداً: ابحث عن تيار المجال، من القاطع إلى الفحمتين والحلقتين والملف.",
+    "خرج يأتي ويذهب: فحمة قصيرة أو وصلة مرتخية تفقد التماس.",
+    "خرج أقل من المعتاد: قد يكون دايود أو ملف واحد خرج من العمل، فغاب جزء من الموجات."
+   ],
+   "items_en": [
+    "The pulley does not turn: start with the belt, because without turning nothing is generated.",
+    "The pulley turns and there is never any output: look for the field current, from the breaker to the brushes, the rings and the winding.",
+    "Output that comes and goes: a short brush or a loose connection loses contact.",
+    "Less output than usual: one diode or one winding may be out of work, so a part of the waves is missing."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "المولد خلف المروحة",
+   "title_en": "The alternator is behind the propeller",
+   "text": "بكرة المولد وسيره خلف المروحة مباشرة. لا تمد يدك إليهما إلا بعد احتياطات الدرس E171. وطريقة فتح المولد وحدود الفحمتين والاختبار بعد التجميع من دليل صانعه وحده.",
+   "text_en": "The alternator pulley and its belt are right behind the propeller. Do not put your hand to them before you take the precautions of lesson E171. How to open the alternator, the limits of the brushes and the test after assembly come only from its maker's manual."
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المولد: البكرة والدوّار والثابت والفحمتان والدايودات",
+   "label_en": "Open the alternator: pulley, rotor, stator, brushes and diodes",
+   "parts": [
+    "alternator_pulley",
+    "alternator_rotor",
+    "alternator_stator",
+    "alternator_brushes",
+    "alternator_diodes"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "cockpit",
+   "label": "المفتاح الرئيسي بنصفيه ALT وBAT، وشريط المحرك حيث الجهد والتيار",
+   "label_en": "The master switch with its ALT and BAT halves, and the engine strip with volts and amps",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "السير يدور والقاطع ALT FIELD مفتوح. هل في الثابت موجات؟",
+   "q_en": "The belt turns and the ALT FIELD breaker is open. Are there waves in the stator?",
+   "a_ar": "لا موجات نافعة. بلا تيار مجال لا يصير الدوّار مغناطيساً يُعتمد عليه، فلا يتغير المجال أمام الملفات. تبقى الأحمال على البطارية وحدها.",
+   "a_en": "No useful waves. Without field current the rotor does not become a real magnet, so the field in front of the windings does not change. The loads are left to the battery alone."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الفحمتان تحملان كل خرج المولد.» تحملان تيار المجال الصغير فقط. الخرج يأتي من الملفات الواقفة.\n\n«الدايودات تنظم الجهد.» هي تختار الاتجاه. الذي يضبط الجهد هو تيار المجال ووحدة تحكمه.\n\n«المولد يعطي تياراً مستمراً من ملفاته.» في الملفات تيار متناوب دائماً، ولا يصير مستمراً إلا بعد الدايودات.\n\n«المولد يدور، إذن يشحن.» الدوران شرط، والمغناطيس شرط ثانٍ. اقرأ الجهد وتيار البطارية، لا صوت السير.",
+   "text_en": "\"The brushes carry the whole output of the alternator.\" They carry only the small field current. The output comes from the standing windings.\n\n\"The diodes regulate the voltage.\" They choose the direction. What sets the voltage is the field current and its control unit.\n\n\"The alternator gives direct current from its windings.\" In the windings the current is always alternating, and it becomes direct only after the diodes.\n\n\"The alternator turns, so it is charging.\" Turning is one condition, and the magnet is a second one. Read the voltage and the battery current, not the sound of the belt."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "تيار صغير يدخل من فحمتين إلى ملف واحد، فتصير أصابع الدوّار أقطاباً متعاقبة. تمر الأقطاب أمام ثلاثة ملفات واقفة فيتولد تيار متناوب. وستة دايودات تأخذه كل لحظة من الملف الأعلى وتعيده إلى الأدنى، فيخرج مستمراً. اقطع التيار الصغير يتوقف الكبير.",
+   "text_en": "A small current goes in through two brushes to one winding, and the fingers of the rotor become alternating poles. The poles pass three standing windings and generate alternating current. Six diodes take it at every moment from the highest winding and return it to the lowest, so it comes out direct. Cut the small current and the large one stops."
+  }
+ ],
+ "key_terms": [
+  "alternator",
+  "alternator_rotor",
+  "alternator_stator",
+  "field_winding",
+  "field_current",
+  "slip_rings",
+  "motor_brush",
+  "three_phase",
+  "diode",
+  "rectifier",
+  "alternator_control_unit"
+ ],
+ "facts_used": [
+  "elec.alternator",
+  "elec.system"
+ ],
+ "parts": [
+  "alternator_belt",
+  "alternator_pulley",
+  "alternator_rotor",
+  "alternator_stator",
+  "alternator_brushes",
+  "alternator_diodes"
+ ],
+ "cockpit": [
+  "master_switch",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي تيار يمر عبر فحمتي المولد؟",
+   "q_en": "Which current passes through the brushes of the alternator?",
+   "choices_ar": [
+    "خرج المولد كله",
+    "ثلث الخرج فقط",
+    "تيار المجال الصغير",
+    "تيار البادئ"
+   ],
+   "choices_en": [
+    "The whole output of the alternator",
+    "Only a third of the output",
+    "The small field current",
+    "The starter current"
+   ],
+   "answer": 2,
+   "explain_ar": "الفحمتان توصلان تيار المجال إلى الملف الدوّار. أما الخرج فيأتي من ملفات واقفة.",
+   "explain_en": "The brushes bring the field current to the turning winding. The output comes from standing windings."
+  },
+  {
+   "q_ar": "كيف تظهر أقطاب كثيرة حول الدوّار من ملف واحد؟",
+   "q_en": "How do many poles appear around the rotor from one winding?",
+   "choices_ar": [
+    "أصابع حديد من الجانبين تتداخل، فيتعاقب الشمال والجنوب",
+    "لكل إصبع بطارية صغيرة",
+    "الفحمتان تقلبان التيار في كل لفة",
+    "الدايودات تقسم المجال"
+   ],
+   "choices_en": [
+    "Iron fingers from both sides interlace, so north and south alternate",
+    "Each finger has a small battery",
+    "The brushes reverse the current in every turn",
+    "The diodes divide the field"
+   ],
+   "answer": 0,
+   "explain_ar": "أحد جانبي الملف شمالي والآخر جنوبي، وأصابعهما متداخلة حول المحيط.",
+   "explain_en": "One side of the winding is north and the other is south, and their fingers interlace around the edge."
+  },
+  {
+   "q_ar": "كم دايوداً يمرر التيار في لحظة معينة من الستة؟",
+   "q_en": "How many of the six diodes pass current at a given moment?",
+   "choices_ar": [
+    "الستة معاً",
+    "ثلاثة",
+    "واحد",
+    "اثنان"
+   ],
+   "choices_en": [
+    "All six together",
+    "Three",
+    "One",
+    "Two"
+   ],
+   "answer": 3,
+   "explain_ar": "واحد من الملف الأعلى جهداً، وواحد إلى الأدنى. ثم ينتقل الدور إلى زوج آخر.",
+   "explain_en": "One from the winding with the highest voltage, and one to the lowest. Then the duty passes to another pair."
+  },
+  {
+   "q_ar": "البكرة تدور طبيعياً ولا خرج أبداً. بماذا تبدأ؟",
+   "q_en": "The pulley turns normally and there is never any output. What do you start with?",
+   "choices_ar": [
+    "بتغيير السير",
+    "بتيار المجال وطريقه إلى الدوّار",
+    "بتغيير المروحة",
+    "بسائل البطارية"
+   ],
+   "choices_en": [
+    "With a new belt",
+    "With the field current and its way to the rotor",
+    "With a new propeller",
+    "With the battery fluid"
+   ],
+   "answer": 1,
+   "explain_ar": "السير يعمل لأن البكرة تدور. الشرط الثاني للتوليد هو المغناطيس، أي تيار المجال.",
+   "explain_en": "The belt is working because the pulley turns. The second condition for generating is the magnet, that is, the field current."
+  },
+  {
+   "q_ar": "لماذا يقف السلك الذي يولّد الخرج ويدور المغناطيس؟",
+   "q_en": "Why does the wire that generates the output stand still while the magnet turns?",
+   "choices_ar": [
+    "ليبقى الدوّار بارداً",
+    "لأن السلك أثقل من الحديد",
+    "ليخرج التيار الكبير من أسلاك مثبتة بلا تماس منزلق",
+    "ليدور السير أبطأ"
+   ],
+   "choices_en": [
+    "So that the rotor stays cold",
+    "Because the wire is heavier than the iron",
+    "So that the large current comes out of fixed wires, without a sliding contact",
+    "So that the belt turns more slowly"
+   ],
+   "answer": 2,
+   "explain_ar": "التماس المنزلق يسخن ويهترئ، فيُترك للتيار الصغير وحده.",
+   "explain_en": "A sliding contact heats up and wears, so it is left to the small current only."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, DC Alternators, pp. 9-37 to 9-39, Figures 9-64 to 9-71 (field winding on the rotor, slip rings, three-phase armature, six diodes)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, Alternators, pp. 12-154 to 12-159, Figures 12-321 and 12-322 (revolving field, stationary armature, rectifier unit, maintenance)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-33 to 3-34; Section 7, Electrical System, p. 7-43, p. 7-48 and pp. 7-50 to 7-52"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

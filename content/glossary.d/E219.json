@@ -1,0 +1,9 @@
+[
+ {"id": "inspection_probe", "en": "Inspection probe", "ar": "المجس", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الجزء الذي يضعه الفاحص على القطعة، فيه ملف أو بلورة"},
+ {"id": "coil_impedance", "en": "Impedance", "ar": "الممانعة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مقاومة الملف الكلية للتيار المتناوب، وتتغير بما تحته من معدن"},
+ {"id": "lift_off", "en": "Lift-off", "ar": "بُعد المجس عن المعدن", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسافة تغيّر قراءة التيارات الدوامية من غير عيب"},
+ {"id": "ultrasonic_transducer", "en": "Transducer (ultrasonic)", "ar": "محوّل الصوت", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بلورة تحول النبضة الكهربائية إلى صوت والصدى إلى كهرباء"},
+ {"id": "couplant", "en": "Couplant", "ar": "الوسط الرابط", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سائل أو شحم يطرد الهواء بين المجس والقطعة"},
+ {"id": "pulse_echo", "en": "Pulse-echo", "ar": "النبضة والصدى", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يقاس الزمن بين خروج النبضة ورجوع صداها"},
+ {"id": "reference_standard", "en": "Reference standard", "ar": "المعيار المرجعي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قطعة من المادة نفسها فيها عيب معروف يُضبط عليها الجهاز"}
+]

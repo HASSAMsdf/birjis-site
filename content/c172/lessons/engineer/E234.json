@@ -1,0 +1,332 @@
+{
+ "id": "E234",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 201,
+ "title_ar": "تحليل الحمل الكهربائي",
+ "title_en": "Electrical load analysis",
+ "ata": [
+  "24"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يصنع جدول أحمال فيه ناقل كل جهاز وتياره ونوعه ووقته.",
+  "أن يجمع ما يعمل معاً في كل مرحلة ويختار المجموع الذي يبني عليه.",
+  "أن يقارن المجموع بقدرة المولد والناقل ويشرح سبب الهامش.",
+  "أن يقدر أثر تخفيف الأحمال في زمن البطارية حين يغيب المولد."
+ ],
+ "objectives_en": [
+  "Make a load table with each unit's bus, current, kind and time.",
+  "Add what works together in each phase and choose the sum to build on.",
+  "Compare the sum with the output of the alternator and the bus, and explain the reason for the margin.",
+  "Estimate what shedding loads does to the battery's time when the alternator is gone."
+ ],
+ "summary_ar": "سطر لكل جهاز، ثم جمع ما يعمل معاً في كل مرحلة من الرحلة. قارن أصعب مجموع بمولد سيسنا 172S ونواقلها مع هامش لشحن البطارية، ثم اسأل: لو غاب المولد، كم دقيقة تعطي البطارية؟",
+ "summary_en": "One line for each unit, then add up what works together in each phase of the flight. Compare the hardest sum with the alternator and the buses of the Cessna 172S, with a margin to charge the battery, and then ask: if the alternator is gone, how many minutes does the battery give?",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كل القواطع سليمة، والجهد ينزل",
+   "heading_en": "Every breaker is in, and the voltage falls",
+   "text": "ركّب أحدهم جهازاً جديداً في طائرة 172S. جرّبه على الأرض نهاراً فعمل، والقواطع كلها سليمة. وفي أول ليلة داخل السحاب، والأضواء وتسخين بيتو يعملان معاً، ظهر LOW VOLTS.\n\nلم يتعطل شيء. لم يجمع أحد. القاطع يحمي سلكاً واحداً، ولا يعرف كم يسحب جيرانه. والذي يجيب عن السؤال «هل يكفي المولد لكل هذا معاً؟» هو تحليل الأحمال الكهربائية (Electrical load analysis, ATA 24). مرّ اسمه في الدرس E092، وهنا تصنعه.",
+   "text_en": "Someone fitted a new unit in a 172S. He tried it on the ground by day and it worked, and every breaker stayed in. On the first night in cloud, with the lights and the pitot heat on together, LOW VOLTS appeared.\n\nNothing had failed. Nobody had added up. A breaker protects one wire and does not know how much its neighbors draw. What answers the question \"is the alternator enough for all of this together?\" is the electrical load analysis (ATA 24). Its name came up in lesson E092; here you make one."
+  },
+  {
+   "type": "text",
+   "heading": "سطر لكل جهاز",
+   "heading_en": "One line for each unit",
+   "text": "ابدأ بجدول. لكل حمل سطر فيه أربعة أشياء: ناقله، والتيار الذي يسحبه، وهل هو حمل مستمر (Continuous load, ATA 24) أم حمل متقطع (Intermittent load, ATA 24) كما في الدرس E227، ومتى يعمل في الرحلة.\n\nالتيار يأتي من بيانات صانع الجهاز، أو من قياس. فإن أعطاك الصانع القدرة فاقسمها على الجهد، كما في الدرس E132: في مثال الكتاب {{fact:ex.pow_w2}} على {{fact:ex.pow_v}} تعطي {{fact:ex.pow_i}}.\n\nولا تأخذ التيار من رقم القاطع. ذلك الرقم اختير ليحمي السلك، والجهاز يسحب أقل منه.",
+   "text_en": "Begin with a table. Each load has a line with four things: its bus, the current it draws, whether it is a continuous load (ATA 24) or an intermittent load (ATA 24) as in lesson E227, and when in the flight it works.\n\nThe current comes from the data of the unit's manufacturer or from a measurement. If the manufacturer gives you the power, divide it by the voltage, as in lesson E132: in the handbook's example {{fact:ex.pow_w2}} over {{fact:ex.pow_v}} gives {{fact:ex.pow_i}}.\n\nDo not take the current from the number on the breaker. That number was chosen to protect the wire, and the unit draws less than it."
+  },
+  {
+   "type": "text",
+   "heading": "اجمع لحظة بلحظة",
+   "heading_en": "Add up moment by moment",
+   "text": "لو جمعت الجدول كله لحصلت على رقم لا يحدث أبداً، فالأجهزة لا تعمل كلها في الوقت نفسه. اجمع لكل مرحلة من الرحلة ما قد يعمل فيها معاً: التدرج، والإقلاع، والطيران، والاقتراب. وخذ أصعب رحلة يُسمح بها، أي الليل والسحاب، لا أسهلها.\n\nأكبر مجموع للأحمال المستمرة هو الذي تبني عليه. أما الحمل المتقطع، كمحرك القلابات، فقفزة ثوانٍ تسندها البطارية، فاكتبه وحده.",
+   "text_en": "If you added up the whole table you would get a figure that never happens, because the units do not all work at the same time. For each phase of the flight add what may be on together in it: taxi, takeoff, cruise, approach. And take the hardest flight that is allowed, at night and in cloud, not the easiest.\n\nThe largest sum of the continuous loads is the one you build on. An intermittent load, such as the flap motor, is a jump of a few seconds that the battery supports, so write it separately."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "load_timeline",
+   "caption": "جدول الأحمال مرسوماً على زمن الرحلة. سماكة الشريط تيار الحمل، والأحمال مرسومة للمثال لا بقيم الطائرة",
+   "caption_en": "The load table drawn along the flight. The thickness of a strip is the current of the load; the loads are drawn for the example, not with the airplane's values",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "رحلة ليلية من اليسار إلى اليمين. لكل حمل شريط يمتد ما دام يعمل، وسماكته بقدر تياره.",
+     "text_en": "A night flight from left to right. Each load has a strip for as long as it is on, as thick as its current."
+    },
+    {
+     "at": 0.16,
+     "show": 0.33,
+     "text": "عند كل لحظة ضع الشرائط العاملة فوق بعضها. يخرج لك خط المجموع، وهو يعلو وينزل مع الرحلة.",
+     "text_en": "At each moment put the strips that are on above one another. You get the line of the sum, and it rises and falls with the flight."
+    },
+    {
+     "at": 0.345,
+     "show": 0.455,
+     "text": "الآن خط المولد. ابنِ على أعلى حمل مستمر، واتركه تحت أربعة أخماس الخط. قفزة القلابات القصيرة تُكتب وحدها.",
+     "text_en": "Now the alternator's line. Build on the highest steady load and keep it below four fifths of the line. The short jump of the flaps is written separately."
+    },
+    {
+     "at": 0.49,
+     "show": 0.58,
+     "text": "الخط ليس مستقيماً. في التدرج البطيء يعطي المولد أقل، فإذا قفز الحمل فوقه نزل الجهد وقد يظهر التنبيه.",
+     "text_en": "The line is not straight. In a slow taxi the alternator gives less, and if the load jumps above it the voltage falls and the warning may appear."
+    },
+    {
+     "at": 0.64,
+     "show": 0.74,
+     "text": "جهاز جديد يرفع المجموع في الرحلة كلها. في التدرج صار فوق خط المولد، وفي الإقلاع والاقتراب تجاوز أربعة أخماسه.",
+     "text_en": "A new unit lifts the sum along the whole flight. In the taxi it is now above the alternator's line, and in takeoff and approach it has passed four fifths of it."
+    },
+    {
+     "at": 0.83,
+     "show": 1,
+     "text": "غاب المولد، والبطارية مساحة ثابتة: تيار في زمن. أطفئ ما تسمح القائمة بإطفائه فينخفض المستطيل ويطول: زمن أكثر من الضعف.",
+     "text_en": "The alternator is gone, and the battery is a fixed area: current times time. Turn off what the checklist lets you turn off and the rectangle gets lower and longer: more than twice the time."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثم قارن بالمولد",
+   "heading_en": "Then compare with the alternator",
+   "text": "مولد 172S يعطي حتى {{fact:elec.alternator}}. لكن لا تملأ هذا الرقم: المولد يغذي الأحمال ويعيد شحن البطارية معاً، وفي التدرج البطيء يعطي أقل منه (راجع الدرس E226).\n\nولهذا قاعدة تقريبية في كتب الهيئة: إن كان المجموع المستمر قد يتجاوز أربعة أخماس قدرة المولد، ولم تكن هناك لوحة تعليمات أو وسيلة مراقبة خاصة، فخفف الأحمال أو زد القدرة. والكتاب نفسه ينبه إلى أن هذه القاعدة ليست تحليل أحمال.\n\nوافعل الشيء نفسه لكل ناقل. في 172S تتوزع الأحمال: المضخة والقلابات وضوء الهبوط على ناقل، وتسخين بيتو وأضواء الملاحة والوميض على الآخر. فقد يكفي المولد ويضيق الناقل.",
+   "text_en": "The alternator of the 172S gives up to {{fact:elec.alternator}}. But do not fill that figure: the alternator feeds the loads and recharges the battery at the same time, and in a slow taxi it gives less (see lesson E226).\n\nFor this the FAA books have a rule of thumb: if the continuous sum can pass four fifths of the alternator's output, and there is no placard or special means of monitoring, reduce the loads or raise the capacity. The same book warns that this rule is not a load analysis.\n\nDo the same for each bus. In the 172S the loads are divided: the pump, the flaps and the landing light on one bus, the pitot heat, the navigation lights and the strobes on the other. The alternator may be enough while the bus is not."
+  },
+  {
+   "type": "text",
+   "heading": "العمود الأخير: لو غاب المولد",
+   "heading_en": "The last column: if the alternator is gone",
+   "text": "أضف إلى الجدول عموداً أخيراً: هل هذا الحمل ضروري لإكمال الرحلة بأمان؟ الآن المصدر بطارية، والسؤال يتغير من «كم أمبيراً؟» إلى «كم دقيقة؟».\n\nالبطارية مخزون: تيار في زمن (راجع الدرس E224). اسحب نصف التيار تحصل على ضعف الزمن على الأقل، لأن التفريغ السريع يقلل ما تعطيه. ويسمي الكتاب مجموع الأحمال الضرورية معدل الطوارئ، ويقيسه بنصف ساعة على الناقل الأساسي. وفي 172S تحمل البطارية الاحتياطية هذا الناقل وحده {{fact:elec.stby_batt_min}} على الأقل. وما يفعله الطيار في تلك الدقائق تجده في الدرس P097.",
+   "text_en": "Add a last column to the table: is this load needed to finish the flight safely? Now the source is a battery, and the question changes from \"how many amperes?\" to \"how many minutes?\".\n\nA battery is a store: current times time (see lesson E224). Draw half the current and you get at least twice the time, because a fast discharge reduces what it gives. The handbook calls the sum of the essential loads the emergency rate and measures it over half an hour on the essential bus. In the 172S the standby battery carries that bus alone for at least {{fact:elec.stby_batt_min}}. What the pilot does in those minutes is in lesson P097."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الجهد وتيار البطاريتين، وقواطع الناقلين والناقل الأساسي، ومفاتيح الأحمال",
+   "label_en": "Show in the cockpit: the voltage and the current of both batteries, the breakers of the two buses and the essential bus, and the load switches",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "cb_bus1",
+    "cb_bus2",
+    "cb_ess_bus",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المولد والبطارية ووحدة التوزيع، وأحمال على الناقلين: ضوءا الهبوط والدرج، وأضواء الملاحة، والوميض، وتسخين بيتو",
+   "label_en": "Show on the airplane: the alternator, the battery and the distribution box, and loads on both buses: the landing and taxi lights, the navigation lights, the strobes and the pitot heat",
+   "parts": [
+    "alternator_belt",
+    "battery",
+    "power_distribution_jbox",
+    "landing_taxi_lights",
+    "navigation_lights",
+    "strobe_lights",
+    "pitot_static"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "جهاز جديد في طائرة قائمة",
+   "title_en": "A new unit in an existing airplane",
+   "items": [
+    "ابحث عن تحليل الأحمال الموجود وعن كل ما أُضيف بعده. لا تبنِ على تحليل قديم قبل أن تكمل ما ينقصه.",
+    "أضف حمل الجهاز إلى المجموع السابق في كل مرحلة يعمل فيها.",
+    "قارن المجموع الجديد بالمولد، وبالناقل وسلكه وقاطعه، ثم بزمن البطارية.",
+    "إن ضاق الحساب فالحلول ثلاثة: حمل أقل، أو مصدر أكبر، أو لوحة تعليمات تحدد ما لا يعمل معاً.",
+    "بعد التركيب شغّل الأحمال معاً والمحرك يدور، وراقب الجهد وتيار البطارية الرئيسية."
+   ],
+   "items_en": [
+    "Find the existing load analysis and everything that was added after it. Do not build on an old analysis until you have filled in what is missing.",
+    "Add the load of the unit to the earlier sum in each phase in which it works.",
+    "Compare the new sum with the alternator, with the bus, its wire and its breaker, and then with the battery's time.",
+    "If it is tight there are three solutions: less load, a larger source, or a placard that says what must not be on together.",
+    "After installation turn the loads on together with the engine running, and watch the voltage and the current of the main battery."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الورقة جزء من الجهاز",
+   "title_en": "The paper is part of the unit",
+   "text": "إضافة أغلب الأجهزة الكهربائية تعديل كبير في نظام الهيئة الأمريكية، ويحتاج موافقة، وغالباً ملحقاً في دليل الطيران. احفظ التحليل مع سجلات الطائرة، لأن من يضيف الجهاز التالي سيبدأ منه. وسلطة الطيران في بلدك قد تطلب غير ذلك.",
+   "text_en": "In the FAA system the addition of most electrical units is a major alteration that needs approval, and generally a supplement to the flight manual. Keep the analysis with the airplane's records, because whoever adds the next unit will start from it. The authority in your country may ask for something else."
+  },
+  {
+   "type": "check",
+   "q_ar": "المحرك واقف، وBAT وحده على ON، ومقياس M BATT يُظهر تفريغاً. شغّلت ضوء الهبوط فزاد التفريغ. بماذا يخبرك الفرق؟",
+   "q_en": "The engine is stopped, BAT alone is ON, and the M BATT ammeter shows a discharge. You turn on the landing light and the discharge grows. What does the difference tell you?",
+   "a_ar": "هو تيار ضوء الهبوط. لا مصدر الآن غير البطارية، فكل حمل تشغّله يظهر في قراءتها. لا تطل التجربة، فأنت تفرغ البطارية.",
+   "a_en": "It is the current of the landing light. The battery is the only source now, so every load you turn on appears in its reading. Do not make the test long, because you are emptying the battery."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "جمع أرقام القواطع بدل التيارات، والحساب لرحلة نهارية في جو صافٍ، ونسيان شحن البطارية، وتركيب جهاز لأن في اللوحة مكاناً لقاطع.\n\nالخلاصة: اكتب لكل حمل تياره ووقته، واجمع ما يعمل معاً في كل مرحلة، وقارن أصعب مجموع بالمولد والناقل. ثم احذف غير الضروري واسأل البطارية: كم دقيقة؟",
+   "text_en": "Adding up the numbers of the breakers instead of the currents, calculating for a day flight in clear weather, forgetting the charging of the battery, and fitting a unit because the panel has room for a breaker.\n\nIn short: write for each load its current and its time, add what works together in each phase, and compare the hardest sum with the alternator and the bus. Then strike out what is not essential and ask the battery: how many minutes?"
+  }
+ ],
+ "key_terms": [
+  "electrical_load_analysis",
+  "continuous_load",
+  "intermittent_load",
+  "load_shedding",
+  "essential_bus",
+  "standby_battery",
+  "bus_bar",
+  "alternator"
+ ],
+ "facts_used": [
+  "ex.pow_w2",
+  "ex.pow_v",
+  "ex.pow_i",
+  "elec.alternator",
+  "elec.stby_batt_min"
+ ],
+ "parts": [
+  "alternator_belt",
+  "battery",
+  "power_distribution_jbox",
+  "landing_taxi_lights",
+  "navigation_lights",
+  "strobe_lights",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "cb_bus1",
+  "cb_bus2",
+  "cb_ess_bus",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "من أين تأخذ تيار جهاز في جدول الأحمال؟",
+   "q_en": "Where do you take a unit's current from for the load table?",
+   "choices_ar": [
+    "من رقم قاطعه",
+    "من قدرة المولد",
+    "من مقاس السلك",
+    "من بيانات صانعه أو من قياس"
+   ],
+   "choices_en": [
+    "From the number on its breaker",
+    "From the alternator's output",
+    "From the size of its wire",
+    "From its manufacturer's data or a measurement"
+   ],
+   "answer": 3,
+   "explain_ar": "القاطع اختير للسلك، ورقمه أكبر مما يسحبه الجهاز عادةً.",
+   "explain_en": "The breaker was chosen for the wire, and its number is normally larger than what the unit draws."
+  },
+  {
+   "q_ar": "حملان لا يعملان معاً أبداً في أي مرحلة. كيف يدخلان في الحساب؟",
+   "q_en": "Two loads are never on together in any phase. How do they enter the calculation?",
+   "choices_ar": [
+    "يُجمعان دائماً",
+    "كل منهما في مرحلته فقط",
+    "لا يُكتبان",
+    "يُكتب الأصغر"
+   ],
+   "choices_en": [
+    "They are always added together",
+    "Each only in its own phase",
+    "They are not written down",
+    "Only the smaller is written"
+   ],
+   "answer": 1,
+   "explain_ar": "المجموع الذي يهم هو ما قد يعمل في اللحظة نفسها.",
+   "explain_en": "The sum that matters is what may be on at the same moment."
+  },
+  {
+   "q_ar": "المجموع المستمر يتجاوز أربعة أخماس قدرة المولد، ولا لوحة تعليمات ولا مراقبة خاصة. ماذا تقول القاعدة التقريبية؟",
+   "q_en": "The continuous sum passes four fifths of the alternator's output, with no placard and no special monitoring. What does the rule of thumb say?",
+   "choices_ar": [
+    "خفف الأحمال أو زد القدرة",
+    "كبّر القواطع",
+    "اترك الأمر للبطارية",
+    "لا شيء ما دام تحت الحد"
+   ],
+   "choices_en": [
+    "Reduce the loads or raise the capacity",
+    "Fit larger breakers",
+    "Leave it to the battery",
+    "Nothing, as long as it is below the limit"
+   ],
+   "answer": 0,
+   "explain_ar": "الباقي مطلوب لشحن البطارية وللحظات الضعيفة. وتكبير القاطع يعرّض السلك للخطر ولا يزيد أمبيراً واحداً.",
+   "explain_en": "The rest is needed to charge the battery and for the weak moments. A larger breaker puts the wire at risk and does not add a single ampere."
+  },
+  {
+   "q_ar": "غاب المولد فأطفأت أحمالاً حتى نزل التيار إلى النصف. ماذا يحدث لزمن البطارية؟",
+   "q_en": "The alternator is gone and you turn loads off until the current falls to half. What happens to the battery's time?",
+   "choices_ar": [
+    "يبقى كما هو",
+    "ينقص إلى النصف",
+    "يصير الضعف على الأقل",
+    "لا علاقة له بالتيار"
+   ],
+   "choices_en": [
+    "It stays the same",
+    "It falls to half",
+    "It becomes at least double",
+    "It has nothing to do with the current"
+   ],
+   "answer": 2,
+   "explain_ar": "المخزون واحد، فنصف التيار يعني ضعف الزمن، والتفريغ الأبطأ يُخرج منها أكثر قليلاً.",
+   "explain_en": "The store is the same, so half the current means twice the time, and a slower discharge gets a little more out of it."
+  },
+  {
+   "q_ar": "محرك القلابات يرفع المجموع فوق الحد ثواني قليلة. كيف تعامله؟",
+   "q_en": "The flap motor lifts the sum above the limit for a few seconds. How do you treat it?",
+   "choices_ar": [
+    "تحسبه حملاً مستمراً",
+    "تمنع استعماله",
+    "تكتبه حملاً متقطعاً تسنده البطارية",
+    "تحذفه من الجدول"
+   ],
+   "choices_en": [
+    "You count it as a continuous load",
+    "You forbid its use",
+    "You write it as an intermittent load that the battery supports",
+    "You delete it from the table"
+   ],
+   "answer": 2,
+   "explain_ar": "الأحمال المتقطعة القصيرة مستثناة من حد التيار المستمر، لكنها تبقى مكتوبة.",
+   "explain_en": "Short loads are excepted from the limit for continuous current, but they stay on the list."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-30 and 11-32, p. 11-11 (total load, previous maximum plus added load, approval); par. 11-35, p. 11-12 (four fifths rule of thumb, placards, intermittent loads); par. 11-36, p. 11-12 to 11-13 (accurate and up-to-date data)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-22 (one-hour rate and emergency rate of a battery)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-22 (power example) and p. 12-89 (ampere-hours, effect of a heavy discharge)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 to 7-47 (alternator, buses and what each feeds, Figure 7-7), p. 7-50 to 7-52 (ammeters, low voltage at low RPM, breakers)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -23,13 +23,14 @@ function mo3Mat(A,m0,how){ const k=m0.uuid+"|"+how; let m=A.mats[k]; if(m) retur
    only [parts] or null, ghost [parts] or "rest" (all that is not in solid), solid [parts], glow {part: colour}, cam {fit:[parts], side "R"|"L", dir:[x,y,z], k} */
 function mo3Pose(A,v){
   const DEG=Math.PI/180, L=A.B.c.L, ex=v.explode||0, an=v.anim||{}, mv=v.move||{}, only=v.only?new Set(v.only):null, solid=new Set(v.solid||[]), gh=v.ghost==="rest"?null:new Set(v.ghost||[]), glow=v.glow||{}, ax=new THREE.Vector3();
-  A.ms.forEach(e=>{ const u=e.u, q=e.q, id=e.id, D=ANIM[u.id], dep=u.layer==="int";
-    q.visible=only?only.has(id)||solid.has(id)||(!!gh&&gh.has(id)):!dep||solid.has(id)||!!glow[id]; if(!q.visible) return;
+  A.ms.forEach(e=>{ const u=e.u, q=e.q, id=e.id, tid=u.turn?u.turn.slice(3):id, D=ANIM[u.turn||u.id], dep=u.layer==="int";
+    q.visible=only?only.has(id)||solid.has(id)||(!!gh&&gh.has(id)):!dep||solid.has(id)||!!glow[id]; if(!q.visible){ q.position.set(e.P[0],e.P[1],e.P[2]); q.quaternion.identity(); return; }   /* at rest, for the box of a part that is framed and not drawn */
     const ghost=gh?gh.has(id):!solid.has(id)&&!glow[id]; q.material=mo3Mat(A,e.m0,glow[id]||(ghost?"ghost":"solid")); q.renderOrder=ghost?2:0;
     const s=u.mirror?-1:1, d=u.dir||[0,0,0]; q.position.set(e.P[0]+s*d[0]*ex*L,e.P[1]+d[1]*ex*L,e.P[2]+d[2]*ex*L); q.quaternion.identity();
     if(mv[id]){ const w=mo3V(mv[id]); q.position.add(w); }
     if(D&&D.t==="rot"&&an[id]!=null){ let a=(D.a[0]+(D.a[1]-D.a[0])*an[id])*DEG; if(u.axis){ ax.set(u.axis[0],u.axis[1],u.axis[2]); q.quaternion.setFromAxisAngle(ax,a*(u.mirror?(D.diff?1:-1):1)); } else { ax.set(D.ax==="x"?1:0,D.ax==="y"?1:0,D.ax==="z"?1:0); q.quaternion.setFromAxisAngle(ax,a); } }
-    else if(D&&D.t==="spin"&&an[id]!=null){ ax.set(0,0,1); q.quaternion.setFromAxisAngle(ax,an[id]*Math.PI*2); } });
+    else if(D&&D.t==="spin"&&an[tid]!=null){ ax.set(0,0,1); q.quaternion.setFromAxisAngle(ax,an[tid]*Math.PI*2); }   /* the blade tips and the spinner with the propeller */
+    });
   A.sc.updateMatrixWorld(true);
 }
 function mo3Box(A,ids,side){ const b=new THREE.Box3(), t=new THREE.Box3(), set=new Set(ids); A.ms.forEach(e=>{ if(!set.has(e.id)) return; const g=e.q.geometry; if(!g.boundingBox) g.computeBoundingBox(); t.copy(g.boundingBox).applyMatrix4(e.q.matrixWorld);

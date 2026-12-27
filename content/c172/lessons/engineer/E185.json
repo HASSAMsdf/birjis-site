@@ -1,0 +1,341 @@
+{
+ "id": "E185",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 221,
+ "title_ar": "المكابس ومساميرها",
+ "title_en": "Pistons and piston pins",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يسمّي أجزاء المكبس: الرأس والأخاديد والحواف والتنورة وصرّتا المسمار، وعمل كل منها.",
+  "أن يشرح لماذا يُترك مسمار المكبس طافياً، وما عمل سدادتيه.",
+  "أن يعلل لماذا يُصنع المكبس بيضوياً وهو بارد.",
+  "أن يتتبع طريق حرارة المكبس إلى الخارج.",
+  "أن يعدد ما يُفحص في المكبس ومسماره."
+ ],
+ "objectives_en": [
+  "Name the parts of the piston, head, grooves, lands, skirt and pin bosses, and the work of each.",
+  "Explain why the piston pin is left floating, and what its two plugs do.",
+  "Give the reason why the piston is made oval when cold.",
+  "Trace the way the piston's heat goes out.",
+  "List what is inspected on the piston and its pin."
+ ],
+ "summary_ar": "المكبس ومسماره من قرب: لماذا هو ألمنيوم خفيف، ولماذا يدور مسماره طليقاً وتحمي طرفيه سدادتان لينتان، ولماذا يكون بيضوياً وهو بارد ومستديراً وهو حار.",
+ "summary_en": "The piston and its pin at close range: why it is light aluminum, why its pin turns loose with a soft plug guarding each end, and why it is oval when cold and round when hot.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "جدار يتحرك",
+   "heading_en": "A wall that moves",
+   "text": "غرفة الاحتراق لها جدار واحد متحرك: رأس المكبس. فوقه لهب، وتحته رذاذ زيت، وعليه أن يقف ويعكس اتجاهه مرتين في كل دورة. وكل دفع الاحتراق في محرك 172S يمر من هذا الرأس إلى أنبوب فولاذي قصير: مسمار المكبس.\n\nالدرس E066 عرّفك بهما داخل الأسطوانة. هنا نسأل: لماذا المكبس ألمنيوم وليس فولاذاً؟ ولماذا يُترك مسماره طليقاً بلا برغي يمسكه؟ ولماذا المكبس البارد ليس مستديراً تماماً؟",
+   "text_en": "The combustion chamber has one wall that moves: the head of the piston. Above it is a flame, below it a spray of oil, and it has to stop and reverse twice in every turn. All the push of combustion in the 172S engine passes from this head to a short steel tube: the piston pin.\n\nLesson E066 introduced both inside the cylinder. Here we ask: why is the piston aluminum and not steel? Why is its pin left loose, with no bolt to hold it? And why is a cold piston not perfectly round?"
+  },
+  {
+   "type": "text",
+   "heading": "المكبس من أعلى إلى أسفل",
+   "heading_en": "The piston from top to bottom",
+   "text": "المكبس (Piston, ATA 72-30) يُشغَّل في الغالب من سبيكة ألمنيوم مطروقة. الألمنيوم خفيف، فيقل السحب على ذراع التوصيل في آخر كل شوط (الدرس E183). وهو ينقل الحرارة بسرعة، فلا تتجمع في وسط الرأس.\n\nالرأس، أو التاج (Piston crown): السطح الذي يستقبل الدفع. قد يكون مستوياً أو محدباً أو مقعراً، وقد تُحفر فيه تجاويف حتى لا تلمسه الصمامات.\n\nالأخاديد (Ring grooves) تحمل الحلقات، والمعدن بين أخدود وآخر يُسمى الحافة (Ring land). في الدرس E186 نعرف عمل كل حلقة.\n\nالتنورة (Piston skirt): الجزء السفلي الطويل. تقود الرأس حتى يتحرك مستقيماً، وعليها يقع الضغط الجانبي حين تميل الذراع.\n\nوفي وسط التنورة صرّتان سميكتان (Piston pin bosses). هنا يخرج الدفع كله من المكبس إلى المسمار، فالمعدن سميك وقوي.",
+   "text_en": "The piston (ATA 72-30) is usually machined from a forged aluminum alloy. Aluminum is light, so the pull on the connecting rod at the end of every stroke is smaller (lesson E183). And it passes heat on quickly, so heat does not gather in the middle of the head.\n\nThe head, or piston crown: the surface that takes the push. It may be flat, domed or hollowed, and recesses may be cut in it so that the valves do not touch it.\n\nThe ring grooves hold the rings, and the metal between one groove and the next is called the ring land. Lesson E186 shows the work of each ring.\n\nThe piston skirt: the long lower part. It guides the head so that it moves straight, and the side pressure falls on it when the rod tilts.\n\nIn the middle of the skirt are two thick bosses, the piston pin bosses. Here the whole push leaves the piston for the pin, so the metal is thick and strong."
+  },
+  {
+   "type": "text",
+   "heading": "مسمار لا يمسكه شيء",
+   "heading_en": "A pin that nothing holds",
+   "text": "مسمار المكبس (Piston pin) أنبوب من سبيكة فولاذ. سطحه مقسّى (Casehardened) حتى لا يتآكل، وقلبه متين حتى لا ينكسر، وتجويفه يخفف وزنه. يمر في الصرّة الأولى، ثم في جلبة الطرف الصغير للذراع، ثم في الصرّة الثانية.\n\nوفي محركات الطائرات الحديثة يكون المسمار طافياً (Full-floating pin): حراً في الدوران داخل المكبس وداخل الذراع معاً. الذراع تتأرجح والمسمار يدور على مهل، فيتغير الوجه الذي يحمل الضغط، ويتوزع الاهتراء على محيطه كله. لو ثُبّت في أحدهما لاهترأ من جهة واحدة.\n\nلكن الحرية لها ثمن: المسمار الطليق يستطيع أن ينزلق إلى الجنب، وطرفه فولاذ قاسٍ يخدش الجدار. لذلك يُسد كل طرف بسدادة (Piston pin plug) من ألمنيوم لين نسبياً. إن وصلت إلى الجدار انزلقت عليه بلا خدش. قطعة لينة تحمي قطعة غالية.",
+   "text_en": "The piston pin is a tube of alloy steel. Its surface is casehardened so that it does not wear, its core is tough so that it does not break, and its hollow makes it lighter. It passes through the first boss, then through the bushing in the small end of the rod, then through the second boss.\n\nIn modern aircraft engines the pin is full-floating: free to turn inside the piston and inside the rod at the same time. The rod swings and the pin turns slowly, so the face that carries the pressure changes, and the wear is spread all round it. If it were fixed in one of them, it would wear on one side.\n\nBut freedom has a price: a loose pin can slide sideways, and its end is hard steel that would score the wall. So each end is closed with a piston pin plug of relatively soft aluminum. If it reaches the wall, it slides on it without a scratch. A soft part protects an expensive one."
+  },
+  {
+   "type": "text",
+   "heading": "بيضوي وهو بارد",
+   "heading_en": "Oval when it is cold",
+   "text": "الألمنيوم يتمدد بالحرارة أكثر من فولاذ الأسطوانة. والمكبس لا يتمدد بالتساوي: عند الصرّتين معدن كثير، فيتمدد في اتجاه المسمار أكثر من الاتجاه الآخر. لو صُنع مستديراً وهو بارد لصار بيضوياً وهو حار، ولضغط على الجدار من جهتين.\n\nفيُصنع بالعكس (Cam-ground piston): قطره في اتجاه المسمار أصغر قليلاً، وقطره العمودي على المسمار أكبر. هذا القطر الأكبر يبقيه مستقيماً في الأسطوانة وهو بارد. وحين يصل المحرك إلى حرارة العمل يصير المكبس مستديراً ويملأ مكانه.\n\nوهذا سبب من أسباب الإحماء. المكبس البارد لم يملأ مكانه بعد، فخلوصه (Clearance) أوسع مما يكون وهو حار. القطر الأكبر يقلل ميله وطرقه للجدار ولا يلغيهما، فلا تحمّله كثيراً قبل أن يسخن.",
+   "text_en": "Aluminum expands with heat more than the steel of the cylinder. And the piston does not expand evenly: there is a lot of metal at the two bosses, so it expands more along the pin than across it. If it were made round when cold, it would be oval when hot, and would press on the wall from two sides.\n\nSo it is made the other way round, as a cam-ground piston: its diameter along the pin is a little smaller, and its diameter across the pin is larger. This larger diameter keeps it straight in the cylinder while it is cold. When the engine reaches its working temperature the piston becomes round and fills its place.\n\nThis is one of the reasons for warming up. A cold piston has not filled its place yet, so its clearance is wider than when it is hot. The larger diameter reduces its tilting and its slapping on the wall but does not remove them, so do not load it heavily before it is warm."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "pin_floats",
+   "caption": "مكبس الأسطوانة الأمامية اليمنى من المجسّم ومسماره. الخلوص الجانبي والشكل البيضوي مكبّران للرؤية.",
+   "caption_en": "The piston of the model's front right cylinder and its pin. The side play and the oval shape are enlarged so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "المسمار أنبوب يمر في صرّتي المكبس وفي طرف الذراع بينهما، وعلى كل طرف منه سدادة.",
+     "text_en": "The pin is a tube that passes through the piston's two bosses and the rod end between them, with a plug at each end."
+    },
+    {
+     "at": 0.3,
+     "show": 0.42,
+     "text": "تتبع الخطوط البيضاء: الذراع تتأرجح والمسمار يدور بحرية داخل المكبس وداخل الجلبة.",
+     "text_en": "Follow the white lines: the rod swings, and the pin turns freely inside the piston and inside the bushing."
+    },
+    {
+     "at": 0.53,
+     "show": 0.645,
+     "text": "من أسفل المكبس: المسمار ينزلق إلى الجنب، فتلمس الجدار سدادة لينة لا فولاذ قاسٍ.",
+     "text_en": "From below the piston: the pin slides sideways, and what touches the wall is a soft plug, not hard steel."
+    },
+    {
+     "at": 0.74,
+     "show": 0.83,
+     "text": "من فوق الرأس والمكبس بارد: هو أضيق في اتجاه المسمار، فترى فراغاً على الجانبين.",
+     "text_en": "From above the head with the piston cold: it is narrower along the pin, so you see a space on both sides."
+    },
+    {
+     "at": 0.87,
+     "show": 0.98,
+     "text": "سخن المكبس، فتمدد المعدن الكثير عند الصرّتين أكثر من غيره، وصار المكبس مستديراً.",
+     "text_en": "The piston is hot: the mass of metal at the bosses has expanded more than the rest, and the piston has become round."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المجسّم: المكبس ومسماره وسدادتاه والجلبة والذراع",
+   "label_en": "Open the model: the piston, its pin, its plugs, the bushing and the rod",
+   "parts": [
+    "piston_rings",
+    "piston_pin",
+    "piston_pin_plug",
+    "piston_pin_bushing",
+    "connecting_rod"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "text",
+   "heading": "كيف يهرب المكبس من الحرارة",
+   "heading_en": "How the piston gets rid of its heat",
+   "text": "رأس المكبس لا يلمسه هواء التبريد. فإلى أين تذهب حرارته؟ الجزء الأكبر يعبر الحلقات إلى جدار الأسطوانة، ومنه إلى الزعانف والهواء. وجزء يأخذه الزيت المتطاير على باطن المكبس، ولهذا تُصنع في الداخل أضلاع تزيد السطح الذي يلمسه الزيت.\n\nمن هنا تفهم أن حلقة ملتصقة أو زيتاً قليلاً يعنيان مكبساً أسخن، لا انضغاطاً أضعف فقط.",
+   "text_en": "No cooling air touches the head of the piston. So where does its heat go? The greater part crosses the rings to the cylinder wall, and from there to the fins and the air. Another part is taken by the oil thrown on the inside of the piston, and that is why ribs are made inside, to enlarge the surface that the oil touches.\n\nFrom this you understand that a stuck ring or too little oil means a hotter piston, not only a weaker compression."
+  },
+  {
+   "type": "steps",
+   "title": "عمّ يبحث الفني",
+   "title_en": "What the technician looks for",
+   "items": [
+    "الرأس بمسطرة مستقيمة: انخفاض في وسطه يعني عادة أن تفجراً (Detonation) حدث (الدرس E146)، فيُفحص باطنه بحثاً عن شقوق.",
+    "الجوانب: خدش عميق على التنورة يكفي عادة للرفض، وخدش خفيف على الحافة العليا لا يكفي.",
+    "الشقوق في التنورة، والكسر في الحواف، والخدوش في ثقبي المسمار. ولا تخلطها بآثار الصنع القديمة.",
+    "المسمار: استقامته، ونقر الصدأ في تجويفه، والشقوق بالجسيمات المغناطيسية (الدرس E217).",
+    "السدادتان: لينتان بالقصد، فاهتراؤهما قد يظهر ألمنيوم في تحليل الزيت (الدرس E087)."
+   ],
+   "items_en": [
+    "The head with a straightedge: a hollow in its middle usually means that detonation has occurred (lesson E146), so its inside is checked for cracks.",
+    "The sides: a deep score on the skirt is usually enough to reject it, a light score on the top land is not.",
+    "Cracks in the skirt, breaks in the lands, scores in the two pin holes. Do not confuse them with old marks of manufacture.",
+    "The pin: its straightness, rust pits in its hollow, and cracks by magnetic particles (lesson E217).",
+    "The two plugs: they are soft on purpose, so their wear may show as aluminum in the oil analysis (lesson E087)."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تطرق المسمار والذراع معلّقة",
+   "title_en": "Do not hammer the pin while the rod hangs free",
+   "text": "المسمار يدخل بضغط اليد بعد تزييته. وقد يلتصق عند الفك بطبقة ورنيش من الزيت المحترق. إن لم توجد أداة الدفع الخاصة واستُعمل السنبك، فاسند الذراع حتى لا تأخذ الضربات، وإلا فقد تتلف. وللمكبس اتجاه واحد في الأسطوانة: رقمه إلى الجهة التي يحددها الدليل.",
+   "text_en": "The pin goes in by hand pressure after it is oiled. At removal it may be stuck by a varnish of burnt oil. If the special pusher is not available and a drift is used, support the rod so that it does not take the blows, or it may be damaged. The piston has one way round in the cylinder: its number faces the side the manual states."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجد الفني طرف المسمار بلا سدادة، وخطاً محفوراً على جدار الأسطوانة. ما العلاقة؟",
+   "q_en": "The technician finds one end of the pin without its plug, and a line cut in the cylinder wall. What is the connection?",
+   "a_ar": "المسمار الطافي ينزلق إلى الجنب. بلا السدادة اللينة لمس طرفه الفولاذي الجدار في كل شوط فخدشه.",
+   "a_en": "A floating pin slides sideways. Without the soft plug its steel end touched the wall on every stroke and scored it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن المسمار الذي يدور باليد مهترئ. الدوران هو المطلوب، والاهتراء يحدده القياس.\n\nثانياً: الظن أن المكبس البيضوي وهو بارد معيب. هكذا صُنع.\n\nثالثاً: دفع القدرة العالية قبل أن يسخن المحرك. المكبس لم يأخذ شكله بعد.",
+   "text_en": "First: thinking that a pin that turns by hand is worn. Turning is what is wanted; wear is decided by measuring.\n\nSecond: thinking that a piston that is oval when cold is faulty. It was made so.\n\nThird: using high power before the engine is warm. The piston has not taken its shape yet."
+  },
+  {
+   "type": "text",
+   "heading": "خلاصة",
+   "heading_en": "Summary",
+   "text": "المكبس ألمنيوم خفيف: رأس يستقبل الدفع، وأخاديد للحلقات، وتنورة تقوده، وصرّتان تحملان المسمار. المسمار أنبوب فولاذ يدور بحرية في المكبس والذراع، وسدادتاه اللينتان تحميان الجدار. والمكبس بيضوي بارداً ليصير مستديراً حاراً، وأكثر حرارته تخرج من الحلقات إلى الجدار.",
+   "text_en": "The piston is light aluminum: a head that takes the push, grooves for the rings, a skirt that guides it, and two bosses that hold the pin. The pin is a steel tube that turns freely in the piston and the rod, and its two soft plugs protect the wall. The piston is oval when cold so that it is round when hot, and most of its heat leaves through the rings to the wall."
+  }
+ ],
+ "key_terms": [
+  "piston",
+  "piston_crown",
+  "piston_skirt",
+  "ring_land",
+  "piston_pin",
+  "full_floating_pin",
+  "piston_pin_plug",
+  "piston_boss",
+  "case_hardening",
+  "cam_ground_piston",
+  "thermal_expansion",
+  "clearance"
+ ],
+ "facts_used": [],
+ "parts": [
+  "piston_rings",
+  "piston_pin",
+  "piston_pin_plug",
+  "piston_pin_bushing",
+  "connecting_rod",
+  "cylinder_barrel"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني أن المسمار طافٍ؟",
+   "q_en": "What does it mean that the pin is full-floating?",
+   "choices_ar": [
+    "مثبت في الذراع ببرغي",
+    "يطفو على الزيت لأنه خفيف",
+    "حر في الدوران داخل المكبس وداخل الذراع معاً",
+    "مثبت في المكبس وحر في الذراع"
+   ],
+   "choices_en": [
+    "It is fixed in the rod with a bolt",
+    "It floats on the oil because it is light",
+    "It is free to turn inside the piston and inside the rod at the same time",
+    "It is fixed in the piston and free in the rod"
+   ],
+   "answer": 2,
+   "explain_ar": "الحرية في الاثنين توزع الاهتراء على محيط المسمار.",
+   "explain_en": "Freedom in both spreads the wear all round the pin."
+  },
+  {
+   "q_ar": "لماذا السدادتان من ألمنيوم لين؟",
+   "q_en": "Why are the two plugs of soft aluminum?",
+   "choices_ar": [
+    "حتى لا يخدش طرف المسمار جدار الأسطوانة",
+    "ليثبت المسمار بلا حركة",
+    "ليمنع الزيت من دخول الذراع",
+    "لينقلا الدفع إلى الذراع"
+   ],
+   "choices_en": [
+    "So that the end of the pin does not score the cylinder wall",
+    "To fix the pin so that it cannot move",
+    "To keep oil out of the rod",
+    "To carry the push to the rod"
+   ],
+   "answer": 0,
+   "explain_ar": "المسمار الطليق قد ينزلق إلى الجنب، فيلمس الجدار بمعدن لين.",
+   "explain_en": "A loose pin may slide sideways, and then it touches the wall with soft metal."
+  },
+  {
+   "q_ar": "كيف يكون المكبس المشكّل بيضوياً وهو بارد؟",
+   "q_en": "What is a cam-ground piston like when it is cold?",
+   "choices_ar": [
+    "مستدير تماماً",
+    "أكبر في اتجاه المسمار",
+    "أضيق عند الرأس فقط",
+    "أكبر في الاتجاه العمودي على المسمار"
+   ],
+   "choices_en": [
+    "Perfectly round",
+    "Larger along the pin",
+    "Narrower at the head only",
+    "Larger across the pin"
+   ],
+   "answer": 3,
+   "explain_ar": "المعدن الكثير عند الصرّتين يتمدد أكثر، فيكبر قطر المكبس في اتجاه المسمار مع الحرارة ويصير مستديراً.",
+   "explain_en": "The mass of metal at the bosses expands more, so the diameter of the piston along the pin grows with heat and it becomes round."
+  },
+  {
+   "q_ar": "ما أكبر طريق لخروج حرارة المكبس؟",
+   "q_en": "What is the main way for heat to leave the piston?",
+   "choices_ar": [
+    "الهواء الذي يمر تحته",
+    "الحلقات ثم جدار الأسطوانة",
+    "مسمار المكبس ثم المروحة",
+    "الصمامات"
+   ],
+   "choices_en": [
+    "The air that passes below it",
+    "The rings, then the cylinder wall",
+    "The piston pin, then the propeller",
+    "The valves"
+   ],
+   "answer": 1,
+   "explain_ar": "رأس المكبس لا يلمسه هواء التبريد، والحلقات تلمس الجدار المبرّد.",
+   "explain_en": "No cooling air touches the piston's head, while the rings touch the cooled wall."
+  },
+  {
+   "q_ar": "وجد الفني انخفاضاً في وسط رأس المكبس. على ماذا يدل عادة؟",
+   "q_en": "The technician finds a hollow in the middle of the piston head. What does it usually show?",
+   "choices_ar": [
+    "على أن المكبس مشكّل بيضوياً",
+    "على زيت كثير في الحوض",
+    "على تفجر حدث في الأسطوانة",
+    "على تركيب جديد"
+   ],
+   "choices_en": [
+    "That the piston is cam-ground",
+    "Too much oil in the sump",
+    "That detonation has occurred in the cylinder",
+    "That it was newly fitted"
+   ],
+   "answer": 2,
+   "explain_ar": "التفجر يضرب الرأس ضرباً، فيُفحص الباطن بحثاً عن شقوق.",
+   "explain_en": "Detonation hammers the head, so its inside is checked for cracks."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-11 to 1-13 (pistons, piston construction, cam ground pistons, lands, skirt, bosses, piston pin; Figures 1-13 to 1-15)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, pp. 10-4 to 10-5 (inspection of pistons and pins; Figure 10-2), p. 10-42 (removing and fitting the piston and pin)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-1 (oil absorbs heat from the pistons), p. 6-20 (metals in the oil)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-20 (case hardening)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسمار مكبس محرك 172S طافٍ، وعلى طرفيه سدادتان من ألمنيوم.",
+   "reason": "PP ص 1-13 يقول ذلك عن محركات الطائرات الحديثة، والمجسّم يرسمه؛ يُطابق مع كتالوج قطع هذا المحرك الذي لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "مكابس هذا المحرك مشكّلة بيضوياً وفي باطنها أضلاع.",
+   "reason": "PP ص 1-12 يذكرهما عموماً؛ يُطابقان مع كتالوج القطع أو دليل العَمرة."
+  },
+  {
+   "claim_ar": "الجزء الأكبر من حرارة المكبس يعبر الحلقات إلى الجدار.",
+   "reason": "معرفة عامة عن المحركات المكبسية؛ PP ص 1-12 و6-1 يذكر نقل الحرارة إلى الزيت ولا يقسم النسب."
+  },
+  {
+   "claim_ar": "خدش الجدار من مسمار فقد سدادته.",
+   "reason": "PP ص 1-13 يذكر سبب السدادة؛ مثال الورشة نتيجة منه."
+  },
+  {
+   "claim_ar": "المسمار الطافي يدور ببطء فيتوزع الاهتراء على محيطه.",
+   "reason": "PP ص 1-13 يذكر حرية الدوران وحدها؛ التعليل معرفة عامة."
+  },
+  {
+   "claim_ar": "خلوص المكبس البارد سبب من أسباب إحماء المحرك.",
+   "reason": "PP ص 1-12 يذكر أن الشكل البيضوي يقلل ميل المكبس وطرقه للجدار أثناء الإحماء؛ نصيحة عدم تحميله بارداً نتيجة منه، وحدود الإحماء من دليل الطائرة."
+  },
+  {
+   "claim_ar": "اهتراء السدادتين قد يظهر ألمنيوم في تحليل الزيت.",
+   "reason": "PP ص 6-20 يذكر المكابس ومحامل الأذرع وبعض الجلب مصدراً للألمنيوم، ولا يسمّي السدادتين؛ نتيجة من معدنهما."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

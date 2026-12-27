@@ -1,0 +1,16 @@
+[
+ {
+  "id": "accessory_section",
+  "en": "Accessory section (of an engine)",
+  "ar": "قسم الملحقات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "timing_marks",
+  "en": "Timing marks (on gears)",
+  "ar": "علامات التوقيت",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

@@ -1,4 +1,4 @@
-// The three environments of the Cessna viewer as light. Each one is a small scene made of code (a gradient dome and a few lamps),
+// The four environments of the Cessna viewer as light. Each one is a small scene made of code (a gradient dome and a few lamps),
 // rendered once through PMREMGenerator.fromScene into the image-based lighting of that environment: no image file, nothing fetched.
 // Colours are linear; a lamp is a plain surface whose colour is above 1 (the generator renders without tone mapping).
 import * as THREE from "three";
@@ -13,6 +13,12 @@ function dome(s, stops, r = 60) {
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
 }
 const SCENES = {
+  // the plain pale backdrop the page opens with: an even day-lit room, a wide softbox overhead and the key on the camera's side
+  light(s) {
+    dome(s, [[0, [0.34, 0.35, 0.37]], [0.45, [0.5, 0.52, 0.55]], [0.52, [0.72, 0.76, 0.82]], [1, [0.85, 0.9, 0.98]]]);
+    panel(s, lamp(1, 0.99, 0.97, 3), 20, 10, [0, 15, 0], Math.PI / 2);
+    panel(s, lamp(1, 0.97, 0.92, 3), 12, 7, [8, 8, -18]);
+  },
   // a dark photo studio: a wide softbox overhead, a key on the camera's side, a cool strip behind, a weak fill
   studio(s) {
     dome(s, [[0, [0.26, 0.26, 0.275]], [0.3, [0.15, 0.15, 0.16]], [0.47, [0.035, 0.036, 0.04]], [0.54, [0.04, 0.042, 0.05]], [1, [0.075, 0.078, 0.09]]]);   // below the horizon: the floor under the softbox throws light back up, so the undersides are not black
@@ -37,6 +43,7 @@ const SCENES = {
 // what the viewer sets with each environment: the strength of its image-based light, a soft sky/ground light [sky, ground, strength]
 // and the one direct light [colour, strength, where it comes from]
 export const ENVS = {
+  light: { ibl: 0.42, hemi: [0xffffff, 0x8a93a0, 0.2], sun: [0xfff8ee, 1.5, [5, 9, -6]] },
   studio: { ibl: 0.45, hemi: [0xdfe8ff, 0x20242b, 0.15], sun: [0xffffff, 1.2, [5, 9, -6]] },
   hangar: { ibl: 0.5, hemi: [0xfff1dc, 0x2a2c30, 0.15], sun: [0xfff0da, 0.8, [1.5, 10, -2.5]] },
   sky: { ibl: 0.5, hemi: [0xbfd9ff, 0x4a5a52, 0.15], sun: [0xfff3df, 2, [6, 10, -7]] },

@@ -1,0 +1,343 @@
+{
+ "id": "E201",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 242,
+ "title_ar": "نقاط القطع والمكثف والملف",
+ "title_en": "Breaker points, capacitor and coil",
+ "ata": [
+  "74",
+  "74-10"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف كيف تفتح الكامة نقاط القطع، وأي التماسين موصول بالأرض.",
+  "أن يفرّق بين الملف الأولي والملف الثانوي في عدد اللفات والوظيفة.",
+  "أن يشرح كيف يمنع المكثف القوس بين التماسين ويقوّي الشرارة معاً.",
+  "أن يقرأ سطح النقاط ويربط شكله بالسبب.",
+  "أن يشرح لماذا لا يفعل فتح النقاط شيئاً حين يصل السلك الأرضي الملف بالأرض."
+ ],
+ "objectives_en": [
+  "Describe how the cam opens the breaker points, and which contact is joined to ground.",
+  "Tell the primary coil from the secondary coil by their turns and their jobs.",
+  "Explain how the capacitor prevents the arc between the contacts and strengthens the spark at the same time.",
+  "Read the surface of the points and connect its look with the cause.",
+  "Explain why opening the points does nothing when the P-lead joins the coil to ground."
+ ],
+ "summary_ar": "تماسان يفترقان، ومكثف يستقبل التيار، وملفان على قلب واحد. ثلاث قطع تعمل في لحظة واحدة لتصنع الجهد العالي، وعطل القطعة الصغيرة بينها يحرق الأخرى ويُضعف الشرارة.",
+ "summary_en": "Two contacts part, a capacitor takes the current, and two coils share one core. Three parts work in one moment to make the high voltage, and a fault in the smallest one burns another and weakens the spark.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "النقاط الجديدة احترقت أيضاً",
+   "heading_en": "The new points burned as well",
+   "text": "محرك خشن على أحد الماغنيتوين. فتح الفني الغطاء فوجد نقاط القطع محروقة، فركّب نقاطاً جديدة. بعد مدة قصيرة عادت الخشونة، والنقاط الجديدة محروقة مثل القديمة. لم تكن النقاط هي السبب.\n\nفي الدرس E200 وصل المغناطيس إلى فجوة E وتيار الملف يمسك المجال. هنا نرى اللحظة التالية: ثلاث قطع تعمل معاً في أقل من طرفة عين، هي نقاط القطع والمكثف والملف. ومن يعرف دور كل واحدة يعرف لماذا احترقت النقاط مرتين.",
+   "text_en": "An engine runs rough on one of its magnetos. The mechanic opened the cover, found the breaker points burned, and fitted new ones. A short time later the roughness was back, and the new points were burned like the old ones. The points were not the cause.\n\nIn lesson E200 the magnet reached the E-gap while the coil's current held the field. Here we see the next moment: three parts that work together in less than the blink of an eye, the breaker points, the capacitor and the coil. Know the job of each, and you know why the points burned twice."
+  },
+  {
+   "type": "text",
+   "heading": "مفتاح تفتحه كامة",
+   "heading_en": "A switch that a cam opens",
+   "text": "نقاط القطع (Breaker points)، وهي نقاط القاطع في الدرس E083، تماسان صغيران من معدن يقاوم الاحتراق. الأول ثابت وموصول بجسم الماغنيتو، أي بالأرض، ويمكن ضبط موضعه. والثاني على نابض ورقي معزول عن الجسم وموصول بالملف.\n\nالنابض يضغط التماسين معاً. وعليه قطعة صغيرة هي تابع الكامة (Cam follower)، تلامس كامة تدور مع المغناطيس. حين يمر بروز الكامة يدفع التابع، فيبتعد التماسان ثم يعودان. ولأن الكامة مربوطة بعمود المغناطيس، مباشرة أو بتروس، تفتح النقاط دائماً في الموضع نفسه من الدوران.",
+   "text_en": "The breaker points are two small contacts made of a metal that resists burning. The first is fixed and joined to the magneto's housing, which is ground, and its position can be adjusted. The second sits on a leaf spring that is insulated from the housing and joined to the coil.\n\nThe spring presses the contacts together. On it is a small block, the cam follower, which rides on a cam that turns with the magnet. When the cam's lobe passes, it pushes the follower, and the contacts part and then come back. Because the cam is tied to the magnet's shaft, directly or through gears, the points always open at the same place in the turn."
+  },
+  {
+   "type": "text",
+   "heading": "ملفان على قلب واحد",
+   "heading_en": "Two coils on one core",
+   "text": "حول القلب الحديدي ملفان. الملف الأولي (Primary coil) لفات قليلة من سلك غليظ. طرف منه على الأرض، وطرف على التماس المعزول. فإذا أُغلقت النقاط اكتملت دائرته ومر فيه التيار الذي يمسك المجال.\n\nوفوقه الملف الثانوي (Secondary coil): آلاف اللفات من سلك رفيع معزول عن الأول. طرف منه على الأرض، وطرف يذهب إلى الموزّع ثم إلى الشمعة.\n\nلا يصل بين الملفين سلك، بل المجال. حين يتغير المجال في القلب يظهر جهد في كل لفة. لفات قليلة تعطي جهداً قليلاً، وآلاف اللفات تجمع جهداً يكفي ليقفز بين قطبي الشمعة. ويبقى الشرط الذي تعرفه: كلما كان التغيّر أسرع كان الجهد أعلى.",
+   "text_en": "Two coils go round the iron core. The primary coil has a few turns of thick wire. One end is at ground and the other is on the insulated contact. When the points close, its circuit is complete, and it carries the current that holds the field.\n\nOver it lies the secondary coil: thousands of turns of fine wire, insulated from the first. One end is at ground and the other goes to the distributor and then to the spark plug.\n\nNo wire carries the energy from one to the other; the field does. When the field in the core changes, a voltage appears in every turn. A few turns give a small voltage, and thousands of turns add up to a voltage high enough to jump between the plug's electrodes. The condition you know still holds: the faster the change, the higher the voltage."
+  },
+  {
+   "type": "text",
+   "heading": "لحظة الفتح",
+   "heading_en": "The moment of opening",
+   "text": "تبدأ النقاط بالافتراق، والتيار لا يحب أن ينقطع. رأيت السبب في الدرس E134: الملف يقاوم انقطاع تياره بجهد يصنعه بنفسه. والفتحة بين التماسين ما زالت أضيق من شعرة، فيقفز التيار فوقها قوساً كهربائياً (Electrical arc). وما دام القوس قائماً فالتيار مستمر، والمجال لا ينقلب إلا ببطء، والشرارة تضعف.\n\nهنا يأتي مكثف الماغنيتو (Magneto capacitor)، واسمه في كتب كثيرة Condenser. هو موصول على التوازي مع النقاط، فيجد التيار أمامه طريقاً أسهل من القفز: يدخل إلى المكثف ويشحنه. وحين يمتلئ المكثف تكون الفتحة قد اتسعت، ولا قوس. فينقطع التيار بسرعة، وينقلب المجال دفعة واحدة، ويخرج من الملف الثانوي الجهد العالي.\n\nفالقطعة نفسها تؤدي خدمتين: تحمي التماسين من الاحتراق، وتجعل التغيّر سريعاً.",
+   "text_en": "The points start to part, and the current does not like to be cut. You saw the reason in lesson E134: a coil resists the loss of its current with a voltage that it makes itself. The opening between the contacts is still narrower than a hair, so the current jumps across it as an electrical arc. While the arc lasts the current goes on, the field reverses only slowly, and the spark is weak.\n\nHere the magneto capacitor comes in; many books call it the condenser. It is joined in parallel with the points, so the current finds an easier way than jumping: it runs into the capacitor and charges it. By the time the capacitor is full, the opening has grown wide and there is no arc. So the current stops quickly, the field reverses all at once, and the high voltage comes out of the secondary coil.\n\nThe same part does two services: it protects the contacts from burning, and it makes the change fast."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "points_arc",
+   "caption": "لحظة الفتح مرتين: مع مكثف سليم، ثم وسلك المكثف مقطوع",
+   "caption_en": "The moment of opening, twice: with a good capacitor, then with the capacitor's lead broken",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "داخل الماغنيتو: نقاط القطع في الأسفل، والمكثف تحتها، والملف في الأعلى.",
+     "text_en": "Inside the magneto: the breaker points low down, the capacitor under them, and the coil at the top."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "النقاط مغلقة: يسري التيار من الملف عبر النابض والتماسين إلى الأرض، ويبقى المجال في القلب عالياً.",
+     "text_en": "Points closed: the current runs from the coil through the spring and the contacts to ground, and the field in the core stays high."
+    },
+    {
+     "at": 0.385,
+     "show": 0.4,
+     "text": "تدفع الكامة التابع فيفترق التماسان. التيار لا يقفز بينهما، بل يدخل إلى المكثف.",
+     "text_en": "The cam pushes the follower and the contacts part. The current does not jump between them; it runs into the capacitor."
+    },
+    {
+     "at": 0.43,
+     "show": 0.51,
+     "text": "انقطع التيار بسرعة، فانقلب المجال دفعة واحدة، وأعطى الملف الثانوي شرارة قوية.",
+     "text_en": "The current was cut quickly, so the field reversed all at once and the secondary coil gave a strong spark."
+    },
+    {
+     "at": 0.56,
+     "show": 0.735,
+     "text": "الآن سلك المكثف مقطوع: يقفز التيار قوساً بين التماسين، فينزل المجال ببطء، وتضعف الشرارة.",
+     "text_en": "Now the capacitor's lead is broken: the current jumps the contacts as an arc, the field falls slowly, and the spark is weak."
+    },
+    {
+     "at": 0.79,
+     "show": 0.95,
+     "text": "بعد ساعات من العمل: سطح متساوٍ مع المكثف السليم، وسطح خشن متبلور أسود الجوانب مع المقطوع.",
+     "text_en": "After hours of running: an even face with the good capacitor, and a coarse, crystalline face with black sides with the broken one."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث حين ينقطع المكثف؟",
+   "heading_en": "What happens when the capacitor is open?",
+   "text": "إذا انكسر سلك المكثف أو انقطعت دائرته من الداخل ضاعت الخدمتان معاً. تضعف الشرارة، ويضرب القوس التماسين في كل فتحة. وحرارة القوس مع أكسجين الهواء تأكل سطح المعدن حتى يصير خشناً متبلوراً، وتسودّ جوانبه.\n\nهذه هي قصة الفني في البداية. النقاط الأولى احترقت لأن المكثف مقطوع، والنقاط الجديدة وجدت المكثف نفسه. لذلك يُفحص المكثف كلما وُجدت النقاط على هذا الشكل.",
+   "text_en": "If the capacitor's lead breaks, or its circuit opens inside, both services are lost. The spark gets weak, and the arc strikes the contacts at every opening. The heat of the arc, with the oxygen of the air, eats the metal's surface until it is coarse and crystalline and its sides turn black.\n\nThat is the mechanic's story from the beginning. The first points burned because the capacitor was open, and the new points met the same capacitor. So the capacitor is checked whenever the points look like this."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: نقاط القطع والمكثف والملف داخل الماغنيتو الأيسر",
+   "label_en": "Show on the airplane: the breaker points, the capacitor and the coil inside the left magneto",
+   "parts": [
+    "breaker_points",
+    "magneto_capacitor",
+    "magneto_coil",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ سطح التماسين",
+   "title_en": "Read the face of the contacts",
+   "items": [
+    "رمادي مطفأ، خشن قليلاً ومتساوٍ: سليم. التماسان تآلفا ويلامس أحدهما الآخر جيداً.",
+    "تموّج بسيط ناعم بلا حفر عميقة: تآكل عادي.",
+    "قمة بارزة على تماس وحفرة تقابلها على الآخر: تُستبدل المجموعة.",
+    "خشن متبلور وجوانبه سوداء: ابحث عن مكثف مقطوع الدائرة.",
+    "مدخّن وملطخ بلا حفر ولا قمم: زيت وصل إلى التماسين، من تزييت زائد للكامة أو من بخار زيت."
+   ],
+   "items_en": [
+    "Dull grey, slightly rough and even: good. The contacts have worn in and meet each other well.",
+    "Slight, smooth unevenness without deep pits: normal wear.",
+    "A clear peak on one contact and a pit facing it on the other: the assembly is replaced.",
+    "Coarse and crystalline with black sides: look for a capacitor with an open circuit.",
+    "Smoky and smudged without pits or peaks: oil has reached the contacts, from too much oil on the cam or from oil vapor."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "السلك الأرضي: فتح بلا أثر",
+   "heading_en": "The P-lead: an opening without effect",
+   "text": "السلك الأرضي (P-lead) موصول بالطرف نفسه من الملف الأولي الذي تصل إليه النقاط، ونهايته الأخرى عند مفتاح الإشعال. على OFF يصل المفتاح هذا السلك بالأرض. فيصير للتيار طريقان إلى الأرض: عبر النقاط، وعبر المفتاح. تفتح النقاط فيبقى الطريق الثاني، ولا ينقطع التيار، ولا ينقلب المجال فجأة. يتغير ببطء، وجهده لا يكفي لشرارة.\n\nالنقاط ما زالت تفتح وتغلق كما كانت، لكن فتحها بلا أثر. ولهذا يختلف مفتاح الإشعال عن المفاتيح الأخرى: في موقع الإطفاء يغلق دائرة ولا يفتحها. والحركة التي ترى فيها السلك سليماً ومقطوعاً في الدرس E083.",
+   "text_en": "The P-lead is joined to the same end of the primary coil that the points are joined to, and its other end is at the ignition switch. In OFF the switch joins this lead to ground. Now the current has two ways to ground: through the points and through the switch. The points open, the second way remains, the current is not cut, and the field does not reverse suddenly. It changes slowly, and its voltage is not enough for a spark.\n\nThe points still open and close as before, but their opening has no effect. That is how the ignition switch differs from other switches: in its off position it closes a circuit instead of opening one. The motion that shows this lead whole and broken is in lesson E083."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الإشعال. موقع OFF يصل الملفين الأوليين في الماغنيتوين بالأرض",
+   "label_en": "Show in the cockpit: the ignition switch. Its OFF position joins the primary coils of both magnetos to ground",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "نقاط جديدة تعني توقيتاً جديداً",
+   "title_en": "New points mean new timing",
+   "text": "أي استبدال أو ضبط للنقاط يغيّر لحظة الفتح. بعده يُضبط التوقيت الداخلي عند فجوة E، ثم التوقيت مع المحرك. ولا تغمر المكثف ولا الملف الذي في داخله مكثف في سائل تنظيف، فقد يدخل السائل ويقصر الصفائح.",
+   "text_en": "Any replacement or adjustment of the points changes the moment of opening. After it, the internal timing is set at the E-gap, and then the timing to the engine. And never dip the capacitor, or a coil that contains one, in cleaning fluid: the fluid may get in and short its plates."
+  },
+  {
+   "type": "check",
+   "q_ar": "انحكّ عزل السلك الأرضي لأحد الماغنيتوين حتى لامس السلك هيكل الطائرة. المفتاح على BOTH. ماذا يحدث لهذا الماغنيتو؟",
+   "q_en": "The insulation of one magneto's P-lead has rubbed through, and the wire touches the airplane's structure. The switch is at BOTH. What happens to this magneto?",
+   "a_ar": "يتوقف عن إعطاء الشرارة كأن المفتاح أطفأه، لأن ملفه الأولي وجد طريقاً دائماً إلى الأرض. المحرك يعمل على الماغنيتو الآخر وحده. وهذا عكس السلك المقطوع تماماً: المقطوع لا ينطفئ ماغنيتوه، والملامس للهيكل لا يعمل ماغنيتوه.",
+   "a_en": "It stops giving sparks, as if the switch had turned it off, because its primary coil has found a permanent way to ground. The engine runs on the other magneto alone. This is the exact opposite of a broken lead: with a broken lead the magneto cannot be turned off, and with a lead touching the structure it cannot work."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المكثف يخزن الشرارة ثم يرسلها إلى الشمعة.» هو في دائرة الملف الأولي. عمله أن يستقبل التيار لحظة الفتح.\n\n«النقاط محروقة، فالعيب فيها.» قد يكون العيب في المكثف أو في زيت وصل إليها.\n\n«الجهد العالي يمر بين نقاط القطع.» الجهد العالي في الملف الثانوي، والنقاط تقطع تيار الأولي فقط.",
+   "text_en": "\"The capacitor stores the spark and then sends it to the plug.\" It belongs to the primary circuit. Its job is to take the current at the moment of opening.\n\n\"The points are burned, so the fault is in them.\" The fault may be in the capacitor, or in oil that reached them.\n\n\"The high voltage passes between the breaker points.\" The high voltage is in the secondary coil; the points only cut the primary current."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الكامة تفتح النقاط عند فجوة E، فيدخل تيار الملف الأولي إلى المكثف بدل أن يقفز قوساً، وينقلب المجال بسرعة، فيعطي الملف الثانوي جهداً عالياً. مكثف مقطوع يعني نقاطاً محروقة وشرارة ضعيفة معاً. والسلك الأرضي المتصل بالأرض يترك النقاط تفتح بلا أثر. بقي أن يصل الجهد إلى الأسطوانة الصحيحة، وهذا عمل الموزّع في الدرس E202.",
+   "text_en": "The cam opens the points at the E-gap, the primary current runs into the capacitor instead of jumping as an arc, the field reverses quickly, and the secondary coil gives a high voltage. An open capacitor means burned points and a weak spark together. A P-lead joined to ground lets the points open without effect. What remains is to bring the voltage to the right cylinder, and that is the work of the distributor in lesson E202."
+  }
+ ],
+ "key_terms": [
+  "breaker_points",
+  "cam_follower",
+  "primary_coil",
+  "secondary_coil",
+  "magneto_capacitor",
+  "arcing",
+  "self_induction",
+  "e_gap",
+  "p_lead",
+  "induced_voltage",
+  "magneto"
+ ],
+ "facts_used": [],
+ "parts": [
+  "breaker_points",
+  "magneto_capacitor",
+  "magneto_coil",
+  "magneto_rotor",
+  "magnetos",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف يوصل مكثف الماغنيتو بنقاط القطع؟",
+   "q_en": "How is the magneto capacitor joined to the breaker points?",
+   "choices_ar": [
+    "على التوازي معها، فيستقبل التيار حين تفتح",
+    "على التوالي مع الشمعة، فيزيد جهدها",
+    "بين البطارية والملف، فيشحنه",
+    "بين الموزّع والسلك، فيمنع التشويش"
+   ],
+   "choices_en": [
+    "In parallel with them, so it takes the current when they open",
+    "In series with the spark plug, so it raises its voltage",
+    "Between the battery and the coil, to charge it",
+    "Between the distributor and the lead, to stop interference"
+   ],
+   "answer": 0,
+   "explain_ar": "طرف منه عند التماس المعزول وطرف على الأرض، مثل النقاط نفسها. فإذا افترق التماسان وجد التيار طريقاً إليه.",
+   "explain_en": "One end is at the insulated contact and the other at ground, just like the points themselves. When the contacts part, the current finds its way into it."
+  },
+  {
+   "q_ar": "سطح التماسين خشن متبلور وجوانبه سوداء. ما أول ما تشك فيه؟",
+   "q_en": "The faces of the contacts are coarse and crystalline, with black sides. What do you suspect first?",
+   "choices_ar": [
+    "زيت زائد على الكامة",
+    "تآكل عادي لا يحتاج شيئاً",
+    "مكثف دائرته مقطوعة",
+    "ملف ثانوي مقصور"
+   ],
+   "choices_en": [
+    "Too much oil on the cam",
+    "Normal wear that needs nothing",
+    "A capacitor with an open circuit",
+    "A shorted secondary coil"
+   ],
+   "answer": 2,
+   "explain_ar": "بلا مكثف يعمل يضرب القوس التماسين في كل فتحة، فيأكل السطح ويسوّد الجوانب. الزيت يترك سطحاً مدخناً ملطخاً بلا هذا التبلور.",
+   "explain_en": "Without a working capacitor the arc strikes the contacts at every opening, eats the surface and blackens the sides. Oil leaves a smoky, smudged face without these crystals."
+  },
+  {
+   "q_ar": "لماذا يعطي الملف الثانوي جهداً أعلى بكثير من الأولي؟",
+   "q_en": "Why does the secondary coil give a much higher voltage than the primary?",
+   "choices_ar": [
+    "لأن سلكه أغلظ",
+    "لأن له آلاف اللفات، والمجال نفسه يتغير في كل لفة",
+    "لأنه موصول بالبطارية",
+    "لأن النقاط تفتح دائرته هو"
+   ],
+   "choices_en": [
+    "Because its wire is thicker",
+    "Because it has thousands of turns, and the same field changes in every turn",
+    "Because it is joined to the battery",
+    "Because the points open its own circuit"
+   ],
+   "answer": 1,
+   "explain_ar": "كل لفة تضيف جهدها. الأولي لفات قليلة من سلك غليظ، والثانوي لفات كثيرة جداً من سلك رفيع.",
+   "explain_en": "Every turn adds its voltage. The primary has a few turns of thick wire, the secondary very many turns of fine wire."
+  },
+  {
+   "q_ar": "المفتاح على OFF والمروحة تدور قليلاً، فتفتح النقاط. لماذا لا تولد شرارة في نظام سليم؟",
+   "q_en": "The switch is at OFF and the propeller turns a little, so the points open. Why is there no spark in a sound system?",
+   "choices_ar": [
+    "لأن المفتاح يوقف المغناطيس",
+    "لأن المفتاح يقطع السلك إلى الشمعة",
+    "لأن المكثف يفرغ في البطارية",
+    "لأن تيار الملف الأولي يبقى له طريق إلى الأرض عبر المفتاح، فلا ينقطع"
+   ],
+   "choices_en": [
+    "Because the switch stops the magnet",
+    "Because the switch cuts the lead to the plug",
+    "Because the capacitor discharges into the battery",
+    "Because the primary current still has a way to ground through the switch, so it is not cut"
+   ],
+   "answer": 3,
+   "explain_ar": "الشرارة تحتاج انقطاعاً مفاجئاً. ما دام الطريق عبر السلك الأرضي مغلقاً إلى الأرض يتغير المجال ببطء، والجهد لا يكفي.",
+   "explain_en": "The spark needs a sudden cut. While the way through the P-lead to ground is closed, the field changes slowly and the voltage is not enough."
+  },
+  {
+   "q_ar": "ماذا يجب بعد استبدال نقاط القطع؟",
+   "q_en": "What is needed after the breaker points are replaced?",
+   "choices_ar": [
+    "لا شيء إن كان السطح نظيفاً",
+    "ضبط التوقيت الداخلي ثم توقيت الماغنيتو مع المحرك",
+    "زيادة زيت الكامة حتى يصل إلى التماسين",
+    "تبديل أسلاك الشمعات كلها"
+   ],
+   "choices_en": [
+    "Nothing, if the faces are clean",
+    "Setting the internal timing and then the magneto's timing to the engine",
+    "More oil on the cam until it reaches the contacts",
+    "Changing all the spark plug leads"
+   ],
+   "answer": 1,
+   "explain_ar": "لحظة الفتح تتبع موضع التماسين، فتغييرهما يغيّر التوقيت الداخلي ومعه التوقيت مع المحرك.",
+   "explain_en": "The moment of opening depends on where the contacts sit, so changing them changes the internal timing, and with it the timing to the engine."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-3 (primary circuit: points, condenser in parallel, coil of few turns; the condenser prevents arcing and hastens the collapse), Figure 4-5; p. 4-4 to 4-5 (leaf spring, insulated and grounded contacts, cam follower, felt oiler, cam driven by the rotor shaft or through gears), Figures 4-6 and 4-8; p. 4-6 (secondary coil); p. 4-8 to 4-9 (ignition switch and ground, slow change in OFF), Figures 4-15 and 4-16; p. 4-19 (an arc without a condenser burns the points and lowers the voltage); p. 4-39 to 4-41 (contact surfaces, cleaning), Figures 4-66 to 4-69"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-56 to 12-57 (self-inductance)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19, p. 8-16 (point surfaces, point gap and internal timing); par. 8-20, p. 8-17 (check the timing again after the points are adjusted or replaced)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 to 7-35 (two magnetos, ignition switch positions)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ماغنيتو هذا المحرك يعمل بنقاط قطع وكامة على عمود المغناطيس، وشكل القطع في المجسم.",
+   "reason": "The parts catalog of this engine's magneto was not opened. PP Figure 4-17 (p. 4-10) shows these parts in a magneto of this kind; the part cards carry the same note."
+  },
+  {
+   "claim_ar": "سلك أرضي يلامس الهيكل يوقف ماغنيتوه والمفتاح على BOTH.",
+   "reason": "Follows directly from PP p. 4-9 (a closed way to ground through the switch makes the magneto inoperative); the book does not print this fault."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

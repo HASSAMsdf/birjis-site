@@ -1,0 +1,336 @@
+{
+ "id": "E187",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 223,
+ "title_ar": "برميل الأسطوانة ورأسها وزعانف التبريد",
+ "title_en": "Cylinder barrel, head and cooling fins",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يعلل اختيار الفولاذ للبرميل والألمنيوم للرأس.",
+  "أن يشرح كيف تصنع الحرارة وصلة لا يتسرب منها الغاز بين الرأس والبرميل.",
+  "أن يفسر لماذا يُصنع بعض البراميل أضيق قرب الرأس، وماذا يحدث له وهو ساخن.",
+  "أن يربط مساحة الزعانف بمكان الحرارة، ويحكم على خطورة الكسر من موضعه."
+ ],
+ "objectives_en": [
+  "Give the reasons for a steel barrel and an aluminum head.",
+  "Explain how heat makes a gastight joint between the head and the barrel.",
+  "Explain why some barrels are made narrower near the head, and what happens to them when hot.",
+  "Connect the fin area to where the heat is, and judge how serious a break is from its place."
+ ],
+ "summary_ar": "أسطوانة محرك السيسنا معدنان في قطعة واحدة. كيف تشد الحرارة الرأس على البرميل، ولماذا يبدأ بعض البراميل أضيق من جهة النار ثم يستقيم، ولماذا الكسر الصغير في جهة العادم أخطر من مثله في جهة السحب.",
+ "summary_en": "The cylinder of the Cessna's engine is two metals in one piece. How heat clamps the head onto the barrel, why some barrels start out narrower toward the fire and then come straight, and why a small break on the exhaust side is worse than the same break on the intake side.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "في الأسطوانة الواحدة مكانان لا يتشابهان. في طرفها الخارجي نار وضغط، وفي طرفها الداخلي زيت وعمود يدور. وبينهما مكبس وحلقات تحتك بالجدار بلا توقف. معدن واحد لا يناسب الطرفين، لذلك صُنعت الأسطوانة من معدنين.\n\nالدرس E066 عرّفك بالأسطوانة كلها، والدرس E151 شرح لماذا لها زعانف. هنا ننظر من قرب إلى ثلاثة أسئلة: كيف يمسك الرأس بالبرميل؟ ولماذا يُصنع بعض البراميل أضيق من جهة الرأس؟ ولماذا لا تتوزع الزعانف بالتساوي؟ من يعرف الجواب يعرف أين يبحث عن الشق.",
+   "text_en": "One cylinder holds two places that are nothing alike. At its outer end there is fire and pressure, and at its inner end there is oil and a turning shaft. Between them a piston and its rings rub on the wall without a pause. One metal does not suit both ends, so the cylinder is made of two.\n\nLesson E066 introduced the whole cylinder, and lesson E151 explained why it has fins. Here we look closely at three questions. How does the head hold on to the barrel? Why are some barrels made narrower toward the head? And why are the fins not spread evenly? Whoever knows the answers knows where to look for the crack."
+  },
+  {
+   "type": "text",
+   "heading": "معدنان، ولكل واحد سبب",
+   "heading_en": "Two metals, each for a reason",
+   "text": "برميل الأسطوانة (Cylinder barrel) من سبيكة فولاذ في أغلب المحركات. الفولاذ يحمل الضغط، ويصبر على احتكاك الحلقات. ولكي يصبر أكثر يُقسّى سطحه الداخلي: يُعرَّض وهو ساخن جداً لغاز يعطيه النيتروجين، فتتكوّن فيه طبقة صلبة رقيقة. هذه هي النتردة (Nitriding). ثم يُصقل بخطوط دقيقة متقاطعة تساعد الحلقات الجديدة على أن تأخذ مكانها. أما زعانفه فمخروطة من معدنه نفسه، ولا تُلحم عليه.\n\nورأس الأسطوانة (Cylinder head) من سبيكة ألمنيوم. الألمنيوم خفيف، وينقل الحرارة بسرعة، وتسهل فيه الزعانف العميقة المتقاربة. وباطنه في أغلب المحركات قريب من نصف كرة، لأنه شكل أقوى، ويساعد على خروج الغازات المحترقة.\n\nلكن الألمنيوم أليَن من الفولاذ. لذلك يأخذ كل مكان يتعرض للطرق أو الاحتكاك أو اللولبة قطعة أقسى تُركّب فيه: مقعد لكل صمام، ودليل لكل ساق، وجلبة لكل شمعة.",
+   "text_en": "The cylinder barrel is steel alloy in most engines. Steel carries the pressure and puts up with the rubbing of the rings. To put up with more of it, its inner surface is hardened: while very hot it is exposed to a gas that gives it nitrogen, and a thin hard layer forms. This is nitriding. Then it is honed with fine crossing lines that help new rings to settle. Its fins are machined from its own metal. They are not welded on.\n\nThe cylinder head is aluminum alloy. Aluminum is light, carries heat away quickly, and takes deep, closely spaced fins easily. Its inside is close to half a ball in most engines, because that shape is stronger and helps the burned gases to leave.\n\nBut aluminum is softer than steel. So every place that is hammered, rubbed or threaded is given a harder piece set into it: a seat for each valve, a guide for each stem and a bushing for each spark plug."
+  },
+  {
+   "type": "text",
+   "heading": "وصلة تصنعها الحرارة",
+   "heading_en": "A joint made by heat",
+   "text": "كيف يمسك الألمنيوم بالفولاذ فلا يمر الغاز بينهما؟ بالتمدد الحراري (Thermal expansion) الذي درسته في E107.\n\nيُسخَّن الرأس فيتسع، ويُبرَّد البرميل فيضيق، ثم يُلف الرأس على أسنان لولبية في طرف البرميل. بعد ذلك يبرد الرأس فينكمش، ويدفأ البرميل فيتمدد، فيضغط أحدهما على الآخر من كل الجهات. لا حشوة هنا ولا براغي.\n\nلذلك لا تُفك هذه الوصلة في العمل على الطائرة. إذا خرجت الأسطوانة من الخدمة استُبدلت مجموعة واحدة، ومعها المكبس والحلقات والصمامات ونوابضها. وإن رأيت أثراً أسود أو زيتياً عند خط الالتقاء فلا تمسحه وتنسه: ابحث عن مصدره أولاً.",
+   "text_en": "How does aluminum hold steel so that no gas passes between them? By the thermal expansion you studied in E107.\n\nThe head is heated and grows wider, the barrel is chilled and grows narrower, and the head is screwed onto threads at the end of the barrel. Then the head cools and shrinks, the barrel warms and grows, and each presses on the other all the way around. There is no gasket here, and there are no bolts.\n\nThat is why this joint is not taken apart when you work on the airplane. When a cylinder leaves service it is replaced as one assembly, together with the piston, the rings, the valves and their springs. And if you see a black or oily trace at the line where they meet, do not wipe it off and forget it. Find its source first."
+  },
+  {
+   "type": "text",
+   "heading": "أضيق من جهة الرأس، عمداً",
+   "heading_en": "Narrower toward the head, on purpose",
+   "text": "قِس بعض البراميل وهي باردة، تجد قطرها قرب الرأس أصغر قليلاً. هذا ليس عيباً. اسمه تضييق البرميل (Choke).\n\nفكّر أين النار. الطرف القريب من الرأس يسخن أكثر من الطرف المثبت على علبة المرفق، فيتمدد أكثر. لو كان البرميل مستقيماً وهو بارد لاتسع أعلاه حين يعمل، ولتغيّر الفراغ حول المكبس على طول الشوط. وحين يبدأ أضيق هناك يأخذه التمدد إلى قطر متقارب من أوله إلى آخره.\n\nوللتضييق فائدة ثانية: الاهتراء أشد في أعلى الجدار، كما رأيت في الدرس E216، فيبدأ ذلك المكان وفيه معدن زائد. ولهذا لا تحكم على برميل بارد من رقم واحد. اقرأ في دليل العَمرة شكله الذي صُنع به أولاً.",
+   "text_en": "Measure some barrels cold and you find that the bore is slightly smaller near the head. That is not a defect. It is called choke.\n\nThink of where the fire is. The end near the head gets hotter than the end fixed to the crankcase, so it grows more. If the barrel were straight when cold, its top would widen when it runs, and the gap around the piston would change along the stroke. When it starts narrower there, the growth brings it to nearly the same bore from one end to the other.\n\nChoke has a second use: wear is greatest at the top of the wall, as you saw in lesson E216, so that place starts out with metal to spare. That is why you do not judge a cold barrel by one number. First read in the overhaul manual the shape it was made with."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bore_straightens",
+   "caption": "الأسطوانة الأمامية اليمنى من فوق، وتحتها مقطع فيها. فروق المقاس مبالغ فيها كثيراً لتراها، وتوزيع الزعانف رسم للفكرة.",
+   "caption_en": "The front right cylinder from above, with a cut through it. The differences in size are drawn far larger than they are so that you can see them, and the spread of the fins is a drawing of the idea.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "قطعتان من معدنين: برميل فولاذي على علبة المرفق، ورأس ألمنيوم. في طرف البرميل أسنان لولبية.",
+     "text_en": "Two pieces of two metals: a steel barrel on the crankcase and an aluminum head. At the end of the barrel there are threads."
+    },
+    {
+     "at": 0.1,
+     "show": 0.2,
+     "text": "يُسخَّن الرأس فيتسع، ويُبرَّد البرميل فيضيق. صار بينهما فراغ يكفي ليدخل أحدهما في الآخر.",
+     "text_en": "The head is heated and grows wider, and the barrel is chilled and grows narrower. Now there is enough room for one to go into the other."
+    },
+    {
+     "at": 0.22,
+     "show": 0.42,
+     "text": "يُلف الرأس على الأسنان، ثم يعودان إلى حرارة واحدة. ينكمش الرأس ويتمدد البرميل، فتنغلق الوصلة على الغاز.",
+     "text_en": "The head is screwed onto the threads, then both come back to one temperature. The head shrinks, the barrel grows, and the joint closes on the gas."
+    },
+    {
+     "at": 0.44,
+     "show": 0.58,
+     "text": "البرميل بارد: قطره أضيق من جهة الرأس. قارن الجدار بالخط المتقطع، وانظر إلى الفراغ حول المكبس.",
+     "text_en": "The barrel is cold: its bore is narrower toward the head. Compare the wall with the dashed line, and look at the gap around the piston."
+    },
+    {
+     "at": 0.6,
+     "show": 0.78,
+     "text": "المحرك يعمل: الطرف القريب من النار يسخن أكثر فيتمدد أكثر. يستقيم الجدار، ويتساوى الفراغ على طول الشوط.",
+     "text_en": "The engine runs: the end near the fire gets hotter and grows more. The wall comes straight, and the gap is even along the stroke."
+    },
+    {
+     "at": 0.8,
+     "show": 0.98,
+     "text": "أشد الحرارة حول صمام العادم. لذلك يأخذ الرأس في جهته زعانف أكثر وأعمق، فتخرج الحرارة إلى الهواء أسرع.",
+     "text_en": "The heat is strongest around the exhaust valve. So the head gets more and deeper fins on its side, and the heat goes out to the air faster."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البرميل والرأس وصواميل القاعدة في الأسطوانة الأمامية اليمنى",
+   "label_en": "Show on the airplane: the barrel, the head and the base nuts of the front right cylinder",
+   "parts": [
+    "cylinder_barrel",
+    "cylinder_head",
+    "cylinder_base_nut"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تكثر الزعانف حول العادم؟",
+   "heading_en": "Why are there more fins around the exhaust?",
+   "text": "الزعنفة سطح يمر عليه الهواء. كلما كانت أرق وأعمق زاد السطح في المكان نفسه، وتكون أسمك عند أصلها من طرفها.\n\nلكن حرارة الرأس ليست متساوية. من جهة السحب تدخل شحنة باردة في كل دورة، ومن جهة العادم تخرج الغازات المحترقة. لذلك منطقة صمام العادم أسخن مكان في باطن الأسطوانة، ويُعطى الرأس فوقها من الخارج مساحة زعانف أكبر.\n\nمن هنا تفهم حكماً يبدو غريباً: كسران بالطول نفسه في رأس واحد، والذي في جهة العادم أخطر. فالمكان الذي فقد مبرّده هو أكثر مكان يحتاج إليه، وهناك تظهر بقعة ساخنة. والأمر نفسه قرب جلبة الشمعة.\n\nوفي 172S حواجز بين الأسطوانات تجبر الهواء على أن يلتف حول هذه الزعانف (الدرس E070). وفي الطائرات ذات الشاشات مجس في رأس كل أسطوانة يقيس حرارة المعدن نفسه.",
+   "text_en": "A fin is a surface that air passes over. The thinner and deeper the fins are, the more surface fits in the same place, and each is thicker at its base than at its tip.\n\nBut the head is not equally hot everywhere. On the intake side a cold charge comes in on every cycle, and on the exhaust side the burned gases go out. So the region of the exhaust valve is the hottest place inside the cylinder, and the head is given more fin area outside it.\n\nFrom this you understand a rule that sounds strange: two breaks of the same length in one head, and the one on the exhaust side is the more dangerous. The place that lost its cooling is the place that needs it most, and there a hot spot appears. The same is true near a spark plug bushing.\n\nIn the 172S, baffles between the cylinders force the air to wrap around these fins (lesson E070). In the airplanes with screens, a probe in the head of every cylinder measures the temperature of the metal itself."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: حرارة رؤوس الأسطوانات في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the cylinder head temperatures on the engine indication strip",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "صواميل صغيرة تمسك الأسطوانة كلها",
+   "title_en": "Small nuts hold the whole cylinder",
+   "text": "الضغط الذي يدفع المكبس إلى الداخل يدفع الرأس إلى الخارج بالقدر نفسه. والذي يرده هو صواميل قاعدة الأسطوانة (Cylinder base nuts) على علبة المرفق. شدها الخاطئ قد يتلف الأسطوانة ثم المحرك كله. ترتيب الشد وعزمه من دليل صانع المحرك وحده، ولا يعطيهما هذا الدرس.",
+   "text_en": "The pressure that drives the piston inward pushes the head outward just as hard. What holds it back is the cylinder base nuts on the crankcase. Tightening them wrongly can ruin the cylinder and then the whole engine. The order and the torque come only from the engine maker's manual, and this lesson does not give them."
+  },
+  {
+   "type": "steps",
+   "title": "افحص الأسطوانة من الخارج",
+   "title_en": "Inspect a cylinder from outside",
+   "items": [
+    "نظّف ما بين الزعانف أولاً. الوسخ يخفي الشق ويمنع الهواء.",
+    "تتبع كل زعنفة بضوء قوي من طرفها إلى أصلها. الشق القريب من الطرف يُعالج ضمن ما يسمح به الدليل، والشق عند الأصل سبب لرفض الأسطوانة.",
+    "أعطِ جهة العادم وما حول جلبتي الشمعتين وقتاً أطول.",
+    "اجمع أماكن الكسر المتجاورة وقارنها بحد دليل الصانع. لا تسوِّ حافة حادة بالمبرد قبل أن تقرأ الحد.",
+    "انظر إلى خط التقاء الرأس بالبرميل، ثم إلى شفة القاعدة تحت الصواميل: زيت، أو سواد، أو أثر حركة.",
+    "افحص الحواجز حول الأسطوانة: شق، أو انبعاج، أو مثبت مرتخٍ."
+   ],
+   "items_en": [
+    "Clean between the fins first. Dirt hides a crack and keeps the air out.",
+    "Follow every fin with a strong light from its tip to its base. A crack near the tip is dealt with as far as the manual allows, and a crack at the base is a reason to reject the cylinder.",
+    "Give more time to the exhaust side and to what is around the two spark plug bushings.",
+    "Add up the breaks that lie next to each other and compare them with the limit in the maker's manual. Do not file a sharp edge before you have read the limit.",
+    "Look at the line where the head meets the barrel, then at the base flange under the nuts: oil, black traces, or signs of movement.",
+    "Check the baffles around the cylinder: a crack, a dent, or a loose fastener."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "برميل جديد بارد، قطره قرب الرأس أصغر منه في الأسفل. وبرميل قديم، قطره قرب الرأس أكبر. ماذا يقول كل واحد؟",
+   "q_en": "A new barrel is cold, and its bore is smaller near the head than lower down. In an old barrel the bore is larger near the head. What does each one say?",
+   "a_ar": "الأول قد يكون مضيّقاً كما صُنع، والحرارة ستقرّبه من الاستقامة. والثاني اهترأ في أعلاه أكثر من أسفله. والحكم في الحالتين يحتاج إلى الشكل الأصلي وحدود دليل العَمرة.",
+   "a_en": "The first may be choked, as it was made, and heat will bring it close to straight. The second has worn more at the top than at the bottom. In both cases the verdict needs the original shape and the limits in the overhaul manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن تظن أن الرأس يُفك عن البرميل كما في السيارة. ثم أن ترى التضييق عيباً. ثم أن تقول «الكسر صغير» قبل أن تسأل أين هو. ثم أن تسوّي زعنفة بالمبرد لتبدو جميلة، فتأخذ من سطح التبريد بلا حساب.\n\nالخلاصة: برميل فولاذي للاحتكاك، ورأس ألمنيوم للحرارة، ووصلة شدّتها الحرارة نفسها. البرميل المضيّق يستقيم حين يسخن. والزعانف أكثر حيث الحرارة أكثر، فاسأل عن مكان الكسر قبل طوله.",
+   "text_en": "The most common mistake is to think that the head comes off the barrel as it does in a car. Next is to take choke for a defect. Next is to say \"the break is small\" before asking where it is. Next is to file a fin to make it look good, and so to take away cooling surface without counting it.\n\nSummary: a steel barrel for the rubbing, an aluminum head for the heat, and a joint tightened by heat itself. A choked barrel comes straight when it warms. And there are more fins where there is more heat, so ask where the break is before you ask how long it is."
+  }
+ ],
+ "key_terms": [
+  "cylinder",
+  "cylinder_barrel",
+  "cylinder_head",
+  "cylinder_choke",
+  "cylinder_bore",
+  "thermal_expansion",
+  "crosshatch_pattern",
+  "cooling_fins",
+  "cooling_baffle",
+  "engine_hot_spot",
+  "cylinder_head_temperature"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cylinder_barrel",
+  "cylinder_head",
+  "cylinder_base_nut",
+  "cht_probe",
+  "intercylinder_baffle",
+  "cylinder_assembly"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يُسخَّن الرأس ويُبرَّد البرميل قبل جمعهما؟",
+   "q_en": "Why is the head heated and the barrel chilled before they are joined?",
+   "choices_ar": [
+    "ليلين الفولاذ فتُقطع فيه الأسنان",
+    "لتذوب بينهما مادة اللصق",
+    "ليتسع الرأس ويضيق البرميل، ثم يشد أحدهما على الآخر عند حرارة واحدة",
+    "ليُفك أحدهما عن الآخر بسهولة في الورشة"
+   ],
+   "choices_en": [
+    "To soften the steel so that threads can be cut in it",
+    "To melt the glue between them",
+    "So that the head grows and the barrel shrinks, and then each grips the other at one temperature",
+    "So that they come apart easily in the workshop"
+   ],
+   "answer": 2,
+   "explain_ar": "الفرق في الحجم موجود في لحظة الجمع فقط. بعدها ينكمش الرأس ويتمدد البرميل، فتصير الوصلة مانعة لتسرب الغاز.",
+   "explain_en": "The difference in size exists only at the moment of joining. After that the head shrinks and the barrel grows, so the joint becomes gastight."
+  },
+  {
+   "q_ar": "برميل مضيّق عند الرأس وهو بارد. ماذا يحدث حين يعمل المحرك؟",
+   "q_en": "A barrel is choked near the head when cold. What happens when the engine runs?",
+   "choices_ar": [
+    "يتمدد الطرف الأسخن أكثر، فيتقارب القطر على طول الشوط",
+    "يضيق أكثر حتى يمسك المكبس",
+    "لا يتغير، فالفولاذ لا يتمدد",
+    "يتسع الطرف الذي على علبة المرفق أكثر من غيره"
+   ],
+   "choices_en": [
+    "The hotter end grows more, so the bore becomes nearly equal along the stroke",
+    "It narrows further until it grips the piston",
+    "Nothing changes, because steel does not expand",
+    "The end on the crankcase widens more than the rest"
+   ],
+   "answer": 0,
+   "explain_ar": "النار قرب الرأس، فالتمدد هناك أكبر. صُنع أضيق ليصل إلى القطر المناسب وهو ساخن.",
+   "explain_en": "The fire is near the head, so the growth is greatest there. It was made narrower so that it reaches the right bore when hot."
+  },
+  {
+   "q_ar": "في رأس واحد كسران بالطول نفسه. أيهما أخطر؟",
+   "q_en": "There are two breaks of the same length in one head. Which is the more dangerous?",
+   "choices_ar": [
+    "الذي في جهة السحب، لأن الهواء هناك أبرد",
+    "كلاهما سواء ما دام الطول واحداً",
+    "الذي في زعانف البرميل دائماً",
+    "الذي في جهة العادم أو قرب جلبة شمعة"
+   ],
+   "choices_en": [
+    "The one on the intake side, because the air there is colder",
+    "They are the same as long as the length is the same",
+    "Always the one in the barrel's fins",
+    "The one on the exhaust side or near a spark plug bushing"
+   ],
+   "answer": 3,
+   "explain_ar": "هناك حرارة أكثر تحتاج إلى سطح أكثر. فقد السطح في ذلك المكان يصنع بقعة ساخنة.",
+   "explain_en": "There is more heat there and it needs more surface. Losing the surface in that place makes a hot spot."
+  },
+  {
+   "q_ar": "وجدت شقاً وصل إلى أصل زعنفة في الرأس. ما الحكم؟",
+   "q_en": "You find a crack that has reached the base of a fin on the head. What is the verdict?",
+   "choices_ar": [
+    "يُبرى بالمبرد حتى يختفي ثم يُطلى",
+    "سبب لرفض الأسطوانة، ويُرجع إلى دليل الصانع",
+    "لا يهم، فالشقوق في الزعانف كلها عادية",
+    "يُلحم على الطائرة"
+   ],
+   "choices_en": [
+    "File it until it disappears, then paint it",
+    "It is a reason to reject the cylinder, and you go to the maker's manual",
+    "It does not matter, because all cracks in fins are normal",
+    "Weld it on the airplane"
+   ],
+   "answer": 1,
+   "explain_ar": "الشق في طرف الزعنفة قد يُعالج. أما عند الأصل فهو في جسم الرأس الذي يحمل الضغط.",
+   "explain_en": "A crack at the tip of a fin may be dealt with. At the base it is in the body of the head, which carries the pressure."
+  },
+  {
+   "q_ar": "ما الذي يمنع ضغط الاحتراق من دفع الأسطوانة بعيداً عن المحرك؟",
+   "q_en": "What keeps the pressure of combustion from pushing the cylinder off the engine?",
+   "choices_ar": [
+    "حواجز التبريد",
+    "غطاء صندوق الأذرع",
+    "صواميل القاعدة على علبة المرفق",
+    "وزن المكبس"
+   ],
+   "choices_en": [
+    "The cooling baffles",
+    "The rocker box cover",
+    "The base nuts on the crankcase",
+    "The weight of the piston"
+   ],
+   "answer": 2,
+   "explain_ar": "الضغط يدفع الرأس إلى الخارج كما يدفع المكبس إلى الداخل. لذلك يأتي ترتيب شد هذه الصواميل وعزمه من دليل الصانع وحده.",
+   "explain_en": "The pressure pushes the head outward just as it pushes the piston inward. That is why the order and the torque of these nuts come only from the maker's manual."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-14 (cylinder assembly, head heated and screwed onto the chilled barrel, aluminum head, semispherical inside; Figures 1-16 and 1-17), p. 1-15 (cylinder heads, valve guides and seats, plug bushings, fins, exhaust valve region; cylinder barrels, nitriding, honing, choke, threads; Figure 1-18)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-36 (cooling fin inspection, fin area, hot spot), p. 6-37 (baffles and deflectors, cylinder head temperature probe)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4 (cracks in the cylinder head), p. 10-11 (fin breakage near the plug bushings and on the exhaust side), p. 10-18 (a choked bore gives a straight wall when the engine is hot), p. 10-41 (cylinder replaced as an assembly, hold-down nuts)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (air-cooled engine with four horizontally opposed cylinders)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-33 (cylinder head temperature, a thermocouple in each head)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "برميل هذا المحرك فولاذي منترد ورأسه ألمنيوم مجموعان بالحرارة واللولب، والبرميل مضيّق قرب الرأس.",
+   "reason": "وصف PP ص 1-14 و1-15 عام للأسطوانات المبرّدة بالهواء، ويقول «أغلب» و«بعض». نوع المعالجة والتضييق في محرك 172S من وثائق صانع المحرك، ولم تُفتح."
+  },
+  {
+   "claim_ar": "في رأس هذا المحرك زعانف أكثر من جهة العادم.",
+   "reason": "PP ص 1-15 يقوله لرؤوس المحركات المبرّدة بالهواء عموماً. شكل زعانف هذا المحرك من كتالوج قطعه، ولم يُفتح، والمجسّم رسم عام."
+  },
+  {
+   "claim_ar": "أثر أسود أو زيتي عند خط التقاء الرأس بالبرميل قد يدل على تسرب.",
+   "reason": "ممارسة عامة مذكورة في الدرس E066 وبطاقة القطعة، ولم نجدها بنصها في PP."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

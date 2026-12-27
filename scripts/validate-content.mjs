@@ -220,6 +220,8 @@ for (const track of ["engineer", "pilot"]) {
 // ---- parts
 const vp = schema("part"); const pdir = path.join(ROOT, "content/c172/parts"); const pfiles = fs.existsSync(pdir) ? fs.readdirSync(pdir).filter((f) => f.endsWith(".json")) : [];
 const LIDS = new Set([...CAT.engineer, ...CAT.pilot].map((l) => l.id));
+// one Arabic name has one English in the app's dictionary: a lesson called like a part must carry the part's English name
+{ const en = new Map(PCAT.map((p) => [p.name_ar, p])); for (const l of [...CAT.engineer, ...CAT.pilot]) { const p = en.get(l.title_ar); if (p && p.name_en !== l.title_en) err(`catalog/${l.id}`, `title «${l.title_en}» but the part ${p.id} of the same Arabic name is «${p.name_en}»`); } }
 for (const c of PCAT) {
   if (ONLY.length && !ONLY.includes(c.id)) continue;
   const f = `${c.id}.json`, where = `parts/${f}`;

@@ -1,0 +1,357 @@
+{
+ "id": "E224",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 192,
+ "title_ar": "سعة البطارية وشحنها وفحص سائلها",
+ "title_en": "Battery capacity, charge and electrolyte checks",
+ "ata": [
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يفرّق بين سعة البطارية وحالة شحنها وصحتها.",
+  "أن يقرأ المكثاف ويصحح القراءة للحرارة، ويعرف متى لا يصدّقها.",
+  "أن يشرح لماذا يبدأ تيار الشحن كبيراً ثم يصغر، وكيف يُشحن بأمان.",
+  "أن يذكر ما يحمي العامل من الحمض ومن الغاز."
+ ],
+ "objectives_en": [
+  "Tell apart the capacity of a battery, its state of charge and its health.",
+  "Read a hydrometer, correct the reading for temperature, and know when not to trust it.",
+  "Explain why the charging current starts large and then shrinks, and how to charge safely.",
+  "Name what protects the worker from the acid and from the gas."
+ ],
+ "summary_ar": "بطارية تدير المحرك كل صباح قد لا تكفيك إن توقف المولد. ثلاثة أسئلة تفصل بينهما: كم تتسع، وكم فيها الآن، وهل ما زالت سليمة. وكيف تقرأ المكثاف وتشحن دون حريق أو حرق.",
+ "summary_en": "A battery that turns the engine every morning may not carry you if the alternator stops. Three questions tell the difference: how much it holds, how much is in it now, and whether it is still healthy. And how to read the hydrometer and charge without a fire or a burn.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "بطاريتك تدير المحرك كل صباح. فهل تكفيك لو توقف المولد في الطيران؟ لا تعرف بعد. إدارة المحرك ثوانٍ، أما تغذية الأجهزة فوقت طويل.\n\nعندك ثلاثة أسئلة مختلفة. كم تتسع البطارية؟ هذه السعة. كم فيها الآن؟ هذه حالة الشحن (State of charge). وهل ما زالت تتسع لما كانت تتسع له وهي جديدة؟ هذه صحتها. ولكل سؤال أداة، ومن يخلط بينها يطمئن إلى بطارية متعبة.",
+   "text_en": "Your battery turns the engine every morning. Would it carry you if the alternator stopped in flight? You do not know yet. Turning the engine takes seconds; feeding the equipment takes a long time.\n\nYou have three different questions. How much does the battery hold? That is its capacity. How much is in it now? That is its state of charge. And does it still hold what it held when it was new? That is its health. Each question has its own tool, and whoever mixes them up trusts a tired battery."
+  },
+  {
+   "type": "text",
+   "heading": "السعة: تيار في زمن",
+   "heading_en": "Capacity: current over time",
+   "text": "سعة البطارية (Battery capacity) تُقاس بالأمبير ساعة (Ampere-hour). هي حاصل ضرب التيار في الزمن حتى تفرغ. فإذا سحبت تياراً مضاعفاً فلن تنتظر أكثر من نصف الزمن.\n\nوفي قائمة معدات 172S بطارية سعتها {{fact:elec.battery_ah}}. لا تقرأ هذا الرقم وحده، فالسعة تُكتب عند معدل تفريغ محدد، وجهد نهاية محدد، وحرارة معتدلة. اسحب أسرع فتعطيك مجموعاً أقل مما كُتب. وبرّدها كثيراً أو سخّنها كثيراً فتعطيك أقل أيضاً. لذلك تتعب البطارية في صباح شتوي بارد مع أنها لم تتغير.",
+   "text_en": "Battery capacity is measured in ampere-hours. It is the current multiplied by the time until the battery is flat. So if you draw twice the current, do not expect more than half the time.\n\nThe equipment list of the 172S shows a battery of {{fact:elec.battery_ah}}. Do not read this number alone: a capacity is stated at one rate of discharge, one end voltage and a moderate temperature. Draw faster and it gives a smaller total than the one written. Chill it or heat it a lot and it gives less too. That is why a battery is tired on a cold winter morning although nothing in it has changed."
+  },
+  {
+   "type": "text",
+   "heading": "كم فيها الآن؟",
+   "heading_en": "How much is in it now?",
+   "text": "رأيت في الدرس E223 أن الحمض يضعف كلما فرغت الخلية. والحمض أثقل من الماء، فكثافة السائل تخبرك بما بقي. تقيسها بالمكثاف (Hydrometer) الذي عرفته في الدرس E101: محقنة زجاجية تسحب بها قليلاً من الكهرل، وفيها عوامة لها ساق مدرّجة. كلما كان السائل أكثف طفت العوامة أعلى. تقرأ الرقم عند سطح السائل، ولهذا يقع أكبر رقم في أسفل الساق.\n\nالخلية المشحونة تقرأ {{fact:batt.sg_full}}. والتي فرغ ثلثها نحو {{fact:batt.sg_third}}. والتي فرغ ثلثاها نحو {{fact:batt.sg_two_thirds}}. هذه أرقام كتاب التدريب للكثافة النسبية (Specific gravity)، وحدود بطاريتك في تعليمات صانعها.",
+   "text_en": "In lesson E223 you saw that the acid gets weaker as the cell runs down. Acid is heavier than water, so the density of the liquid tells you what is left. You measure it with the hydrometer that you met in lesson E101: a glass syringe that draws up a little electrolyte, with a float inside that has a graduated stem. The denser the liquid, the higher the float rides. You read the number at the surface of the liquid, which is why the largest number is at the bottom of the stem.\n\nA charged cell reads {{fact:batt.sg_full}}. One that is a third discharged reads about {{fact:batt.sg_third}}. One that is two thirds discharged reads about {{fact:batt.sg_two_thirds}}. These are the training handbook's numbers for specific gravity; the limits of your battery are in its maker's instructions."
+  },
+  {
+   "type": "text",
+   "heading": "متى تكذب القراءة؟",
+   "heading_en": "When does the reading lie?",
+   "text": "السائل البارد أكثف. فخلية باردة ترفع العوامة أكثر مما تستحق، وتبدو مشحونة أكثر من الحقيقة. لذلك تصحح للحرارة، والمرجع {{fact:batt.sg_ref_temp}}: تطرح إذا كان السائل أبرد، وتضيف إذا كان أسخن. في مثال الكتاب تقرأ {{fact:batt.ex_read}} والسائل عند {{fact:batt.ex_temp}}، والقيمة الصحيحة {{fact:batt.ex_true}}.\n\nوالماء المضاف يكذب أيضاً. الماء المقطر (Distilled water) يبقى فوق الحمض وقتاً قبل أن يختلط، فتسحب المحقنة ماءً وتبدو خلية سليمة كأنها فارغة. القاعدة: اقرأ أولاً، ثم أضف الماء.",
+   "text_en": "A cold liquid is denser. So a cold cell lifts the float higher than it deserves and looks more charged than it is. That is why you correct for temperature, and the reference is {{fact:batt.sg_ref_temp}}: you subtract if the liquid is colder and add if it is hotter. In the handbook's example you read {{fact:batt.ex_read}} with the liquid at {{fact:batt.ex_temp}}, and the true value is {{fact:batt.ex_true}}.\n\nAdded water lies too. Distilled water stays on top of the acid for a while before it mixes, so the syringe draws up water, and a good cell looks flat. The rule: read first, then add water."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hydrometer_float",
+   "caption": "المكثاف نفسه في أربع حالات. الأيسر مرجع يبقى أمامك، والأيمن يتغير. اقرأ دائماً عند سطح السائل.",
+   "caption_en": "The same hydrometer in four cases. The left one stays as a reference and the right one changes. Always read at the surface of the liquid.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "تسحب الكهرل من خلية مشحونة حتى تطفو العوامة. الحمض كثيف، فتعلو، ويقف السطح عند أسفل الساق: شحن عالٍ.",
+     "text_en": "You draw electrolyte from a charged cell until the float swims. The acid is dense, so it rides high, and the surface stands at the foot of the stem: high charge."
+    },
+    {
+     "at": 0.24,
+     "show": 0.44,
+     "text": "خلية فارغة: صار أكثر الحمض ماءً، فتغوص العوامة ويقف السطح عند أعلى الساق.",
+     "text_en": "A flat cell: most of the acid has become water, so the float sinks and the surface stands at the top of the stem."
+    },
+    {
+     "at": 0.5,
+     "show": 0.72,
+     "text": "الخلية المشحونة نفسها وهي باردة: السائل أكثف، فتعلو العوامة فوق ما تستحق. اطرح تصحيح الحرارة لتصل إلى الحقيقة.",
+     "text_en": "The same charged cell, cold: the liquid is denser, so the float rides higher than it should. Subtract the temperature correction to reach the true value."
+    },
+    {
+     "at": 0.76,
+     "show": 0.96,
+     "text": "الخلية المشحونة بعد إضافة ماء مباشرة: المحقنة سحبت الماء الذي في الأعلى، فتقول العوامة إنها فارغة وهي ليست كذلك.",
+     "text_en": "The charged cell just after water was added: the syringe drew up the water on top, so the float says it is flat, and it is not."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قبل أن تفتح سدادة",
+   "title_en": "Before you open a cap",
+   "text": "البس نظارة محكمة وقفازاً ومئزراً من المطاط. اعمل في مكان مهوّى، بلا لهب ولا شرر ولا خاتم في اليد. إن أصاب الحمض جلدك فاغسله بماء كثير ثم ببيكربونات الصوديوم. وإن أصاب العين فماء نظيف دون توقف، ثم الطبيب. التفصيل في الدرسين E169 وE172. وهذا العمل لبطارية مفتوحة فقط: المغلقة لا تُفتح.",
+   "text_en": "Wear tight goggles, rubber gloves and a rubber apron. Work where the air moves, with no flame, no sparks and no ring on your hand. If acid gets on your skin, wash it with plenty of water and then with bicarbonate of soda. If it gets in an eye, clean water without stopping, and then the doctor. The details are in lessons E169 and E172. And this work is for a vented battery only: a sealed one is never opened."
+  },
+  {
+   "type": "steps",
+   "title": "فحص الخلايا بالمكثاف",
+   "title_en": "Checking the cells with a hydrometer",
+   "items": [
+    "اقرأ تعليمات صانع البطارية ودليل الصيانة، وخذ منهما الحدود.",
+    "افحص قبل إضافة أي ماء.",
+    "اسحب ما يكفي لتطفو العوامة حرة، لا تلمس أسفل المحقنة ولا جدارها.",
+    "اقرأ عند سطح السائل وعينك على مستواه، واكتب القراءة وحرارة السائل.",
+    "أعد السائل إلى الخلية نفسها، ثم انتقل إلى التالية.",
+    "صحح القراءات وقارن الخلايا. فرق {{fact:batt.sg_spread}} أو أكثر بين خليتين يعني أن البطارية تقترب من نهاية عمرها.",
+    "أكمل المستوى بالماء المقطر وحده، وأغلق السدادات."
+   ],
+   "items_en": [
+    "Read the battery maker's instructions and the maintenance manual, and take the limits from them.",
+    "Check before you add any water.",
+    "Draw up enough for the float to swim freely, without touching the bottom of the syringe or its wall.",
+    "Read at the surface of the liquid with your eye level with it, and write down the reading and the temperature of the liquid.",
+    "Return the liquid to the same cell, then go to the next one.",
+    "Correct the readings and compare the cells. A difference of {{fact:batt.sg_spread}} or more between two cells means that the battery is near the end of its life.",
+    "Bring the level up with distilled water only, and close the caps."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الشحن: كبير ثم صغير",
+   "heading_en": "Charging: large, then small",
+   "text": "لتشحن بطارية تدفع التيار عكس اتجاه التفريغ، فيجب أن يغلب المصدر جهدها. بطارية مشحونة من اثنتي عشرة خلية تقرأ نحو {{fact:batt.open_full}} وهي مفصولة، ونظام 172S يعمل عند {{fact:elec.system}}. الفرق صغير، وهو الذي يدفع.\n\nهذا هو الشحن بجهد ثابت (Constant-voltage charging)، وهو ما يفعله المولد المتناوب في الطائرة. البطارية الفارغة جهدها أقل، فيندفع إليها تيار كبير. وكلما امتلأت علا جهدها فصغر التيار، حتى يكاد يختفي. فإن رأيت تيار الشحن كبيراً بعد طيران طويل فشيء ما ليس طبيعياً: بطارية متضررة أو جهد زائد، والكهرل يسخن.\n\nوفي الورشة طريقة ثانية، الشحن بتيار ثابت (Constant-current charging). تشحن عدة بطاريات على التوالي معاً، لكنها أطول، والتيار فيها لا يصغر من نفسه. فمن ينساها في آخر الشحن يتلف البطارية.",
+   "text_en": "To charge a battery you push current against the direction of discharge, so the source must overcome the battery's voltage. A charged battery of twelve cells reads about {{fact:batt.open_full}} when it is disconnected, and the system of the 172S works at {{fact:elec.system}}. The difference is small, and it does the pushing.\n\nThis is constant-voltage charging, and it is what the alternator does in the airplane. A flat battery has a lower voltage, so a large current rushes into it. As it fills, its voltage rises and the current shrinks until it almost disappears. If you see a large charging current after a long flight, something is not normal: a damaged battery or too high a voltage, and the electrolyte is heating up.\n\nThe shop has a second way, constant-current charging. It charges several batteries in series at once, but it takes longer, and its current does not shrink by itself. Whoever forgets it at the end of the charge ruins the battery."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الغاز والشرارة",
+   "title_en": "The gas and the spark",
+   "text": "الشحن يصنع هيدروجين وأكسجين، وهما خليط ينفجر. في البطارية المفتوحة أرخِ السدادات واتركها في مكانها، وشغّل التهوية. أطفئ الشاحن من مفتاحه قبل أن تصل طرفاً أو تفصله، حتى لا تقفز شرارة فوق الخلايا. وفي الطائرة تأكد أن أنابيب تهوية البطارية سالكة. ولا تخدم بطاريات الرصاص وبطاريات النيكل كادميوم في المكان نفسه، فحمض هذه يتلف محلول تلك.",
+   "text_en": "Charging makes hydrogen and oxygen, a mixture that explodes. On a vented battery, loosen the caps, leave them in place, and run the ventilation. Turn the charger off at its switch before you connect or disconnect a lead, so that no spark jumps above the cells. In the airplane, make sure that the battery's vent tubes are clear. And do not service lead-acid and nickel-cadmium batteries in the same place, because the acid of one ruins the liquid of the other."
+  },
+  {
+   "type": "text",
+   "heading": "بطارية فارغة تتجمد",
+   "heading_en": "A flat battery freezes",
+   "text": "الحمض القوي لا يتجمد بسهولة، والماء يتجمد. كهرل خلية مشحونة يتجمد قرب {{fact:batt.freeze_full}}، وكهرل خلية فارغة قرب {{fact:batt.freeze_low}}. والثلج يتمدد فيكسر الألواح. لذلك يطلب دليل 172S إبقاء البطارية مشحونة تماماً في البرد حين تقف الطائرة طويلاً.",
+   "text_en": "Strong acid does not freeze easily, and water does. The electrolyte of a charged cell freezes near {{fact:batt.freeze_full}}, and that of a flat cell near {{fact:batt.freeze_low}}. Ice expands and breaks the plates. That is why the 172S handbook asks you to keep the battery fully charged in cold weather when the airplane stands for a long time."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية في مكانها أمام الجدار الناري",
+   "label_en": "Show on the airplane: the battery in its place ahead of the firewall",
+   "parts": [
+    "battery",
+    "firewall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط بيانات المحرك، حيث ترى تيار البطارية يصغر مع الشحن",
+   "label_en": "Show in the cockpit: the engine strip, where you see the battery current shrink as it charges",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "كل الخلايا تقرأ شحناً عالياً، والبطارية تفرغ بسرعة تحت الحمل. ما الذي لم يقله لك المكثاف؟",
+   "q_en": "All the cells read a high charge, and the battery runs down quickly under load. What did the hydrometer not tell you?",
+   "a_ar": "لم يقل لك كم تتسع. المكثاف يقيس حالة الشحن. والسعة الباقية لا يكشفها إلا اختبار السعة (Capacity test): تفريغ مقيس بحمل معروف، كما يصفه صانع البطارية.",
+   "a_en": "It did not tell you how much it holds. A hydrometer measures the state of charge. Only a capacity test shows what capacity is left: a measured discharge with a known load, as the battery maker describes it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أدارت المحرك، إذن هي سليمة.» الإدارة تختبر ثوانٍ. اختبار السعة يختبر ما يلزمك إن توقف المولد.\n\n«القراءة منخفضة لأن الخلية تالفة.» اسأل أولاً: هل أضيف ماء قبل القراءة؟ وكم حرارة السائل؟\n\n«أضيف حمضاً لأرفع القراءة.» القراءة ترتفع والخلية لم تُشحن. الذي يرفعها بحق هو الشحن.",
+   "text_en": "\"It turned the engine, so it is good.\" A start tests seconds. A capacity test checks what you need if the alternator stops.\n\n\"The reading is low because the cell is bad.\" Ask first: was water added before the reading? And how warm is the liquid?\n\n\"I add acid to raise the reading.\" The reading goes up and the cell is no more charged than before. What truly raises it is a charge."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السعة تيار في زمن، وتقل مع السحب السريع والبرد. حالة الشحن تقرؤها في كثافة الكهرل، بعد تصحيح الحرارة وقبل إضافة الماء. والصحة لا يكشفها إلا اختبار السعة. اشحن بجهد أعلى قليلاً من جهد البطارية، وفي هواء متجدد، وبلا شرارة.",
+   "text_en": "Capacity is current over time, and it shrinks with a fast draw and with cold. You read the state of charge in the density of the electrolyte, after correcting for temperature and before adding water. Only a capacity test shows the health. Charge with a voltage a little above the battery's, in moving air, and without a spark."
+  }
+ ],
+ "key_terms": [
+  "battery_capacity",
+  "ampere_hour",
+  "state_of_charge",
+  "hydrometer",
+  "specific_gravity",
+  "electrolyte",
+  "temperature_correction",
+  "distilled_water",
+  "constant_voltage_charging",
+  "constant_current_charging",
+  "battery_capacity_test",
+  "lead_acid_battery"
+ ],
+ "facts_used": [
+  "elec.battery_ah",
+  "batt.sg_full",
+  "batt.sg_third",
+  "batt.sg_two_thirds",
+  "batt.sg_ref_temp",
+  "batt.ex_read",
+  "batt.ex_temp",
+  "batt.ex_true",
+  "batt.sg_spread",
+  "batt.open_full",
+  "elec.system",
+  "batt.freeze_full",
+  "batt.freeze_low"
+ ],
+ "parts": [
+  "battery",
+  "firewall"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يقع أكبر رقم على ساق عوامة المكثاف؟ ولماذا؟",
+   "q_en": "Where is the largest number on the stem of the hydrometer float, and why?",
+   "choices_ar": [
+    "في أعلى الساق، لأن السائل الكثيف يرفع القراءة",
+    "في أسفل الساق، لأن السائل الكثيف يرفع العوامة فيظهر أسفلها عند السطح",
+    "في وسط الساق، لأن العوامة تستقر هناك",
+    "في أي مكان، فالأرقام للمقارنة فقط"
+   ],
+   "choices_en": [
+    "At the top, because a dense liquid raises the reading",
+    "At the bottom, because a dense liquid lifts the float and brings the lower part of the stem to the surface",
+    "In the middle, because the float settles there",
+    "Anywhere, since the numbers are only for comparison"
+   ],
+   "answer": 1,
+   "explain_ar": "تقرأ عند سطح السائل. العوامة العالية تضع أسفل الساق عند السطح، فهناك يجب أن يكون رقم السائل الكثيف.",
+   "explain_en": "You read at the surface. A float that rides high puts the bottom of the stem there, so the number for a dense liquid must be there."
+  },
+  {
+   "q_ar": "قرأت خلية في هنغار بارد دون تصحيح للحرارة. كيف تقارن قراءتك بالحقيقة؟",
+   "q_en": "You read a cell in a cold hangar without correcting for temperature. How does your reading compare with the truth?",
+   "choices_ar": [
+    "أقل من الحقيقة، لأن البرد يضعف الحمض",
+    "مثل الحقيقة، فالمكثاف لا يتأثر بالحرارة",
+    "لا يمكن أن تطفو العوامة في سائل بارد",
+    "أعلى من الحقيقة، لأن السائل البارد أكثف"
+   ],
+   "choices_en": [
+    "Below the truth, because cold weakens the acid",
+    "Equal to the truth, since a hydrometer is not affected by temperature",
+    "The float cannot swim in a cold liquid",
+    "Above the truth, because a cold liquid is denser"
+   ],
+   "answer": 3,
+   "explain_ar": "البرد يزيد كثافة السائل نفسه، فتعلو العوامة وتبدو الخلية مشحونة أكثر. لذلك تطرح التصحيح.",
+   "explain_en": "Cold makes the same liquid denser, so the float rides higher and the cell looks more charged. That is why you subtract the correction."
+  },
+  {
+   "q_ar": "أضاف زميلك ماء مقطراً ثم قاس الخلية فوراً فوجدها ضعيفة. ما التفسير الأقرب؟",
+   "q_en": "A colleague added distilled water, measured the cell at once and found it weak. What is the likeliest explanation?",
+   "choices_ar": [
+    "سحبت المحقنة ماء لم يختلط بالحمض بعد",
+    "الماء المقطر يفرغ الخلية",
+    "صار الكهرل أكثف من قبل",
+    "العوامة تطفو أعلى في الماء"
+   ],
+   "choices_en": [
+    "The syringe drew up water that had not mixed with the acid yet",
+    "Distilled water discharges the cell",
+    "The electrolyte became denser than before",
+    "The float rides higher in water"
+   ],
+   "answer": 0,
+   "explain_ar": "الماء يبقى في الأعلى وقتاً، والعينة لا تمثل الخلية. لذلك تُؤخذ القراءة قبل الإضافة.",
+   "explain_en": "The water stays on top for a while, so the sample does not represent the cell. That is why the reading comes before the water."
+  },
+  {
+   "q_ar": "بعد التشغيل كان تيار الشحن كبيراً، وبعد مدة صار قريباً من الصفر، والمولد يعمل. ماذا يعني هذا؟",
+   "q_en": "After the start the charging current was large, and after a while it is close to zero with the alternator working. What does this mean?",
+   "choices_ar": [
+    "توقف المولد عن الشحن بسبب عطل",
+    "البطارية فقدت سعتها",
+    "امتلأت البطارية فاقترب جهدها من جهد النظام",
+    "انقطع سلك البطارية"
+   ],
+   "choices_en": [
+    "The alternator stopped charging because of a fault",
+    "The battery has lost its capacity",
+    "The battery has filled up and its voltage is near the system voltage",
+    "The battery cable is broken"
+   ],
+   "answer": 2,
+   "explain_ar": "في الشحن بجهد ثابت يصغر التيار من نفسه كلما علا جهد البطارية. هذا هو السلوك السليم.",
+   "explain_en": "In constant-voltage charging the current shrinks by itself as the battery voltage rises. This is how it should behave."
+  },
+  {
+   "q_ar": "أي فحص يخبرك أن البطارية ما زالت تتسع لما يلزمك إن توقف المولد؟",
+   "q_en": "Which check tells you that the battery still holds what you need if the alternator stops?",
+   "choices_ar": [
+    "قراءة المكثاف وحدها",
+    "اختبار السعة بتفريغ مقيس",
+    "أنها أدارت المحرك صباحاً",
+    "أن مستوى السائل صحيح"
+   ],
+   "choices_en": [
+    "A hydrometer reading alone",
+    "A capacity test with a measured discharge",
+    "That it turned the engine in the morning",
+    "That the liquid level is right"
+   ],
+   "answer": 1,
+   "explain_ar": "المكثاف يقول كم فيها، والإدارة تختبر ثوانٍ. الاختبار بحمل معروف وزمن مقيس يكشف السعة الباقية.",
+   "explain_en": "A hydrometer says how much is in it, and a start tests seconds. A known load over a measured time shows the capacity that is left."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-89 to 12-91 (ampere-hours, hydrometer, reading before adding water, acid burns, charging methods, gas, Figure 12-195)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-22 to 9-25 (capacity, freezing, temperature correction, constant voltage and constant current charging, battery maintenance, ventilation, Figures 9-36 and 9-37)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-6 to 11-10 (battery maintenance, electrolyte spillage and protection, venting)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-19 (battery in the equipment list); Section 8, p. 8-13 (battery kept charged in cold weather)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33 (charging current that stays high)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سعة بطارية 172S في قائمة المعدات {{fact:elec.battery_ah}}.",
+   "reason": "Read in the equipment list on IM p. 6-19 and NAV3-IM p. 6-18. A given airplane may carry another battery: check its own equipment list."
+  },
+  {
+   "claim_ar": "أرقام الكثافة النسبية ومثال التصحيح وفرق الخلايا.",
+   "reason": "Read on FAA-H-8083-31B p. 9-22 to 9-24 and compared with FAA-H-8083-30B p. 12-90 and AC 43.13-1B p. 11-6. General training values, not limits of this battery. The keys are new and wait for the fact review."
+  },
+  {
+   "claim_ar": "جهد البطارية المفصولة، ودرجتا تجمد الكهرل.",
+   "reason": "Read on FAA-H-8083-30B p. 12-91 and FAA-H-8083-31B Figure 9-36, p. 9-22. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

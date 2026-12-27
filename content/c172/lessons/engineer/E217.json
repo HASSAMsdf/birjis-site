@@ -1,0 +1,351 @@
+{
+  "id": "E217",
+  "track": "engineer",
+  "section": 1,
+  "module": "E24",
+  "order": 185,
+  "title_ar": "الفحص بالجسيمات المغناطيسية",
+  "title_en": "Magnetic particle inspection",
+  "ata": [
+    "20",
+    "51"
+  ],
+  "level": "intermediate",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يحدد القطع التي تصلح لها الطريقة على 172S والتي لا تصلح",
+    "أن يشرح كيف يصنع الشق قطبين يجمعان الجسيمات",
+    "أن يختار اتجاه المجال الذي يظهر شقاً عرضياً أو طولياً",
+    "أن يفرّق بين إشارة شق وإشارة سببها شكل القطعة",
+    "أن يشرح لماذا تُزال المغنطة وكيف"
+  ],
+  "objectives_en": [
+    "Tell which parts of a 172S the method suits and which it does not",
+    "Explain how a crack makes two poles that gather the particles",
+    "Choose the field direction that shows a crosswise or a lengthwise crack",
+    "Tell a crack's indication from one caused by the shape of the part",
+    "Explain why and how a part is demagnetized"
+  ],
+  "summary_ar": "كيف تظهر جسيمات حديدية دقيقة شقاً في لحام فولاذي لا تراه العين: لماذا يجب أن يعبر المجال الشق، ولماذا يخفت العيب كلما نزل تحت السطح، وما الإشارة التي ليست عيباً، ولماذا لا تعود القطعة إلى 172S قبل إزالة مغنطتها.",
+  "summary_en": "How fine iron particles show a crack in a steel weld that the eye cannot see: why the field must cross the crack, why a defect fades as it lies deeper, which indication is not a defect, and why the part does not go back on the 172S before it is demagnetized.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "شق في لحام يبدو سليماً",
+      "heading_en": "A crack in a weld that looks sound",
+      "text": "في زاوية من قاعدة محرك 172S يلتقي أنبوبان من الفولاذ في لحام. تنظر إليه بالمصباح والعدسة فتراه سليماً. لكن المحرك محمول على هذه الأنابيب ويهتز في كل رحلة، والاهتزاز يكبّر أصغر عيب في اللحام. وقد يبدأ عند حافته شق أدق من أن تراه.\n\nالدرس E034 قدّم الفحص بالجسيمات المغناطيسية (Magnetic particle inspection, ATA 51) بين طرق أخرى. هنا تنظر إليه من قريب: ماذا ترى الجسيمات؟ ولماذا يظهر شق ولا يظهر آخر؟ وكيف تترك القطعة بعد الفحص؟",
+      "text_en": "In a corner of the 172S engine mount, two steel tubes meet in a weld. You look at it with a flashlight and a magnifier, and it seems sound. But these tubes carry the engine, which vibrates on every flight, and vibration makes the smallest weld defect worse. A crack too fine for you to see may have started at its edge.\n\nLesson E034 introduced magnetic particle inspection (ATA 51) among other methods. Here you look at it closely: what do the particles see? Why does one crack show and another not? And how do you leave the part afterward?"
+    },
+    {
+      "type": "text",
+      "heading": "للحديد والفولاذ وحدهما",
+      "heading_en": "For iron and steel only",
+      "text": "تعمل هذه الطريقة على المعدن الحديدي (Ferrous metal) وحده، أي الحديد والفولاذ الذي يجذبه المغناطيس. ومثاله في 172S: قاعدة المحرك (Engine mount) من أنابيب فولاذية ملحومة، ودعامة العجلة الرئيسية من فولاذ نابضي، وعمود المرفق داخل المحرك، وبراغي ربط نصفي العجلة.\n\nأما المروحة وقشرة الجناح فمن الألومنيوم. لو كان في إحداهما شق مفتوح لما ظهر بهذه الطريقة، لأن الألومنيوم لا يتمغنط. وبعض الفولاذ المقاوم للصدأ لا يتمغنط أيضاً. اعرف المادة قبل أن تختار الطريقة.",
+      "text_en": "This method works only on ferrous metal, that is, iron and steel that a magnet attracts. Examples on the 172S: the engine mount of welded steel tubes, the main gear strut of spring steel, the crankshaft inside the engine, and the tie bolts that hold the two wheel halves.\n\nThe propeller and the wing skin are aluminum. An open crack in either would not show with this method, because aluminum does not become magnetized. Some stainless steels do not either. Know the material before you choose the method."
+    },
+    {
+      "type": "text",
+      "heading": "كيف يصنع الشق قطبين",
+      "heading_en": "How a crack makes two poles",
+      "text": "خطوط المجال المغناطيسي (Magnetic field) تمر في الفولاذ أسهل بكثير مما تمر في الهواء (راجع الدرس E133). ما دام المعدن متصلاً بقيت الخطوط داخله. وعند الشق ينقطع الطريق، فيُدفع جزء منها إلى خارج السطح ليعبر الفجوة ثم يعود. هذا هو تسرب المجال (Flux leakage).\n\nحيث تخرج الخطوط ينشأ قطب شمالي، وحيث تعود ينشأ قطب جنوبي. صار الشق مغناطيساً صغيراً. تصل إليه جسيمات حديدية (Iron particles) دقيقة فتتعلق به وترسم شكله. فالذي تراه عينك ليس الشق نفسه، بل خط الجسيمات الذي تجمّع فوقه، ويسمى إشارة (Indication).",
+      "text_en": "The lines of a magnetic field pass through steel much more easily than through air (see lesson E133). As long as the metal is continuous, the lines stay inside it. At a crack the path is cut, and part of them is pushed out through the surface to cross the gap and then return. This is flux leakage.\n\nWhere the lines come out a north pole forms, and where they return a south pole forms. The crack has become a small magnet. Fine iron particles reach it, cling to it and draw its shape. So what your eye sees is not the crack itself but the line of particles gathered over it, and that is called an indication."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "yoke_quarter_turn",
+      "caption": "النير على لحام في أنبوب قاعدة المحرك: فوق ما تراه العين، وتحت مقطع في جدار الأنبوب (مكبّر جداً) يبيّن السبب.",
+      "caption_en": "The yoke on a weld of an engine mount tube: above, what the eye sees; below, a cut through the tube's wall (greatly enlarged) that shows why.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.08,
+          "text": "لحام في أنبوب من قاعدة المحرك. من فوق يبدو سليماً، وفي المقطع شق ضيق عند حافة اللحام.",
+          "text_en": "A weld in an engine mount tube. From above it looks sound; in the cut there is a narrow crack at the edge of the weld."
+        },
+        {
+          "at": 0.15,
+          "show": 0.27,
+          "text": "تضع قدمي النير على طول الأنبوب. يجري المجال بينهما داخل المعدن. وعند الشق يتسرب جزء منه خارج السطح، فينشأ قطبان على حافتيه.",
+          "text_en": "You set the yoke's feet along the tube. The field runs between them inside the metal. At the crack part of it leaks out through the surface, and two poles form at its edges."
+        },
+        {
+          "at": 0.33,
+          "show": 0.47,
+          "text": "تضع الجسيمات الحديدية. يجذبها القطبان، فتتجمع فوق الشق خطاً حاداً تراه العين.",
+          "text_en": "You apply iron particles. The two poles attract them, and they gather over the crack in a sharp line that the eye can see."
+        },
+        {
+          "at": 0.5,
+          "show": 0.62,
+          "text": "تدير النير ربع دورة. صار المجال يوازي الشق، فلا يقطعه الشق ولا يتسرب شيء. اختفى الخط، والشق ما زال في مكانه.",
+          "text_en": "You turn the yoke a quarter turn. The field now runs with the crack, so the crack does not cut it and nothing leaks. The line is gone, and the crack is still there."
+        },
+        {
+          "at": 0.66,
+          "show": 0.81,
+          "text": "تعيد النير على طول الأنبوب فوق ثلاثة عيوب. المفتوح على السطح إشارته حادة، والذي تحته بقليل إشارته خافتة، والعميق لا يظهر.",
+          "text_en": "You set the yoke along the tube again, over three defects. The one open to the surface gives a sharp indication, the one slightly below it a faint one, and the deep one does not show."
+        },
+        {
+          "at": 0.83,
+          "show": 1,
+          "text": "ترفع النير وتنظّف الجسيمات، ثم تزيل المغنطة: مجال ينعكس مرة بعد مرة ويضعف، حتى تسكن إبرة مؤشر المجال عند الوسط.",
+          "text_en": "You lift the yoke off and clean away the particles, then demagnetize: a field that reverses again and again and weakens, until the needle of the field indicator rests at the center."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الزاوية هي كل شيء",
+      "heading_en": "The angle is everything",
+      "text": "الإشارة أقوى ما تكون حين يعبر المجال الشق عمودياً، وتضعف كلما مال، وقد لا تظهر حين يوازيه. لذلك تفحص القطعة في اتجاهين:\n\nالمغنطة الدائرية (Circular magnetization): يمر التيار في القطعة نفسها، فيدور المجال حولها، وتظهر الشقوق التي على طولها.\n\nالمغنطة الطولية (Longitudinal magnetization): توضع القطعة داخل ملف، فيجري المجال على طولها، وتظهر الشقوق العرضية.\n\nولمكان محدد في قطعة لم تُفك يوجد النير المغناطيسي (Magnetic yoke): مغناطيس كهربائي له قدمان. تضعهما على جانبي المكان، فيكمل المعدن بينهما طريق المجال. ثم تديره ربع دورة وتعيد الفحص.",
+      "text_en": "An indication is strongest when the field crosses the crack at a right angle, gets weaker as it slants, and may not appear when it runs along the crack. That is why you inspect the part in two directions:\n\nCircular magnetization: the current passes through the part itself, the field runs around it, and lengthwise cracks show.\n\nLongitudinal magnetization: the part is placed inside a coil, the field runs along it, and crosswise cracks show.\n\nFor one spot on a part that has not been removed there is the magnetic yoke: an electromagnet with two feet. You set them on either side of the spot, and the metal between them completes the path of the field. Then you turn it a quarter turn and inspect again."
+    },
+    {
+      "type": "text",
+      "heading": "على السطح وتحته",
+      "heading_en": "At the surface and under it",
+      "text": "شق مفتوح على السطح يعطي خطاً حاداً واضحاً. وعيب تحت السطح بقليل يسرّب أقل، فيعطي إشارة أخفت وأقل حدّة. وعيب عميق قد لا يسرّب شيئاً، فلا يظهر.\n\nإذن «لا إشارة» لا تعني أن القطعة سليمة كلها. تعني أن السطح وما تحته بقليل ليس فيه عيب يقطعه المجال الذي استعملته.",
+      "text_en": "A crack open to the surface gives a sharp, clear line. A defect slightly below the surface leaks less, so it gives a fainter and less sharp indication. A deep defect may leak nothing, so it does not show.\n\nSo \"no indication\" does not mean that the whole part is sound. It means that the surface, and a little below it, has no defect that cuts across the field you used."
+    },
+    {
+      "type": "steps",
+      "title": "تسلسل العمل",
+      "title_en": "The order of work",
+      "items": [
+        "اقرأ الإجراء في دليل الصانع: اتجاهات المغنطة وشدتها، ونوع الجسيمات، وحدود القبول.",
+        "نظّف القطعة من الزيت والشحم والقشور، وأزل الطبقة الواقية التي يحددها الإجراء، وسدّ فتحات الزيت الصغيرة حتى لا تدخلها الجسيمات.",
+        "مغنط في الاتجاه الأول وضع الجسيمات. تأتي معلقة في سائل، وهو الأكثر استعمالاً للطائرات، أو مسحوقاً جافاً.",
+        "انظر في ضوء جيد. أما الجسيمات الفلورية (Fluorescent) فتتوهج تحت الضوء الأسود (Black light).",
+        "أعد العمل في الاتجاه الثاني، على ربع دورة من الأول.",
+        "أزل المغنطة وتأكد منها، ثم نظّف بقايا الجسيمات، وأعد حماية السطح من التآكل."
+      ],
+      "items_en": [
+        "Read the procedure in the manufacturer's manual: the directions and strength of magnetization, the type of particles, and the acceptance limits.",
+        "Clean off oil, grease and scale, remove the protective coating that the procedure names, and plug small oil holes so that no particles get in.",
+        "Magnetize in the first direction and apply the particles. They come suspended in a liquid, the more common way for aircraft, or as a dry powder.",
+        "Look under good light. Fluorescent particles glow under a black light.",
+        "Repeat in the second direction, a quarter turn from the first.",
+        "Demagnetize and verify it, then clean off the remaining particles and restore the surface's corrosion protection."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: قطع فولاذية تصلح لهذه الطريقة، قاعدة المحرك ودعامة العجلة الرئيسية وعمود المرفق",
+      "label_en": "Show on the aircraft: steel parts suited to this method, the engine mount, the main gear strut and the crankshaft",
+      "parts": [
+        "engine_mount",
+        "main_gear_strut",
+        "crankshaft"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "text",
+      "heading": "إشارة بلا عيب",
+      "heading_en": "An indication without a defect",
+      "text": "ليس الشق وحده يسرّب المجال. كل تغير مفاجئ في الشكل يفعل ذلك: قاع أسنان اللولب، ومجرى الخابور، وثقب محفور، وزاوية داخلية حادة. فتتجمع الجسيمات والمعدن سليم. هذه إشارة غير دالة (Nonrelevant indication). ويصنعها أيضاً شحم متروك يمسك الجسيمات، ومغنطة أقوى من اللازم.\n\nلذلك لا يحكم على الإشارة إلا شخص مؤهل. يسأل: أين هي؟ وهل يفسّرها شكل القطعة؟ ثم ينظّف ويعيد، وقد يؤكدها بطريقة أخرى.",
+      "text_en": "A crack is not the only thing that leaks the field. Every sudden change of shape does it: thread roots, a keyway, a drilled hole, a sharp inside corner. Particles gather although the metal is sound. This is a nonrelevant indication. Leftover grease that holds the particles makes one too, and so does magnetization that is too strong.\n\nThat is why only a qualified person judges an indication. He asks: where is it? Does the shape of the part explain it? Then he cleans and repeats, and may confirm it with another method."
+    },
+    {
+      "type": "text",
+      "heading": "لا تترك القطعة مغناطيساً",
+      "heading_en": "Do not leave the part a magnet",
+      "text": "بعد الفحص تبقى في الفولاذ مغناطيسية متبقية (Residual magnetism). في قطعة متحركة تجذب البرادة، فتخدش المحامل. وفي قطعة من الهيكل تؤثر في الأجهزة، والبوصلة أولها.\n\nإزالة المغنطة (Demagnetization) تكون بمجال ينعكس اتجاهه باستمرار ويضعف في الوقت نفسه. وبملف التيار المتناوب تسحب القطعة ببطء حتى تبتعد. لا تقطع التيار وهي داخله أو قريبة منه، وإلا فقد تتمغنط من جديد. ثم تمرر مؤشر المجال (Field indicator) على أماكن عدة: يجب أن تبقى إبرته ساكنة. لكن المؤشر لا يرى المغنطة الدائرية، لأن مجالها مغلق داخل القطعة. لذلك تكون المغنطة الطولية آخر ما تفعله قبل الإزالة. وقد يطلب الإجراء إزالة المغنطة بين اتجاه وآخر أيضاً.",
+      "text_en": "After the inspection, residual magnetism stays in the steel. In a moving part it attracts metal chips, which score the bearings. In an airframe part it affects the instruments, the compass first of all.\n\nDemagnetization uses a field that keeps reversing its direction and weakens at the same time. With an alternating-current coil you draw the part out slowly until it is well away. Do not cut the current while it is inside or close to the coil, or it may be magnetized again. Then you move a field indicator over several places: its needle must stay still. But the indicator cannot see circular magnetization, because that field is closed inside the part. That is why the longitudinal magnetization is the last one you do before demagnetizing. The procedure may also require demagnetization between one direction and the next."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: البوصلة المغناطيسية، أول جهاز يتأثر بفولاذ بقي ممغنطاً قربها",
+      "label_en": "Show in the cockpit: the magnetic compass, the first instrument affected by steel left magnetized near it",
+      "panel": "nxi",
+      "hotspots": [
+        "magnetic_compass"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "محامل مركّبة وأجهزة حساسة",
+      "title_en": "Assembled bearings and delicate instruments",
+      "text": "لا يُنصح بفحص محمل مجمّع بهذه الطريقة، فإزالة مغنطته صعبة. إن تعذر فكه فاحمه من المجال والجسيمات. وأبعد الأجهزة الحساسة قبل المغنطة. وانتبه لموضع تلامس التيار: التلامس السيئ يحرق سطح القطعة. هذا الدرس للتعليم فقط، والفحص عمل شخص مؤهل بإجراء مكتوب.",
+      "text_en": "Inspecting an assembled bearing this way is not recommended, because it is hard to demagnetize. If it cannot be removed, protect it from the field and the particles. Move delicate instruments away before magnetizing. Watch the points where the current enters: poor contact burns the part's surface. This lesson is for education only; the inspection is done by a qualified person with a written procedure."
+    },
+    {
+      "type": "check",
+      "q_ar": "وضعت أنبوباً فولاذياً داخل ملف، ولم تظهر أي إشارة. هل تكتب أن الأنبوب بلا شقوق؟",
+      "q_en": "You put a steel tube inside a coil and no indication appeared. Do you write that the tube has no cracks?",
+      "a_ar": "لا. الملف يصنع مجالاً على طول الأنبوب، فيظهر الشق العرضي وحده. شق على طول الأنبوب يوازي المجال وقد لا يظهر. يلزم اتجاه ثانٍ، ومعه لا يُستبعد إلا ما كان على السطح أو تحته بقليل.",
+      "a_en": "No. The coil makes a field along the tube, so only a crosswise crack shows. A crack along the tube runs with the field and may not show. A second direction is needed, and even then only what is at the surface or slightly below it is ruled out."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أولاً: اختيار الطريقة لقطعة من الألومنيوم.\n\nثانياً: الاكتفاء باتجاه واحد.\n\nثالثاً: عدّ كل تجمّع للجسيمات شقاً، أو مسح كل تجمّع على أنه «من الشكل» بلا تحقق.\n\nرابعاً: إعادة القطعة إلى الطائرة قبل إزالة المغنطة وتنظيف الجسيمات.",
+      "text_en": "First: choosing the method for an aluminum part.\n\nSecond: stopping after one direction.\n\nThird: calling every cluster of particles a crack, or wiping every cluster off as \"just the shape\" without checking.\n\nFourth: returning the part to the aircraft before demagnetizing it and cleaning off the particles."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "الشق في الفولاذ يقطع طريق المجال، فيتسرب جزء منه ويصنع قطبين يجمعان الجسيمات. يظهر الشق إذا عبره المجال، وكان على السطح أو تحته بقليل. افحص في اتجاهين، وفسّر الإشارة بيد مؤهلة، وأزل المغنطة قبل أن تعيد القطعة إلى 172S.",
+      "text_en": "A crack in steel cuts the path of the field, so part of the field leaks out and makes two poles that gather particles. The crack shows if the field crosses it and if it is at the surface or slightly below. Inspect in two directions, have a qualified person interpret the indication, and demagnetize before you return the part to the 172S."
+    }
+  ],
+  "key_terms": [
+    "magnetic_particle",
+    "ferrous_metal",
+    "magnetic_field",
+    "flux_leakage",
+    "circular_magnetization",
+    "longitudinal_magnetization",
+    "magnetic_yoke",
+    "nonrelevant_indication",
+    "residual_magnetism",
+    "demagnetization",
+    "ndi"
+  ],
+  "facts_used": [],
+  "parts": [
+    "engine_mount",
+    "main_gear_strut",
+    "crankshaft",
+    "propeller",
+    "wing_skin",
+    "magnetic_compass"
+  ],
+  "cockpit": [
+    "magnetic_compass"
+  ],
+  "quiz": [
+    {
+      "q_ar": "أي قطعة من 172S لا يصلح لها الفحص بالجسيمات المغناطيسية؟",
+      "q_en": "For which part of a 172S is magnetic particle inspection not suitable?",
+      "choices_ar": [
+        "قاعدة المحرك",
+        "عمود المرفق",
+        "المروحة",
+        "دعامة العجلة الرئيسية"
+      ],
+      "choices_en": [
+        "The engine mount",
+        "The crankshaft",
+        "The propeller",
+        "The main gear strut"
+      ],
+      "answer": 2,
+      "explain_ar": "المروحة من سبيكة ألومنيوم، والألومنيوم لا يتمغنط. القطع الثلاث الأخرى من الفولاذ.",
+      "explain_en": "The propeller is an aluminum alloy, and aluminum does not become magnetized. The other three are steel."
+    },
+    {
+      "q_ar": "ما الذي يجمع الجسيمات فوق الشق؟",
+      "q_en": "What gathers the particles over a crack?",
+      "choices_ar": [
+        "قطبان متعاكسان على حافتيه، حيث يتسرب المجال",
+        "سائل يخرج من داخل الشق",
+        "خشونة السطح حول الشق",
+        "حرارة التيار عند الشق"
+      ],
+      "choices_en": [
+        "Two opposite poles at its edges, where the field leaks out",
+        "A liquid that comes out of the crack",
+        "The roughness of the surface around it",
+        "The heat of the current at the crack"
+      ],
+      "answer": 0,
+      "explain_ar": "الشق يقطع طريق المجال في الفولاذ، فيخرج جزء منه من السطح ويعود. حيث يخرج ويعود ينشأ القطبان.",
+      "explain_en": "The crack cuts the path of the field in the steel, so part of it comes out of the surface and returns. The two poles form where it leaves and returns."
+    },
+    {
+      "q_ar": "وضعت قدمي النير على طول الأنبوب، على جانبي اللحام. أي شق يظهر أوضح؟",
+      "q_en": "You set the yoke's feet along the tube, one on each side of the weld. Which crack shows most clearly?",
+      "choices_ar": [
+        "شق على طول الأنبوب",
+        "شق عميق في وسط الجدار",
+        "كل الشقوق بالوضوح نفسه",
+        "شق عرضي عند حافة اللحام"
+      ],
+      "choices_en": [
+        "A crack along the tube",
+        "A crack deep in the middle of the wall",
+        "All cracks equally",
+        "A crosswise crack at the edge of the weld"
+      ],
+      "answer": 3,
+      "explain_ar": "المجال يجري بين القدمين على طول الأنبوب، فيقطعه الشق العرضي ويسرّب أكثر ما يمكن.",
+      "explain_en": "The field runs between the feet along the tube, so a crosswise crack cuts it and leaks the most."
+    },
+    {
+      "q_ar": "ظهر خط من الجسيمات في قاع أسنان اللولب. ما التصرف الصحيح؟",
+      "q_en": "A line of particles appears at the root of a thread. What is the right thing to do?",
+      "choices_ar": [
+        "ترفض القطعة فوراً لأن كل خط شق",
+        "تتركه لشخص مؤهل يفسّره، فقد يكون من شكل اللولب",
+        "تمسحه وتعيد القطعة إلى الخدمة",
+        "تزيد شدة المغنطة حتى يختفي"
+      ],
+      "choices_en": [
+        "Reject the part at once, because every line is a crack",
+        "Leave it to a qualified person to interpret, because it may come from the shape of the thread",
+        "Wipe it off and return the part to service",
+        "Increase the magnetization until it disappears"
+      ],
+      "answer": 1,
+      "explain_ar": "قاع اللولب تغير مفاجئ في الشكل يسرّب المجال بلا شق. وقد يختبئ فيه شق حقيقي أيضاً، فالحكم لشخص مؤهل بعد التنظيف والإعادة.",
+      "explain_en": "A thread root is a sudden change of shape that leaks the field without a crack. A real crack can hide there too, so a qualified person decides after cleaning and repeating."
+    },
+    {
+      "q_ar": "كيف تزيل المغنطة بملف التيار المتناوب؟",
+      "q_en": "How do you demagnetize with an alternating-current coil?",
+      "choices_ar": [
+        "تقطع التيار والقطعة في وسط الملف",
+        "تطرق القطعة وهي داخل الملف",
+        "تسحب القطعة ببطء حتى تبتعد، والتيار يعمل",
+        "تغسلها بمذيب ثم تجففها"
+      ],
+      "choices_en": [
+        "Cut the current with the part in the middle of the coil",
+        "Strike the part while it is inside the coil",
+        "Draw the part out slowly until it is well away, with the current on",
+        "Wash it with solvent and dry it"
+      ],
+      "answer": 2,
+      "explain_ar": "المجال ينعكس باستمرار، وابتعاد القطعة يضعفه شيئاً فشيئاً حتى لا يبقى أثر. قطع التيار وهي داخله قد يمغنطها من جديد.",
+      "explain_en": "The field keeps reversing, and moving the part away weakens it little by little until nothing is left. Cutting the current with the part inside may magnetize it again."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 10, p. 10-19 (Figure 10-6, methods compared), p. 10-29 (principle, development of indications, depth), p. 10-30 and 10-31 (preparation, plugging oil holes, flux direction, circular and longitudinal), p. 10-32 (portable unit for landing gear and engine mounts, fluorescent particles), p. 10-33 and 10-34 (why and how to demagnetize)"
+    },
+    {
+      "id": "AC43.13",
+      "loc": "Chapter 5, p. 5-19 and 5-20 (principles, nonrelevant indications, applications, yokes), p. 5-22 (coatings, assembled bearings), p. 5-23 to 5-25 (circular, longitudinal, yoke, two directions), p. 5-27 and 5-28 (demagnetization, field indicator, post-examination cleaning, protection); Chapter 4, p. 4-71 (vibration and defects in engine-mount welds)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 5, p. 5-22 (300 series stainless steels are nonmagnetic); Chapter 13, p. 13-41 (wheel tie bolts: magnetic particle inspection)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Airframe, p. 7-5 (aluminum skin); Landing Gear System, p. 7-14 (tubular spring steel main struts); Propeller, p. 7-23 (forged aluminum alloy)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "قاعدة محرك 172S من أنابيب فولاذية ملحومة، وعمود المرفق من فولاذ.",
+      "reason": "دليل معلومات الطائرة لا يذكر مادتهما. الوصف من بطاقتي القطعتين ومن كتب FAA العامة، ويُؤكَّد من دليل الصيانة."
+    },
+    {
+      "claim_ar": "خطوات إزالة المغنطة بين الاتجاهين.",
+      "reason": "كتاب FAA العام لا يطلبها عادة، وAC 43.13 يطلبها. ترك الدرس القرار للإجراء."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

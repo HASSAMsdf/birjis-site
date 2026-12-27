@@ -1,0 +1,9 @@
+[
+ {"id": "negligible_damage", "en": "Negligible damage", "ar": "الضرر المهمل", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضرر سطحي ضمن حد الدليل لا يمس المتانة، ويُراقب"},
+ {"id": "splice_member", "en": "Splice member", "ar": "قطعة الوصل", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قطعة تعبر فوق مكان مقطوع وتنقل الحمل من طرف إلى طرف"},
+ {"id": "filler_plate", "en": "Filler plate (filler)", "ar": "صفيحة الحشو", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تملأ مكان المعدن المقطوع فيعود السطح أملس"},
+ {"id": "repair_by_insertion", "en": "Repair by insertion", "ar": "الإصلاح بالإدخال", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قص الجزء التالف ووضع قطعة مطابقة توصل عند طرفيها"},
+ {"id": "dent", "en": "Dent", "ar": "الانبعاج", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تجويف في السطح من ضربة"},
+ {"id": "gouge", "en": "Gouge", "ar": "الأخدود", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أثر ضغط قوي أزاح المعدن أو أخذ منه"},
+ {"id": "nick", "en": "Nick", "ar": "الثلم", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كسر صغير على حافة"}
+]

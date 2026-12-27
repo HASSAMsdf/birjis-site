@@ -1,0 +1,354 @@
+{
+ "id": "E207",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 234,
+ "title_ar": "داخل بادئ التشغيل: المحرك والترس",
+ "title_en": "Inside the starter: motor, pinion and ring gear",
+ "ata": [
+  "80",
+  "80-10"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح كيف يُبقي المبدّل العضو الدوّار دائراً في اتجاه واحد.",
+  "أن يعلّل لماذا يعطي البادئ أكبر عزم وأكبر تيار وهو ساكن.",
+  "أن يصف كيف يحوّل الترس الصغير والحلقة الكبيرة الدورات إلى عزم.",
+  "أن يشرح كيف يدخل الترس بين أسنان الحلقة وكيف يخرج منها وحده.",
+  "أن يربط صوت البادئ المعطوب بالقطعة التي يفحصها أولاً."
+ ],
+ "objectives_en": [
+  "Explain how the commutator keeps the armature turning in one direction.",
+  "Say why the starter gives its greatest torque and draws its largest current at a standstill.",
+  "Describe how the small gear and the large ring turn revolutions into torque.",
+  "Explain how the pinion goes in between the ring's teeth and how it comes out by itself.",
+  "Connect the sound of a faulty starter with the part to check first."
+ ],
+ "summary_ar": "ثلاث قطع تعمل ثواني معدودة: محرك كهربائي أقوى ما يكون وهو ساكن، وترس صغير يتقدم ويعشّق، وحلقة كبيرة خلف المروحة. كيف تبدّل الدورات بالعزم، وكيف يخرج الترس وحده حين يشتعل المحرك.",
+ "summary_en": "Three parts that work for a few seconds: an electric motor that is strongest at a standstill, a small gear that moves forward and meshes, and a large ring behind the propeller. How they trade revolutions for torque, and how the pinion comes out by itself when the engine fires.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "أزيز سريع والمروحة ساكنة",
+   "heading_en": "A fast whine and a still propeller",
+   "text": "تدير المفتاح إلى START، فتسمع في مقدمة المحرك أزيزاً سريعاً، والمروحة لا تتحرك. البطارية جيدة، والمرحّل أغلق، والبادئ يدور فعلاً. فأين ضاع الدوران؟\n\nشرح الدرس E088 الطريق من المفتاح إلى البادئ، وشرح الدرس E104 مقايضة التروس بين الدورات والعزم. هنا ننظر داخل البادئ (Starter) نفسه، إلى ثلاث قطع: محرك كهربائي يدور، وترس صغير يتقدم، وحلقة مسننة كبيرة تنتظره. في كل عطل من أعطال البادئ واحدة منها لم تفعل ما عليها.",
+   "text_en": "You turn the key to START and hear a fast whine at the front of the engine, but the propeller does not move. The battery is good, the contactor has closed, and the starter really is turning. So where was the turning lost?\n\nLesson E088 explained the way from the key to the starter, and lesson E104 how gears trade revolutions for torque. Here we look inside the starter itself, at three parts: an electric motor that turns, a small gear that moves forward, and a large toothed ring that waits for it. In every starter fault, one of them did not do its share."
+  },
+  {
+   "type": "text",
+   "heading": "القطعة الأولى: عضو دوّار ومبدّل",
+   "heading_en": "The first part: an armature and a commutator",
+   "text": "العضو الدوّار (Armature) قلب من صفائح حديد على عمود، في مجاريه ملفات من سلك نحاس معزول. وحوله، على الجدار الداخلي للجسم، أقطاب ثابتة لها ملفاتها. يمر التيار في السلك وهو داخل مجال الأقطاب، فتدفع قوة أحد جانبي الملف إلى أعلى والآخر إلى أسفل، فيدور.\n\nلكن الملف إذا وصل إلى منتصف الطريق انعكس مكان جانبيه، ولو بقي التيار كما هو لعاد من حيث جاء. هنا يعمل المبدّل (Commutator): حلقة من قطع نحاس معزولة بعضها عن بعض، تضغط عليها فحمات (Brushes) ثابتة بنوابض. مع الدوران تنتقل الفحمة من قطعة إلى التي تليها، فينعكس تيار الملف في اللحظة المناسبة، وتبقى القوة في الاتجاه نفسه.",
+   "text_en": "The armature is a core of iron sheets on a shaft, with coils of insulated copper wire in its slots. Around it, on the inner wall of the housing, stand fixed poles with coils of their own. The current runs in the wire inside the field of the poles, so a force pushes one side of the coil up and the other side down, and it turns.\n\nBut when the coil is halfway round, its two sides have changed places, and if the current stayed the same it would go back the way it came. Here the commutator does its work: a ring of copper segments insulated from one another, with fixed brushes pressed against it by springs. As it turns, the brush passes from one segment to the next, so the coil's current reverses at the right moment and the force keeps the same direction."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يكون أقوى وهو ساكن؟",
+   "heading_en": "Why is it strongest at a standstill?",
+   "text": "العضو الدوّار الذي يدور في مجال يولّد هو أيضاً جهداً، يعاكس جهد البطارية. هذا هو الجهد العكسي (Counter emf)، ويكبر مع السرعة فيقلّل التيار. وفي اللحظة الأولى لا دوران، فلا جهد عكسي، ولا يحد التيار إلا مقاومة الأسلاك وهي صغيرة جداً.\n\nمثال الكتاب محرك كهربائي صغير: جهده {{fact:motor.ex_volts}} ومقاومته {{fact:motor.ex_ohms}}، فالحساب يعطي {{fact:motor.ex_amps}} وهو ساكن، بينما يسحب في عمله العادي نحو {{fact:motor.ex_run}}.\n\nوفي محرك التوالي (Series motor)، وهو المألوف في البادئات، يمر التيار نفسه في الأقطاب وفي العضو الدوّار، فيقوّي الاثنين معاً. لذلك يأتي أكبر عزم في أول لحظة، حين يحتاجه محرك ساكن تقف مكابسه أمام الانضغاط. والثمن تيار كبير وحرارة سريعة: خذ مدة التشغيل ومدة التبريد من دليل الطائرة (Starter duty cycle).",
+   "text_en": "An armature that turns in a field also makes a voltage itself, and that voltage works against the battery's. This is the counter emf; it grows with speed and cuts the current down. In the first moment there is no turning, so there is no counter emf, and only the resistance of the wires limits the current, which is very small.\n\nThe handbook's example is a small electric motor: its voltage is {{fact:motor.ex_volts}} and its resistance {{fact:motor.ex_ohms}}, so the sum gives {{fact:motor.ex_amps}} at a standstill, while in normal running it draws about {{fact:motor.ex_run}}.\n\nIn a series motor, the usual kind in starters, the same current goes through the poles and through the armature and strengthens both. So the greatest torque comes in the first moment, when an engine at rest needs it, its pistons standing against compression. The price is a large current and quick heat: take the cranking time and the cooling time from the airplane's handbook (starter duty cycle)."
+  },
+  {
+   "type": "text",
+   "heading": "ترس صغير أمام حلقة كبيرة",
+   "heading_en": "A small gear against a large ring",
+   "text": "مع ذلك لا يكفي عزم محرك بهذا الحجم وحده. لذلك ينتهي العمود بترس البادئ الصغير (Starter pinion)، وأمامه حلقة تروس البادئ (Starter ring gear)، وهي طوق كبير خلف المروحة يدور مع عمود المرفق (Crankshaft).\n\nكل سن من الصغير يدفع سناً واحداً من الكبير. وأسنان الحلقة أكثر بأضعاف، فيدور الترس الصغير مرات عديدة قبل أن تكمل الحلقة دورة واحدة. نقصت الدورات وزاد العزم بالنسبة نفسها، ما عدا ما يأخذه الاحتكاك (Friction). محرك سريع ضعيف صار يداً بطيئة قوية.",
+   "text_en": "Even so, the torque of a motor of this size is not enough by itself. So the shaft ends in the starter pinion, a small gear, and in front of it stands the starter ring gear, a large ring behind the propeller that turns with the crankshaft.\n\nEach tooth of the small gear pushes one tooth of the large one. The ring has several times as many teeth, so the pinion turns many times before the ring completes one turn. The revolutions went down and the torque went up in the same ratio, less what friction takes. A fast, weak motor has become a slow, strong hand."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "starter_inside",
+   "caption": "القطع الثلاث داخل البادئ: على الطائرة أولاً، ثم من الأمام ومن الجنب",
+   "caption_en": "The three parts inside the starter: on the airplane first, then from the front and from the side",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "يصير جسم البادئ شفافاً: العضو الدوّار في الخلف، وأمامه الترس الصغير واقف خلف الحلقة الكبيرة بلا تلامس.",
+     "text_en": "The starter's housing turns to glass: the armature at the back, and ahead of it the pinion, standing behind the large ring without touching it."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "يصل التيار فيدور العضو الدوّار، ويتقدم الترس الصغير حتى تدخل أسنانه بين أسنان الحلقة.",
+     "text_en": "The current arrives and the armature turns; the pinion moves forward until its teeth go in between the teeth of the ring."
+    },
+    {
+     "at": 0.43,
+     "show": 0.63,
+     "text": "انظر من الأمام: الترس الصغير يكمل دورات كثيرة والحلقة لم تكمل دورتها الأولى. سرعة أقل، وعزم أكبر.",
+     "text_en": "Look from the front: the pinion completes many turns before the ring completes its first. Less speed, more torque."
+    },
+    {
+     "at": 0.67,
+     "show": 0.735,
+     "text": "يشتعل المحرك فتسبق الحلقة، وتدير الترس أسرع من عموده، فيرجع على لولبه ويخرج من بين الأسنان.",
+     "text_en": "The engine fires and the ring leads. It turns the pinion faster than its shaft, so the pinion runs back along its thread and out of the teeth."
+    },
+    {
+     "at": 0.81,
+     "show": 0.95,
+     "text": "تترك المفتاح فينقطع التيار ويقف العضو الدوّار، وتبقى الحلقة تدور مع المروحة وحدها.",
+     "text_en": "You release the key, the current stops and the armature comes to rest, while the ring goes on turning with the propeller alone."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف يدخل، وكيف يخرج وحده؟",
+   "heading_en": "How does it go in, and how does it come out by itself?",
+   "text": "لو بقي الترس معشّقاً ومربوطاً بعموده لأدارت الحلقة محرك البادئ بسرعة تتلفه، بالنسبة نفسها معكوسة. لذلك يقف في الراحة خلف الحلقة بلا تلامس.\n\nفي النوع الذي يصفه كتاب FAA للطائرات الصغيرة يدور العمود، فيتقدم الترس ويدخل بين الأسنان، ثم يدير الحلقة. واللولب (Screw thread) على العمود هو الذي يحوّل الدوران إلى تقدّم. وحين يشتعل المحرك تصير الحلقة هي الأسرع، فتدير الترس على لولبه في الاتجاه المعاكس، فيرجع ويخرج من التعشيق. لا يد تسحبه: الذي يدخله سبقُ العمود، والذي يخرجه سبقُ الحلقة.\n\nوفي كثير من الطائرات الأقدم تدفع رافعةٌ الترس الصغير، ويبقى معشّقاً حتى تُترك الرافعة. يحميه في هذه الثواني قابض أحادي الاتجاه (Overrunning clutch): يتركه يدور مع الحلقة أسرع من محركه، كما رأيت في الدرس E088. أي نوع في طائرتك؟ الجواب في دليل بادئها.",
+   "text_en": "If the pinion stayed in mesh and fixed to its shaft, the ring would drive the starter motor at a speed that ruins it, by the same ratio the other way round. So at rest it stands behind the ring without touching it.\n\nIn the type that the FAA handbook describes for small aircraft, the shaft turns, the pinion moves forward, goes in between the teeth and then turns the ring. The screw thread on the shaft is what makes turning into forward movement. When the engine fires, the ring becomes the faster one and turns the pinion the other way along its thread, so it runs back out of mesh. No hand pulls it out: it goes in because the shaft leads, and it comes out because the ring leads.\n\nIn many older airplanes a lever pushes the pinion, and the pinion stays in mesh until the lever is released. In those seconds an overrunning clutch protects it: it lets the pinion turn with the ring, faster than its motor, as you saw in lesson E088. Which type does your airplane have? The answer is in the manual of its starter."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: العضو الدوّار والترس الصغير داخل البادئ، والحلقة خلف المروحة",
+   "label_en": "Show on the airplane: the armature and the pinion inside the starter, and the ring gear behind the propeller",
+   "parts": [
+    "starter_armature",
+    "starter_pinion",
+    "starter_ring_gear",
+    "starter_motor"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: موقع START اللحظي في مفتاح الإشعال، ودورات المحرك التي ترتفع بعد الاشتعال",
+   "label_en": "Show in the cockpit: the momentary START position of the ignition switch, and the engine RPM that rises after the engine fires",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تفحص في كل قطعة؟",
+   "title_en": "What do you check on each part?",
+   "items": [
+    "الفحمات (Brushes): قِس طولها. قاعدة الكتاب العامة أن تُستبدل حين تقترب من نصف طولها الأصلي، والحد لهذا البادئ في دليل صانعه. وتأكد أن نابضها يضغطها ضغطاً ثابتاً.",
+    "المبدّل: ابحث عن سطح لامع مزجج أو متسخ أو محترق. يُنظّف بورق رمل ناعم أو بحجر الفحمات وهو يدور، مع تحريك الورقة ذهاباً وإياباً حتى لا تحفر حزاً.",
+    "غطاء الفحمات: قطرات لحام مقذوفة عليه علامة سخونة شديدة.",
+    "الترس الصغير: ابحث عن أسنان مأكولة أو مكسورة، وعن حركة حرة على العمود.",
+    "حلقة التروس: افحص المحيط كله، لا الجزء الظاهر وحده، ومعها تثبيت البادئ ووصلته الكهربائية."
+   ],
+   "items_en": [
+    "Brushes: measure their length. The handbook's general rule is to replace them when they are near half their original length; the limit for this starter is in its maker's manual. Make sure that the spring presses them steadily.",
+    "Commutator: look for a glazed, dirty or burned surface. It is cleaned with fine sandpaper or a brush stone while it turns, moving the paper to and fro so that it does not cut a groove.",
+    "Brush cover: drops of solder thrown onto it are a sign of severe heat.",
+    "Pinion: look for worn or broken teeth, and for free movement on the shaft.",
+    "Ring gear: check the whole circumference, not only the part you can see, and with it the starter's mounting and its electrical connection."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تستعمل ورق الإيمري",
+   "title_en": "No emery paper",
+   "text": "لا تنظّف المبدّل بورق الإيمري (Emery paper) ولا بالكاربورندم (Carborundum). قد تبقى حبيباتهما بين القطع النحاسية، فيعبر التيار من قطعة إلى جارتها وتحدث دائرة قصر (Short circuit). استعمل ورق الرمل أو حجر الفحمات فقط.",
+   "text_en": "Do not clean the commutator with emery paper or carborundum. Their grains can stay between the copper segments, so that current crosses from one segment to the next and makes a short circuit. Use only sandpaper or a brush stone."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الحلقة والمروحة قطعة واحدة في الدوران",
+   "title_en": "The ring and the propeller turn as one",
+   "text": "حين تدير الحلقة لترى أسنانها كلها فأنت تدير المروحة. قد يكون مغناطيس غير مؤرّض، فيشتعل المحرك في وجهك. قبل أن تمد يدك افصل البطارية، وتأكد من الإشعال والوقود كما يقول دليل الصيانة، وابتعد عن قوس المروحة.",
+   "text_en": "When you turn the ring to see all its teeth, you are turning the propeller. A magneto may be ungrounded, and the engine can fire in your face. Before you reach in, disconnect the battery, make the ignition and the fuel safe as the maintenance manual says, and stay out of the propeller arc."
+  },
+  {
+   "type": "check",
+   "q_ar": "سمعت طحناً عند التشغيل، والمروحة تتحرك قليلاً ثم تقف. البطارية قوية. أي القطع الثلاث تفحص أولاً، ولماذا؟",
+   "q_en": "You hear grinding when you crank, and the propeller moves a little and stops. The battery is strong. Which of the three parts do you check first, and why?",
+   "a_ar": "أسنان الترس الصغير وحلقة التروس. المحرك الكهربائي يدور، والترس وصل إلى الحلقة، لكن الأسنان تنزلق بدل أن تعشّق. افحص محيط الحلقة كله، لأن التلف قد يكون في جزء منها فقط.",
+   "a_en": "The teeth of the pinion and of the ring gear. The electric motor turns and the pinion has reached the ring, but the teeth slip instead of meshing. Check the whole circumference of the ring, because the damage may be in one part of it only."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تظن أن الأزيز السريع يعني بادئاً قوياً. محرك التوالي بلا حمل يسرع كثيراً، والسرعة هنا دليل على أن الترس لم يعشّق.\n\nالثاني: أن تترك المفتاح على START بعد أن يشتعل المحرك. الترس خرج أو تولّاه قابضه، والمحرك الكهربائي ما زال يدور ويسخن بلا عمل.\n\nالثالث: أن تدير المفتاح والمروحة ما زالت تدور من محاولة سابقة، فيصطدم ترس متحرك بحلقة متحركة.\n\nالرابع: أن تستبدل البادئ وأسنان الحلقة هي التالفة، فيأكل القديمُ الجديد.",
+   "text_en": "First: thinking that a fast whine means a strong starter. A series motor without a load runs very fast, and here the speed is evidence that the pinion did not mesh.\n\nSecond: holding the key at START after the engine has fired. The pinion is out, or its clutch has taken over, and the electric motor is still turning and heating for nothing.\n\nThird: turning the key while the propeller is still moving from the last attempt, so that a moving gear hits a moving ring.\n\nFourth: replacing the starter when it is the ring's teeth that are damaged, so that the old part eats the new one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المبدّل يعكس التيار فيبقى العضو الدوّار يدور، وأكبر عزمه وهو ساكن. الترس الصغير والحلقة الكبيرة يبدّلان الدورات بالعزم. والترس الذي على لولب يدخل حين يسبق العمود، ويخرج حين تسبق الحلقة. اسمع أولاً: أزيز بلا حركة يشير إلى التعشيق، وطحن يشير إلى الأسنان، وبطء شديد يشير إلى التيار، من البطارية حتى الفحمات.",
+   "text_en": "The commutator reverses the current so that the armature keeps turning, and its torque is greatest at a standstill. The small gear and the large ring trade revolutions for torque. A pinion on a screw thread goes in when the shaft leads and comes out when the ring leads. Listen first: a whine without movement points to the meshing, grinding points to the teeth, and very slow cranking points to the current, from the battery to the brushes."
+  }
+ ],
+ "key_terms": [
+  "starter",
+  "armature",
+  "commutator",
+  "motor_brush",
+  "counter_emf",
+  "series_motor",
+  "starter_pinion",
+  "ring_gear",
+  "overrunning_clutch",
+  "starter_duty_cycle",
+  "friction"
+ ],
+ "facts_used": [
+  "motor.ex_volts",
+  "motor.ex_ohms",
+  "motor.ex_amps",
+  "motor.ex_run"
+ ],
+ "parts": [
+  "starter_armature",
+  "starter_pinion",
+  "starter_ring_gear",
+  "starter_motor",
+  "crankshaft",
+  "propeller",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يفعل المبدّل في محرك البادئ؟",
+   "q_en": "What does the commutator do in the starter motor?",
+   "choices_ar": [
+    "يزيد جهد البطارية قبل أن يصل إلى الملفات",
+    "يعكس تيار الملف مع الدوران، فتبقى القوة في الاتجاه نفسه",
+    "يفصل البادئ حين يشتعل المحرك",
+    "يبرّد العضو الدوّار بالهواء"
+   ],
+   "choices_en": [
+    "It raises the battery voltage before it reaches the coils",
+    "It reverses the coil's current as it turns, so the force keeps the same direction",
+    "It disconnects the starter when the engine fires",
+    "It cools the armature with air"
+   ],
+   "answer": 1,
+   "explain_ar": "بعد نصف دورة يتبادل جانبا الملف مكانيهما، ولولا انعكاس التيار لانعكست القوة وتوقف الدوران.",
+   "explain_en": "After half a turn the two sides of the coil have changed places; if the current did not reverse, the force would, and the turning would stop."
+  },
+  {
+   "q_ar": "لماذا يسحب البادئ أكبر تيار في اللحظة الأولى؟",
+   "q_en": "Why does the starter draw its largest current in the first moment?",
+   "choices_ar": [
+    "لأن البطارية تكون أبرد",
+    "لأن الترس الصغير لم يخرج بعد",
+    "لأن المرحّل يغلق ببطء",
+    "لأن العضو الدوّار ساكن فلا يولّد جهداً عكسياً"
+   ],
+   "choices_en": [
+    "Because the battery is colder",
+    "Because the pinion has not moved out yet",
+    "Because the contactor closes slowly",
+    "Because the armature is still and makes no counter emf"
+   ],
+   "answer": 3,
+   "explain_ar": "الجهد العكسي يأتي من الدوران ويكبر معه. في السكون لا يحد التيار إلا مقاومة الملفات الصغيرة.",
+   "explain_en": "The counter emf comes from turning and grows with it. At a standstill only the small resistance of the windings limits the current."
+  },
+  {
+   "q_ar": "الترس الصغير يدور مرات عديدة مقابل دورة واحدة لحلقة التروس. ماذا كسبنا؟",
+   "q_en": "The pinion turns many times for one turn of the ring gear. What did we gain?",
+   "choices_ar": [
+    "عزماً أكبر على عمود المرفق",
+    "دورات أكثر لعمود المرفق",
+    "تياراً أقل من البطارية في السكون",
+    "قدرة أكبر من قدرة المحرك الكهربائي"
+   ],
+   "choices_en": [
+    "More torque on the crankshaft",
+    "More revolutions of the crankshaft",
+    "Less current from the battery at a standstill",
+    "More power than the electric motor has"
+   ],
+   "answer": 0,
+   "explain_ar": "التروس تبدّل الدورات بالعزم. القدرة لا تزيد، بل يضيع منها قليل في الاحتكاك.",
+   "explain_en": "Gears trade revolutions for torque. The power does not grow; a little of it is lost in friction."
+  },
+  {
+   "q_ar": "في بادئ يتقدم ترسه على لولب، ما الذي يخرج الترس من الحلقة حين يشتعل المحرك؟",
+   "q_en": "In a starter whose pinion moves along a screw thread, what takes the pinion out of the ring when the engine fires?",
+   "choices_ar": [
+    "الطيار حين يدفع الخليط إلى RICH",
+    "انعكاس تيار البطارية",
+    "الحلقة، لأنها صارت أسرع فتدير الترس على لولبه إلى الخلف",
+    "ضغط زيت المحرك"
+   ],
+   "choices_en": [
+    "The pilot, when he moves the mixture to RICH",
+    "A reversal of the battery current",
+    "The ring, because it is now faster and turns the pinion back along its thread",
+    "Engine oil pressure"
+   ],
+   "answer": 2,
+   "explain_ar": "الذي يسبق هو الذي يحكم: العمود السابق يدفع الترس إلى الداخل، والحلقة السابقة ترده.",
+   "explain_en": "Whichever leads is in charge: a leading shaft drives the pinion in, and a leading ring sends it back."
+  },
+  {
+   "q_ar": "أدرت المفتاح إلى START فسمعت أزيزاً سريعاً والمروحة ساكنة. ما الأرجح؟",
+   "q_en": "You turn the key to START and hear a fast whine, and the propeller stands still. What is most likely?",
+   "choices_ar": [
+    "البطارية فارغة",
+    "المحرك الكهربائي يدور بلا حمل لأن الترس لم يعشّق الحلقة",
+    "ملف المرحّل مقطوع",
+    "المحرك غمره الوقود"
+   ],
+   "choices_en": [
+    "The battery is flat",
+    "The electric motor is turning without a load because the pinion did not mesh with the ring",
+    "The contactor's coil is open",
+    "The engine is flooded"
+   ],
+   "answer": 1,
+   "explain_ar": "البطارية الفارغة أو الملف المقطوع لا يعطيان دوراناً سريعاً. السرعة العالية بلا حركة تعني أن الوصل بين الترس والحلقة لم يحدث.",
+   "explain_en": "A flat battery or an open coil does not give fast turning. High speed without movement means that the pinion and the ring never joined."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-2 to 5-3 (direct cranking electric starter, series-wound motor, gear train from high speed and low torque to low speed and high torque), p. 5-6 (ring gear on the propeller hub, drive gear that moves out and is spun back; the other type, a lever and an overrunning clutch drive pinion; starter limits), p. 5-6 to 5-7 (brushes, commutator, drive gear and ring gear checks), Figures 5-10 to 5-12; p. 5-8, Figure 5-13 (troubleshooting)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-139 to 12-140 (commutator action, armature assembly), p. 12-141 (field, brushes), p. 12-141 to 12-142 (series motor, no-load speed, counter emf)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (starter at the front of the engine)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-26 (starter duty cycle); Section 7, p. 7-34 to 7-35 (START position and starter contactor)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يتقدم ترس البادئ على لولب، ويرده سبق حلقة التروس.",
+   "reason": "PP p. 5-6 prints that the drive gear moves out as the motor spins it, and that the starting engine spins it back; it does not print the screw thread by which this happens, which is general knowledge of this kind of drive. The parts catalog of this airplane's starter was not opened: its drive may use a thread or a solenoid, and may have a clutch. The lesson says \"the type that the handbook describes\"."
+  },
+  {
+   "claim_ar": "محرك البادئ من نوع التوالي.",
+   "reason": "PP p. 5-3 and GEN p. 12-142 say it of aircraft starters in general. Whether the field of this airplane's starter is wound or uses permanent magnets is in its maker's manual."
+  },
+  {
+   "claim_ar": "إدارة المفتاح والمروحة ما زالت تدور تصدم الترس بالحلقة، وتركيب بادئ جديد على حلقة تالفة يتلفه.",
+   "reason": "General shop knowledge; not found in the FAA pages that were read. Compare with the starter manual and the airplane's checklist."
+  },
+  {
+   "claim_ar": "مثال المحرك الصغير: الجهد والمقاومة والتياران.",
+   "reason": "Example numbers of GEN p. 12-142, not of this airplane's starter. The four keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

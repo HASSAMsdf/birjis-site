@@ -1,0 +1,311 @@
+{
+ "id": "E189",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 225,
+ "title_ar": "من الكامة إلى الصمام: سلسلة الحركة",
+ "title_en": "From cam lobe to valve: the valve train",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يرتب القطع الخمس من نتوء الكامة إلى الصمام ويذكر ما تفعله كل واحدة بالحركة.",
+  "أن يشرح أثر شكل النتوء في رفع الصمام وفي مدة فتحه.",
+  "أن يبيّن لماذا يفتح الصمام مرة واحدة في دورتين لعمود المرفق.",
+  "أن يستنتج من ذراع تتحرك أقل من جارتها أين يبدأ البحث."
+ ],
+ "objectives_en": [
+  "Put the five pieces from the cam lobe to the valve in order and say what each does to the motion.",
+  "Explain how the shape of the lobe affects the valve lift and the duration of the opening.",
+  "Show why a valve opens once in two turns of the crankshaft.",
+  "Work out, from an arm that moves less than its neighbor, where the search should start."
+ ],
+ "summary_ar": "خمس قطع من نتوء الكامة إلى الصمام تسلّم الحركة واحدة بعد أخرى: دوران، فدفعة، فانقلاب، ففتح. تتبع هنا فتحة واحدة كاملة وترى لماذا تحدث مرة في كل دورتين، وأين تضيع الحركة حين يهترئ شيء.",
+ "summary_en": "Five pieces, from the cam lobe to the valve, hand the motion on one after another: rotation, then a push, then a reversal, then an opening. Here you follow one complete opening, see why it happens once in every two turns, and where motion is lost when something wears.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "غطاء صندوق الأذرع مرفوع، والإشعال مطفأ، وشمعات الإشعال منزوعة. يدير الفني المروحة ببطء وينظر إلى ذراعَي الأسطوانة. أحدهما يقطع مسافة واضحة، والثاني يكاد لا يتحرك. النابضان سليمان والصمام حر. أين ضاعت الحركة؟\n\nضاعت في مكان لا يراه. الحركة تمر بخمس قطع، تبدأ بنتوء الكامة وتنتهي بالصمام، وكل قطعة تسلّمها إلى التي بعدها. من يعرفها بالترتيب يعرف أين يبحث. الدرس E066 عرّفك بهذه الآلية، والدرس E145 شرح لماذا يفتح الصمام في موعده. هنا نتبع فتحة واحدة من أولها إلى آخرها.",
+   "text_en": "The rocker box cover is off, the ignition is off and the spark plugs are out. A mechanic turns the propeller slowly and watches the two rocker arms of a cylinder. One travels a clear distance, and the other hardly moves. The springs are sound and the valve is free. Where was the motion lost?\n\nIt was lost in a place he cannot see. The motion passes through five pieces, starting with the cam lobe and ending with the valve, and each piece hands it to the next. Whoever knows them in order knows where to look. Lesson E066 introduced this mechanism, and lesson E145 explained why a valve opens when it does. Here we follow a single opening from start to end."
+  },
+  {
+   "type": "text",
+   "heading": "الأمر مكتوب بالمعدن",
+   "heading_en": "The order is written in metal",
+   "text": "في وسط المحرك، فوق عمود المرفق، يدور عمود الكامات بنصف سرعته. وعليه نتوء الكامة (Cam lobe): جزء مستدير لا يرفع شيئاً، ثم أنف بارز.\n\nشكل النتوء يقرر أمرين. ارتفاع أنفه يحدد كم يبتعد الصمام عن مقعده، وهذا رفع الصمام (Valve lift). واتساع بروزه حول العمود يحدد كم يبقى الصمام مفتوحاً، وهذه مدة الفتح (Valve duration). وعلى جانبيه منحدر لطيف، يجعل القطع تتلامس قبل الرفع الحقيقي، فلا تبدأ الحركة بطرقة.",
+   "text_en": "In the middle of the engine, above the crankshaft, the camshaft turns at half its speed. On it is the cam lobe: a round part that lifts nothing, then a nose that stands out.\n\nThe shape of the lobe decides two things. The height of its nose sets how far the valve moves off its seat, and this is the valve lift. How wide it stands out around the shaft sets how long the valve stays open, and this is the valve duration. On each side of it is a gentle ramp that brings the pieces into contact before the real lift, so that the motion does not start with a knock."
+  },
+  {
+   "type": "text",
+   "heading": "خمس قطع تسلّم الحركة",
+   "heading_en": "Five pieces hand the motion on",
+   "text": "الأولى نتوء الكامة الذي عرفته الآن. يدور ويدفع.\n\nالثانية الرافعة الهيدروليكية (Hydraulic lifter). تجلس على النتوء وتنزلق في ثقب في علبة المرفق. هي التي تحوّل الدوران إلى حركة مستقيمة، إلى الخارج.\n\nالثالثة قضيب دفع الصمام (Pushrod). أنبوب خفيف في كل طرف منه كرة من فولاذ مقسّى، ينقل الدفعة من علبة المرفق إلى رأس الأسطوانة.\n\nالرابعة الذراع المتأرجحة (Rocker arm). تدور قليلاً على محور محمول في الرأس. يدفع القضيب طرفها إلى الخارج، فيتحرك طرفها الآخر إلى الداخل. هنا ينقلب الاتجاه، وهذا لازم: عمود الكامات يدفع إلى الخارج، والصمام لا يفتح إلا إلى الداخل.\n\nوالخامسة الصمام نفسه. تضغط الذراع على طرف ساقه، فيبتعد رأسه عن المقعد، وينضغط النابضان.",
+   "text_en": "The first is the cam lobe you have just met. It turns and pushes.\n\nThe second is the hydraulic lifter. It sits on the lobe and slides in a bore in the crankcase. It is what turns rotation into straight motion, outward.\n\nThe third is the pushrod. It is a light tube with a hardened-steel ball at each end, and it carries the push from the crankcase to the cylinder head.\n\nThe fourth is the rocker arm. It turns a little on a shaft held in the head. The rod pushes one end of the arm outward, so the other end moves inward. Here the direction is reversed, and it has to be: the camshaft pushes outward, and the valve opens only inward.\n\nThe fifth is the valve itself. The arm presses on the tip of its stem, its head moves off the seat, and the springs are squeezed."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: السلسلة كلها من نتوء الكامة إلى صمام العادم",
+   "label_en": "Show on the airplane: the whole chain from the cam lobe to the exhaust valve",
+   "parts": [
+    "cam_lobe",
+    "hydraulic_lifter",
+    "pushrod",
+    "rocker_arm",
+    "rocker_shaft",
+    "exhaust_valve",
+    "valve_spring"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "النابضان يكتبان النصف الثاني",
+   "heading_en": "The springs write the second half",
+   "text": "الكامة تدفع فقط، ولا تسحب. حين يمر الأنف لا يُرجع شيء منها الصمام. النابضان هما اللذان يغلقانه، ثم يعيدان الذراع والقضيب والرافعة خلفه حتى تلامس الرافعة الجزء المستدير.\n\nلذلك تبقى السلسلة كلها مضغوطة بين طرفين: الكامة من جهة والنابضان من الجهة الأخرى. ومن هنا يأتي حمل محور الذراع: القضيب يدفع الذراع إلى الخارج من طرف، والصمام يدفعها إلى الخارج من الطرف الآخر، فيحمل المحور مجموع القوتين. فإذا علق الصمام في دليله زاد الحمل، وقد تتلف قاعدة المحور في الرأس.",
+   "text_en": "The cam only pushes, it does not pull. When the nose has passed, nothing in it brings the valve back. The springs are what close it, and then they send the arm, the rod and the lifter back behind it until the lifter touches the round part.\n\nSo the whole chain stays squeezed between two ends: the cam on one side and the springs on the other. This is where the load on the rocker shaft comes from: the rod pushes the arm outward at one end, the valve pushes it outward at the other end, and the shaft carries both forces added together. If the valve sticks in its guide the load grows, and the support of the shaft in the head may be damaged."
+  },
+  {
+   "type": "text",
+   "heading": "فتحة واحدة في دورتين",
+   "heading_en": "One opening in two turns",
+   "text": "لكل صمام فتحة واحدة في الدورة الرباعية، أي في دورتين لعمود المرفق. وعمود الكامات بنصف السرعة، فيُكمل دورة واحدة في الزمن نفسه، ويمر أنف النتوء على رافعته مرة واحدة. الباقي كله راحة: الرافعة على الجزء المستدير، والصمام على مقعده يعطيه حرارته.\n\nوعمود واحد يأمر الأسطوانات {{fact:engine.cylinders}} كلها. النتوءات موزعة حول العمود بزوايا مختلفة، فيأتي دور كل صمام في موعده. ونتوء صمام السحب يصل بعد نتوء صمام العادم في الأسطوانة نفسها.",
+   "text_en": "Each valve has one opening in the four-stroke cycle, that is, in two turns of the crankshaft. The camshaft runs at half the speed, so it completes one turn in the same time, and the nose of the lobe passes its lifter once. All the rest is resting: the lifter on the round part, and the valve on its seat, giving it its heat.\n\nOne shaft gives orders to all {{fact:engine.cylinders}} cylinders. The lobes are spread around the shaft at different angles, so each valve gets its turn on time. The intake valve's lobe arrives after the exhaust valve's lobe in the same cylinder."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "one_opening",
+   "caption": "سلسلة صمام العادم في الأسطوانة الأمامية اليمنى من الأمام، مبطّأة. القرصان يعدّان دوران عمود المرفق وعمود الكامات.",
+   "caption_en": "The exhaust valve's chain in the front right cylinder, seen from the front and slowed down. The two dials count the turns of the crankshaft and the camshaft.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "الرافعة على الجزء المستدير من النتوء. لا دفع، والصمام مغلق.",
+     "text_en": "The lifter is on the round part of the lobe. No push, and the valve is closed."
+    },
+    {
+     "at": 0.12,
+     "show": 0.25,
+     "text": "يصل البروز. تنزلق الرافعة إلى الخارج: صار الدوران حركة مستقيمة.",
+     "text_en": "The raised part arrives. The lifter slides outward: rotation has become straight motion."
+    },
+    {
+     "at": 0.29,
+     "show": 0.39,
+     "text": "يحمل قضيب الدفع الحركة من علبة المرفق إلى رأس الأسطوانة.",
+     "text_en": "The pushrod carries the motion from the crankcase to the cylinder head."
+    },
+    {
+     "at": 0.43,
+     "show": 0.55,
+     "text": "يخرج طرف الذراع ويدخل الآخر. يفتح الصمام إلى الداخل، وينضغط النابضان.",
+     "text_en": "One end of the arm goes out and the other goes in. The valve opens inward and the springs are squeezed."
+    },
+    {
+     "at": 0.59,
+     "show": 0.73,
+     "text": "يمر الأنف. النابضان يغلقان الصمام ويعيدان الذراع والقضيب والرافعة.",
+     "text_en": "The nose passes. The springs close the valve and send back the arm, the rod and the lifter."
+    },
+    {
+     "at": 0.78,
+     "show": 0.98,
+     "text": "يكمل عمود المرفق دورته الثانية وصمام العادم مرتاح، بينما يفتح جاره صمام السحب. عمود الكامات دار مرة واحدة.",
+     "text_en": "The crankshaft finishes its second turn with the exhaust valve at rest, while its neighbor, the intake valve, opens. The camshaft has turned once."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "طريق الزيت هو الطريق نفسه",
+   "heading_en": "The oil goes the same way",
+   "text": "عند كل تسليم سطحان يحتكان. والزيت يصلهما من الطريق نفسه الذي تسلكه الحركة: من الرافعة إلى داخل قضيب الدفع الأجوف، ثم يخرج عند كرته إلى الذراع ومحورها ودليل الصمام، ثم ينزل إلى حوض الزيت. فالذراع وساق الصمام آخر ما يصله الزيت، وممر واحد مسدود في أول الطريق يتركهما بلا زيت.",
+   "text_en": "At every handover two surfaces rub. Oil reaches them by the same road the motion takes: from the lifter into the hollow pushrod, out at its ball to the arm, its shaft and the valve guide, and then it drains down to the oil sump. So the arm and the valve stem are the last to get oil, and one blocked passage at the start of the road leaves them dry."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "ما يضيع في الطريق لا يصل إلى الصمام",
+   "title_en": "What is lost on the way never reaches the valve",
+   "text": "نتوء مهترئ، أو رافعة لا تمتلئ، أو قضيب منحنٍ، كلها تعطي النتيجة نفسها: صمام يفتح أقل ولوقت أقصر. اختبار الانضغاط لا يكشف هذا، لأن الصمام يجري اختباره وهو مغلق، وهو يغلق جيداً.",
+   "text_en": "A worn lobe, a lifter that does not fill, a bent rod: all give the same result, a valve that opens less and for a shorter time. The compression test does not show it, because the valve is tested while closed, and it closes well."
+  },
+  {
+   "type": "check",
+   "q_ar": "أسطوانة ضعيفة، وانضغاطها جيد. ذراع صمام العادم فيها تتحرك أقل من ذراع جارتها بوضوح. من أي قطعة تبدأ، وفي أي اتجاه تسير؟",
+   "q_en": "One cylinder is weak and its compression is good. Its exhaust rocker arm moves clearly less than the one next door. From which piece do you start, and in which direction do you go?",
+   "a_ar": "ابدأ من الذراع التي تراها، وسر عكس الحركة: محورها، ثم القضيب هل هو مستقيم وفي مكانه، ثم الرافعة، ثم النتوء. الوصول إلى آخر اثنتين عمل كبير، فلا تصل إليهما قبل أن تبرّئ ما قبلهما. والحكم على مقدار الحركة من وثائق صانع المحرك.",
+   "a_en": "Start from the arm you can see and go against the motion: its shaft, then the rod, whether it is straight and in place, then the lifter, then the lobe. Getting to the last two is a big job, so do not go there before you have cleared what comes before them. How much travel is right comes from the engine maker's documents."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أول الأخطاء أن تظن أن الكامة تغلق الصمام. لا، هي تتركه، والنابضان يغلقانه. وثانيها أن تعيد القضبان كما اتفق بعد فكها. قد تختلف أطوالها، فعلّم مكان كل واحد واتجاهه قبل نزعه. وثالثها أن تطمئن إلى اختبار انضغاط جيد في أسطوانة ضعيفة.\n\nالخلاصة: الكامة تأمر، والرافعة تجعل الدوران دفعة، والقضيب يحملها، والذراع تقلبها، والصمام ينفّذ، والنابضان يعيدان الجميع. كل هذا مرة واحدة في كل دورتين لعمود المرفق.",
+   "text_en": "The first mistake is to think that the cam closes the valve. It does not: it lets go, and the springs close it. The second is to put the rods back in any order after taking them out. Their lengths may differ, so mark the place and direction of each one before removing it. The third is to be reassured by a good compression test in a weak cylinder.\n\nSummary: the cam gives the order, the lifter makes rotation into a push, the rod carries it, the arm reverses it, the valve carries it out, and the springs bring everyone back. All this happens once in every two turns of the crankshaft."
+  }
+ ],
+ "key_terms": [
+  "cam_lobe",
+  "camshaft",
+  "hydraulic_lifter",
+  "pushrod",
+  "rocker_arm",
+  "valve_lift",
+  "valve_duration",
+  "valve_timing",
+  "four_stroke_cycle",
+  "burned_valve"
+ ],
+ "facts_used": [
+  "engine.cylinders"
+ ],
+ "parts": [
+  "cam_lobe",
+  "camshaft",
+  "hydraulic_lifter",
+  "pushrod",
+  "rocker_arm",
+  "rocker_shaft",
+  "valve_spring",
+  "exhaust_valve",
+  "rocker_box_cover"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي قطعة تقلب اتجاه الحركة حتى يفتح الصمام إلى الداخل؟",
+   "q_en": "Which piece reverses the motion so that the valve opens inward?",
+   "choices_ar": [
+    "الرافعة الهيدروليكية",
+    "قضيب الدفع",
+    "الذراع المتأرجحة على محورها",
+    "النابضان"
+   ],
+   "choices_en": [
+    "The hydraulic lifter",
+    "The pushrod",
+    "The rocker arm on its shaft",
+    "The springs"
+   ],
+   "answer": 2,
+   "explain_ar": "يُدفع طرف منها إلى الخارج فيذهب الآخر إلى الداخل، لأنها تدور على محور بينهما.",
+   "explain_en": "One end is pushed outward and the other goes inward, because it turns on a shaft between them."
+  },
+  {
+   "q_ar": "مرّ أنف النتوء. ما الذي يعيد الصمام إلى مقعده؟",
+   "q_en": "The nose of the lobe has passed. What brings the valve back to its seat?",
+   "choices_ar": [
+    "النابضان",
+    "قضيب الدفع يسحبه",
+    "النتوء من جهته الأخرى",
+    "ضغط الزيت في الرافعة"
+   ],
+   "choices_en": [
+    "The springs",
+    "The pushrod pulls it",
+    "The other side of the lobe",
+    "Oil pressure in the lifter"
+   ],
+   "answer": 0,
+   "explain_ar": "كل ما قبل الصمام يدفع فقط. النابضان انضغطا عند الفتح، وهما يعيدان السلسلة كلها.",
+   "explain_en": "Everything before the valve can only push. The springs were squeezed during the opening, and they send the whole chain back."
+  },
+  {
+   "q_ar": "كم مرة يمر أنف نتوء صمام العادم على رافعته بينما يدور عمود المرفق دورتين؟",
+   "q_en": "How many times does the nose of the exhaust lobe pass its lifter while the crankshaft makes two turns?",
+   "choices_ar": [
+    "أربع مرات",
+    "مرتين",
+    "لا يمر، فالعمود لا يدور",
+    "مرة واحدة"
+   ],
+   "choices_en": [
+    "Four times",
+    "Twice",
+    "It does not pass, the shaft does not turn",
+    "Once"
+   ],
+   "answer": 3,
+   "explain_ar": "عمود الكامات بنصف السرعة، فدورتان لعمود المرفق دورة واحدة له.",
+   "explain_en": "The camshaft runs at half the speed, so two turns of the crankshaft are one turn of the camshaft."
+  },
+  {
+   "q_ar": "أسطوانة ضعيفة وانضغاطها جيد، وذراعها تتحرك أقل من جارتها. ما التفسير المعقول؟",
+   "q_en": "A cylinder is weak, its compression is good, and its arm moves less than the one next door. What is a reasonable explanation?",
+   "choices_ar": [
+    "صمام محترق",
+    "نتوء مهترئ أو رافعة لا تمتلئ، فالصمام يفتح أقل",
+    "حلقات مكسورة",
+    "شمعة إشعال متسخة تمنع الذراع من الحركة"
+   ],
+   "choices_en": [
+    "A burned valve",
+    "A worn lobe or a lifter that does not fill, so the valve opens less",
+    "Broken rings",
+    "A dirty spark plug keeps the arm from moving"
+   ],
+   "answer": 1,
+   "explain_ar": "الاختبار يجري والصمام مغلق، فيقول إن كان يسد، ولا يقول كم يفتح.",
+   "explain_en": "The test is done with the valve closed, so it tells whether it seals and not how far it opens."
+  },
+  {
+   "q_ar": "لماذا يحمل محور الذراع أكثر من قوة قضيب الدفع وحدها؟",
+   "q_en": "Why does the rocker shaft carry more than the force of the pushrod alone?",
+   "choices_ar": [
+    "لأنه يدور أسرع من عمود الكامات",
+    "لأن الزيت يضغط عليه",
+    "لأن القضيب والصمام يدفعان طرفي الذراع في الاتجاه نفسه، فيحمل المحور مجموعهما",
+    "لأنه مصنوع من ألمنيوم"
+   ],
+   "choices_en": [
+    "Because it turns faster than the camshaft",
+    "Because oil presses on it",
+    "Because the rod and the valve push the two ends of the arm the same way, so the shaft carries both together",
+    "Because it is made of aluminum"
+   ],
+   "answer": 2,
+   "explain_ar": "الذراع رافعة محورها في الوسط. القوتان على الطرفين إلى الخارج، والمحور يردهما معاً.",
+   "explain_en": "The arm is a lever with its pivot in the middle. The forces at both ends point outward, and the shaft holds back the two of them."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-18 (valve operating mechanism, lift, duration, ramp, springs; Figure 1-23), p. 1-19 (Figure 1-25, opposed engine valve gear), p. 1-20 (camshaft at one-half crankshaft speed, tappet, oil through it to the hollow push rods; Figures 1-28 and 1-29), p. 1-21 (push rod with hardened-steel ball ends, oil to the rocker arm bearing and the valve stem guide, rocker arm, valve springs), p. 1-22 (Figure 1-31)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4 (rocker shaft bosses and a stuck valve), p. 10-34 (a valve that does not open as wide and closes early), p. 10-41 (push rods may differ in length and are marked)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12 (Figure 6-15, oil passage to the hydraulic lifters), p. 6-13 (oil drains back into the sump)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نتوء مستقل لكل صمام في محرك هذه الطائرة، ورافعاته هيدروليكية، وقضبانه أنبوبية بكرتين.",
+   "reason": "كما رسمها المجسّم بعد كتاب FAA. لم يُفتح كتالوج قطع هذا المحرك، وفي بعض المحركات المتقابلة نتوء واحد لرافعتين متقابلتين."
+  },
+  {
+   "claim_ar": "رافعة لا تمتلئ أو نتوء مهترئ يقللان حركة الذراع، ولا يظهران في اختبار الانضغاط.",
+   "reason": "PP ص 10-34 يذكر أن الصمام لا يفتح بالاتساع نفسه حين يزيد الخلوص. تعميمه على النتوء والرافعة منطق ميكانيكي، ومقدار الحركة المقبول من وثائق صانع المحرك."
+  },
+  {
+   "claim_ar": "محور الذراع يحمل مجموع قوتي القضيب والصمام.",
+   "reason": "توازن رافعة محورها في الوسط، شرح فيزيائي لا نص في الكتاب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

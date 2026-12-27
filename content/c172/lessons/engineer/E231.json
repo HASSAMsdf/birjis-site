@@ -1,0 +1,329 @@
+{
+ "id": "E231",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 198,
+ "title_ar": "حزم الأسلاك وربطها ومشابكها",
+ "title_en": "Wire bundles, lacing and clamps",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميز بين عمل الربطة وعمل المشبك وعمل الحلقة الواقية.",
+  "أن يتتبع عقدة الوتد والعقدة المربعة خطوة بخطوة.",
+  "أن يحكم على ارتخاء الحزمة وانحنائها ومكان مسمار المشبك.",
+  "أن يذكر ما يتغير حين تمر الحزمة قرب أدوات التحكم."
+ ],
+ "objectives_en": [
+  "Tell apart the work of the tie, the clamp and the grommet.",
+  "Follow the clove hitch and the square knot step by step.",
+  "Judge the slack of a bundle, its bend and the place of the clamp's bolt.",
+  "State what changes when a bundle runs near the controls."
+ ],
+ "summary_ar": "حزمة أسلاك سائبة لا عيب فيها اليوم هي سلك تالف بعد شهور. كيف يجمعها الخيط بعقدتين، وكيف يحملها المشبك، وكم ارتخاء تترك، ومتى يحتاج الثقب إلى حلقة واقية في سيسنا 172S.",
+ "summary_en": "A loose wire bundle with no fault today is a damaged wire months from now. How a cord gathers it with two knots, how a clamp carries it, how much slack to leave, and when a hole needs a grommet on the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حزمة تتحرك بيدك",
+   "heading_en": "A bundle that moves in your hand",
+   "text": "في فحص طائرة 172S مدّ طالب يده خلف لوحة الأجهزة وهز حزمة أسلاك، فتحركت كلها وطرقت حافة معدنية. لم يكن فيها سلك تالف بعد. لكن الطائرة تهتز في كل ساعة طيران، والحزمة السائبة تحك ما تلمسه حتى يظهر النحاس.\n\nالدرس E092 علّمك كيف ترى الاحتكاك، والدرس E228 أين يمر السلك. وهذا الدرس عمّا يمنع الحركة من الأصل: الربط، والمشبك، والحلقة الواقية، وقدر صحيح من الارتخاء.",
+   "text_en": "While inspecting a 172S, a student reached behind the instrument panel and shook a wire bundle. The whole of it moved and knocked against a metal edge. No wire in it was damaged yet. But the airplane vibrates in every hour of flight, and a loose bundle rubs whatever it touches until the copper shows.\n\nLesson E092 taught you to see chafing, and lesson E228 where a wire runs. This lesson is about what prevents the movement in the first place: the tie, the clamp, the grommet and the right amount of slack."
+  },
+  {
+   "type": "text",
+   "heading": "من يسير مع من؟",
+   "heading_en": "Who travels with whom?",
+   "text": "حزمة الأسلاك (Wire bundle, ATA 20) أسلاك تسير معاً في طريق واحد. تثبيتها وفحصها أسهل من أسلاك متفرقة، وكثيراً ما تُصنع على لوح له شكل طريقها، فتخرج كل حزمة مثل أختها.\n\nلكن لا يصح جمع كل سلكين. الممارسة الجيدة تتجنب أن تضم الحزمة أسلاك قدرة لا يحميها قاطع أو مصهر، وأن تجمع أسلاك جهاز مهم مع أسلاك بديله. فلو احترقت الحزمة ضاع الجهاز وبديله معاً.",
+   "text_en": "A wire bundle (ATA 20) is a set of wires that travel together along one route. It is easier to secure and inspect than separate wires, and it is often made on a board shaped like its route, so that every bundle comes out like its sister.\n\nBut not every two wires belong together. Good practice avoids bundling power wires that no breaker or fuse protects, and avoids putting the wires of an important unit with the wires of its substitute. If the bundle burned, the unit and its substitute would be lost together."
+  },
+  {
+   "type": "text",
+   "heading": "الخيط يجمع الأسلاك",
+   "heading_en": "The cord gathers the wires",
+   "text": "تُجمع الأسلاك بخيط خاص بطريقتين. في الحزم بالخيط المتصل (Lacing, ATA 20) يلتف خيط واحد على مسافات على طول الحزمة. وفي الربط (Tying, ATA 20) تقف كل ربطة وحدها، وهي عقدتان. الأولى عقدة الوتد (Clove hitch) تلف الحزمة مرتين، ويمر طرفاها تحت الخيط المائل فتمسك نفسها. والثانية عقدة مربعة (Square knot) تقفل الأولى.\n\nوهناك الرباط البلاستيكي (Plastic strap)، وهو أسرع. لكنه لا يُقبل قرب القلابات والأماكن التي يضربها الهواء والماء، ولا في مكان شديد الاهتزاز يؤدي انقطاعه فيه إلى احتكاك الأسلاك، ولا في ضوء الشمس إلا إذا كان مصنوعاً لتحمّله.",
+   "text_en": "Wires are gathered with a special cord in two ways. In lacing (ATA 20) one continuous cord loops around the bundle at intervals along its length. In tying (ATA 20) each tie stands alone, and it is two knots. The first, the clove hitch, goes around the bundle twice, and both its ends pass under the slanting cord, so it holds itself. The second, the square knot, locks the first.\n\nThere is also the plastic strap, which is faster. But it is not accepted near the flaps and in places beaten by wind and water, nor where vibration is severe and its failure would let the wires rub, nor in sunlight unless it is made to withstand it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "clove_hitch",
+   "caption": "ربطة واحدة: عقدة الوتد ثم عقدة مربعة",
+   "caption_en": "One tie: a clove hitch, then a square knot",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "خيط واحد لُوّن نصفاه ليسهل تتبعه. يصعد أمام الحزمة، ويمر فوقها، ثم ينزل خلفها: هذه اللفة الأولى.",
+     "text_en": "One cord, its two halves colored so that you can follow it. It goes up in front of the bundle, over it and down behind it: this is the first turn."
+    },
+    {
+     "at": 0.18,
+     "show": 0.37,
+     "text": "يخرج من الأسفل ويعبر مائلاً فوق نفسه، ثم يلتف خلف الحزمة مرة ثانية على الجهة الأخرى.",
+     "text_en": "It comes out below and crosses slantwise over itself, then goes behind the bundle a second time on the other side."
+    },
+    {
+     "at": 0.38,
+     "show": 0.53,
+     "text": "يصعد الطرف من الأمام ويدخل تحت الخيط المائل. الطرفان الآن تحته، وكل منهما يخرج من جهة.",
+     "text_en": "The end comes up in front and goes under the slanting cord. Both ends are now under it, and each leaves on its own side."
+    },
+    {
+     "at": 0.54,
+     "show": 0.645,
+     "text": "اسحب الطرفين: تتقارب اللفتان، وتتجمع الأسلاك، ويضغط الخيط المائل على الطرفين فيمسكهما.",
+     "text_en": "Pull both ends: the turns come together, the wires gather, and the slanting cord presses on the two ends and holds them."
+    },
+    {
+     "at": 0.655,
+     "show": 0.815,
+     "text": "الآن القفل: يلتف كل طرف على الآخر فوق العقدة، فيتشابك الخيطان في نصف عقدة.",
+     "text_en": "Now the lock: each end wraps around the other on top of the hitch, so the two cords interlock in a half knot."
+    },
+    {
+     "at": 0.825,
+     "show": 1,
+     "text": "ثم نصف عقدة ثانية بالاتجاه المعاكس. يعود كل طرف إلى جهته، فتستوي العقدة المربعة، ثم يُقص الزائد.",
+     "text_en": "Then a second half knot in the opposite direction. Each end returns to its own side, the square knot lies flat, and the excess is trimmed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "والمشبك يحملها",
+   "heading_en": "And the clamp carries them",
+   "text": "مهما كانت الربطة جيدة فهي لا تحل محل المشبك. الخيط يضم الأسلاك بعضها إلى بعض، ولا يثبتها في الطائرة. الذي يحملها المشبك المبطن (Cushion clamp, ATA 20)، وهو طوق بداخله بطانة لينة ومقاسه بمقاس الحزمة: لا يعصر الأسلاك، ولا يدع الحزمة تنزلق فيه إذا سُحبت سحباً خفيفاً على طولها. ويُستثنى الكابل المحوري، فقد ينزلق قليلاً في مشبكه.\n\nتتكرر المشابك على مسافات لا تزيد على {{fact:bundle.support_spacing}}. ويوضع مسمار المشبك فوق الحزمة كلما أمكن، فتتدلى تحته ولا يديره ثقلها. أما الشريط اللاصق فليس وسيلة تثبيت، لأنه يضعف مع العمر.",
+   "text_en": "However good a tie is, it does not replace a clamp. The cord holds the wires to one another; it does not hold them to the airplane. What carries them is the cushion clamp (ATA 20), a band with a soft lining, sized to the bundle: it does not pinch the wires, and it does not let the bundle slide through when it is pulled lightly along its length. The coaxial cable is an exception: it may slide a little in its clamp.\n\nClamps are repeated at intervals of no more than {{fact:bundle.support_spacing}}. The bolt of the clamp goes above the bundle wherever possible, so that the bundle hangs below it and its weight does not turn the clamp. Adhesive tape is not a means of support, because it weakens with age."
+  },
+  {
+   "type": "text",
+   "heading": "لا مشدودة ولا متدلية",
+   "heading_en": "Neither tight nor sagging",
+   "text": "اضغط الحزمة بيدك ضغطاً عادياً في منتصف المسافة بين مشبكين. الحد المعتاد لحركتها {{fact:bundle.slack}}، وقد يُقبل أكثر إذا لم يكن حولها سطح تحكه. والسلك المشدود عيب مثل السلك المتدلي، لأنه يسحب طرفه وموصله.\n\nلذلك يبقى عند كل نهاية طول يكفي لإعادة كبس الطرف مرتين، زيادة على حلقة التقطير (Drip loop, ATA 20). ويبقى للجهاز المتحرك طول يسمح بكل حركته. ومثاله في 172S أزرار عجلة التحكم: أسلاكها تتبع العجلة وهي تدور وتنزلق.\n\nولا تُثنَ الحزمة بحدة. نصف قطر الثنية عشرة أمثال قطر أثخن سلك فيها على الأقل، وللكابل المحوري (Coaxial cable, ATA 23) ستة أمثال قطره.",
+   "text_en": "Press the bundle with normal hand pressure midway between two clamps. The usual limit of its movement is {{fact:bundle.slack}}, and more may be accepted if there is no surface around it to rub. A tight wire is as much a fault as a sagging one, because it pulls on its terminal and its connector.\n\nSo each end keeps enough length to crimp the terminal again twice, on top of the drip loop (ATA 20). And a unit that moves keeps enough length for all of its movement. The example on the 172S is the switches on the control wheel: their wires follow the wheel as it turns and slides.\n\nAnd never bend a bundle sharply. The radius of the bend is at least ten times the diameter of the thickest wire in it, and for a coaxial cable (ATA 23) six times its own diameter."
+  },
+  {
+   "type": "text",
+   "heading": "حين تعبر الحزمة ثقباً",
+   "heading_en": "When the bundle passes a hole",
+   "text": "حافة الثقب في المعدن سكين ينتظر الاهتزاز. فإذا كان الفراغ بين الحزمة والحافة أقل من {{fact:bundle.hole_clearance}} تُركّب في الثقب حلقة واقية (Grommet, ATA 20)، وهي إطار لين يغطي الحافة. ويجوز قصها بميل حتى تدخل، على أن تُلصق في مكانها ويكون القص في أعلى الثقب. أما ثقوب الجدار الناري فلها ختم خاص، راجع الدرس E099.",
+   "text_en": "The edge of a hole in metal is a knife waiting for vibration. If the gap between the bundle and the edge is less than {{fact:bundle.hole_clearance}}, a grommet (ATA 20) goes into the hole: a soft ring that covers the edge. It may be cut at a slant so that it goes in, provided it is cemented in place and the cut is at the top of the hole. The holes of the firewall have their own seal; see lesson E099."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قرب كابلات التحكم",
+   "title_en": "Near the control cables",
+   "text": "كابلات التحكم في 172S تمر خلف لوحة الأجهزة وتحت أرضية المقصورة. الحزمة القريبة من جزء متحرك منها تُثبت بمسامير ومشابك فولاذية، موزعة بحيث إذا انفلت مثبت واحد لم تصل الحزمة إلى التحكم. ولا يُستعمل هناك مشبك أو رباط بلاستيكي. وبعد أي عمل حرّك أدوات التحكم إلى نهاياتها وراقب المسافة.",
+   "text_en": "On the 172S the control cables run behind the instrument panel and under the cabin floor. A bundle close to a moving part of them is secured with steel bolts and clamps, spaced so that if one attachment lets go, the bundle still cannot reach the controls. No plastic clamp or strap is used there. After any work, move the controls to their stops and watch the distance."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: لوحة الأجهزة وعمود التحكم وكابلات التحكم والجدار الناري",
+   "label_en": "Show on the airplane: the instrument panel, the control column, the control cables and the firewall",
+   "parts": [
+    "instrument_panel",
+    "control_column",
+    "control_cable",
+    "firewall"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "افحص حزمة واحدة من طرف إلى طرف",
+   "title_en": "Inspect one bundle from end to end",
+   "items": [
+    "افصل مصادر الكهرباء، وابدأ من موصل وانتهِ عند الجهاز.",
+    "اضغط الحزمة في منتصف كل مسافة: هل تلمس شيئاً؟",
+    "اسحبها سحباً خفيفاً على طولها: هل تنزلق في مشبك؟",
+    "انظر إلى كل مشبك: البطانة كاملة، والمسمار مشدود، ولا سلك محصور تحته.",
+    "انظر إلى كل ثقب: الحلقة الواقية ثابتة وتغطي الحافة كلها.",
+    "انظر إلى آخر مشبك قبل الجهاز: بعده ارتخاء، لا سلك مشدود."
+   ],
+   "items_en": [
+    "Disconnect the power sources, start at one connector and finish at the unit.",
+    "Press the bundle midway in every span: does it touch anything?",
+    "Pull it lightly along its length: does it slide through a clamp?",
+    "Look at every clamp: the lining complete, the bolt tight, and no wire trapped under it.",
+    "Look at every hole: the grommet fixed and covering the whole edge.",
+    "Look at the last clamp before the unit: after it there is slack, not a tight wire."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت حزمة مربوطة بخيط كل مسافة قصيرة، لكن المشبك في منتصف طريقها مفقود. الربط ممتاز، فهل تقبلها؟",
+   "q_en": "You find a bundle tied with cord at short intervals, but the clamp in the middle of its route is missing. The tying is excellent. Do you accept it?",
+   "a_ar": "لا. الربط يضم الأسلاك بعضها إلى بعض ولا يحمل الحزمة. بلا مشبك تهتز كلها كقطعة واحدة وتحك ما حولها. يُعاد المشبك بمقاسه الصحيح، ثم يُفحص ما كانت تلمسه.",
+   "a_en": "No. Tying holds the wires to one another; it does not carry the bundle. Without the clamp the whole bundle shakes as one piece and rubs what is around it. The clamp goes back in the right size, and then you inspect what the bundle was touching."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: شد الرباط حتى ينغرز في العازل، ظناً أن الأشد أفضل.\n\nثانياً: مشبك أكبر من الحزمة، فتنزلق فيه ويبدو كأنها مثبتة.\n\nثالثاً: شد الأسلاك حتى يبدو المكان مرتباً، فلا يبقى طول لإعادة كبس طرف.\n\nرابعاً: حلقة واقية انفتح قصها إلى الأسفل، حيث تستند الحزمة.",
+   "text_en": "First: pulling a tie until it cuts into the insulation, in the belief that tighter is better.\n\nSecond: a clamp larger than the bundle, so that the bundle slides in it while it seems secured.\n\nThird: pulling the wires tight so that the place looks tidy, which leaves no length to crimp a terminal again.\n\nFourth: a grommet whose cut faces down, where the bundle rests."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الربطة تجمع الأسلاك، والمشبك يحملها، والحلقة الواقية تحميها من حافة الثقب. اترك ارتخاءً قليلاً بين المشابك وطولاً كافياً عند النهايات، ولا تثنِ الحزمة بحدة، وأبعدها عن التحكم. والحزمة الجيدة تلين قليلاً تحت يدك ولا تلمس شيئاً حولها.",
+   "text_en": "The tie gathers the wires, the clamp carries them, and the grommet protects them from the edge of the hole. Leave a little slack between clamps and enough length at the ends, never bend the bundle sharply, and keep it away from the controls. A good bundle gives a little under your hand and touches nothing around it."
+  }
+ ],
+ "key_terms": [
+  "wire_bundle",
+  "lacing_and_tying",
+  "clove_hitch",
+  "square_knot",
+  "cushion_clamp",
+  "grommet",
+  "drip_loop"
+ ],
+ "facts_used": [
+  "bundle.support_spacing",
+  "bundle.slack",
+  "bundle.hole_clearance"
+ ],
+ "parts": [
+  "instrument_panel",
+  "control_column",
+  "control_cable",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق بين عمل الربطة وعمل المشبك؟",
+   "q_en": "What is the difference between the work of a tie and that of a clamp?",
+   "choices_ar": [
+    "لا فرق، وكل منهما يكفي وحده",
+    "الربطة تحمل الحزمة والمشبك يجمع الأسلاك",
+    "الربطة تجمع الأسلاك والمشبك يحمل الحزمة",
+    "الربطة للأسلاك الغليظة والمشبك للرفيعة"
+   ],
+   "choices_en": [
+    "None, and either one is enough",
+    "The tie carries the bundle and the clamp gathers the wires",
+    "The tie gathers the wires and the clamp carries the bundle",
+    "The tie is for thick wires and the clamp for thin ones"
+   ],
+   "answer": 2,
+   "explain_ar": "الخيط يضم الأسلاك بعضها إلى بعض، والمشبك هو الذي يثبتها في هيكل الطائرة.",
+   "explain_en": "The cord holds the wires to one another, and it is the clamp that fixes them to the airframe."
+  },
+  {
+   "q_ar": "أين يوضع مسمار المشبك كلما أمكن؟",
+   "q_en": "Where does the bolt of the clamp go wherever possible?",
+   "choices_ar": [
+    "فوق الحزمة",
+    "تحت الحزمة",
+    "داخل الحزمة",
+    "لا أهمية لمكانه"
+   ],
+   "choices_en": [
+    "Above the bundle",
+    "Below the bundle",
+    "Inside the bundle",
+    "Its place does not matter"
+   ],
+   "answer": 0,
+   "explain_ar": "حين يكون المسمار في الأعلى تتدلى الحزمة تحته، فلا يدير ثقلها المشبك.",
+   "explain_en": "With the bolt on top the bundle hangs below it, so its weight does not turn the clamp."
+  },
+  {
+   "q_ar": "في أي مكان لا يُقبل رباط بلاستيكي؟",
+   "q_en": "Where is a plastic strap not accepted?",
+   "choices_ar": [
+    "في أي حزمة داخل المقصورة",
+    "في كل حزمة لها موصل",
+    "في كل حزمة قصيرة",
+    "حيث يؤدي انقطاعه إلى وصول الأسلاك إلى كابل تحكم"
+   ],
+   "choices_en": [
+    "In any bundle inside the cabin",
+    "In every bundle that has a connector",
+    "In every short bundle",
+    "Where its failure would let the wires reach a control cable"
+   ],
+   "answer": 3,
+   "explain_ar": "قرب التحكم المتحرك تُستعمل مثبتات فولاذية، وموزعة بحيث لا يكفي انفلات واحد منها لإعاقة التحكم.",
+   "explain_en": "Near moving controls steel attachments are used, spaced so that losing one of them is not enough to foul the controls."
+  },
+  {
+   "q_ar": "ضغطت الحزمة بين مشبكين فلم تتحرك أبداً، والسلك الأخير مشدود عند موصله. ما الحكم؟",
+   "q_en": "You press the bundle between two clamps and it does not move at all, and the last wire is tight at its connector. What is the verdict?",
+   "choices_ar": [
+    "ممتاز، فالحزمة ثابتة",
+    "عيب، فالشد يسحب الأطراف والموصل",
+    "مقبول إذا كان السلك غليظاً",
+    "مقبول إذا كانت المشابك متقاربة"
+   ],
+   "choices_en": [
+    "Excellent, the bundle is fixed",
+    "A fault, because the tension pulls the terminals and the connector",
+    "Acceptable if the wire is thick",
+    "Acceptable if the clamps are close together"
+   ],
+   "answer": 1,
+   "explain_ar": "الأسلاك تُركّب بارتخاء قليل حتى لا يكون أي منها تحت شد.",
+   "explain_en": "Wires are installed with a little slack so that none of them is under tension."
+  },
+  {
+   "q_ar": "متى تُركّب حلقة واقية في ثقب حاجز؟",
+   "q_en": "When is a grommet fitted in the hole of a bulkhead?",
+   "choices_ar": [
+    "حين تكون الحزمة قريبة من حافته",
+    "حين يكون الثقب أوسع كثيراً من الحزمة",
+    "فقط إذا ظهر النحاس",
+    "فقط في الجدار الناري"
+   ],
+   "choices_en": [
+    "When the bundle is close to its edge",
+    "When the hole is much larger than the bundle",
+    "Only when copper shows",
+    "Only in the firewall"
+   ],
+   "answer": 0,
+   "explain_ar": "إذا قلّ الفراغ عن الحد المكتوب غطّت الحلقة الحافة قبل أن يبدأ الاحتكاك، لا بعده.",
+   "explain_en": "If the gap is less than the written limit, the grommet covers the edge before the chafing begins, not after it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-77 and 9-78 (wire groups and bundles; slack, Figure 9-130) and p. 9-79 (bend radii)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-81 to 9-83 (clamp installation and inspection, Figures 9-135 to 9-139; movable controls precautions)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-86 to 9-89 (lacing and tying, Figures 9-148 to 9-150)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-146 and 11-147, p. 11-57 to 11-60 (clamping, grommets) and par. 11-158, p. 11-61 to 11-64 (lacing and ties, Figures 11-15 to 11-17)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67 and 7-68 (push-to-talk switches on the control wheels)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسافة بين المشابك {{fact:bundle.support_spacing}}، وحركة الحزمة {{fact:bundle.slack}}، والفراغ حول الحزمة في الثقب {{fact:bundle.hole_clearance}}.",
+   "reason": "Read in AF Chapter 9 (p. 9-78, 9-81, 9-82) as general practice; the maintenance data of the airplane decides."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

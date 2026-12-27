@@ -1,0 +1,357 @@
+{
+ "id": "E199",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 240,
+ "title_ar": "ماذا تقول آثار العادم",
+ "title_en": "What exhaust stains tell you",
+ "ata": [
+  "78",
+  "21"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يفسّر لماذا يبدأ أثر العادم عند الفتحة ويبهت بعيداً عنها.",
+  "أن يربط بداية الأثر بسببه: حشية، أو وصلة، أو شق.",
+  "أن يشرح خطر الشق تحت غلاف التسخين على من في المقصورة.",
+  "أن يرتب خطوات القراءة: النظر قبل التنظيف، ورفع الغلاف، والتعليم بما لا يضر المعدن، ثم الفحص بعد التشغيل."
+ ],
+ "objectives_en": [
+  "Explain why an exhaust stain begins at the opening and fades away from it.",
+  "Link the beginning of the stain to its cause: a gasket, a joint or a crack.",
+  "Explain the danger to the people in the cabin of a crack under the heat shroud.",
+  "Put the steps of the reading in order: look before cleaning, take off the shroud, mark with something harmless to the metal, then check after a run."
+ ],
+ "summary_ar": "السخام والخط الرمادي على العادم رسالة: هنا يخرج الغاز. تقرأ أول الأثر فتعرف هل السبب حشية أم وصلة أم شق، وترفع غلاف التسخين لأن أخطر أثر تحته: طريقه إلى المقصورة.",
+ "summary_en": "Soot and a grey streak on the exhaust are a message: gas comes out here. You read where the stain begins, so you know whether the cause is a gasket, a joint or a crack, and you take off the heat shroud, because the most dangerous stain is under it: its way leads to the cabin.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "خرقة نظيفة محت الدليل",
+   "heading_en": "A clean rag wiped away the evidence",
+   "text": "فتح فني غطاء المحرك، فرأى سواداً على أنبوب العادم. أحضر خرقة ومنظفاً، ومسح كل شيء حتى لمع. ثم بدأ الفحص، فلم يجد شيئاً. بعد أسبوع شعر الطيار بصداع وهو يستعمل التدفئة.\n\nكان ذلك السواد رسالة تقول: هنا يخرج العادم. وأثر العادم (Exhaust stain) لا يُمسح قبل أن يُقرأ. في الدرس E080 تعرفت على أجزاء العادم وكيف تُفحص. هنا تتعلم قراءة الأثر نفسه: من أين يبدأ، وما الذي يقوله، ومتى يمنع الطيران.",
+   "text_en": "A technician opened the cowling and saw something black on an exhaust pipe. He took a rag and a cleaner and wiped everything until it shone. Then he began the inspection and found nothing. A week later the pilot had a headache while using the cabin heat.\n\nThat black mark was a message: exhaust comes out here. An exhaust stain is not wiped away before it is read. In lesson E080 you met the parts of the exhaust and how they are inspected. Here you learn to read the stain itself: where it begins, what it says, and when it stops the flight."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يترك العادم أثراً؟",
+   "heading_en": "Why does exhaust leave a stain?",
+   "text": "في 172S ينزل العادم من كل أسطوانة في أنبوب العادم الصاعد (Exhaust riser) إلى كاتم العادم (Muffler)، ثم يخرج من الأنبوب الخلفي. ما دام النظام محكماً تبقى جدران الأنابيب من الخارج بلا سخام.\n\nفإن وُجدت فتحة خرج منها غاز حار يحمل ذرات من الكربون. تلتصق الذرات بأقرب سطح، فيظهر خط رمادي باهت أو سخام أسود على المعدن قرب التسرب. وكلما ابتعد الغاز عن الفتحة قلّ ما يتركه.\n\nمن هنا قاعدة القراءة كلها: الأثر يبدأ عند الفتحة ويبهت بعيداً عنها. لا تنظر إلى وسط الأثر حيث هو عريض، بل إلى أوله حيث هو ضيق وكثيف.",
+   "text_en": "On the 172S the exhaust goes down from each cylinder in an exhaust riser to the muffler, then leaves by the tailpipe. As long as the system is tight, the pipes' outside walls stay free of soot.\n\nIf there is an opening, hot gas comes out of it carrying particles of carbon. The particles stick to the nearest surface, and a flat grey streak or black soot appears on the metal near the leak. The farther the gas goes from the opening, the less it leaves.\n\nFrom this comes the whole rule of reading: the stain begins at the opening and fades away from it. Do not look at the middle of the stain, where it is wide. Look at its beginning, where it is narrow and thick."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أماكن، وثلاثة أجوبة",
+   "heading_en": "Three places, three answers",
+   "text": "اسأل: ماذا يوجد عند أول الأثر؟\n\nعند الحشية (Gasket) بين شفة الأنبوب ورأس الأسطوانة: سخام أسود حولها يعني أنها لم تعد تُحكم. تُستبدل بجديدة من النوع نفسه، ولا تُعاد القديمة أبداً.\n\nعند وصلة بمشبك، مثل الوصلة المنزلقة (Slip joint): في الغالب لم يستقم الطرفان عند التركيب. يُرخى المشبك، ويُعدّل الطرفان حتى ينطبقا، ثم يُشد بالعزم الذي يعطيه الدليل. وإن بقي الارتخاء بعد هذا العزم فالمسمار والصامولة تمددا، ويُستبدلان. لا يُزاد العزم.\n\nبعيداً عن كل وصلة: المعدن السليم لا يسرّب، فابحث عن شق. وأقرب مكان تبدأ منه اللحام والانحناء ونقطة التثبيت، فهناك يجتمع الاهتزاز والحرارة، وأكثر ما ينكسر من أنابيب العادم ينكسر بالتعب المعدني (Metal fatigue).",
+   "text_en": "Ask: what is there at the beginning of the stain?\n\nAt the gasket between the pipe's flange and the cylinder head: black soot around it means that it no longer seals. It is replaced with a new one of the same type, and the old one is never used again.\n\nAt a clamped joint, such as a slip joint: most often the two ends were not lined up when they were fitted. The clamp is loosened, the ends are moved until they fit, and the clamp is tightened to the torque that the manual gives. If it is still loose at that torque, the bolt and nut have stretched, and they are replaced. The torque is not raised.\n\nFar from any joint: sound metal does not leak, so look for a crack. The first places to try are the weld, the bend and the point of support, because vibration and heat meet there, and most exhaust pipes that break do so by metal fatigue."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "exhaust_stains",
+   "caption": "كل أثر يبدأ حيث يخرج الغاز ويبهت بعيداً عنه. مواضع التسرب في الرسم أمثلة",
+   "caption_en": "Every stain starts where the gas comes out and fades away from there. The places of the leaks in the picture are examples",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "نظام سليم: لا أثر على الأنابيب ولا على الوصلات، فالغاز كله يخرج من الأنبوب الخلفي.",
+     "text_en": "A sound system: no stain on the pipes or on the joints. All the gas leaves by the tailpipe."
+    },
+    {
+     "at": 0.12,
+     "show": 0.28,
+     "text": "سخام أسود يبدأ عند الحشية وينتشر منها: الحشية لم تعد تُحكم.",
+     "text_en": "Black soot starts at the gasket and spreads from it: the gasket no longer seals."
+    },
+    {
+     "at": 0.3,
+     "show": 0.44,
+     "text": "خط رمادي باهت بجوار وصلة مائلة: في الغالب لم يستقم الطرفان عند التركيب، فخرج الغاز بينهما.",
+     "text_en": "A flat grey streak beside a tilted joint: most often the two ends were not lined up when they were fitted, and gas came out between them."
+    },
+    {
+     "at": 0.46,
+     "show": 0.6,
+     "text": "أثر بعيد عن كل وصلة: الغاز لا يخرج من معدن سليم. ابحث في أوله عن شق.",
+     "text_en": "A stain far from any joint: gas does not come out of sound metal. Look for a crack where the stain begins."
+    },
+    {
+     "at": 0.62,
+     "show": 0.78,
+     "text": "ارفع غلاف التسخين: أثر على جدار الكاتم لا يراه أحد والغلاف مركّب.",
+     "text_en": "Take off the heat shroud: a stain on the muffler wall that nobody sees with the shroud on."
+    },
+    {
+     "at": 0.8,
+     "show": 0.98,
+     "text": "من هذا الشق يدخل العادم هواء التدفئة، ثم يمضي معه إلى المقصورة. هذا أخطر أثر.",
+     "text_en": "From this crack the exhaust enters the heating air and goes with it to the cabin. This is the most dangerous stain."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "هل يفرق الرمادي عن الأسود؟",
+   "heading_en": "Does grey differ from black?",
+   "text": "يذكر كتاب المحركات اللونين معاً: خط رمادي باهت، أو سخام أسود. كلاهما يعني تسرباً. فلا تقل عن الرمادي إنه غبار، ولا تقل إنه أخف خطراً. اللون يقول: خرج عادم من هنا. والمكان يقول لك السبب.\n\nوالسخام داخل فتحة الأنبوب الخلفي ليس تسرباً، فمن هنا يخرج العادم دائماً.",
+   "text_en": "The powerplant handbook gives both colors together: a flat grey streak, or a sooty black one. Both mean a leak. So do not call the grey one dust, and do not call it less dangerous. The color says: exhaust came out here. The place tells you why.\n\nSoot inside the opening of the tailpipe is not a leak, because the exhaust always leaves there."
+  },
+  {
+   "type": "text",
+   "heading": "الأثر الذي لا يراه أحد",
+   "heading_en": "The stain that nobody sees",
+   "text": "حول كاتم 172S غلاف التسخين (Heat shroud): يمر بينهما هواء خارجي فيسخن، ثم يذهب إلى المقصورة. راجع الدرس E081. إن تشقق جدار الكاتم تحت الغلاف خرج العادم في هذا الهواء نفسه، ومشى معه في الخرطوم وعبر الصمام حتى قدميك.\n\nويذكر كتاب المحركات أن نحو نصف أعطال الكواتم ومبادلات الحرارة شقوق في السطح الذي يسخّن هواء المقصورة أو هواء المكربن. وفي العادم أول أكسيد الكربون (Carbon monoxide): غاز سام بلا لون ولا رائحة ولا طعم. لذلك لا يكفي أن تنظر إلى ما حول الغلاف. ارفعه، واقرأ الجدار الذي تحته.",
+   "text_en": "Around the 172S muffler is the heat shroud. Outside air passes between them, warms up and goes to the cabin. See lesson E081. If the muffler wall cracks under the shroud, exhaust comes out into this same air. It goes with it through the hose and the valve, as far as your feet.\n\nThe powerplant handbook says that about half of muffler and heat exchanger failures are cracks in the surface that heats the air of the cabin or of the carburetor. Exhaust contains carbon monoxide: a poisonous gas with no color, no smell and no taste. So it is not enough to look around the shroud. Take it off, and read the wall beneath it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأنابيب الصاعدة، وحشياتها (اسمها على البطاقة: حشوة شفة العادم)، والكاتم من الداخل وغلاف التسخين حوله، وخرطوم التدفئة وصمامه",
+   "label_en": "Show on the airplane: the risers, their gaskets (the card is named exhaust flange gasket), the inside of the muffler and the heat shroud around it, the heating hose and its valve",
+   "parts": [
+    "exhaust_riser",
+    "exhaust_gasket",
+    "muffler_core",
+    "heat_shroud",
+    "cabin_heat_duct",
+    "cabin_heat_valve"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إنذار أول أكسيد الكربون أو رائحة عادم",
+   "title_en": "A carbon monoxide warning or a smell of exhaust",
+   "text": "في الطيران لا تبحث عن السبب. في دليل 172S: أغلق التدفئة، وافتح هواء المقصورة والفتحات والنوافذ ضمن سرعتها المسموحة، وإن بقي الإنذار فاهبط بأسرع ما يمكن عملياً. وأول أكسيد الكربون بلا رائحة، فغياب الرائحة لا يعني الأمان.\n\nوبعد الهبوط يُكتب العيب، ولا تطير الطائرة حتى يُفحص العادم والغلاف مرفوع.",
+   "text_en": "In flight, do not look for the cause. The 172S manual says: cabin heat off, cabin air on, vents open, and windows open within their permitted speed. If the warning stays on, land as soon as practical. Carbon monoxide has no smell, so the absence of a smell does not mean safety.\n\nAfter landing the fault is written down, and the airplane does not fly until the exhaust has been inspected with the shroud off."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبضا التدفئة وهواء المقصورة، أول ما تمد يدك إليه",
+   "label_en": "Show in the cockpit: the cabin heat and cabin air knobs, the first things you reach for",
+   "panel": "nxi",
+   "hotspots": [
+    "cabin_heat",
+    "cabin_air"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ بهذا الترتيب",
+   "title_en": "Read in this order",
+   "items": [
+    "المحرك بارد. افتح الغطاء وانظر قبل أي تنظيف، وابدأ بالوجه الداخلي للغطاء وما حول العادم، فالسخام هناك يدلك على الجهة.",
+    "امش مع كل أنبوب من رأس الأسطوانة إلى الكاتم بمصباح ومرآة، وتوقف عند كل حشية ووصلة ولحام وانحناء.",
+    "ارفع غلاف التسخين واقرأ جدار الكاتم كله.",
+    "علّم أول الأثر بطباشير. لا تستعمل قلم رصاص ولا قلماً فيه كربون، لأن العلامة تُشقق المعدن حين يسخن.",
+    "انظر إلى ما أصابه الغاز: سلك إشعال أو خرطوم أو خط وقود قريب.",
+    "إن لم تجد الفتحة فاختبار التسرب بالضغط (Exhaust leak test) حسب الدليل يُظهرها فقاعات.",
+    "بعد الإصلاح شغّل المحرك حتى يسخن العادم، ثم أوقفه وانتظر حتى يبرد، وافتح الغطاء، وانظر إلى كل وصلة ومنفذ من جديد."
+   ],
+   "items_en": [
+    "The engine is cold. Open the cowling and look before any cleaning. Begin with the inner face of the cowling and what is around the exhaust: soot there points to the side.",
+    "Follow each riser from the cylinder head to the muffler with a lamp and a mirror. Stop at every gasket, joint, weld and bend.",
+    "Take off the heat shroud and read the whole wall of the muffler.",
+    "Mark the beginning of the stain with chalk. Do not use a lead pencil or any pencil with carbon in it, because the mark makes the metal crack when it gets hot.",
+    "Look at what the gas has reached: an ignition lead, a hose or a fuel line nearby.",
+    "If you do not find the opening, an exhaust leak test by the manual shows it as bubbles.",
+    "After the repair, run the engine until the exhaust is hot, stop it and wait for it to cool, open the cowling, and look at every joint and port again."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت سخاماً على أنبوب، ومسحته، ثم طارت الطائرة ساعة ورجع في المكان نفسه. ماذا تعلمت؟",
+   "q_en": "You found soot on a pipe and wiped it away. The airplane flew for an hour, and the soot came back in the same place. What have you learned?",
+   "a_ar": "أن التسرب ما زال قائماً، وأن الطائرة طارت به ساعة. رجوع الأثر يؤكد المكان، لكنه ليس طريقة فحص. اقرأ الأثر أول مرة، وأصلح السبب، ثم نظّف.",
+   "a_en": "That the leak is still there, and that the airplane flew with it for an hour. The returning stain confirms the place, but it is not a way of inspecting. Read the stain the first time, repair the cause, then clean."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: التنظيف قبل النظر.\n\nالثاني: شد المشبك أكثر كلما ظهر الأثر. إن لم يستقم الطرفان فلن يصلحه العزم.\n\nالثالث: الاكتفاء بما يُرى والغلاف مركّب. الأثر الأخطر تحته.\n\nالرابع: استعمال أدوات مطلية بالزنك على العادم. يمتص المعدن الحار الزنك كما يمتص أثر القلم، فيلين المكان ويتشقق.",
+   "text_en": "First: cleaning before looking.\n\nSecond: tightening the clamp more each time the stain appears. If the two ends are not lined up, torque will not cure it.\n\nThird: being satisfied with what is seen with the shroud on. The most dangerous stain is under it.\n\nFourth: using zinc-plated tools on the exhaust. The hot metal absorbs the zinc as it absorbs the pencil's mark, and the place softens and cracks."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أثر العادم يبدأ عند الفتحة ويبهت بعيداً عنها، رمادياً كان أو أسود. أوله عند حشية يعني حشية تالفة، وعند وصلة يعني طرفين غير مستقيمين، وبعيداً عنهما يعني شقاً. وأخطر أثر تحت غلاف التسخين، لأن طريقه إلى المقصورة. انظر قبل أن تنظف، وارفع الغلاف، وعلّم بالطباشير، وأصلح السبب، ثم شغّل وانظر من جديد.",
+   "text_en": "An exhaust stain begins at the opening and fades away from it, whether it is grey or black. If it begins at a gasket, the gasket has failed. At a joint, the two ends are not lined up. Away from both, there is a crack. The most dangerous stain is under the heat shroud, because its way leads to the cabin. Look before you clean, take off the shroud, mark with chalk, repair the cause, then run the engine and look again."
+  }
+ ],
+ "key_terms": [
+  "exhaust_stain",
+  "exhaust_system",
+  "exhaust_riser",
+  "muffler",
+  "heat_shroud",
+  "gasket",
+  "slip_joint",
+  "metal_fatigue",
+  "carbon_monoxide",
+  "exhaust_leak_test"
+ ],
+ "facts_used": [],
+ "parts": [
+  "exhaust_riser",
+  "exhaust_gasket",
+  "muffler_core",
+  "heat_shroud",
+  "cabin_heat_duct",
+  "cabin_heat_valve"
+ ],
+ "cockpit": [
+  "cabin_heat",
+  "cabin_air"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين تبحث عن الفتحة حين ترى أثر عادم طويلاً على أنبوب؟",
+   "q_en": "Where do you look for the opening when you see a long exhaust stain on a pipe?",
+   "choices_ar": [
+    "في وسط الأثر حيث هو أعرض",
+    "في أوله حيث هو أضيق وأكثف",
+    "في آخره حيث يختفي",
+    "في الجهة المقابلة من الأنبوب"
+   ],
+   "choices_en": [
+    "In the middle of the stain, where it is widest",
+    "At its beginning, where it is narrowest and thickest",
+    "At its end, where it disappears",
+    "On the opposite side of the pipe"
+   ],
+   "answer": 1,
+   "explain_ar": "الغاز يترك أكثر ذراته حين يخرج، ثم يقل ما يتركه كلما ابتعد.",
+   "explain_en": "The gas leaves most of its particles as it comes out, and fewer the farther it goes."
+  },
+  {
+   "q_ar": "خط رمادي باهت بجوار وصلة بمشبك. ما السبب الأقرب؟",
+   "q_en": "A flat grey streak beside a clamped joint. What is the most likely cause?",
+   "choices_ar": [
+    "الخليط فقير",
+    "زيت محترق داخل الأسطوانة",
+    "غبار من المدرج",
+    "طرفا الوصلة غير مستقيمين"
+   ],
+   "choices_en": [
+    "The mixture is lean",
+    "Oil burning in the cylinder",
+    "Dust from the runway",
+    "The two ends of the joint are not lined up"
+   ],
+   "answer": 3,
+   "explain_ar": "أكثر تسرب الوصلات من سوء محاذاة الطرفين. يُعدّلان ثم يُشد المشبك بعزم الدليل.",
+   "explain_en": "Most leaks at joints come from two ends that are not aligned. They are lined up, then the clamp is tightened to the manual's torque."
+  },
+  {
+   "q_ar": "لماذا يُرفع غلاف التسخين في الفحص؟",
+   "q_en": "Why is the heat shroud taken off for the inspection?",
+   "choices_ar": [
+    "لأن شق الكاتم تحته يرسل العادم إلى هواء المقصورة ولا يُرى من الخارج",
+    "لأن الغلاف يبرّد المحرك",
+    "لأن الغلاف يُستبدل في كل فحص",
+    "لأن الحشيات تحته"
+   ],
+   "choices_en": [
+    "Because a crack in the muffler under it sends exhaust into the cabin air and cannot be seen from outside",
+    "Because the shroud cools the engine",
+    "Because the shroud is replaced at every inspection",
+    "Because the gaskets are under it"
+   ],
+   "answer": 0,
+   "explain_ar": "نحو نصف أعطال الكواتم شقوق في السطح الذي يسخّن الهواء، والغلاف يخفيه.",
+   "explain_en": "About half of muffler failures are cracks in the surface that heats the air, and the shroud hides it."
+  },
+  {
+   "q_ar": "بماذا تعلّم مكان الأثر على أنبوب العادم؟",
+   "q_en": "What do you use to mark the place of the stain on an exhaust pipe?",
+   "choices_ar": [
+    "قلم رصاص",
+    "قلم فحم",
+    "طباشير",
+    "خدش بمفك"
+   ],
+   "choices_en": [
+    "A lead pencil",
+    "A charcoal pencil",
+    "Chalk",
+    "A scratch with a screwdriver"
+   ],
+   "answer": 2,
+   "explain_ar": "الرصاص والكربون يضران المعدن حين يسخن، والخدش بداية شق. الطباشير لا يترك هذا الضرر.",
+   "explain_en": "Lead and carbon harm the metal when it gets hot, and a scratch is the start of a crack. Chalk does no such harm."
+  },
+  {
+   "q_ar": "ظهر إنذار أول أكسيد الكربون والتدفئة مفتوحة. ما أول ما تفعله؟",
+   "q_en": "The carbon monoxide warning comes on with the cabin heat open. What do you do first?",
+   "choices_ar": [
+    "تنتظر حتى تشم رائحة",
+    "تفتح التدفئة أكثر",
+    "تغلق التدفئة وتفتح هواء المقصورة",
+    "تُغني الخليط"
+   ],
+   "choices_en": [
+    "Wait until you smell something",
+    "Open the cabin heat more",
+    "Turn the cabin heat off and open the cabin air",
+    "Enrich the mixture"
+   ],
+   "answer": 2,
+   "explain_ar": "إغلاق التدفئة يقطع الطريق من الغلاف إلى المقصورة، والهواء الخارجي يطرد ما دخل.",
+   "explain_en": "Turning the heat off cuts the way from the shroud to the cabin, and outside air drives out what has entered."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-22 (black soot around an exhaust gasket; exhaust failures as a hazard)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-23 (grey or black streak near the leak, alignment, stretched bolts, lead and zinc marks, check after a run, share of heat exchanger cracks)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-24 (fatigue at welded and clamped points; old gaskets never reused)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, pp. 8-23 to 8-26 (paragraphs 8-45 to 8-49: muffler cracks, looking for soot before cleaning, marking, leads and hoses near the exhaust)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-35 (exhaust system: risers, muffler, shrouds, tailpipe)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-21 and 3-36 (high carbon monoxide level: checklist and cause)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أثر بعيد عن كل وصلة يعني شقاً في المعدن، وأول الأثر هو مكان الفتحة.",
+   "reason": "استنتاج من أن الغاز لا يخرج إلا من فتحة، ومن PP ص 3-23 (الأثر على الأنابيب في منطقة التسرب). لا صفحة تقوله بهذا اللفظ."
+  },
+  {
+   "claim_ar": "الخط الرمادي ليس أخف خطراً من الأسود، والسخام داخل فتحة الأنبوب الخلفي ليس تسرباً.",
+   "reason": "PP ص 3-23 يذكر اللونين معاً بلا تفريق؛ بقية الجملة استنتاج."
+  },
+  {
+   "claim_ar": "في 172S حشية بين شفة كل أنبوب صاعد ورأس الأسطوانة، ووصلة منزلقة بمشبك عند الكاتم، والغلاف يُرفع عن الكاتم.",
+   "reason": "دليل الطيار (ص 7-35) يذكر الأنابيب والكاتم والغلاف ولا يصف الوصلات؛ الوصف من PP Figures 3-39 و3-42 وبطاقات القطع. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "أدوات مطلية بالزنك والعلامة بالكربون أو الرصاص تُشقق المعدن.",
+   "reason": "PP ص 3-23 يعلله بامتصاص الرصاص والزنك، وAC 43.13-1B ص 8-26 بالكربون وتركّز الحرارة. النهي واحد والتعليل مختلف."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

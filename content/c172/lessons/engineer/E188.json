@@ -1,0 +1,337 @@
+{
+ "id": "E188",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 224,
+ "title_ar": "الصمامات ومقاعدها وأدلتها",
+ "title_en": "Valves, seats and guides",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يسمّي أجزاء الصمام ويذكر سبب تقسية كل جزء منها.",
+  "أن يشرح عمل المقعد والدليل معاً، ولماذا يجب أن يتطابق محوراهما.",
+  "أن يتتبع الطريقين اللذين تخرج منهما حرارة صمام العادم.",
+  "أن يفرّق بين صمام محترق وصمام عالق من السبب والعلامة."
+ ],
+ "objectives_en": [
+  "Name the parts of a valve and give the reason why each is hardened.",
+  "Explain how the seat and the guide work together, and why their axes must agree.",
+  "Follow the two roads by which heat leaves the exhaust valve.",
+  "Tell a burned valve from a sticking valve by its cause and its sign."
+ ],
+ "summary_ar": "صمام العادم يعيش وسط غاز محترق ولا يبرده هواء. تعرّف إلى الطريقين اللذين ينقذانه، وكيف تقطع حبة كربون أحدهما فيحترق الصمام، وكيف يمسك الكربون الساق فيعلق.",
+ "summary_en": "The exhaust valve lives in burning gas with no air to cool it. Meet the two roads that save it, see how a grain of carbon cuts one of them so that the valve burns, and how carbon grips the stem so that it sticks.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "طائرة أولى: المحرك خشن في أول دقائق كل صباح، ثم يصير ناعماً حين يسخن. طائرة ثانية: لا خشونة، لكن أسطوانة واحدة تضعف من فحص إلى فحص، ويُسمع هواؤها يخرج من أنبوب العادم. في الاثنتين صمام عادم. لكن الأول لا ينزلق كما يجب، والثاني لا يجلس كما يجب.\n\nالدرس E066 عرّفك بالصمامات، والدرس E068 أراك صمامها المحترق بالمنظار. هنا ننظر إلى القطع التي تمسك الصمام وتبرّده، ثم إلى الطريق من عيب صغير إلى صمام تالف.",
+   "text_en": "Airplane one: the engine is rough in the first minutes of every morning, then turns smooth as it warms. Airplane two: no roughness, but one cylinder gets weaker from check to check, and its air is heard leaving through the exhaust pipe. In both, it is an exhaust valve. But the first does not slide as it should, and the second does not sit as it should.\n\nLesson E066 introduced the valves, and lesson E068 showed you a burned one through the borescope. Here we look at the pieces that hold a valve and cool it, and then at the road from a small defect to a ruined valve."
+  },
+  {
+   "type": "text",
+   "heading": "شكل واحد وحياتان",
+   "heading_en": "One shape, two lives",
+   "text": "في كل أسطوانة صمامان لهما الشكل نفسه: رأس يسد الفتحة، ثم عنق، ثم ساق طويلة.\n\nصمام السحب يمر حوله هواء بارد ووقود في كل دورة، فيعمل أبرد. وصمام العادم تمر الغازات المحترقة حول رأسه وعنقه كلما فُتح. لذلك يُصنع من سبائك تتحمل حرارة أعلى بكثير.\n\nعلى محيط الرأس حلقة مائلة مجلوخة بعناية، هي وجه الصمام (Valve face). هي وحدها التي تسد، لا الرأس كله. وقد تُكسى بمعدن أقسى. والساق مقسّاة السطح لأنها تنزلق، وطرفها مقسّى لأن الذراع المتأرجحة تدق عليه. وقرب الطرف أخدود يدخل فيه مشبك من نصفين. المشبك يمسك صحناً، والصحن يمسك النابضين. هكذا يُشد الصمام إلى مكانه طوال الوقت.",
+   "text_en": "Every cylinder has two valves of the same shape: a head that closes the opening, then a neck, then a long stem.\n\nCool air and fuel pass around the intake valve on every cycle, so it runs cooler. Burned gases pass around the head and neck of the exhaust valve every time it opens. So it is made of alloys that stand far more heat.\n\nAround the edge of the head runs a carefully ground sloping ring, the valve face. It alone does the sealing, not the whole head. It may be coated with a harder metal. The stem has a hardened surface because it slides, and its tip is hardened because the rocker arm knocks on it. Near the tip is a groove that takes a keeper in two halves. The keeper holds a retainer, and the retainer holds the springs. That is how the valve is pulled to its place all the time."
+  },
+  {
+   "type": "text",
+   "heading": "المقعد والدليل",
+   "heading_en": "The seat and the guide",
+   "text": "رأس الأسطوانة من ألمنيوم لين (الدرس E187). لو طرق الصمام عليه مباشرة لانضغط المعدن وتآكل. لذلك تُركّب في الفتحة حلقة من معدن مقسّى، هي مقعد الصمام (Valve seat). وعليها ميل يطابق ميل وجه الصمام، والتماس بينهما شريط ضيق على المحيط كله.\n\nودليل الصمام (Valve guide) أنبوب من البرونز أو الفولاذ مثبت في الرأس، تنزلق فيه الساق. عمله أن يعيد الرأس إلى مركز المقعد في كل مرة. فالمقعد والدليل يعملان زوجاً: إن مال أحدهما عن الآخر جلس الصمام على جهة وترك جهة. ولهذا يُجلخ المقعد في الورشة منسوباً إلى محور الدليل.",
+   "text_en": "The cylinder head is soft aluminum (lesson E187). If the valve hammered on it directly, the metal would be beaten down and eaten away. So a ring of hardened metal is set in the opening, the valve seat. It has a slope that matches the slope of the valve face, and they touch along a narrow band all the way around.\n\nThe valve guide is a tube of bronze or steel fixed in the head, and the stem slides in it. Its job is to bring the head back to the center of the seat every time. So the seat and the guide work as a pair: if one is out of line with the other, the valve sits on one side and leaves the other. That is why in the workshop the seat is ground true to the axis of the guide."
+  },
+  {
+   "type": "text",
+   "heading": "كيف ينجو صمام العادم؟",
+   "heading_en": "How does the exhaust valve survive?",
+   "text": "لا هواء يصل إليه، ولا زيت كثير. له طريقان فقط يُخرج منهما حرارته إلى الرأس ثم إلى الزعانف.\n\nالأول عبر المقعد، ويعمل حين يكون الصمام مغلقاً والوجه يلمس المقعد. والثاني عبر الساق إلى الدليل، ويعمل دائماً. فكل لحظة جلوس كاملة هي أيضاً لحظة تبريد.\n\nوفي بعض المحركات تكون الساق مجوفة وفيها صوديوم معدني. يذوب الصوديوم حين يسخن الصمام، ويهتز مع حركته، فينقل الحرارة من الرأس إلى الساق أسرع. وهل صمامات محركك منها؟ جوابه في وثائق صانع المحرك، لا في شكل الصمام من الخارج.",
+   "text_en": "No air reaches it, and not much oil. It has only two roads by which to send its heat to the head and then to the fins.\n\nThe first is through the seat, and it works when the valve is closed and the face touches the seat. The second is through the stem to the guide, and it works all the time. So every moment of sitting fully is also a moment of cooling.\n\nIn some engines the stem is hollow and has metallic sodium in it. The sodium melts as the valve gets hot and is shaken by its motion, so it carries heat from the head to the stem faster. Are your engine's valves of this kind? The answer is in the engine maker's documents, not in how the valve looks from outside."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "valve_two_roads",
+   "caption": "صمام العادم من الأمام: القطع كما هي في المجسّم، ثم مقطع في الصمام ومقعده ودليله. الشق والكربون مكبّران لتراهما.",
+   "caption_en": "The exhaust valve seen from the front: the parts as they are in the model, then a cut through the valve, its seat and its guide. The gap and the carbon are drawn larger so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "يدخل الصمام من داخل الأسطوانة. تمر ساقه في الدليل، ويستقر وجهه المائل على المقعد.",
+     "text_en": "The valve goes in from inside the cylinder. Its stem passes through the guide and its sloping face settles on the seat."
+    },
+    {
+     "at": 0.12,
+     "show": 0.26,
+     "text": "تدفعه سلسلة الحركة إلى الداخل فيفتح. تمر الغازات المحترقة حول رأسه وعنقه، ولا يبقى له إلا طريق الساق والدليل.",
+     "text_en": "The valve train pushes it inward and it opens. The burned gases pass around its head and neck, and only the road through the stem and guide is left."
+    },
+    {
+     "at": 0.3,
+     "show": 0.46,
+     "text": "يعود إلى مقعده. الآن تخرج الحرارة من طريقين: من الوجه إلى المقعد، ومن الساق إلى الدليل، ثم إلى الزعانف.",
+     "text_en": "It comes back to its seat. Now heat leaves by two roads: from the face to the seat, and from the stem to the guide, and then to the fins."
+    },
+    {
+     "at": 0.5,
+     "show": 0.64,
+     "text": "حبة كربون على المقعد. في تلك الجهة لا يلمس الوجه المقعد، ويندفع من الشق غاز حار.",
+     "text_en": "A grain of carbon on the seat. On that side the face does not touch the seat, and hot gas rushes through the gap."
+    },
+    {
+     "at": 0.66,
+     "show": 0.78,
+     "text": "الحافة هناك تسخن ولا تبرد، فتتآكل. يتسع الشق ويمر غاز أكثر: هذا صمام محترق.",
+     "text_en": "The edge there gets hot and does not cool, so it erodes. The gap widens and more gas passes: this is a burned valve."
+    },
+    {
+     "at": 0.82,
+     "show": 0.98,
+     "text": "عيب آخر: كربون في الدليل يمسك الساق. النابضان يشدان، والصمام لا يعود إلى مقعده.",
+     "text_en": "Another defect: carbon in the guide grips the stem. The springs pull, and the valve does not come back to its seat."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: صماما الأسطوانة الأمامية اليمنى ومقعداهما ودليلاهما وما يشدهما",
+   "label_en": "Show on the airplane: the valves of the front right cylinder, their seats and guides, and what pulls them shut",
+   "parts": [
+    "exhaust_valve",
+    "intake_valve",
+    "valve_seat",
+    "valve_guide",
+    "valve_spring",
+    "valve_spring_retainer",
+    "valve_keeper"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من نقطة صغيرة إلى صمام محترق",
+   "heading_en": "From a small spot to a burned valve",
+   "text": "تبدأ القصة بشيء صغير: حبة كربون بين الوجه والمقعد، أو حفرة، أو مقعد مائل. في تلك النقطة لا يلمس الوجه المقعد.\n\nفيحدث أمران معاً. تفقد النقطة طريق تبريدها. ويمر من الشق غاز الاحتراق وهو في أشد حرارته. تسخن الحافة، فتتآكل، فيتسع الشق، فيمر غاز أكثر. هذا هو الصمام المحترق (Burned valve). لا يحدث في يوم واحد، ولهذا يلحقه من يقارن قراءات الانضغاط من فحص إلى فحص.",
+   "text_en": "The story starts with something small: a grain of carbon between the face and the seat, or a pit, or a seat out of line. At that spot the face does not touch the seat.\n\nThen two things happen together. The spot loses its road for cooling. And combustion gas passes through the gap at its very hottest. The edge heats up, so it erodes, so the gap widens, so more gas passes. This is a burned valve. It does not happen in one day, and that is why whoever compares the compression readings from check to check catches it."
+  },
+  {
+   "type": "text",
+   "heading": "صمام يعلق في دليله",
+   "heading_en": "A valve that sticks in its guide",
+   "text": "الفراغ بين الساق والدليل صغير، ويضيق أكثر إذا تراكم فيه الكربون. حينها تدفع سلسلة الحركة الصمام فيفتح، لكن النابضين لا يقدران على إرجاعه في وقته. يتأخر، أو يبقى مفتوحاً قليلاً. هذا هو الصمام العالق (Sticking valve).\n\nالأسطوانة التي لا يغلق صمامها لا تضغط ولا تعطي قدرة، فيهتز المحرك. وقد يظهر ذلك في البرودة ثم يختفي مع الحرارة، فيظن صاحبها أن المشكلة انتهت. وهي لم تنتهِ. الصمام الذي يقاوم الفتح يحمّل كل ما يدفعه: قد ينثني قضيب الدفع، ويتآكل موضع محور الذراع في الرأس حتى يفقد استدارته.",
+   "text_en": "The gap between the stem and the guide is small, and it gets smaller when carbon builds up in it. Then the valve train pushes the valve and it opens, but the springs cannot bring it back in time. It is late, or it stays slightly open. This is a sticking valve.\n\nA cylinder whose valve does not close neither compresses nor gives power, so the engine shakes. This may show when cold and disappear with heat, and the owner thinks the problem is over. It is not. A valve that resists opening loads everything that pushes it: the pushrod may bend, and the place of the rocker shaft in the head may wear until it is no longer round."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تقطع ساق صمام",
+   "title_en": "Never cut a valve stem",
+   "text": "الصمام القديم من محرك مجهول قد يحمل صوديوماً. لا تنشره ولا تثقبه لترى داخله، ولا ترمه مع الخردة. كتاب FAA واضح: لا يُفتح في أي ظرف. طريقة التخلص منه من صانعه.",
+   "text_en": "An old valve from an unknown engine may hold sodium. Do not saw it or drill it to look inside, and do not throw it in with the scrap. The FAA handbook is plain: it is not cut open under any circumstances. How to dispose of it comes from its maker."
+  },
+  {
+   "type": "steps",
+   "title": "شككت في صمام: بأي ترتيب تبحث؟",
+   "title_en": "You suspect a valve: in what order do you look?",
+   "items": [
+    "اسأل متى تظهر الخشونة: في البرودة فقط، أم دائماً؟ واكتبها بكلمات الطيار.",
+    "أجرِ اختبار الانضغاط كما في الدرس E067، واسمع: صوت الهواء في العادم يشير إلى صمام العادم، وفي مدخل السحب إلى صمام السحب.",
+    "ارفع غطاء صندوق الأذرع، وانظر إلى النابضين والصحن والمشبك، ثم أدر المروحة باليد، والإشعال مطفأ وشمعات الإشعال منزوعة، وراقب الصمام: هل يعود كاملاً؟",
+    "انظر بالمنظار إلى حافة الصمام من الداخل (الدرس E068).",
+    "قارن كل قراءة بما قبلها في السجل. النزول المستمر أهم من رقم واحد.",
+    "احكم من تعليمات صانع المحرك: تحرير الصمام، أو إعادة الاختبار بعد تشغيل، أو خلع الأسطوانة."
+   ],
+   "items_en": [
+    "Ask when the roughness shows: only when cold, or always? Write it down in the pilot's words.",
+    "Do the compression test as in lesson E067, and listen: air heard in the exhaust points to the exhaust valve, and in the intake to the intake valve.",
+    "Lift the rocker box cover and look at the springs, the retainer and the keeper. Then turn the propeller by hand, with the ignition off and the spark plugs out, and watch the valve: does it come all the way back?",
+    "Look at the edge of the valve from inside with the borescope (lesson E068).",
+    "Compare every reading with the earlier ones in the records. A steady fall matters more than one number.",
+    "Decide from the engine maker's instructions: freeing the valve, testing again after a run, or taking the cylinder off."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "صمام عادم وجهه سليم ومقعده سليم، لكن دليله اهترأ فصارت الساق تتأرجح فيه. لماذا قد ينتهي بصمام محترق؟",
+   "q_en": "An exhaust valve has a sound face and a sound seat, but its guide has worn and the stem rocks in it. Why may it end as a burned valve?",
+   "a_ar": "الدليل هو الذي يعيد الوجه إلى مركز المقعد. إذا تأرجحت الساق جلس الصمام على جهة وترك شقاً في الأخرى. الشق يسرّب غازاً حاراً، والحافة هناك لا تجد مقعداً تعطيه حرارتها.",
+   "a_en": "The guide is what brings the face back to the center of the seat. If the stem rocks, the valve sits on one side and leaves a gap on the other. The gap leaks hot gas, and the edge there has no seat to give its heat to."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن تفرح حين تختفي الخشونة بعد التسخين. ثم أن تتهم الحلقات قبل أن تسمع من أين يخرج الهواء. ثم أن تغيّر الصمام وتترك دليلاً مهترئاً، فيحترق الجديد كما احترق القديم.\n\nالخلاصة: الوجه يسد، والمقعد يستقبل الوجه وحرارته، والدليل يوجّه الساق ويأخذ بقية الحرارة. صمام لا يجلس يحترق، وصمام لا ينزلق يعلق ويؤذي ما يدفعه.",
+   "text_en": "The most common mistake is to be glad when the roughness goes away after warming up. Next is to blame the rings before listening to where the air comes out. Next is to change the valve and leave a worn guide, so that the new one burns as the old one did.\n\nSummary: the face seals, the seat receives the face and its heat, and the guide steers the stem and takes the rest of the heat. A valve that does not sit burns, and a valve that does not slide sticks and hurts what pushes it."
+  }
+ ],
+ "key_terms": [
+  "valve_seat",
+  "valve_guide",
+  "valve_face",
+  "burned_valve",
+  "sticking_valve",
+  "rocker_arm",
+  "pushrod",
+  "cooling_fins",
+  "differential_compression_test",
+  "borescope"
+ ],
+ "facts_used": [],
+ "parts": [
+  "exhaust_valve",
+  "intake_valve",
+  "valve_seat",
+  "valve_guide",
+  "valve_spring",
+  "valve_spring_retainer",
+  "valve_keeper",
+  "cylinder_head"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي جزء من الصمام يمنع الغاز من المرور وهو مغلق؟",
+   "q_en": "Which part of the valve keeps the gas from passing when it is closed?",
+   "choices_ar": [
+    "الساق كلها",
+    "وجه الصمام على مقعده",
+    "طرف الساق",
+    "صحن النابض"
+   ],
+   "choices_en": [
+    "The whole stem",
+    "The valve face on its seat",
+    "The tip of the stem",
+    "The spring retainer"
+   ],
+   "answer": 1,
+   "explain_ar": "التماس شريط ضيق مائل حول المحيط. كل نقطة ناقصة فيه هي طريق لغاز حار.",
+   "explain_en": "The contact is a narrow sloping band around the edge. Every missing spot in it is a way through for hot gas."
+  },
+  {
+   "q_ar": "متى يعطي صمام العادم حرارته لمقعده؟",
+   "q_en": "When does the exhaust valve give its heat to its seat?",
+   "choices_ar": [
+    "حين يكون مفتوحاً والغاز يمر حوله",
+    "في شوط السحب فقط",
+    "لا يعطيه شيئاً، فالمقعد أسخن منه دائماً",
+    "حين يكون مغلقاً ووجهه يلمس المقعد كله"
+   ],
+   "choices_en": [
+    "When it is open and gas passes around it",
+    "Only on the intake stroke",
+    "It gives none, because the seat is always hotter",
+    "When it is closed and its face touches the whole seat"
+   ],
+   "answer": 3,
+   "explain_ar": "الحرارة تعبر بالتلامس. إذا فُتح الصمام بقي طريق الساق والدليل وحده.",
+   "explain_en": "Heat crosses by contact. When the valve is open, only the road through the stem and the guide remains."
+  },
+  {
+   "q_ar": "محرك خشن في أول دقائق الصباح ثم يصير ناعماً. ما أول ما تشك فيه؟",
+   "q_en": "An engine is rough in the first minutes of the morning and then turns smooth. What do you suspect first?",
+   "choices_ar": [
+    "صمام يعلق في دليله، ويحتاج إلى فحص مع أن الخشونة اختفت",
+    "لا شيء، كل المحركات هكذا",
+    "المروحة غير متوازنة",
+    "مجس حرارة تالف"
+   ],
+   "choices_en": [
+    "A valve sticking in its guide, and it needs checking even though the roughness is gone",
+    "Nothing, all engines are like that",
+    "The propeller is out of balance",
+    "A faulty temperature probe"
+   ],
+   "answer": 0,
+   "explain_ar": "الكربون يضيّق الدليل، والالتصاق قد يظهر في البرودة ويختفي مع الحرارة. ومقاومة الصمام للحركة تؤذي قضيب الدفع ومحور الذراع.",
+   "explain_en": "Carbon narrows the guide, and the sticking may show when cold and vanish with heat. A valve that resists moving harms the pushrod and the rocker shaft."
+  },
+  {
+   "q_ar": "لماذا يُجلخ مقعد الصمام منسوباً إلى محور الدليل؟",
+   "q_en": "Why is the valve seat ground true to the axis of the guide?",
+   "choices_ar": [
+    "ليصير المقعد أعرض ما يمكن",
+    "ليخرج الزيت من الدليل",
+    "ليجلس وجه الصمام على المحيط كله",
+    "لأن الدليل ألين من المقعد"
+   ],
+   "choices_en": [
+    "To make the seat as wide as possible",
+    "To let oil out of the guide",
+    "So that the valve face sits all the way around",
+    "Because the guide is softer than the seat"
+   ],
+   "answer": 2,
+   "explain_ar": "الدليل يوجّه الساق، والوجه يتبعها. إذا لم يتطابق المحوران جلس الصمام على جهة واحدة.",
+   "explain_en": "The guide steers the stem, and the face follows it. If the two axes do not agree, the valve sits on one side only."
+  },
+  {
+   "q_ar": "وجدت في الورشة صمام عادم قديماً وتريد أن تعرف هل ساقه مجوفة. ماذا تفعل؟",
+   "q_en": "You find an old exhaust valve in the workshop and want to know whether its stem is hollow. What do you do?",
+   "choices_ar": [
+    "تنشره من الوسط بحذر",
+    "تبحث عن رقمه في وثائق الصانع ولا تفتحه",
+    "تثقبه ثقباً صغيراً",
+    "تسخنه وتسمع صوته"
+   ],
+   "choices_en": [
+    "Saw it carefully through the middle",
+    "Look up its number in the maker's documents and do not open it",
+    "Drill a small hole in it",
+    "Heat it and listen to it"
+   ],
+   "answer": 1,
+   "explain_ar": "قد يحمل صوديوماً، وصمام كهذا لا يُقطع في أي ظرف.",
+   "explain_en": "It may hold sodium, and a valve like that is not cut open under any circumstances."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15 (valve guides and seats in the head), pp. 1-16 to 1-17 (valves, valve construction, face, stem, tip, groove and stem keys, sodium-filled stems; Figures 1-20 to 1-22), p. 1-21 (valve springs)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4 (carbon in the guide and valve sticking, rocker shaft bosses worn by a stuck valve), p. 10-12 (valve face, tip and stretch), pp. 10-13 to 10-15 (seat ground true to the guide, contact band, positive seal and burned valves)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 (valve blow-by, sticking valve, conditions that affect compression, comparing records), p. 10-40 (listening for the leak at the exhaust outlet and at the air intake)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-5 (engine valves sticking: check valve action)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حرارة صمام العادم تخرج عبر مقعده حين يكون مغلقاً.",
+   "reason": "PP ص 1-17 يذكر طريق الساق والدليل فالزعانف. طريق المقعد نقل حرارة بالتلامس، وهو معروف في هندسة المحركات، ولم نجده بنصه في الكتاب."
+  },
+  {
+   "claim_ar": "الشق بين الوجه والمقعد يكبر لأن الغاز الحار يأكل الحافة التي لا تبرد.",
+   "reason": "PP ص 10-15 يربط الصمام المتسرب بالصمام المحترق، وص 10-39 يذكر الكربون بين الوجه والمقعد. تسلسل السبب شرح هندسي."
+  },
+  {
+   "claim_ar": "الصمام العالق يظهر غالباً والمحرك بارد وقد يثني قضيب الدفع.",
+   "reason": "ممارسة عامة مذكورة في الدرس E066 وبطاقة دليل الصمام. وثيقة صانع المحرك عن هذه الحالة لم تُفتح."
+  },
+  {
+   "claim_ar": "مادة دليلَي هذا المحرك، وهل صماما عادمه مملوءان بالصوديوم.",
+   "reason": "من كتالوج قطع المحرك ودليل عمرته، ولم يُفتحا. لذلك يذكر الدرس النوعين عموماً."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

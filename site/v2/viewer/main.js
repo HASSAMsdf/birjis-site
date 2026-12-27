@@ -9,6 +9,7 @@ import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2
 import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
 import { makeShade } from "./shade.js";
+import { makeLook } from "./look.js";
 import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { CORE } from "./parts/engine.js";
 import { TOURS } from "./tours.js";
@@ -60,11 +61,13 @@ function boot() {
 <div class="vmore" hidden>
  <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
  <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>
- <label>البيئة<select data-s="env"><option value="studio">استوديو</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option></select></label>
+ <label>البيئة<select data-s="env"><option value="light">خلفية فاتحة</option><option value="studio">استوديو</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option></select></label>
  <label>الطلاء<select data-s="paint">${PAINTS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select></label>
  <label>جولة موجّهة<select data-s="tour"><option value="">—</option>${TOURS.map((t) => `<option value="${t.id}">${t.title}</option>`).join("")}</select></label>
  <label>الجودة<select data-s="q"><option value="auto">تلقائي</option><option value="low">منخفضة</option><option value="medium">متوسطة</option><option value="high">عالية</option></select></label>
  <label>قطعة<select data-s="pick"><option value="">اختر قطعة…</option>${Object.values(PARTS).map((p) => `<option value="${p.id}">${p.ar}</option>`).join("")}</select></label></div>
+<div class="vlook" role="group" aria-label="طريقة عرض القطعة" hidden><button type="button" data-l="real" aria-pressed="false"><i aria-hidden="true"></i>الشكل الحقيقي</button><button type="button" data-l="place" aria-pressed="true"><i aria-hidden="true"></i>مكانها بالأصفر</button></div>
+<p class="vnote" hidden>رسم من المجسّم بألوان مواد تقريبية، وليس صورة كاميرا</p>
 <input class="vcut" type="range" min="0" max="100" value="50" hidden aria-label="موضع المقطع">
 <div class="vcard" hidden role="dialog" aria-live="polite"></div><div class="vtour" hidden></div>
 <p class="vhint">اسحب للتدوير · اضغط على أي جزء · <span class="vq"></span></p></div>`;
@@ -122,7 +125,7 @@ function boot() {
     const grad = (a, b) => { const N = 64, d = new Uint16Array(N * 4), top = new THREE.Color(a), bot = new THREE.Color(b), h = THREE.DataUtils.toHalfFloat;
       for (let i = 0; i < N; i++) { const c = bot.clone().lerp(top, i / (N - 1)); d.set([h(c.r), h(c.g), h(c.b), h(1)], i * 4); }
       const t = new THREE.DataTexture(d, 1, N, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.colorSpace = THREE.LinearSRGBColorSpace; t.needsUpdate = true; return t; };
-    const BG = { studio: grad("#2b2d35", "#101013"), hangar: grad("#3a3e46", "#1d1e21"), sky: grad("#4f8fdc", "#dcecfb") };
+    const pale = new THREE.Color().setRGB(0.8455, 1.1322, 1.638) /* comes out of the tone mapping as #dfe6ee, the app's own backdrop */, BG = { light: grad(pale, pale), studio: grad("#2b2d35", "#101013"), hangar: grad("#3a3e46", "#1d1e21"), sky: grad("#4f8fdc", "#dcecfb") };
     const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.95 })); floor.position.y = -0.002; scene.add(floor);
     const hangar = new THREE.Group(); { const g = new THREE.GridHelper(28, 28, 0x3a3d44, 0x26282d); g.position.y = 0.001; hangar.add(g); const wallM = new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.9, side: THREE.BackSide });
       const w = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 9, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1), wallM); w.position.y = 4.4; hangar.add(w);
@@ -145,10 +148,10 @@ function boot() {
     // parts taken apart or shown alone do not carry their neighbours' shade (a selected part wears a copy of its material, so the meshes are walked too)
     const shaded = () => { const k = mode.explode || mode.iso ? 0 : 1; skin.forEach((m) => (m.aoMapIntensity = k)); M.root.traverse((o) => { if (o.isMesh && o.material.aoMap) o.material.aoMapIntensity = k; }); };
     // the floor and the shadow on the ground follow both the environment and the engine lab (the lab shows the engine alone, in the air)
-    let envNow = "studio"; const ground = () => { floor.visible = envNow === "studio" && !anim.lab; shadow.visible = envNow !== "sky" && !anim.lab; };
-    function setEnv(e) { const E = ENVS[e]; envNow = e; scene.background = BG[e]; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; ground();
+    let envNow = "light"; const ground = () => { floor.visible = envNow === "studio" && !anim.lab; shadow.visible = envNow !== "sky" && !anim.lab; };
+    function setEnv(e) { const E = ENVS[e]; envNow = wrap.dataset.env = e; scene.background = BG[e]; shadowM.opacity = e === "light" ? 0.42 : 1; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; ground();
       scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
-    setEnv("studio"); contactShadow();
+    setEnv("light"); contactShadow();   // the pale backdrop is the owner's choice (2026-12-27): a small part stands out on it
     // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
     // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready.
     // A new sheet comes with its shade switched on (shade.js), so shaded() says again whether it shows (not while the parts are apart or one is shown alone)
@@ -183,7 +186,7 @@ function boot() {
     // highlights. A lit mesh wears a private copy of its material; `glow` keeps the material under it. Which light a mesh wears is worked out in one place
     // from everything that asks for one (the part chosen, the part under the pointer, the parts of a tour step or of a lesson link, the system picked), the
     // nearest part first: a pointer that leaves a part gives back the light that was there before it, and a parent's light never wipes its child's
-    const glow = new Map(), LIT = { sel: [0xffb23e, 0.55], hov: [0x6fe3f5, 0.25] }, linked = new Set();
+    const glow = new Map(), AMBER = new THREE.Color().setRGB(0.86, 0.27, 0.004), LIT = { sel: [AMBER.getHex(), 0.42], hov: [0x6fe3f5, 0.25] }, linked = new Set();
     const base = (o) => glow.get(o) || o.material, setBase = (o, m) => { if (glow.has(o)) glow.set(o, m); else o.material = m; };
     // the chosen, hovered and linked lights cover the parts mounted in that part; the system's colour is the mesh's own part's only (an oil filter on the
     // engine is an oil part, an aileron on the wing a control surface)
@@ -193,8 +196,11 @@ function boot() {
     // force: the materials under the lights have changed (see-through shell, cutaway, paint, environment, the lab's casing), so every copy is made again from them
     function relight(force) { M.root.traverse((o) => { if (!o.isMesh || o.userData.fx) return; const b = base(o), L = "emissive" in b ? lightOf(o) : null /* basic materials (the flowing fuel line) have no emissive */, key = L ? L[0] + ":" + L[1] : "";
         if ((!force && key === (o.userData.lit || "")) || (!L && !glow.has(o))) return;
-        if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); } o.userData.lit = key; if (!L) return;
-        const m = b.clone(); if (veiled && solid(o)) Object.assign(m, own(b)); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
+        if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); o.renderOrder = 0; } o.userData.lit = key; if (!L) return;
+        const m = b.clone(), sel = L === LIT.sel; o.renderOrder = 0;
+        if (sel) { const q = own(b), faded = b.opacity < q.opacity;   // the part asked for is solid whatever is faded round it, and wears a plain strong amber: a glow alone cannot tint white paint. The skin alone stays see-through in the inside view, or it would hide what is in it
+          m.opacity = !faded || veiled ? q.opacity : Math.min(q.opacity, 0.48); m.transparent = q.transparent || veiled || m.opacity < 1; m.depthWrite = m.opacity === q.opacity ? q.depthWrite : false; if (veiled || faded) o.renderOrder = 6; }   // drawn after the faded ones, so no grey veil lies over its colour
+        if (sel && b !== mats.glass) { m.color.copy(AMBER); m.metalness = 0; m.roughness = Math.max(m.roughness, 0.6); if (m.clearcoat) m.clearcoat = 0; } else if (sel && own(b).color) m.color.copy(own(b).color); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
         m.emissive = new THREE.Color(L[0]); m.emissiveIntensity = L[1]; glow.set(o, b); o.material = m; }); req(); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material))
@@ -211,6 +217,7 @@ function boot() {
       return first; }
     function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = ownBox(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
+      lookOff = false;   // another part: shown the way the reader chose
       selected = id ? P[id] : null; menu("pick", id || ""); if (outline) outline.selectedObjects = selected ? [selected] : [];
       if (!selected) { card.hidden = true; labObj.visible = false; show(); relight(); return; }
       room([selected]);
@@ -222,16 +229,39 @@ function boot() {
     // the floating label never shows through the open part card, at any size and after a rotation: checked by geometry after every render
     // (the label renderer sets display on each render, so a label that no longer touches the card shows again; desktop labels away from it stay)
     function unclutter() { if (tag.style.display === "none") return; tag.style.marginTop = "0"; let a = tag.getBoundingClientRect();
-      { const S = stage.getBoundingClientRect(), top = (tourBox.hidden ? S.top : Math.max(S.top, tourBox.getBoundingClientRect().bottom)) + 4, b = labObj.visible ? top - a.top : 0; if (b > 0 && a.bottom > S.top - 40) { tag.style.marginTop = Math.round(b) + "px"; a = tag.getBoundingClientRect(); } }   // a name near the top edge, or under the tour's box, comes down to where it can be read
+      { const S = stage.getBoundingClientRect(), top = (tourBox.hidden ? (lookBar.hidden ? S.top : lookBar.getBoundingClientRect().bottom) : Math.max(S.top, tourBox.getBoundingClientRect().bottom)) + 4, b = labObj.visible ? top - a.top : 0; if (b > 0 && a.bottom > S.top - 40) { tag.style.marginTop = Math.round(b) + "px"; a = tag.getBoundingClientRect(); } }   // a name near the top edge, or under the tour's box, comes down to where it can be read
       if (card.hidden) return; const c = card.getBoundingClientRect();
       if (a.width && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) tag.style.display = "none"; }
     function showCard(id) { const p = PARTS[id];
       card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
 ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="${escH(LINK.part(id))}">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button>${LINK.ask ? `<a class="btn ghost" href="${escH(LINK.ask(id))}">اسأل ميسلون</a>` : ""}</div>`;
-      card.hidden = false; card.querySelector(".x").onclick = () => select(null); card.querySelector('[data-c="iso"]').onclick = () => isolate(mode.iso ? null : id); card.querySelector('[data-c="lift"]').onclick = () => lift(id); }
-    let down = null; canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
-    canvas.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const h = pick(e.clientX, e.clientY); if (mode.tour) return; select(h ? h.g.userData.part_id : null, { focus: false }); if (h) label(h.g, h.point); });
-    let hvT = 0; if (!PHONE) canvas.addEventListener("pointermove", (e) => { if (e.buttons || performance.now() - hvT < 60) return; hvT = performance.now(); const h = pick(e.clientX, e.clientY), g = h?.g || null;
+      card.hidden = false; card.querySelector(".x").onclick = () => select(null); card.querySelector('[data-c="iso"]').onclick = () => { lookOff = true; isolate(mode.iso ? null : id); }; card.querySelector('[data-c="lift"]').onclick = () => { lookOff = true; lift(id); }; }
+    // ---- the two ways of showing the chosen part (the owner's choice, 2026-12-27): «الشكل الحقيقي», the part alone and close in the colours of what it is made of
+    // (look.js), and «مكانها بالأصفر», strong amber in its place, as everything above draws it. The choice is kept ("birjis-look", the app's key too) and holds for the
+    // next part. What acts on the aircraft (the tool bar, a menu, taking the part off, showing it alone, a link with several parts) shows the aircraft until one of the
+    // two buttons is pressed or another part is chosen
+    const lookBar = host.querySelector(".vlook"), lookNote = host.querySelector(".vnote"), lookPtr = new Map(); let look = null, lookOn = "", lookKey = "", lookOff = false, lookFree = 0 /* how far it still turns by itself */, lookReal = false; try { lookReal = localStorage.getItem("birjis-look") === "real"; } catch {}
+    lookBar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; lookReal = b.dataset.l === "real"; lookOff = false; try { localStorage.setItem("birjis-look", lookReal ? "real" : "place"); } catch {} req(); });
+    const lookList = (g) => { const L = []; atRest(() => g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; const q = partOf(o); if (q !== g && q.userData.internal && !g.userData.internal && !makeLook.whole(g.userData.part_id)) return;
+      const b = o.userData.solid || base(o); L.push([o.geometry, o.matrixWorld.clone(), { name: b.name, color: b.userData.o?.color || b.color, roughness: b.roughness ?? 0.6, metalness: b.metalness ?? 0, emissive: b.emissive, emissiveIntensity: b.emissiveIntensity }, q.userData.part_id]); })); return L; };
+    function lookTick() { const can = !!selected && !mode.lab && !mode.tour && !mode.cut, id = can && lookReal && !lookOff && !stage.classList.contains("vgone") ? selected.userData.part_id : "", key = id && id + "|" + (own(mats.paint).color || mats.paint.color).getHexString();
+      if (key !== lookKey) { lookKey = key; const was = lookOn; lookOn = "";
+        if (id) { try { look ||= makeLook(renderer); look.set(key, lookList(selected), 2); if (look.part === key) lookOn = id; } catch (e) { console.warn("look", e); look?.clear(); } } else look?.clear();
+        if (!was !== !lookOn) { pT = pSum = pN = slow = 0; if (lookOn) { prAir = pr; if (QUAL === "auto" && prLook && prLook < pr) setPx(prLook); } else { prLook = pr; setPx(prAir); } }   // the part's pictures step down on their own; the aircraft gets its sharpness back
+        if (lookOn && lookOn !== was) lookFree = RM ? 0 : Math.PI * 2; if (!was !== !lookOn) { wrap.classList.toggle("vreal", !!lookOn); size(); }   /* on a phone its picture is taller and the card shorter (base.css) */ lookPtr.clear(); controls.enabled = !lookOn; labels.domElement.style.visibility = lookOn ? "hidden" : ""; canvas.style.cursor = "grab"; need = true; }
+      if (lookBar.hidden !== !can) lookBar.hidden = !can; lookNote.hidden = !lookOn; lookBar.children[0].setAttribute("aria-pressed", String(!!lookOn)); lookBar.children[1].setAttribute("aria-pressed", String(!lookOn)); }
+    // what lies over the picture's edges, in pixels: the buttons above, the tool bar below, the card at a side or (on a phone) below. The part is framed in what is left
+    function lookPad() { const S = stage.getBoundingClientRect(), r = (e) => e.getBoundingClientRect(), p = [Math.max(r(lookBar).bottom, !lookNote.hidden && r(lookNote).top < S.top + S.height * 0.4 ? r(lookNote).bottom : 0) - S.top + 4, 0, S.bottom - r(host.querySelector(".vbar")).top + 22, 0];
+      if (!card.hidden) { const c = r(card); if (c.width > S.width * 0.7) p[2] = Math.max(p[2], S.bottom - c.top + 8); else if (c.left + c.right > S.left + S.right) p[1] = S.right - c.left + 4; else p[3] = c.right - S.left + 4; }
+      return p.map((v) => Math.max(0, Math.round(v))); }
+    { const gap = () => { const [a, b] = [...lookPtr.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+      canvas.addEventListener("pointerdown", (e) => { if (!lookOn) return; lookFree = 0; lookPtr.set(e.pointerId, [e.clientX, e.clientY]); try { canvas.setPointerCapture(e.pointerId); } catch {} });
+      canvas.addEventListener("pointermove", (e) => { const q = lookOn && lookPtr.get(e.pointerId); if (!q) return; const d = lookPtr.size > 1 ? gap() : 0, dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (d) look.by(d / Math.max(1, gap())); else look.turn(dx, dy); req(); });
+      for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, (e) => lookPtr.delete(e.pointerId));
+      canvas.addEventListener("wheel", (e) => { if (!lookOn) return; e.preventDefault(); lookFree = 0; look.by(Math.exp(e.deltaY * 0.0012)); req(); }, { passive: false }); }
+    let down = null; canvas.addEventListener("pointerdown", (e) => (down = lookOn ? null : [e.clientX, e.clientY]));
+    canvas.addEventListener("pointerup", (e) => { if (lookOn || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const h = pick(e.clientX, e.clientY); if (mode.tour) return; select(h ? h.g.userData.part_id : null, { focus: false }); if (h) label(h.g, h.point); });
+    let hvT = 0; if (!PHONE) canvas.addEventListener("pointermove", (e) => { if (lookOn || e.buttons || performance.now() - hvT < 60) return; hvT = performance.now(); const h = pick(e.clientX, e.clientY), g = h?.g || null;
       if (g !== hovered) { hovered = g; relight(); canvas.style.cursor = g ? "pointer" : "grab"; if (!selected && g) label(g, h.point); else if (!selected) { labObj.visible = false; } req(); } });
     if (!PHONE) canvas.addEventListener("pointerleave", () => { if (!hovered) return; hovered = null; relight(); if (!selected) labObj.visible = false; });   // the pointer left the picture: nothing is under it
 
@@ -241,8 +271,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); wake(); }
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
     // on a phone the part card (at the foot) and the tour box (at the top) cover much of the stage: a part is framed in the part left between them
-    function open() { const s = stage.getBoundingClientRect(); if (!s.height || s.width >= 720) return null; const y = (v) => Math.min(1, Math.max(0, (v - s.top) / s.height));
-      const a = tourBox.hidden ? 0 : y(tourBox.getBoundingClientRect().bottom), b = y((card.hidden ? host.querySelector(".vbar") : card).getBoundingClientRect().top); return b - a > 0.15 ? [a, b] : null; }
+    function open() { const vr = wrap.classList.contains("vreal"); wrap.classList.remove("vreal"); const s = stage.getBoundingClientRect(); if (!s.height || s.width >= 720) { wrap.classList.toggle("vreal", vr); return null; } const y = (v) => Math.min(1, Math.max(0, (v - s.top) / s.height));
+      const a = tourBox.hidden ? (selected && !mode.lab && !mode.cut ? y(s.top + 62) /* the two buttons */ : 0) : y(tourBox.getBoundingClientRect().bottom), b = y((card.hidden ? host.querySelector(".vbar") : card).getBoundingClientRect().top); wrap.classList.toggle("vreal", vr); /* measured as it is without the real look, which shows the card shorter and the picture taller */ return b - a > 0.15 ? [a, b] : null; }
     // the box of a part itself: the small parts that hang on it (an air vent on the heating, a drain under the belly) are parts of their own and do not make it bigger. The flight's ride height is measured on the fuselage's box
     function ownBox(g, b = new THREE.Box3()) { const v = new THREE.Vector3(); g.updateWorldMatrix(true, true);
       (function walk(o) { if (o !== g && o.userData.detail !== undefined) return; if (o.isMesh && !o.userData.fx) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) b.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)); } o.children.forEach(walk); })(g); return b; }
@@ -295,8 +325,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // round it (veiled). The parts asked for wear private copies of their materials (relight), which keep them solid. Not in the cutaway, the lab, a system or a part shown alone
     const around = () => mode.xray && !mode.cut && !mode.lab && !mode.iso && !mode.system && (!!selected?.userData.internal || [...linked].some((g) => g.userData.internal));
     const solid = (o) => { for (let g = partOf(o); g; g = partOf(g.parent)) if (g === selected || linked.has(g)) return true; return false; };
+    const VEIL = new THREE.Color().setRGB(0.2, 0.25, 0.31);
     function ghost(k = 0.12) { veiled = around(); const see = mode.xray || !!mode.system;
-      for (const m of WORN) { const o = own(m), on = veiled || (see && SHELL.includes(m)); m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
+      for (const m of WORN) { const o = own(m), on = veiled || (see && SHELL.includes(m)); m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite;
+        const veil = on && envNow === "light" && m.color; if (veil && !o.color) { o.color = m.color.clone(); m.color.copy(VEIL); } else if (!veil && o.color) { m.color.copy(o.color); o.color = null; }   // on the pale backdrop a faded white shape would vanish: it fades to grey
+        if (veil) m.opacity = Math.min(o.opacity, 0.14); m.needsUpdate = true; } relight(true); }
     // what shows is decided here, in one place, from everything that is on (the inside view, the cutaway, a system, a part shown alone, the engine lab,
     // the view from the cabin, the part chosen), so that no mode undoes another one's work
     const CABIN_IN = new Set(["seats_rails", "control_wheel", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls",
@@ -353,7 +386,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
     flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow); notAircraft.push(flow);
     if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelMat.name = fuelLine.material.name; fuelLine.material = fuelMat; }
     // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
     const blades = ["propeller_blades", "propeller_tips"].map((n) => M.groups.prop.getObjectByName(n)); let disc = null;
     if (!RM) { const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N), tipC = mats.tip.color.clone().convertLinearToSRGB();
@@ -396,7 +429,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
           if (pr > PRMIN) { if (!pr0) { pr0 = pr; ms0 = ms; } next = Math.max(PRMIN, pr - (ms > 62 ? 0.5 : 0.25)); prTop = next; }
           else if (pr0) { if (ms > ms0 * 0.85) next = prTop = pr0; paced = true; } } }
       else { slow = 0; pr0 = 0; if (ms < 19 && pr < prTop) next = Math.min(prTop, pr + 0.25); else if (prTop <= PRMIN) paced = true; }
-      if (next !== pr) { pr = next; renderer.setPixelRatio(pr); composer?.setPixelRatio(pr); size(); } }
+      setPx(next); }
+    let prAir = 0, prLook = 0;   // while the part alone is drawn: the aircraft's ratio, kept for it, and the part's own
+    function setPx(v) { if (v === pr) return; pr = v; renderer.setPixelRatio(pr); composer?.setPixelRatio(pr); size(); }
+    function lookPace(now) { if (QUAL !== "auto" || pr <= PRMIN) return; if (pT && now - pT < 1000) { pSum += now - pT; pN++; } else pSum = pN = 0; pT = now; if (pN < 40 && (pSum < 2000 || pN < 6)) return;
+      const ms = pSum / pN; pSum = pN = 0; if (ms <= 38) slow = 0; else if (++slow >= 2) { slow = 0; setPx(Math.max(PRMIN, pr - 0.25)); } }
 
     function frame(now) {
       raf = 0; inFrame = true; let baking = false;
@@ -406,6 +443,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function draw(now) {
       const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now; T += dt; let moving = false;
       for (const tw of [...tweens]) { const k = Math.min(1, (performance.now() - tw.t0) / tw.ms); tw.f(ease(k)); if (k >= 1) { tweens.delete(tw); tw.done?.(); } moving = true; }
+      lookTick(); if (lookOn) {   // the part alone: it turns once round by itself, slowly, until it is touched. The aircraft's own movements wait
+        const go = lookFree > 0 && dt > 0; if (go) { look.spin(dt * 0.27); lookFree -= dt * 0.27; } if (need || go || (lookFree > 0 && !dt)) { lookPace(now); look.render(stage.clientWidth, stage.clientHeight, lookPad()); need = false; drawn = true; idle = 0; } else { idle++; pT = 0; }
+        if (hook && drawn) { window.__v3d = hook; hook = null; } return false; }
       if (anim.prop) { M.groups.prop.rotation.x += dt * (RM ? 3 : 32); moving = true; }
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
       if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
@@ -435,7 +475,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
 
     // ---- toolbar and menus
     const more = host.querySelector(".vmore"), shut = () => { more.hidden = true; host.querySelector('[data-a="more"]').setAttribute("aria-expanded", "false"); };   // the panel lies where the tour box (and on a phone the part card) opens
-    host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true";
+    host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true"; if (!/^(reset|more|full)$/.test(a)) { lookOff = true; req(); }
       if (a === "reset") { if (mode.tour) tour(""); if (mode.lab) lab(false); select(null);
         if (mode.explode || Object.values(P).some((g) => g.position.distanceToSquared(g.userData.base) > 1e-6)) setMode("explode", false);   // a part taken out with «فكّ القطعة» goes home too
         if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); spin(false); anim.surfaces = anim.flow = false; level0(); flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
@@ -445,10 +485,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       else if (a === "lab") lab(on);
       else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
-    more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
-      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); relight(true); } else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); relight(true); }
+    more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value; if (/^(view|system|env)$/.test(s)) { lookOff = true; req(); }
+      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); ghost(); } else if (s === "paint") { for (const m of [mats.paint, mats.plastic]) (own(m).color || m.color).set(PAINTS[v][1]); relight(true); }
       else if (s === "tour") { if (v) shut(); tour(v); } else if (s === "pick") { if (v) { if (stage.clientWidth < 720) shut(); select(v); } } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
+      if (lookOn && k !== "Escape") { const t = { ArrowLeft: [9, 0], ArrowRight: [-9, 0], ArrowUp: [0, 9], ArrowDown: [0, -9] }[k], z = { "+": 0.9, "=": 0.9, "-": 1.1 }[k]; if (!t && !z) return; e.preventDefault(); lookFree = 0; if (t) look.turn(...t); else look.by(z); req(); return; }
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);
       else if (k === "+" || k === "=") sph.radius = Math.max(controls.minDistance, sph.radius * 0.9); else if (k === "-") sph.radius = Math.min(controls.maxDistance, sph.radius * 1.1); else if (k === "Escape") { select(null); return; } else return;
       e.preventDefault(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph)); controls.update(); req(); });
@@ -459,7 +500,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // a link to several parts opens the inside view when ANY of them is an inside part (not only the first: the seats and the control
       // wheels show at rest, so a link that starts with them used to leave the engine parts after them lit but unseen)
       if (md === "xray" || md === "system" || (md !== "cutaway" && want.some((p) => P[p].userData.internal))) setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
-      if (want.length) { want.forEach((p) => linked.add(P[p])); select(want[0], { focus: false }); const go = () => fit(want.map((p) => P[p])); if (md === "explode" && tweens.size) framed = go; else setTimeout(go, 50); land(); } return want; }
+      if (want.length) { want.forEach((p) => linked.add(P[p])); select(want[0], { focus: false }); lookOff = want.length > 1 || !!md; const go = () => fit(want.map((p) => P[p])); if (md === "explode" && tweens.size) framed = go; else setTimeout(go, 50); land(); } return want; }
     // the stage lands 8 px below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it.
     // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage change height.
     // So once the fonts are in, measure again and, if the stage is not at header+8, land once more (not if the reader has scrolled or tapped
@@ -480,7 +521,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function dispose() { if (gone) return; gone = true; cancelAnimationFrame(raf); raf = 0; ro.disconnect(); controls.dispose(); glow.forEach((m, o) => { o.material.dispose(); o.material = m; }); glow.clear();
       const seen = new Set(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [].concat(o.material || [], o.userData.solid || [])) { if (seen.has(m)) continue; seen.add(m); for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); } });
       Object.values(mats).forEach((m) => m.dispose()); Object.values(envRT).forEach((t) => t.dispose()); pm?.dispose(); Object.values(BG).forEach((t) => t.dispose()); detail.dispose(); shade.dispose();
-      if (composer) { composer.passes.forEach((x) => x.dispose?.()); composer.dispose(); } renderer.dispose(); }
+      look?.dispose(); if (composer) { composer.passes.forEach((x) => x.dispose?.()); composer.dispose(); } renderer.dispose(); }
     addEventListener("pagehide", (e) => { if (!e.persisted) { dispose(); renderer.forceContextLoss(); } });
     // the browser took the graphics context away and gave it back (a phone tab left in the background, a driver restart). The loop is asleep, so nothing would
     // draw the picture again; and what was made on the graphics card and lives only there is empty: the three environments, the shadow on the ground, the baked
@@ -491,14 +532,14 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const lostBox = stage.querySelector(".vlost"); lostBox.querySelector(".vretry").addEventListener("click", () => location.reload());
     canvas.addEventListener("webglcontextlost", () => { if (gone) return; stage.classList.add("vgone"); lostBox.hidden = false; });
     canvas.addEventListener("webglcontextrestored", () => { if (gone) return; stage.classList.remove("vgone"); lostBox.hidden = true; for (const k of Object.keys(envRT)) delete envRT[k]; pm = null;
-      setEnv(envNow); contactShadow(); bake(400); relight(true); req(); });
+      setEnv(envNow); contactShadow(); bake(400); relight(true); look?.lost(); req(); });
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { small(); renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = ownBox(g); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
-        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode, ...(g.userData.detail ? { camera: ((q) => ({ pos: r(new THREE.Vector3(...q.pos)), target: r(new THREE.Vector3(...q.target)) }))(closeUp(g)) } : {}) }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode, ...(g.userData.detail ? { camera: ((q) => ({ pos: r(new THREE.Vector3(...q.pos)), target: r(new THREE.Vector3(...q.target)) }))(closeUp(g)) } : {}) }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, look: () => (lookOn ? { id: lookOn, free: lookFree, pad: lookPad(), ...look.state() } : null) /* «الشكل الحقيقي»: what it draws, or null while the aircraft is shown */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };

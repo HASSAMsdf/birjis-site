@@ -71,7 +71,7 @@ function prepAnim(B){
   B.root.children.slice().forEach(m=>{
     if(m.isInstancedMesh||!m.geometry) return;
     const u=m.userData; if(!u||!u.id) return;
-    const an=ANIM[u.id], mirror=m.scale.x<0;
+    const an=ANIM[u.turn||u.id], mirror=m.scale.x<0;   /* (c7) u.turn: the part this one turns with (the propeller) */
     const orig=m.geometry; let g=m.geometry.clone();
     let piv=u.piv?new THREE.Vector3(u.piv[0],u.piv[1],u.piv[2]):null;
     if(mirror){ g=bakeMirror(g); m.scale.set(1,1,1); if(piv) piv.x=-piv.x; }

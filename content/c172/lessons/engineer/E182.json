@@ -1,0 +1,339 @@
+{
+ "id": "E182",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 218,
+ "title_ar": "أجزاء عمود المرفق: المحاور والشفة",
+ "title_en": "Crankshaft parts: main journals, crankpins and the flange",
+ "ata": [
+  "72",
+  "72-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمّي مواضع عمود المرفق: العنق الرئيسي والمرفق والكتف وشفة المروحة، ويصف عمل كل منها.",
+  "أن يشرح لماذا تقع ثنيات محرك رباعي متقابل في مستوى واحد.",
+  "أن يتتبع طريق الزيت من المحمل الرئيسي إلى محمل ذراع التوصيل داخل العمود.",
+  "أن يعدد ما يُفحص في العمود عند العَمرة، ويعلل منع تقويم العمود المنحني."
+ ],
+ "objectives_en": [
+  "Name the places on a crankshaft, main journal, crankpin, cheek and propeller flange, and describe what each does.",
+  "Explain why the throws of a four-cylinder opposed engine lie in one plane.",
+  "Trace the oil's way from the main bearing to the connecting rod bearing inside the shaft.",
+  "List what is inspected on the shaft at overhaul, and give the reason a bent shaft is not straightened."
+ ],
+ "summary_ar": "جولة على عمود المرفق من العنق إلى المرفق إلى الكتف إلى الشفة: لماذا لكل موضع شكله، ولماذا تقع الثنيات الأربع في مستوى واحد، وكيف يعبر الزيت داخل العمود.",
+ "summary_en": "A walk along the crankshaft from journal to crankpin to cheek to flange: why each place has its shape, why the four throws lie in one plane, and how oil passes inside the shaft.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "اسم لكل موضع",
+   "heading_en": "A name for every place",
+   "text": "علبة المرفق مفتوحة في الورشة، وفيها عمود يشبه أنبوباً التوى أربع مرات. يقول لك الفني: «قس العنق الرئيسي الأوسط، ثم انظر إلى الركن المستدير عند الكتف الثاني». إن لم تعرف الأسماء فلن تعرف أين تضع الميكرومتر، ولن تفهم تقرير العَمرة.\n\nالدرس E065 عرّفك بعمود المرفق وعمله داخل العلبة. هنا نمشي عليه موضعاً موضعاً، ونسأل عن كل موضع: لماذا هو بهذا الشكل؟",
+   "text_en": "The crankcase is open in the workshop, and in it lies a shaft that looks like a pipe bent four times. The technician tells you: \"Measure the middle main journal, then look at the rounded corner at the second cheek.\" If you do not know the names, you will not know where to put the micrometer, and you will not understand the overhaul report.\n\nLesson E065 introduced the crankshaft and its work inside the case. Here we walk along it place by place, and ask about each one: why does it have this shape?"
+  },
+  {
+   "type": "text",
+   "heading": "قطعة واحدة بوجه قاسٍ",
+   "heading_en": "One piece with a hard face",
+   "text": "عمود المرفق (Crankshaft, ATA 72-20) يحمل أكثر القوى التي يولدها المحرك. لذلك يُصنع عادة قطعة واحدة بالطرق (Forging): يُكبس الفولاذ حتى يأخذ شكله، وتُزاح أربعة مواضع منه عن خط الدوران، ثم يُشغَّل السطح بدقة. فالأسماء التي ستسمعها مواضع على قطعة واحدة، لا قطع تُجمع ببراغي.\n\nالفولاذ من سبيكة قوية جداً، لكن العنق الذي يدور في محمل يحتاج شيئاً آخر: وجهاً لا يتآكل. فتُقسّى الأعناق بالنتردة (Nitriding)، وهي تسخين القطعة في غاز يدخل النيتروجين منه إلى سطحها. النتيجة طبقة رقيقة قاسية فوق قلب متين. احفظ هذه الطبقة، فسنعود إليها.",
+   "text_en": "The crankshaft (ATA 72-20) carries most of the forces the engine makes. So it is usually made in one piece by forging: the steel is pressed until it takes its shape, four places on it are set off from the line of rotation, and then the surface is machined accurately. The names you will hear are therefore places on one piece, not pieces joined with bolts.\n\nThe steel is a very strong alloy, but a journal that turns in a bearing needs something more: a face that does not wear. So the journals are hardened by nitriding: the part is heated in a gas from which nitrogen enters its surface. The result is a thin hard layer over a tough core. Remember this layer; we will come back to it."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة أسماء",
+   "heading_en": "Four names",
+   "text": "العنق الرئيسي (Main journal): الموضع الذي يقع على خط الدوران نفسه. يدور في مكانه داخل المحمل الرئيسي (Main bearing)، وهو قشرتان رقيقتان (Bearing shells) تمسكهما علبة المرفق، قشرة في كل نصف منها. ولأن هذه الأعناق تقع على محور الدوران تُسمى محاور أيضاً، ومنها جاء عنوان الدرس.\n\nالمرفق (Crankpin): العنق المزاح عن خط الدوران، وعليه يُمسك ذراع التوصيل. هو لا يدور في مكانه بل يرسم دائرة حول الخط. إذا دفعه الذراع من جانب الخط دار العمود. أما إذا مرّ خط الدفع بمركز العمود تماماً، والمكبس في آخر شوطه، فالدفع يضغط على المحامل ولا يدير شيئاً.\n\nالكتف (Crank cheek): الذراع القصيرة التي تصل العنق الرئيسي بالمرفق. يجب أن تكون متينة حتى لا يميل أحدهما عن الآخر. وفي مجسّمنا كتف مائل يصل مرفقين متجاورين مباشرة، بلا عنق رئيسي بينهما. ومرفق مع كتفيه يُسمى ثنية (Crank throw).\n\nشفة المروحة (Propeller flange): القرص في مقدمة العمود، وعليه تُربط المروحة. لا علبة تروس بينهما، فدورة من العمود دورة من المروحة، وضربة على المروحة ضربة على العمود.",
+   "text_en": "Main journal: the place that lies on the line of rotation itself. It turns on the spot inside the main bearing, which is two thin bearing shells held by the crankcase, one shell in each half of it. These journals lie on the axis of rotation, and so the Arabic title of this lesson calls them axes.\n\nCrankpin: the journal set off from the line of rotation; the connecting rod is held on it. It does not turn on the spot but draws a circle round the line. When the rod pushes it to one side of the line, the shaft turns. But when the line of the push passes exactly through the center of the shaft, with the piston at the end of its stroke, the push presses on the bearings and turns nothing.\n\nCrank cheek: the short arm that joins the main journal to the crankpin. It must be sturdy, so that neither leans away from the other. In our model a slanting cheek joins two neighboring crankpins directly, with no main journal between them. A crankpin with its two cheeks is called a crank throw.\n\nPropeller flange: the disc at the front of the shaft, to which the propeller is bolted. There is no gearbox between them, so one turn of the shaft is one turn of the propeller, and a blow on the propeller is a blow on the shaft."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "crank_in_parts",
+   "caption": "عمود المرفق من المجسّم، موضعاً موضعاً. مسارات الزيت في آخره رسم للفكرة.",
+   "caption_en": "The model's crankshaft, place by place. The oil passages at the end are drawn for the idea.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.07,
+     "text": "قطعة واحدة مطروقة، تدور كلها معاً. لا وصلات فيها ولا براغي.",
+     "text_en": "One forged piece, all of it turning together. It has no joints and no bolts."
+    },
+    {
+     "at": 0.13,
+     "show": 0.21,
+     "text": "الأعناق الرئيسية تقع على خط الدوران، فتدور في مكانها بين قشور المحامل.",
+     "text_en": "The main journals lie on the line of rotation, so they turn on the spot between the bearing shells."
+    },
+    {
+     "at": 0.28,
+     "show": 0.35,
+     "text": "المرافق مزاحة عن الخط. تتبع الحلقات: كل مرفق يرسم دائرة حوله.",
+     "text_en": "The crankpins are set off from the line. Follow the rings: each crankpin draws a circle round it."
+    },
+    {
+     "at": 0.43,
+     "show": 0.5,
+     "text": "الأكتاف أذرع تصل الأعناق الرئيسية بالمرافق. والكتف المائل يصل مرفقاً بالمرفق الذي يليه.",
+     "text_en": "The cheeks are arms that join the main journals to the crankpins. A slanting cheek joins one crankpin to the next."
+    },
+    {
+     "at": 0.56,
+     "show": 0.61,
+     "text": "شفة المروحة في المقدمة. دورة من العمود دورة من المروحة.",
+     "text_en": "The propeller flange is at the front. One turn of the shaft is one turn of the propeller."
+    },
+    {
+     "at": 0.67,
+     "show": 0.79,
+     "text": "من الطرف ترى خطاً واحداً: ثنيتا الطرفين في جهة، وثنيتا الوسط في المقابلة، وبينهما نصف دورة.",
+     "text_en": "From the end you see one line: the end throws point one way, the middle throws the opposite way, half a turn apart."
+    },
+    {
+     "at": 0.86,
+     "show": 0.97,
+     "text": "داخل العمود يعبر الزيت من العنق الرئيسي إلى المرفق، فيصل محمل ذراع التوصيل.",
+     "text_en": "Inside the shaft, oil passes from the main journal to the crankpin, and so reaches the connecting rod bearing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا أربع ثنيات في مستوى واحد؟",
+   "heading_en": "Why four throws in one plane?",
+   "text": "انظر إلى العمود من طرفه. لا ترى نجمة بأربعة أذرع، بل خطاً واحداً: ثنيتا الطرفين في جهة، وثنيتا الوسط في الجهة المقابلة، وبين الجهتين نصف دورة.\n\nالسبب في إيقاع المحرك. أربع أسطوانات رباعية الأشواط تحتاج دفعة كل نصف دورة، كما رأيت في الدرس E142. ونصف دورة بين الثنيات تعني أن زوجاً من المكابس يصل إلى أعلى شوطه كل نصف دورة، وأن أحد مكبسي الزوج يبدأ عندها شوط القدرة، فيأتي الدفع منتظماً. وفي الشكل فائدة ثانية: كتلة ثنيتين في جهة تقابل كتلة ثنيتين في الجهة الأخرى، فلا يميل العمود إلى جانب وهو يدور.\n\nوالشكل يتبع ترتيب الأسطوانات دائماً. عمود المحرك ذي الأسطوانات الست له ست ثنيات في ثلاث جهات، بين كل جهة وأخرى ثلث دورة.",
+   "text_en": "Look at the shaft from its end. You do not see a star with four arms but a single line: the two end throws point one way, the two middle throws point the opposite way, and half a turn lies between them.\n\nThe reason is the rhythm of the engine. Four four-stroke cylinders need a push every half turn, as you saw in lesson E142. Half a turn between the throws means that a pair of pistons reaches the top of its stroke every half turn, and that one piston of the pair then begins its power stroke, so the pushes come evenly. The shape has a second benefit: the mass of two throws on one side faces the mass of two throws on the other, so the shaft does not pull to one side as it turns.\n\nThe shape always follows the arrangement of the cylinders. The shaft of a six-cylinder engine has six throws pointing three ways, with a third of a turn between one way and the next."
+  },
+  {
+   "type": "text",
+   "heading": "مثقوب من أجل الزيت",
+   "heading_en": "Drilled for oil",
+   "text": "العمود ليس مصمتاً كما يبدو. فيه ثقوب محفورة تبدأ من وجه العنق الرئيسي، وتعبر الكتف، وتنتهي على وجه المرفق. يصل الزيت المضغوط إلى المحمل الرئيسي أولاً، ثم يدخل العمود، ثم يخرج تحت محمل ذراع التوصيل. ومن جانبي هذا المحمل يتطاير على جدران الأسطوانات. والمرفق نفسه مجوّف في أكثر المحركات، فيخف وزن العمود ويصير التجويف جزءاً من طريق الزيت.\n\nفي هذا الترتيب خطر يغيب عن كثيرين: إذا انسد ثقب واحد جاع محمل ذراع واحد، وقد يبقى ضغط الزيت على المقياس طبيعياً لأنه يُقاس قبل ذلك الثقب. لهذا ينظف الفني في العَمرة ثقوب العمود، ويتأكد أنها مفتوحة قبل أن يجمع المحرك.",
+   "text_en": "The shaft is not as solid as it looks. It has drilled passages that start at the face of a main journal, cross the cheek, and end at the face of a crankpin. Pressure oil reaches the main bearing first, then enters the shaft, then comes out under the connecting rod bearing. From the sides of that bearing it flies off onto the cylinder walls. In most engines the crankpin itself is hollow too, so the shaft is lighter and the hollow becomes part of the oil's way.\n\nThis arrangement has a danger that many people miss: if one passage is blocked, one rod bearing starves, while the oil pressure on the gauge may stay normal, because it is measured before that passage. That is why a technician in an overhaul cleans the shaft's passages, and makes sure that they are open before the engine is put together."
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المجسّم: عمود المرفق ومحامله وترسه ومانع تسربه",
+   "label_en": "Open the model: the crankshaft, its bearings, its gear and its oil seal",
+   "parts": [
+    "crankshaft",
+    "main_bearing",
+    "crankshaft_gear",
+    "crankshaft_oil_seal"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "ماذا يُفحص في العمود عند العَمرة",
+   "title_en": "What is inspected on the shaft at overhaul",
+   "items": [
+    "الانحراف الدوراني أولاً: يُسند العمود على قاعدتين بشكل V ويُدار تحت مقياس الساعة (الدرس E117). عمود منحنٍ يوقف بقية العمل عليه.",
+    "قطر كل عنق رئيسي وكل مرفق بالميكرومتر، ثم المقارنة بجدول الحدود (الدرس E216).",
+    "الركن المستدير (Fillet) حيث يلتقي العنق بالكتف. الإجهاد يتركز هنا، فنقرة صدأ صغيرة لا تزول بالصقل الخفيف تعني عادة رفض العمود.",
+    "الشقوق بالجسيمات المغناطيسية (الدرس E217).",
+    "ثقوب الزيت: مفتوحة ونظيفة من طرف إلى طرف قبل التجميع."
+   ],
+   "items_en": [
+    "Runout first: the shaft is laid on two V-blocks and turned under a dial indicator (lesson E117). A bent shaft stops all further work on it.",
+    "The diameter of every main journal and every crankpin with a micrometer, then a comparison with the table of limits (lesson E216).",
+    "The rounded corner (fillet) where a journal meets a cheek. Stress gathers here, so a small rust pit that light polishing does not remove usually means the shaft is rejected.",
+    "Cracks, by magnetic particles (lesson E217).",
+    "The oil passages: open and clean from end to end before assembly."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "العمود المنحني لا يُقوَّم",
+   "title_en": "A bent crankshaft is not straightened",
+   "text": "محاولة تقويمه تمزق الطبقة المنتردة على الأعناق، فيتشقق العمود لاحقاً وهو يعمل. وبعد ضربة مروحة لا تحكم بالعين: ارجع إلى الدرس E221 وتعليمات صانع المحرك. وحدود الانحراف والأقطار ليست في هذا الدرس، بل في دليل عَمرة المحرك.",
+   "text_en": "Trying to straighten it tears the nitrided layer on the journals, and the shaft cracks later while it runs. After a propeller strike do not judge by eye: go to lesson E221 and to the engine maker's instructions. The limits for runout and diameters are not in this lesson; they are in the engine's overhaul manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "تنظر إلى العمود من طرفه وثنيتا الطرفين إلى الأعلى. أين تكون ثنيتا الوسط بعد نصف دورة؟",
+   "q_en": "You look at the shaft from its end and the two end throws point up. Where are the two middle throws after half a turn?",
+   "a_ar": "إلى الأعلى. كانتا إلى الأسفل، ونصف الدورة يبدّل الجهتين، والأربع تبقى على خط واحد.",
+   "a_en": "Up. They pointed down, half a turn swaps the two sides, and all four stay on one line."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الخلط بين العنق الرئيسي والمرفق. الأول يدور في مكانه، والثاني يرسم دائرة.\n\nثانياً: الظن أن الثنيات الأربع موزعة على أربع جهات. هي في جهتين فقط.\n\nثالثاً: الاطمئنان إلى ضغط الزيت وحده. المقياس لا يرى ثقباً مسدوداً داخل العمود.",
+   "text_en": "First: mixing up the main journal and the crankpin. The first turns on the spot, the second draws a circle.\n\nSecond: thinking that the four throws point four ways. They point only two ways.\n\nThird: trusting oil pressure alone. The gauge does not see a blocked passage inside the shaft."
+  },
+  {
+   "type": "text",
+   "heading": "خلاصة",
+   "heading_en": "Summary",
+   "text": "عمود المرفق قطعة مطروقة واحدة: أعناق رئيسية على خط الدوران، ومرافق مزاحة عنه تحمل أذرع التوصيل، وأكتاف تصل بينها، وشفة تحمل المروحة. ثنياته الأربع في مستوى واحد ليأتي الدفع كل نصف دورة، وثقوبه تحمل الزيت من المحمل الرئيسي إلى محمل الذراع. ووجهه القاسي رقيق، فلا يُقوَّم إن انحنى.",
+   "text_en": "The crankshaft is one forged piece: main journals on the line of rotation, crankpins set off from it that carry the connecting rods, cheeks that join them, and a flange that carries the propeller. Its four throws lie in one plane so that a push comes every half turn, and its passages carry oil from the main bearing to the rod bearing. Its hard face is thin, so it is not straightened if it bends."
+  }
+ ],
+ "key_terms": [
+  "crankshaft",
+  "main_journal",
+  "crankpin",
+  "crank_cheek",
+  "crank_throw",
+  "crankshaft_flange",
+  "main_bearing",
+  "connecting_rod",
+  "nitriding",
+  "runout"
+ ],
+ "facts_used": [],
+ "parts": [
+  "crankshaft",
+  "main_bearing",
+  "crankshaft_gear",
+  "crankshaft_oil_seal",
+  "crankcase"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي موضع من العمود يرسم دائرة حول خط الدوران؟",
+   "q_en": "Which place on the shaft draws a circle round the line of rotation?",
+   "choices_ar": [
+    "العنق الرئيسي",
+    "المرفق",
+    "شفة المروحة",
+    "ترس العمود"
+   ],
+   "choices_en": [
+    "The main journal",
+    "The crankpin",
+    "The propeller flange",
+    "The crankshaft gear"
+   ],
+   "answer": 1,
+   "explain_ar": "المرفق مزاح عن خط الدوران. المواضع الأخرى مركزها على الخط، فتدور في مكانها.",
+   "explain_en": "The crankpin is set off from the line of rotation. The others have their center on the line, so they turn on the spot."
+  },
+  {
+   "q_ar": "لماذا بين ثنيتي الطرفين وثنيتي الوسط نصف دورة؟",
+   "q_en": "Why is there half a turn between the end throws and the middle throws?",
+   "choices_ar": [
+    "لأن العلبة لا تتسع لشكل آخر",
+    "لتدور المروحة أبطأ من العمود",
+    "ليسهل طرق العمود فقط",
+    "ليأتي شوط قدرة مع كل نصف دورة"
+   ],
+   "choices_en": [
+    "Because the case has no room for another shape",
+    "So that the propeller turns slower than the shaft",
+    "Only to make the shaft easier to forge",
+    "So that a power stroke comes every half turn"
+   ],
+   "answer": 3,
+   "explain_ar": "أربعة أشواط قدرة في دورتين تعني شوطاً كل نصف دورة، والثنيات موزعة لتخدم هذا الإيقاع.",
+   "explain_en": "Four power strokes in two turns make one every half turn, and the throws are placed to serve that rhythm."
+  },
+  {
+   "q_ar": "انسد الثقب الذي يصل عنقاً رئيسياً بمرفق. من يفقد الزيت؟",
+   "q_en": "The passage that joins a main journal to a crankpin is blocked. What loses its oil?",
+   "choices_ar": [
+    "محمل ذراع التوصيل على ذلك المرفق",
+    "المحامل الرئيسية كلها",
+    "مضخة الزيت",
+    "شفة المروحة"
+   ],
+   "choices_en": [
+    "The connecting rod bearing on that crankpin",
+    "All the main bearings",
+    "The oil pump",
+    "The propeller flange"
+   ],
+   "answer": 0,
+   "explain_ar": "الزيت يصل المحمل الرئيسي أولاً ثم يعبر العمود إلى المرفق. الانسداد بعد المحمل الرئيسي يجوّع محمل الذراع.",
+   "explain_en": "Oil reaches the main bearing first and then crosses the shaft to the crankpin. A block after the main bearing starves the rod bearing."
+  },
+  {
+   "q_ar": "وُجد عمود مرفق منحنياً عند العَمرة. ما الصحيح؟",
+   "q_en": "A crankshaft is found bent at overhaul. What is right?",
+   "choices_ar": [
+    "يُقوَّم بالمكبس ثم يُركّب",
+    "يُقوَّم بالتسخين ثم يُصقل",
+    "لا يُقوَّم، ويُرفض إن تجاوز حد الدليل",
+    "يُركّب إن بدت الأعناق لامعة"
+   ],
+   "choices_en": [
+    "Straighten it in a press and fit it",
+    "Straighten it with heat and polish it",
+    "Do not straighten it; reject it if it is past the manual's limit",
+    "Fit it if the journals look shiny"
+   ],
+   "answer": 2,
+   "explain_ar": "التقويم يمزق الطبقة المنتردة على الأعناق، ثم يفشل العمود.",
+   "explain_en": "Straightening tears the nitrided layer on the journals, and later the shaft fails."
+  },
+  {
+   "q_ar": "أين تكون نقرة الصدأ الصغيرة أخطر ما تكون على العمود؟",
+   "q_en": "Where on the shaft is a small rust pit most dangerous?",
+   "choices_ar": [
+    "على رؤوس أسنان الترس فقط",
+    "في الركن المستدير بين العنق والكتف",
+    "على وجه الشفة من الأمام فقط",
+    "داخل ثقوب براغي المروحة"
+   ],
+   "choices_en": [
+    "Only on the tips of the gear's teeth",
+    "In the rounded corner between journal and cheek",
+    "Only on the front face of the flange",
+    "Inside the holes for the propeller bolts"
+   ],
+   "answer": 1,
+   "explain_ar": "الإجهاد يتركز في هذا الركن، ونقرة فيه قد تصير بداية شق.",
+   "explain_en": "Stress gathers in this corner, and a pit in it may become the start of a crack."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-7 to 1-9 (crankcase, crankshaft, crankshaft balance; Figures 1-7 and 1-8), p. 1-23 (propeller shafts)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12 (oil from the main bearings through the crankshaft to the rod bearings; Figure 6-15)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, pp. 10-4 to 10-6 (fillets, crankshaft, oil passages), p. 10-9 (crankshaft runout, a bent shaft, journal diameters; Figures 10-7 and 10-8)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-20 (case hardening, nitriding)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (engine)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عمود مرفق محرك 172S قطعة مطروقة واحدة منتردة الأعناق، ومرافقه مجوّفة، وثقوب الزيت فيه تمر من المحامل الرئيسية إلى المرافق.",
+   "reason": "وصف عام من PP ص 1-8 و6-12 لمحركات الطائرات المكبسية؛ كتالوج قطع هذا المحرك ودليل عَمرته لم يُفتحا من هذا الجهاز، فيُطابق معهما. مسارات الزيت في الحركة رسم للفكرة لا لثقوب هذا العمود."
+  },
+  {
+   "claim_ar": "عدد المحامل الرئيسية وأعناقها كما يرسمه المجسّم ثلاثة.",
+   "reason": "PP ص 1-9 يرسم ثلاثة أعناق لعمود من أربع ثنيات؛ العدد في هذا المحرك يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "ثقب واحد مسدود داخل العمود قد لا يظهر على مقياس ضغط الزيت.",
+   "reason": "استنتاج من ترتيب الطريق في PP ص 6-12 (الضغط يُقاس قبل العمود)، ولم أجده بنصه في كتب FAA التي قُرئت."
+  },
+  {
+   "claim_ar": "المروحة مربوطة بشفة العمود مباشرة بلا علبة تخفيض.",
+   "reason": "بطاقة عمود المرفق في الموقع تذكره، وIM ص 7-19 يصف المحرك بلا علبة تخفيض؛ يُطابق مع كتالوج القطع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

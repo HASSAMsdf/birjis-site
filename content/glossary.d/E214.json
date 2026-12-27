@@ -1,0 +1,37 @@
+[
+ {
+  "id": "blade_station",
+  "en": "Blade station",
+  "ar": "محطة الشفرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "blade_shank",
+  "en": "Blade shank",
+  "ar": "عنق الشفرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "pitch_distribution",
+  "en": "Pitch distribution",
+  "ar": "توزيع الخطوة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "propeller_protractor",
+  "en": "Propeller protractor",
+  "ar": "منقلة المروحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "angle_tangent",
+  "en": "Tangent (of an angle)",
+  "ar": "ظل الزاوية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

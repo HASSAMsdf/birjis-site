@@ -1,0 +1,65 @@
+[
+ {
+  "id": "o_ring",
+  "en": "O-ring",
+  "ar": "الحلقة المطاطية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "packing_seal",
+  "en": "Packing (seal of a moving part)",
+  "ar": "الحشوة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "gasket",
+  "en": "Gasket (seal of a still joint)",
+  "ar": "الحشية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "seal_groove",
+  "en": "Groove (of a seal)",
+  "ar": "أخدود الحلقة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "seal_squeeze",
+  "en": "Squeeze (of an O-ring)",
+  "ar": "انضغاط الحلقة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "seal_extrusion",
+  "en": "Extrusion (of a seal)",
+  "ar": "بثق الحلقة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "backup_ring",
+  "en": "Backup ring",
+  "ar": "حلقة الإسناد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "u_cup",
+  "en": "U-cup packing",
+  "ar": "حشوة الكأس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "shelf_life",
+  "en": "Shelf life",
+  "ar": "العمر على الرف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

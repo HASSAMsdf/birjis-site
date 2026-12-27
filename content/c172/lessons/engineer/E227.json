@@ -1,0 +1,340 @@
+{
+ "id": "E227",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 194,
+ "title_ar": "اختيار السلك: التيار والطول وهبوط الجهد",
+ "title_en": "Choosing a wire: current, length and voltage drop",
+ "ata": [
+  "20",
+  "24"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يطرح السؤالين اللذين يحددان مقاس السلك: كم يضيع فيه من جهد، وكم يسخن.",
+  "أن يجمع المعلومات اللازمة قبل فتح المخطط.",
+  "أن يقرأ مخطط اختيار السلك خطوة خطوة، ويختار المقاس الأغلظ حين يقع بين مقاسين.",
+  "أن يتحقق من اختياره بحساب هبوط الجهد."
+ ],
+ "objectives_en": [
+  "Ask the two questions that decide the size of a wire: how much voltage is lost in it, and how hot it gets.",
+  "Collect what you need to know before you open the chart.",
+  "Read the wire chart step by step, and take the thicker size when the answer falls between two.",
+  "Check the choice by calculating the voltage drop."
+ ],
+ "summary_ar": "سلك أرفع بمقاس واحد يشغّل الجهاز، ولا يفصل القاطع، ومع ذلك هو خطأ. كيف يختار المصمم مقاس السلك من التيار والطول وهبوط الجهد، وكيف تقرأ مخطط الكتاب مرة واحدة من أوله إلى آخره.",
+ "summary_en": "A wire one size too thin runs the equipment and does not open the breaker, and it is still wrong. How a designer picks the size from the current, the length and the voltage drop, and how to read the handbook chart once from beginning to end.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "انقطع سلك ضوء في الجناح، وفي درج الورشة سلك أرفع بمقاس واحد. ركّبه فني مستعجل. الضوء اشتغل، والقاطع لم يفصل، فظن أن كل شيء سليم.\n\nلكن الضوء صار أخفت، لأن جزءاً من الجهد يضيع في الطريق. والسلك أسخن مما حُسب له، والقاطع ما زال مختاراً لسلك أغلظ. مقاس السلك جزء من التصميم، واختياره جواب سؤالين: كم يضيع في السلك من جهد؟ وكم يسخن؟",
+   "text_en": "The wire of a light in the wing broke, and in the shop drawer there is a wire one size thinner. A mechanic in a hurry fitted it. The light came on and the breaker stayed in, so he thought that all was well.\n\nBut the light is dimmer, because part of the voltage is lost on the way. The wire is hotter than it was meant to be, and the breaker is still the one chosen for a thicker wire. The size of a wire is part of the design, and choosing it answers two questions: how much voltage is lost in the wire? And how hot does it get?"
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الأول: كم يضيع؟",
+   "heading_en": "The first question: how much is lost?",
+   "text": "تعرف من الدرس E130 أن كل مقاومة في السلسلة تأخذ حصتها من الجهد، والسلك مقاومة أيضاً. هبوط الجهد (Voltage drop) فيه يساوي مقاومة القدم الواحدة، مضروبة في الطول، مضروبة في التيار. فالطول والتيار يدفعان نحو سلك أغلظ بالقدر نفسه: ضاعف أحدهما فيتضاعف الهبوط.\n\nوالكتاب يضع سقفاً لهبوط الجهد المسموح (Allowable voltage drop) بين قضيب التوزيع (راجع الدرس E131) والجهاز. في نظام {{fact:elec.system}} كنظام 172S السقف {{fact:wire.drop_continuous}} لحمل مستمر (Continuous load) مثل الأضواء. وللحمل المتقطع (Intermittent load) الذي لا يزيد على {{fact:wire.intermittent_time}} يسمح بضعفه، {{fact:wire.drop_intermittent}}. هذه توصية الكتاب العامة لمن يصمم دائرة، وليست حداً من وثائق 172S.",
+   "text_en": "You know from lesson E130 that every resistance in a series takes its share of the voltage, and a wire is a resistance too. The voltage drop in it is the resistance of one foot, times the length, times the current. So length and current push toward a thicker wire equally: double either one and the drop doubles.\n\nThe handbook sets a ceiling on the allowable voltage drop between the bus bar (see lesson E131) and the equipment. In a system of {{fact:elec.system}} like that of the 172S, the ceiling is {{fact:wire.drop_continuous}} for a continuous load such as the lights. For an intermittent load that lasts no more than {{fact:wire.intermittent_time}} it allows twice that, {{fact:wire.drop_intermittent}}. This is the general advice of the handbook to whoever designs a circuit, and not a limit from the documents of the 172S."
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الثاني: كم يسخن؟",
+   "heading_en": "The second question: how hot?",
+   "text": "السلك يسخن بتياره، كما في الدرس E132، حتى يخرج منه من الحرارة قدر ما يتولد فيه. وعازله لا يتحمل إلا حرارة محددة. وسلك وحده في الهواء يبرد بسهولة، وسلك في وسط حزمة تحيط به أسلاك ساخنة لا يبرد. لذلك في الكتاب جداول ومنحنيات ثانية تخفض التيار المسموح داخل الحزمة، وتخفضه مرة أخرى في الارتفاع، لأن الهواء الرقيق يبرد أقل.\n\nالسلك القصير يحكمه عادة سؤال الحرارة، والطويل يحكمه سؤال الهبوط. ولا بد أن ينجح مقاسك في السؤالين معاً.",
+   "text_en": "A wire is heated by its current, as in lesson E132, until as much heat leaves it as is made in it. Its insulation can stand only a certain temperature. A wire alone in the air cools easily; a wire in the middle of a bundle, with hot wires around it, does not. So the handbook has more tables and curves that lower the allowed current inside a bundle, and lower it again at altitude, because thin air cools less.\n\nA short wire is usually decided by the question of heat, and a long one by the question of drop. Your size must pass both."
+  },
+  {
+   "type": "steps",
+   "title": "ما تعرفه قبل فتح المخطط",
+   "title_en": "What to know before you open the chart",
+   "items": [
+    "طول مسار السلك نفسه، لا المسافة المستقيمة. وإن كان للدائرة سلك عودة فاحسب طوله أيضاً.",
+    "التيار الذي يسحبه الجهاز.",
+    "جهد النظام، ومنه الهبوط المسموح.",
+    "هل الحمل مستمر أم متقطع؟ لكل منهما مخطط.",
+    "حرارة السلك: المخطط مرسوم لسلك بارد، والسلك الساخن مقاومته أعلى.",
+    "هل يسير السلك وحده أم داخل حزمة أو أنبوب؟"
+   ],
+   "items_en": [
+    "The length of the wire's own route, not the straight distance. And if the circuit has a return wire, count its length too.",
+    "The current that the equipment draws.",
+    "The system voltage, and from it the allowable drop.",
+    "Is the load continuous or intermittent? Each has its own chart.",
+    "The temperature of the wire: the chart is drawn for a cool wire, and a hot wire has a higher resistance.",
+    "Does the wire run alone, or inside a bundle or a conduit?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اقرأ المخطط مرة واحدة",
+   "heading_en": "Read the chart once",
+   "text": "خذ مثال الكتاب: سلك طوله {{fact:wire.ex_length}}، وتيار مستمر {{fact:wire.ex_current}}، ونظام {{fact:elec.system}}.\n\nعلى يسار مخطط اختيار السلك (Wire chart) عمود أطوال لكل جهد. اختر عمود نظامك وابحث عن الطول. سر أفقياً نحو اليمين حتى تقابل الخط المائل لتيارك. ومن نقطة اللقاء انزل عمودياً إلى أسفل، حيث مقاسات السلك (AWG). النزول يقع بين رقم 10 ورقم 8.\n\nلا تختر الأقرب. اختر الأغلظ، وهو إلى اليمين: رقم 8. تذكر من الدرس E129 أن الرقم الأصغر سلك أغلظ.",
+   "text_en": "Take the handbook's example: a wire {{fact:wire.ex_length}} long, a continuous current of {{fact:wire.ex_current}}, and a system of {{fact:elec.system}}.\n\nOn the left of the wire chart there is a column of lengths for each voltage. Take the column of your system and find the length. Go straight to the right until you meet the slanted line of your current. From that meeting point drop straight down to the wire sizes (AWG) at the bottom. You land between No. 10 and No. 8.\n\nDo not take the nearest. Take the thicker one, which is to the right: No. 8. Remember from lesson E129 that a smaller number is a thicker wire."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wire_chart_trace",
+   "caption": "مخطط اختيار السلك. الطول على اليسار، والتيارات خطوط مائلة، وفي الأسفل مقاطع الأسلاك من الأرفع إلى الأغلظ.",
+   "caption_en": "The wire chart. Length is on the left, the currents are slanted lines, and along the bottom are the wires in section, from thin to thick.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "ضع إصبعك على طول مسارك في عمود جهد نظامك.",
+     "text_en": "Put your finger on the length of your run, in the column of your system voltage."
+    },
+    {
+     "at": 0.15,
+     "show": 0.29,
+     "text": "سر أفقياً إلى اليمين حتى تقابل الخط المائل لتيارك. لا تتوقف عند خط تيار أصغر منه.",
+     "text_en": "Go straight to the right until you meet the slanted line of your current. Do not stop at the line of a smaller current."
+    },
+    {
+     "at": 0.31,
+     "show": 0.43,
+     "text": "انزل من نقطة اللقاء إلى أسفل. وقعت بين مقاسين: واحد أرفع وواحد أغلظ.",
+     "text_en": "Drop from the meeting point to the bottom. You landed between two sizes: one thinner and one thicker."
+    },
+    {
+     "at": 0.45,
+     "show": 0.57,
+     "text": "جرّب الأرفع: يضيع فيه جهد أكثر من المسموح، فيخفت الضوء. مرفوض.",
+     "text_en": "Try the thinner one: it loses more voltage than allowed, so the light is dim. Rejected."
+    },
+    {
+     "at": 0.6,
+     "show": 0.73,
+     "text": "جرّب الأغلظ: الهبوط تحت السقف، والضوء ساطع. هذا هو أرفع سلك يكفي.",
+     "text_en": "Try the thicker one: the drop is under the ceiling and the light is bright. This is the thinnest wire that will do."
+    },
+    {
+     "at": 0.77,
+     "show": 0.95,
+     "text": "ضاعف الطول والتيار نفسه: يرتفع خطك، ويلتقي أبعد إلى اليمين، فيلزم سلك أغلظ من الاثنين.",
+     "text_en": "Double the length with the same current: your line moves up and meets farther to the right, so a wire thicker than both is needed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثم تحقق بالحساب",
+   "heading_en": "Then check it by arithmetic",
+   "text": "المخطط يُقرأ بالعين، فتأكد منه بالجدول. بمقاومة سلك النحاس في جدول الكتاب، يضيع في رقم 10 على هذا الطول {{fact:wire.ex_drop_10}}، وهو فوق السقف. ويضيع في رقم 8 نحو {{fact:wire.ex_drop_8}}، وهو تحته. الاختيار صحيح من جهة الهبوط، ويبقى أن تمرره على جداول الحرارة.",
+   "text_en": "A chart is read by eye, so confirm it with the table. With the resistance of copper wire in the handbook's table, No. 10 loses {{fact:wire.ex_drop_10}} over this length, which is above the ceiling. No. 8 loses about {{fact:wire.ex_drop_8}}, which is below it. The choice is right as far as the drop goes, and it still has to pass the heat tables."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "المخطط للفهم، والمخطط الكهربائي للعمل",
+   "title_en": "The chart is for understanding, the wiring diagram is for the job",
+   "text": "حين تستبدل سلكاً في 172S لا تختار مقاسه. مقاسه ونوعه مكتوبان في مخطط أسلاك الطائرة، والقاطع اختير ليحميه. المخطط العام يلزم من يصمم دائرة جديدة، وذلك تعديل له بيانات معتمدة، ومعه تحليل الأحمال.",
+   "text_en": "When you replace a wire in a 172S you do not choose its size. Its size and type are written in the airplane's wiring diagram, and the breaker was chosen to protect it. The general chart is for whoever designs a new circuit, and that is an alteration with its own approved data and a load analysis."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية قرب البادئ، وضوء الذيل وأضواء طرف الجناح في آخر أطول المسارات",
+   "label_en": "Show on the airplane: the battery near the starter, and the tail light and wing-tip lights at the end of the longest runs",
+   "parts": [
+    "battery",
+    "starter_motor",
+    "tail_light",
+    "navigation_lights",
+    "landing_taxi_lights"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفاتيح الأضواء، ومنها تبدأ هذه المسارات",
+   "label_en": "Show in the cockpit: the light switches, where these runs begin",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "لو كان الطول في المثال ضعف ما هو، والتيار نفسه، فهل يكفي رقم 8؟",
+   "q_en": "If the length in the example were doubled with the same current, would No. 8 do?",
+   "a_ar": "لا. الهبوط يتضاعف مع الطول فيتجاوز السقف. على المخطط يرتفع خطك الأفقي، فيقابل خط التيار نفسه أبعد إلى اليمين، عند سلك أغلظ.",
+   "a_en": "No. The drop doubles with the length and goes over the ceiling. On the chart your horizontal line moves up and meets the same current line farther to the right, at a thicker wire."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أختار المقاس الأقرب.» إن كان الأقرب هو الأرفع فقد تجاوزت السقف. بين مقاسين خذ الأغلظ دائماً.\n\n«الأغلظ أفضل، فلأبالغ.» السلك الغليظ أثقل وأقسى، ولا يدخل في طرف صُنع لسلك أرفع. الاختيار أرفع سلك ينجح في السؤالين.\n\n«العودة عبر الهيكل لا تُحسب أبداً.» مقاومتها مهملة بشرط أن يكون الربط بالهيكل نظيفاً ومشدوداً. طرف أرضي متآكل يضيف هبوطاً لا يظهر في أي مخطط.",
+   "text_en": "\"I take the nearest size.\" If the nearest is the thinner one, you are over the ceiling. Between two sizes always take the thicker.\n\n\"Thicker is better, so I go far up.\" A thick wire is heavier and stiffer, and does not fit a terminal made for a thinner one. The choice is the thinnest wire that passes both questions.\n\n\"The return through the airframe never counts.\" Its resistance is negligible as long as the connection to the structure is clean and tight. A corroded ground adds a drop that no chart shows."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "سؤالان لكل سلك: كم يضيع فيه من جهد، وكم يسخن. على المخطط: ابدأ من الطول في عمود جهدك، وسر إلى خط التيار، وانزل إلى المقاس، وخذ الأغلظ. ثم تحقق بالحساب وبجداول الحرارة. وفي طائرة موجودة المقاس مكتوب، وعملك أن تطابقه.",
+   "text_en": "Two questions for every wire: how much voltage is lost in it, and how hot it gets. On the chart: start from the length in the column of your voltage, go to the current line, drop to the size, and take the thicker. Then check by arithmetic and with the heat tables. In an existing airplane the size is written, and your job is to match it."
+  }
+ ],
+ "key_terms": [
+  "wire_size_selection",
+  "wire_chart",
+  "voltage_drop",
+  "allowable_voltage_drop",
+  "american_wire_gauge",
+  "continuous_load",
+  "intermittent_load",
+  "ground_return",
+  "wire_bundle",
+  "electrical_resistance"
+ ],
+ "facts_used": [
+  "elec.system",
+  "wire.drop_continuous",
+  "wire.intermittent_time",
+  "wire.drop_intermittent",
+  "wire.ex_length",
+  "wire.ex_current",
+  "wire.ex_drop_10",
+  "wire.ex_drop_8"
+ ],
+ "parts": [
+  "battery",
+  "starter_motor",
+  "tail_light",
+  "navigation_lights",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "وقع نزولك على المخطط بين رقم 12 ورقم 10. أيهما تختار؟",
+   "q_en": "Your drop on the chart lands between No. 12 and No. 10. Which one do you take?",
+   "choices_ar": [
+    "رقم 12 لأنه أخف",
+    "الأقرب إلى الخط",
+    "رقم 10 لأنه الأغلظ",
+    "رقم 14 احتياطاً"
+   ],
+   "choices_en": [
+    "No. 12 because it is lighter",
+    "Whichever is nearer to the line",
+    "No. 10 because it is the thicker",
+    "No. 14 to be safe"
+   ],
+   "answer": 2,
+   "explain_ar": "الأرفع منهما يتجاوز الهبوط المسموح. تنتقل إلى الأغلظ، أي الرقم الأصغر.",
+   "explain_en": "The thinner one goes over the allowable drop. You move to the thicker, which is the smaller number."
+  },
+  {
+   "q_ar": "لماذا يسمح الكتاب بهبوط أكبر للحمل المتقطع؟",
+   "q_en": "Why does the handbook allow a larger drop for an intermittent load?",
+   "choices_ar": [
+    "لأنه يعمل مدة قصيرة، فيُحتمل فيه ما لا يُحتمل طول الرحلة",
+    "لأن تياره صغير دائماً",
+    "لأن سلكه لا مقاومة له",
+    "لأن القاطع لا يحميه"
+   ],
+   "choices_en": [
+    "Because it works for a short time, so more can be accepted than for a whole flight",
+    "Because its current is always small",
+    "Because its wire has no resistance",
+    "Because the breaker does not protect it"
+   ],
+   "answer": 0,
+   "explain_ar": "المدة قصيرة، فالضياع والحرارة لا يستمران. لذلك للحمل المتقطع مخطط ثانٍ.",
+   "explain_en": "The time is short, so the loss and the heat do not go on. That is why the intermittent load has a second chart."
+  },
+  {
+   "q_ar": "المقاس نجح في مخطط هبوط الجهد. ماذا بقي؟",
+   "q_en": "The size passes the voltage-drop chart. What is left?",
+   "choices_ar": [
+    "لا شيء، فالمخطط يكفي",
+    "أن تختار سلكاً أرفع لتوفير الوزن",
+    "أن تضاعف قيمة القاطع",
+    "أن تتحقق من الحرارة، خصوصاً داخل حزمة"
+   ],
+   "choices_en": [
+    "Nothing, the chart is enough",
+    "To take a thinner wire to save weight",
+    "To double the rating of the breaker",
+    "To check the heat, especially inside a bundle"
+   ],
+   "answer": 3,
+   "explain_ar": "المخطط يجيب عن سؤال الهبوط. سلك محشور بين أسلاك ساخنة قد يسخن فوق حد عازله مع أن هبوطه مقبول.",
+   "explain_en": "The chart answers the question of drop. A wire packed among hot wires may go over the limit of its insulation although its drop is acceptable."
+  },
+  {
+   "q_ar": "سلك يغذي ضوء الذيل وآخر بالتيار نفسه يغذي جهازاً قرب القاطع. أيهما يحتاج سلكاً أغلظ من أجل الهبوط؟",
+   "q_en": "One wire feeds the tail light and another, with the same current, feeds a unit near the breaker. Which needs a thicker wire because of the drop?",
+   "choices_ar": [
+    "سلك الجهاز القريب",
+    "سلك ضوء الذيل، لأن مساره أطول",
+    "كلاهما بالقدر نفسه",
+    "لا يؤثر الطول في الهبوط"
+   ],
+   "choices_en": [
+    "The wire of the near unit",
+    "The wire of the tail light, because its run is longer",
+    "Both by the same amount",
+    "Length has no effect on the drop"
+   ],
+   "answer": 1,
+   "explain_ar": "الهبوط يزيد مع الطول. فالمسار الأطول يحتاج مقاومة أقل لكل قدم، أي سلكاً أغلظ.",
+   "explain_en": "The drop grows with length. The longer run needs less resistance per foot, which means a thicker wire."
+  },
+  {
+   "q_ar": "تستبدل سلكاً تالفاً في 172S. من أين تأخذ المقاس؟",
+   "q_en": "You are replacing a damaged wire in a 172S. Where do you get the size?",
+   "choices_ar": [
+    "من المخطط العام في كتاب التدريب",
+    "من سُمك السلك القديم بالعين",
+    "من مخطط أسلاك الطائرة",
+    "من أقرب سلك في الورشة"
+   ],
+   "choices_en": [
+    "From the general chart in the training handbook",
+    "From the thickness of the old wire by eye",
+    "From the wiring diagram of the airplane",
+    "From the nearest wire in the shop"
+   ],
+   "answer": 2,
+   "explain_ar": "المقاس والنوع جزء من تصميم الدائرة، والقاطع محسوب عليهما. تطابقهما ولا تختارهما من جديد.",
+   "explain_en": "The size and the type are part of the design of the circuit, and the breaker was chosen for them. You match them; you do not choose them again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-68 (selection factors), p. 9-70 to 9-74 (bundle and altitude derating, allowable voltage drop, Figure 9-121), p. 9-71 (Figure 9-116, the chart), p. 9-75 (formula, chart instructions, Example A)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-50 to 4-52 (line loss, heat, Figures 4-83, 4-85 and 4-86, the same example)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 to 7-31 (electrical system and schematic of the 172S)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام المثال وسقف الهبوط: {{fact:wire.ex_length}} و{{fact:wire.ex_current}} و{{fact:wire.drop_continuous}} و{{fact:wire.drop_intermittent}} و{{fact:wire.intermittent_time}}.",
+   "reason": "Read on FAA-H-8083-31B p. 9-74 and 9-75 and FAA-H-8083-32B p. 4-51 and 4-52, which agree. The keys are new and wait for the fact review."
+  },
+  {
+   "claim_ar": "هبوط الجهد في رقم 10 يساوي {{fact:wire.ex_drop_10}}، وفي رقم 8 يساوي {{fact:wire.ex_drop_8}}.",
+   "reason": "Calculated from the resistances of FAA-H-8083-32B Figure 4-83, p. 4-51 (tin-plated copper, at the reference temperature of the table). Figure 9-115 of FAA-H-8083-31B gives slightly lower resistances for bare copper; both lead to No. 8."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,6 @@
+[
+ {"id": "top_overhaul", "en": "Top overhaul (cylinders only)", "ar": "العَمرة الجزئية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "major_overhaul", "en": "Major overhaul (complete engine)", "ar": "العَمرة الكاملة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rebuilt_engine", "en": "Rebuilt engine (zero time)", "ar": "المحرك المُعاد بناؤه", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "time_since_overhaul", "en": "Time since overhaul", "ar": "الساعات منذ العَمرة", "ata": "05", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

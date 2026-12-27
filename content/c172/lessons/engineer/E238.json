@@ -1,0 +1,346 @@
+{
+ "id": "E238",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 205,
+ "title_ar": "توزيع البراشيم: المسافات والبعد عن الحافة",
+ "title_en": "Rivet layout: spacing and edge distance",
+ "ata": [
+  "51",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقيس المسافات بأقطار الساق ومن مركز البرشامة",
+  "أن يذكر الحد الأدنى والمستحسن للمسافة من الحافة ويشرح السببين",
+  "أن يشرح ضرر الخطوة الضيقة والخطوة الواسعة",
+  "أن يرسم صفين متبادلين على صفيحة",
+  "أن يقدّم نمط الصانع على القواعد العامة"
+ ],
+ "objectives_en": [
+  "Measure distances in shank diameters and from the center of the rivet",
+  "Give the minimum and the recommended edge distance and explain both reasons",
+  "Explain the harm of a pitch that is too small and one that is too large",
+  "Lay out two staggered rows on a sheet",
+  "Put the manufacturer's pattern before the general rules"
+ ],
+ "summary_ar": "شق من الثقب إلى الحافة، والبرشامة سليمة: المعدن حولها كان قليلاً. تتعلم أن تعدّ المسافات بأقطار الساق، ولماذا يتمزق القريب ويرتفع البعيد، وكيف ترسم صفين يحملان كما أراد المصمم.",
+ "summary_en": "A crack runs from the hole to the edge while the rivet is sound: there was too little metal around it. You learn to count distances in shank diameters, why too close tears and too far lifts, and how to draw two rows that carry as the designer meant.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مليمترات قليلة تحت الرأس",
+   "heading_en": "A few millimeters under the head",
+   "text": "قطعة إصلاح مركّبة بعناية على قشرة 172S: السبيكة صحيحة، والبرشام صحيح، والرؤوس كلها سليمة. وبعد مدة يظهر شق قصير من أحد الثقوب إلى حافة الصفيحة. لم تنكسر البرشامة. انكسر المعدن الذي حولها، لأنه كان قليلاً.\n\nعرفت من الدرس E029 اسمي المسافة من الحافة وخطوة البرشمة. هنا تعرف كم تكون كل مسافة، ولماذا، وكيف ترسمها على الصفيحة.",
+   "text_en": "A repair piece fitted with care on the skin of a 172S: the alloy is right, the rivets are right, and all the heads are sound. After a while a short crack appears from one of the holes to the edge of the sheet. The rivet did not break. The metal around it broke, because there was too little of it.\n\nFrom lesson E029 you know the names edge distance and rivet pitch. Here you learn how large each one is, why, and how to draw them on the sheet."
+  },
+  {
+   "type": "text",
+   "heading": "وحدة القياس هي القطر",
+   "heading_en": "The diameter is the unit",
+   "text": "لا تُحفظ هذه المسافات بالبوصة، بل بعدد أقطار البرشامة. والسبب بسيط: البرشامة الأغلظ تنقل حملاً أكبر، فتحتاج إلى معدن أكثر حولها. إذا تضاعف القطر تضاعفت المسافات معه.\n\nانتبه إلى أمرين. القطر هو قطر الساق، وليس قطر الرأس، فالرأس العام قطره ضعفا الساق. والقياس يبدأ من مركز البرشامة، لا من طرف رأسها.\n\nلذلك تختار القطر أولاً. القاعدة العامة أن يكون بين ضعفين ونصف وثلاثة أضعاف سماكة أسمك صفيحة في الوصلة.",
+   "text_en": "These distances are not remembered in inches but as a number of rivet diameters. The reason is simple: a thicker rivet passes a bigger load, so it needs more metal around it. When the diameter doubles, the distances double with it.\n\nWatch two things. The diameter is that of the shank, not of the head; a universal head is twice as wide as the shank. And you measure from the center of the rivet, not from the rim of its head.\n\nSo you choose the diameter first. The general rule is between two and a half and three times the thickness of the thickest sheet in the joint."
+  },
+  {
+   "type": "text",
+   "heading": "المسافة من الحافة",
+   "heading_en": "Edge distance",
+   "text": "المسافة من الحافة (Edge distance) هي البعد من مركز البرشامة إلى أقرب حافة. أقلها ضعفا القطر للرأس البارز، وضعفان ونصف للرأس الغاطس، لأن مقعده المخروطي يأخذ من المعدن. والمستحسن نحو ضعفين ونصف، ولا تزيد على أربعة أضعاف.\n\nلماذا حد أدنى؟ حين تُشد الوصلة تضغط الساق على جدار الثقب من جهة الحافة. إن كان المعدن هناك قليلاً تشقق أو انخلع. ولماذا حد أعلى؟ لأن الطرف البعيد عن البرشام لا يثبّته شيء، فيرتفع عن الصفيحة التي تحته.",
+   "text_en": "Edge distance is the distance from the center of the rivet to the nearest edge. The minimum is two diameters for a protruding head, and two and a half for a flush head, because its conical seat takes some of the metal away. About two and a half is recommended, and it does not go above four.\n\nWhy a minimum? When the joint is pulled, the shank presses on the wall of the hole on the side of the edge. If there is little metal there, it cracks or tears away. Why a maximum? Because nothing holds the margin that is far from the rivets, so it lifts off the sheet below."
+  },
+  {
+   "type": "text",
+   "heading": "خطوة البرشمة",
+   "heading_en": "Rivet pitch",
+   "text": "خطوة البرشمة (Rivet pitch) هي البعد بين مركزي برشامتين متجاورتين في الصف نفسه. أقلها ثلاثة أضعاف القطر في صف واحد أو ثلاثة صفوف، وأربعة أضعاف في صفين. والمعتاد من أربعة إلى ستة أضعاف. وللرأس الغاطس يزيد الحد الأدنى نصف قطر.\n\nإذا تقاربت الثقوب صار الصف مثل ثقوب طابع البريد: خط ضعيف جاهز للتمزق. وإذا تباعدت انبعجت القشرة الرقيقة بين برشامتين حين تُضغط. لذلك تُقرَّب البرشامات في الأماكن التي تتعرض للانحناء.",
+   "text_en": "Rivet pitch is the distance between the centers of two neighboring rivets in the same row. The minimum is three diameters in one row or three rows, and four diameters in two rows. The usual value is four to six. For a flush head the minimum grows by half a diameter.\n\nIf the holes come too close, the row becomes like the perforation of a postage stamp: a weak line ready to tear. If they are too far apart, the thin skin buckles between two rivets when it is compressed. That is why the rivets are set closer where there is bending."
+  },
+  {
+   "type": "text",
+   "heading": "صفان وثلاثة",
+   "heading_en": "Two rows and three",
+   "text": "البعد بين صفين متجاورين يسمى الخطوة العرضية (Transverse pitch). وهي في العادة ثلاثة أرباع خطوة البرشمة، ولا تقل عن ضعفين ونصف من القطر.\n\nوبرشامات الصف الثاني تقع في منتصف المسافات بين برشامات الأول. لو وُضعت مقابلها تماماً لاقتربت الثقوب بعضها من بعض. أما في المنتصف فيبتعد كل ثقب عن جاره في الصف الآخر، ويبقى بينهما معدن أكثر.",
+   "text_en": "The distance between two neighboring rows is called the transverse pitch. It is usually three quarters of the rivet pitch, and never less than two and a half diameters.\n\nThe rivets of the second row sit midway between those of the first. If they were placed exactly opposite, the holes would be closer to each other. Midway, each hole is farther from its neighbor in the other row, and more metal is left between them."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "rivet_rule",
+   "caption": "الدائرة الصغيرة قطر ساق واحد، وبها تُعد كل مسافة. الأسهم تشد الصفيحتين، والسحب مكبّر للتوضيح.",
+   "caption_en": "The small circle is one shank diameter, and every distance is counted with it. The arrows pull the two sheets; the movement is enlarged to show it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "وحدة القياس قطر الساق. الرأس البارز أوسع منه، فلا تقس به.",
+     "text_en": "The unit is the shank diameter. The protruding head is wider, so do not measure with it."
+    },
+    {
+     "at": 0.13,
+     "show": 0.27,
+     "text": "عُدّ الأقطار من مركز البرشامة إلى الحافة: ضعفان على الأقل، ونحو ضعفين ونصف هو المستحسن.",
+     "text_en": "Count the diameters from the center of the rivet to the edge: two at least, and about two and a half is recommended."
+    },
+    {
+     "at": 0.31,
+     "show": 0.46,
+     "text": "قرّب الحافة إلى قطر ونصف ثم شد الوصلة. تضغط الساق على معدن قليل، فينخلع إلى الحافة.",
+     "text_en": "Bring the edge in to one and a half diameters and pull the joint. The shank presses on little metal, and it tears out to the edge."
+    },
+    {
+     "at": 0.49,
+     "show": 0.6,
+     "text": "والآن من الجنب، والحافة بعيدة أكثر من أربعة أقطار. لا شيء يثبّت الطرف، فيرتفع عن الصفيحة التي تحته.",
+     "text_en": "Now from the side, with the edge more than four diameters away. Nothing holds the margin, so it lifts off the sheet below."
+    },
+    {
+     "at": 0.63,
+     "show": 0.73,
+     "text": "في الصف تُعد من مركز إلى مركز. الخطوة المعتادة من أربعة إلى ستة أقطار، وأقلها ثلاثة في صف واحد.",
+     "text_en": "In a row you count from center to center. The usual pitch is four to six diameters, and the minimum is three in a single row."
+    },
+    {
+     "at": 0.76,
+     "show": 0.87,
+     "text": "ازدحم الصف فصارت الخطوة قطرين. بقي معدن قليل بين الثقوب، فتمزقت الصفيحة على خطها.",
+     "text_en": "The row is crowded and the pitch is down to two diameters. Little metal is left between the holes, so the sheet tears along their line."
+    },
+    {
+     "at": 0.89,
+     "show": 0.98,
+     "text": "صفان صحيحان: الثاني في منتصف المسافات، والخطوة العرضية ثلاثة أرباع خطوة البرشمة.",
+     "text_en": "Two correct rows: the second sits midway, and the transverse pitch is three quarters of the rivet pitch."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "اترك مكاناً للإصلاح التالي",
+   "title_en": "Leave room for the next repair",
+   "text": "قد يتلف الثقب يوماً ويحتاج إلى برشامة أكبر. فإن كانت المسافة على الحد الأدنى صارت أقل منه. لذلك يزيد كتاب الهيكل قليلاً على الحد الأدنى من البداية.\n\nمثاله: برشامة بارزة الرأس قطرها {{fact:rivet.ex_dia}}. الحد الأدنى ضعفاها، أي {{fact:rivet.ex_edge_min}}. أضف {{fact:rivet.ex_edge_add}} فتصير {{fact:rivet.ex_edge_pref}}. أو احسب من البداية على القطر التالي، {{fact:rivet.ex_dia_next}}، فتصل إلى الجواب نفسه.",
+   "text_en": "One day a hole may be damaged and need a larger rivet. If the distance was at the minimum, it is then below it. So the airframe handbook adds a little to the minimum from the start.\n\nIts example: a rivet with a protruding head, diameter {{fact:rivet.ex_dia}}. The minimum is twice that, {{fact:rivet.ex_edge_min}}. Add {{fact:rivet.ex_edge_add}} and it becomes {{fact:rivet.ex_edge_pref}}. Or work from the start with the next diameter, {{fact:rivet.ex_dia_next}}, and you reach the same answer."
+  },
+  {
+   "type": "steps",
+   "title": "كيف ترسم صفين",
+   "title_en": "How to lay out two rows",
+   "items": [
+    "اقرأ نمط الصانع أولاً. في 172S تنظر إلى الوصلة حول الضرر وإلى دليل الإصلاح الهيكلي، وتكرر المسافات نفسها كلما أمكن.",
+    "ارسم على الصفيحة بقلم ليفي الرأس، لا بقلم رصاص ولا بأداة خدش: الغرافيت قد يسبب التآكل، والخدش يضعف المعدن.",
+    "علّم المسافة من الحافة عند طرفي الصف، ثم اقسم ما بينهما إلى خطوات متساوية.",
+    "ارسم خط الصف الثاني على بعد الخطوة العرضية، وضع نقاطه في منتصف المسافات.",
+    "قس مرة ثانية من المراكز إلى كل حافة، ثم اثقب كما في الدرس E123."
+   ],
+   "items_en": [
+    "Read the manufacturer's pattern first. On the 172S you look at the joint around the damage and at the structural repair manual, and repeat the same distances whenever possible.",
+    "Draw on the sheet with a fiber-tipped pen, not with a pencil and not with a scriber: graphite may cause corrosion, and a scratch weakens the metal.",
+    "Mark the edge distance at both ends of the row, then divide what is between them into equal steps.",
+    "Draw the line of the second row at the transverse pitch, and put its points midway.",
+    "Measure again from the centers to every edge, then drill as in lesson E123."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضلاع والمقويات والعارضة تحت قشرة الجناح، فوقها تمر صفوف البرشام",
+   "label_en": "Show on the aircraft: the ribs, stringers and spar under the wing skin; the rivet rows run along them",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer",
+    "front_spar"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "القواعد لا تلغي نمط الصانع",
+   "title_en": "The rules do not replace the maker's pattern",
+   "text": "هذه حدود عامة لقطعة جديدة في غياب تعليمات. نمط الوصلة الأصلية يأتي أولاً. وفي منطقة خزان الوقود داخل جناح 172S تكون الوصلة مسدودة بمانع تسرب أيضاً، فلا تُغيَّر فيها خطوة ولا صف إلا ببيانات الصانع.",
+   "text_en": "These are general limits for a new piece when there are no instructions. The pattern of the original joint comes first. In the area of the fuel tank inside the wing of the 172S the joint is also closed with sealant, so neither pitch nor row is changed there without the manufacturer's data."
+  },
+  {
+   "type": "check",
+   "q_ar": "ثقب عند الحافة تلف، ومسافته الآن ضعفا القطر تماماً. وسّعه زميلك لبرشامة أكبر درجة. ما الذي تغيّر؟",
+   "q_en": "A hole near the edge is damaged, and its edge distance is now exactly two diameters. Your colleague enlarges it for the next larger rivet. What has changed?",
+   "a_ar": "المركز لم يتحرك، لكن القطر كبر. فالمسافة نفسها صارت أقل من ضعفي القطر الجديد، أي تحت الحد الأدنى. توقف وارجع إلى الدليل.",
+   "a_en": "The center has not moved, but the diameter has grown. The same distance is now less than two of the new diameters, below the minimum. Stop and go back to the manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: القياس من طرف الرأس بدل المركز.\n\nثانياً: الحساب بقطر الرأس بدل قطر الساق.\n\nثالثاً: زيادة البرشام «للاحتياط». صف مزدحم أضعف من صف صحيح.\n\nرابعاً: استعمال حد الرأس البارز لرأس غاطس.",
+   "text_en": "First: measuring from the rim of the head instead of the center.\n\nSecond: counting with the diameter of the head instead of the shank.\n\nThird: adding rivets \"to be safe\". A crowded row is weaker than a correct one.\n\nFourth: using the limit of a protruding head for a flush head."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عُدّ بأقطار الساق ومن المركز. إلى الحافة ضعفان على الأقل، ونحو ضعفين ونصف أفضل. وبين الجيران ثلاثة على الأقل، ومن أربعة إلى ستة في المعتاد. والصف الثاني في منتصف المسافات. والقريب يتمزق، والبعيد يرتفع أو ينبعج. ونمط الصانع قبل كل قاعدة. وبعد الرسم والثقب يأتي الدق، في الدرس E239.",
+   "text_en": "Count in shank diameters and from the center. To the edge at least two, and about two and a half is better. Between neighbors at least three, and usually four to six. The second row midway. Too close tears; too far lifts or buckles. And the manufacturer's pattern comes before any rule. After layout and drilling comes driving, in lesson E239."
+  }
+ ],
+ "key_terms": [
+  "rivet",
+  "edge_distance",
+  "rivet_pitch",
+  "transverse_pitch",
+  "countersunk_head",
+  "universal_head",
+  "doubler",
+  "stringer",
+  "shear_stress"
+ ],
+ "facts_used": [
+  "rivet.ex_dia",
+  "rivet.ex_edge_min",
+  "rivet.ex_edge_add",
+  "rivet.ex_edge_pref",
+  "rivet.ex_dia_next"
+ ],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "stringer",
+  "front_spar",
+  "fuel_tank"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تعدّه حين تقول إن المسافة من الحافة «ضعفان ونصف»؟",
+   "q_en": "What are you counting when you say the edge distance is \"two and a half\"?",
+   "choices_ar": [
+    "أقطار الرأس من طرف الرأس إلى الحافة",
+    "سماكات الصفيحة من مركز البرشامة إلى الحافة",
+    "أقطار الساق من مركز البرشامة إلى الحافة",
+    "أقطار الساق من طرف الرأس إلى الحافة"
+   ],
+   "choices_en": [
+    "Head diameters from the rim of the head to the edge",
+    "Sheet thicknesses from the center of the rivet to the edge",
+    "Shank diameters from the center of the rivet to the edge",
+    "Shank diameters from the rim of the head to the edge"
+   ],
+   "answer": 2,
+   "explain_ar": "الوحدة قطر الساق، والقياس من المركز.",
+   "explain_en": "The unit is the shank diameter, and you measure from the center."
+  },
+  {
+   "q_ar": "وُضعت برشامة قريبة جداً من حافة الصفيحة ثم شُدت الوصلة. أين يبدأ الضرر غالباً؟",
+   "q_en": "A rivet was placed very close to the edge of the sheet, and then the joint was pulled. Where does the damage most likely start?",
+   "choices_ar": [
+    "في المعدن بين الثقب والحافة",
+    "في منتصف الصفيحة بعيداً عن الصف",
+    "في الرأس المصنوع نفسه",
+    "في الصفيحة الأسمك تحت المقوّي"
+   ],
+   "choices_en": [
+    "In the metal between the hole and the edge",
+    "In the middle of the sheet, far from the row",
+    "In the manufactured head itself",
+    "In the thicker sheet under the stringer"
+   ],
+   "answer": 0,
+   "explain_ar": "الساق تضغط على جدار الثقب من جهة الحافة، والمعدن القليل هناك يتشقق أو ينخلع.",
+   "explain_en": "The shank presses on the wall of the hole on the side of the edge, and the little metal there cracks or tears away."
+  },
+  {
+   "q_ar": "لماذا يحتاج الرأس الغاطس إلى مسافة من الحافة أكبر من الرأس البارز؟",
+   "q_en": "Why does a flush head need a larger edge distance than a protruding head?",
+   "choices_ar": [
+    "لأن ساقه أطول دائماً",
+    "لأن سبيكته أضعف",
+    "لأنه يعكّر الهواء أكثر",
+    "لأن مقعده المخروطي ينقص المعدن حول الثقب"
+   ],
+   "choices_en": [
+    "Because its shank is always longer",
+    "Because its alloy is weaker",
+    "Because it disturbs the air more",
+    "Because its conical seat takes metal away around the hole"
+   ],
+   "answer": 3,
+   "explain_ar": "المخروط المقطوع للرأس يأخذ من الصفيحة، فتعوّض ذلك بمسافة أكبر.",
+   "explain_en": "The cone cut for the head takes metal from the sheet, so you make up for it with more distance."
+  },
+  {
+   "q_ar": "في صفين من البرشام البارز، أين تضع برشامات الصف الثاني؟",
+   "q_en": "In two rows of protruding rivets, where do you place the rivets of the second row?",
+   "choices_ar": [
+    "مقابل برشامات الصف الأول تماماً",
+    "في منتصف المسافات بين برشامات الصف الأول",
+    "على بعد قطر واحد من الصف الأول",
+    "حيث يسهل الثقب فقط"
+   ],
+   "choices_en": [
+    "Exactly opposite the rivets of the first row",
+    "Midway between the rivets of the first row",
+    "One diameter away from the first row",
+    "Only where drilling is easy"
+   ],
+   "answer": 1,
+   "explain_ar": "الصف الثاني في منتصف المسافات، وعلى بعد لا يقل عن ضعفين ونصف من القطر.",
+   "explain_en": "The second row sits midway, at least two and a half diameters away."
+  },
+  {
+   "q_ar": "أضاف فني برشامات بين برشامات صف سليم حتى صارت الخطوة ضعفي القطر. ما النتيجة؟",
+   "q_en": "A technician added rivets between those of a sound row until the pitch became two diameters. What is the result?",
+   "choices_ar": [
+    "وصلة أقوى بمقدار الضعف",
+    "قشرة تنبعج بين البرشامات",
+    "صف أضعف، لأن المعدن بين الثقوب قلّ",
+    "لا فرق ما دامت السبيكة نفسها"
+   ],
+   "choices_en": [
+    "A joint twice as strong",
+    "A skin that buckles between the rivets",
+    "A weaker row, because less metal is left between the holes",
+    "No difference as long as the alloy is the same"
+   ],
+   "answer": 2,
+   "explain_ar": "الحد الأدنى ثلاثة أضعاف. دون ذلك يصير الصف خطاً مثقوباً يتمزق بسهولة.",
+   "explain_en": "The minimum is three diameters. Below that the row becomes a perforated line that tears easily."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-4, p. 4-32 to 4-35 and p. 4-40, Figures 4-78 to 4-81"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-19 and 4-20, Figure 4-5"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قطر البرشامة في مثال حساب المسافة من الحافة",
+   "reason": "رقم من مثال محلول في كتاب هيكل الطائرة، لا قيمة لهذه الطائرة. يحتاج إلى مراجعة ثانية للصفحة المطبوعة."
+  },
+  {
+   "claim_ar": "الحد الأدنى في مثال حساب المسافة من الحافة",
+   "reason": "رقم من مثال محلول في كتاب هيكل الطائرة، لا قيمة لهذه الطائرة. يحتاج إلى مراجعة ثانية للصفحة المطبوعة."
+  },
+  {
+   "claim_ar": "الزيادة على الحد الأدنى في مثال حساب المسافة من الحافة",
+   "reason": "رقم من مثال محلول في كتاب هيكل الطائرة، لا قيمة لهذه الطائرة. يحتاج إلى مراجعة ثانية للصفحة المطبوعة."
+  },
+  {
+   "claim_ar": "المسافة المستحسنة في مثال حساب المسافة من الحافة",
+   "reason": "رقم من مثال محلول في كتاب هيكل الطائرة، لا قيمة لهذه الطائرة. يحتاج إلى مراجعة ثانية للصفحة المطبوعة."
+  },
+  {
+   "claim_ar": "القطر التالي في مثال حساب المسافة من الحافة",
+   "reason": "رقم من مثال محلول في كتاب هيكل الطائرة، لا قيمة لهذه الطائرة. يحتاج إلى مراجعة ثانية للصفحة المطبوعة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

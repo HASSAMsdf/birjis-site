@@ -1,0 +1,23 @@
+[
+ {
+  "id": "spongy_pedal",
+  "en": "Spongy pedal",
+  "ar": "الدواسة الإسفنجية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bleed_port",
+  "en": "Bleed port (of a brake)",
+  "ar": "منفذ التنفيس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "pressure_pot",
+  "en": "Pressure pot (brake bleeder tank)",
+  "ar": "وعاء الضغط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

@@ -79,7 +79,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
       ok(lk.decal === 'c7_cabin_door|c7dark c7_cowling_baffling|c7dark c7_door_window|glass c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
-      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_dome_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_map_light c7_mfd_screen c7_navigation_lights c7_pfd_screen c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights, strobes, courtesy and dome lights): ' + lk.glow); }
+      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_lens c7_beacon_light c7_courtesy_light c7_dome_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_map_light c7_mfd_screen c7_nav_light_lens c7_navigation_lights c7_pfd_screen c7_strobe_lights c7_tail_light c7_tail_light_lens', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights, strobes, courtesy and dome lights): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
     { const q0 = await pg.evaluate('GL.quality()');
@@ -90,6 +90,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const p = GL.getAnim('c7_propeller'); GL.setAnim('c7_propeller', 0, false); await w(1500);
         const f0 = GL.info().frame; await w(1500); const f1 = GL.info().frame; GL.kick(); await w(500); const f2 = GL.info().frame; GL.setAnim('c7_propeller', p.v, p.play); return { amb: +amb.toFixed(1), f: [f0, f1, f2], p }; });
       ok(idle.p.v > 0 && idle.amb > 0 && idle.amb <= 11.5, 'R031: the idle propeller is drawn at the low ambient rate (about 10 frames a second at most): ' + idle.amb);
+      // what is bolted to the propeller (the painted blade tips, the spinner) turns with it, about the same axis, on the aircraft and in the lessons' scenes
+      const turn = await pg.evaluate(() => { const B = GL.dbg(), of = (id) => (B.byId[id] || []).filter((m) => !m.userData.child), hub = of('c7_propeller')[0], v = new THREE.Vector3(), box = new THREE.Box3();
+        const bad = Object.keys(B.byId).filter((id) => of(id).some((m) => m.userData.turn && (m.userData.turn !== 'c7_propeller' || Math.abs(m.rotation.z - hub.rotation.z) > 1e-6 || m.userData.P.some((x, i) => Math.abs(x - hub.userData.P[i]) > 1e-6))));
+        const own = Object.keys(B.byId).filter((id) => of(id).some((m) => m.userData.turn)); hub.updateMatrixWorld(true); const reach = (m) => { m.updateMatrixWorld(true); const p = m.geometry.attributes.position, c = hub.getWorldPosition(new THREE.Vector3()); let best = null; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).sub(c); const r = Math.hypot(v.x, v.y); if (!best || r > best[0]) best = [r, Math.atan2(v.y, v.x)]; } return best; };
+        const a = reach(of('c7_propeller').slice().sort((x, y) => reach(y)[0] - reach(x)[0])[0]), t = reach(of('c7_propeller_tip')[0]); let d = Math.abs(a[1] - t[1]) % Math.PI; d = Math.min(d, Math.PI - d); return { bad, own, z: hub.rotation.z, gap: d, r: [a[0], t[0]] }; });
+      ok(!turn.bad.length && turn.own.includes('c7_propeller_tip') && turn.own.includes('c7_spinner') && Math.abs(turn.z) > 0.01 && turn.gap < 0.12 && turn.r[1] >= turn.r[0] - 0.02, 'the blade tips and the spinner turn with the propeller ' + JSON.stringify(turn));
       ok(idle.f[0] === idle.f[1] && idle.f[2] > idle.f[1], 'R031: with nothing moving no frame is drawn, and a change draws again ' + JSON.stringify(idle.f));
       const man = await pg.evaluate(async () => { const r = {}, sel = document.getElementById('bQual'), w = (ms) => new Promise((ok) => setTimeout(ok, ms)), cv = document.querySelector('#gl canvas');
         for (const v of ['low', 'medium', 'high', 'auto']) { sel.value = v; sel.dispatchEvent(new Event('change')); await w(600); let st = null; try { st = localStorage.getItem('atlas-q3d'); } catch (e) {}
@@ -118,7 +124,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       await pg.evaluate('GL.reset()'); await pg.waitForTimeout(600); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
-    ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
+    ok(await pg.evaluate('GL.getEnv()+document.getElementById("bEnv").value') === 'lightlight' && !(await pg.evaluate('!!GL.ap()')), 'the parts page opens on the pale backdrop, and the hangar is not built before it is chosen');
+    await pg.evaluate('GL.setEnv("hangar")'); await pg.waitForTimeout(600);
+    ok(await hangarBlocks(pg) === 0, 'hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
     const pt = await pg.evaluate(() => { const p = GL.project('c7_fuselage'), r = document.getElementById('gl').getBoundingClientRect(); return p && p.ok ? { x: r.left + p.x, y: r.top + p.y } : null; });
     ok(!!pt, 'the fuselage is on screen');
     if (pt) { await pg.mouse.click(pt.x, pt.y); await pg.waitForTimeout(700); const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_'), 'a click on the model picks a Cessna part: ' + sel); }
@@ -198,7 +206,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const tot = +document.querySelector('#uiPB .uiHd em').textContent, sum = [...document.querySelectorAll('#uiPB .uiGh em')].reduce((s, e) => s + +e.textContent, 0); r[ac + (here ? ' here' : ' all')] = [tot, sum]; } }
         UIP.here = true; UIP.mode = 'home'; setAc(ac0); renderTab(); return r; });
       ok(Object.values(lib).every(([t, s]) => t === s && t > 0), 'browse total equals what its groups list, with «على هذه الطائرة» on and off: ' + JSON.stringify(lib)); }
-    { const c = await pg.evaluate(() => { UIP.sys = 'ctrl'; const ids = uiIndex().list.filter(r => r.id.startsWith('c7_') && uiPass(r)).map(r => r.id); UIP.sys = ''; return { ids, wrong: C7_IDS.filter(id => /(^|\/|\s)27($|\/)/.test(PARTS[id].ata) !== (PARTS[id].sys === 'ctrl')) }; });
+    { const c = await pg.evaluate(() => { UIP.sys = 'ctrl'; const ids = uiIndex().list.filter(r => r.id.startsWith('c7_') && uiPass(r)).map(r => r.id); UIP.sys = ''; return { ids, wrong: C7_IDS.filter(id => (/(^|\/|\s)27($|\/)/.test(PARTS[id].ata) || (PARTS[id].c7g === 'II' && PARTS[id].ata === 'ATA 20')) !== (PARTS[id].sys === 'ctrl')) }; });   // group II, the control linkage: its pins and nuts are standard hardware (ATA 20)
       ok(['c7_elevator', 'c7_rudder', 'c7_elevator_trim_tab', 'c7_control_lock', 'c7_aileron'].every(id => c.ids.includes(id)) && c.wrong.length === 0, 'the flight-controls filter lists every ATA 27 Cessna part (elevator, rudder, trim tab too): ' + JSON.stringify(c.wrong)); }
     // the detailed card never writes out a fact that is not verified (AMENDMENTS B1): «قيد التحقق» in its place, verified ones as they are
     { const h = await pg.evaluate(() => { const held = (k) => ({ ...C7D.facts[k], status: 'needs_review' }), F = { 'engine.power': C7D.facts['engine.power'], 'elt.freq_406': held('elt.freq_406'), 'com.emergency_vhf': held('com.emergency_vhf') };   // held here by the test, whatever their state is today
@@ -289,7 +297,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(await pg.evaluate('!S.flow&&GLOK&&!GL.dbg().root.parent.getObjectByName("c7xFlow").visible'), 'E4: a second press turns the Cessna\'s airflow off'); }
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
       ok(await pg.evaluate('GLOK'), `dock ${id} on the Cessna: 3D still on`); }
-    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {
+    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar', 'light']], ['bLivery', ['gold', 'classic']]]) {
       for (const v of vals) { await pg.evaluate(`(()=>{ const e=document.getElementById(${JSON.stringify(sel)}); e.value=${JSON.stringify(v)}; e.dispatchEvent(new Event("change",{bubbles:true})); })()`); await pg.waitForTimeout(350);
         ok(await pg.evaluate('GLOK'), `dock ${sel}=${v} on the Cessna: 3D still on`); } }
     // E1 (186p): the engine lab, a button in «المزيد» on the Cessna only. Clicked: the engine alone and enlarged, the crankshaft turned
@@ -732,6 +740,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(a.lq === a.nq && a.nq >= 3 && a.why, `${W}px: the library quiz holds the lesson's ${a.nq} questions, each explanation plain text (${a.lq})`);
       ok(a.inOrder, `${W}px: body, quiz, tutor, note, sources, notice, navigation in that order`);
       ok(a.disc === 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة' && a.src >= 1 && a.nav === 2, `${W}px: the sources, the learning-only notice and the two navigation buttons ` + JSON.stringify([a.disc, a.src, a.nav]));
+      // a unit that got lessons later is one unit in the index and in «next»/«previous», while each lesson keeps its place in the book (progress is saved by it)
+      const od = await pg.evaluate(() => ['c7e', 'c7p'].map((b) => { const L = LESSONS[b], o = lesOrd(b), u = (i) => +L[i].mod.slice(1), t = b === 'c7e' ? 'engineer' : 'pilot';
+        return [L.length, new Set(o).size, o.every((i, k) => !k || u(o[k - 1]) < u(i) || (u(o[k - 1]) === u(i) && o[k - 1] < i)), o.every((i, k) => lesNo(b, i) === k + 1 && lesStep(b, i, 1) === (k + 1 < o.length ? o[k + 1] : -1) && lesStep(b, i, -1) === (k ? o[k - 1] : -1)), L.map((l) => l.id).join() === C7D.lessons.filter((r) => r[1] === t).map((r) => r[0]).join()]; }));
+      ok(od.every((x) => x[0] === x[1] && x[2] && x[3] && x[4]), `${W}px: lessons are read unit by unit and keep their saved places ` + JSON.stringify(od));
       ok(a.sep === a.mods && a.pick === a.mods && a.pickShown, `${W}px: one separator per module in the index (${a.sep}) and the phone module picker (${a.pick} of ${a.mods}, shown ${a.pickShown})`);
       // a fact that is not verified is never written out: its place reads «قيد التحقق»; a verified one shows its value
       await pg.evaluate('lrnOpen("c7e",22,false)'); await pg.waitForTimeout(400);
@@ -792,7 +804,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.setViewportSize(vp); await pg.waitForTimeout(200);
         // E001 in Arabic as drawn before it has any English: the same bytes once its English is there (below)
-        const ar0 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML]);
+        const ar0 = await pg.evaluate(() => { const f = document.querySelector('#lArt figure[data-motion]'); if (f && f._mo) { f._mo.pause(); f._mo.seek(0); } return [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML]; }); // the motion plays by itself: stopped at its first picture in both
         // English: titles in English, the module line in English, and one «Arabic only for now» line above the Arabic text
         await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900);
         const en = await pg.evaluate(() => { const art = document.getElementById('lArt'); return { h3: (art.querySelector('.lhd h3') || {}).textContent || '', want: C7D.lessons[0][4], meta: (art.querySelector('.c7lmeta') || {}).textContent || '',
@@ -869,8 +881,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
         ok(/الوحدة/.test(await pg.evaluate('(document.querySelector("#lArt .c7lmeta")||{}).textContent||""')), 'back to Arabic: the module line in Arabic again');
-        const ar1 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML, document.querySelectorAll('#lArt .c7lar, #lArt [lang=en]').length]);
-        ok(ar1[0] === ar0[0] && ar1[1] === ar0[1] && !ar1[2], 'back to Arabic: E001 with its English fields draws byte for byte what it drew without them ' + (ar1[0] === ar0[0] ? '' : ar1[0].slice(0, 200)));
+        const ar1 = await pg.evaluate(() => { const f = document.querySelector('#lArt figure[data-motion]'); if (f && f._mo) { f._mo.pause(); f._mo.seek(0); } return [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML, document.querySelectorAll('#lArt .c7lar, #lArt [lang=en]').length]; });
+        ok(ar1[0] === ar0[0] && ar1[1] === ar0[1] && !ar1[2], 'back to Arabic: E001 with its English fields draws byte for byte what it drew without them ' + [0, 1].map((j) => { if (ar1[j] === ar0[j]) return ''; let k = 0; while (ar1[j][k] === ar0[j][k]) k++; return `[${j}] at ${k}: «${ar0[j].slice(Math.max(0, k - 60), k + 100)}» now «${ar1[j].slice(Math.max(0, k - 60), k + 100)}»`; }).join(' ') + ' marks ' + ar1[2]);
       }
       errs.forEach((e) => ok(false, `lessons ${W}px: ` + e)); await ctx.close(); }
   }

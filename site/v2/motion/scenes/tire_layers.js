@@ -1,0 +1,39 @@
+// E250: the tire cut through, built from the inside out (FAA-H-8083-31B, pp. 13-76 to 13-78): beads, carcass plies wrapped round them, reinforcing ply, tread and sidewalls. Then the same section stands on the runway with the right, too low
+// and too high a pressure, and below it the tread shows where it is worn (p. 13-79, Figure 13-135). Last, two flat spots: one inside the tread, one down to the reinforcing ply (p. 13-82). The shapes are drawn stronger than they are.
+import { seg, lerp, alpha, mix, z1, tags, fade, poly, disc, box, line, dial, tick, cross, curve, rr } from "../draw.js";
+export default {
+  id: "tire_layers", kind: "diagram", dur: 26,
+  labels: { "حافة الإطار": "Bead", "طبقات الهيكل": "Carcass plies", "الطبقة المقوّية": "Reinforcing ply", "المداس": "Tread", "الجدار الجانبي": "Sidewall", "الأنبوب الداخلي": "Inner tube", "صحيح": "Right", "ناقص": "Too low", "زائد": "Too high", "الضغط": "Pressure", "داخل المداس": "Inside the tread", "ظهرت الطبقة المقوّية": "Reinforcing ply exposed" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W > H * 1.35, z = z1(W, H), T = tags(g, W, H, C, env), rub = mix(C.bg, C.struct, 0.38), steel = mix(C.panel, C.struct, 0.62), ply = C.ctrl, end = seg(p, 0.83, 0.87);
+    if (end < 0.99) fade(g, 1 - end, () => {
+      const zoom = seg(p, 0.385, 0.45), L = seg(p, 0.52, 0.6) - seg(p, 0.66, 0.72), Q = seg(p, 0.68, 0.75), U = 1 - seg(p, 0.41, 0.48), r = (1 - U) * (1 - L - Q), l = (1 - U) * L, q = (1 - U) * Q, bl = (a, b, c, d) => a * U + b * r + c * l + d * q, k = bl(1, 1, 0.87, 1.03);
+      const s = lerp(Math.min(W / 285, H / 186), wide ? Math.min(W / 420, H / 186) : Math.min(W / 250, H / 270), zoom), X0 = lerp(W / 2, wide ? W * 0.3 : W / 2, zoom), Y0 = lerp(H / 2 - 48 * s, wide ? H / 2 - 48 * s : 46 * s, zoom), M = (x, y) => [X0 + x * s, Y0 + (128 - (128 - y) * k) * s], R = (a) => a.map((v) => M(...v));
+      // the outer skin of the section from bead to bead, and the layers at a share f of its thickness
+      const half = [[51, -5], [53, 10], [bl(64, 65, 70, 63), 32], [bl(74, 77, 87, 73), 64], [bl(68, 71, 79, 66), 96], [bl(54, 58, 65, 53), bl(110, 121, 126, 113)], [bl(30, 34, 36, 28), bl(121, 128, 125, 124)], [0, bl(125, 128, 121.5, 128)]], out = curve([...half.slice(0, 7).map(([x, y]) => [-x, y]), half[7], ...half.slice(0, 7).reverse()]), n = out.length;
+      const lay = (f, u = 1) => { const a = []; for (let i = 0; i < n * u; i++) { const A = out[Math.max(0, i - 7)], B = out[Math.min(n - 1, i + 7)], d = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, y = out[i][1], th = 8 + 13 * seg(y, 88, 122) + 8 * (1 - seg(y, 0, 26)); a.push([out[i][0] + (B[1] - A[1]) / d * th * f, y - (B[0] - A[0]) / d * th * f]); } return a; };
+      poly(g, R([[-54, -7], [-54, 10], [-61, 15], [-65, 9], [-61, -18], [-12, -18], [-12, -38], [12, -38], [12, -18], [61, -18], [65, 9], [61, 15], [54, 10], [54, -7]]), steel, C.muted, 1.5);
+      line(g, R(out), alpha(C.muted, 0.6), 1.3, { dash: [4, 5] }); const pl = seg(p, 0.11, 0.23), tr = seg(p, 0.25, 0.35), tb = seg(p, 0.33, 0.37); if (tb > 0) fade(g, tb, () => poly(g, R(lay(1.2)), alpha(C.sys, 0.16), C.sys, 1.6));
+      if (tr > 0) { const o = lay(0, tr), i = lay(0.95, tr).reverse(); poly(g, R([...o, ...i]), rub, C.ink, 1.6); }
+      if (tr > 0.95) { for (const x of [-32, -11, 11, 32]) { const j = out.findIndex((v) => v[0] >= x), i = lay(0.32); line(g, R([out[j], i[j]]), C.bg, 4 * s, { cap: "butt" }); } line(g, R(lay(0.42).slice(Math.round(n * 0.33), Math.round(n * 0.67) + 1)), C.accent, 2.6 * s); }
+      if (pl > 0) for (const f of [0.58, 0.74, 0.9]) { const a = lay(f, pl), w = 5.5 + f * 4, wrap = (sx) => { const c = []; for (let i = 0; i <= 7; i++) { const t = Math.PI * (i / 7); c.push([sx * (43 - Math.cos(t) * w * 0.85), 1 - Math.sin(t) * w]); } return c; }; const up = lay(0.2).slice(3, Math.round(n * (0.2 - f * 0.09))); line(g, R([...up.reverse(), ...wrap(-1).reverse(), ...a.slice(3, pl > 0.99 ? n - 3 : n)]), ply, 1.9 * s); if (pl > 0.99) line(g, R([...wrap(1), ...lay(0.2).slice(Math.round(n * (0.8 + f * 0.09)), n - 3)]), ply, 1.9 * s); }
+      for (const x of [-43, 43]) { const [a, b] = M(x, 1), e = 5.2 * s * seg(p, 0, 0.05); disc(g, a, b, e, mix(C.panel, C.ink, 0.75), C.ink, 1.6); for (let i = 0; i < 5; i++) disc(g, a + Math.cos(i * 1.257) * e * 0.5, b + Math.sin(i * 1.257) * e * 0.5, e * 0.2, C.bg); }
+      T.keep([...M(-78, 40), 156 * s, 90 * s]); const nm = (t, x, y, o) => T(t, ...M(x, y), { d: 10 * z, lead: true, ...o });
+      if (p < 0.12) nm("حافة الإطار", 49, 3, { at: "r", d: 20 * s, c: C.ink }); if (p > 0.2 && p < 0.26) nm("طبقات الهيكل", 70, 62, { at: "rb", c: ply }); if (p > 0.355 && p < 0.4) { nm("المداس", 58, 118, { at: "r" }); nm("الجدار الجانبي", 77, 62, { at: "r", d: 7 * z, mw: wide ? 200 : 64 * z }); T("الأنبوب الداخلي", ...M(0, 40), { at: "c", c: C.sys, bg: null, mw: 80 * s }); nm("الطبقة المقوّية", -53, 104, { at: "l", c: C.accent }); }
+      // the runway, the gauge, and the tread seen from below: the worn part has lost its grooves
+      if (zoom > 0.3) fade(g, seg(zoom, 0.3, 1), () => {
+        line(g, [[X0 - 105 * s, Y0 + 129 * s], [X0 + 105 * s, Y0 + 129 * s]], C.muted, 3); const fx = wide ? W * 0.76 : X0, fy = wide ? H * 0.58 : Y0 + 141 * s, h = (wide ? 78 : 66) * s, w = 62 * s, bad = Math.max(L, Q), c = bad > 0.4 ? C.power : C.hyd;
+        g.save(); rr(g, fx - w, fy, 2 * w, h, 6); g.clip(); g.fillStyle = rub; g.fillRect(fx - w, fy, 2 * w, h); for (const x of [-32, -11, 11, 32]) line(g, [[fx + x * s, fy], [fx + x * s, fy + h]], C.bg, 5 * s); const patch = (x, hw, a, worn) => { if (a < 0.03) return; if (worn) { g.fillStyle = alpha(mix(rub, C.power, 0.42), a); g.fillRect(fx + (x - hw - 3) * s, fy, 2 * (hw + 3) * s, h); } g.beginPath(); g.ellipse(fx + x * s, fy + h / 2, hw * s, h * 0.34, 0, 0, 7); g.fillStyle = alpha(c, 0.25 * a); g.fill(); g.strokeStyle = alpha(c, a); g.lineWidth = 3; g.stroke(); }; patch(0, 48, 1 - bad); patch(-46, 13, L, 1); patch(46, 13, L, 1); patch(0, 18, Q, 1); g.restore(); box(g, fx - w, fy, 2 * w, h, 6, null, C.muted, 1.6);
+        const dr = wide ? H * 0.17 : 25 * s, dx = wide ? W * 0.76 : X0 - 94 * s, dy = wide ? H * 0.24 : Y0 + 172 * s; dial(g, dx, dy, dr, 0.5 - 0.3 * L + 0.3 * Q, C, { arcs: [[0.45, 0.55, C.hyd]], c }); T.keep([dx - dr, dy - dr, 2 * dr, 2 * dr]); T(L > 0.5 ? "ناقص" : Q > 0.5 ? "زائد" : "صحيح", wide ? dx + dr : X0 + 66 * s, wide ? dy : Y0 + 172 * s, { at: "r", d: 10 * z, c, w: 700, s: T.fs * 1.15 });
+      });
+    });
+    // two flat spots under a wheel that slides and does not turn
+    if (end > 0.01) fade(g, end, () => [0, 1].forEach((i) => {
+      const R = Math.min(W * 0.212, H * 0.3), x = W * (wide ? (i ? 0.7 : 0.3) : i ? 0.74 : 0.25), dep = R * (i ? 0.24 : 0.08) * seg(p, 0.87, 0.955), gy = H * (wide ? 0.66 : 0.6), y = gy - R + dep, chord = (a) => (a > R - dep ? Math.sqrt(a * a - (R - dep) ** 2) : 0);
+      for (let j = 0; j < 5; j++) line(g, [[x + R * (0.5 + 0.1 * j), gy - 4 - j * 5 * z], [x + R * (0.8 + 0.09 * j), gy - 4 - j * 5 * z]], alpha(C.muted, 0.7), 1.6); g.save(); g.beginPath(); g.rect(x - R - 4, y - R - 4, 2 * R + 8, gy - y + R + 4); g.clip(); disc(g, x, y, R, rub, C.ink, 1.8); disc(g, x, y, R * 0.85, mix(C.panel, ply, 0.45), C.accent, 3.4 * z); disc(g, x, y, R * 0.8, mix(C.panel, C.struct, 0.28)); disc(g, x, y, R * 0.46, steel, C.muted, 1.5); g.restore();
+      line(g, [[x - R * 1.15, gy + 1.5], [x + R * 1.15, gy + 1.5]], C.muted, 3); const a = chord(R), b = chord(R * 0.85); if (a > 0) line(g, [[x - a, gy], [x + a, gy]], C.ink, 3.6 * z, { cap: "butt" }); if (b > 0) line(g, [[x - b, gy], [x + b, gy]], C.power, 6 * z, { cap: "butt" });
+      if (!i || b) T(i ? "ظهرت الطبقة المقوّية" : "داخل المداس", x, gy + 6 * z, { at: "b", d: 9 * z, c: i ? C.power : C.ink, w: 700, mw: W * 0.4 }); if (p > 0.95) (i ? cross : tick)(g, x, gy + 62 * z, 12 * z, C);
+    }));
+  },
+};

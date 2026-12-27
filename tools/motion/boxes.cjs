@@ -6,7 +6,8 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), esbuild = require('esbuild');
 const ROOT = path.resolve(__dirname, '../..'), a = process.argv.slice(2), app = path.resolve(a.includes('--app') ? a[a.indexOf('--app') + 1] : path.join(ROOT, 'dist/claude')), DOC = path.join(ROOT, 'docs/MOTIONS-HOWTO.md'), D = path.join(ROOT, 'site/v2/motion/scenes');
 // scenes that place their marks without a copy of the box: they work it out from the part's own size or use only an angle
-const FREE = { 'axes_crossing.js': 'its box is written as numbers of its formula', 'fuel_sampling.js': 'the tangent is of a tilted tank', 'propeller_crack.js': 'its marks are placed by the blade' };
+const FREE = { 'axes_crossing.js': 'its box is written as numbers of its formula', 'fuel_sampling.js': 'the tangent is of a tilted tank', 'propeller_crack.js': 'its marks are placed by the blade',
+  'angle_or_rpm.js': 'the tangent is of the blade\'s angle', 'gear_pump_relief.js': 'the tangent is of the tooth\'s curve', 'idle_hill.js': 'the tangent is of the lever\'s angle' };
 const L = fs.readdirSync(D).filter((f) => f.endsWith('.js') && f !== 'index.js' && /three: "aircraft"/.test(fs.readFileSync(path.join(D, f), 'utf8'))), r2 = (x) => String(Math.abs(x) < 0.005 ? 0 : +x.toFixed(2));
 const js = esbuild.buildSync({ stdin: { contents: L.map((f, i) => `import s${i} from ${JSON.stringify(path.join(D, f))};`).join('\n') + `\nexport const S={${L.map((f, i) => `${JSON.stringify(f)}:s${i}`).join(',')}};`, resolveDir: ROOT, loader: 'js' }, bundle: true, write: false, format: 'iife', globalName: 'MBOX', target: 'es2018' }).outputFiles[0].text;
 (async () => {

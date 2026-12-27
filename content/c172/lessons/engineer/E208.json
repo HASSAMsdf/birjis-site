@@ -1,0 +1,358 @@
+{
+ "id": "E208",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 235,
+ "title_ar": "طريق الزيت في محرك الحوض الرطب",
+ "title_en": "The oil's path through a wet-sump engine",
+ "ata": [
+  "79",
+  "79-20",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يتتبع قطرة زيت من الحوض إلى المحامل ثم عودتها إليه.",
+  "أن يحدد في كل مرحلة ما الذي يحرك الزيت: ضغط الهواء، أو المضخة، أو وزنه.",
+  "أن يشرح كيف يصل الزيت إلى محمل ذراع التوصيل وإلى جدران الأسطوانات.",
+  "أن يربط تغير الضغط أو الحرارة بالمكان الذي انقطعت فيه الرحلة."
+ ],
+ "objectives_en": [
+  "Follow a drop of oil from the sump to the bearings and back.",
+  "Say at every stage what moves the oil: air pressure, the pump, or its own weight.",
+  "Explain how the oil reaches the rod bearing and the cylinder walls.",
+  "Connect a change of pressure or temperature with the place where the trip was broken."
+ ],
+ "summary_ar": "قطرة زيت واحدة في دورة كاملة داخل محرك 172S: تُسحب من الحوض، وتُدفع عبر المبرّد والمرشح إلى المحامل، ثم تتناثر وتعود بوزنها. وفي كل محطة: ما الذي يحركها، وماذا يحدث لو انقطع الطريق هنا.",
+ "summary_en": "One drop of oil on a full trip inside the engine of the 172S: drawn from the sump, pushed through the cooler and the filter to the bearings, then sprayed and brought back by its weight. At every station: what moves it, and what happens if the way is broken there.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطرة تحت، ومحمل فوق",
+   "heading_en": "A drop below, a bearing above",
+   "text": "المحرك واقف، وزيته كله تقريباً في حوض أسفله. بعد ثوانٍ من التشغيل تحتاجه محامل في الوسط ورافعات أعلى منها وجدران أسطوانات على الجانبين. لا شيء من هذه القطع يغطس في الزيت، فكل قطرة يجب أن تُحمل إليها ثم تعود.\n\nعدّد الدرس E086 محطات النظام، وشرح الدرس E149 ماذا يفعل الزيت حين يصل. هنا نتبع قطرة واحدة في دورة كاملة داخل محرك 172S، ونسأل في كل مكان سؤالاً واحداً: ما الذي يحركها الآن؟",
+   "text_en": "The engine is at rest, and nearly all its oil is in a sump underneath. Seconds after the start it is needed by bearings in the middle, lifters above them and cylinder walls on both sides. None of these parts sits in oil, so every drop has to be carried to them and has to come back.\n\nLesson E086 listed the stations of the system, and lesson E149 explained what the oil does when it arrives. Here we follow one drop on a full trip inside the engine of the 172S, and at every place we ask one question: what is moving it now?"
+  },
+  {
+   "type": "text",
+   "heading": "أولاً: تُسحب",
+   "heading_en": "First: it is drawn",
+   "text": "هذا نظام الحوض الرطب (Wet sump): الزيت مخزون داخل المحرك نفسه، لا في خزان منفصل. القطرة في قاع الحوض، والمضخة (Oil pump) في علبة الملحقات أعلى منها. حين تدور المضخة تُخلي مكاناً عند مدخلها، فيقل الضغط هناك، ويدفع ضغط الهواء في علبة المرفق (Crankcase) الزيت إليها. راجع الدرس E108.\n\nوقبل المضخة تعبر القطرة مصفاة شفط الزيت (Oil suction screen)، وهي أسطوانة من شبك معدني تحجز القطع الكبيرة، لأن قطعة صلبة بين أسنان المضخة قد تكسرها. هذا الجزء هو الأضعف في الرحلة: لا يدفع القطرة فيه إلا ضغط الهواء. فإذا نزل مستوى الزيت كثيراً سحبت المضخة هواءً بدل الزيت.",
+   "text_en": "This is a wet sump system: the oil is stored inside the engine itself, not in a separate tank. The drop is on the floor of the sump, and the oil pump is in the accessory housing, above it. When the pump turns it empties a space at its inlet; the pressure there falls, and the air pressure in the crankcase pushes the oil to it. See lesson E108.\n\nBefore the pump the drop passes the oil suction screen, a cylinder of metal mesh that holds back large pieces, because a hard piece between the pump's teeth can break them. This is the weakest part of the trip: only air pressure pushes the drop here. If the oil level falls too far, the pump draws air instead of oil."
+  },
+  {
+   "type": "text",
+   "heading": "ثانياً: تُدفع إلى التبريد والتنظيف",
+   "heading_en": "Second: it is pushed to be cooled and cleaned",
+   "text": "بعد أسنان المضخة صار الزيت تحت ضغط. يصف دليل 172S الطريق هكذا: إن كان الزيت بارداً ذهب مباشرة إلى المرشح، وإن كان ساخناً أرسله صمام التجاوز (Bypass valve) في خرطوم مرن إلى مبرّد الزيت (Oil cooler)، على الحاجز الخلفي الأيمن، ثم أعاده خرطوم آخر.\n\nبعدها يعبر الزيت كله مرشح الزيت كامل التدفق (Full-flow oil filter)، ثم يمر على صمام تنفيس الضغط (Oil pressure relief valve). تضخ المضخة أكثر مما يحتاج المحرك، فيفتح هذا الصمام للزائد طريقاً إلى الحوض، ويكمل الباقي.\n\nقد ترى الصمام قبل المرشح في رسم محرك آخر أو كتاب آخر. الترتيب يختلف بين المحركات، فخذه من وثيقة المحرك الذي أمامك. ولكل محطة من هذه درسها: المضخة وصمام التنفيس في E209، والمرشح في E210، والمبرّد في E211.",
+   "text_en": "After the pump's teeth the oil is under pressure. The manual of the 172S describes the way like this: if the oil is cold it goes straight to the filter; if it is hot, the bypass valve sends it through a flexible hose to the oil cooler, on the right rear baffle, and another hose brings it back.\n\nThen all the oil goes through the full-flow oil filter and passes the oil pressure relief valve. The pump delivers more than the engine needs, so this valve opens a way to the sump for the surplus, and the rest goes on.\n\nYou may see the valve before the filter in the drawing of another engine or in another book. The order differs between engines, so take it from the document of the engine in front of you. Each of these stations has its own lesson: the pump and the relief valve in E209, the filter in E210, the cooler in E211."
+  },
+  {
+   "type": "text",
+   "heading": "ثالثاً: إلى قلب المحرك",
+   "heading_en": "Third: to the heart of the engine",
+   "text": "الآن تدخل القطرة ممرات محفورة في جدار علبة المرفق. منها تصل إلى المحمل الرئيسي (Main bearing) الذي يدور فيه عمود المرفق (Crankshaft). وهناك مفاجأة: ثقب في العمود نفسه يأخذ بعض الزيت من المحمل الرئيسي، وينقله داخل المعدن إلى محمل ذراع التوصيل على المرفق (Crankpin). لا طريق آخر إليه، فهو يدور حول العمود ولا يصله أنبوب.\n\nوهذا يعني أن محمل ذراع التوصيل يشرب ما تركه له المحمل الرئيسي. ومن الممرات أيضاً يصل الزيت إلى محامل عمود الكامات (Camshaft) وإلى الرافعات الهيدروليكية (Hydraulic lifter).",
+   "text_en": "Now the drop enters passages drilled in the wall of the crankcase. They lead to the main bearing, in which the crankshaft turns. And here is a surprise: a hole in the shaft itself takes some of the oil from the main bearing and carries it inside the metal to the rod bearing on the crankpin. There is no other way to it, because it travels round the shaft and no tube can reach it.\n\nThis means that the rod bearing drinks what the main bearing leaves for it. The passages also feed the camshaft's bearings and the hydraulic lifters."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كل محطات القطرة، من مصفاة الشفط إلى محامل عمود المرفق",
+   "label_en": "Show on the airplane: all the drop's stations, from the suction screen to the crankshaft's bearings",
+   "parts": [
+    "oil_suction_screen",
+    "oil_pump_gears",
+    "oil_cooler_bypass_valve",
+    "oil_cooler",
+    "oil_filter_element",
+    "oil_pressure_relief_valve",
+    "main_bearing",
+    "rod_bearing",
+    "hydraulic_lifter"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "رابعاً: تتناثر ثم تنزل",
+   "heading_en": "Fourth: it sprays, then falls",
+   "text": "تخرج القطرة من طرفي محمل الذراع وهو يدور بسرعة، فيقذفها رذاذاً. بهذا الرذاذ تُزيّت جدران الأسطوانات والمكابس، وليس لها خط ضغط خاص. لذلك تنتظر أكثر من غيرها: في صباح بارد يتسرب الزيت الثخين من المحمل ببطء، فيتأخر الرذاذ والمكابس تتحرك.\n\nوهنا انتهى الضغط. تنزل القطرة بوزنها على الجدران الداخلية إلى الحوض، وتبدأ من جديد. ولأن العودة بالوزن وحده، لا يصلح هذا النظام للطيران المقلوب: الزيت يترك الحوض ويغمر المحرك من الداخل، والمضخة لا تجد ما تسحبه.",
+   "text_en": "The drop leaves by the two ends of the rod bearing, which is moving fast, so it is thrown off as spray. This spray lubricates the cylinder walls and the pistons; they have no pressure line of their own. So they wait longer than the rest: on a cold morning thick oil seeps slowly out of the bearing, and the spray is late while the pistons are already moving.\n\nHere the pressure has ended. The drop runs down the inner walls to the sump by its own weight and starts again. And because it comes back by weight alone, this system is not made for inverted flight: the oil leaves the sump and floods the inside of the engine, and the pump finds nothing to draw."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "oil_round_trip",
+   "caption": "قطرة واحدة على قطع المحرك الحقيقية: من الخلف أولاً، ثم من الجانب الأيمن. مكان الممرات في الرسم تقريبي.",
+   "caption_en": "One drop on the engine's real parts: from behind first, then from the right side. The places of the passages are approximate.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "تُسحب القطرة من قاع الحوض عبر مصفاة الشفط، فتبقى القطع الكبيرة خارجها.",
+     "text_en": "The drop is drawn from the floor of the sump through the suction screen, and the large pieces stay outside."
+    },
+    {
+     "at": 0.14,
+     "show": 0.21,
+     "text": "يحملها ترس المضخة حول محيطه الخارجي ويدفعها من الجهة الأخرى. من هنا هي تحت ضغط.",
+     "text_en": "A gear of the pump carries it round its outside and pushes it out on the other side. From here on it is under pressure."
+    },
+    {
+     "at": 0.24,
+     "show": 0.36,
+     "text": "الزيت ساخن، فيرسله صمام التجاوز في الخرطوم إلى المبرّد، ويعود أبرد في الخرطوم الآخر.",
+     "text_en": "The oil is hot, so the bypass valve sends it through the hose to the cooler, and it comes back cooler through the other hose."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "يعبر ورق المرشح إلى وسطه، ثم يمر على صمام تنفيس الضغط: الزائد ينزل إلى الحوض، وقطرتنا تكمل.",
+     "text_en": "It crosses the filter's paper to its middle, then passes the relief valve: the surplus goes down to the sump, and our drop goes on."
+    },
+    {
+     "at": 0.575,
+     "show": 0.69,
+     "text": "من ممرات العلبة إلى المحمل الرئيسي، ثم داخل عمود المرفق نفسه إلى محمل ذراع التوصيل. وفرع يغذي الرافعات.",
+     "text_en": "From the passages in the case to the main bearing, then inside the crankshaft itself to the rod bearing. A branch feeds the lifters."
+    },
+    {
+     "at": 0.715,
+     "show": 0.81,
+     "text": "تخرج من طرف المحمل رذاذاً يصيب جدار الأسطوانة. هنا ينتهي الضغط.",
+     "text_en": "It leaves the end of the bearing as spray that hits the cylinder wall. Here the pressure ends."
+    },
+    {
+     "at": 0.84,
+     "show": 0.96,
+     "text": "تنزل بوزنها إلى الحوض، وتعود إلى المصفاة، وتبدأ الدورة من جديد.",
+     "text_en": "It falls to the sump by its own weight, goes back to the screen, and the trip begins again."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أين انقطعت الرحلة؟",
+   "title_en": "Where was the trip broken?",
+   "items": [
+    "مستوى منخفض: تسحب المضخة هواءً، فيهتز الضغط ثم يهبط. ابدأ دائماً بمقياس مستوى الزيت (Oil dipstick).",
+    "مصفاة شفط مسدودة: المضخة سليمة لكنها تجوع، فينخفض الضغط والمستوى صحيح.",
+    "مبرّد مسدود، أو صمام تجاوز بقي على الطريق القصير: ترتفع الحرارة أولاً، ثم يخف الزيت فينزل الضغط بعدها.",
+    "صمام تنفيس لا ينغلق لأن شائبة تحته: يعود زيت كثير إلى الحوض، فينخفض الضغط أو يتذبذب.",
+    "محمل متآكل: اتسع الفراغ فخرج الزيت منه بسهولة، فينخفض الضغط، وتجد المعدن في المصفاة والمرشح."
+   ],
+   "items_en": [
+    "Low level: the pump draws air, so the pressure flickers and then falls. Always begin with the oil dipstick.",
+    "Blocked suction screen: the pump is sound but starved, so the pressure is low while the level is right.",
+    "Blocked cooler, or a bypass valve that stays on the short way: the temperature rises first, then the oil thins and the pressure falls after it.",
+    "Relief valve that does not close because of dirt under it: much oil goes back to the sump, so the pressure is low or unsteady.",
+    "Worn bearing: the gap has grown and the oil leaves it easily, so the pressure falls, and you find metal in the screen and the filter."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: ضغط الزيت وحرارته، كل ما يصلك من هذه الرحلة",
+   "label_en": "Show in the cockpit: oil pressure and oil temperature, all that reaches you of this trip",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "oil_temp_press"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الضغط يقول «وصل إلى هنا» فقط",
+   "title_en": "Pressure only says \"it got this far\"",
+   "text": "المؤشر يقرأ ضغط الزيت في موضع واحد من الطريق. لا يقول كم بقي في الحوض، ولا يقول إن كل محمل أخذ حصته. لذلك لا يغني عن قياس المستوى قبل الطيران، ولا يُشغَّل هذا المحرك بأقل من {{fact:oil.min_operate}}. وإن هبط الضغط في الجو فاتبع قائمة الطوارئ، ولا تنتظر أن ترتفع الحرارة لتصدّقه.",
+   "text_en": "The gauge reads the oil pressure at one place on the way. It does not say how much is left in the sump, and it does not say that every bearing got its share. So it does not replace checking the level before flight, and this engine is not run with less than {{fact:oil.min_operate}}. If the pressure falls in flight, follow the emergency checklist, and do not wait for the temperature to rise before you believe it."
+  },
+  {
+   "type": "check",
+   "q_ar": "محمل رئيسي بلي واتسع فراغه. لماذا يتضرر محمل ذراع التوصيل المجاور، ولو كان هو نفسه سليماً؟",
+   "q_en": "A main bearing has worn and its gap has grown. Why does the rod bearing beside it suffer, even if it is sound itself?",
+   "a_ar": "لأن زيته يأتي من المحمل الرئيسي عبر ثقب في عمود المرفق. إذا هرب الزيت من فراغ المحمل الرئيسي قلّ الضغط الذي يدفعه في الثقب، فيصل إلى محمل الذراع أقل مما يحتاج.",
+   "a_en": "Because its oil comes from the main bearing through a hole in the crankshaft. If the oil escapes through the main bearing's gap, there is less pressure to push it into the hole, and the rod bearing gets less than it needs."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تتخيل القطع تسبح في الزيت. الحوض الرطب مخزن في الأسفل، والقطع تأخذ حصتها من ممرات ومن رذاذ.\n\nالثاني: أن تظن أن الزيت كله يمر في المبرّد دائماً. البارد يتجاوزه.\n\nالثالث: أن تنسب عودة الزيت إلى مضخة. مضخات الإعادة لنظام الحوض الجاف (Dry sump)، أما هنا فيعود بوزنه.\n\nالرابع: أن تحفظ ترتيب المحطات من محرك وتطبقه على محرك آخر.",
+   "text_en": "First: imagining the parts swimming in oil. The wet sump is a store at the bottom, and the parts get their share from passages and from spray.\n\nSecond: thinking that all the oil always goes through the cooler. Cold oil goes past it.\n\nThird: giving the credit for the oil's return to a pump. Scavenge pumps belong to a dry sump system; here the oil comes back by its weight.\n\nFourth: learning the order of the stations from one engine and using it on another."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاث قوى تحمل القطرة: ضغط الهواء يوصلها إلى المضخة، والمضخة تدفعها عبر المبرّد والمرشح إلى المحامل، ووزنها يعيدها. الذراع يشرب من المحمل الرئيسي عبر ثقب في العمود، والجدران تشرب من رذاذ الذراع. فإذا اختل الضغط أو الحرارة فاسأل: في أي مرحلة من الثلاث انقطع الطريق؟",
+   "text_en": "Three forces carry the drop: air pressure brings it to the pump, the pump pushes it through the cooler and the filter to the bearings, and its weight brings it back. The rod bearing drinks from the main bearing through a hole in the shaft, and the walls drink from the rod's spray. When the pressure or the temperature goes wrong, ask: in which of the three stages was the way broken?"
+  }
+ ],
+ "key_terms": [
+  "wet_sump",
+  "oil_suction_screen",
+  "oil_cooler",
+  "thermostatic_bypass_valve",
+  "full_flow_oil_filter",
+  "oil_pressure_relief_valve",
+  "main_bearing",
+  "crankpin",
+  "crankshaft",
+  "hydraulic_lifter",
+  "dry_sump",
+  "dipstick"
+ ],
+ "facts_used": [
+  "oil.min_operate"
+ ],
+ "parts": [
+  "oil_sump_screen",
+  "oil_suction_screen",
+  "oil_pump",
+  "oil_pump_gears",
+  "oil_cooler_bypass_valve",
+  "oil_cooler_hose",
+  "oil_cooler",
+  "oil_filter_element",
+  "oil_pressure_relief_valve",
+  "main_bearing",
+  "rod_bearing",
+  "hydraulic_lifter",
+  "crankshaft"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "oil_temp_press"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يحرك القطرة من الحوض إلى مدخل المضخة؟",
+   "q_en": "What moves the drop from the sump to the pump's inlet?",
+   "choices_ar": [
+    "ضغط المضخة من خلفها",
+    "ضغط الهواء في علبة المرفق، لأن الضغط عند المدخل أقل",
+    "وزنها",
+    "حركة المكابس"
+   ],
+   "choices_en": [
+    "The pump's pressure from behind it",
+    "The air pressure in the crankcase, because the pressure at the inlet is lower",
+    "Its weight",
+    "The movement of the pistons"
+   ],
+   "answer": 1,
+   "explain_ar": "المضخة تُخلي مكاناً عند مدخلها فقط. الدفع إلى هناك من ضغط الهواء، ولذلك هذا أضعف جزء في الطريق.",
+   "explain_en": "The pump only empties a space at its inlet. The push toward it comes from air pressure, and that is why this is the weakest part of the way."
+  },
+  {
+   "q_ar": "كيف يصل الزيت إلى محمل ذراع التوصيل؟",
+   "q_en": "How does the oil get to the rod bearing?",
+   "choices_ar": [
+    "بخرطوم مرن يتبع حركة الذراع",
+    "يغطس المحمل في زيت الحوض كل دورة",
+    "من المكبس نزولاً داخل الذراع",
+    "من المحمل الرئيسي عبر ثقب داخل عمود المرفق"
+   ],
+   "choices_en": [
+    "Through a flexible hose that follows the rod",
+    "The bearing dips into the sump's oil every turn",
+    "From the piston, down inside the rod",
+    "From the main bearing, through a hole inside the crankshaft"
+   ],
+   "answer": 3,
+   "explain_ar": "المحمل يدور حول العمود، فلا طريق إليه إلا من داخل العمود نفسه.",
+   "explain_en": "The bearing travels round the shaft, so the only way to it is from inside the shaft itself."
+  },
+  {
+   "q_ar": "لماذا تتأخر جدران الأسطوانات في الحصول على الزيت في تشغيل بارد؟",
+   "q_en": "Why are the cylinder walls late in getting oil on a cold start?",
+   "choices_ar": [
+    "لأنها تأخذه رذاذاً يخرج من محامل الأذرع، والزيت الثخين يتسرب ببطء",
+    "لأن المبرّد يحبس الزيت البارد",
+    "لأن صمام تنفيس الضغط مغلق",
+    "لأن المرشح لا يعمل إلا ساخناً"
+   ],
+   "choices_en": [
+    "Because they get it as spray from the rod bearings, and thick oil seeps out slowly",
+    "Because the cooler holds the cold oil",
+    "Because the relief valve is closed",
+    "Because the filter only works when hot"
+   ],
+   "answer": 0,
+   "explain_ar": "لا خط ضغط يصل إلى الجدران. تنتظر ما يخرج من فراغ محمل الذراع الضيق، وهذا بطيء حين يكون الزيت بارداً.",
+   "explain_en": "No pressure line reaches the walls. They wait for what comes out of the rod bearing's narrow gap, and that is slow when the oil is cold."
+  },
+  {
+   "q_ar": "كيف يعود الزيت إلى الحوض في محرك 172S؟",
+   "q_en": "How does the oil return to the sump in the engine of the 172S?",
+   "choices_ar": [
+    "تعيده مضخة إعادة منفصلة",
+    "يدفعه ضغط الاحتراق",
+    "ينزل بوزنه",
+    "يسحبه المبرّد"
+   ],
+   "choices_en": [
+    "A separate scavenge pump returns it",
+    "Combustion pressure pushes it",
+    "It falls by its own weight",
+    "The cooler draws it"
+   ],
+   "answer": 2,
+   "explain_ar": "مضخات الإعادة لنظام الحوض الجاف. في الحوض الرطب المخزن تحت القطع مباشرة، فتكفي الجاذبية.",
+   "explain_en": "Scavenge pumps belong to dry sump systems. In a wet sump the store is directly under the parts, so gravity is enough."
+  },
+  {
+   "q_ar": "ارتفعت حرارة الزيت أولاً، ثم انخفض ضغطه ببطء، والمستوى صحيح. أي جزء من الرحلة تفحص أولاً؟",
+   "q_en": "The oil temperature rose first, then the pressure slowly fell, and the level is right. Which part of the trip do you check first?",
+   "choices_ar": [
+    "مصفاة الشفط",
+    "المبرّد وصمام تجاوزه",
+    "ثقوب عمود المرفق",
+    "جدران الأسطوانات"
+   ],
+   "choices_en": [
+    "The suction screen",
+    "The cooler and its bypass valve",
+    "The holes in the crankshaft",
+    "The cylinder walls"
+   ],
+   "answer": 1,
+   "explain_ar": "الحرارة سبقت، والزيت الساخن يخف فينزل ضغطه بعدها. أما مصفاة الشفط المسدودة فتجوّع المضخة، فيظهر أثرها في الضغط أولاً.",
+   "explain_en": "The temperature came first, and hot oil thins, so its pressure falls afterwards. A blocked suction screen starves the pump, so its effect shows in the pressure first."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-4 (wet and dry sump, pressure and splash lubrication), p. 6-6 (gear pump), p. 6-12 and Figure 6-15 (way through the main bearings, the crankshaft, the rod bearings, the camshaft and the lifters; spray on the cylinder walls), p. 6-13 (wet sump operation, screen, return to the sump, inverted flight), p. 6-19, Figure 6-30 (troubleshooting)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21 (engine lubrication system: order of the stations in this airplane)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (engine lubrication system, minimum oil quantity for operation)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المحطات: المضخة، ثم صمام التجاوز والمبرّد، ثم المرشح، ثم صمام تنفيس الضغط.",
+   "reason": "Taken from IM p. 7-21 and NAV3-IM p. 7-34. The older lesson E086 names the relief valve before the filter; the two should be reconciled."
+  },
+  {
+   "claim_ar": "مواضع الممرات المحفورة في علبة المرفق والثقوب داخل عمود المرفق في الرسم.",
+   "reason": "PP p. 6-12 describes such passages in general. The overhaul manual of this engine was not opened, so their places in the picture are a choice."
+  },
+  {
+   "claim_ar": "مصفاة شفط مسدودة أو محمل متآكل أو شائبة تحت صمام التنفيس تخفض الضغط.",
+   "reason": "Screen, relief valve, viscosity and quantity are in PP Figure 6-30; bearing wear is on PP p. 6-13 as something the pump has to make up for. The exact signs on this engine are in its maker's troubleshooting table."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

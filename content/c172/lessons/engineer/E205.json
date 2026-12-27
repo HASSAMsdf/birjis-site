@@ -1,0 +1,338 @@
+{
+ "id": "E205",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 246,
+ "title_ar": "المدى الحراري لشمعة الإشعال وطول سنّها",
+ "title_en": "Spark plug heat range and reach",
+ "ata": [
+  "74",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يتتبع طريق الحرارة من أنف العازل إلى رأس الأسطوانة.",
+  "أن يشرح لماذا تكون الشمعة طويلة الأنف ساخنة وقصيرة الأنف باردة.",
+  "أن يربط الشمعة الأبرد من اللازم بالاتساخ، والأسخن من اللازم بالاشتعال المسبق.",
+  "أن يميز طول السن من طول الأنف، ويذكر ضرر السن القصير والطويل.",
+  "أن يطابق الشمعة مع القائمة المعتمدة قبل تركيبها."
+ ],
+ "objectives_en": [
+  "Follow the way of the heat from the insulator nose to the cylinder head.",
+  "Explain why a plug with a long nose is hot and one with a short nose is cold.",
+  "Link a plug that is too cold with fouling, and one that is too hot with preignition.",
+  "Tell the reach from the length of the nose, and state the harm of a short and of a long reach.",
+  "Match a plug with the approved list before fitting it."
+ ],
+ "summary_ar": "شمعتان تدخلان في الثقب نفسه، وإحداهما تؤذي المحرك. طول أنف العازل يقرر هل يبقى الطرف بين الاتساخ والتوهج، وطول السن يقرر أين يقف القطبان. تعرف الفرق بينهما ولماذا تختار القائمة لا عينك.",
+ "summary_en": "Two plugs fit the same hole, and one of them harms the engine. The length of the insulator nose decides whether the tip stays between fouling and glowing, and the reach decides where the electrodes stand. You learn the difference, and why the list chooses and not your eye.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شمعة تدخل بسهولة وتؤذي المحرك",
+   "heading_en": "A plug that goes in easily and harms the engine",
+   "text": "على طاولة الورشة شمعتان. الجسم المعدني واحد، والقلاووظ واحد، وكلتاهما تدخل في رأس الأسطوانة باليد. ركّب الطالب أقربهما إلى يده.\n\nإحداهما كانت أسخن مما يحتاجه المحرك. في الإقلاع توهج طرفها وأشعل الخليط قبل الشرارة. في الدرس E084 تعلمت خدمة الشمعة، وعرفت أن المدى الحراري للشمعة (Heat range) هو قدرتها على تصريف الحرارة. هنا تعرف ما الذي يصنع هذا الفرق داخل الشمعة، ولماذا للسن طول واحد صحيح.",
+   "text_en": "There are two spark plugs on the workshop bench. The metal body is the same, the thread is the same, and both go into the cylinder head by hand. The student fitted the one nearest to his hand.\n\nOne of them was hotter than the engine needs. At take-off its tip glowed and lit the mixture before the spark. In lesson E084 you learned to service a plug, and that its heat range is its ability to carry heat away. Here you learn what makes this difference inside the plug, and why its thread has only one right length."
+  },
+  {
+   "type": "text",
+   "heading": "طريق الحرارة يبدأ من الأنف",
+   "heading_en": "The way of the heat begins at the nose",
+   "text": "داخل الجسم المعدني عازل من السيراميك، وطرفه السفلي مكشوف للنار. هذا الطرف هو أنف العازل (Insulator nose)، وهو أسخن جزء في الشمعة.\n\nلا يلمس الأنف جسم الشمعة، فحوله فراغ. لذلك تصعد حرارته في السيراميك حتى تصل إلى الموضع الذي يستند فيه العازل إلى الجسم. من هناك تعبر إلى الجسم، ثم إلى القلاووظ وحلقة الإحكام، ثم إلى رأس الأسطوانة وزعانفه.\n\nالأنف الطويل طريقه طويل، فتبقى حرارته فيه: هذه هي الشمعة الساخنة (Hot spark plug). والأنف القصير يستند قريباً من طرفه، فتخرج حرارته بسرعة: هذه هي الشمعة الباردة (Cold spark plug). الكلمتان تصفان الطرف، لا الشرارة ولا المحرك.",
+   "text_en": "Inside the metal body is a ceramic insulator, and its lower end is open to the fire. This end is the insulator nose, the hottest part of the plug.\n\nThe nose does not touch the plug's body, because there is a space around it. So its heat climbs through the ceramic to the place where the insulator rests on the body. From there it crosses to the body, then to the thread and the gasket, then to the cylinder head and its fins.\n\nA long nose has a long way, so its heat stays in it: this is the hot spark plug. A short nose rests close to its tip, so its heat leaves quickly: this is the cold spark plug. The two words describe the tip, not the spark and not the engine."
+  },
+  {
+   "type": "text",
+   "heading": "حدّان لا يُتجاوزان",
+   "heading_en": "Two limits not to be crossed",
+   "text": "لحرارة الأنف حد أدنى وحد أعلى.\n\nتحت الحد الأدنى لا يحترق السخام الذي يقع على الأنف، فيتراكم ويوصل الكهرباء. عندها يهرب الجهد على السخام بدل أن يقفز في الفجوة: شمعة متسخة (Fouled spark plug).\n\nوفوق الحد الأعلى يتوهج الأنف كالجمرة، فيشعل الخليط قبل الشرارة: الاشتعال المسبق (Preignition). راجع الدرس E146.\n\nوالصعوبة أن الشمعة نفسها تعيش الحالين في رحلة واحدة. في الخمول نار قليلة، فتحتاج أن تبقى ساخنة. وفي الإقلاع نار شديدة، فتحتاج أن تبقى باردة. الشمعة المناسبة هي التي يبقى أنفها بين الحدين من الخمول إلى الإقلاع.",
+   "text_en": "The temperature of the nose has a lower limit and an upper limit.\n\nBelow the lower limit, the soot that falls on the nose does not burn off. It builds up and conducts electricity. Then the voltage escapes along the soot instead of jumping the gap: a fouled spark plug.\n\nAbove the upper limit, the nose glows like an ember and lights the mixture before the spark: preignition. See lesson E146.\n\nThe difficulty is that the same plug lives both states in one flight. At idle there is little fire, so it needs to stay hot. At take-off the fire is fierce, so it needs to stay cool. The right plug is the one whose nose stays between the two limits from idle to take-off."
+  },
+  {
+   "type": "text",
+   "heading": "محرك حار يريد شمعة باردة",
+   "heading_en": "A hot engine wants a cold plug",
+   "text": "القاعدة تبدو معكوسة، لكن الحركة تشرحها. المحرك الذي يعمل حاراً، كالمحرك عالي الانضغاط، يعطي الأنف حرارة كثيرة، فيحتاج شمعة تصرفها بسرعة: باردة. والمحرك الذي يعمل بارداً يحتاج شمعة تحتفظ بحرارتها: ساخنة.\n\nو«ساخنة» و«باردة» ليستا صنفين فقط، بل درجات كثيرة بينهما. لذلك لا يُختار المدى بالنظر ولا بالتجربة. يختاره صانع المحرك بعد اختبارات طويلة، ويكتبه في قائمة الشمعات المعتمدة.\n\nوفي 172S أربع أسطوانات، في كل منها شمعتان، أي ثماني شمعات. واحدة منها بمدى خاطئ تكفي لأن تتسخ وحدها أو تتوهج وحدها.",
+   "text_en": "The rule looks upside down, but the motion explains it. An engine that runs hot, such as a high-compression one, gives the nose a lot of heat, so it needs a plug that carries it away quickly: a cold one. An engine that runs cool needs a plug that keeps its heat: a hot one.\n\n“Hot” and “cold” are not just two kinds. There are many degrees between them. So the heat range is not chosen by eye or by trying. The engine maker chooses it after long tests and writes it in the list of approved plugs.\n\nThe 172S has four cylinders with two plugs in each, so eight plugs in all. One of them with the wrong heat range is enough to foul alone or to glow alone."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "nose_and_reach",
+   "caption": "شمعة واحدة في كل مرة داخل رأس مقطوع. الأطوال في الرسم أمثلة، والمنحنيات بلا أرقام",
+   "caption_en": "One plug at a time in a head cut in half. The lengths are examples, and the curves have no numbers",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الشمعة مقطوعة. حرارة النار تصعد في أنف العازل حتى موضع استناده إلى الجسم، ثم تخرج إلى رأس الأسطوانة.",
+     "text_en": "The plug is cut open. The heat of the fire climbs the insulator nose to the place where it rests on the body, then leaves to the cylinder head."
+    },
+    {
+     "at": 0.13,
+     "show": 0.32,
+     "text": "أنف متوسط: ترتفع حرارته من الخمول إلى الإقلاع، ويبقى بين الحدين.",
+     "text_en": "A medium nose: its temperature rises from idle to take-off, and it stays between the two limits."
+    },
+    {
+     "at": 0.34,
+     "show": 0.51,
+     "text": "أنف طويل: طريق الحرارة أطول، فيبلغ الحد الأعلى قرب الإقلاع. يتوهج ويشعل الخليط قبل الشرارة.",
+     "text_en": "A long nose: the way of the heat is longer, so it reaches the upper limit near take-off. It glows and lights the mixture before the spark."
+    },
+    {
+     "at": 0.53,
+     "show": 0.7,
+     "text": "أنف قصير: يبرد بسرعة، فيهبط تحت الحد الأدنى في الخمول ويغطيه السخام.",
+     "text_en": "A short nose: it cools quickly, so at idle it falls below the lower limit and soot covers it."
+    },
+    {
+     "at": 0.71,
+     "show": 0.85,
+     "text": "والآن طول السن. سن قصير: يختبئ القطبان في الثقب بعيداً عن الخليط.",
+     "text_en": "Now the reach. Too short: the electrodes hide in the hole, away from the mixture."
+    },
+    {
+     "at": 0.86,
+     "show": 0.99,
+     "text": "سن طويل: يخرج القلاووظ إلى الغرفة، ويصعد المكبس فيبلغ القطبين.",
+     "text_en": "Too long: the thread comes out into the chamber, and the rising piston reaches the electrodes."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "طول السن",
+   "heading_en": "The reach",
+   "text": "طول سنّ الشمعة (Spark plug reach) هو طول الجزء الملولب الذي يدخل في جلبة رأس الأسطوانة. لا علاقة له بطول الأنف. إن كان صحيحاً وقف القطبان في غرفة الاحتراق في أفضل موضع للإشعال.\n\nسن أقصر من اللازم: يبقى القطبان داخل الثقب بعيداً عن الخليط، فيضعف الإشعال. ويبقى آخر قلاووظ الجلبة مكشوفاً للكربون.\n\nسن أطول من اللازم: يخرج القلاووظ إلى غرفة الاحتراق، فيلتصق به الكربون حتى يكاد نزع الشمعة يستحيل. وقد يسخن هذا الكربون فيشعل الخليط مبكراً. وفي أسوأ حال يصطدم المكبس أو الصمام بالشمعة.",
+   "text_en": "The spark plug reach is the length of the threaded part that goes into the bushing of the cylinder head. It has nothing to do with the length of the nose. When it is right, the electrodes stand in the combustion chamber in the best position to light the mixture.\n\nA reach that is too short: the electrodes stay inside the hole, away from the mixture, and ignition is weak. The last threads of the bushing are left open to carbon.\n\nA reach that is too long: the thread comes out into the combustion chamber, and carbon sticks to it until the plug can hardly be removed. This carbon may get hot and light the mixture early. In the worst case the piston or a valve hits the plug."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عازل الشمعة وقطبها المركزي وجسمها وحلقة إحكامها",
+   "label_en": "Show on the airplane: the insulator of the plug, its center electrode, its shell and its gasket",
+   "parts": [
+    "plug_insulator",
+    "plug_center_electrode",
+    "plug_shell",
+    "plug_gasket"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تعالج الاتساخ بشمعة أسخن",
+   "title_en": "Do not cure fouling with a hotter plug",
+   "text": "شمعات تتسخ كل أسبوع قد تغري بشمعة أسخن. لا تفعل. تنجح على الأرض، ثم تتوهج في الإقلاع. ابحث أولاً عن السبب: خمول طويل، أو خليط خمول غني، أو زيت. والشمعة التي ليست في القائمة المعتمدة لا تُركّب، ولو دخلت بسهولة.",
+   "text_en": "Plugs that foul every week may tempt you to fit a hotter one. Do not do it. It works on the ground, then it glows at take-off. Look for the cause first: long idling, a rich idle mixture, or oil. A plug that is not in the approved list is not fitted, even if it goes in easily."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تركّب شمعة",
+   "title_en": "Before you fit a plug",
+   "items": [
+    "طابق الرمز المكتوب على الشمعة، حرفاً حرفاً، مع قائمة صانع المحرك. الرمز يحمل المدى الحراري وطول السن معاً.",
+    "ضعها بجوار الشمعة المنزوعة وقارن طول القلاووظ. إن اختلفا فتوقف واسأل: أيهما المعتمد؟",
+    "ركّب حلقة إحكام واحدة جديدة. حلقتان ترفعان الشمعة فيقصر ما يدخل منها.",
+    "ابدأ القلاووظ باليد حتى تجلس الشمعة على الحلقة، ثم شد بمفتاح عزم إلى القيمة التي يعطيها صانع المحرك."
+   ],
+   "items_en": [
+    "Match the code on the plug, letter by letter, with the engine maker's list. The code carries both the heat range and the reach.",
+    "Put it beside the plug you removed and compare the length of the thread. If they differ, stop and ask which one is approved.",
+    "Fit one new gasket. Two gaskets raise the plug, and less of it goes in.",
+    "Start the thread by hand until the plug sits on the gasket, then tighten with a torque wrench to the value that the engine maker gives."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الشد يكمل طريق الحرارة",
+   "heading_en": "Tightening completes the way of the heat",
+   "text": "تذكّر آخر الطريق: من جسم الشمعة إلى رأس الأسطوانة عبر الحلقة والقلاووظ. شمعة مرتخية ينقطع طريقها، فيسخن أنفها ولو كان مداها صحيحاً، وقد يصير نقطة ساخنة تشعل الخليط قبل الشرارة. وشد أكثر من اللازم يتلف الشمعة أو الجلبة. لذلك العزم الصحيح ليس لإحكام الغاز وحده، بل لتبريد الأنف أيضاً.",
+   "text_en": "Remember the end of the way: from the plug's body to the cylinder head through the gasket and the thread. A loose plug has its way cut. Its nose gets hot even when its heat range is right, and it may become a hot spot that lights the mixture before the spark. Too much tightening damages the plug or the bushing. So the right torque is not only for sealing the gas. It is for cooling the nose too."
+  },
+  {
+   "type": "check",
+   "q_ar": "محرك يعمل حاراً في صعود طويل. أي أنف يحتاج: الطويل أم القصير؟ ولماذا؟",
+   "q_en": "An engine runs hot in a long climb. Which nose does it need, the long one or the short one, and why?",
+   "a_ar": "القصير. يستند العازل قريباً من طرفه، فتخرج الحرارة بسرعة إلى رأس الأسطوانة ويبقى الأنف تحت حد الاشتعال المسبق. لكن الاختيار نفسه لصانع المحرك.",
+   "a_en": "The short one. The insulator rests close to its tip, so the heat leaves quickly to the cylinder head and the nose stays below the preignition limit. The choice itself, though, belongs to the engine maker."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تظن أن الشمعة الساخنة تعطي شرارة أقوى. الحرارة هنا حرارة طرف العازل فقط.\n\nالثاني: أن تخلط بين طول الأنف وطول السن. الأول يحدد الحرارة، والثاني يحدد موضع القطبين.\n\nالثالث: أن تحكم على الشمعة بأن قلاووظها دخل. القطر الواحد يأتي بأكثر من طول ومدى.",
+   "text_en": "First: thinking that a hot plug gives a stronger spark. The heat here is only that of the insulator's tip.\n\nSecond: confusing the length of the nose with the reach. The first sets the temperature, and the second sets the position of the electrodes.\n\nThird: judging a plug by the fact that its thread went in. One diameter comes in more than one reach and heat range."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أنف العازل الطويل يبقى حاراً، والقصير يبرد بسرعة. الشمعة المناسبة يبقى أنفها فوق حد الاتساخ وتحت حد الاشتعال المسبق من الخمول إلى الإقلاع. والمحرك الحار يريد شمعة باردة. وطول السن يضع القطبين في مكانهما: القصير يخفيهما في الثقب، والطويل يضع القلاووظ في طريق النار والمكبس. لا تختر بعينك، فالقائمة المعتمدة تحمل الاثنين.",
+   "text_en": "A long insulator nose stays hot, and a short one cools quickly. The right plug's nose stays above the fouling limit and below the preignition limit from idle to take-off. A hot engine wants a cold plug. The reach puts the electrodes in their place: a short one hides them in the hole, and a long one puts the thread in the way of the fire and the piston. Do not choose by eye. The approved list carries both."
+  }
+ ],
+ "key_terms": [
+  "heat_range",
+  "insulator_nose",
+  "hot_plug",
+  "cold_plug",
+  "spark_plug_reach",
+  "fouled_spark_plug",
+  "preignition",
+  "cylinder_hot_spot",
+  "threaded_bushing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "plug_insulator",
+  "plug_center_electrode",
+  "plug_shell",
+  "plug_gasket"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يجعل الشمعة «ساخنة»؟",
+   "q_en": "What makes a plug “hot”?",
+   "choices_ar": [
+    "أنف عازل طويل تطول فيه طريق الحرارة",
+    "شرارة أقوى",
+    "سن أطول",
+    "فجوة أوسع"
+   ],
+   "choices_en": [
+    "A long insulator nose, which makes the way of the heat long",
+    "A stronger spark",
+    "A longer reach",
+    "A wider gap"
+   ],
+   "answer": 0,
+   "explain_ar": "حرارة الأنف تخرج من موضع استناد العازل إلى الجسم. كلما ابتعد هذا الموضع عن الطرف بقي الطرف أسخن.",
+   "explain_en": "The heat of the nose leaves where the insulator rests on the body. The farther this place is from the tip, the hotter the tip stays."
+  },
+  {
+   "q_ar": "ماذا يحدث لشمعة باردة جداً في خمول طويل؟",
+   "q_en": "What happens to a plug that is too cold during long idling?",
+   "choices_ar": [
+    "يتوهج طرفها",
+    "تطول فجوتها",
+    "لا يحترق السخام عن أنفها فتتسخ",
+    "يلمس المكبس قطبها"
+   ],
+   "choices_en": [
+    "Its tip glows",
+    "Its gap grows",
+    "Soot does not burn off its nose, so it fouls",
+    "The piston touches its electrode"
+   ],
+   "answer": 2,
+   "explain_ar": "أنفها تحت الحد الأدنى، فيتراكم السخام ويوصل الكهرباء.",
+   "explain_en": "Its nose is below the lower limit, so soot builds up and conducts electricity."
+  },
+  {
+   "q_ar": "محرك عالي الانضغاط يعمل حاراً. أي شمعة يميل إليها صانعه؟",
+   "q_en": "A high-compression engine runs hot. Which plug does its maker tend to choose?",
+   "choices_ar": [
+    "الأسخن، لتحرق الرواسب",
+    "الأبرد، لتصرف الحرارة بسرعة",
+    "أي شمعة يدخل قلاووظها",
+    "الأطول سناً"
+   ],
+   "choices_en": [
+    "A hotter one, to burn off deposits",
+    "A colder one, to carry the heat away quickly",
+    "Any plug whose thread goes in",
+    "The one with the longest reach"
+   ],
+   "answer": 1,
+   "explain_ar": "كلما زادت حرارة المحرك احتاج الأنف إلى طريق أقصر حتى لا يبلغ حد الاشتعال المسبق.",
+   "explain_en": "The hotter the engine, the shorter the way the nose needs, so that it does not reach the preignition limit."
+  },
+  {
+   "q_ar": "ما خطر السن الأطول من اللازم؟",
+   "q_en": "What is the danger of a reach that is too long?",
+   "choices_ar": [
+    "يبقى القطبان داخل الثقب",
+    "تصبح الشمعة أبرد",
+    "يقل جهد المغناطيس",
+    "يتجمع الكربون على القلاووظ المكشوف، وقد يصطدم المكبس بالشمعة"
+   ],
+   "choices_en": [
+    "The electrodes stay inside the hole",
+    "The plug becomes colder",
+    "The magneto's voltage falls",
+    "Carbon collects on the exposed thread, and the piston may hit the plug"
+   ],
+   "answer": 3,
+   "explain_ar": "القلاووظ يخرج إلى غرفة الاحتراق. الكربون عليه يصعّب النزع وقد يشعل الخليط مبكراً.",
+   "explain_en": "The thread comes out into the combustion chamber. Carbon on it makes removal hard and may light the mixture early."
+  },
+  {
+   "q_ar": "شمعة بمدى صحيح ركّبت مرتخية. ماذا قد يحدث؟",
+   "q_en": "A plug with the right heat range is fitted loose. What may happen?",
+   "choices_ar": [
+    "تتسخ بالزيت",
+    "يسخن أنفها لأن طريق الحرارة إلى الرأس انقطع",
+    "يقصر سنّها",
+    "لا شيء ما دام المحرك يدور"
+   ],
+   "choices_en": [
+    "It fouls with oil",
+    "Its nose gets hot because the way of the heat to the head is cut",
+    "Its reach becomes shorter",
+    "Nothing, as long as the engine runs"
+   ],
+   "answer": 1,
+   "explain_ar": "الحلقة والقلاووظ آخر طريق الحرارة. إن لم ينضغطا صار الأنف نقطة ساخنة.",
+   "explain_en": "The gasket and the thread are the end of the heat's way. If they are not pressed together, the nose becomes a hot spot."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24 (Figure 4-39: electrodes, insulator, shell, gasket)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-25 (heat range, nose length, hot and cold plugs, compression, reach; Figures 4-41 and 4-42)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, pp. 8-8 to 8-10 (paragraph 8-15: heat range, Figure 8-2 tip temperature against power, reach)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-11 (a loose plug does not transfer heat; over-tightening)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (two spark plugs in each cylinder)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "السن القصير يبقي القطبين داخل الثقب ويترك آخر قلاووظ الجلبة مكشوفاً للكربون.",
+   "reason": "PP ص 4-25 وAC 43.13-1B ص 8-10 يقولان إن السن الخاطئ يسبب التصاقاً أو احتراقاً سيئاً، ويفصلان حالة السن الطويل فقط؛ وصف السن القصير استنتاج هندسي."
+  },
+  {
+   "claim_ar": "حلقتا إحكام ترفعان الشمعة فيقصر ما يدخل منها.",
+   "reason": "AC 43.13-1B ص 8-10 يطلب حلقة واحدة ولا يذكر السبب؛ السبب استنتاج هندسي."
+  },
+  {
+   "claim_ar": "رمز الشمعة يحمل المدى الحراري وطول السن معاً.",
+   "reason": "معرفة عامة عن رموز شمعات الطائرات؛ لا صفحة في المكتبة تشرح الرمز. يُطابق مع قائمة صانع الشمعة."
+  },
+  {
+   "claim_ar": "شكل العازل وطول أنفه وطول السن في الشمعات المعتمدة لهذا المحرك.",
+   "reason": "قائمة الشمعات المعتمدة من صانع المحرك لم تُفتح. الرسم من مقاسات قطع المجسم والأطوال فيه أمثلة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

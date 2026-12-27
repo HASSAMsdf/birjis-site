@@ -1,0 +1,320 @@
+{
+ "id": "E232",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 199,
+ "title_ar": "الموصلات الكهربائية ودبابيسها",
+ "title_en": "Electrical connectors and their pins",
+ "ata": [
+  "20",
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي نصفي الموصل ونقاط تلامسه ويشرح عمل كل منها.",
+  "أن يشرح كيف يمنع نتوء التوجيه واختلاف المتجاورين الوصل الخاطئ.",
+  "أن يصف ما يبعد الماء عن نقاط التلامس.",
+  "أن يفحص موصلاً من الخارج ثم من الداخل، ومنه الدبوس المتراجع."
+ ],
+ "objectives_en": [
+  "Name the two halves of a connector and its contacts, and explain what each does.",
+  "Explain how the key and unlike neighbors prevent a wrong connection.",
+  "Describe what keeps water away from the contacts.",
+  "Inspect a connector from the outside and then from the inside, including a retracted pin."
+ ],
+ "summary_ar": "الموصل يفتح الدائرة دون قص سلك، لكنه يعتمد على تلامس نظيف. القابس والمقبس، والنتوء الذي يمنع الزاوية الخاطئة، وكيف يبتعد الماء، ولماذا تنظر إلى الدبابيس لا إلى الغلاف في سيسنا 172S.",
+ "summary_en": "A connector opens the circuit without cutting a wire, but it depends on clean contact. The plug and the receptacle, the key that prevents a wrong angle, how water is kept away, and why you look at the pins and not at the shell on the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "وحدة تخرج ولا يُقص سلك",
+   "heading_en": "A unit comes out and no wire is cut",
+   "text": "نُزعت وحدة إلكترونيات من طائرة 172S وركّب الفني بديلتها، ولم يقص سلكاً واحداً. السبب أن أسلاكها تنتهي بموصل: نصف على حزمة الطائرة، ونصف على الوحدة.\n\nلهذه السهولة ثمن. في الموصل يعبر التيار من معدن إلى معدن بالتلامس وحده. لذلك توصي الكتب بأقل عدد ممكن من الموصلات، وفي المواضع التي تُفصل كثيراً. الدرس E092 مرّ على الموصل في جولة الفحص، وهنا تنظر إلى داخله.",
+   "text_en": "An avionics unit was taken out of a 172S and the technician fitted its replacement without cutting a single wire. The reason is that its wires end in a connector: one half on the airplane's bundle and one half on the unit.\n\nThat ease has a price. In a connector the current crosses from metal to metal by touch alone. So the books recommend as few connectors as possible, in the places that are disconnected often. Lesson E092 passed by the connector on its inspection walk; here you look inside it."
+  },
+  {
+   "type": "text",
+   "heading": "نصفان، ودبوس وتجويف",
+   "heading_en": "Two halves, a pin and a socket",
+   "text": "الموصل الكهربائي (Electrical connector, ATA 20) نصفان: القابس (Plug) على طرف الحزمة في العادة، والمقبس (Receptacle) مثبت على علبة أو لوحة. وفي كل نصف قرص عازل فيه ثقوب، وفي كل ثقب نقطة تلامس مكبوسة على سلك واحد. فهي إما دبوس (Pin contact, ATA 20)، وإما تجويف (Socket contact, ATA 20) يدخل فيه الدبوس.\n\nفي 172S أمثلة تراها بيدك: مقبسا سماعة الرأس قرب كل مقعد، ومقبس الطاقة الخارجية (External power receptacle, ATA 24) خلف باب في يسار غطاء المحرك.",
+   "text_en": "An electrical connector (ATA 20) has two halves: the plug, usually on the end of the bundle, and the receptacle, fixed to a box or a panel. Each half holds an insulating disc with holes, and in each hole there is a contact crimped onto one wire. It is either a pin contact (ATA 20) or a socket contact (ATA 20) that the pin enters.\n\nThe 172S has examples you can touch: the two headset jacks near each seat, and the external power receptacle (ATA 24) behind a door on the left side of the cowling."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يدخل بوضع واحد؟",
+   "heading_en": "Why does it go in only one way?",
+   "text": "لو دخل القابس بأي زاوية لوصل دبوس الطاقة إلى تجويف إشارة. لذلك على أحد النصفين نتوء التوجيه (Connector key, ATA 20)، وعلى الآخر مجرى له الشكل نفسه. فلا يكتمل التركيب إلا بزاوية واحدة، وعندها يقابل كل دبوس تجويفه. وفي الموصلات المستطيلة الكبيرة تقوم مسامير توجيه بهذا العمل.",
+   "text_en": "If the plug went in at any angle, a power pin would reach a signal socket. So one half carries a connector key (ATA 20) and the other a groove of the same shape. The two halves go together at one angle only, and at that angle each pin faces its own socket. In large rectangular connectors guide pins do this work."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "connector_mate",
+   "caption": "موصل مقطوع: كيف يقابل كل دبوس تجويفه، وأين يقف الماء",
+   "caption_en": "A connector cut open: how each pin meets its socket, and where the water stops",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "القابس على طرف الحزمة وفيه دبابيس، والمقبس على العلبة وفيه تجاويف. كل نقطة تلامس على سلك واحد.",
+     "text_en": "The plug on the end of the bundle has pins, and the receptacle on the box has sockets. Each contact is on one wire."
+    },
+    {
+     "at": 0.14,
+     "show": 0.26,
+     "text": "القابس وصل بزاوية خاطئة. النتوء ليس أمام مجراه، فيقف عند الحافة قبل أن يلمس دبوس شيئاً.",
+     "text_en": "The plug arrives at a wrong angle. The key is not in front of its groove, so it stops at the rim before a pin touches anything."
+    },
+    {
+     "at": 0.3,
+     "show": 0.458,
+     "text": "أدره حتى يقابل النتوء مجراه. الآن ينزلق إلى الداخل، ويدخل كل دبوس في تجويفه، فتضيء المصابيح الثلاثة.",
+     "text_en": "Turn it until the key faces its groove. Now it slides in, each pin enters its own socket, and the three lamps light."
+    },
+    {
+     "at": 0.47,
+     "show": 0.615,
+     "text": "في آخر الحركة تنضغط الحلقات اللينة بين النصفين. يدخل الماء من الحافة ويقف عندها قبل نقاط التلامس.",
+     "text_en": "At the end of the movement the soft rings are squeezed between the halves. Water enters at the rim and stops at them, before the contacts."
+    },
+    {
+     "at": 0.64,
+     "show": 0.79,
+     "text": "والماء الذي يسيل على الحزمة ينزل إلى أخفض نقطة فيها ويسقط منها، فلا يصعد إلى خلف الموصل.",
+     "text_en": "The water that runs along the bundle goes down to its lowest point and falls from there, so it does not climb to the back of the connector."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "الغلاف متصل كما كان، لكن دبوساً تراجع إلى الداخل. دائرته مفتوحة وحدها، ومن الخارج لا ترى شيئاً.",
+     "text_en": "The shell is joined as before, but one pin has retracted. Its circuit alone is open, and from the outside you see nothing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الجار المتشابه",
+   "heading_en": "The look-alike neighbor",
+   "text": "الخطر الثاني موصلان متجاوران متشابهان، يدخل قابس كل منهما في مقبس الآخر. الممارسة الجيدة تجعل التبديل مستحيلاً: غلاف بمقاس آخر، أو ترتيب دبابيس آخر، أو نتوء بزاوية أخرى. فإن تعذر ذلك ثُبّتت الأسلاك حتى لا يصل القابس إلى المقبس الخطأ. أما العلامة الملونة فلا يُعتمد عليها، لأنها تبهت مع العمر.\n\nوللفصل معنى آخر. أسلاك جهاز مهم وأسلاك بديله تمر في موصلين مختلفين، حتى لا يعطل موصل واحد الاثنين.",
+   "text_en": "The second danger is two look-alike connectors side by side, where the plug of each fits the receptacle of the other. Good practice makes the swap impossible: another shell size, another arrangement of pins, or a key at another angle. If that cannot be done, the wires are clamped so that the plug cannot reach the wrong receptacle. A color mark is not relied on, because it fades with age.\n\nSeparation has another meaning too. The wires of an important unit and the wires of its substitute go through two different connectors, so that one connector cannot disable both."
+  },
+  {
+   "type": "text",
+   "heading": "الماء يبحث عن طريق",
+   "heading_en": "Water looks for a way in",
+   "text": "الرطوبة بين نقطتي تلامس تجلب التآكل. للموصل المحكم حلقات لينة تنضغط بين النصفين حين يكتمل التركيب. ومن الخلف يقبض كل ثقب لين على سلكه، ولهذا يجب أن يناسبه قطر السلك. والثقب الذي بلا سلك لا يُترك مفتوحاً، بل يُملأ بنقطة تلامس وسدادة.\n\nوالوضع يساعد أيضاً. يُركّب الموصل بحيث يسيل الماء منه لا إليه حين يُفصل، والمقبس المتجه إلى الأسفل يجمع ماء أقل. ثم تأتي حلقة التقطير (Drip loop, ATA 20): تنزل الحزمة تحت الموصل ثم تصعد، فيسقط الماء من أخفض نقطة فيها.",
+   "text_en": "Moisture between two contacts brings corrosion. A sealed connector has soft rings that are squeezed between the halves when they are fully together. At the back each soft hole grips its wire, and that is why the diameter of the wire must suit it. A hole without a wire is not left open; it is filled with a contact and a sealing plug.\n\nThe position helps as well. A connector is installed so that water runs out of it and not into it when it is unmated, and a receptacle facing down collects less water. Then comes the drip loop (ATA 20): the bundle goes below the connector and rises again, so the water falls from its lowest point."
+  },
+  {
+   "type": "text",
+   "heading": "نقطة تلامس تتراجع",
+   "heading_en": "A contact that retracts",
+   "text": "وراء القابس غلاف خلفي (Backshell, ATA 20) بمشبك يمسك الحزمة، حتى لا يصل الشد والاهتزاز إلى الكبس. لكن الأسلاك بين المشبك ونقاط التلامس تبقى مرتخية. ونقطة التلامس المكبوسة تُدخل وتُخرج بأداتها المخصصة، لا بمفك.\n\nوقد يبدو الموصل كاملاً ودبوسه لا يلمس. مثاله كابل هوائي جهاز ELT في 172S: الدبوس الأوسط في موصلات هذا النوع معروف بأنه يتراجع إلى الداخل، ولذلك يُطلب النظر إليه عند فحص الجهاز. لا تكتفِ بأن النصفين متصلان، بل انظر إلى الدبابيس نفسها.",
+   "text_en": "Behind the plug there is a backshell (ATA 20) with a clamp that holds the bundle, so that tension and vibration do not reach the crimps. But the wires between the clamp and the contacts stay slack. A crimped contact goes in and comes out with its own tool, not with a screwdriver.\n\nA connector may look complete while its pin does not touch. The example is the antenna cable of the ELT on the 172S: the center pin in connectors of this kind is known to retract into the housing, and so the inspection of the unit asks you to look at it. Do not be satisfied that the halves are joined; look at the pins themselves."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مقبس الطاقة الخارجية، ومقابس السماعات، والشاشات، وجهاز ELT وهوائيه",
+   "label_en": "Show on the airplane: the external power receptacle, the headset jacks, the displays, and the ELT and its antenna",
+   "parts": [
+    "external_power_receptacle",
+    "headset_jacks",
+    "pfd_screen",
+    "elt",
+    "elt_antenna"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قبل أن تفصل أو تصل",
+   "title_en": "Before you disconnect or connect",
+   "text": "افصل الطاقة أولاً. وقبل وصل مصدر أرضي بمقبس الطاقة الخارجية يكون المفتاح الرئيسي ومفتاح الإلكترونيات مطفأين. أمسك القابس نفسه ولا تسحب من الأسلاك. وغطِّ الموصل المفصول حتى لا يدخله غبار أو ماء. ولموصلات الإلكترونيات قواعد الكهرباء الساكنة، راجع الدرس E096.",
+   "text_en": "Turn the power off first. Before a ground source is connected to the external power receptacle, the master switch and the avionics switch are off. Hold the plug itself and never pull on the wires. Cover a disconnected connector so that no dust or water gets in. Avionics connectors also have the static electricity rules; see lesson E096."
+  },
+  {
+   "type": "steps",
+   "title": "افحص موصلاً",
+   "title_en": "Inspect a connector",
+   "items": [
+    "انظر إلى الخارج: ثبات، ولا شق، ولا تآكل، ولا أثر سخونة. السخونة تُعالج بمعرفة سببها أولاً.",
+    "تأكد من اكتمال التركيب من موضع حلقة الربط، أو من خط العلامة إن وُجد.",
+    "افصله، وانظر إلى الدبابيس والتجاويف: كلها بارتفاع واحد، مستقيمة ونظيفة.",
+    "انظر إلى الخلف: مشبك ثابت، وأسلاك مرتخية بعده، وسدادة في كل ثقب بلا سلك.",
+    "اقرأ رمز الموصل وقارنه بالمخطط قبل أن تعيد الوصل."
+   ],
+   "items_en": [
+    "Look at the outside: secure, no crack, no corrosion, no sign of heat. Heat is dealt with by finding its cause first.",
+    "Check that it is fully mated from the position of the coupling ring, or from the indicator line if there is one.",
+    "Disconnect it and look at the pins and sockets: all at one height, straight and clean.",
+    "Look at the back: a firm clamp, slack wires after it, and a plug in every hole without a wire.",
+    "Read the identification of the connector and compare it with the diagram before you connect it again."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "عطل يظهر ويختفي مع الاهتزاز. الموصل متصل وحلقة الربط مشدودة. هل انتهى فحصه؟",
+   "q_en": "A fault comes and goes with vibration. The connector is joined and its coupling ring is tight. Is its inspection finished?",
+   "a_ar": "لا. الحلقة تخبرك عن الغلاف لا عن كل دبوس. افصل الطاقة ثم الموصل، وابحث عن دبوس متراجع أو منحنٍ أو متآكل، وعن سلك مشدود خلف الغلاف.",
+   "a_en": "No. The ring tells you about the shell, not about each pin. Turn the power off, open the connector, and look for a pin that is retracted, bent or corroded, and for a tight wire behind the backshell."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: دفع القابس بقوة حين لا يدخل. الذي يمنعه نتوء التوجيه، والقوة تكسر دبوساً.\n\nثانياً: ترك ثقب فارغ بلا سدادة لأنه غير مستعمل.\n\nثالثاً: قص أسلاك الموصل بلا طول زائد، فلا يبقى ما يكفي لاستبداله.\n\nرابعاً: موصل بديل يدخل في مكانه لكنه من نوع آخر. البديل يكون من النوع الأساسي نفسه والتصميم نفسه.",
+   "text_en": "First: pushing the plug hard when it does not go in. What stops it is the key, and force breaks a pin.\n\nSecond: leaving an empty hole without a plug because it is not used.\n\nThird: cutting the wires of a connector with no spare length, so that not enough is left to replace it.\n\nFourth: a replacement that fits in place but is of another kind. The replacement has the same basic type and the same design."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الموصل باب في الدائرة: يفتحها دون قص، لكنه يعتمد على تلامس نظيف. النتوء يضمن الزاوية، واختلاف الجيران يمنع التبديل، والحلقات اللينة والوضع الصحيح يبعدان الماء، والغلاف الخلفي يحمل الشد. والحكم الأخير للدبابيس، لا للغلاف.",
+   "text_en": "A connector is a door in the circuit: it opens the circuit without a cut, but it depends on clean contact. The key guarantees the angle, unlike neighbors prevent a swap, soft rings and the right position keep water away, and the backshell carries the tension. The last word belongs to the pins, not to the shell."
+  }
+ ],
+ "key_terms": [
+  "electrical_connector",
+  "pin_contact",
+  "socket_contact",
+  "connector_key",
+  "backshell",
+  "drip_loop"
+ ],
+ "facts_used": [],
+ "parts": [
+  "external_power_receptacle",
+  "headset_jacks",
+  "pfd_screen",
+  "elt",
+  "elt_antenna"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "القابس يصل إلى المقبس ولا يدخل. ما أول ما تفعله؟",
+   "q_en": "The plug reaches the receptacle and does not go in. What do you do first?",
+   "choices_ar": [
+    "تديره حتى يقابل النتوء مجراه",
+    "تدفعه بقوة أكبر",
+    "تبرد النتوء بالمبرد",
+    "تستعمل زيتاً ليدخل"
+   ],
+   "choices_en": [
+    "Turn it until the key faces its groove",
+    "Push it harder",
+    "File the key away",
+    "Use oil so that it goes in"
+   ],
+   "answer": 0,
+   "explain_ar": "النتوء يمنع كل زاوية إلا واحدة. الزاوية الخاطئة تعني أن الدبابيس لا تقابل تجاويفها.",
+   "explain_en": "The key prevents every angle but one. A wrong angle means that the pins do not face their sockets."
+  },
+  {
+   "q_ar": "موصلان متجاوران متطابقان. ما أضعف وسيلة لمنع التبديل؟",
+   "q_en": "Two identical connectors sit side by side. What is the weakest way to prevent a swap?",
+   "choices_ar": [
+    "نتوء بزاوية أخرى",
+    "تثبيت الأسلاك حتى لا تصل",
+    "علامة ملونة على كل منهما",
+    "غلاف بمقاس آخر"
+   ],
+   "choices_en": [
+    "A key at another angle",
+    "Clamping the wires so that they cannot reach",
+    "A color mark on each",
+    "A shell of another size"
+   ],
+   "answer": 2,
+   "explain_ar": "اللون يبهت مع العمر، أما الشكل فيمنع التبديل بنفسه.",
+   "explain_en": "Color fades with age, while shape prevents the swap by itself."
+  },
+  {
+   "q_ar": "ثقب في الموصل لا يحتاج سلكاً. ماذا تضع فيه؟",
+   "q_en": "A hole in the connector needs no wire. What do you put in it?",
+   "choices_ar": [
+    "لا شيء",
+    "شريطاً لاصقاً",
+    "سلكاً مقطوعاً",
+    "نقطة تلامس وسدادة"
+   ],
+   "choices_en": [
+    "Nothing",
+    "Adhesive tape",
+    "A cut wire",
+    "A contact and a sealing plug"
+   ],
+   "answer": 3,
+   "explain_ar": "الثقب المفتوح طريق للماء إلى بقية نقاط التلامس.",
+   "explain_en": "An open hole is a way for water to reach the rest of the contacts."
+  },
+  {
+   "q_ar": "ما عمل المشبك في الغلاف الخلفي؟",
+   "q_en": "What does the clamp of the backshell do?",
+   "choices_ar": [
+    "يوصل التيار إلى الهيكل",
+    "يمنع الشد من الوصول إلى الكبس",
+    "يحدد زاوية القابس",
+    "يبرد الموصل"
+   ],
+   "choices_en": [
+    "It carries current to the airframe",
+    "It keeps tension from reaching the crimps",
+    "It sets the angle of the plug",
+    "It cools the connector"
+   ],
+   "answer": 1,
+   "explain_ar": "المشبك يحمل الحزمة، وتبقى الأسلاك بينه وبين نقاط التلامس مرتخية.",
+   "explain_en": "The clamp carries the bundle, and the wires between it and the contacts stay slack."
+  },
+  {
+   "q_ar": "لماذا تنزل الحزمة تحت الموصل ثم تصعد؟",
+   "q_en": "Why does the bundle go below the connector and rise again?",
+   "choices_ar": [
+    "ليسقط الماء من أخفض نقطة بعيداً عنه",
+    "ليقل التيار",
+    "ليسهل قراءة الرموز",
+    "ليبقى السلك مشدوداً"
+   ],
+   "choices_en": [
+    "So that water falls from the lowest point, away from it",
+    "So that less current flows",
+    "So that the markings are easier to read",
+    "So that the wire stays tight"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه حلقة التقطير. الماء يتبع السلك إلى أخفض نقطة، فتكون بعيدة عن الموصل.",
+   "explain_en": "This is the drip loop. Water follows the wire to the lowest point, so that point is kept away from the connector."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-92 to 9-95 (AN/MS connectors: types, adjacent locations, sealing, drainage, wire support; Figures 9-158 to 9-162)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-100, p. 11-47 and 11-48 (inspection of connectors) and par. 11-230 to 11-235, p. 11-91 to 11-98 (selection, insertion and extraction tool, spare contacts, installation)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-22, p. 12-8 (inspection of an ELT: seating of the connector pins, coaxial center pins that retract)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-52 (external power receptacle) and p. 7-67 to 7-68 (headset jacks)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-36 (master and avionics master switches off before external power is connected)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "electrolyte",
+  "en": "Electrolyte",
+  "ar": "الكهرل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "battery_cell",
+  "en": "Battery cell",
+  "ar": "خلية البطارية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "lead_dioxide",
+  "en": "Lead dioxide",
+  "ar": "ثاني أكسيد الرصاص",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "spongy_lead",
+  "en": "Spongy lead",
+  "ar": "الرصاص الإسفنجي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "active_material",
+  "en": "Active material (of a battery plate)",
+  "ar": "المادة الفعالة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "plate_separator",
+  "en": "Separator (between battery plates)",
+  "ar": "الفاصل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "lead_sulfate",
+  "en": "Lead sulfate",
+  "ar": "كبريتات الرصاص",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "sulfation",
+  "en": "Sulfation",
+  "ar": "الكبرتة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "secondary_cell",
+  "en": "Secondary cell (rechargeable)",
+  "ar": "الخلية الثانوية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "vent_cap",
+  "en": "Vent cap (battery cell)",
+  "ar": "سدادة التهوية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

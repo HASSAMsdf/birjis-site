@@ -1,0 +1,351 @@
+{
+ "id": "E184",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 220,
+ "title_ar": "المحامل: العادية والكروية والأسطوانية",
+ "title_en": "Plain, ball and roller bearings",
+ "ata": [
+  "72",
+  "32"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يميّز الحمل القطري من الحمل المحوري بأمثلة من الطائرة.",
+  "أن يقارن بين المحمل العادي والكروي والأسطواني والمخروطي من حيث الحمل الذي يحمله كل واحد.",
+  "أن يعلل اختيار المحمل العادي لعمود المرفق والمخروطي للعجلة.",
+  "أن يذكر كيف يُفحص كل نوع."
+ ],
+ "objectives_en": [
+  "Tell a radial load from a thrust load with examples from the airplane.",
+  "Compare the plain, ball, straight roller and tapered roller bearings by the load each one takes.",
+  "Give the reasons for the plain bearing at the crankshaft and the tapered one in the wheel.",
+  "State how each kind is inspected."
+ ],
+ "summary_ar": "أربعة أنواع من المحامل وحملان اثنان: من يحمل الدفع إلى الجنب، ومن يحمل الدفع على طول العمود، ولماذا يدور محرك 172S على قشور ملساء وتدور عجلاتها على بكرات مائلة.",
+ "summary_en": "Four kinds of bearing and two loads: which takes a push from the side, which takes a push along the shaft, and why the 172S engine turns on smooth shells while its wheels turn on slanting rollers.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كل دوران يحتاج مسنداً",
+   "heading_en": "Every rotation needs a support",
+   "text": "في 172S عشرات القطع تدور: عمود المرفق، وعمود الكامات، والعجلات، وأعمدة الملحقات. كل واحدة منها يسندها محمل. المحمل (Bearing) سطح يسند سطحاً آخر ويتركه يتحرك بأقل احتكاك وأقل اهتراء.\n\nلكن المحامل ليست نوعاً واحداً. عمود المرفق يدور على معدن أملس بلا كرات، والعجلة تدور على بكرات مائلة. لا يصلح أحدهما في مكان الآخر. وسبب الاختيار سؤال واحد: من أي جهة يأتي الحمل؟",
+   "text_en": "Dozens of parts turn in a 172S: the crankshaft, the camshaft, the wheels, the shafts of the accessories. Each of them is supported by a bearing. A bearing is a surface that supports another surface and lets it move with the least friction and the least wear.\n\nBut bearings are not of one kind. The crankshaft turns on smooth metal without balls, and the wheel turns on slanting rollers. Neither would suit the other's place. The reason for the choice is one question: from which direction does the load come?"
+  },
+  {
+   "type": "text",
+   "heading": "حملان لا ثالث لهما",
+   "heading_en": "Two loads and no third",
+   "text": "الحمل القطري (Radial load) يدفع العمود إلى الجنب، بزاوية قائمة على محوره. وزن الطائرة على محور العجلة حمل قطري، ودفع المكبس على عمود المرفق حمل قطري.\n\nوالحمل المحوري (Thrust load) يدفع العمود على طوله، كأنه يريد أن يخرجه من ثقبه. سحب المروحة على عمود المرفق حمل محوري، والدفع الجانبي على العجلة في هبوط مع ريح جانبية حمل محوري.\n\nوكل حمل آخر مزيج من الاثنين. فقبل أن تسأل عن نوع المحمل، اسأل عن الجهتين.",
+   "text_en": "A radial load pushes the shaft sideways, at a right angle to its axis. The weight of the airplane on the wheel's axle is a radial load, and the push of a piston on the crankshaft is a radial load.\n\nA thrust load pushes the shaft along its length, as if it wanted to drive it out of its hole. The pull of the propeller on the crankshaft is a thrust load, and the side push on a wheel in a crosswind landing is a thrust load.\n\nEvery other load is a mixture of the two. So before you ask about the kind of bearing, ask about the two directions."
+  },
+  {
+   "type": "text",
+   "heading": "المحمل العادي: سطح على غشاء زيت",
+   "heading_en": "The plain bearing: a surface on a film of oil",
+   "text": "المحمل العادي (Plain bearing)، ويُسمى الانزلاقي أيضاً، حلقة أو قشرتان من معدن غير حديدي ألين من العمود، مثل سبائك النحاس أو القصدير أو الرصاص، أو قشرة فولاذ رقيقة مطلية بها. العمود ينزلق فوقها، وبينهما غشاء زيت (Oil film). الحمل يتوزع على مساحة واسعة، والزيت يخمد الصدمات. لذلك يناسب مكاناً تُضرب فيه القطعة ضرباً في كل شوط قدرة.\n\nوثمنه أنه لا يعمل بلا زيت. إن غاب الزيت تلامس المعدنان وتلف المحمل بسرعة. وهو في الغالب للحمل القطري وحده. لكن المروحة تسحب عمود المرفق على طوله، فيُصنع لأحد المحامل العادية وجه جانبي يحمل هذا السحب. في محرك 172S نجده عند عمود المرفق وأذرع التوصيل (الدرسان E182 وE183) وعمود الكامات. وأصغر أنواعه أنبوب قصير يُسمى الجلبة (Bushing).",
+   "text_en": "The plain bearing, in Arabic also called the sliding bearing, is a ring or a pair of shells made of a nonferrous metal softer than the shaft, such as alloys of copper, tin or lead, or a thin steel shell plated with them. The shaft slides over it, with an oil film between them. The load is spread over a wide area, and the oil cushions shocks. So it suits a place where the part is struck in every power stroke.\n\nIts price is that it cannot work without oil. If the oil is missing, the two metals touch and the bearing is ruined quickly. It is mostly for radial load only. But the propeller pulls the crankshaft along its length, so one of the plain bearings is made with a side face that takes this pull. In the 172S engine we find it at the crankshaft and the connecting rods (lessons E182 and E183) and the camshaft. Its smallest kind is a short tube called a bushing."
+  },
+  {
+   "type": "text",
+   "heading": "المحامل التي تتدحرج",
+   "heading_en": "The bearings that roll",
+   "text": "رأيت في الدرس E105 أن التدحرج أقل احتكاكاً من الانزلاق. على هذا يقوم النوعان الآخران: حلقة داخلية على العمود، وحلقة خارجية في الهيكل، وبينهما أجسام تتدحرج، وقفص (Cage) يبقيها متباعدة.\n\nالمحمل الكروي (Ball bearing): كراته تجري في أخدود محفور في الحلقتين. الأخدود يمسك الكرة من جانبيها، فيحمل القطري والمحوري معاً. لكن الكرة تلمس الحلقة في بقعة صغيرة، فحمله أقل من حمل البكرات. وتجد مثله داخل المغناطيس في مقطع كتاب المحركات.\n\nمحمل البكرات الأسطوانية (Straight roller bearing): البكرة تلمس الحلقة على خط، فتحمل حملاً قطرياً كبيراً. ولا شيء يمسكها من الجانب، فإن دُفع العمود على طوله انزلق. تستعمله محركات قوية لعمود المرفق، لا محرك 172S.\n\nمحمل البكرات المخروطية (Tapered roller bearing): بكراته مائلة بين سطحين مخروطيين. يحمل القطري، ويحمل المحوري حين يدفع البكرات إلى داخل المخروط. فإن جاء الدفع من الجهة الأخرى انفتح المحمل. لذلك تجد في العجلة اثنين متقابلين، كل واحد يحرس جهة.",
+   "text_en": "You saw in lesson E105 that rolling has less friction than sliding. The other kinds rest on this: an inner ring on the shaft, an outer ring in the housing, bodies that roll between them, and a cage that keeps them apart.\n\nBall bearing: its balls run in a groove cut in both rings. The groove holds the ball from both sides, so it takes radial and thrust loads together. But the ball touches the ring in a small spot, so it carries less than rollers do. You find one like it inside the magneto in the cutaway picture of the powerplant handbook.\n\nStraight roller bearing: the roller touches the ring along a line, so it takes a large radial load. Nothing holds it from the side, so if the shaft is pushed along its length, it slides. Some high-power engines use it for the crankshaft; the 172S engine does not.\n\nTapered roller bearing: its rollers slant between two cone-shaped surfaces. It takes the radial load, and it takes thrust when the thrust pushes the rollers into the cone. If the push comes from the other side, the bearing opens. That is why a wheel has two of them facing each other, each guarding one side."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "bearing_loads",
+   "caption": "أربعة محامل تحت الحملين نفسيهما. الأجسام التي تحمل تضيء بالبرتقالي. قشرة العادي وبكرات المخروطي من مجسّم الطائرة.",
+   "caption_en": "Four bearings under the same two loads. The bodies that carry light up in orange. The plain shell and the tapered rollers are from the aircraft model.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "المحمل العادي: العمود ينزلق على غشاء زيت، والحمل القطري يتوزع على مساحة واسعة.",
+     "text_en": "The plain bearing: the shaft slides on an oil film, and the radial load is spread over a wide area."
+    },
+    {
+     "at": 0.135,
+     "show": 0.225,
+     "text": "ادفع العمود على طوله: لا شيء يمسكه في محمل أملس، فينزلق إلى الخارج.",
+     "text_en": "Push the shaft along its length: in a smooth bearing nothing holds it, and it slides out."
+    },
+    {
+     "at": 0.25,
+     "show": 0.34,
+     "text": "المحمل الكروي: تحت الحمل القطري تعمل الكرات السفلى وحدها، وكل كرة تأخذ دورها.",
+     "text_en": "The ball bearing: under the radial load only the lower balls work, and each ball takes its turn."
+    },
+    {
+     "at": 0.385,
+     "show": 0.475,
+     "text": "وتحت الحمل المحوري تعمل الكرات كلها، لأن الأخدود يمسك كل كرة من جانبيها.",
+     "text_en": "Under the thrust load all the balls work, because the groove holds each ball from both sides."
+    },
+    {
+     "at": 0.5,
+     "show": 0.59,
+     "text": "البكرات الأسطوانية تلمس على خط لا على نقطة، فتحمل حملاً قطرياً كبيراً.",
+     "text_en": "Straight rollers touch along a line and not at a point, so they take a large radial load."
+    },
+    {
+     "at": 0.635,
+     "show": 0.725,
+     "text": "لكن الدفع على طول العمود يخرجه من بينها، فهي لا تحمل المحوري.",
+     "text_en": "But a push along the shaft drives it out from between them, so they take no thrust."
+    },
+    {
+     "at": 0.75,
+     "show": 0.84,
+     "text": "البكرات المخروطية مائلة، وهي التي في العجلة. تحمل الوزن من فوق مثل الأسطوانية.",
+     "text_en": "Tapered rollers slant, and they are the ones in the wheel. They take the weight from above as the straight ones do."
+    },
+    {
+     "at": 0.885,
+     "show": 0.975,
+     "text": "والدفع إلى داخل المخروط تحمله البكرات كلها. من الجهة الأخرى يحتاج محملاً ثانياً يقابله.",
+     "text_en": "All the rollers take a push into the cone. A push from the other side needs a second bearing facing this one."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المجسّم: محمل العجلة وحلقته الخارجية، ثم قشور المحامل الرئيسية وعمود المرفق",
+   "label_en": "Open the model: the wheel bearing and its cup, then the main bearing shells and the crankshaft",
+   "parts": [
+    "wheel_bearing",
+    "bearing_cup",
+    "wheel_half",
+    "main_bearing",
+    "crankshaft"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تركب بكرات في المحرك؟",
+   "heading_en": "Why not fit rollers in the engine?",
+   "text": "إن كان التدحرج أخف احتكاكاً، فلماذا يدور عمود المرفق على قشور؟ لثلاثة أسباب. الأول أن العمود قطعة واحدة كما رأيت في الدرس E182، فلا تدخل حلقة كاملة على عنقه الأوسط، أما القشرتان فتوضعان من الجانبين. والثاني أن دفع الاحتراق ضربات، وغشاء الزيت وسادة. والثالث أن الزيت الذي يحمل العمود يبرّده أيضاً ويخرج ليرش جدران الأسطوانات.\n\nوفي العجلة العكس: لا مضخة زيت، والحمل يأتي من جهتين، ويجب أن تدور العجلة بسهولة من أول متر. فاختير محمل بكرات مخروطية معبأ بالشحم.",
+   "text_en": "If rolling has less friction, why does the crankshaft turn on shells? For three reasons. The first is that the shaft is one piece, as you saw in lesson E182, so a complete ring cannot go onto its middle journal, while two shells are laid on from both sides. The second is that the push of combustion comes in blows, and the oil film is a cushion. The third is that the oil that carries the shaft also cools it, and comes out to be thrown on the cylinder walls.\n\nIn the wheel it is the opposite: there is no oil pump, the load comes from two directions, and the wheel must turn easily from the first meter. So a tapered roller bearing packed with grease was chosen."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تفحص كل نوع",
+   "title_en": "How each kind is inspected",
+   "items": [
+    "المحمل العادي لا تراه والمحرك مجمّع. اتبع ضغط الزيت وحرارته، ونتائج تحليل الزيت (الدرس E087).",
+    "وعند الفك انظر إلى وجه القشرة: خدوش، التحام، معدن مفقود. ثم قس العنق وقارن بالدليل.",
+    "المحمل الكروي بالعين وبالإصبع: خشونة في الدوران، سطح مستوٍ على كرة، تقشر أو نقر في الأخدود.",
+    "محمل البكرات المخروطية بعد غسله وتجفيفه: لون أزرق من الحرارة، خطوط داكنة من الماء، آثار بكرات في الحلقة. التفصيل في الدرس E058."
+   ],
+   "items_en": [
+    "The plain bearing cannot be seen while the engine is assembled. Follow oil pressure and temperature, and the results of oil analysis (lesson E087).",
+    "When it is taken apart look at the face of the shell: scores, galling, missing metal. Then measure the journal and compare with the manual.",
+    "The ball bearing by eye and by feel: roughness as it turns, a flat spot on a ball, flaking or pits in the groove.",
+    "The tapered roller bearing after it is washed and dried: a blue color from heat, dark lines from water, roller marks in the cup. The details are in lesson E058."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تُدِر محملاً جافاً بالهواء المضغوط",
+   "title_en": "Do not spin a dry bearing with compressed air",
+   "text": "الصوت مغرٍ، والنتيجة خطرة. بلا شحم قد تتفكك البكرات وتتطاير فتجرح من حولها. ثبّت المحمل بيدك حتى لا يدور، ومرّر الهواء بين البكرات. وضبط المحمل وشد صامولته ونوع شحمه من دليل الصيانة.",
+   "text_en": "The sound is tempting and the result is dangerous. Without grease the rollers may come apart and fly off, and injure the people around. Hold the bearing still so that it cannot turn, and pass the air between the rollers. The bearing's adjustment, the tightening of its nut and the type of grease come from the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "عمود يحمل وزناً من فوق ويُدفع على طوله من جهة واحدة فقط. أي نوع يكفيه وحده؟",
+   "q_en": "A shaft carries a weight from above and is pushed along its length from one side only. Which kind is enough by itself?",
+   "a_ar": "الكروي، أو المخروطي إن رُكّب ليواجه جهة الدفع. البكرات الأسطوانية تحمل الوزن وتترك العمود ينزلق.",
+   "a_en": "The ball bearing, or the tapered one if it is fitted to face the push. Straight rollers carry the weight and let the shaft slide."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن المحمل العادي نوع رخيص أو قديم. هو الأنسب لمكان فيه ضربات وزيت مضغوط.\n\nثانياً: خلط بكرات محمل بحلقة محمل آخر. الاثنان اهترآ معاً ويبقيان معاً.\n\nثالثاً: شد صامولة العجلة أكثر «للأمان». الشد الزائد حمل محوري دائم، فيسخن المحمل ويتلف.",
+   "text_en": "First: thinking that the plain bearing is a cheap or old kind. It is the best one for a place with blows and pressure oil.\n\nSecond: mixing the rollers of one bearing with the cup of another. The two have worn together and stay together.\n\nThird: tightening the wheel nut more \"to be safe\". Too much tightening is a permanent thrust load, and the bearing heats up and fails."
+  },
+  {
+   "type": "text",
+   "heading": "خلاصة",
+   "heading_en": "Summary",
+   "text": "اسأل أولاً: الحمل قطري أم محوري؟ العادي ينزلق على غشاء زيت ويحمل القطري والضربات. الكروي يحمل الاثنين بحمل أقل. الأسطواني يحمل قطرياً كبيراً ولا يحمل المحوري. والمخروطي يحمل الاثنين من جهة واحدة، فيعمل أزواجاً. محرك 172S يدور على العادي، وعجلاتها على المخروطي.",
+   "text_en": "Ask first: is the load radial or thrust? The plain one slides on an oil film and takes radial loads and blows. The ball bearing takes both, but smaller ones. The straight roller takes a large radial load and no thrust. The tapered one takes both, from one side, so it works in pairs. The 172S engine turns on plain bearings, and its wheels on tapered ones."
+  }
+ ],
+ "key_terms": [
+  "plain_bearing",
+  "ball_bearing",
+  "roller_bearing",
+  "tapered_roller_bearing",
+  "radial_load",
+  "thrust_load",
+  "bearing_cage",
+  "oil_film",
+  "bearing_cup",
+  "rolling_friction",
+  "sliding_friction",
+  "wheel_bearing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "main_bearing",
+  "crankshaft",
+  "rod_bearing",
+  "wheel_bearing",
+  "bearing_cup",
+  "wheel_half"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الحمل المحوري؟",
+   "q_en": "What is a thrust load?",
+   "choices_ar": [
+    "دفع يزيح العمود إلى الجنب",
+    "وزن المحمل نفسه",
+    "ضغط الزيت على القشرة",
+    "دفع على طول العمود"
+   ],
+   "choices_en": [
+    "A push that moves the shaft sideways",
+    "The weight of the bearing itself",
+    "The pressure of the oil on the shell",
+    "A push along the length of the shaft"
+   ],
+   "answer": 3,
+   "explain_ar": "المحوري على طول المحور، والقطري بزاوية قائمة عليه.",
+   "explain_en": "Thrust is along the axis; radial is at a right angle to it."
+  },
+  {
+   "q_ar": "دُفع عمود على طوله وهو في محمل بكرات أسطوانية. ماذا يحدث؟",
+   "q_en": "A shaft in a straight roller bearing is pushed along its length. What happens?",
+   "choices_ar": [
+    "ينزلق، لأن لا شيء يمسك البكرات من الجانب",
+    "تحمل البكرات السفلى الدفع وحدها",
+    "يحمله المحمل كما يحمل الوزن",
+    "ينفتح القفص دائماً"
+   ],
+   "choices_en": [
+    "It slides, because nothing holds the rollers from the side",
+    "The lower rollers take the push alone",
+    "The bearing takes it as it takes the weight",
+    "The cage always opens"
+   ],
+   "answer": 0,
+   "explain_ar": "البكرات الأسطوانية للحمل القطري وحده.",
+   "explain_en": "Straight rollers are for radial load only."
+  },
+  {
+   "q_ar": "لماذا في العجلة محملان مخروطيان متقابلان؟",
+   "q_en": "Why does a wheel have two tapered bearings facing each other?",
+   "choices_ar": [
+    "ليتوزع الشحم فقط",
+    "لأن المحور قصير",
+    "لأن كل واحد يحمل الدفع المحوري من جهة واحدة",
+    "لتدور العجلة أبطأ"
+   ],
+   "choices_en": [
+    "Only to spread the grease",
+    "Because the axle is short",
+    "Because each one takes thrust from one side only",
+    "So that the wheel turns more slowly"
+   ],
+   "answer": 2,
+   "explain_ar": "الدفع الجانبي قد يأتي من اليمين أو اليسار، فيحرس كل محمل جهة.",
+   "explain_en": "The side push may come from the right or the left, so each bearing guards one side."
+  },
+  {
+   "q_ar": "لماذا يدور عمود المرفق على محامل عادية؟",
+   "q_en": "Why does the crankshaft turn on plain bearings?",
+   "choices_ar": [
+    "لأنها لا تحتاج زيتاً",
+    "لأن القشرتين توضعان من الجانبين، وغشاء الزيت يخمد الضربات",
+    "لأنها تحمل أكبر حمل محوري",
+    "لأن احتكاكها أقل من التدحرج"
+   ],
+   "choices_en": [
+    "Because they need no oil",
+    "Because two shells are laid on from the sides, and the oil film cushions the blows",
+    "Because they take the largest thrust load",
+    "Because their friction is lower than rolling"
+   ],
+   "answer": 1,
+   "explain_ar": "العمود قطعة واحدة، ودفع الاحتراق يأتي ضربات.",
+   "explain_en": "The shaft is one piece, and the push of combustion comes in blows."
+  },
+  {
+   "q_ar": "أدرت محملاً كروياً بإصبعك فشعرت بخشونة. ما الأرجح؟",
+   "q_en": "You turn a ball bearing with your finger and feel roughness. What is most likely?",
+   "choices_ar": [
+    "الأمر طبيعي لكل محمل",
+    "القفص مصقول أكثر من اللازم",
+    "المحمل يحتاج شداً أكثر",
+    "نقر أو تقشر في الأخدود، أو سطح مستوٍ على كرة"
+   ],
+   "choices_en": [
+    "It is normal for every bearing",
+    "The cage is polished too much",
+    "The bearing needs more tightening",
+    "Pits or flaking in the groove, or a flat spot on a ball"
+   ],
+   "answer": 3,
+   "explain_ar": "الفحص بالعين وبالإصبع معاً يكشف ما لا تراه العين وحدها.",
+   "explain_en": "Inspecting by eye and by feel together finds what the eye alone does not see."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-22 to 1-23 (bearings, radial and thrust loads, plain, ball and roller bearings; Figures 1-32 and 1-33)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-10 (magneto cutaway with a ball bearing, Figure 4-17)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-1 (oil film as a cushion, sliding and rolling friction)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4 (inspection of ball bearings and journals)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-25 (cleaning and inspecting wheel bearings), p. 13-34 (bearing cavity, cup and tapered roller bearing), p. 13-36 (axle nut), pp. 13-38 to 13-39 (blue tint of overheating, roller marks, water stains; Figures 13-67, 13-68 and 13-70)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "محامل عمود المرفق وأذرع التوصيل وعمود الكامات في محرك 172S عادية، ولا بكرات أسطوانية فيه.",
+   "reason": "PP ص 1-22 يصف المحامل العادية لهذه الأماكن عموماً، والأسطوانية للمحركات القوية؛ يُطابق مع كتالوج قطع هذا المحرك الذي لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "سحب المروحة على عمود المرفق يحمله وجه جانبي في أحد المحامل العادية.",
+   "reason": "PP ص 1-22 يقول إن بعض المحامل العادية صُمّمت لتحمل الدفع المحوري؛ موضع هذا الوجه في محرك 172S يُطابق مع كتالوج قطعه الذي لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "في كل عجلة من عجلات 172S محملان مخروطيان متقابلان.",
+   "reason": "AF ص 13-34 يصف العجلة ذات النصفين عموماً، والمجسّم يرسم الخارجي وحده؛ يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "المحمل المخروطي الواحد يحمل الدفع المحوري من جهة واحدة.",
+   "reason": "PP ص 1-22 يقول إنه يحمل الحملين بلا ذكر الجهة؛ الجهة نتيجة من شكل المخروط، يراجعها مختص."
+  },
+  {
+   "claim_ar": "المحمل الكروي يحمل أقل من البكرات لأنه يلامس في بقعة لا في خط.",
+   "reason": "معرفة هندسية عامة لا ترد بنصها في صفحات PP المقروءة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

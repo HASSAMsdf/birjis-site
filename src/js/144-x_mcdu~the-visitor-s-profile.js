@@ -129,7 +129,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-my]"); if(!b) return; const k=b.dataset.my.split(":");
   if(k[0]==="edit"){ e.preventDefault(); myProfileEdit(); }
   else if(k[0]==="assess"){ e.preventDefault(); if(typeof myAssessOpen==="function") myAssessOpen(); }
-  else if(k[0]==="go"){ e.preventDefault(); if(k[1]==="tab"){ try{ setTab(k[2]); }catch(er){} } else if(k[1]==="book"){ try{ const bk=k[2]; let i=0; const ds=LESSONS[bk]||[]; for(let j=0;j<ds.length;j++){ if(lesOn(bk,j)&&!LDONE.has(bk+":"+j)){ i=j; break; } } uiOpenLesson(bk,i); }catch(er){} } }
+  else if(k[0]==="go"){ e.preventDefault(); if(k[1]==="tab"){ try{ setTab(k[2]); }catch(er){} } else if(k[1]==="book"){ try{ const bk=k[2]; let i=0; for(const j of lesOrd(bk)){ if(lesOn(bk,j)&&!LDONE.has(bk+":"+j)){ i=j; break; } } uiOpenLesson(bk,i); }catch(er){} } }
   else if(k[0]==="lesson"){ e.preventDefault(); try{ uiOpenLesson(k[1],k[2]); }catch(er){} }
 });
 document.addEventListener("my-profile",()=>myRefreshHome());

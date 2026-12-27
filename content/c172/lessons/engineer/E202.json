@@ -1,0 +1,345 @@
+{
+ "id": "E202",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 243,
+ "title_ar": "الموزّع: شرارة لكل أسطوانة",
+ "title_en": "The distributor: one spark to each cylinder",
+ "ata": [
+  "74",
+  "74-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف طريق الجهد العالي داخل الموزّع من الملف إلى سلك الإشعال.",
+  "أن يشرح لماذا يدور الموزّع بنصف سرعة عمود المرفق.",
+  "أن يحدد أي سلك يُركّب في كل قطب من كتلة الموزّع.",
+  "أن يشرح كيف تصير الرطوبة وميضاً سطحياً ثم مسار كربون دائماً."
+ ],
+ "objectives_en": [
+  "Describe the way of the high voltage inside the distributor, from the coil to the ignition lead.",
+  "Explain why the distributor turns at half the crankshaft's speed.",
+  "Say which lead goes to each post of the distributor block.",
+  "Explain how moisture leads to flashover and then to a lasting carbon track."
+ ],
+ "summary_ar": "ذراع واحدة تدور أمام أربعة أقطاب، فتسلّم كل شرارة إلى سلكها. ترى هنا لماذا نصف السرعة، وكيف يُرتَّب السلك مع القطب، وما الذي يجعل شرارة سليمة تذهب إلى الأسطوانة الخطأ.",
+ "summary_en": "One arm turns in front of four posts and hands each spark to its lead. See why it runs at half speed, how leads are matched to posts, and what makes a sound spark go to the wrong cylinder.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "خشونة تجف ثم تعود",
+   "heading_en": "Roughness that dries out and comes back",
+   "text": "صباح رطب. في فحص المغانيط تهبط الدورات كثيراً على أحد الماغنيتوين ويهتز المحرك. بعد دقائق يسخن المحرك وتختفي الخشونة، فيقال: «رطوبة وذهبت». بعد أسبوع تعود الخشونة في يوم جاف، ولا تختفي.\n\nالنقاط سليمة والملف سليم، والشرارة تولد قوية كما رأيت في الدرس E201. لكنها تذهب إلى المكان الخطأ. والقطعة التي تقرر إلى أين تذهب الشرارة هي الموزّع (Distributor).",
+   "text_en": "A damp morning. In the magneto check the RPM drops a lot on one magneto and the engine shakes. A few minutes later it is warm and the roughness is gone, so someone says: \"It was moisture, and it has dried.\" A week later the roughness is back on a dry day, and this time it stays.\n\nThe points are good and the coil is good, and the spark is born strong, as you saw in lesson E201. But it goes to the wrong place. The part that decides where the spark goes is the distributor."
+  },
+  {
+   "type": "text",
+   "heading": "ذراع وأربعة أقطاب",
+   "heading_en": "One arm and four posts",
+   "text": "في الموزّع قطعتان. الأولى تدور: ترس من مادة عازلة، مدفون فيه موصل معدني ينتهي بذراع. اسمها دوّار الموزّع (Distributor rotor). والثانية ثابتة: كتلة الموزّع (Distributor block)، وهي عازلة أيضاً، وفيها قطع معدنية مرتبة في دائرة، نسميها هنا أقطاب الموزّع. لكل قطب سلك إشعال واحد.\n\nيصل الجهد العالي من الملف الثانوي إلى وسط الدوّار، ويسير إلى طرف الذراع. وحين تقابل الذراع قطباً يقفز الجهد فجوة هواء صغيرة إليه، ثم يمضي في السلك إلى الشمعة. الذراع لا تلمس القطب أبداً. الفجوة تمنع الاحتكاك، ولا توقف جهداً بهذا الارتفاع.",
+   "text_en": "The distributor has two pieces. The first one turns: a gear made of insulating material, with a metal conductor buried in it that ends in an arm. It is called the distributor rotor. The second one stands still: the distributor block. It insulates as well, and it carries metal pieces set in a circle, which we call the distributor's posts here. Each post has one ignition lead.\n\nThe high voltage comes from the secondary coil to the middle of the rotor and runs to the tip of the arm. When the arm faces a post, the voltage jumps a small air gap to it and goes on through the lead to the spark plug. The arm never touches the post. The gap prevents rubbing, and it does not stop a voltage this high."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا نصف السرعة؟",
+   "heading_en": "Why half the speed?",
+   "text": "في المحرك رباعي الأشواط تحتاج كل أسطوانة إلى شرارة واحدة كل دورتين لعمود المرفق. راجع الدرس E141. إذن يجب أن تمر الذراع أمام كل قطب مرة واحدة كل دورتين. فإذا دار العمود دورتين دارت الذراع دورة واحدة: نصف السرعة.\n\nهذه القاعدة لكل محرك رباعي الأشواط، مهما كان عدد أسطواناته. والذي ينفذها ترسان: ترس صغير على عمود المغناطيس يدير ترس الموزّع. في رسمنا مغناطيس بقطبين يعطي شرارتين في كل دورة من دوراته، فيدور بسرعة عمود المرفق. وأسنان ترس الموزّع ضعف أسنان الصغير، فيدور بنصف سرعته وبالاتجاه المعاكس.",
+   "text_en": "In a four-stroke engine each cylinder needs one spark for every two turns of the crankshaft. See lesson E141. So the arm must pass each post once in two turns. When the shaft makes two turns, the arm makes one: half the speed.\n\nThis rule holds for every four-stroke engine, whatever its number of cylinders. Two gears carry it out: a small gear on the magnet's shaft turns the distributor's gear. In our drawing the magnet has two poles and gives two sparks in each of its turns, so it runs at the crankshaft's speed. The distributor's gear has twice the teeth of the small one, so it runs at half its speed and in the opposite direction."
+  },
+  {
+   "type": "text",
+   "heading": "القطب يقول متى، والسلك يقول أين",
+   "heading_en": "The post says when, the lead says where",
+   "text": "الأقطاب مرقّمة باتجاه دوران الذراع: القطب التالي هو الذي ستصل إليه بعد نصف دورة من عمود المرفق. فالرقم على الكتلة يعني «الشرارة الأولى، الثانية، الثالثة، الرابعة»، ولا يعني رقم الأسطوانة. رأيت هذه القاعدة في الدرس E142، وهنا سببها: الذراع لا تعرف إلا الدور.\n\nالذي يحوّل الدور إلى مكان هو السلك. مع ترتيب الإشعال 1-3-2-4 في رسمنا يذهب سلك القطب 2 إلى الأسطوانة 3، وسلك القطب 3 إلى الأسطوانة 2. لهذا يتقاطع سلكان في الحزمة، وهذا صحيح.",
+   "text_en": "The posts are numbered in the direction in which the arm turns: the next post is the one it reaches after half a turn of the crankshaft. So the number on the block means \"first, second, third, fourth spark\", not the cylinder's number. You met this rule in lesson E142, and here is its reason: the arm knows nothing but whose turn it is.\n\nWhat turns a turn into a place is the lead. With the firing order 1-3-2-4 of our drawing, the lead of post 2 goes to cylinder 3, and the lead of post 3 goes to cylinder 2. That is why two leads cross in the harness, and it is right."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "distributor_arm",
+   "caption": "ذراع الموزّع توزع أربع شرارات في دورتين من عمود المرفق، ثم وميض على سطح الكتلة",
+   "caption_en": "The distributor's arm hands out four sparks in two turns of the crankshaft, then a flashover on the block's surface",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.03,
+     "text": "في أعلى الماغنيتو كتلة الموزّع، ولكل سلك إشعال مقبس فيها.",
+     "text_en": "High in the magneto sits the distributor block, with a socket for each ignition lead."
+    },
+    {
+     "at": 0.06,
+     "show": 0.15,
+     "text": "نرفع الكتلة فيظهر ترس الموزّع وذراعه، يديره الترس الصغير على عمود المغناطيس.",
+     "text_en": "Lift the block away, and there is the distributor's gear with its arm, turned by the small gear on the magnet's shaft."
+    },
+    {
+     "at": 0.19,
+     "show": 0.265,
+     "text": "الذراع أمام القطب 1: تقفز الشرارة الفجوة، وتمضي في السلك إلى الأسطوانة 1.",
+     "text_en": "The arm faces post 1: the spark jumps the gap and runs through the lead to cylinder 1."
+    },
+    {
+     "at": 0.3,
+     "show": 0.405,
+     "text": "نصف دورة لعمود المرفق، وربع دورة للذراع: القطب 2، وسلكه يذهب إلى الأسطوانة 3.",
+     "text_en": "Half a turn of the crankshaft, a quarter turn of the arm: post 2, and its lead goes to cylinder 3."
+    },
+    {
+     "at": 0.44,
+     "show": 0.725,
+     "text": "ثم القطبان 3 و4 إلى الأسطوانتين 2 و4. دورتان للعمود، ودورة واحدة للذراع، وعدنا إلى البداية.",
+     "text_en": "Then posts 3 and 4, to cylinders 2 and 4. Two turns of the shaft, one turn of the arm, and we are back at the start."
+    },
+    {
+     "at": 0.75,
+     "show": 0.86,
+     "text": "رطوبة على سطح الكتلة: تترك الشرارة سلكها، وتجري على السطح المبلل إلى القطب المجاور.",
+     "text_en": "Moisture on the block's surface: the spark leaves its own lead and runs over the wet surface to the neighboring post."
+    },
+    {
+     "at": 0.88,
+     "show": 0.96,
+     "text": "جف السطح، لكن بقي مسار كربون موصل، فتستمر الشرارة على الطريق الخطأ.",
+     "text_en": "The surface has dried, but a conducting carbon track remains, and the spark keeps to the wrong path."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ترس الموزّع وذراعه، وكتلة الموزّع ومقابسها، وسلك إشعال واحد إلى شمعته",
+   "label_en": "Show on the airplane: the distributor gear with its arm, the distributor block with its sockets, and one ignition lead to its spark plug",
+   "parts": [
+    "distributor_gear",
+    "distributor_block",
+    "ignition_lead",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "موزّعان في المحرك",
+   "heading_en": "Two distributors on the engine",
+   "text": "كل ماغنيتو له موزّعه وأسلاكه الأربعة. وفي كل أسطوانة شمعتان، واحدة من كل موزّع. في 172S يشعل الماغنيتو الأيمن الشمعات السفلية في الأسطوانتين اليمنيين والعلوية في اليسريين. والأيسر يشعل السفلية في اليسريين والعلوية في اليمنيين.\n\nلذلك يفيد فحص المغانيط هنا. إذا ظهرت الخشونة على R وحده فالعيب في طريق الماغنيتو الأيمن: موزّعه أو أسلاكه أو شمعاته.",
+   "text_en": "Each magneto has its own distributor and its own four leads. Every cylinder has two spark plugs, one from each distributor. In the 172S the right magneto fires the lower plugs of the two right cylinders and the upper plugs of the two left ones. The left magneto fires the lower plugs of the left cylinders and the upper plugs of the right ones.\n\nThat is why the magneto check helps here. If the roughness shows only on R, the fault lies on the right magneto's way: its distributor, its leads or its plugs."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الإشعال. الموقعان R وL يشغّلان المحرك على موزّع واحد",
+   "label_en": "Show in the cockpit: the ignition switch. The positions R and L run the engine on one distributor",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين يترك الجهد طريقه",
+   "heading_en": "When the voltage leaves its path",
+   "text": "الجهد العالي يأخذ أسهل طريق. إذا تجمعت رطوبة على سطح الكتلة وجد طريقاً على السطح المبلل، فيجري إلى الأرض أو إلى قطب آخر بدل قطبه. هذا هو الوميض السطحي (Flashover). تُحرم أسطوانة من شرارتها، وقد تأتي شرارة لأسطوانة أخرى في غير وقتها، فيبدأ الاشتعال قبل أوانه، وهذا يؤذي المحرك.\n\nوالأسوأ ما يبقى بعده. الوميض يحرق الأوساخ والزيت على السطح ويترك خطاً رفيعاً كأنه مرسوم بقلم رصاص، هو مسار الكربون (Carbon tracking). والكربون موصل. فحين يجف السطح تستمر الشرارة على الخط نفسه. هذا تفسير المحرك في البداية.",
+   "text_en": "High voltage takes the easiest way. If moisture gathers on the block's surface, the voltage finds a way along the wet surface and runs to ground or to another post instead of its own. This is flashover. One cylinder loses its spark, and another may get a spark at the wrong time, so its charge lights too early, and that hurts the engine.\n\nWorse is what it leaves behind. The flashover burns the dirt and oil on the surface and leaves a line as thin as a pencil line, the carbon track. Carbon conducts. When the surface dries, the spark goes on along the same line. That explains the engine at the beginning."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "لماذا للماغنيتو فتحات تهوية؟",
+   "title_en": "Why does a magneto have vents?",
+   "text": "القفز في فجوات الهواء ينتج غازات أكّالة مثل الأوزون، والحرارة المتغيرة تكثف الرطوبة. الهواء المار يطرد الاثنين. لذلك تُشمّع القطع العازلة، وتبقى الفتحات سالكة، ولا يدخلها زيت. وفي الارتفاع يقل ضغط الهواء فيسهل القفز في غير مكانه.",
+   "text_en": "The jumping across air gaps makes corrosive gases such as ozone, and changing temperatures condense moisture. The air that passes carries both away. That is why the insulating parts are waxed, the vents are kept clear, and no oil may get in. At altitude the air pressure is lower, so jumping in the wrong place gets easier."
+  },
+  {
+   "type": "steps",
+   "title": "سلك وقطب: بلا خطأ",
+   "title_en": "Lead and post without a mistake",
+   "items": [
+    "اكتب على كل سلك رقم أسطوانته قبل أن تنزعه.",
+    "خذ ترتيب الإشعال من وثيقة هذا المحرك، لا من رسم ولا من محرك آخر.",
+    "السلك الذاهب إلى أول أسطوانة تشتعل يوضع عند القطب 1، والثانية عند 2، وهكذا.",
+    "افحص الاستمرارية من طرف كل سلك إلى قطبه. راجع الدرس E139.",
+    "انظر إلى سطح الكتلة والدوّار تحت ضوء قوي: لا شق ولا خط رفيع ولا زيت. التنظيف والتشميع كما يقول دليل صانع الماغنيتو."
+   ],
+   "items_en": [
+    "Mark each lead with its cylinder's number before you take it off.",
+    "Take the firing order from this engine's document, not from a drawing or another engine.",
+    "The lead of the first cylinder to fire goes to post 1, the second to post 2, and so on.",
+    "Check the continuity from each lead's end to its post. See lesson E139.",
+    "Look at the surface of the block and the rotor in strong light: no crack, no thin line, no oil. Clean and wax as the magneto maker's manual says."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "ماغنيتو فُكّ وجُمع، ونُسي أن تُقابَل علامتا الترسين، فأُدخل ترس الموزّع مزاحاً عن موضعه. النقاط تفتح في وقتها والملف سليم. ماذا يحدث؟",
+   "q_en": "A magneto was taken apart and put together, and the marks on the two gears were not matched, so the distributor's gear went in out of its place. The points open on time and the coil is good. What happens?",
+   "a_ar": "لحظة فتح النقاط لا تكون الذراع أمام قطبها، فتكبر الفجوة التي يجب أن يقفزها الجهد. تضعف الشرارة أو تذهب إلى قطب آخر. لذلك يُشترط لكل شرارة ثلاثة: المغناطيس عند فجوة E، والنقاط بدأت تفتح، والذراع أمام قطبها.",
+   "a_en": "At the moment the points open the arm does not face its post, so the gap that the voltage must jump gets bigger. The spark is weak or goes to another post. That is why every spark needs three things: the magnet at the E-gap, the points beginning to open, and the arm in front of its post."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أصل القطب 3 بالأسطوانة 3.» الرقم على الكتلة دور لا مكان.\n\n«السلكان المتقاطعان خطأ في التركيب.» مع ترتيب الإشعال لا بد من تقاطع. اتبع الرقم لا الشكل.\n\n«جفّت فانتهت المشكلة.» مسار الكربون يوصل وهو جاف.",
+   "text_en": "\"I join post 3 to cylinder 3.\" The number on the block is a turn, not a place.\n\n\"The two crossed leads are an installation mistake.\" With the firing order some leads must cross. Follow the number, not the look.\n\n\"It has dried, so the problem is over.\" A carbon track conducts when it is dry."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "دوّار الموزّع يدور بنصف سرعة عمود المرفق، فتمر ذراعه أمام كل قطب مرة كل دورتين. الأقطاب مرقّمة حسب الدور، والأسلاك توصل الدور إلى الأسطوانة حسب ترتيب الإشعال. والسطح النظيف الجاف يبقي الجهد في طريقه. لكن كيف تولد شرارة قوية والمحرك يدور ببطء عند التشغيل؟ هذا عمل الوصلة الدافعة في الدرس E203.",
+   "text_en": "The distributor rotor turns at half the crankshaft's speed, so its arm passes each post once in two turns. The posts are numbered by turn, and the leads carry that turn to a cylinder according to the firing order. A clean, dry surface keeps the voltage on its way. But how is a strong spark born while the engine turns slowly at the start? That is the work of the impulse coupling in lesson E203."
+  }
+ ],
+ "key_terms": [
+  "distributor",
+  "distributor_rotor",
+  "distributor_block",
+  "firing_order",
+  "ignition_harness",
+  "four_stroke_cycle",
+  "gear_ratio",
+  "flashover",
+  "carbon_tracking",
+  "preignition",
+  "secondary_coil",
+  "magneto_check"
+ ],
+ "facts_used": [],
+ "parts": [
+  "distributor_gear",
+  "distributor_block",
+  "ignition_lead",
+  "ignition_harness",
+  "magneto_rotor",
+  "magnetos",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "دار عمود المرفق دورتين في محرك رباعي الأشواط. كم دورة دارت ذراع الموزّع؟",
+   "q_en": "The crankshaft of a four-stroke engine has made two turns. How many turns has the distributor's arm made?",
+   "choices_ar": [
+    "أربع دورات",
+    "دورتين",
+    "نصف دورة",
+    "دورة واحدة"
+   ],
+   "choices_en": [
+    "Four turns",
+    "Two turns",
+    "Half a turn",
+    "One turn"
+   ],
+   "answer": 3,
+   "explain_ar": "كل أسطوانة تحتاج إلى شرارة واحدة كل دورتين، فتمر الذراع على كل الأقطاب مرة واحدة في هذه المدة.",
+   "explain_en": "Each cylinder needs one spark in two turns, so in that time the arm passes all the posts once."
+  },
+  {
+   "q_ar": "ترتيب الإشعال 1-3-2-4. إلى أي أسطوانة يذهب السلك المركّب عند القطب 3؟",
+   "q_en": "The firing order is 1-3-2-4. To which cylinder does the lead at post 3 go?",
+   "choices_ar": [
+    "الأسطوانة 1",
+    "الأسطوانة 2",
+    "الأسطوانة 3",
+    "الأسطوانة 4"
+   ],
+   "choices_en": [
+    "Cylinder 1",
+    "Cylinder 2",
+    "Cylinder 3",
+    "Cylinder 4"
+   ],
+   "answer": 1,
+   "explain_ar": "القطب 3 يعني الشرارة الثالثة. والثالثة في 1-3-2-4 هي الأسطوانة 2.",
+   "explain_en": "Post 3 means the third spark, and the third in 1-3-2-4 is cylinder 2."
+  },
+  {
+   "q_ar": "كيف ينتقل الجهد العالي من ذراع الموزّع إلى القطب؟",
+   "q_en": "How does the high voltage get from the distributor's arm to the post?",
+   "choices_ar": [
+    "بقفز فجوة هواء صغيرة",
+    "بفرشة تحتك بالقطب",
+    "بسلك مرن بينهما",
+    "عبر نقاط القطع"
+   ],
+   "choices_en": [
+    "It jumps a small air gap",
+    "Through a brush that rubs on the post",
+    "Through a flexible wire between them",
+    "Through the breaker points"
+   ],
+   "answer": 0,
+   "explain_ar": "الذراع لا تلمس القطب. الفجوة صغيرة، والجهد يكفي لعبورها ثم لعبور فجوة الشمعة.",
+   "explain_en": "The arm does not touch the post. The gap is small, and the voltage is enough to cross it and then the gap of the plug."
+  },
+  {
+   "q_ar": "ظهرت خشونة في الرطوبة ثم بقيت بعد أن جف الماغنيتو. ما التفسير الأقرب؟",
+   "q_en": "Roughness appeared in damp weather and stayed after the magneto had dried. What is the likeliest explanation?",
+   "choices_ar": [
+    "المكثف امتلأ بالماء",
+    "الذراع صارت أقصر",
+    "وميض سطحي ترك مسار كربون يوصل وهو جاف",
+    "الترسان غيّرا نسبتهما"
+   ],
+   "choices_en": [
+    "The capacitor has filled with water",
+    "The arm has become shorter",
+    "A flashover left a carbon track that conducts when dry",
+    "The two gears have changed their ratio"
+   ],
+   "answer": 2,
+   "explain_ar": "الوميض يحرق ما على السطح ويترك كربوناً موصلاً، فتستمر الشرارة على الخط نفسه بعد الجفاف.",
+   "explain_en": "The flashover burns what lies on the surface and leaves conducting carbon, so the spark keeps to the same line after drying."
+  },
+  {
+   "q_ar": "الخشونة تظهر على الموقع L وحده. أين تبحث أولاً؟",
+   "q_en": "The roughness shows only in the L position. Where do you look first?",
+   "choices_ar": [
+    "في مكبس الأسطوانة الأولى",
+    "في البطارية",
+    "في موزّع الماغنيتو الأيمن",
+    "في موزّع الماغنيتو الأيسر وأسلاكه وشمعاته"
+   ],
+   "choices_en": [
+    "In the piston of the first cylinder",
+    "In the battery",
+    "In the right magneto's distributor",
+    "In the left magneto's distributor, leads and plugs"
+   ],
+   "answer": 3,
+   "explain_ar": "على L يعمل المحرك بالماغنيتو الأيسر وحده، فكل عيب في طريقه يظهر هناك.",
+   "explain_en": "In L the engine runs on the left magneto alone, so any fault on its way shows there."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-16 (firing order of a four-cylinder opposed engine); Chapter 4, p. 4-3 (three conditions for the spark); p. 4-6 (distributor rotor and block, air gap, half the crankshaft speed on all four-stroke engines, posts numbered in the rotor's direction, sparking order) and Figure 4-10; p. 4-7 (post to cylinder, venting, flashover, carbon tracking, ozone, altitude, ignition harness); p. 4-33 (leads marked and connected to the block in firing order, continuity check); p. 4-41 (dielectric inspection, cleaning and waxing)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19, p. 8-15 (distributor block: cracks and burned areas, the wax coating is not removed, no solvents); p. 8-16 (magneto ventilators not blocked)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 to 7-35 (which magneto fires which plugs, ignition switch positions)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في ماغنيتو هذا المحرك ترس صغير على عمود المغناطيس يدير ترس الموزّع بنصف السرعة، وعلى الترسين علامتان.",
+   "reason": "The parts catalog of this engine's magneto was not opened. PP p. 4-6 proves the half speed for all four-stroke engines and Figure 4-17 (p. 4-10) shows such gears in a magneto of this kind; the teeth, the two poles and the magnet's speed are the drawing's choice."
+  },
+  {
+   "claim_ar": "ترتيب الإشعال 1-3-2-4 وترقيم الأسطوانات في الرسم.",
+   "reason": "Chosen for the drawing as in lesson E142; this engine's own order is read in the engine maker's document."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

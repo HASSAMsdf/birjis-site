@@ -604,7 +604,7 @@
 
 ## الحركات، الموجة الثالثة (برومت 8، أُضيف 2026-12-24)
 - [ ] **نص `E007` (يحتاج رأي كاتب، والنص ما تغيّر):** يگول المالك ياخذ «الأصل» والهيئة تاخذ نسخة. وثيقة FAA AC 43.9-1G القسم 9 تگول نسخة موقّعة للمالك ونسخة للهيئة بلا كلمة «الأصل»؛ الحركة تمشي على الوثيقة.
-- [ ] **نص `P021` و`E086`، ترتيب الزيت (والنص ما تغيّر):** النص يذكر المرشح قبل المبرّد، ودليل المعلومات القسم 7 يمشّي الزيت للمبرّد ثم للمرشح. الحركة على الدليل؛ النصّان يحتاجون تصحيح.
+- [x] **نص `P021` و`E086`، ترتيب الزيت (انصلح 2026-12-27 على دليل المعلومات ص 7-21، وياه مختبر الزيت وبطاقة المرشح):** النص يذكر المرشح قبل المبرّد، ودليل المعلومات القسم 7 يمشّي الزيت للمبرّد ثم للمرشح. الحركة على الدليل؛ النصّان يحتاجون تصحيح.
 - [ ] **نص `P022`:** فقرة الإشعال الإلكتروني بيها ملاحظة تحرير («حسب بحث سابق بعده يتأكد») مو مكانها نص الدرس.
 - [ ] **`P002`:** الصورة تبيّن ثلاث هبوطات، والرقم بعده needs_review (‏14 CFR 61.57 ما انفتح)؛ الكلام يگول «العدد المطلوب».
 - [ ] **`E020`:** مكان خط الإسناد من نص الدرس نفسه، ويتأكد من TCDS وقسم الوزن بالدليل.
@@ -820,7 +820,7 @@
 
 كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
 
-- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 says both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was not touched.
+- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 said that both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was corrected on 2026-12-27.
 - **P214:** The general AFH procedure has a small push before leveling the wings, and the 172S procedure for a spiral in cloud (NAV3-IM p. 3-29) does not. The older 172S manual (IM p. 3-18) uses coordinated aileron and rudder there, while the newer one takes the feet off the pedals. The lesson gives the difference and puts the airplane's own handbook first; an instructor should confirm this.
 - **P215:** The upset limits are the FAA's training definition, not limits of the 172S; they stay needs_review until a person has looked at them.
 - **P217:** A flight instructor should confirm the clock trick and the gust habit, because no printed source was found for either.
@@ -1019,6 +1019,47 @@
 - `P261`: The lesson gives the general 10-degree limit and also points to the 172S book's own timed turn, which uses a different bank (15 degrees for 60 seconds, NAV3 p. 3-26/3-27). The lesson explains the difference without printing the numbers; an instructor should confirm this is how it should be taught. Emergency radio rules (121.5, 7700) are from the American AIM.
 - `P262`: Statistics and migration months are American; months for Iraq need a local source. The propeller and induction filter remark, 'power first', and the go-around advice are inferences. AIM encourages the landing light while the 172S book (NAV3 p. 4-30) prefers the taxi light alone for visibility; the lesson says to follow the airplane's book.
 
+## دروس التوسعة، دفعة الصيانة والكهرباء (E212، E215–E224، E226–E236): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E215`: PP p. 10-1 uses TBO for the hours left, against its own Glossary p. G-27; the lesson follows the Glossary meaning.
+- `E217`: The books differ: GEN p. 10-33/10-34 says demagnetizing between shots is not normally required, AC 43.13-1B p. 5-25/5-27 asks for it. The lesson says the procedure may require it. The steel of the 172S engine mount and crankshaft is not named in the maintenance manual pages in the library (already in needs_review).
+- `E218`: AC 43.13-1B p. 5-29 calls penetrant generally more sensitive than magnetic particles on steel, while GEN p. 10-18/10-19 recommends magnetic particles for magnetic parts; the lesson follows GEN. The wheel maker's manual was not opened (in needs_review).
+- `E219`: Errors in the handbooks, not used in the lesson: GEN Figure 10-6 says ultrasonic inspection does not indicate depth, against GEN p. 10-23; AC 43.13-1B p. 5-17 gives an eddy current range up to 500 MHz that looks like a misprint.
+- `E220`: IM p. 8-12 asks for the propeller to be turned by hand every week, while NAV3 p. 8-13 says the engine maker does not recommend it in storage. The lesson follows the newer text; a human should check the engine maker's current bulletin. The respraying rule on PP p. 8-21 is written for engines stored in a shipping case.
+- `E221`: The final exploded view is a little small on a phone. PP p. 8-2 and AC p. 8-2 differ on when the engine may be run after a sudden reduction in speed; the lesson follows the stricter one.
+- `E222`: E086 says to start with the gauge and sensor when pressure is low and temperature normal, while E222 reads the dipstick first (PP p. 10-37 lists oil supply first, PP p. 6-19 lists the gauge first). Settled on 2026-12-27: E086 now also reads the dipstick first, then the gauge and its sensor. Measuring with a known-good gauge at the engine port is not described in the cited pages; the lesson leaves the method to the maintenance manual. The Arabic term for the half-split method awaits glossary review.
+- `E224`: The handbooks differ. GEN p. 12-90 puts 1.240 at the lower edge of medium charge, while AF p. 9-22 calls it one third discharged. GEN needs no correction from 70 to 90 °F, while AF corrects from 80 °F. The lesson follows AF, and a battery technician should confirm that choice.
+- `E226`: The claim that extra resistance in the sense wire or the unit's ground raises the bus voltage is sound reasoning, but no library page states it. It stays in needs_review for a technician.
+- `E227`: The validator warning for the bare number 10 (the wire size) stays on purpose. AF chapter 9 has misprints in this section, so the drops were worked out from the PP p. 4-51 table.
+- `E228`: The clearance from control cables differs between references: 3 in in PP p. 4-57, 1/2 in under light hand pressure in AF p. 9-82 and AC p. 11-53. The maintenance manual decides. The meaning of the changed letter in the example mark is read from the drawing only and stays in needs_review. The lower half of the picture is rather empty after step 3.
+- `E229`: No library page describes a pull test of a crimp, forbids a second squeeze, or lists the visual marks. All three are in needs_review for an avionics technician.
+- `E230`: splice.end_distance stays needs_review, as the rules ask.
+- `E231`: The three bundle facts stay needs_review, as the rules ask.
+- `E233`: The handbooks contradict themselves on two switch types: AF p. 9-97 calls the SPDT 'ON in both positions' beside a center OFF, and GEN p. 12-30 describes the DPST with the DPDT text. The lesson follows the correct meaning.
+- `E234`: elec.stby_batt_min is marked verified in content/facts/c172s.json but its page (loc) is empty, and I did not see the value at its source; someone should add the page.
+- `E235`: Errors in the handbooks, avoided by the lesson: GEN p. 7-7 names 6061 under the 7000 series; AF p. 4-30 says 3003 contains magnesium, while GEN p. 7-7/7-8 says manganese. The alloy of each 172S part is in the structural repair manual, which was not opened.
+- `E236`: The books differ on 2017 rivets: AC 43.13-1B p. 4-19 asks for cold storage only above a certain diameter, GEN p. 7-24 and older lesson E029 say it for all. The lesson speaks of 2024 only; E029 may need a small correction, which I did not make. GEN p. 7-52 and AF p. 4-31 call icebox rivets 'annealed'; the lesson corrects this.
+
+## دروس التوسعة E237–E251 (الصفائح والبرشام، الفرامل والإطارات): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E237`: GEN p. 7-56 points to the wrong figure for the head marks (they are in Fig. 7-35). The marks actually used on each row of the 172S are only in the structural repair manual, which was not opened; the lesson sends the student there.
+- `E238`: The handbook disagrees with itself: usual pitch 4 to 6D on p. 4-34, 6 to 8D at Fig. 4-81; the spacing on p. 4-33 is not the same as the minimum in Fig. 4-80. The lesson follows p. 4-34 and Fig. 4-80. The five needs_review notes on the worked example can be closed: I saw all five values on AF p. 4-34.
+- `E239`: The books differ on the smallest shop head width: AF Fig. 4-76 accepts 1.25D, AC 43.13 Fig. 4-6 asks for 1.5D. The lesson gives only the preferred shape and keeps its needs_review note.
+- `E240`: The sources differ on the drill: AF p. 4-44 to 4-46 says one size smaller (another figure for flush rivets), AC 43.13 p. 4-12 allows the same size as the shank. The lesson follows AF and gives no figure.
+- `E241`: GEN p. 7-58 says mechanical-lock rivets can in most cases replace solid ones one for one, while AF and AC 43.13 restrict them; the lesson takes the stricter rule. Where the manufacturer authorizes blind rivets on the 172S needs the structural repair manual, not opened (needs_review kept).
+- `E243`: The opening story (elevator hinge changed because of a small dent) is an invented example that rests on the general rule, not on a 172S page. The scene packs to 5880 of 6000 bytes, so there is almost no room for later additions.
+- `E244`: AF 4-90 lets some small stop-drilled cracks count as negligible, while AC 43.13 p. 4-40 asks for reinforcement: the lesson follows 'only when the maker's manual allows it', which a mechanic should confirm. Two needs_review items: looking again after drilling, and cracks starting at rivet holes on the 172S.
+- `E245`: That the 172S wheel piston has a larger area than its master cylinder piston has no public source and stays needs_review.
+- `E246`: AF 12-3 says the seals of one fluid suit none of the others, against AF 12-2 on polyalphaolefin: the lesson follows 12-2. Four needs_review items have no opened page in these words: automotive brake fluid, the swollen butyl ring making the piston stick, the seal material of the 172S, and worn linings lowering the fluid level (added by me from E060).
+- `E247`: Which seals the 172S brakes and nose strut use, and whether they have backup rings, must be read in the airplane's parts catalog, which was not available.
+- `E248`: The bleeding method for the 172S, and whether a lining wetted by fluid is cleaned or replaced, must come from the maintenance manual, which was not available.
+- `E250`: The sources give two wear limits: AC 43.13-1B says the base of any groove at any spot, while AF 13-79 says more than 1/8 of the circumference when the maker gives no instructions. The lesson teaches the stricter one and sends the student to the maintenance manual. Whether a given airplane has inner tubes must be read in its own equipment list.
+- `E251`: AF 13-37 and AC 43.13-1B par. 9-16/9-17 say to deflate before removing the wheel, while AF 13-84 allows an airworthy assembly to come off inflated. The lesson teaches the safer rule; the 172S maintenance manual decides and was not available.
+
 ## 82 قطعة: الجناح والأضواء والبدن والذيل (القائمة الثالثة، 2026-12-27)
 
 كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
@@ -1115,6 +1156,32 @@
 - `beacon_lens`: The manuals give neither the colour of the beacon nor its light source. Red comes from the airframe handbook and the part's name (in needs_review).
 - `beacon_lamp`: The lamp type is not in the manuals; an older filament lamp is drawn and the card says so. Newer aircraft may have an LED unit.
 - `tail_light_lens`: The white colour is from the airframe handbook, not the 172S manuals (in needs_review). For all 20 cards the camera is still zero and waits for fill_part_geometry.
+
+## دروس التوسعة E182–E197 وE207–E211: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E182`: The one-piece nitrided shaft, hollow crankpins and three main bearings are general or taken from the model. They still need the engine's parts catalogue (already in needs_review).
+- `E183`: The rod's exact type and I-shaped shank on this engine need the parts catalogue. A specialist should confirm that air drives a fixed-pitch propeller past its limit in a fast descent (needs_review).
+- `E184`: Which main bearing carries the propeller's thrust on this engine, and the two tapered bearings in each wheel, need the parts catalogue and the maintenance manual (needs_review).
+- `E185`: The floating pin, soft plugs, oval piston and inner ribs on this engine need the parts catalogue or overhaul manual (needs_review).
+- `E186`: The number and material of the rings on this engine need the parts catalogue. The handbook contradicts itself: PP p. 1-12 puts compression rings in the 'three uppermost grooves', while p. 1-13 says most engines use two. The lesson uses two, as the model draws.
+- `E187`: Whether this engine's barrel is nitrided and choked, and how its fins are laid out, needs the engine maker's overhaul manual and parts catalogue. The lesson says 'some barrels', and needs_review records it.
+- `E188`: Heat leaving through the seat is not stated in the handbook, only the stem and guide road (PP p. 1-17). Sodium-filled valves, the guide material and the cold-sticking symptom for this engine need the maker's documents. All are in needs_review.
+- `E189`: Whether this engine has a separate lobe for each valve needs its parts catalogue, because in some opposed engines one lobe serves two facing lifters. The acceptable rocker travel comes from the engine maker.
+- `E190`: The order of the dry-clearance steps, pump-up, the ticking diagnosis, and whether this engine's lifters are hydraulic with no adjusting screw are not in the opened pages. They need the engine maker's manual and are in needs_review.
+- `E191`: The real gear layout of this engine (direct mesh or an idler to the camshaft, what drives the oil pump, where the fuel pump sits) and the meaning of CC and CW in the pump codes need the parts catalogue and overhaul manual. NAV3-IM p. 7-28 says dual vacuum pumps while pp. 7-60 and 6-22 say one; the lesson follows the latter and records it.
+- `E192`: The 30 min in nav3.hot_restart is the upper end of the page's '20 to 30 minutes'. The cool-weather look-alike faults (air at a fitting, blocked strainer, weak pump) are general practice and still need matching with the maintenance manual.
+- `E193`: That this airplane's unit is the venturi, impact tubes, two diaphragms and ball type is inferred from PP and from the manual's wording; needs the engine or unit parts catalog. On wide screens the real unit is still slightly cut at the divider line.
+- `E194`: The exact carburetor of the 172N and 172P and its details need those models' own manuals.
+- `E195`: Blocked impact tubes making the mixture lean is a deduction: NAV3-IM 3-29 gives only the power loss and the mixture setting. The type of unit needs the parts catalog. The 'air force' label still touches the lower edge of the discs but is readable.
+- `E196`: The nozzle's screen and shroud are described in PP 2-27 for another injection system; confirm for this engine from its parts catalog.
+- `E197`: I could not open eCFR (network blocked), so that idle adjustment is not in 14 CFR Part 43 Appendix A(c) stays in needs_review. The direction of the link's wheel in the picture is only illustrative; the real one comes from the unit's manual.
+- `E207`: Which drive (thread, solenoid or clutch) and which field (series or permanent magnet) this airplane's own starter has is not in the documents opened. The warnings about cranking while the propeller still turns, and about a new starter on a damaged ring, are shop knowledge with no FAA page; both are listed in needs_review.
+- `E208`: The older lesson E086 puts the relief valve before the filter; IM p. 7-21 puts it after. E086 was corrected on 2026-12-27. The places of the drilled passages in the picture are approximate, and the caption says so.
+- `E209`: The gear type of this engine's pump, and the ball as the moving piece of its relief valve, are general descriptions (PP p. 6-6 and 6-8). The engine's parts catalogue was not opened.
+- `E210`: No FAA page opened describes part-flow (bypass) filtering; PP p. 6-7 defines only full flow. A public source is needed before release. The part card content/c172/parts/oil_filter.json says the Powerplant Handbook explains the partial filter; that is not so and should be corrected (not my file). Whether this filter has its own bypass valve, and where, is not proved by the documents opened.
+- `E211`: The inner shape of the valve and the symptom of the two cool hoses are reasoned from the oil's way, not printed; both are in needs_review. NAV3 p. 7-32 has a misprint that swaps the words pressure and temperature; the lesson does not repeat it.
 
 ## 74 قطعة: الأسلاك والعجلات والمروحة (القائمة الثالثة، 2026-12-27)
 
@@ -1256,3 +1323,19 @@
 
 - `external_power_receptacle`: 1) The drawn centre is at y about 0.98. The cowling side there runs from about 0.62 to 1.55 (middle about 1.08), so it sits about 10 cm below midway. Not moved, as the task asks; the place should be decided with the base model. 2) Its existing card still says the place is from memory, although IM p. 7-36 and NAV3-IM p. 7-52 prove it. I was not allowed to edit that card. 3) The small access door over the socket is not drawn.
 - `fuel_sampler_drain`: The catalogue name says 'sampler cup / quick-drain', but no cup is drawn, and none was in the base body; the writer's note that there is one is wrong. Three drain points are drawn, while the preflight list in IM Section 4 has several under each wing plus the reservoir and selector. Both are decisions about the base part.
+
+## دروس التوسعة E198–E206 وE213 وE214 وE225 وE249: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E198`: The gentle pressure and soap test is described in our library for the exhaust (PP 3-23) and for leaks in general (AF 16-54), not for the intake. The 172S maintenance manual must confirm that it is allowed, and at what pressure. The parts catalogue must confirm the flange and gasket on each intake pipe. Both are in needs_review.
+- `E199`: The sources differ on 'half of the failures': PP p. 3-23 counts muffler and heat exchanger failures, AC 43.13-1B p. 8-23 counts all exhaust system failures. The lesson follows PP and names it. The gaskets and the clamped slip joint of the 172S need the parts catalogue. Both the pencil and zinc explanations differ between PP 3-23 and AC 8-26, but the ban is the same.
+- `E200`: The number of poles of the 172S magneto's magnet is not proved from an opened page: the lesson says the model draws two and sends the reader to the maker's manual. In the viewer (off limits to me) engine.js turns the magneto by 18/13 of the crankshaft, while a two-pole magnet on this four-cylinder engine must turn at crankshaft speed, as the lesson and the motion of E202 say. Someone must decide whether to correct the model's gear ratio.
+- `E201`: The scene is 5996 of 6000 bytes, so the grounded end of the primary coil, which the text names, is not drawn. This does not make the picture wrong.
+- `E202`: PP p. 4-41 allows cleaning and re-waxing the block, while AC43.13 p. 8-15 says not to remove the wax and to use no solvent. The lesson sends the reader to the magneto maker's manual, which I think is right; no decision is needed unless the owner wants the conflict explained.
+- `E203`: Which magneto of the 172S engine carries the coupling is not proved from an opened page (PP p. 4-20 says only «generally the left»); the lesson does not state it. In the viewer the coupling's flyweights appear mirrored compared with the drawn direction of turning (site/v2/viewer/parts/ignition.js, off limits to me); needs a look by whoever owns the model.
+- `E204`: The angle and the marks on this engine's ring gear and data plate are not proved from the engine maker's own document, which is not in the library; the lesson gives no number and sends the reader to the data plate. The scene is exactly at the 6000-byte limit, so any later addition needs a cut first.
+- `E205`: The engine maker's list of approved plugs was not opened, so the nose and reach drawn are examples, and the statement that the plug code carries heat range and reach has no page yet (in needs_review). AC 43.13-1B gives different limits in Figure 8-2 and in its text, so the lesson rightly gives no temperatures.
+- `E206`: The sources disagree on what brings on lead fouling: PP p. 4-34 blames cruising with a lean mixture, AC 43.13-1B p. 8-11 blames poor fuel vaporization and a cold plug, and NAV3 p. 4-37 says leaning reduces fouling. The lesson names only the shared cause, the lead in the fuel. The older lesson E084 ties lead fouling to cold running and a rich mixture on the ground, so someone should decide whether to reword it. No page in the library describes a normal plug face; that is in needs_review. For all four lessons: the look tool printed MOTION LOOK OK: 4, but the validator ended with errors=5.
+- `E225`: The shape of the fingers and the numbers of fingers and slots in this aircraft's alternator have no public source; the lesson and the caption say that they are only illustrative.
+- `E249`: Whether the nose strut of the 172S has a metering pin or a metering tube has no public source; the lesson says so and leaves it to the maintenance manual. The holder of the orifice plate in the 3D model is also a drawing choice.

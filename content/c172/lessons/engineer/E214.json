@@ -1,0 +1,311 @@
+{
+ "id": "E214",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 249,
+ "title_ar": "محطات الشفرة وزاويتها",
+ "title_en": "Blade stations and blade angle",
+ "ata": [
+  "61"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تحدد موضعاً على الشفرة بمحطته، وتقول من أين تُقاس.",
+  "أن تشرح بمنحدر واحد لماذا تصغر زاوية الشفرة نحو الطرف.",
+  "أن تصف ما يحدث لو كانت للشفرة زاوية واحدة.",
+  "أن ترتب خطوات قياس الزاوية عند المحطة التي يحددها الصانع."
+ ],
+ "objectives_en": [
+  "Locate a place on the blade by its station, and say where it is measured from.",
+  "Explain with a ramp why the blade angle gets smaller towards the tip.",
+  "Describe what would happen if the blade had one angle.",
+  "Put in order the steps for measuring the angle at the station that the maker gives."
+ ],
+ "summary_ar": "محطة الشفرة بُعدها عن وسط المحور. كل المحطات تتقدم المسافة نفسها في اللفة، لكن دائرة الطرف أطول، فزاويته أصغر. ولهذا لا معنى لزاوية بلا محطة.",
+ "summary_en": "A blade station is a distance from the middle of the hub. All stations go forward by the same distance in one turn, but the circle of the tip is longer, so its angle is smaller. That is why an angle without a station means nothing.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "زاوية كم؟ وأين؟",
+   "heading_en": "What angle? And where?",
+   "text": "تقرأ في تقرير: «زاوية الشفرة صحيحة». الجملة ناقصة. قف أمام مروحة السيسنا والمحرك مطفأ، وانظر إلى شفرة واحدة. قرب المحور ترى سطحها مائلاً ميلاً كبيراً، وعند الطرف تراه يكاد يواجهك تماماً. لكل موضع زاوية غير زاوية جاره. فأي زاوية قاس الفني؟\n\nلذلك لا تُذكر زاوية شفرة وحدها. معها دائماً عنوان: المحطة. وقد عرفت من الدرس E152 أن الشفرة ملتوية لأن طرفها أسرع. هنا نقيس هذا الالتواء، ونعرف كم يجب أن يكون عند كل محطة.",
+   "text_en": "You read in a report: \"The blade angle is correct.\" The sentence is incomplete. Stand in front of the Cessna's propeller with the engine off, and look at one blade. Near the hub you see its surface steeply slanted, and at the tip it almost faces you squarely. Every place has an angle that differs from its neighbor's. So which angle did the technician measure?\n\nThat is why a blade angle is never given alone. It always comes with an address: the station. You know from lesson E152 that the blade is twisted because its tip is faster. Here we measure this twist, and learn how large it must be at each station."
+  },
+  {
+   "type": "text",
+   "heading": "المحطة عنوان على الشفرة",
+   "heading_en": "The station is an address on the blade",
+   "text": "محطة الشفرة (Blade station) هي بُعد الموضع عن وسط المحور، بالبوصة. تبدأ من وسط المحور نفسه، لا من المكان الذي تخرج فيه الشفرة من مخروط المروحة (Spinner). والفكرة هي فكرة محطات البدن في الدرس E020: نقطة بداية واحدة، ثم مسافة.\n\nفي مروحة 172S قطرها {{fact:prop.diameter}}، فمحطة الطرف نصف هذا القطر. وبين المحور والطرف أجزاء لها أسماء. عنق الشفرة (Blade shank) هو الجزء السميك المستدير قرب المحور، وعمله القوة لا الدفع. والطرف آخر جزء من الشفرة. وفي المراوح ذات الشفرات المنفصلة يدخل جذر الشفرة في المحور. أما في السيسنا فالشفرتان والمحور قطعة واحدة، كما في الدرس E213.",
+   "text_en": "A blade station is the distance of a place from the middle of the hub, in inches. It starts at the middle of the hub itself, not at the place where the blade comes out of the spinner. The idea is that of the fuselage stations in lesson E020: one starting point, then a distance.\n\nThe propeller of the 172S has a diameter of {{fact:prop.diameter}}, so the station of the tip is half of this diameter. The parts between the hub and the tip have names. The blade shank is the thick, rounded part near the hub, and its work is strength, not thrust. The tip is the last part of the blade. In propellers with separate blades, the root of the blade goes into the hub. In the Cessna the two blades and the hub are one piece, as in lesson E213."
+  },
+  {
+   "type": "text",
+   "heading": "خطوة واحدة لكل المحطات",
+   "heading_en": "One pitch for every station",
+   "text": "في لفة واحدة ترسم كل محطة دائرة حول المحور. دائرة الطرف طويلة، ودائرة المحطة القريبة قصيرة. لكن الشفرة قطعة صلبة، فكل محطاتها تتقدم معاً المسافة نفسها. هذه المسافة هي خطوة المروحة (Propeller pitch) التي عرفتها في الدرس E152. ونفترض هنا أولاً أن الهواء صلب كالخشب، فلا انزلاق.\n\nالآن اقطع كل دائرة وافردها على الأرض خطاً مستقيماً. يصير طريق كل محطة منحدراً: قاعدته طول دائرتها، وارتفاعه الخطوة. الارتفاع واحد في كل المنحدرات. فالمنحدر القصير القاعدة حاد، والمنحدر الطويل القاعدة لطيف. وميل المنحدر هو زاوية الشفرة في تلك المحطة.",
+   "text_en": "In one turn each station draws a circle around the hub. The circle of the tip is long, and the circle of a near station is short. But the blade is one solid piece, so all its stations move forward together by the same distance. This distance is the propeller pitch that you know from lesson E152. Here we first suppose that the air is solid like wood, so there is no slip.\n\nNow cut each circle and lay it out on the ground as a straight line. The road of each station becomes a ramp: its base is the length of its circle, and its height is the pitch. The height is the same in all the ramps. So the ramp with the short base is steep, and the ramp with the long base is gentle. The slope of the ramp is the blade angle at that station."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "equal_bite",
+   "caption": "لفة واحدة من فوق الطائرة والأنف إلى أعلى، ثم تُفرد الدوائر خطوطاً مستقيمة. الزوايا والمسافات للتوضيح.",
+   "caption_en": "One turn from above the aircraft with the nose up; then the circles are laid out as straight lines. Angles and distances are only illustrative.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "المحطة بُعد عن وسط المحور. نتابع ثلاث محطات: واحدة قرب المحور، وواحدة عند ثلاثة أرباع المسافة، والطرف.",
+     "text_en": "A station is a distance from the middle of the hub. We follow three: one near the hub, one at three quarters of the way, and the tip."
+    },
+    {
+     "at": 0.19,
+     "show": 0.42,
+     "text": "لفة واحدة: دائرة الطرف أطول بكثير، لكن المحطات الثلاث على شفرة واحدة، فتقدمت كلها الخطوة نفسها.",
+     "text_en": "One turn: the circle of the tip is much longer, but the three stations are on one blade, so all of them went forward by the same pitch."
+    },
+    {
+     "at": 0.45,
+     "show": 0.585,
+     "text": "اقطع كل دائرة وافردها. صار كل طريق منحدراً: قاعدته طول الدائرة، وارتفاعه الخطوة نفسها.",
+     "text_en": "Cut each circle and lay it out straight. Each road became a ramp: its base is the length of the circle, and its height is the same pitch."
+    },
+    {
+     "at": 0.6,
+     "show": 0.73,
+     "text": "المقطع يصعد منحدره. القاعدة القصيرة قرب المحور تعطي زاوية كبيرة، والقاعدة الطويلة عند الطرف تعطي زاوية صغيرة.",
+     "text_en": "The section climbs its ramp. The short base near the hub gives a large angle, and the long base at the tip gives a small angle."
+    },
+    {
+     "at": 0.76,
+     "show": 0.86,
+     "text": "ماذا لو أعطيناها زاوية واحدة؟ يريد الطرف أن يتقدم أكثر، والمحطة القريبة أقل. وليس للمروحة إلا خطوة واحدة.",
+     "text_en": "What if we gave them one angle? The tip wants to go forward more, and the near station less. The propeller has only one pitch."
+    },
+    {
+     "at": 0.89,
+     "show": 1,
+     "text": "عاد الالتواء. رقم الخطوة يُحسب عند محطة متفق عليها: ثلاثة أرباع المسافة من وسط المحور إلى الطرف.",
+     "text_en": "The twist is back. The pitch number is worked out at an agreed station: three quarters of the way from the middle of the hub to the tip."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة في سطر واحد",
+   "heading_en": "The rule in one line",
+   "text": "الخطوة الهندسية تساوي محيط دائرة المحطة مضروباً في ظل زاوية الشفرة عندها. وظل الزاوية (Tangent) هو ميل المنحدر: ارتفاعه مقسوماً على قاعدته.\n\nجرّبها بلا أرقام. محطة في منتصف المسافة إلى الطرف: دائرتها نصف دائرته، والخطوة واحدة، فميلها ضعف ميله. ولو أعطيت الشفرة كلها زاوية واحدة لأراد الطرف أن يتقدم كثيراً والمحطات القريبة أن تتقدم قليلاً، والطائرة لا تتقدم إلا مسافة واحدة. عندها قد يضرب الهواء المقاطع القريبة من الجهة الخطأ، وقد يصل الطرف إلى الانهيار (Stall). هذا التوزيع المقصود للزوايا من العنق إلى الطرف اسمه توزيع الخطوة (Pitch distribution).",
+   "text_en": "The geometric pitch equals the length of the station's circle multiplied by the tangent of the blade angle there. The tangent of the angle is the slope of the ramp: its height divided by its base.\n\nTry it without numbers. Take a station halfway to the tip: its circle is half of the tip's circle, and the pitch is the same, so its slope is double. If you gave the whole blade one angle, the tip would want to go forward a lot and the near stations only a little, while the aircraft goes forward by one distance only. Then the air may strike the near sections from the wrong side, and the tip may reach the stall. This planned change of the angle from the shank to the tip is called the pitch distribution."
+  },
+  {
+   "type": "text",
+   "heading": "محطة يتفق عليها الجميع",
+   "heading_en": "A station that everybody agrees on",
+   "text": "إذا كانت الزاوية تتغير، فعند أي محطة نحسب رقم الخطوة المكتوب مع المروحة؟ الحساب يحتاج إلى زاوية ومعها محطتها. والشفرة الحقيقية ليست برغياً كاملاً، فقد يختلف الناتج قليلاً من محطة إلى أخرى. لذلك يُحسب الرقم عادةً عند محطة واحدة: ثلاثة أرباع المسافة من وسط المحور إلى الطرف. أي ثلاثة أرباع نصف القطر، لا ثلاثة أرباع الجزء الظاهر من الشفرة.\n\nوهذه خطوة هندسية، أي منحدر على الورق. أما الطريق الحقيقي في الهواء فأقل ارتفاعاً، وهو الخطوة الفعلية. والفرق هو الانزلاق (Slip) الذي عرفته في E152. وعلى المحطة الواحدة يظهر هذا الفرق زاويةً بين منحدر الشفرة وطريقها الحقيقي: زاوية الهجوم. وفي التطواف (Cruise)، أي الطيران المستوي في الطريق، يبقيها التواء الشفرة متقاربة من العنق إلى الطرف.",
+   "text_en": "If the angle changes, at which station do we work out the pitch number that is written for a propeller? The sum needs an angle together with its station. And a real blade is not a perfect screw, so the result may differ a little from one station to another. That is why the number is usually worked out at one station: three quarters of the distance from the middle of the hub to the tip. That is three quarters of the radius, not three quarters of the part of the blade that you can see.\n\nThis is a geometric pitch, a ramp on paper. The real road through the air is lower, and it is the effective pitch. The difference is the slip that you know from E152. At a single station this difference shows as an angle between the ramp of the blade and its real road: the angle of attack. In cruise, that is level flight on the way, the twist of the blade keeps it nearly equal from the shank to the tip."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تُقاس الزاوية عند محطة",
+   "title_en": "How the angle is measured at a station",
+   "items": [
+    "خذ من تعليمات صانع المروحة رقمين معاً: الزاوية المطلوبة، والمحطة التي تُقاس عندها.",
+    "قبل أن تدير المروحة بيدك طبّق احتياطات الدرس E171، فكل مروحة قد تدور.",
+    "اجعل الشفرة أفقية وحافتها الأمامية إلى أعلى، وقِس بُعد المحطة من وسط المحور.",
+    "صفّر منقلة المروحة (Propeller protractor) على سطح يقع في مستوى الدوران.",
+    "ضع المنقلة عند المحطة على وجه الشفرة (Blade face)، وهو جانبها المسطّح. الفرق بين القراءتين هو زاوية الشفرة.",
+    "كرر على الشفرة الأخرى عند المحطة نفسها، فالشفرات كلها يجب أن تتساوى."
+   ],
+   "items_en": [
+    "Take two figures together from the propeller maker's instructions: the required angle, and the station where it is measured.",
+    "Before you turn the propeller by hand, take the precautions of lesson E171, because any propeller may turn.",
+    "Set the blade level with its leading edge up, and measure the distance of the station from the middle of the hub.",
+    "Zero the propeller protractor on a surface that lies in the plane of rotation.",
+    "Put the protractor at the station on the blade face, which is the flat side of the blade. The difference between the two readings is the blade angle.",
+    "Repeat on the other blade at the same station, because all the blades must be equal."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا ترسم المحطة بمسمار",
+   "title_en": "Do not draw the station with a nail",
+   "text": "لا تعلّم المحطة على الشفرة بأداة معدنية مدببة. خدش رفيع يجمع الإجهاد في مكانه، وقد يبدأ منه شق تنكسر به الشفرة. راجع قوى المروحة في الدرس E153. وفي السيسنا لا تُضبط الزاوية على الطائرة أصلاً: تغييرها ليّ للمعدن نفسه ضمن حدود، وهو عمل محطة إصلاح للمراوح.",
+   "text_en": "Do not mark the station on the blade with a pointed metal tool. A thin scratch gathers the stress in one place, and a crack that breaks the blade can start from it. See the forces on a propeller in lesson E153. On the Cessna the angle is not adjusted on the aircraft at all: changing it means twisting the metal itself within limits, and that is work for a propeller repair station."
+  },
+  {
+   "type": "show3d",
+   "label": "دُر حول الشفرة: قارن ميلها قرب المخروط بميلها عند الطرف الملوّن",
+   "label_en": "Go around the blade: compare its slant near the spinner with its slant at the colored tip",
+   "parts": [
+    "propeller",
+    "propeller_tip",
+    "spinner"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "محطة في منتصف المسافة إلى الطرف: هل زاويتها بالدرجات ضعف زاوية الطرف تماماً؟",
+   "q_en": "A station halfway to the tip: is its angle in degrees exactly double the angle of the tip?",
+   "a_ar": "ميلها ضعف ميله، لأن الخطوة واحدة ودائرتها نصف دائرته. أما الدرجات فأقل من الضعف قليلاً، لأن الميل هو ظل الزاوية لا الزاوية نفسها. ارسم منحدرين بارتفاع واحد وقِسهما تتأكد.",
+   "a_en": "Its slope is double, because the pitch is the same and its circle is half as long. In degrees it is a little less than double, because the slope is the tangent of the angle, not the angle itself. Draw two ramps of the same height and measure them, and you will see."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أقيس المحطة من حافة المخروط.» تُقاس من وسط المحور. لو بدأت من المخروط لقست زاوية موضع آخر.\n\n«الزاوية أصغر عند الطرف لأن المعدن هناك أرق.» السُّمك شأن القوة. الزاوية تصغر لأن الطريق أطول والخطوة واحدة.\n\n«الطرف أسرع، إذن يتقدم أكثر في اللفة.» كل المحطات على شفرة صلبة واحدة، فتتقدم معاً.\n\n«الزاوية صحيحة عند محطة أخرى قريبة، وهذا يكفي.» الدليل يعطي الزاوية لمحطة واحدة بعينها. غيّر المحطة تتغير الزاوية والمروحة سليمة.",
+   "text_en": "\"I measure the station from the edge of the spinner.\" It is measured from the middle of the hub. If you start from the spinner, you measure the angle of another place.\n\n\"The angle is smaller at the tip because the metal is thinner there.\" Thickness is a matter of strength. The angle gets smaller because the road is longer and the pitch is the same.\n\n\"The tip is faster, so it goes forward more in one turn.\" All the stations are on one solid blade, so they go forward together.\n\n\"The angle is correct at another station close by, and that is enough.\" The manual gives the angle for one particular station. Change the station and the angle changes, with a sound propeller."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المحطة بُعد عن وسط المحور، وهي عنوان كل زاوية على الشفرة. في لفة واحدة تتقدم كل المحطات الخطوة نفسها، لكن دوائرها تطول نحو الطرف، فيلطف المنحدر وتصغر الزاوية. رقم الخطوة يُحسب عند ثلاثة أرباع نصف القطر. والفني يقيس عند المحطة التي يحددها الصانع، على الشفرتين، بلا خدش.",
+   "text_en": "A station is a distance from the middle of the hub, and it is the address of every angle on the blade. In one turn all the stations go forward by the same pitch, but their circles get longer towards the tip, so the ramp gets gentler and the angle smaller. The pitch number is worked out at three quarters of the radius. The technician measures at the station that the maker gives, on both blades, without a scratch."
+  }
+ ],
+ "key_terms": [
+  "propeller",
+  "blade_station",
+  "blade_angle",
+  "propeller_pitch",
+  "blade_shank",
+  "pitch_distribution",
+  "geometric_pitch",
+  "angle_tangent",
+  "effective_pitch",
+  "propeller_slip",
+  "angle_of_attack",
+  "propeller_protractor",
+  "blade_face"
+ ],
+ "facts_used": [
+  "prop.diameter"
+ ],
+ "parts": [
+  "propeller",
+  "propeller_tip",
+  "spinner"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "من أين تُقاس محطات الشفرة؟",
+   "q_en": "Where are blade stations measured from?",
+   "choices_ar": [
+    "من طرف الشفرة إلى الداخل",
+    "من حافة المخروط",
+    "من وسط المحور",
+    "من الحافة الأمامية للشفرة"
+   ],
+   "choices_en": [
+    "From the tip of the blade inwards",
+    "From the edge of the spinner",
+    "From the middle of the hub",
+    "From the leading edge of the blade"
+   ],
+   "answer": 2,
+   "explain_ar": "نقطة البداية وسط المحور، فمحطة الطرف نصف القطر.",
+   "explain_en": "The starting point is the middle of the hub, so the station of the tip is half of the diameter."
+  },
+  {
+   "q_ar": "لماذا تصغر زاوية الشفرة نحو الطرف؟",
+   "q_en": "Why does the blade angle get smaller towards the tip?",
+   "choices_ar": [
+    "الخطوة واحدة والدائرة أطول، فالمنحدر ألطف",
+    "الطرف يتقدم أكثر من غيره في اللفة",
+    "المعدن أرق عند الطرف",
+    "المحرك يلوي الشفرة وهي تدور"
+   ],
+   "choices_en": [
+    "The pitch is the same and the circle is longer, so the ramp is gentler",
+    "The tip goes forward more than the rest in one turn",
+    "The metal is thinner at the tip",
+    "The engine twists the blade as it turns"
+   ],
+   "answer": 0,
+   "explain_ar": "كل المحطات تتقدم معاً. الذي يختلف طول الطريق حول المحور.",
+   "explain_en": "All the stations go forward together. What differs is the length of the road around the hub."
+  },
+  {
+   "q_ar": "شفرة زاويتها واحدة من العنق إلى الطرف. ماذا يحدث في الطيران؟",
+   "q_en": "A blade has one angle from the shank to the tip. What happens in flight?",
+   "choices_ar": [
+    "تعمل كل المقاطع بأفضل زاوية هجوم",
+    "تدور المروحة ولا تتقدم",
+    "يصير الانزلاق صفراً",
+    "يعمل بعض المقاطع بزاوية هجوم خاطئة، والطرف قد ينهار"
+   ],
+   "choices_en": [
+    "Every section works at its best angle of attack",
+    "The propeller turns and does not go forward",
+    "The slip becomes zero",
+    "Some sections work at a wrong angle of attack, and the tip may be stalled"
+   ],
+   "answer": 3,
+   "explain_ar": "الطائرة تتقدم مسافة واحدة، فلا تناسب زاوية واحدة كل السرعات على طول الشفرة.",
+   "explain_en": "The aircraft goes forward by one distance, so one angle does not suit all the speeds along the blade."
+  },
+  {
+   "q_ar": "عند أي محطة تُحسب عادة الخطوة المكتوبة مع المروحة؟",
+   "q_en": "At which station is the pitch written for a propeller usually worked out?",
+   "choices_ar": [
+    "عند عنق الشفرة",
+    "عند ثلاثة أرباع نصف القطر",
+    "عند الطرف تماماً",
+    "عند منتصف الجزء الظاهر من الشفرة"
+   ],
+   "choices_en": [
+    "At the shank of the blade",
+    "At three quarters of the radius",
+    "Exactly at the tip",
+    "At the middle of the visible part of the blade"
+   ],
+   "answer": 1,
+   "explain_ar": "الزاوية تتغير على طول الشفرة، فلا بد أن تُذكر معها محطتها. والعادة أن تُحسب الخطوة عند ثلاثة أرباع نصف القطر.",
+   "explain_en": "The angle changes along the blade, so its station must be given with it. The pitch is usually worked out at three quarters of the radius."
+  },
+  {
+   "q_ar": "تريد أن تعلّم محطة القياس على الشفرة. ما الصحيح؟",
+   "q_en": "You want to mark the measuring station on the blade. What is right?",
+   "choices_ar": [
+    "خط بمسمار حاد ليبقى واضحاً",
+    "نقطة بسنبك على الوجه",
+    "حزّ بمبرد على الحافة",
+    "علامة بلا أي خدش في المعدن"
+   ],
+   "choices_en": [
+    "A line with a sharp nail, so that it stays clear",
+    "A dot on the face with a punch",
+    "A notch on the edge with a file",
+    "A mark without any scratch in the metal"
+   ],
+   "answer": 3,
+   "explain_ar": "كل خدش يجمع الإجهاد وقد يصير بداية شق.",
+   "explain_en": "Every scratch gathers stress and may become the start of a crack."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7, pp. 7-2 to 7-5 (geometric pitch at the 75 percent station, blade elements and station numbers, Figure 7-6, pitch distribution), pp. 7-13 to 7-14 (one-piece metal propeller, Figure 7-23), pp. 7-23 to 7-24 (checking blade angles, Figures 7-35 to 7-37)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Basic Propeller Principles, pp. 5-28 to 5-30 (pitch, slip, twist); Chapter 7, pp. 7-4 to 7-5, Figure 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

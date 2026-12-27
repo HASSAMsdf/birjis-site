@@ -1,0 +1,9 @@
+[
+ {"id": "switch_pole", "en": "Switch pole", "ar": "القطب", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عدد الأقطاب هو عدد الدوائر المنفصلة"},
+ {"id": "switch_throw", "en": "Switch throw", "ar": "الرمية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عدد الرميات هو عدد الطرق لكل قطب"},
+ {"id": "momentary_switch", "en": "Momentary switch", "ar": "المفتاح اللحظي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يعيده نابض حين يُترك"},
+ {"id": "toggle_switch", "en": "Toggle switch", "ar": "مفتاح بعتلة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rocker_switch", "en": "Rocker switch", "ar": "المفتاح المتأرجح", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "microswitch", "en": "Microswitch", "ar": "المفتاح الدقيق", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تكفيه حركة صغيرة، ويعمل مفتاح حد"},
+ {"id": "inrush_current", "en": "Inrush current", "ar": "تيار الاندفاع", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أكبر من التيار المستمر لحظة التشغيل"}
+]

@@ -1,0 +1,5 @@
+[
+ {"id": "main_journal", "en": "Main journal (crankshaft)", "ar": "العنق الرئيسي", "ata": "72-20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "crank_cheek", "en": "Crank cheek (crank web)", "ar": "كتف المرفق", "ata": "72-20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nitriding", "en": "Nitriding", "ar": "النتردة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

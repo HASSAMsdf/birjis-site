@@ -1,0 +1,342 @@
+{
+ "id": "E206",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 247,
+ "title_ar": "قراءة رواسب شمعة الإشعال",
+ "title_en": "Reading spark plug deposits",
+ "ata": [
+  "74",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يهرب الجهد على الرواسب بدل أن يقفز في الفجوة.",
+  "أن يميز الوجوه الخمسة: طبيعية، وسخامية، وزيتية، ورصاصية، ومتآكلة.",
+  "أن يربط كل وجه بسببه الأقرب.",
+  "أن يستعمل عدد الشمعات المتشابهة ومواضعها ليفرق بين سبب مشترك وسبب في أسطوانة واحدة.",
+  "أن يذكر الحالات التي تمنع التركيب قبل فحص الأسطوانة."
+ ],
+ "objectives_en": [
+  "Explain why the voltage escapes over the deposits instead of jumping the gap.",
+  "Tell the five faces apart: normal, sooty, oily, leaded and worn.",
+  "Link each face with its most likely cause.",
+  "Use the number and the places of the plugs that look alike to tell a shared cause from one in a single cylinder.",
+  "Name the cases that forbid refitting before the cylinder is inspected."
+ ],
+ "summary_ar": "كل شمعة نافذة صغيرة على أسطوانتها. تقرأ وجهها: جاف أسود، أو مبتل، أو حبيبات صلبة، أو أقطاب متآكلة، ثم تعدّ كم شمعة تشبهها وأين كانت، فتعرف هل تضبط الخليط أم تفحص أسطوانة بعينها.",
+ "summary_en": "Each plug is a small window into its cylinder. You read its face: dry black, wet, hard beads or worn electrodes. Then you count how many plugs look like it and where they were, and you know whether to adjust the mixture or to inspect one particular cylinder.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثماني نوافذ على المحرك",
+   "heading_en": "Eight windows into the engine",
+   "text": "نزع الفني شمعات 172S، ورتبها في حامل الشمعات المرقّم (Spark plug tray). سبع منها جافة وفاتحة اللون. الثامنة سوداء مبتلة. قال الطالب: ننظفها ونعيدها. قال الفني: قبل أن تنظفها، اسألها.\n\nكل شمعة كانت داخل أسطوانة ساعات طويلة، وما بقي عليها يحكي ما حدث هناك. في الدرس E084 تعلمت أن تنزع الشمعة وتخدمها. هنا تتعلم أن تقرأ طرف الإشعال فيها (Firing end): ما الذي عليه، وأي الشمعات تشبهه، وأين تبحث بعد ذلك.",
+   "text_en": "A technician removed the plugs of a 172S and set them out in a numbered spark plug tray. Seven of them were dry and light in color. The eighth was black and wet. The student said: let us clean it and put it back. The technician said: before you clean it, ask it.\n\nEach plug spent long hours inside a cylinder, and what is left on it tells what happened there. In lesson E084 you learned to remove a plug and service it. Here you learn to read its firing end: what is on it, which plugs look the same, and where to look next."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تقتل الرواسب الشرارة؟",
+   "heading_en": "Why do deposits kill the spark?",
+   "text": "ينزل الجهد العالي في القطب المركزي، وحوله أنف العازل، ثم فراغ، ثم جسم الشمعة. في الشمعة السليمة لا طريق للجهد إلى الجسم إلا القفز في الفجوة إلى القطب الأرضي. هذه القفزة هي الشرارة.\n\nوالسخام والزيت المستعمل ورواسب الرصاص الحارة توصل الكهرباء. إذا غطت أنف العازل وجد الجهد طريقاً أسهل: يمشي على الرواسب إلى الجسم دون أن يقفز. عندها تسمى الشمعة متسخة (Fouled spark plug)، والأسطوانة تعمل على الشمعة الأخرى وحدها.",
+   "text_en": "The high voltage comes down the center electrode. Around it is the insulator nose, then a space, then the plug's body. In a sound plug the only way for the voltage to reach the body is to jump the gap to the ground electrode. This jump is the spark.\n\nSoot, used oil and hot lead deposits conduct electricity. When they cover the insulator nose, the voltage finds an easier way: it walks over the deposits to the body without jumping. The plug is then called fouled, and the cylinder runs on its other plug alone."
+  },
+  {
+   "type": "text",
+   "heading": "خمسة وجوه",
+   "heading_en": "Five faces",
+   "text": "طبيعية: رواسب خفيفة جافة فاتحة، وأقطاب حوافها واضحة.\n\nالاتساخ بالكربون (Carbon fouling): سخام أسود باهت جاف يُمسح بالإصبع. مصدره وقود لم يحترق كله: خمول طويل على الأرض، أو خليط خمول غني. والشمعة الأبرد من اللازم تساعد عليه، كما في الدرس E205.\n\nالاتساخ بالزيت (Oil fouling): طبقة سوداء مبتلة لامعة على الطرف كله. مصدره زيت تجاوز حلقات المكبس أو أدلة الصمامات.\n\nالاتساخ بالرصاص (Lead fouling): حبيبات صلبة داكنة كالجمر المطفأ، تملأ الفراغ بين الأنف والجسم حتى تسده. مصدره الرصاص الذي في وقود الطيران.\n\nتآكل فجوة الشمعة (Gap erosion): الأقطاب نظيفة لكنها رقيقة أو بيضاوية، والفجوة واسعة. كل شرارة تحمل معها قليلاً من المعدن.",
+   "text_en": "Normal: light, dry, pale deposits, and electrodes with clear edges.\n\nCarbon fouling: dull black dry soot that comes off on a finger. It comes from fuel that did not burn completely: long idling on the ground, or a rich idle mixture. A plug that is too cold helps it, as in lesson E205.\n\nOil fouling: a wet, shiny black layer over the whole end. It comes from oil that got past the piston rings or the valve guides.\n\nLead fouling: hard dark beads like dead cinders, which fill the space between the nose and the body until they block it. It comes from the lead in aviation fuel.\n\nGap erosion: the electrodes are clean but thin or oval, and the gap is wide. Every spark carries a little metal away with it."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "plug_faces",
+   "caption": "طرف الإشعال من أمامه، وبجواره شمعات المحرك الثماني. توزيع المتسخة منها مثال",
+   "caption_en": "The firing end seen from the front, beside the engine’s eight plugs. Which of them are fouled is an example",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "شمعة طبيعية: رواسب خفيفة فاتحة، وفجوة ضيقة، والجهد لا يجد طريقاً إلا القفز.",
+     "text_en": "A normal plug: light, pale deposits, a narrow gap, and the voltage has no way but to jump."
+    },
+    {
+     "at": 0.15,
+     "show": 0.32,
+     "text": "سخام جاف يغطيها: الجهد يمشي عليه إلى جسم الشمعة، فتموت الشرارة. إن كانت كلها هكذا فابدأ بخليط الخمول.",
+     "text_en": "Dry soot covers it: the voltage walks over it to the plug’s body, and the spark dies. If they are all like this, begin with the idle mixture."
+    },
+    {
+     "at": 0.34,
+     "show": 0.5,
+     "text": "زيت مبتل لامع. على الشمعات السفلية وحدها هو في الغالب زيت نزل بعد الإطفاء.",
+     "text_en": "Wet, shiny oil. On the lower plugs alone it is mostly oil that ran down after shutdown."
+    },
+    {
+     "at": 0.53,
+     "show": 0.69,
+     "text": "حبيبات صلبة من رصاص الوقود تملأ الفراغ حول الأنف حتى تصل بين القطب والجسم.",
+     "text_en": "Hard beads from the lead in the fuel fill the space around the nose until they join the electrode to the body."
+    },
+    {
+     "at": 0.71,
+     "show": 0.85,
+     "text": "أقطاب نظيفة لكنها متآكلة: الفجوة واسعة، والشرارة تحتاج جهداً أعلى فتتخلف أحياناً.",
+     "text_en": "Clean electrodes, but worn: the gap is wide, the spark needs a higher voltage, and it sometimes fails."
+    },
+    {
+     "at": 0.87,
+     "show": 0.99,
+     "text": "العلوية والسفلية من أسطوانة واحدة غارقتان في الزيت: التنظيف لا يكفي، افحص هذه الأسطوانة.",
+     "text_en": "The upper and the lower plug of one cylinder are soaked in oil: cleaning is not enough. Inspect this cylinder."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أنف العازل والقطب المركزي وجسم الشمعة ورأس الأسطوانة الذي خرجت منه",
+   "label_en": "Show on the airplane: the insulator, the center electrode, the shell and the cylinder head that the plug came from",
+   "parts": [
+    "plug_insulator",
+    "plug_center_electrode",
+    "plug_shell",
+    "cylinder_head"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "عدّ قبل أن تحكم",
+   "heading_en": "Count before you judge",
+   "text": "وجه الشمعة نصف الجواب. النصف الآخر: كم شمعة تشبهها، وأين كانت؟ لهذا لا تفيد شمعة لا تعرف مكانها.\n\nكل الشمعات سوداء جافة: السبب مشترك، فابدأ بخليط الخمول وعادة الخمول الطويل. واحدة فقط: ابدأ بها وبسلكها وبمداها الحراري.\n\nالشمعات السفلية وحدها فيها زيت: هذا مألوف في محرك أسطواناته متقابلة أفقياً كمحرك 172S، لأن الزيت ينزل بعد الإطفاء إلى أسفل الأسطوانة.\n\nأما الشمعتان العلوية والسفلية من أسطوانة واحدة وكلتاهما غارقة في الزيت: فاشتبه بتلف داخل هذه الأسطوانة. افحصها، وابدأ باختبار الانضغاط في الدرس E067.",
+   "text_en": "The face of the plug is half the answer. The other half is: how many plugs look like it, and where were they? This is why a plug whose place you do not know is of little use.\n\nAll the plugs are black and dry: the cause is shared, so begin with the idle mixture and the habit of long idling. Only one: begin with it, its lead and its heat range.\n\nOnly the lower plugs have oil on them: this is common in an engine with horizontally opposed cylinders, such as the 172S engine, because the oil runs down to the bottom of the cylinder after shutdown.\n\nBut if the upper and the lower plug of one cylinder are both soaked in oil, suspect damage inside that cylinder. Inspect it, and begin with the compression test in lesson E067."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "وجوه توقف العمل",
+   "title_en": "Faces that stop the work",
+   "text": "أنف عازل مشقوق أو ناقص: القطعة الساخنة قد تشعل الخليط قبل الشرارة، وتؤذي المكبس. ورذاذ معدني على القطبين: جزء من المحرك يتفتت. إن كان في أسطوانة واحدة فالمشتبه به الأول مكبسها. في الحالين لا تنظف ولا تركّب بديلاً وتمضي. افحص الأسطوانة أولاً.",
+   "text_en": "An insulator nose that is cracked or has a piece missing: the hot piece may light the mixture before the spark and harm the piston. Specks of metal on the electrodes: some part of the engine is breaking up. If they are in one cylinder only, the first suspect is its piston. In both cases do not clean, and do not just fit another plug and carry on. Inspect the cylinder first."
+  },
+  {
+   "type": "text",
+   "heading": "ما يراه الطيار من الشمعة نفسها",
+   "heading_en": "What the pilot sees of the same plug",
+   "text": "في كل أسطوانة شمعتان يطلقهما مغناطيسان مختلفان. حين تدير المفتاح في فحص المغناطيس إلى R أو L تعمل كل أسطوانة على شمعة واحدة. إن كانت هي المتسخة هبطت الدورات أكثر واهتز المحرك.\n\nوفي 172S يطلق المغناطيس الأيمن الشمعات السفلية اليمنى والعلوية اليسرى، والأيسر يطلق السفلية اليسرى والعلوية اليمنى. فخشونة على R وحده تقول للفني أي أربع شمعات ينظر إليها أولاً. اكتب في السجل على أي وضع ظهرت.\n\nوينبه دليل الطائرة إلى أن الخمول الطويل يوسخ الشمعات، ويذكر أن تفقير الخليط كما يوصي يقلل اتساخها، لأن وقوداً أقل يحمل رصاصاً أقل. وفي الطيران، خشونة خفيفة قد يكون سببها شمعة وسخها الكربون أو الرصاص. يتأكد منها الطيار بالمفتاح لحظة، ثم يضبط الخليط كما يقول الدليل، فإن لم تزل ذهب إلى أقرب مطار.",
+   "text_en": "Each cylinder has two plugs, fired by two different magnetos. When you turn the switch to R or L in the magneto check, each cylinder runs on one plug. If that is the fouled one, the rpm drops more and the engine shakes.\n\nOn the 172S the right magneto fires the lower right and the upper left plugs, and the left one fires the lower left and the upper right plugs. So roughness on R alone tells the technician which four plugs to look at first. Write in the log on which position it appeared.\n\nThe airplane's manual warns that long idling fouls the plugs. It also says that leaning the mixture as it recommends reduces the fouling, because less fuel carries less lead. In flight, slight roughness may come from a plug fouled by carbon or lead. The pilot confirms it with the switch for a moment, then sets the mixture as the manual says. If it does not go away, he goes to the nearest airport."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح المغناطيسين ومقبض الخليط ومقبض الخانق",
+   "label_en": "Show in the cockpit: the magneto switch, the mixture knob and the throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch",
+    "mixture",
+    "throttle"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "شمعتا الأسطوانة 3 سوداوان مبتلتان، والست الباقية فاتحة جافة. ماذا تفعل أولاً؟",
+   "q_en": "Both plugs of cylinder 3 are black and wet, and the other six are pale and dry. What do you do first?",
+   "a_ar": "لا تكتف بالتنظيف. الزيت على العلوية والسفلية معاً في أسطوانة واحدة يعني تلفاً محتملاً في حلقاتها أو أدلة صماماتها. سجّل ما رأيت، وافحص الأسطوانة بدءاً باختبار الانضغاط.",
+   "a_en": "Cleaning is not enough. Oil on both the upper and the lower plug of one cylinder points to possible damage in its rings or valve guides. Record what you saw, and inspect the cylinder, beginning with the compression test."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تنزع الشمعات كلها ثم تضعها في علبة واحدة. ضاع نصف الجواب.\n\nالثاني: أن تخلط السخام بالزيت لأن كليهما أسود. المسه: الجاف كربون، والمبتل زيت.\n\nالثالث: أن تستبدل الشمعة وتترك السبب. الجديدة ستحمل الوجه نفسه بعد ساعات.\n\nالرابع: أن تقبل فجوة واسعة لأن القطب نظيف. تحتاج جهداً أعلى، فيصعب التشغيل وتتعثر الشمعة عند الإقلاع حيث الضغط أشد. والحد من صانع الشمعة.",
+   "text_en": "First: removing all the plugs and dropping them in one box. Half the answer is lost.\n\nSecond: confusing soot with oil because both are black. Touch it: dry is carbon, and wet is oil.\n\nThird: replacing the plug and leaving the cause. The new one will wear the same face within hours.\n\nFourth: accepting a wide gap because the electrode is clean. It needs a higher voltage, so starting is hard and the plug misfires at take-off, where the pressure is greatest. The limit comes from the plug maker."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اقرأ قبل أن تنظف. جاف أسود: كربون من خليط غني أو خمول طويل. مبتل أسود: زيت. حبيبات صلبة: رصاص الوقود. نظيف بفجوة واسعة: تآكل. ثم عدّ: السبب المشترك يظهر على الكل، والسبب المحلي يظهر على أسطوانة واحدة. وزيت على شمعتي أسطوانة واحدة يفتح فحصها.",
+   "text_en": "Read before you clean. Dry and black: carbon, from a rich mixture or long idling. Wet and black: oil. Hard beads: lead from the fuel. Clean with a wide gap: erosion. Then count: a shared cause shows on all the plugs, and a local cause shows on one cylinder. Oil on both plugs of one cylinder means that it must be inspected."
+  }
+ ],
+ "key_terms": [
+  "firing_end",
+  "plug_tray",
+  "fouled_spark_plug",
+  "carbon_fouling",
+  "oil_fouling",
+  "lead_fouling",
+  "gap_erosion",
+  "spark_plug_gap",
+  "heat_range",
+  "differential_compression_test"
+ ],
+ "facts_used": [],
+ "parts": [
+  "plug_insulator",
+  "plug_center_electrode",
+  "plug_shell",
+  "cylinder_head"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "mixture",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "طرف الإشعال مغطى بسخام أسود باهت جاف. ما السبب الأقرب؟",
+   "q_en": "The firing end is covered with dull, dry black soot. What is the most likely cause?",
+   "choices_ar": [
+    "زيت تجاوز الحلقات",
+    "خمول طويل أو خليط خمول غني",
+    "فجوة واسعة",
+    "رصاص الوقود"
+   ],
+   "choices_en": [
+    "Oil past the rings",
+    "Long idling or a rich idle mixture",
+    "A wide gap",
+    "Lead from the fuel"
+   ],
+   "answer": 1,
+   "explain_ar": "السخام وقود لم يحترق كله، ويترسب في الخمول حين تقل الحرارة والحركة داخل الأسطوانة.",
+   "explain_en": "Soot is fuel that did not burn completely. It settles at idle, when there is little heat and movement inside the cylinder."
+  },
+  {
+   "q_ar": "كيف تمنع الرواسب الشرارة؟",
+   "q_en": "How do deposits stop the spark?",
+   "choices_ar": [
+    "تبرّد القطب",
+    "توسع الفجوة",
+    "تعطي الجهد طريقاً إلى الجسم دون أن يقفز",
+    "توقف المغناطيس"
+   ],
+   "choices_en": [
+    "They cool the electrode",
+    "They widen the gap",
+    "They give the voltage a way to the body without a jump",
+    "They stop the magneto"
+   ],
+   "answer": 2,
+   "explain_ar": "السخام والزيت المستعمل يوصلان الكهرباء، فيتسرب الجهد فوق أنف العازل.",
+   "explain_en": "Soot and used oil conduct electricity, so the voltage leaks across the insulator nose."
+  },
+  {
+   "q_ar": "أي حالة تدعوك إلى فحص أسطوانة بعينها؟",
+   "q_en": "Which case makes you inspect one particular cylinder?",
+   "choices_ar": [
+    "زيت على شمعتيها العلوية والسفلية معاً",
+    "زيت خفيف على كل الشمعات السفلية",
+    "سخام على كل الشمعات",
+    "رواسب خفيفة فاتحة على كل الشمعات"
+   ],
+   "choices_en": [
+    "Oil on both its upper and its lower plug",
+    "A little oil on all the lower plugs",
+    "Soot on all the plugs",
+    "Light pale deposits on all the plugs"
+   ],
+   "answer": 0,
+   "explain_ar": "الزيت الذي ينزل بعد الإطفاء يصل إلى السفلية. وصوله إلى الاثنتين بكثرة يعني تلفاً محتملاً داخل الأسطوانة.",
+   "explain_en": "Oil that runs down after shutdown reaches the lower plug. A lot of it on both points to possible damage inside the cylinder."
+  },
+  {
+   "q_ar": "حبيبات صلبة داكنة تملأ الفراغ حول الأنف. ما هي؟",
+   "q_en": "Hard dark beads fill the space around the nose. What are they?",
+   "choices_ar": [
+    "كربون",
+    "مركّب منع الالتصاق",
+    "صدأ",
+    "رواسب رصاص"
+   ],
+   "choices_en": [
+    "Carbon",
+    "Anti-seize compound",
+    "Rust",
+    "Lead deposits"
+   ],
+   "answer": 3,
+   "explain_ar": "الرصاص في وقود الطيران يكوّن رواسب صلبة، وتتجمع حبيبات حتى تسد الفراغ.",
+   "explain_en": "The lead in aviation fuel forms hard deposits, which gather as beads until they block the space."
+  },
+  {
+   "q_ar": "لماذا يُحفظ مكان كل شمعة عند نزعها؟",
+   "q_en": "Why is the place of each plug kept when it is removed?",
+   "choices_ar": [
+    "لأن القلاووظ يختلف من أسطوانة إلى أخرى",
+    "لأن عدد الشمعات المتشابهة ومواضعها يدلان على السبب",
+    "لأن الشمعة تعود دائماً إلى مكانها نفسه",
+    "لأن السجل يطلب لونها"
+   ],
+   "choices_en": [
+    "Because the thread differs from one cylinder to another",
+    "Because the number and the places of the plugs that look alike point to the cause",
+    "Because a plug always goes back to its own place",
+    "Because the log asks for its color"
+   ],
+   "answer": 1,
+   "explain_ar": "سبب مشترك يظهر على الكل، وسبب محلي على أسطوانة واحدة. والشمعات تُدوّر عند التركيب.",
+   "explain_en": "A shared cause shows on all of them, and a local one on a single cylinder. Plugs are rotated when they are fitted again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-33 (carbon fouling, Figure 4-55)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-34 (soot at idle, oil fouling, lead fouling, Figure 4-56)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-35 (gap erosion, Figure 4-57; tray)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-36 (visual inspection first)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, pp. 8-11 to 8-14 (paragraph 8-16: carbon, lead and oil fouling, worn and cracked plugs, metal deposits; Figures 8-6 to 8-6e)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (which plugs each magneto fires)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-29 (long idling fouls the plugs; magneto check) and 4-37 (recommended leaning passes less lead and fouls the plugs less)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-31 (spark plug fouling in flight)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشمعة الطبيعية: رواسب خفيفة جافة فاتحة.",
+   "reason": "لم توجد صفحة في المكتبة تصف الشمعة الطبيعية صراحة؛ الوصف من الدرس E084 ومن معرفة عامة. يُطابق مع جدول صانع الشمعة."
+  },
+  {
+   "claim_ar": "كل الشمعات سوداء جافة تعني سبباً مشتركاً، وواحدة فقط تعني سبباً فيها.",
+   "reason": "استنتاج من أسباب PP ص 4-33 وAC 43.13-1B ص 8-11؛ لا صفحة تقوله بهذا اللفظ عن السخام."
+  },
+  {
+   "claim_ar": "السبب الأول لرواسب الرصاص.",
+   "reason": "المصدران يختلفان: PP ص 4-34 يذكر التجوال بخليط فقير، وAC 43.13-1B ص 8-11 يذكر سوء تبخر الوقود وشمعة باردة. الدرس يذكر المصدر المشترك وحده: رصاص الوقود."
+  },
+  {
+   "claim_ar": "شكل الأقطاب في شمعات هذا المحرك (غليظة أم دقيقة).",
+   "reason": "الرسم للأقطاب الغليظة كما في AC 43.13-1B Figure 8-6؛ قائمة الشمعات المعتمدة لم تُفتح."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

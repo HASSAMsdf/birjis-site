@@ -1,0 +1,351 @@
+{
+ "id": "E193",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 229,
+ "title_ar": "الفنتوري: كيف يقيس الهواء الوقود",
+ "title_en": "The venturi: how air measures the fuel",
+ "ata": [
+  "73",
+  "73-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يسرع الهواء عند خصر الفنتوري ولماذا ينخفض ضغطه هناك.",
+  "أن يحدد طرفي القياس في وحدة تحكم 172S: أنابيب الصدم للعالي والخصر للمنخفض.",
+  "أن يستعمل قاعدة المربع: ضعف الهواء يعطي أربعة أضعاف الفرق، ويفسر بها ثبات الخليط.",
+  "أن يفحص الفنتوري والأنابيب دون أن يغيّر شكلها، ويعرف أثر الهواء غير المقيس."
+ ],
+ "objectives_en": [
+  "Explain why air speeds up at the throat of a venturi and why its pressure falls there.",
+  "Identify the two ends of the measurement in the 172S control unit: the impact tubes for the high one and the throat for the low one.",
+  "Use the square rule: twice the air gives four times the difference, and use it to explain why the mixture stays steady.",
+  "Inspect the venturi and the tubes without changing their shape, and know the effect of unmeasured air."
+ ],
+ "summary_ar": "أنبوبة ضيقة بلا جزء متحرك تقيس هواء المحرك: عند الخصر يسرع الهواء وينخفض ضغطه، وأنابيب الصدم تعطي الضغط العالي، والفرق بينهما يقول كم يمر. ولماذا يعطي ضعف الهواء أربعة أضعاف الفرق ويبقى الخليط متناسباً.",
+ "summary_en": "A narrow tube with nothing in it that moves measures the engine's air: at the throat the air speeds up and its pressure falls, the impact tubes give the high pressure, and the difference says how much is passing. And why twice the air gives four times the difference while the mixture stays in proportion.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كيف تزن شيئاً لا يتوقف؟",
+   "heading_en": "How do you weigh something that never stops?",
+   "text": "تدفع الخانق (Throttle) إلى الأمام، فيدخل المحرك هواء أكثر. والخليط الصحيح كيميائياً نسبته {{fact:mix.correct}} بالوزن، هواء إلى وقود. فلا بد أن يعرف جزء ما في المحرك كم من الهواء يمر الآن، ثم يرسل وقوداً بقدره. لكن الهواء لا يقف على ميزان.\n\nذكر الدرس E077 أن وحدة التحكم بالوقود والهواء تقيس الهواء بالفنتوري. هنا نقف عند هذه القطعة وحدها: كيف تصير أنبوبة ضيقة، بلا أي جزء متحرك، جهاز قياس.",
+   "text_en": "You push the throttle forward, and more air enters the engine. The chemically correct mixture is {{fact:mix.correct}} by weight, air to fuel. So some part of the engine has to know how much air is passing right now and then send fuel to match. But air does not stand still on a scale.\n\nLesson E077 said that the fuel/air control unit measures the air with a venturi. Here we stop at this one part: how a narrow tube, with nothing in it that moves, becomes a measuring instrument."
+  },
+  {
+   "type": "text",
+   "heading": "ضيق، إذن أسرع",
+   "heading_en": "Narrow, therefore faster",
+   "text": "الفنتوري (Venturi) ممر يضيق ثم يتسع. أضيق موضع فيه اسمه الخصر (Throat).\n\nما يدخل من أول الممر يجب أن يخرج من آخره، لأن الهواء لا يتجمع في الوسط. فإذا صارت مساحة الممر عند الخصر نصف ما كانت، احتاج الهواء إلى ضعف السرعة ليمر القدر نفسه في الوقت نفسه. تخيّل صفاً عريضاً من الناس يعبر باباً ضيقاً دون أن يتأخر أحد: عليهم أن يسرعوا عند الباب.",
+   "text_en": "A venturi is a passage that narrows and then widens. Its narrowest place is called the throat.\n\nWhat enters at the start of the passage must leave at its end, because air does not pile up in the middle. So if the area of the passage at the throat is half of what it was, the air needs twice the speed for the same amount to pass in the same time. Imagine a wide line of people going through a narrow door without anyone being held up: they have to hurry at the door."
+  },
+  {
+   "type": "text",
+   "heading": "أسرع، إذن ضغطه أقل",
+   "heading_en": "Faster, therefore at lower pressure",
+   "text": "هذه قاعدة برنولي (Bernoulli's principle): حين تزيد سرعة الهواء في الممر ينخفض ضغطه. والسبب أن شيئاً ما دفع الهواء ليسرع. الذي دفعه هو ضغط أعلى خلفه وضغط أقل أمامه، فكأن جزءاً من الضغط تحوّل إلى حركة. وبعد الخصر يتسع الممر، فيبطؤ الهواء ويعود معظم ضغطه.\n\nكثيرون يتوقعون العكس، لأن المكان الضيق يبدو مزدحماً ومضغوطاً. تذكّر إذن: الخصر هو موضع أعلى سرعة وأقل ضغط.",
+   "text_en": "This is Bernoulli's principle: when the speed of the air in the passage rises, its pressure falls. The reason is that something pushed the air to make it speed up. What pushed it is a higher pressure behind it and a lower pressure ahead, as if part of the pressure had turned into motion. After the throat the passage widens, so the air slows down and most of its pressure comes back.\n\nMany people expect the opposite, because a narrow place looks crowded and squeezed. So remember: the throat is the place of the highest speed and the lowest pressure."
+  },
+  {
+   "type": "text",
+   "heading": "طرفان للقياس في 172S",
+   "heading_en": "Two ends of the measurement in the 172S",
+   "text": "في فوهة وحدة التحكم أسفل محرك 172S قطعتان تعملان معاً. فنتوري منظّم الحقن (Servo venturi) يعطي الطرف المنخفض، وهو ضغط الخصر. وأنابيب ضغط الصدم (Servo impact tubes) تعطي الطرف العالي: أنابيب رفيعة تواجه الهواء القادم، فيقف عند فتحاتها ويضاف ضغط حركته إلى ضغطه، كما في أنبوب البيتو في الدرس P024.\n\nالمهم هو الفرق بين الضغطين. كل ضغط وحده يتغير مع الطقس والارتفاع، لكن الفرق لا يوجد إلا والهواء يجري. فإن توقف الهواء صار الفرق صفراً.",
+   "text_en": "Two parts work together in the mouth of the control unit under the 172S engine. The servo venturi gives the low end, the pressure at the throat. The servo impact tubes give the high end: thin tubes that face the oncoming air, so that it stops at their openings and the pressure of its motion is added to its own pressure, as in the pitot tube of lesson P024.\n\nWhat counts is the difference between the two pressures. Each pressure alone changes with the weather and the altitude, but the difference exists only while air is flowing. If the air stops, the difference is zero."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الفنتوري وأنابيب الصدم في فوهة وحدة التحكم، وقرص الخانق خلفهما",
+   "label_en": "Show on the airplane: the venturi and the impact tubes in the mouth of the control unit, with the throttle plate behind them",
+   "parts": [
+    "servo_venturi",
+    "servo_impact_tubes",
+    "throttle_plate",
+    "fuel_air_control_unit"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ضعف الهواء، أربعة أضعاف الفرق",
+   "heading_en": "Twice the air, four times the difference",
+   "text": "افتح الخانق حتى يمر ضعف الهواء. هل يصير الفرق ضعفاً أيضاً؟ لا، يصير أربعة أضعاف. فالفرق يتبع مربع السرعة، مثل قوة الرفع على الجناح. ولو نزل الهواء إلى النصف نزل الفرق إلى الربع.\n\nقد تظن أن هذا يفسد القياس، لكنه يصلحه. فالوقود الذي يمر من فتحة ثابتة يخضع للقاعدة نفسها: ليمر ضعف الوقود تحتاج إلى أربعة أضعاف فرق الضغط على جانبي الفتحة. فإذا جعل المنظّم فرق ضغط الوقود يتبع فرق ضغط الهواء، مر ضعف الوقود مع ضعف الهواء، وبقيت النسبة كما هي. كيف يفعل المنظّم ذلك بغشاءين وكرة؟ هذا موضوع الدرس E195.",
+   "text_en": "Open the throttle until twice the air passes. Does the difference become twice as large too? No, it becomes four times as large. The difference follows the square of the speed, like the lift on a wing. If the air dropped to half, the difference would drop to a quarter.\n\nYou may think that this spoils the measurement, but it is what makes it work. Fuel passing through a fixed hole obeys the same rule: for twice the fuel to pass, you need four times the pressure difference across the hole. So if the servo makes the fuel pressure difference follow the air pressure difference, twice the fuel passes with twice the air, and the ratio stays the same. How does the servo do this with two diaphragms and a ball? That is the subject of lesson E195."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "throat_times_four",
+   "caption": "كيف يصير الممر الضيق جهاز قياس؟ التضييق مرسوم أكبر من الحقيقي ليظهر",
+   "caption_en": "How a narrow passage becomes a measuring instrument. The narrowing is drawn stronger than it is, so that you can see it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "تخرج أنابيب الصدم والفنتوري من فوهة وحدة التحكم. من هذا الممر يعبر هواء الأسطوانات كلها.",
+     "text_en": "The impact tubes and the venturi come out of the mouth of the control unit. The air of all the cylinders goes through this passage."
+    },
+    {
+     "at": 0.17,
+     "show": 0.34,
+     "text": "تابع لقمة الهواء الملونة: حجمها لا يتغير، فتطول عند الخصر الضيق وتعبره بضعف السرعة.",
+     "text_en": "Follow the colored bite of air: its volume does not change, so it stretches at the narrow throat and goes through at twice the speed."
+    },
+    {
+     "at": 0.42,
+     "show": 0.565,
+     "text": "يقف الهواء عند أنبوب الصدم فيعلو ضغطه، ويسرع عند الخصر فيقل. السائل في الأنبوب يُظهر الفرق بينهما.",
+     "text_en": "The air stops at the impact tube, so its pressure rises; at the throat it speeds up, so its pressure falls. The liquid in the tube shows the difference."
+    },
+    {
+     "at": 0.59,
+     "show": 0.76,
+     "text": "افتح الخانق حتى يمر ضعف الهواء: يصير الفرق أربعة أضعاف، لا ضعفين.",
+     "text_en": "Open the throttle until twice the air passes: the difference becomes four times as large, not twice."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "الوقود في فتحته الثابتة يتبع القاعدة نفسها: أربعة أضعاف فرق الضغط تمرر ضعف الوقود. ضعف هواء وضعف وقود، والنسبة ثابتة.",
+     "text_en": "Fuel in its fixed hole follows the same rule: four times the pressure difference passes twice the fuel. Twice the air, twice the fuel, the same ratio."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق، وتدفق الوقود الذي يتبعه على شريط المؤشرات، والخليط",
+   "label_en": "Show in the cockpit: the throttle, the fuel flow that follows it on the indication strip, and the mixture",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "eis_strip",
+    "mixture"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "ما الذي لا يراه الفنتوري؟",
+   "title_en": "What does the venturi not see?",
+   "text": "الفنتوري يتأثر بسرعة الهواء وكثافته معاً، ولا يزن الهواء بدقة. حين ترتفع الطائرة تقل كثافة الهواء، فيقل وزن الهواء الداخل أكثر مما يقل الوقود، ويصير الخليط أغنى. لذلك يبقى للطيار مقبض الخليط، كما في الدرس P019. وفي بعض الوحدات جزء آلي يصحح ذلك.",
+   "text_en": "The venturi responds to both the speed and the density of the air, and it does not weigh the air exactly. As the airplane climbs, the air becomes less dense; the weight of the air entering falls more than the fuel does, and the mixture becomes richer. That is why the pilot still has a mixture control, as in lesson P019. Some units have an automatic part that corrects this."
+  },
+  {
+   "type": "text",
+   "heading": "احمِ شكل المقياس",
+   "heading_en": "Protect the shape of the instrument",
+   "text": "شكل الفنتوري هو المقياس نفسه. فإذا أنزلت صندوق الهواء (Air box) فانظر إلى جداره وإلى فتحات الأنابيب بضوء قوي. الغبار الناعم على الجدار يعني أن هواء غير مرشّح مر من هنا، فافحص جلوس المرشح والباب البديل. لا تكشط الجدار، ولا تُدخل سلكاً في الأنابيب، وغطِّ الفوهة ما دامت مفتوحة.\n\nوانتبه إلى هواء لا يمر بالمقياس أصلاً. إذا دخل هواء من حشية تالفة أو وصلة مرتخية بعد الوحدة، فإنه يصل إلى الأسطوانة دون أن يُحسب، فيصير الخليط فقيراً، وأوضح ما يكون ذلك في الخمول حين يكون الهواء المقيس قليلاً.",
+   "text_en": "The shape of the venturi is the instrument itself. If you take down the air box, look at its wall and at the openings of the tubes with a bright light. Fine dust on the wall means that unfiltered air passed here, so inspect how the filter and the alternate air door sit. Do not scrape the wall, do not push a wire into the tubes, and cover the mouth as long as it is open.\n\nAlso watch for air that never passes the instrument at all. If air enters through a damaged gasket or a loose joint after the unit, it reaches the cylinder without being counted and makes the mixture lean, most clearly at idle, when the measured air is little."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قدرة تهبط في السحاب والبرد",
+   "title_en": "Power that falls in cloud and cold",
+   "text": "يذكر دليل الطائرة حالة نادرة جداً: جليد يسد أنابيب مرجع الهواء كلها، فتهبط قدرة المحرك. والطيران في ظروف تجمّد ممنوع في 172S. إن دخلتها بالخطأ فاخرج منها فوراً، واتبع قائمة الدليل في ضبط الخانق والخليط.",
+   "text_en": "The airplane's manual mentions an extremely rare case: ice blocks the air reference tubes completely, and engine power falls. Flight into icing conditions is prohibited in the 172S. If you enter them by mistake, get out at once and follow the manual's checklist for setting the throttle and the mixture."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: القول إن الفنتوري في 172S يشفط الوقود ويرشه. هذا عمله في المكربن. هنا يقيس فقط، والوقود يُرش قرب الأسطوانات.\n\nالثاني: الظن أن الضغط عند الخصر أعلى لأن المكان ضيق. هو الأقل.\n\nالثالث: توقع أن يزيد الفرق بقدر زيادة الهواء. الفرق يزيد أسرع: ضعف الهواء يعطي أربعة أضعافه.",
+   "text_en": "First: saying that the venturi in the 172S sucks in the fuel and sprays it. That is its work in a carburetor. Here it only measures, and the fuel is sprayed near the cylinders.\n\nSecond: thinking that the pressure at the throat is higher because the place is narrow. It is the lowest.\n\nThird: expecting the difference to grow as much as the air does. It grows faster: twice the air gives four times the difference."
+  },
+  {
+   "type": "check",
+   "q_ar": "الهواء المار في الفنتوري صار ثلث ما كان. إلى كم ينزل فرق الضغط، ولماذا يهمك ذلك عند الخمول؟",
+   "q_en": "The air passing through the venturi has fallen to a third of what it was. How far does the pressure difference fall, and why does that matter at idle?",
+   "a_ar": "ينزل إلى التسع، لأن الفرق يتبع مربع السرعة. فعند الخمول يصير الفرق صغيراً جداً، ويحتاج المنظّم إلى مساعدة ليضبط الوقود.",
+   "a_en": "To a ninth, because the difference follows the square of the speed. So at idle the difference becomes very small, and the servo needs help to regulate the fuel."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عند الخصر يضيق الممر فيسرع الهواء وينخفض ضغطه. أنابيب الصدم تعطي الضغط العالي، والخصر يعطي المنخفض، والفرق بينهما يقول كم يمر من الهواء. والفرق يتبع مربع السرعة، والوقود في الفتحة الثابتة كذلك، ولهذا يبقى الاثنان متناسبين. واحفظ شكل القطعة ونظافتها، فهما دقة القياس.",
+   "text_en": "At the throat the passage narrows, so the air speeds up and its pressure falls. The impact tubes give the high pressure, the throat gives the low one, and the difference between them says how much air is passing. The difference follows the square of the speed, and so does the fuel in a fixed hole, which is why the two stay in proportion. Protect the shape and the cleanliness of the part: they are the accuracy of the measurement."
+  }
+ ],
+ "key_terms": [
+  "venturi",
+  "venturi_throat",
+  "bernoulli_principle",
+  "impact_tubes",
+  "fuel_air_control_unit",
+  "throttle",
+  "static_pressure",
+  "differential_pressure",
+  "stoichiometric_mixture",
+  "mixture"
+ ],
+ "facts_used": [
+  "mix.correct"
+ ],
+ "parts": [
+  "servo_venturi",
+  "servo_impact_tubes",
+  "throttle_plate",
+  "fuel_air_control_unit"
+ ],
+ "cockpit": [
+  "throttle",
+  "eis_strip",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مساحة الخصر نصف مساحة المدخل. كيف تكون سرعة الهواء عند الخصر، مع إهمال تغير الكثافة؟",
+   "q_en": "The area of the throat is half that of the inlet. What is the speed of the air at the throat, leaving out the change in density?",
+   "choices_ar": [
+    "نصف سرعته عند المدخل",
+    "ضعف سرعته عند المدخل",
+    "مثل سرعته عند المدخل",
+    "أربعة أضعاف سرعته عند المدخل"
+   ],
+   "choices_en": [
+    "Half its speed at the inlet",
+    "Twice its speed at the inlet",
+    "The same as at the inlet",
+    "Four times its speed at the inlet"
+   ],
+   "answer": 1,
+   "explain_ar": "القدر نفسه من الهواء يمر في نصف المساحة، فيحتاج إلى ضعف السرعة. الأربعة أضعاف تخص فرق الضغط حين يتضاعف الهواء.",
+   "explain_en": "The same amount of air passes through half the area, so it needs twice the speed. Four times belongs to the pressure difference when the air doubles."
+  },
+  {
+   "q_ar": "ما وظيفة أنابيب ضغط الصدم في وحدة التحكم؟",
+   "q_en": "What do the impact tubes in the control unit do?",
+   "choices_ar": [
+    "ترش الوقود في الهواء",
+    "تمنع الغبار من الدخول",
+    "تسخّن الهواء القادم",
+    "تعطي الضغط العالي الذي يُقارن بضغط الخصر"
+   ],
+   "choices_en": [
+    "They spray fuel into the air",
+    "They keep dust out",
+    "They heat the oncoming air",
+    "They give the high pressure that is compared with the throat pressure"
+   ],
+   "answer": 3,
+   "explain_ar": "تواجه الهواء فيقف عند فتحاتها ويرتفع ضغطه. والفرق بين هذا الضغط وضغط الخصر هو القياس.",
+   "explain_en": "They face the air, which stops at their openings, so its pressure rises. The difference between this pressure and the throat pressure is the measurement."
+  },
+  {
+   "q_ar": "مر ضعف الهواء في الفنتوري. ماذا يحدث لفرق الضغط؟",
+   "q_en": "Twice the air passes through the venturi. What happens to the pressure difference?",
+   "choices_ar": [
+    "يصير أربعة أضعاف",
+    "يصير الضعف",
+    "يبقى كما هو",
+    "ينزل إلى النصف"
+   ],
+   "choices_en": [
+    "It becomes four times as large",
+    "It becomes twice as large",
+    "It stays the same",
+    "It falls to half"
+   ],
+   "answer": 0,
+   "explain_ar": "الفرق يتبع مربع السرعة: ضعفان في ضعفين. وفتحة الوقود الثابتة تتبع القاعدة نفسها، فيبقى الخليط متناسباً.",
+   "explain_en": "The difference follows the square of the speed: two times two. A fixed fuel hole follows the same rule, so the mixture stays in proportion."
+  },
+  {
+   "q_ar": "يدخل هواء من حشية تالفة بين الوحدة والأسطوانات. ما أثره على الخليط في الخمول؟",
+   "q_en": "Air enters through a damaged gasket between the unit and the cylinders. What does it do to the mixture at idle?",
+   "choices_ar": [
+    "يصير غنياً لأن الفنتوري يقيس هواء أكثر",
+    "لا أثر له لأن المحرك في الخمول",
+    "يصير فقيراً لأن هذا الهواء لم يُقَس",
+    "يصير غنياً لأن الوقود يتبخر أكثر"
+   ],
+   "choices_en": [
+    "It becomes rich because the venturi measures more air",
+    "It has no effect because the engine is at idle",
+    "It becomes lean because this air was not measured",
+    "It becomes rich because more fuel vaporizes"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء الذي يدخل بعد الفنتوري لا يُحسب، فلا يقابله وقود. وفي الخمول يكون نصيبه من الهواء كله كبيراً.",
+   "explain_en": "Air that enters after the venturi is not counted, so no fuel matches it. At idle it is a large share of all the air."
+  },
+  {
+   "q_ar": "أين يكون ضغط الهواء أقل ما يكون داخل الفنتوري؟",
+   "q_en": "Where in the venturi is the air pressure lowest?",
+   "choices_ar": [
+    "عند المدخل الواسع",
+    "داخل أنابيب الصدم",
+    "عند الخصر الضيق",
+    "بعد أن يتسع الممر من جديد"
+   ],
+   "choices_en": [
+    "At the wide inlet",
+    "Inside the impact tubes",
+    "At the narrow throat",
+    "After the passage has widened again"
+   ],
+   "answer": 2,
+   "explain_ar": "عند الخصر أعلى سرعة وأقل ضغط. وبعد الاتساع يبطؤ الهواء ويعود معظم ضغطه.",
+   "explain_en": "The throat has the highest speed and the lowest pressure. After the passage widens, the air slows down and most of its pressure returns."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-5 (venturi principles, Figure 2-4)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-21 to 2-22 (airflow section, impact tubes, Figures 2-30 to 2-32)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, p. 5-30 (Bernoulli's principle, venturi tube, Figure 5-46)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4, p. 4-6 (venturi tube, Figure 4-4)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-4 (a pressure force that follows the square of the speed)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-2 and p. 2-12 (mixture richer with altitude)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-33 (an induction leak leans the idle mixture)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-29 (fuel injection air reference tubes)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-35 to 7-36 (fuel/air control unit)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36) ويسميها servo (ص 7-31) ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "فرق الضغط يتبع مربع السرعة: ضعف الهواء يعطي أربعة أضعاف الفرق، والوقود في الفتحة الثابتة يتبع القاعدة نفسها.",
+   "reason": "PP ص 2-5 و2-22 يكتب إن الفرق يتناسب مع السرعة أو التدفق دون ذكر المربع. المكتوب هنا من فيزياء الجريان (الطاقة الحركية، GEN ص 5-30، ومربع السرعة في PHAK ص 5-4). يراجعه مدقق."
+  },
+  {
+   "claim_ar": "عناية الورشة: لا كشط ولا سلك في الأنابيب، والغبار على الجدار دليل هواء غير مرشّح.",
+   "reason": "ممارسة ورشة عامة من بطاقتي القطعتين؛ تُطابق مع دليل الصيانة وتعليمات صانع الوحدة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

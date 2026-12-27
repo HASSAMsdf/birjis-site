@@ -1,0 +1,339 @@
+{
+ "id": "E209",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 236,
+ "title_ar": "المضخة الترسية وصمام تنفيس الضغط",
+ "title_en": "The gear pump and the pressure relief valve",
+ "ata": [
+  "79",
+  "79-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يتتبع طريق الزيت حول محيط ترسي المضخة ويشرح لماذا لا يرجع من الوسط.",
+  "أن يفرق بين الحجم الذي تدفعه المضخة والضغط الذي تصنعه المقاومة.",
+  "أن يشرح كيف يحدد نابض صمام التنفيس ضغط الزيت.",
+  "أن يفسر سلوك مؤشر الضغط في التشغيل البارد والطيران والدورات البطيئة."
+ ],
+ "objectives_en": [
+  "Follow the oil's way round the outside of the pump's gears and explain why it does not come back through the middle.",
+  "Tell the volume that the pump delivers from the pressure that the resistance makes.",
+  "Explain how the relief valve's spring sets the oil pressure.",
+  "Explain what the pressure indication does in a cold start, in flight and at slow engine speed."
+ ],
+ "summary_ar": "داخل مضخة الزيت الترسية: الزيت يدور حول الترسين لا بينهما. ثم صمام التنفيس الذي يعيد الزائد إلى الحوض، ونابضه الذي يحدد أين يقف مؤشر الضغط مهما زادت دورات المحرك.",
+ "summary_en": "Inside the gear oil pump: the oil goes round the gears, not between them. Then the relief valve that returns the surplus to the sump, and its spring, which sets where the pressure needle stands however fast the engine turns.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مضخة أسرع، ومؤشر واقف",
+   "heading_en": "A faster pump, a still needle",
+   "text": "ادفع الخانق في محرك 172S وزيته دافئ. تتضاعف دورات المحرك مرات، وتدور معها مضخة الزيت لأن المحرك يديرها. ومع ذلك يقف مؤشر ضغط الزيت في مكانه تقريباً. أين ذهب الزيت الزائد؟ ومن الذي قرر أن يقف المؤشر هنا بالذات؟\n\nالجواب قطعتان: مضخة ترسية (Gear pump) تدفع دائماً أكثر من الحاجة، وصمام تنفيس ضغط الزيت (Oil pressure relief valve) يعيد الزائد. مرت القطرة بهما في الدرس E208، وهنا ننظر داخلهما.",
+   "text_en": "Push the throttle of a 172S whose oil is warm. The engine's speed grows several times over, and the oil pump turns faster with it, because the engine drives it. Yet the oil pressure needle stands almost still. Where did the extra oil go? And who decided that the needle should stop exactly here?\n\nThe answer is two parts: a gear pump that always delivers more than is needed, and an oil pressure relief valve that sends the surplus back. The drop passed them in lesson E208; here we look inside them."
+  },
+  {
+   "type": "text",
+   "heading": "ترسان وجدار قريب",
+   "heading_en": "Two gears and a close wall",
+   "text": "المضخة في علبة الملحقات خلف المحرك. فيها ترسان متعشقان داخل غلاف يكاد يلامس أسنانهما. الأول على عمود يديره المحرك، راجع الدرس E191. والثاني وسيط (Idler gear): لا يديره شيء إلا الترس الأول، فيدور بعكسه.\n\nعلى أحد جانبي نقطة التعشق فتحة السحب، وعلى الجانب الآخر فتحة الدفع. وحين تفترق الأسنان عند جهة السحب تترك وراءها فراغاً، فيدخله الزيت.",
+   "text_en": "The pump is in the accessory housing behind the engine. In it two meshed gears turn inside a housing that almost touches their teeth. The first is on a shaft that the engine turns; see lesson E191. The second is an idler gear: nothing turns it but the first gear, so it turns the other way.\n\nOn one side of the place where they mesh is the suction opening, on the other side the delivery opening. Where the teeth part, on the suction side, they leave a space behind them, and the oil comes in."
+  },
+  {
+   "type": "text",
+   "heading": "الطريق من الخارج لا من الوسط",
+   "heading_en": "The way is round the outside, not through the middle",
+   "text": "يظن كثيرون أن الترسين يسحبان الزيت بينهما كعصّارة. العكس هو الصحيح. يُحبس الزيت في الجيب بين سنّين وجدار الغلاف، ويُحمل حول المحيط الخارجي لكل ترس إلى جهة الدفع. وعند الوسط يدخل سنّ كل ترس في فراغ الآخر، فيُطرد الزيت من الجيب، ولا يبقى له مكان ليرجع معه.\n\nلذلك يكفي أن تنظر إلى اتجاه دوران الأسنان بجانب الجدار لتعرف اتجاه الزيت.",
+   "text_en": "Many people think that the gears draw the oil between them like a wringer. The opposite is true. The oil is trapped in the pocket between two teeth and the wall of the housing, and is carried round the outside of each gear to the delivery side. In the middle, a tooth of each gear enters the gap of the other, so the oil is driven out of the pocket, and there is no room left for it to go back.\n\nSo it is enough to look at which way the teeth move along the wall to know which way the oil goes."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الترسان داخل المضخة، ثم الصمام في أعلى علبة المرفق",
+   "label_en": "Show on the airplane: the gears inside the pump, then the valve at the top of the crankcase",
+   "parts": [
+    "oil_pump_gears",
+    "oil_pump",
+    "oil_pressure_relief_valve"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "gear_pump_relief",
+   "caption": "ترسا المضخة الحقيقيان، ثم مقطع فيهما وفي صمام التنفيس. عدد الأسنان ووضع الصمام في المقطع للتوضيح.",
+   "caption_en": "The pump's two real gears, then a cut through them and through the relief valve. The number of teeth and the position of the valve in the cut are chosen to be clear.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "ترسان متعشقان داخل غلاف ضيق في علبة الملحقات. المحرك يدير أحدهما، والأول يدير الثاني.",
+     "text_en": "Two meshed gears inside a close housing in the accessory housing. The engine turns one, and that one turns the other."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "تابع الجيب الأزرق: يمتلئ عند السحب، ثم يُحمل حول محيط الترس بين سنّين والجدار.",
+     "text_en": "Follow the blue pocket: it fills at the suction side, then it is carried round the outside of the gear between two teeth and the wall."
+    },
+    {
+     "at": 0.41,
+     "show": 0.49,
+     "text": "يفرغ في جهة الدفع. ولا يرجع من الوسط، لأن سنّ كل ترس يملأ فراغ الآخر.",
+     "text_en": "It empties on the delivery side. It does not come back through the middle, because each gear's tooth fills the other's gap."
+    },
+    {
+     "at": 0.53,
+     "show": 0.65,
+     "text": "تسرع المضخة مع المحرك. يغلب الضغط النابض، فتبتعد الكرة ويعود الزائد إلى الحوض، ويقف المؤشر.",
+     "text_en": "The pump speeds up with the engine. The pressure overcomes the spring, the ball moves away, the surplus goes back to the sump, and the needle stands."
+    },
+    {
+     "at": 0.68,
+     "show": 0.78,
+     "text": "نابض مشدود أكثر يحتاج ضغطاً أعلى ليفتح: النابض هو الذي يحدد الضغط.",
+     "text_en": "A tighter spring needs a higher pressure to open: the spring is what sets the pressure."
+    },
+    {
+     "at": 0.82,
+     "show": 0.94,
+     "text": "يبطئ المحرك، فتدفع المضخة أقل. تجلس الكرة على مقعدها، ويذهب الزيت كله إلى المحرك.",
+     "text_en": "The engine slows down and the pump delivers less. The ball sits on its seat, and all the oil goes to the engine."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المضخة تعطي حجماً، والمقاومة تصنع الضغط",
+   "heading_en": "The pump gives volume, the resistance makes the pressure",
+   "text": "كل دورة تنقل الحجم نفسه تقريباً، فهي مضخة إزاحة موجبة (Positive-displacement pump)، مثل مضخة الوقود في الدرس E076. ضاعف الدورات فيتضاعف الزيت المدفوع.\n\nلكن من أين يأتي الضغط؟ من ضيق الطريق أمام الزيت، وأضيقه فراغ المحامل. إذا دفعت حجماً أكبر في الطريق الضيق نفسه ارتفع الضغط. وإذا اتسع الفراغ أو خفّ الزيت هرب بسهولة ونزل الضغط، والمضخة سليمة. فضغط الزيت يخبرك عن المضخة وعن المحامل معاً.\n\nولأن المضخة تدفع حجماً ثابتاً في كل دورة، فإن سددت مخرجها ارتفع الضغط فوراً إلى أن ينفتح له طريق. لهذا لا تُترك مضخة كهذه بلا صمام.",
+   "text_en": "Every turn moves about the same volume, so it is a positive-displacement pump, like the fuel pump in lesson E076. Double the speed and the delivery doubles.\n\nBut where does the pressure come from? From the narrowness of the way in front of the oil, and the narrowest part is the gap of the bearings. Push a larger volume into the same narrow way and the pressure rises. If the gap grows, or the oil thins, the oil escapes easily and the pressure falls, with a sound pump. So oil pressure tells you about the pump and the bearings together.\n\nAnd because the pump delivers a fixed volume every turn, if you block its outlet the pressure rises at once until some way opens. That is why such a pump is never left without a valve."
+  },
+  {
+   "type": "text",
+   "heading": "النابض هو الذي يقرر",
+   "heading_en": "The spring decides",
+   "text": "في الصمام نابض يضغط قطعة صغيرة على مقعدها، وفي نموذجنا هي كرة. الزيت يدفعها من جهة والنابض من الجهة الأخرى. ما دام الزيت أضعف يبقى الطريق مغلقاً. وحين يغلب النابضَ تبتعد الكرة، ويعود الزائد إلى الحوض. وكلما زاد الدفع ابتعدت أكثر، فيمر زائد أكبر ويبقى الضغط قريباً من حدّه.\n\nلذلك يسمى أيضاً صمام تنظيم الضغط: في هذا النوع من المحركات لا ينتظر حالة طارئة، بل يعمل في معظم الطيران. وقد صُممت المضخة أكبر من الحاجة عمداً، حتى يبقى ما يكفي حين تبلى المحامل قليلاً أو يخف الزيت.\n\nوحين يبطئ المحرك وزيته ساخن قد لا يصل الضغط إلى قوة النابض. تجلس الكرة ويذهب الزيت كله إلى المحرك. هنا فقط ترى الضغط ينزل مع الدورات.",
+   "text_en": "In the valve a spring presses a small piece onto its seat; in our model it is a ball. The oil pushes it from one side, the spring from the other. As long as the oil is weaker the way stays shut. When it overcomes the spring the ball moves away, and the surplus goes back to the sump. The more the pump delivers, the farther it moves, so more surplus passes and the pressure stays close to its setting.\n\nThat is why it is also called the pressure regulating valve: in this kind of engine it does not wait for an emergency, but works for most of the flight. The pump is made larger than needed on purpose, so that enough remains when the bearings wear a little or the oil thins.\n\nWhen the engine slows down and its oil is hot, the pressure may not reach the spring's force. The ball sits, and all the oil goes to the engine. Only here do you see the pressure fall with the engine's speed."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ المؤشر بهذه الفكرة",
+   "title_en": "Read the gauge with this idea",
+   "items": [
+    "بعد التشغيل البارد: ضغط عالٍ أولاً ثم ينزل. الزيت الثخين يقاوم في كل ضيق، وفي الصمام المفتوح نفسه.",
+    "في الطيران المستقر: ضغط شبه ثابت مهما تغيرت الدورات. الصمام مفتوح قليلاً ويعمل.",
+    "على الدورات البطيئة وزيت ساخن: ضغط أقل، مقبول ما دام فوق الحد الأحمر السفلي كما يقول دليل الطائرة.",
+    "ضغط يتذبذب بلا سبب: قد تكون شائبة تمنع الكرة من الجلوس. يُخرج الصمام وينظف ويفحص.",
+    "ضغط منخفض في كل الأحوال: افحص مستوى الزيت ونوعه والمؤشر ومصفاة الشفط قبل أن تلمس الصمام."
+   ],
+   "items_en": [
+    "After a cold start: high pressure at first, then it comes down. Thick oil resists in every narrow place, and in the open valve itself.",
+    "In steady flight: almost constant pressure whatever the engine speed. The valve is a little open and working.",
+    "At slow speed with hot oil: lower pressure, acceptable as long as it is above the lower red limit, as the airplane's manual says.",
+    "Pressure that wavers without reason: dirt may keep the ball from sitting. The valve is taken out, cleaned and inspected.",
+    "Low pressure in every condition: check the oil's level and type, the indicator and the suction screen before you touch the valve."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر ضغط الزيت وفوقه مؤشر الدورات",
+   "label_en": "Show in the cockpit: the oil pressure indication, with the engine speed above it",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "oil_temp_press"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تشدّ النابض لتخفي مرضاً",
+   "title_en": "Do not tighten the spring to hide an illness",
+   "text": "في كثير من المحركات يُضبط الضغط ببرغي فوق النابض، وفي غيرها بحلقات تحته. شدّ النابض يرفع القراءة، لكنه لا يضيّق محملاً متآكلاً ولا يعيد زيتاً ناقصاً. لا يُضبط الصمام إلا بزيت صحيح النوع وعلى حرارة التشغيل، وبعد استبعاد الأسباب الأخرى، وبطريقة دليل صانع المحرك وحدوده.",
+   "text_en": "In many engines the pressure is adjusted by a screw above the spring, in others by washers under it. Tightening the spring raises the reading, but it does not close up a worn bearing and does not bring back missing oil. The valve is adjusted only with the right oil at operating temperature, after the other causes have been ruled out, and by the method and the limits of the engine maker's manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "ضغط الزيت طبيعي في الطيران، لكنه ينزل على الدورات البطيئة أكثر مما كان قبل سنة. الصمام سليم. ماذا تشتبه؟",
+   "q_en": "The oil pressure is normal in flight, but at slow engine speed it falls lower than a year ago. The valve is sound. What do you suspect?",
+   "a_ar": "في الطيران يغطي فائض المضخة الخسارة ويخفيها الصمام. على الدورات البطيئة لا فائض، فيظهر ما يهرب من الزيت: محامل اتسع فراغها، أو مضخة اتسع خلوصها. القرار بقياس يحدده دليل المحرك، ومعه تاريخ تحليل الزيت.",
+   "a_en": "In flight the pump's surplus covers the loss and the valve hides it. At slow speed there is no surplus, so the oil that escapes shows: bearings whose gap has grown, or a pump whose clearance has grown. The decision comes from a measurement that the engine's manual sets, together with the history of the oil analysis."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن ترسم الزيت يمر بين الترسين في الوسط. الوسط هو السدّ.\n\nالثاني: أن تقول إن المضخة «تصنع» الضغط. هي تدفع حجماً، والمقاومة ترفع الضغط، والنابض يحدّه.\n\nالثالث: أن تظن أن صمام التنفيس للطوارئ فقط. هنا هو المنظّم. أما في أنظمة أخرى، كبعض المحركات النفاثة، فيُضبط أعلى من ضغط العمل بكثير ولا يفتح إلا للحماية.\n\nالرابع: أن تخلطه بصمام تجاوز المرشح (الدرس E210) أو بصمام تجاوز المبرّد (الدرس E211).",
+   "text_en": "First: drawing the oil through the middle, between the two gears. The middle is the dam.\n\nSecond: saying that the pump \"makes\" the pressure. It delivers a volume; the resistance raises the pressure, and the spring limits it.\n\nThird: thinking that the relief valve is only for emergencies. Here it is the regulator. In other systems, such as some jet engines, it is set far above the working pressure and opens only for protection.\n\nFourth: mixing it up with the filter's bypass valve (lesson E210) or the cooler's bypass valve (lesson E211)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ترسا المضخة يحملان الزيت حول محيطهما، والوسط المتعشق يمنع رجوعه. كل دورة تنقل حجماً ثابتاً، والمقاومة ترفع الضغط، ونابض الصمام يحدد أين يقف. الزائد يعود إلى الحوض. فإذا وقف المؤشر رغم تغير الدورات فالصمام يعمل، وإذا تغير معها فلا فائض عند المضخة.",
+   "text_en": "The pump's gears carry the oil round their outside, and the meshed middle keeps it from coming back. Every turn moves a fixed volume, the resistance raises the pressure, and the valve's spring sets where it stops. The surplus goes back to the sump. If the needle stands while the engine speed changes, the valve is working; if it moves with the speed, the pump has no surplus."
+  }
+ ],
+ "key_terms": [
+  "gear_pump",
+  "idler_gear",
+  "positive_displacement_pump",
+  "oil_pressure_relief_valve",
+  "clearance",
+  "main_bearing",
+  "oil_suction_screen",
+  "wet_sump"
+ ],
+ "facts_used": [],
+ "parts": [
+  "oil_pump_gears",
+  "oil_pump",
+  "oil_pressure_relief_valve",
+  "oil_sump_screen",
+  "main_bearing"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "oil_temp_press"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يسير الزيت داخل المضخة الترسية؟",
+   "q_en": "Where does the oil travel inside a gear pump?",
+   "choices_ar": [
+    "بين الترسين في الوسط",
+    "داخل عمودي الترسين",
+    "حول محيط الترسين، بين الأسنان والجدار",
+    "فوق وجهي الترسين الجانبيين"
+   ],
+   "choices_en": [
+    "Between the two gears, in the middle",
+    "Inside the two shafts",
+    "Round the outside of the gears, between the teeth and the wall",
+    "Over the side faces of the gears"
+   ],
+   "answer": 2,
+   "explain_ar": "كل جيب بين سنّين يحمل زيته بجانب الجدار. في الوسط تتداخل الأسنان فتسد طريق الرجوع.",
+   "explain_en": "Every pocket between two teeth carries its oil along the wall. In the middle the teeth interlock and close the way back."
+  },
+  {
+   "q_ar": "زادت دورات المحرك والزيت دافئ، وبقي الضغط ثابتاً. ماذا حدث؟",
+   "q_en": "The engine speed rose with warm oil, and the pressure stayed the same. What happened?",
+   "choices_ar": [
+    "المضخة تدفع الحجم نفسه دائماً",
+    "ابتعدت كرة الصمام أكثر وعاد زائد أكبر إلى الحوض",
+    "انسد المرشح",
+    "توقف أحد الترسين"
+   ],
+   "choices_en": [
+    "The pump always delivers the same amount per minute",
+    "The valve's ball moved farther away and more surplus went back to the sump",
+    "The filter was blocked",
+    "One of the gears stopped"
+   ],
+   "answer": 1,
+   "explain_ar": "المضخة تدفع أكثر مع كل زيادة في الدورات. الصمام يعيد الزيادة، فيبقى الضغط قريباً مما يحدده النابض.",
+   "explain_en": "The pump delivers more with every increase in speed. The valve returns the increase, so the pressure stays close to what the spring sets."
+  },
+  {
+   "q_ar": "محمل رئيسي اتسع فراغه. ما الذي يحدث لضغط الزيت؟",
+   "q_en": "The gap of a main bearing has grown. What happens to the oil pressure?",
+   "choices_ar": [
+    "يرتفع لأن الزيت يجد مكاناً أكبر",
+    "لا علاقة بين المحمل والضغط",
+    "يرتفع لأن المضخة تدور أسرع",
+    "يميل إلى الانخفاض، لأن الزيت يهرب بسهولة أكبر"
+   ],
+   "choices_en": [
+    "It rises, because the oil finds more room",
+    "The bearing has nothing to do with the pressure",
+    "It rises, because the pump turns faster",
+    "It tends to fall, because the oil escapes more easily"
+   ],
+   "answer": 3,
+   "explain_ar": "الضغط يأتي من مقاومة الطريق. إذا اتسع الفراغ قلّت المقاومة، ويظهر ذلك أولاً على الدورات البطيئة حيث لا فائض.",
+   "explain_en": "The pressure comes from the resistance of the way. A larger gap means less resistance, and it shows first at slow speed, where there is no surplus."
+  },
+  {
+   "q_ar": "لماذا يصمم الصانع مضخة تدفع أكثر من حاجة المحرك؟",
+   "q_en": "Why does the maker design a pump that delivers more than the engine needs?",
+   "choices_ar": [
+    "ليبقى ما يكفي حين تبلى المحامل أو يخف الزيت",
+    "ليسخن الزيت أسرع",
+    "ليعمل المحرك بلا صمام تنفيس",
+    "ليبقى الحوض فارغاً"
+   ],
+   "choices_en": [
+    "So that enough remains when the bearings wear or the oil thins",
+    "So that the oil heats faster",
+    "So that the engine can work without a relief valve",
+    "So that the sump stays empty"
+   ],
+   "answer": 0,
+   "explain_ar": "الفائض احتياط، والصمام يعيده إلى الحوض ما دام غير مطلوب.",
+   "explain_en": "The surplus is a reserve, and the valve returns it to the sump as long as it is not needed."
+  },
+  {
+   "q_ar": "الضغط منخفض. ما أول ما تفعله؟",
+   "q_en": "The pressure is low. What do you do first?",
+   "choices_ar": [
+    "تشدّ نابض الصمام حتى تعود القراءة",
+    "تستبدل المضخة",
+    "تفحص مستوى الزيت ونوعه والمؤشر ومصفاة الشفط",
+    "ترفع الدورات ليرتفع الضغط"
+   ],
+   "choices_en": [
+    "Tighten the valve's spring until the reading comes back",
+    "Replace the pump",
+    "Check the oil's level and type, the indicator and the suction screen",
+    "Raise the engine speed so that the pressure rises"
+   ],
+   "answer": 2,
+   "explain_ar": "ابدأ بالأبسط والأرجح. شدّ النابض يغير الرقم ويخفي السبب.",
+   "explain_en": "Begin with the simplest and most likely. Tightening the spring changes the number and hides the cause."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-6 and Figure 6-6 (gear pump: small clearance, oil carried around the outside), p. 6-7 to 6-8 and Figure 6-10 (pressure regulating valve and its adjustment), p. 6-13 (pump larger than required, spring makes up for speed and viscosity), p. 6-16 (adjustment), p. 6-19, Figure 6-30 (troubleshooting), p. 6-29 (system whose pressure is not regulated)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-16 and Figure 12-23 (constant-displacement pump, gear pump, blocked outlet)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21 (relief valve, surplus back to the sump)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-31 to 7-32 (oil pressure after a cold start and at idle)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مضخة هذا المحرك ترسية، وموضع ترسيها وفتحتيها كما في المجسّم.",
+   "reason": "IM p. 7-21 names only an engine-driven pump. The gear type is PP's general description (p. 6-6); the parts catalogue of this engine was not opened."
+  },
+  {
+   "claim_ar": "القطعة المتحركة في صمام التنفيس كرة، ويُشد النابض ببرغي في الرسم.",
+   "reason": "A choice of the picture. PP p. 6-8 describes both a screw and washers for different engines and does not name the shape of the moving piece."
+  },
+  {
+   "claim_ar": "الزائد يعود إلى الحوض لا إلى مدخل المضخة.",
+   "reason": "IM p. 7-21 and PP Figure 6-15 say the sump. PP p. 6-11 and Figure 6-6 describe a return to the pump's inlet for other engines."
+  },
+  {
+   "claim_ar": "سبب ارتفاع الضغط بعد التشغيل البارد أن الزيت الثخين يقاوم في الممرات وفي الصمام المفتوح.",
+   "reason": "NAV3-IM p. 7-32 gives the behaviour (high at first, then lower as the oil warms); the reason is general fluid behaviour and is not printed there."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
