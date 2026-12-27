@@ -1,0 +1,322 @@
+{
+ "id": "P231",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 231,
+ "title_ar": "حياة خلية العاصفة الرعدية",
+ "title_en": "The life of a thunderstorm cell",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر المراحل الثلاث بالترتيب، واتجاه الهواء في كل واحدة.",
+  "أن يحدد لحظة بداية المرحلة الناضجة، ولماذا يتغير عندها كل شيء.",
+  "أن يشرح كيف تقتل الخلية نفسها.",
+  "أن يشرح لماذا تستمر العاصفة ساعات وخليتها قصيرة العمر.",
+  "أن يقرر الانتظار على الأرض وهو يعرف ما ينتظره."
+ ],
+ "objectives_en": [
+  "To name the three stages in order, and the direction of the air in each.",
+  "To identify the moment when the mature stage begins, and why everything changes then.",
+  "To explain how the cell kills itself.",
+  "To explain why a storm lasts for hours while its cell lives only a short time.",
+  "To decide to wait on the ground, knowing what he is waiting for."
+ ],
+ "summary_ar": "خلية العاصفة تولد وتنضج وتموت في وقت أقصر من درس طيران. نتابع حياتها بسؤال واحد يتكرر: إلى أين يتحرك الهواء الآن؟ ثم نرى لماذا لا يعني موت خلية أن الجو صار آمناً.",
+ "summary_en": "A thunderstorm cell is born, matures and dies in less time than a flying lesson takes. We follow its life with one question that comes back again and again: which way is the air moving now? Then we see why the death of a cell does not mean that the weather has become safe.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "غيمة بيضاء جميلة تنمو بعد الظهر قرب المطار. لا مطر ولا رعد. يقول أحدهم: «دورة واحدة حول المطار ونعود». عمر الخلية كلها نحو {{fact:awh.cell_life}}. وقد تبلغ أعنف مراحلها بعد نحو {{fact:phak.cell_mature}} من بدايتها. أي أن الغيمة البيضاء عند الإقلاع قد تكون عاصفة كاملة عند الهبوط.\n\nالدرس P048 ذكر المراحل وعدّد الأخطار. هنا ندخل إلى الخلية ونتابع الهواء فيها.",
+   "text_en": "A pretty white cloud grows near the airport in the afternoon. There is no rain and no thunder. Someone says: “One circuit and we are back.” The whole life of a cell is about {{fact:awh.cell_life}}. And it may reach its most violent stage some {{fact:phak.cell_mature}} after it begins. So the white cloud at take-off may be a full storm at landing.\n\nLesson P048 mentioned the stages and listed the dangers. Here we go inside the cell and follow the air in it."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء قبل البداية",
+   "heading_en": "Three things before the beginning",
+   "text": "خلية العاصفة (Thunderstorm cell) تحتاج إلى بخار ماء كافٍ، وهواء غير مستقر، وشيء يرفعه. قد يرفعه سطح ساخن، أو جبهة، أو سفح، أو هواء بارد خرج من عاصفة سابقة. احتفظ بهذا الأخير في ذهنك، فهو مفتاح نهاية الدرس. أما لماذا يواصل الهواء الصعود وحده، فهو في الدرس P146.",
+   "text_en": "A thunderstorm cell needs enough water vapour, unstable air, and something to lift it. A hot surface may lift it, or a front, or a slope, or cold air that came out of an earlier storm. Keep this last one in mind, because it is the key to the end of the lesson. Why the air goes on rising by itself is in lesson P146."
+  },
+  {
+   "type": "text",
+   "heading": "المرحلة الأولى: الركام البرجي، كل شيء يصعد",
+   "heading_en": "Stage one: towering cumulus, everything rises",
+   "text": "في مرحلة الغيوم الركامية البرجية (Towering cumulus) يسود التيار الصاعد (Updraft). هواء دافئ رطب يصعد ويبرد، فيتكاثف بخاره ويرتفع رأس الغيمة. وقد تتجاوز سرعة هذا التيار {{fact:awh.cell_updraft}}. قارنها بأفضل صعود لطائرة 172S عند مستوى البحر: {{fact:perf.roc_sl}}. الهواء هنا أسرع منها بنحو أربع مرات.\n\nالقطرات تكبر في الداخل، لكن التيار الصاعد يحملها. لذلك لا مطر على الأرض، وهذا الهدوء يخدع.",
+   "text_en": "In the towering cumulus stage the updraft rules. Warm, moist air rises and cools, its vapour condenses, and the head of the cloud climbs. The speed of this updraft may exceed {{fact:awh.cell_updraft}}. Compare it with the best climb of a 172S at sea level: {{fact:perf.roc_sl}}. The air here is about four times as fast.\n\nThe drops grow inside, but the updraft holds them up. So there is no rain on the ground, and this quiet deceives."
+  },
+  {
+   "type": "text",
+   "heading": "المرحلة الثانية: النضج، صعود ونزول معاً",
+   "heading_en": "Stage two: maturity, up and down together",
+   "text": "تأتي لحظة تصبح فيها القطرات أثقل من أن تُحمل. تسقط، وتجر الهواء معها. حين يصل الهطول إلى الأرض تبدأ المرحلة الناضجة (Mature stage)، وينزل التيار الهابط (Downdraft) بجانب الصاعد. هواء يصعد وبجانبه هواء ينزل: وعند الحد بينهما أشد الاضطراب داخل الغيمة.\n\nالهواء النازل بارد وثقيل. يصطدم بالأرض وينتشر أمام العاصفة. حافته الأمامية اسمها جبهة الهبّات (Gust front)، وتشبه جبهة باردة صغيرة. قد تسبق المطر بمسافة تصل إلى {{fact:phak.gust_ahead}}. فتتغير الريح على مدرجك فجأة والسماء فوقك ما زالت جافة.\n\nوفي الأعلى تفرش الريح القوية قمة الغيمة فتصير كالسندان (Anvil). وتبلغ الأخطار ذروتها قرب نهاية هذه المرحلة.",
+   "text_en": "A moment comes when the drops are too heavy to be held up. They fall, and they drag the air with them. When the precipitation reaches the ground the mature stage begins, and the downdraft comes down beside the updraft. Some air rises, and right beside it some sinks: the strongest turbulence in the cloud is at the boundary between them.\n\nThe sinking air is cold and heavy. It strikes the ground and spreads out ahead of the storm. Its leading edge is called the gust front, and it resembles a small cold front. It may run ahead of the rain by as much as {{fact:phak.gust_ahead}}. So the wind on your runway changes suddenly while the sky above you is still dry.\n\nHigh above, the strong wind spreads the top of the cloud into an anvil. And the dangers reach their peak toward the end of this stage."
+  },
+  {
+   "type": "text",
+   "heading": "المرحلة الثالثة: التبدد، كل شيء ينزل",
+   "heading_en": "Stage three: dissipation, everything sinks",
+   "text": "الخلية تقتل نفسها. التيار الهابط يتسع حتى يأخذ مكان الصاعد في الغيمة كلها، فينقطع البخار الذي كان يغذيها. يخف المطر ثم يتوقف. والهواء النازل ينضغط ويدفأ ويجف، فتتبخر الغيمة من أسفلها، ولا يبقى غير السندان معلقاً في الأعلى.\n\nلكن في داخلها ما زال تيار هابط قوي. فكلمة «تبدد» لا تعني «آمن».",
+   "text_en": "The cell kills itself. The downdraft widens until it takes the place of the updraft in the whole cloud, and the vapour that fed it is cut off. The rain eases and then stops. The sinking air is compressed, warms and dries, so the cloud evaporates from below, and nothing remains but the anvil hanging high up.\n\nBut inside it there is still a strong downdraft. So the word “dissipating” does not mean “safe”."
+  },
+  {
+   "type": "text",
+   "heading": "الخلية تموت والعاصفة تبقى",
+   "heading_en": "The cell dies and the storm stays",
+   "text": "تذكّر الهواء البارد الذي خرج من العاصفة. حين يتقدم على الأرض يرفع الهواء الدافئ أمامه، فقد تولد خلية جديدة. لذلك تكاد كل العواصف تكون متعددة الخلايا (Multicell): واحدة تموت، وأخرى تنضج، وثالثة تولد. وقد تعيش المجموعة ساعات.\n\nوإذا اصطفت الخلايا صار عندك خط العواصف (Squall line)، وقد يمتد مئات الأميال، وتولد خلاياه الجديدة باستمرار عند حافته الأمامية. وهناك نوع شديد الخطر، هو الخلية الفائقة (Supercell): تيار صاعد واحد يدور، وقد يبقى ساعات.",
+   "text_en": "Remember the cold air that came out of the storm. As it advances along the ground it lifts the warm air ahead of it, and a new cell may be born. That is why almost all thunderstorms are multicell: one cell is dying, another is mature, and a third is being born. The group may live for hours.\n\nIf the cells stand in a row you have a squall line. It may stretch for hundreds of miles, and new cells are born all the time at its leading edge. There is also an especially dangerous kind, the supercell: a single updraft that rotates and may last for hours."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "cell_life",
+   "caption": "خلية واحدة من ولادتها إلى موتها، والمطار بجانبها. المسافات مقرّبة، والشريط في الأسفل يبين المرحلة لا الدقائق.",
+   "caption_en": "One cell from birth to death, with the airport beside it. Distances are drawn close together, and the bar at the bottom shows the stage, not the minutes.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "هواء دافئ رطب يصعد ويبرد فتظهر غيمة ركامية. طائرتك على الأرض، وكيس الريح ساكن.",
+     "text_en": "Warm, moist air rises and cools, and a cumulus cloud appears. Your aircraft is on the ground, and the wind sock hangs still."
+    },
+    {
+     "at": 0.16,
+     "show": 0.3,
+     "text": "صارت برجاً تجاوز سقف خدمة 172S. القطرات تكبر، والتيار الصاعد يحملها، والأرض ما زالت جافة.",
+     "text_en": "It has become a tower above the 172S's service ceiling. The drops grow, the updraft holds them up, and the ground is still dry."
+    },
+    {
+     "at": 0.33,
+     "show": 0.47,
+     "text": "وصل المطر إلى الأرض: بدأ النضج. المطر يجر الهواء، فينزل تيار بارد بجانب التيار الصاعد.",
+     "text_en": "The rain has reached the ground: maturity begins. The rain drags the air, and a cold downdraft comes down beside the updraft."
+    },
+    {
+     "at": 0.5,
+     "show": 0.66,
+     "text": "الهواء البارد ينتشر على الأرض. تصل جبهة الهبّات إلى المطار قبل المطر، وترفع أمامها هواءً دافئاً.",
+     "text_en": "The cold air spreads along the ground. The gust front reaches the airport before the rain, and it lifts warm air ahead of it."
+    },
+    {
+     "at": 0.69,
+     "show": 0.82,
+     "text": "التيار الهابط أخذ مكان الصاعد فانقطع الغذاء. المطر يخف، والغيمة تتبخر من أسفلها، ويبقى السندان.",
+     "text_en": "The downdraft has taken the updraft's place, and the supply is cut off. The rain eases, the cloud evaporates from below, and the anvil remains."
+    },
+    {
+     "at": 0.85,
+     "show": 0.98,
+     "text": "حيث ارتفع الهواء الدافئ كبرت خلية جديدة. ماتت خلية، والعاصفة مستمرة. ابقَ على الأرض.",
+     "text_en": "Where the warm air was lifted a new cell has grown. One cell has died, and the storm goes on. Stay on the ground."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "القرار في 172S",
+   "title_en": "The decision in a 172S",
+   "items": [
+    "برج ينمو قرب مسارك أو مطارك: لا تقلع. لا تعرف بعينك ماذا في داخله، ولا كم خلية ستأتي بعده.",
+    "رأيته وأنت في الجو: استدر مبكراً وعد، أو اهبط في مطار بعيد عنه.",
+    "لا تحاول الصعود فوقه. قمته أعلى بكثير من سقف خدمتك: {{fact:perf.service_ceiling}}.",
+    "لا تمر تحته ولا تحت سندانه. ومن العاصفة الشديدة ابتعد {{fact:wx.ts_avoid_distance}} على الأقل.",
+    "لا تقلع ولا تهبط باتجاه عاصفة قادمة. جبهة الهبّات تصل قبل المطر.",
+    "بعد مرور الخلية انظر إلى ما وراءها، وانتظر حتى تبتعد المجموعة كلها."
+   ],
+   "items_en": [
+    "A tower is growing near your route or your airport: do not take off. Your eyes cannot tell you what is inside it, or how many cells will follow it.",
+    "You saw it while in the air: turn early and go back, or land at an airport far from it.",
+    "Do not try to climb over it. Its top is far above your service ceiling: {{fact:perf.service_ceiling}}.",
+    "Do not pass beneath it or beneath its anvil. From a severe storm keep at least {{fact:wx.ts_avoid_distance}}.",
+    "Do not take off or land toward an approaching storm. The gust front arrives before the rain.",
+    "After the cell has passed, look at what is behind it, and wait until the whole group has moved away."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا توجد مرحلة آمنة",
+   "title_en": "There is no safe stage",
+   "text": "في الأولى تيار صاعد أقوى من طائرتك. وفي الثانية تجتمع الأخطار كلها. وفي الثالثة تيار هابط قوي. والدرس P232 يشرح أخطر ما ينزل منها: التيار الهابط الانفجاري (Microburst).",
+   "text_en": "In the first there is an updraft stronger than your aircraft. In the second all the dangers come together. In the third there is a strong downdraft. Lesson P232 explains the most dangerous thing that comes down from it: the microburst."
+  },
+  {
+   "type": "check",
+   "q_ar": "تراقب غيمة برجية من الأرض. لا مطر بعد. ثم ترى المطر يصل إلى الأرض تحتها. ماذا تغير؟ وماذا تتوقع في مطارك؟",
+   "q_en": "You are watching a towering cloud from the ground. No rain yet. Then you see the rain reach the ground beneath it. What has changed? And what do you expect at your airport?",
+   "a_ar": "بدأت المرحلة الناضجة. صار فيها تيار هابط بجانب الصاعد. توقع هبّة باردة وتغيراً مفاجئاً في الريح، ربما قبل أن يصل المطر إليك. ابقَ على الأرض، والطائرة مربوطة قبل أن تصل الهبّة.",
+   "a_en": "The mature stage has begun. There is now a downdraft beside the updraft. Expect a cold gust and a sudden change of wind, perhaps before the rain reaches you. Stay on the ground, with the aircraft tied down before the gust arrives."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• «لا مطر، إذن لا خطر». في المرحلة الأولى المطر معلّق فوقك.\n• الظن أن جبهة الهبّات تصل مع المطر.\n• الإقلاع بعد أول خلية مباشرة.\n• الظن أن الغيمة التي تتبدد هادئة من الداخل.\n• محاولة الصعود فوق غيمة تنمو أسرع مما تصعد طائرتك.",
+   "text_en": "• “No rain, so no danger.” In the first stage the rain is hanging above you.\n• Thinking that the gust front arrives with the rain.\n• Taking off right after the first cell.\n• Thinking that a dissipating cloud is calm inside.\n• Trying to climb over a cloud that grows faster than your aircraft climbs."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "صعود، ثم صعود ونزول معاً، ثم نزول. البداية هادئة المظهر، والنضج يبدأ حين يصل المطر إلى الأرض، والنهاية يصنعها التيار الهابط حين يقطع الغذاء. والهواء البارد الخارج قد يلد خلية جديدة. لذلك لا تعدّ دقائق الخلية لتطير بعدها. انتظر على الأرض حتى تنتهي العاصفة كلها.",
+   "text_en": "Up, then up and down together, then down. The beginning looks quiet, maturity begins when the rain reaches the ground, and the end is made by the downdraft when it cuts off the supply. And the cold air that comes out may give birth to a new cell. So do not count the minutes of a cell in order to fly after it. Wait on the ground until the whole storm is over."
+  }
+ ],
+ "key_terms": [
+  "thunderstorm_cell",
+  "updraft",
+  "downdraft",
+  "gust_front",
+  "storm_anvil",
+  "towering_cumulus",
+  "cumulonimbus",
+  "squall_line",
+  "microburst",
+  "atmospheric_stability",
+  "thunderstorm"
+ ],
+ "facts_used": [
+  "awh.cell_life",
+  "awh.cell_updraft",
+  "perf.roc_sl",
+  "perf.service_ceiling",
+  "phak.cell_mature",
+  "phak.gust_ahead",
+  "wx.ts_avoid_distance"
+ ],
+ "parts": [],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يعلن بداية المرحلة الناضجة؟",
+   "q_en": "What announces the beginning of the mature stage?",
+   "choices_ar": [
+    "وصول الهطول إلى الأرض",
+    "ظهور الغيمة لأول مرة",
+    "اختفاء السندان",
+    "توقف المطر"
+   ],
+   "choices_en": [
+    "Precipitation reaching the ground",
+    "The cloud appearing for the first time",
+    "The anvil disappearing",
+    "The rain stopping"
+   ],
+   "answer": 0,
+   "explain_ar": "القطرات صارت أثقل من أن تُحمل، فسقطت وجرّت الهواء معها.",
+   "explain_en": "The drops became too heavy to be held up, so they fell and dragged the air with them."
+  },
+  {
+   "q_ar": "ما اتجاه الهواء السائد في مرحلة الركام البرجي؟",
+   "q_en": "Which way does most of the air move in the towering cumulus stage?",
+   "choices_ar": [
+    "نازل في الغيمة كلها",
+    "صاعد ونازل بالتساوي",
+    "صاعد",
+    "أفقي فقط"
+   ],
+   "choices_en": [
+    "Down through the whole cloud",
+    "Up and down equally",
+    "Up",
+    "Only sideways"
+   ],
+   "answer": 2,
+   "explain_ar": "التيار الصاعد وحده يبني البرج ويحمل القطرات.",
+   "explain_en": "The updraft alone builds the tower and holds up the drops."
+  },
+  {
+   "q_ar": "لماذا تموت الخلية؟",
+   "q_en": "Why does the cell die?",
+   "choices_ar": [
+    "لأن الشمس تغيب",
+    "لأن السندان يصير ثقيلاً",
+    "لأن الريح تحملها إلى البحر",
+    "لأن التيار الهابط يحل محل الصاعد فينقطع عنها البخار"
+   ],
+   "choices_en": [
+    "Because the sun sets",
+    "Because the anvil becomes heavy",
+    "Because the wind carries it out to sea",
+    "Because the downdraft replaces the updraft, and its vapour is cut off"
+   ],
+   "answer": 3,
+   "explain_ar": "بلا هواء دافئ رطب صاعد لا يبقى ما يغذي الغيمة.",
+   "explain_en": "Without rising warm, moist air there is nothing left to feed the cloud."
+  },
+  {
+   "q_ar": "السماء فوق المطار جافة، وعاصفة على بعد أميال. فجأة تهب ريح باردة قوية من جهتها. ما هي؟",
+   "q_en": "The sky over the airport is dry, and a storm is some miles away. Suddenly a strong cold wind blows from its direction. What is it?",
+   "choices_ar": [
+    "نسيم البحر",
+    "جبهة الهبّات",
+    "التيار الصاعد",
+    "نهاية العاصفة"
+   ],
+   "choices_en": [
+    "A sea breeze",
+    "The gust front",
+    "The updraft",
+    "The end of the storm"
+   ],
+   "answer": 1,
+   "explain_ar": "هواء التيار الهابط ينتشر على الأرض ويسبق المطر.",
+   "explain_en": "The air of the downdraft spreads along the ground and runs ahead of the rain."
+  },
+  {
+   "q_ar": "مرت خلية فوق المطار وخف المطر، وخلفها أبراج تنمو. ما قرار طيار 172S؟",
+   "q_en": "A cell has passed over the airport and the rain has eased, and towers are growing behind it. What does the 172S pilot decide?",
+   "choices_ar": [
+    "يقلع بسرعة قبل الخلية التالية",
+    "يقلع ويمر بين الأبراج",
+    "يبقى على الأرض حتى تبتعد المجموعة كلها",
+    "يقلع ويصعد فوق الأبراج"
+   ],
+   "choices_en": [
+    "He takes off quickly before the next cell",
+    "He takes off and passes between the towers",
+    "He stays on the ground until the whole group has moved away",
+    "He takes off and climbs over the towers"
+   ],
+   "answer": 2,
+   "explain_ar": "العواصف متعددة الخلايا في الغالب. موت خلية لا ينهي العاصفة.",
+   "explain_en": "Thunderstorms are nearly always multicell. The death of one cell does not end the storm."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Thunderstorms, pp. 22-1 to 22-6 (Figure 22-2)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Thunderstorms, pp. 12-22 to 12-25 (Figures 12-28 and 12-29)"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-27, Thunderstorm Flying, pp. 7-1-76 to 7-1-77"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عمر الخلية نحو {{fact:awh.cell_life}}، والنضج بعد نحو {{fact:phak.cell_mature}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "التيار الصاعد قد يتجاوز {{fact:awh.cell_updraft}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "جبهة الهبّات قد تسبق الهطول حتى {{fact:phak.gust_ahead}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

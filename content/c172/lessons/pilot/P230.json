@@ -1,0 +1,330 @@
+{
+ "id": "P230",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 230,
+ "title_ar": "صور الأقمار الصناعية: المرئية والحرارية",
+ "title_en": "Satellite pictures: visible and infrared",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح ما الذي يجعل الشيء فاتحاً في الصورة المرئية.",
+  "أن يشرح ما الذي يجعله فاتحاً في الصورة الحرارية.",
+  "أن يقارن الصورتين فيميز القمة العالية من الغيمة المنخفضة.",
+  "أن يعرف لماذا يختفي الضباب ليلاً، وأين يبحث عنه بدلاً من الصورة."
+ ],
+ "objectives_en": [
+  "To explain what makes a thing bright in the visible picture.",
+  "To explain what makes it bright in the infrared picture.",
+  "To compare the two pictures and tell a high top from a low cloud.",
+  "To know why fog vanishes at night, and where to look for it instead of the picture."
+ ],
+ "summary_ar": "صورتان للمكان نفسه، وكل واحدة تجيب عن سؤال مختلف. المرئية تسأل: ما الذي يعكس ضوء الشمس؟ والحرارية تسأل: كم حرارة القمة؟ إذا عرفت السؤال عرفت لماذا قد يغيب ضباب كامل عن الصورة.",
+ "summary_en": "Two pictures of the same place, and each answers a different question. The visible one asks: what reflects the sunlight? The infrared one asks: how warm is the top? Once you know the question, you know why a whole bank of fog may be missing from the picture.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تنوي الإقلاع مع الفجر. تفتح صورة القمر الصناعي في الليل فتجد وجهتك داكنة وهادئة، بلا غيمة واحدة. ثم تقرأ تقرير المطار: ضباب، والرؤية شبه معدومة. هل أخطأ أحدهما؟\n\nلا. كلاهما صادق، لكن الصورة أجابت عن سؤال آخر غير سؤالك. في هذا الدرس نتعلم عن أي سؤال تجيب كل صورة.",
+   "text_en": "You plan to take off at dawn. During the night you open the satellite picture and find your destination dark and quiet, without a single cloud. Then you read the airport's report: fog, with almost no visibility. Is one of them wrong?\n\nNo. Both told the truth, but the picture answered a question other than yours. In this lesson we learn which question each picture answers."
+  },
+  {
+   "type": "text",
+   "heading": "كاميرا واقفة فوق المكان",
+   "heading_en": "A camera standing above the place",
+   "text": "معظم الصور التي يراها الطيار تأتي من قمر ثابت بالنسبة إلى الأرض (Geostationary satellite). هو فوق خط الاستواء على ارتفاع نحو {{fact:awh.geo_height}}، ويدور مع الأرض فيبدو واقفاً. لذلك يصوّر المنطقة نفسها مرة بعد مرة، فترى الغيوم تتحرك من صورة إلى أخرى.\n\nوهو ينظر من فوق. يرى قمم الغيوم، ولا يرى قواعدها. فلا تطلب منه السقف ولا الرؤية تحتها.",
+   "text_en": "Most of the pictures a pilot sees come from a geostationary satellite. It is above the equator, about {{fact:awh.geo_height}} high, and it turns with the Earth, so it seems to stand still. That is why it photographs the same region again and again, and you see the clouds move from one picture to the next.\n\nAnd it looks from above. It sees the tops of clouds and does not see their bases. So do not ask it for the ceiling, or for the visibility beneath them."
+  },
+  {
+   "type": "text",
+   "heading": "المرئية: ما الذي يعكس ضوء الشمس؟",
+   "heading_en": "Visible: what reflects the sunlight?",
+   "text": "الصورة المرئية (Visible imagery) تشبه صورة بالأبيض والأسود. ما يعكس ضوء الشمس أكثر يظهر أفتح. الغيوم بيضاء عادة، واليابسة والماء رماديان أو أسودان. ومفتاح الصورة نسبة مئوية: {{fact:awh.albedo_ex}} مثلاً تعني أن هذه النسبة من ضوء الشمس الساقط عادت إلى الفضاء.\n\nانتبه إلى أمرين. الأبيض هنا لا يعني «عالياً»، فالضباب أبيض والعاصفة بيضاء. ولا يعني «مطراً». وبلا شمس لا صورة: في الليل تصبح سوداء كلها.",
+   "text_en": "Visible imagery looks like a black and white photograph. What reflects more sunlight appears brighter. Clouds are usually white, and land and water are grey or black. The key of the picture is a percentage: {{fact:awh.albedo_ex}}, for example, means that this share of the sunlight that fell there went back to space.\n\nMind two things. White here does not mean “high”, because fog is white and a storm is white. Nor does it mean “rain”. And without the sun there is no picture: at night it is black all over."
+  },
+  {
+   "type": "text",
+   "heading": "الحرارية: كم حرارة القمة؟",
+   "heading_en": "Infrared: how warm is the top?",
+   "text": "كل جسم يشع طاقة لا تراها العين، والأدفأ يشع أكثر. الصورة الحرارية (Infrared imagery) تقيس هذه الطاقة وتحوّلها إلى حرارة. فوق غيمة تقيس قمتها، وحيث لا غيوم تقيس الأرض أو البحر. ولا تحتاج إلى شمس، فتعمل ليلاً ونهاراً.\n\nولأن الهواء يبرد مع الارتفاع في العادة، تصبح الحرارة دليلاً على الارتفاع. أمثلة الدليل: غيمة عالية جداً {{fact:awh.ir_high}}، وغيمة قريبة من الأرض {{fact:awh.ir_low}}، ويابسة {{fact:awh.ir_land}}. وبالأبيض والأسود تُرسم الأبرد أفتح. أما الملونة فاقرأ مفتاحها، لأنه يختلف من موقع إلى آخر.",
+   "text_en": "Every body radiates energy that the eye cannot see, and a warmer one radiates more. Infrared imagery measures this energy and turns it into a temperature. Above a cloud it measures the top, and where there is no cloud it measures the ground or the sea. It needs no sun, so it works by night and by day.\n\nAnd because air usually gets colder with height, temperature becomes a clue to height. The handbook's examples: a very high cloud {{fact:awh.ir_high}}, a cloud near the ground {{fact:awh.ir_low}}, and land {{fact:awh.ir_land}}. In black and white, the colder is drawn lighter. For a coloured one, read its key, because it differs from one website to another."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_eyes",
+   "caption": "في الأعلى المكان من الجنب، وتحته صورتاه. رسوم تدريبية لا صور حقيقية، والقمر أبعد بكثير مما يظهر.",
+   "caption_en": "Above, the place from the side; below, its two pictures. Drawn for practice, not real; the satellite is much farther away.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "القمر الصناعي ينظر من فوق إلى القمم. تحته مطار تحت ضباب، ثم عاصفة عالية، ثم غيمة عالية رقيقة.",
+     "text_en": "The satellite looks down on the tops. Beneath it lie an airport under fog, then a tall storm, then a thin high cloud."
+    },
+    {
+     "at": 0.15,
+     "show": 0.32,
+     "text": "المرئية تلتقط ضوء الشمس العائد من القمم. الضباب أبيض والعاصفة بيضاء، والأرض داكنة.",
+     "text_en": "The visible one catches the sunlight coming back from the tops. The fog is white and the storm is white, and the ground is dark."
+    },
+    {
+     "at": 0.35,
+     "show": 0.52,
+     "text": "الحرارية تقيس حرارة القمة. القمم العالية باردة فتُرسم فاتحة. والضباب دافئ كالأرض تقريباً، فيكاد لا يظهر.",
+     "text_en": "The infrared one measures the temperature of the top. The high tops are cold and are drawn light. The fog is nearly as warm as the ground, so it hardly shows."
+    },
+    {
+     "at": 0.55,
+     "show": 0.67,
+     "text": "قارن عموداً بعمود. العاصفة فاتحة في الاثنتين. والضباب فاتح في المرئية وحدها: قمة منخفضة.",
+     "text_en": "Compare column with column. The storm is light in both. The fog is light in the visible one alone: a low top."
+    },
+    {
+     "at": 0.7,
+     "show": 0.81,
+     "text": "غابت الشمس. المرئية سوداء كلها، ولم يبق إلا الحرارية.",
+     "text_en": "The sun has gone. The visible one is black all over, and only the infrared one is left."
+    },
+    {
+     "at": 0.84,
+     "show": 0.97,
+     "text": "بردت الأرض حتى صارت بحرارة الضباب، فذاب فيها. الصورتان لا تظهرانه، وهو ما زال فوق المطار.",
+     "text_en": "The ground has cooled to the temperature of the fog, and the fog has melted into it. Neither picture shows it, yet it is still over the airport."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ضع الصورتين جنباً إلى جنب",
+   "title_en": "Put the two pictures side by side",
+   "items": [
+    "أبيض في الاثنتين: قمة عالية باردة وغيمة سميكة. قد تكون عاصفة، فاسأل الرادار.",
+    "أبيض في المرئية وداكن في الحرارية: غيمة منخفضة أو ضباب.",
+    "باهت في المرئية وفاتح في الحرارية: غيمة عالية رقيقة على الأرجح.",
+    "داكن في الاثنتين نهاراً: لا غيمة ظاهرة هناك.",
+    "في الليل بقيت صورة واحدة من الاثنتين، فضاع نصف المقارنة."
+   ],
+   "items_en": [
+    "White in both: a high, cold top and a thick cloud. It may be a storm, so ask the radar.",
+    "White in the visible and dark in the infrared: a low cloud or fog.",
+    "Faint in the visible and light in the infrared: most likely a thin, high cloud.",
+    "Dark in both by day: no cloud shows there.",
+    "At night one of the two pictures is left, and half of the comparison is lost."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مثال من الدليل المطبوع",
+   "heading_en": "An example from the printed handbook",
+   "text": "في الدليل صورتان لليوم نفسه، 19 يوليو 2019: مرئية في 1636 UTC (الصفحة 24-47)، وحرارية في 1621 UTC (الصفحة 24-49). قرب البحيرات العظمى بقعتان بيضاوان في الاثنتين: قمم عالية باردة. وفوق المحيط غرب القارة مساحة واسعة فاتحة في المرئية، وتكاد تذوب في السواد في الحرارية. إنها غيوم منخفضة على الأرجح، حرارة قمتها قريبة من حرارة البحر.",
+   "text_en": "The handbook has two pictures of the same day, 19 July 2019: a visible one at 1636 UTC (page 24-47), and an infrared one at 1621 UTC (page 24-49). Near the Great Lakes there are two patches that are white in both: high, cold tops. Over the ocean west of the continent there is a wide area that is light in the visible one and almost melts into black in the infrared one. These are most likely low clouds, with tops close to the temperature of the sea."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يختفي الضباب ليلاً؟",
+   "heading_en": "Why does fog vanish at night?",
+   "text": "الضباب الإشعاعي (Radiation fog) يولد لأن الأرض بردت فبرّدت الهواء فوقها. فحرارته قريبة جداً من حرارتها، وهو رقيق وملاصق لها. والحرارية لا ترى إلا فرق الحرارة. وحين يغيب الفرق لا يُرسم حد بين الضباب والأرض، فكثيراً ما لا يظهر. والمرئية سوداء حتى الصباح.\n\nهناك صور مركّبة تعالج ذلك. منها نوع اسمه GeoColor، يرسم في الليل غيوم القطرات، كالضباب والغيوم الطبقية، بالأزرق، والغيوم الجليدية العالية بالرمادي والأبيض. وأضواء المدن فيه مرسومة من قاعدة بيانات ثابتة، فلا تحسبها دليلاً على سماء صافية.",
+   "text_en": "Radiation fog is born because the ground cooled and then cooled the air above it. So its temperature is very near the ground's, and it is shallow and lies right on it. Infrared sees only a difference in temperature. When the difference is gone, no edge is drawn between fog and ground, so the fog often does not show. And the visible picture is black until morning.\n\nThere are combined pictures that help with this. One kind is called GeoColor. At night it draws clouds of droplets, such as fog and stratus, in blue, and high ice clouds in grey and white. The city lights in it are drawn from a fixed database, so do not take them as proof of a clear sky."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الداكن ليس وعداً بسماء صافية",
+   "title_en": "Dark is not a promise of a clear sky",
+   "text": "في صورة حرارية ليلية، الداكن يعني «سطح دافئ»، ولا يعني «لا غيوم». للضباب اسأل تقرير METAR من المطار نفسه، وانظر إلى الفرق بين الحرارة ونقطة الندى. راجع الدرس P145. وأنواع الضباب في الدرس P234.",
+   "text_en": "In an infrared picture at night, dark means “a warm surface”. It does not mean “no cloud”. For fog, ask the METAR of the airport itself, and look at the spread between temperature and dew point. See lesson P145. The types of fog are in lesson P234."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل بها طيار 172S؟",
+   "heading_en": "What does a 172S pilot do with them?",
+   "text": "القرار على الأرض. الصورة تعطيك الشكل الكبير، ولا تعطيك رخصة إقلاع.\n1. اقرأ نوع الصورة ووقتها قبل أن تنظر إلى الغيوم.\n2. شغّل التتابع: هل الغطاء يقترب من مسارك أم يبتعد؟\n3. ابحث عن البقع البيضاء في الاثنتين. إن أكد الرادار عاصفة فابتعد عنها {{fact:wx.ts_avoid_distance}} على الأقل.\n4. الغيوم المنخفضة هي التي تمنع الطيران بالرؤية، والصورة الحرارية لا تظهرها جيداً. خذ خبرها من METAR وTAF.\n5. إن وصلت ورأيت بساطاً أبيض فوق الوجهة، فلا تنزل فيه، ولا تدر فوقه على أمل أن ينقشع. عد أو اذهب إلى مطار صافٍ.",
+   "text_en": "The decision is made on the ground. The picture gives you the large shape. It does not give you permission to take off.\n1. Read the type of the picture and its time before you look at the clouds.\n2. Play the sequence: is the cover coming toward your route or moving away?\n3. Look for patches that are white in both. If radar confirms a storm, keep at least {{fact:wx.ts_avoid_distance}} from it.\n4. Low clouds are the ones that stop visual flight, and the infrared picture shows them poorly. Get the news of them from the METAR and the TAF.\n5. If you arrive and see a white carpet over your destination, do not descend into it, and do not circle above it hoping that it will clear. Turn back, or go to a clear airport."
+  },
+  {
+   "type": "check",
+   "q_ar": "منطقة فاتحة جداً في المرئية، وبلون البحر تقريباً في الحرارية. هل هذه عاصفة؟",
+   "q_en": "An area is very light in the visible picture, and almost the colour of the sea in the infrared one. Is it a storm?",
+   "a_ar": "على الأرجح لا. قمتها دافئة، أي منخفضة: غيوم طبقية أو ضباب. قمة العاصفة عالية وباردة، فتظهر فاتحة في الحرارية أيضاً. لكنها قد تغلق مطارك مع ذلك.",
+   "a_en": "Most likely not. Its top is warm, which means low: stratus or fog. The top of a storm is high and cold, so it appears light in the infrared as well. But it may still close your airport."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• قراءة الأبيض على أنه مطر.\n• النظر إلى حرارية الليل والقول «السماء صافية».\n• نسيان أن الصورة تعرض القمم، لا القواعد.\n• الحكم على صورة ملونة دون قراءة مفتاحها.\n• استعمال صورة بلا النظر إلى وقتها.",
+   "text_en": "• Reading white as rain.\n• Looking at the infrared at night and saying “the sky is clear”.\n• Forgetting that the picture shows tops, not bases.\n• Judging a coloured picture without reading its key.\n• Using a picture without looking at its time."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المرئية ضوء شمس منعكس، في النهار فقط. والحرارية حرارة القمة، في كل وقت، والأبرد أفتح. أبيض في الاثنتين قمة عالية. وأبيض في المرئية وحدها غيمة منخفضة. وفي الليل يذوب الضباب في لون الأرض، فلا تسأل عنه الصورة، بل اسأل تقرير المطار.",
+   "text_en": "The visible one is reflected sunlight, by day only. The infrared one is the temperature of the top, at any time, and colder is lighter. White in both is a high top. White in the visible one alone is a low cloud. And at night fog melts into the colour of the ground, so do not ask the picture about it. Ask the airport's report."
+  }
+ ],
+ "key_terms": [
+  "geostationary_satellite",
+  "visible_imagery",
+  "infrared_imagery",
+  "radiation_fog",
+  "stratus_cloud",
+  "cumulonimbus",
+  "ceiling",
+  "metar",
+  "temp_dewpoint_spread"
+ ],
+ "facts_used": [
+  "awh.albedo_ex",
+  "awh.geo_height",
+  "awh.ir_high",
+  "awh.ir_land",
+  "awh.ir_low",
+  "wx.ts_avoid_distance"
+ ],
+ "parts": [],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني الفاتح في الصورة الحرارية بالأبيض والأسود؟",
+   "q_en": "What does light mean in a black and white infrared picture?",
+   "choices_ar": [
+    "ضوء شمس منعكس",
+    "قمة أو سطح أبرد",
+    "مطر غزير",
+    "هواء مضطرب"
+   ],
+   "choices_en": [
+    "Reflected sunlight",
+    "A colder top or surface",
+    "Heavy rain",
+    "Turbulent air"
+   ],
+   "answer": 1,
+   "explain_ar": "الأبرد يشع طاقة أقل ويُرسم أفتح. والأبرد عادة هو الأعلى.",
+   "explain_en": "The colder one radiates less energy and is drawn lighter. The colder one is usually the higher one."
+  },
+  {
+   "q_ar": "مساحة بيضاء في المرئية وداكنة في الحرارية نهاراً. ما هي على الأرجح؟",
+   "q_en": "By day, an area is white in the visible picture and dark in the infrared one. What is it most likely to be?",
+   "choices_ar": [
+    "عاصفة رعدية",
+    "سماء صافية",
+    "غيمة منخفضة أو ضباب",
+    "غيمة جليدية عالية"
+   ],
+   "choices_en": [
+    "A thunderstorm",
+    "A clear sky",
+    "A low cloud or fog",
+    "A high ice cloud"
+   ],
+   "answer": 2,
+   "explain_ar": "تعكس الضوء جيداً، لكن قمتها دافئة، فهي قريبة من الأرض.",
+   "explain_en": "It reflects light well, but its top is warm, so it is close to the ground."
+  },
+  {
+   "q_ar": "لماذا تكون المرئية سوداء في الليل؟",
+   "q_en": "Why is the visible picture black at night?",
+   "choices_ar": [
+    "لأنها تعتمد على ضوء الشمس المنعكس",
+    "لأن الغيوم تختفي ليلاً",
+    "لأن القمر يغيب خلف الأرض",
+    "لأن الأرض تبرد"
+   ],
+   "choices_en": [
+    "Because it depends on reflected sunlight",
+    "Because clouds vanish at night",
+    "Because the satellite passes behind the Earth",
+    "Because the ground cools"
+   ],
+   "answer": 0,
+   "explain_ar": "لا شمس، إذن لا ضوء يعود. القمر الثابت يبقى فوق المكان نفسه.",
+   "explain_en": "No sun means no light to come back. The geostationary satellite stays above the same place."
+  },
+  {
+   "q_ar": "ضباب إشعاعي يغطي مطاراً في الليل، والحرارية لا تظهره. ما السبب؟",
+   "q_en": "Radiation fog covers an airport at night, and the infrared does not show it. Why?",
+   "choices_ar": [
+    "الضباب لا يشع أي طاقة",
+    "القمر لا يصور المطارات",
+    "الضباب أعلى من أن يُرى",
+    "حرارته تكاد تساوي حرارة الأرض تحته"
+   ],
+   "choices_en": [
+    "Fog radiates no energy",
+    "The satellite does not photograph airports",
+    "The fog is too high to be seen",
+    "Its temperature is almost equal to that of the ground beneath it"
+   ],
+   "answer": 3,
+   "explain_ar": "الصورة ترسم فروق الحرارة. بلا فرق لا يظهر حد.",
+   "explain_en": "The picture draws differences in temperature. Without a difference no edge appears."
+  },
+  {
+   "q_ar": "تخطط لرحلة فجر بطائرة 172S، والحرارية داكنة فوق الوجهة. ما الخطوة الصحيحة؟",
+   "q_en": "You plan a dawn flight in a 172S, and the infrared is dark over your destination. What is the right step?",
+   "choices_ar": [
+    "تقلع، فالسماء صافية",
+    "تقرأ METAR وTAF للوجهة، وتنتظر على الأرض إن ذكرا ضباباً",
+    "تنتظر الصورة المرئية في الجو",
+    "تقلع وتنزل تحت الضباب إن وُجد"
+   ],
+   "choices_en": [
+    "You take off, because the sky is clear",
+    "You read the METAR and TAF for the destination, and wait on the ground if they mention fog",
+    "You wait for the visible picture while in the air",
+    "You take off and descend below the fog if there is any"
+   ],
+   "answer": 1,
+   "explain_ar": "الداكن في الليل لا ينفي الضباب. التقرير من المطار نفسه هو الدليل.",
+   "explain_en": "Dark at night does not rule out fog. The report from the airport itself is the evidence."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Satellite Observations, pp. 24-45 to 24-49 (Figures 24-18 to 24-23)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Radiation Fog, pp. 18-2 to 18-3"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 5, Radiation, p. 5-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-27a14, p. 7-1-76"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع القمر الثابت نحو {{fact:awh.geo_height}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "أمثلة الحرارة: {{fact:awh.ir_high}} و{{fact:awh.ir_low}} و{{fact:awh.ir_land}}، ومثال الانعكاس {{fact:awh.albedo_ex}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "اختفاء الضباب الإشعاعي في الصورة الحرارية ليلاً",
+   "reason": "استنتاج من صفحتين في AWH: الحرارية تعرض الحرارة (24-47، 24-48)، والضباب الإشعاعي تبرده الأرض الملامسة له (18-3). لا توجد جملة مطبوعة تقولها صراحة"
+  },
+  {
+   "claim_ar": "غيمة عالية رقيقة تظهر باهتة في الصورة المرئية وفاتحة في الحرارية",
+   "reason": "استنتاج من مقارنة صورتي الدليل (24-47 و24-49). لا توجد جملة مطبوعة تقولها صراحة"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

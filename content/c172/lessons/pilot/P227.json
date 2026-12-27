@@ -1,0 +1,364 @@
+{
+ "id": "P227",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 227,
+ "title_ar": "توقعات الرياح العليا",
+ "title_en": "The winds aloft forecast",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفك مجموعة مثل 1709+06 إلى اتجاه وسرعة وحرارة.",
+  "أن يعرف معنى 9900، وأن يفك مجموعة ريح تزيد على تسع وتسعين عقدة.",
+  "أن يستخرج الريح والحرارة لارتفاع يقع بين مستويين.",
+  "أن يستعمل السطر في قرار: أي ارتفاع أختار، وأين يبدأ خطر الجليد."
+ ],
+ "objectives_en": [
+  "To take a group such as 1709+06 apart into direction, speed and temperature.",
+  "To know what 9900 means, and to decode a group for a wind above ninety-nine knots.",
+  "To find the wind and the temperature for an altitude that lies between two levels.",
+  "To use the line for a decision: which altitude to choose, and where the danger of ice begins."
+ ],
+ "summary_ar": "سطر واحد من الأرقام يخبرك بالريح والحرارة من قرب الأرض إلى ارتفاعات لا تصلها طائرتك. نفك سطراً مطبوعاً في كتاب الطقس مجموعة مجموعة، ثم نحسب الريح لارتفاع لا يذكره السطر، ثم نقرر به.",
+ "summary_en": "One line of digits tells you the wind and the temperature from near the ground up to heights your aircraft cannot reach. We decode a line printed in the weather handbook group by group, work out the wind for an altitude the line does not mention, and then decide with it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "كيس الريح في المطار ساكن، فتظن أن الهواء ساكن فوقه أيضاً. ثم تصعد، فتجد ريحاً سرعتها {{fact:awh.fb_spd12}}. هذا قريب من ربع سرعة طائرة 172S في الطيران المستوي ({{fact:perf.cruise_ktas}}). إن جاءت من أمامك طالت الرحلة وزاد الوقود. وإن جاءت من خلفك فهي هدية.\n\nتنبؤ الرياح في الأعلى (Winds and temperatures aloft forecast, FB) يخبرك بهذه الريح وأنت على الأرض. راجع الدرس P055 لتعرف ماذا تفعل بها في مثلث الرياح. هنا نتعلم قراءتها فقط.",
+   "text_en": "The airport's wind sock hangs still, so you think that the air above it is still too. Then you climb and meet a wind of {{fact:awh.fb_spd12}}. That is nearly a quarter of a 172S's speed in level flight ({{fact:perf.cruise_ktas}}). If it comes from ahead, the flight grows longer and burns more fuel. If it comes from behind, it is a gift.\n\nThe winds and temperatures aloft forecast (FB) tells you about this wind while you are still on the ground. See lesson P055 for what you do with it in the wind triangle. Here we only learn to read it."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "سطر المثال، كما طُبع في الكتاب. للتعلم، وليس طقس اليوم",
+   "title_en": "The example line, as printed in the handbook. For learning, not today's weather",
+   "text": "DATA BASED ON 010000Z\nVALID 010600Z … TEMPS NEG ABV 24000\nFT   3000   6000      9000      12000\nMKC  9900   1709+06   2018+00   2130-06\nFT   18000     24000     30000    34000    39000\nMKC  2242-18   2361-30   247242   258848   750252",
+   "text_en": "DATA BASED ON 010000Z\nVALID 010600Z … TEMPS NEG ABV 24000\nFT   3000   6000      9000      12000\nMKC  9900   1709+06   2018+00   2130-06\nFT   18000     24000     30000    34000    39000\nMKC  2242-18   2361-30   247242   258848   750252"
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي أمامك؟",
+   "heading_en": "What is in front of you?",
+   "text": "الرأس يقول متى أُخذت البيانات ولأي وقت حُسب التنبؤ. وسطر FT يعطي المستويات بالأقدام فوق متوسط سطح البحر. وMKC رمز المحطة. وتحت كل مستوى مجموعة واحدة، ولكل مجموعة ثلاثة أجزاء:\n• رقمان للاتجاه الذي تأتي منه الريح، بعشرات الدرجات من الشمال الحقيقي (True north).\n• رقمان للسرعة بالعقد.\n• إشارة ورقمان للحرارة المئوية. وفوق مستوى 24000 تُحذف الإشارة، لأن الحرارة هناك تحت الصفر دائماً.\n\nأول مستوى في المثال بلا حرارة. ليس هذا خطأ: لا تصدر الحرارة لمستوى أقرب من {{fact:awh.fb_no_temp}} إلى ارتفاع المحطة، ولا تصدر الريح لمستوى أقرب من {{fact:awh.fb_no_wind}}.",
+   "text_en": "The head says when the data were taken and for which time the forecast was worked out. The FT line gives the levels in feet above mean sea level. MKC is the station. Under each level stands one group, and each group has three parts:\n• Two digits for the direction the wind comes from, in tens of degrees from true north.\n• Two digits for the speed in knots.\n• A sign and two digits for the temperature in degrees Celsius. Above level 24000 the sign is left out, because the temperature there is always below zero.\n\nThe first level in the example has no temperature. That is not an error: no temperature is issued for a level closer than {{fact:awh.fb_no_temp}} to the height of the station, and no wind for a level closer than {{fact:awh.fb_no_wind}}."
+  },
+  {
+   "type": "steps",
+   "title": "المجموعات التي تهم طائرة 172S",
+   "title_en": "The groups that matter to a 172S",
+   "items": [
+    "9900 عند 3000: ريح خفيفة ومتغيرة، أقل من {{fact:awh.fb_light}}. ليست ريحاً من جهة معينة.",
+    "1709+06 عند 6000: من {{fact:awh.fb_dir6}} بسرعة {{fact:awh.fb_spd6}}، والحرارة {{fact:awh.fb_temp6}}.",
+    "2018+00 عند 9000: من {{fact:awh.fb_dir9}} بسرعة {{fact:awh.fb_spd9}}، والحرارة {{fact:awh.fb_temp9}}. هنا مستوى التجمد (Freezing level).",
+    "2130-06 عند 12000: من {{fact:awh.fb_dir12}} بسرعة {{fact:awh.fb_spd12}}، والحرارة {{fact:awh.fb_temp12}}. وفوقه بقليل سقف الخدمة (Service ceiling) للطائرة، {{fact:perf.service_ceiling}}."
+   ],
+   "items_en": [
+    "9900 at 3000: a light and variable wind, below {{fact:awh.fb_light}}. It is not a wind from any one side.",
+    "1709+06 at 6000: from {{fact:awh.fb_dir6}} at {{fact:awh.fb_spd6}}, with a temperature of {{fact:awh.fb_temp6}}.",
+    "2018+00 at 9000: from {{fact:awh.fb_dir9}} at {{fact:awh.fb_spd9}}, with a temperature of {{fact:awh.fb_temp9}}. The freezing level is here.",
+    "2130-06 at 12000: from {{fact:awh.fb_dir12}} at {{fact:awh.fb_spd12}}, with a temperature of {{fact:awh.fb_temp12}}. A little above it is the aircraft's service ceiling, {{fact:perf.service_ceiling}}."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حيلة الرقم الخامس والسبعين",
+   "heading_en": "The trick of the number seventy-five",
+   "text": "المجموعة الأخيرة 750252 تبدأ بالرقم 75، والبوصلة تنتهي عند 36. للسرعة خانتان فقط، فلا تتسعان لثلاثة أرقام. لذلك تُخفى المئة في الاتجاه: يُضاف 50 إلى رمز الاتجاه، ويُطرح 100 من السرعة. فافعل العكس: 75 ناقص 50 يساوي 25، و02 زائد 100 يساوي 102. الريح من {{fact:awh.fb_dir39}} بسرعة {{fact:awh.fb_spd39}}، والحرارة {{fact:awh.fb_temp39}}.\n\nلن تطير 172S هناك. لكن الاختبار قد يسأل عنها، والعلامة سهلة: كل اتجاه أكبر من 36، ما عدا 9900، يعني أن فيه مئة مخفية.",
+   "text_en": "The last group, 750252, begins with 75, while the compass ends at 36. The speed has only two places, with no room for three digits. So the hundred is hidden in the direction: 50 is added to the direction code and 100 is taken off the speed. Do the reverse: 75 minus 50 is 25, and 02 plus 100 is 102. The wind is from {{fact:awh.fb_dir39}} at {{fact:awh.fb_spd39}}, with a temperature of {{fact:awh.fb_temp39}}.\n\nA 172S will never fly there. But a test may ask about it, and the sign is easy: every direction above 36, except 9900, has a hundred hidden in it."
+  },
+  {
+   "type": "text",
+   "heading": "ارتفاعك بين مستويين",
+   "heading_en": "Your altitude between two levels",
+   "text": "تطير شرقاً على {{fact:awh.fb_mid_alt}}، والسطر لا يذكر هذا الارتفاع. استعمل الاستيفاء (Interpolation) الذي عرفته في الدرس P222. أنت في منتصف الطريق بين 6000 و9000، فخذ نصف كل فرق:\n• الاتجاه: نصف الطريق بين 17 و20، أي {{fact:awh.fb_mid_dir}}.\n• السرعة: نصف الطريق بين 09 و18، أي {{fact:awh.fb_mid_spd}}.\n• الحرارة: نصف الطريق بين {{fact:awh.fb_temp6}} و{{fact:awh.fb_temp9}}، أي {{fact:awh.fb_mid_temp}}.\n\nوانتبه حين يقع الشمال بين الاتجاهين. بين الرمزين 35 و01 يكون الوسط هو الشمال 36، وليس 18.",
+   "text_en": "You fly east at {{fact:awh.fb_mid_alt}}, and the line does not mention that altitude. Use the interpolation you met in lesson P222. You are halfway between 6000 and 9000, so take half of each difference:\n• Direction: halfway between 17 and 20, which is {{fact:awh.fb_mid_dir}}.\n• Speed: halfway between 09 and 18, which is {{fact:awh.fb_mid_spd}}.\n• Temperature: halfway between {{fact:awh.fb_temp6}} and {{fact:awh.fb_temp9}}, which is {{fact:awh.fb_mid_temp}}.\n\nTake care when north lies between the two directions. Between the codes 35 and 01 the middle is north, 36, and not 18."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wind_ladder",
+   "caption": "سطر المثال على سلّم بمقياس حقيقي للارتفاع. السهم يبين الجهة التي تأتي منها الريح، وطوله يتبع سرعتها.",
+   "caption_en": "The example line on a ladder with a true scale of height. The arrow shows the side the wind comes from, and its length follows its speed.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "تسع مجموعات عند ارتفاعاتها، وترتيب أجزائها واحد: اتجاه، ثم سرعة، ثم حرارة. وطائرة 172S لا تبلغ إلا أربعاً منها، تحت الخط المتقطع.",
+     "text_en": "Nine groups at their own heights, with their parts in one order: direction, then speed, then temperature. A 172S reaches only four of them, below the dashed line."
+    },
+    {
+     "at": 0.14,
+     "show": 0.24,
+     "text": "عند أول مستوى: 9900. الريح خفيفة، وتدور بلا جهة ثابتة، ولا حرارة في المجموعة.",
+     "text_en": "At the first level: 9900. The wind is light, turns without a steady side, and the group has no temperature."
+    },
+    {
+     "at": 0.28,
+     "show": 0.38,
+     "text": "المجموعة 1709+06: من 17 على البوصلة، أي من الجنوب تقريباً، وسرعتها 09، ثم الحرارة.",
+     "text_en": "The group 1709+06: from 17 on the compass, which is almost south, a speed of 09, and then the temperature."
+    },
+    {
+     "at": 0.44,
+     "show": 0.6,
+     "text": "اصعد: السهم يدور نحو الجنوب الغربي ويطول. وعند 2018+00 تبلغ الحرارة الصفر، وفوقها التجمد.",
+     "text_en": "Climb: the arrow turns toward the south-west and grows longer. At 2018+00 the temperature reaches zero, and above it lies freezing."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "عد إلى منتصف الطريق بين مستويين: سهمك يقع بين السهمين، في الاتجاه وفي الطول.",
+     "text_en": "Go back to halfway between two levels: your arrow lies between the two arrows, in direction and in length."
+    },
+    {
+     "at": 0.8,
+     "show": 0.95,
+     "text": "المجموعة 750252: لا يوجد 75 على البوصلة. اطرح 50، وأضف 100 إلى السرعة، فيظهر سهم طويل من 25.",
+     "text_en": "The group 750252: there is no 75 on the compass. Take off 50, add 100 to the speed, and a long arrow appears from 25."
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "السطر نفسه، والارتفاع {{fact:awh.fb_8k_alt}}. ما الريح والحرارة؟",
+   "q_en": "The same line, at {{fact:awh.fb_8k_alt}}. What are the wind and the temperature?",
+   "a_ar": "أنت عند ثلثي الطريق من 6000 إلى 9000. فخذ ثلثي كل فرق: الريح من {{fact:awh.fb_8k_dir}} بسرعة {{fact:awh.fb_8k_spd}}، والحرارة {{fact:awh.fb_8k_temp}}.",
+   "a_en": "You are two thirds of the way from 6000 to 9000. So take two thirds of each difference: the wind is from {{fact:awh.fb_8k_dir}} at {{fact:awh.fb_8k_spd}}, and the temperature is {{fact:awh.fb_8k_temp}}."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل به طيار 172S؟",
+   "heading_en": "What does a 172S pilot do with it?",
+   "text": "يختار ارتفاعه. في المثال تقوى الريح الجنوبية كلما صعدت. فالذاهب إلى الجنوب يبقى أخفض ليقل مكوّن الرياح الأمامية (Headwind component)، والذاهب إلى الشمال قد يكسب من الصعود. وكلاهما يحسب وقت الصعود ووقوده، ويلتزم بالارتفاع النظامي لاتجاهه.\n\nويبحث عن الجليد. حيث تكون الحرارة عند الصفر أو تحته وفي الهواء غيوم أو مطر، فالجليد ممكن. والطيران في ظروف جليد معروفة ممنوع لهذه الطائرة. راجع الدرس P051.\n\nثم يتحقق في الجو. قارن الحرارة المعروضة أمامك بحرارة السطر، وقارن الريح التي يحسبها النظام بريح السطر. إن كانت الريح الأمامية أقوى من المتوقع فاحسب الوقود من جديد، واهبط مبكراً إن لم يكفِ.",
+   "text_en": "He chooses his altitude. In the example the southerly wind grows stronger as you climb. So a pilot going south stays lower to keep the headwind component small, and one going north may gain by climbing. Both count the time and the fuel of the climb, and both keep to the cruising altitude the rules give for their direction.\n\nHe looks for ice. Where the temperature is at zero or below and there is cloud or rain in the air, ice is possible. Flight into known icing conditions is prohibited in this aircraft. See lesson P051.\n\nThen he checks in the air. Compare the temperature shown in front of you with that of the line, and the wind worked out by the system with the wind of the line. If the headwind is stronger than expected, work out the fuel again, and land early if it is not enough."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسّم: مجس حرارة الهواء الخارجي على سقف المقصورة. قراءته تقول لك هل صدق التنبؤ",
+   "label_en": "Show on the model: the outside air temperature probe on the cabin roof. Its reading tells you whether the forecast was right",
+   "parts": [
+    "oat_probe"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة الرئيسية حيث تظهر حرارة الهواء، ومفاتيحها الوظيفية التي تفتح عرض الريح المحسوبة",
+   "label_en": "Show in the cockpit: the primary display, where the air temperature appears, and its softkeys, which open the display of the computed wind",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "نشرة قديمة الطراز",
+   "title_en": "An old-fashioned forecast",
+   "text": "هذا الجدول أمريكي: محطاته في الولايات المتحدة وما حولها، وهي متباعدة. ويصدر أربع مرات في اليوم ولا يُعدَّل بينها. وبرامج التخطيط اليوم تأخذ الريح مباشرة من نماذج تتجدد أسرع. فاستعمل الأحدث إن توفر، واعرف الجدول كي تفهم ما يحسبه البرنامج وتكشف خطأه.",
+   "text_en": "This is a U.S. table: its stations are in the United States and around it, and they lie far apart. It is issued four times a day and is not amended in between. Planning software today takes the wind straight from models that are renewed faster. Use the newer source if you have it, and know the table so that you understand what the software works out and can catch its mistakes."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• قراءة 9900 كأنها ريح من الشمال بسرعة صفر.\n• قراءة 1709 كأنها ريح تذهب إلى الجنوب. الاتجاه هو الجهة التي تأتي منها.\n• استعمال الاتجاه الحقيقي مع مسار مغناطيسي.\n• نسيان أن 247242 حرارتها تحت الصفر، مع أن الإشارة محذوفة.\n• أخذ ريح أقرب مستوى بدل الحساب بين المستويين.",
+   "text_en": "• Reading 9900 as a wind from the north at zero speed.\n• Reading 1709 as a wind that blows toward the south. The direction is the side the wind comes from.\n• Using the true direction with a magnetic course.\n• Forgetting that 247242 has a temperature below zero, although the sign is left out.\n• Taking the wind of the nearest level instead of working between the two levels."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رقمان للاتجاه الحقيقي بعشرات الدرجات، ورقمان للسرعة، ثم الحرارة. 9900 خفيفة ومتغيرة. وإن زاد الاتجاه على 36 فاطرح 50 منه وأضف 100 إلى السرعة. وبين مستويين خذ من كل فرق حصتك من الطريق. ثم قرر: الارتفاع، والوقود، والبعد عن الجليد.",
+   "text_en": "Two digits for the true direction in tens of degrees, two digits for the speed, then the temperature. 9900 is light and variable. If the direction is above 36, take 50 off it and add 100 to the speed. Between two levels, take from each difference your share of the way. Then decide: the altitude, the fuel, and keeping away from ice."
+  }
+ ],
+ "key_terms": [
+  "winds_aloft_forecast",
+  "true_north",
+  "interpolation",
+  "freezing_level",
+  "outside_air_temperature",
+  "structural_icing",
+  "headwind_component",
+  "utc"
+ ],
+ "facts_used": [
+  "awh.fb_8k_alt",
+  "awh.fb_8k_dir",
+  "awh.fb_8k_spd",
+  "awh.fb_8k_temp",
+  "awh.fb_dir12",
+  "awh.fb_dir39",
+  "awh.fb_dir6",
+  "awh.fb_dir9",
+  "awh.fb_light",
+  "awh.fb_mid_alt",
+  "awh.fb_mid_dir",
+  "awh.fb_mid_spd",
+  "awh.fb_mid_temp",
+  "awh.fb_no_temp",
+  "awh.fb_no_wind",
+  "awh.fb_spd12",
+  "awh.fb_spd39",
+  "awh.fb_spd6",
+  "awh.fb_spd9",
+  "awh.fb_temp12",
+  "awh.fb_temp39",
+  "awh.fb_temp6",
+  "awh.fb_temp9",
+  "perf.cruise_ktas",
+  "perf.service_ceiling"
+ ],
+ "parts": [
+  "oat_probe"
+ ],
+ "cockpit": [
+  "pfd",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في المجموعة 1709+06، ماذا يعني الرقمان 17؟",
+   "q_en": "In the group 1709+06, what do the digits 17 mean?",
+   "choices_ar": [
+    "الاتجاه الذي تذهب إليه الريح، من الشمال المغناطيسي",
+    "الاتجاه الذي تأتي منه الريح، بعشرات الدرجات من الشمال الحقيقي",
+    "سرعة الريح بالعقد",
+    "الحرارة بالدرجات المئوية"
+   ],
+   "choices_en": [
+    "The direction the wind blows toward, from magnetic north",
+    "The direction the wind comes from, in tens of degrees from true north",
+    "The wind speed in knots",
+    "The temperature in degrees Celsius"
+   ],
+   "answer": 1,
+   "explain_ar": "الرقمان الأولان هما الجهة التي تأتي منها الريح. ومرجعها الشمال الحقيقي، فاستعملها مع مسار حقيقي.",
+   "explain_en": "The first two digits are the side the wind comes from. Its reference is true north, so use it with a true course."
+  },
+  {
+   "q_ar": "ماذا تعني المجموعة 9900؟",
+   "q_en": "What does the group 9900 mean?",
+   "choices_ar": [
+    "ريح من الشمال بلا سرعة",
+    "ريح تزيد على تسع وتسعين عقدة",
+    "المحطة لم ترسل بياناتها",
+    "ريح خفيفة ومتغيرة"
+   ],
+   "choices_en": [
+    "A wind from the north with no speed",
+    "A wind above ninety-nine knots",
+    "The station did not send its data",
+    "A light and variable wind"
+   ],
+   "answer": 3,
+   "explain_ar": "9900 رمز خاص: الريح خفيفة ومتغيرة، ولا تأتي من جهة ثابتة.",
+   "explain_en": "9900 is a special code: the wind is light and variable and does not come from a steady side."
+  },
+  {
+   "q_ar": "المجموعة 7545. كيف تفكها؟",
+   "q_en": "The group is 7545. How do you decode it?",
+   "choices_ar": [
+    "اطرح 50 من الاتجاه وأضف 100 إلى السرعة: من 25 بسرعة 145",
+    "اقرأها كما هي: من 75 بسرعة 45",
+    "أضف 50 إلى الاتجاه واطرح 100 من السرعة",
+    "اقسم الاتجاه على اثنين واترك السرعة"
+   ],
+   "choices_en": [
+    "Take 50 off the direction and add 100 to the speed: from 25 at 145",
+    "Read it as it stands: from 75 at 45",
+    "Add 50 to the direction and take 100 off the speed",
+    "Halve the direction and leave the speed"
+   ],
+   "answer": 0,
+   "explain_ar": "لا يوجد في البوصلة اتجاه رمزه 75. هذه علامة على مئة مخفية في السرعة.",
+   "explain_en": "No direction on the compass has the code 75. It is the sign of a hundred hidden in the speed."
+  },
+  {
+   "q_ar": "لماذا لا حرارة عند مستوى 3000 في سطر المثال؟",
+   "q_en": "Why does level 3000 in the example line have no temperature?",
+   "choices_ar": [
+    "لأن الحرارة هناك صفر",
+    "لأن الريح هناك خفيفة",
+    "لأن المستوى قريب من ارتفاع المحطة، ولا تصدر الحرارة هناك",
+    "لأن الإشارة محذوفة تحت 24000"
+   ],
+   "choices_en": [
+    "Because the temperature there is zero",
+    "Because the wind there is light",
+    "Because the level is close to the height of the station, and no temperature is issued there",
+    "Because the sign is left out below 24000"
+   ],
+   "answer": 2,
+   "explain_ar": "قرب الأرض لا تصدر النشرة حرارة. خذها من تقرير المطار.",
+   "explain_en": "Close to the ground the forecast gives no temperature. Take it from the airport's report."
+  },
+  {
+   "q_ar": "تخطط للطيران حيث تقول المجموعة 2130-06، والتوقعات تقول إن هناك طبقة غيوم. ما قرارك بطائرة 172S؟",
+   "q_en": "You plan to fly where the group says 2130-06, and the forecasts put a layer of cloud there. What do you decide in a 172S?",
+   "choices_ar": [
+    "أشغّل تسخين أنبوب بيتو وأدخل الغيمة",
+    "أختار ارتفاعاً أو وقتاً آخر لا يجمع الغيوم والتجمد",
+    "أدخل بسرعة كي لا يتجمع الجليد",
+    "لا يهم، لأن الجليد يحتاج إلى مطر"
+   ],
+   "choices_en": [
+    "I switch on the pitot heat and enter the cloud",
+    "I choose another altitude or time that does not bring cloud and freezing together",
+    "I go through quickly so that ice cannot build up",
+    "It does not matter, because ice needs rain"
+   ],
+   "answer": 1,
+   "explain_ar": "غيمة وحرارة تحت الصفر تعنيان جليداً ممكناً. وتسخين أنبوب بيتو لا يحمي الجناح.",
+   "explain_en": "Cloud and a temperature below zero mean that ice is possible. Pitot heat does not protect the wing."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 27, Winds and Temperatures Aloft, pp. 27-3 to 27-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-5, Winds Aloft, pp. 7-1-11 to 7-1-12"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 13, Winds and Temperature Aloft Forecast, p. 13-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Kinds of Operation Limits, p. 2-11 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سطر المثال: {{fact:awh.fb_dir6}} و{{fact:awh.fb_spd6}} و{{fact:awh.fb_temp6}}، ثم {{fact:awh.fb_dir9}} و{{fact:awh.fb_spd9}} و{{fact:awh.fb_temp9}}، ثم {{fact:awh.fb_dir12}} و{{fact:awh.fb_spd12}} و{{fact:awh.fb_temp12}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "المجموعة العليا: {{fact:awh.fb_dir39}} و{{fact:awh.fb_spd39}} و{{fact:awh.fb_temp39}}، والريح الخفيفة أقل من {{fact:awh.fb_light}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "لا ريح أقرب من {{fact:awh.fb_no_wind}} ولا حرارة أقرب من {{fact:awh.fb_no_temp}} إلى ارتفاع المحطة",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الاستيفاء عند {{fact:awh.fb_mid_alt}}: {{fact:awh.fb_mid_dir}} و{{fact:awh.fb_mid_spd}} و{{fact:awh.fb_mid_temp}}. وعند {{fact:awh.fb_8k_alt}}: {{fact:awh.fb_8k_dir}} و{{fact:awh.fb_8k_spd}} و{{fact:awh.fb_8k_temp}}",
+   "reason": "حساب من قيم مطبوعة في الصفحة المذكورة، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
