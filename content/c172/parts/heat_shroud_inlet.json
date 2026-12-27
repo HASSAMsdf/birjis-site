@@ -1,0 +1,96 @@
+{
+ "id": "heat_shroud_inlet",
+ "no": 570,
+ "section": 1,
+ "group": "LL",
+ "ata": "21",
+ "name_ar": "مدخل هواء غلاف التدفئة",
+ "name_en": "Heat shroud air inlet",
+ "function_ar": "فتحة برقبة قصيرة في غلاف التسخين، يدخل منها الهواء الخارجي ليسخن حول الكاتم.",
+ "function_en": "An opening with a short neck in the heat shroud, where the outside air enters to be warmed round the muffler.",
+ "description_ar": "مدخل هواء غلاف التدفئة (Heat shroud air inlet, ATA 21) بداية طريق التدفئة كله. يرسم دليل معلومات الطائرة هواء الصدم داخلاً إلى غلاف الكاتم من جهة المقدمة، ثم خارجاً منه ساخناً إلى صمام الجدار الناري. المدخل رقبة قصيرة مثبتة على صفيحة الغلاف، وعلى حافتها بروز دائري يمنع خرطوم الهواء من الانزلاق. وفائدته لا تتوقف عند التدفئة. ما دام الهواء يدخل يبقى الغلاف مبرداً، وإذا انسد ركد الهواء حول الكاتم وسخن أكثر، ووصل إلى المقصورة هواء قليل شديد الحرارة أو لا شيء. والمهم أيضاً من أين يأتي هذا الهواء: من خارج الغطاء لا من حجرة المحرك، لأن هواء الحجرة قد يحمل بخار زيت أو وقود أو عادماً. مثال من الورشة: تدفئة تفوح منها رائحة زيت. الكاتم سليم، لكن خرطوم المدخل انفصل، فصار الغلاف يسحب من حجرة المحرك.",
+ "description_en": "The heat shroud air inlet (ATA 21) is the beginning of the whole way of the cabin heat. The aircraft's information manual draws ram air entering the muffler shroud from the front, then leaving it hot for the valve on the firewall. The inlet is a short neck fixed to the sheet of the shroud, and round its rim is a raised bead that keeps the air hose from slipping off. Its use does not end with the heat. As long as air comes in, the shroud stays cooled; if it is blocked, the air stands still round the muffler and grows hotter, and the cabin gets a little very hot air or none at all. It also matters where this air comes from: from outside the cowling, not from the engine compartment, because the air there may carry oil vapor, fuel vapor or exhaust. A shop example: heat that smelled of oil. The muffler was sound, but the inlet hose had come off, so the shroud was drawing from the engine compartment.",
+ "location_ar": "على النصف السفلي من غلاف التسخين حول الكاتم، تحت المحرك، في جهته الأمامية كما رُسم هنا.",
+ "location_en": "On the lower half of the heat shroud round the muffler, under the engine, toward its front as drawn here.",
+ "mesh_nodes": [
+  "heat_shroud_inlet"
+ ],
+ "camera": {
+  "pos": [
+   2.07,
+   0.81,
+   -0.42
+  ],
+  "target": [
+   1.88,
+   0.93,
+   -0.07
+  ]
+ },
+ "explode": [
+  0,
+  -0.05,
+  -0.1
+ ],
+ "inspection_ar": [
+  "تأكد أن خرطوم الهواء جالس على الرقبة إلى ما بعد البروز، وأن مشبكه مشدود.",
+  "افحص خط تثبيت الرقبة على صفيحة الغلاف بحثاً عن شق أو مسمار برشام مرتخٍ؛ الاهتزاز يبدأ من هنا.",
+  "انظر داخل الرقبة: عش حشرة أو قطعة قماش أو خرطوم مطوي يوقف التدفئة ويسخن الغلاف.",
+  "سخام على وجه الرقبة الداخلي لا يأتي من الهواء الخارجي. ارفع الغلاف وافحص جدار الكاتم."
+ ],
+ "inspection_en": [
+  "Make sure that the air hose sits on the neck past the bead and that its clamp is tight.",
+  "Inspect the line where the neck is fixed to the sheet of the shroud for a crack or a loose rivet; vibration starts its work here.",
+  "Look inside the neck: an insect's nest, a rag or a folded hose stops the heat and overheats the shroud.",
+  "Soot on the inner face of the neck does not come from the outside air. Lift the shroud and inspect the wall of the muffler."
+ ],
+ "pilot_notes_ar": [
+  "تدفئة ضعيفة جداً مع سحب المقبض كاملاً تستحق بلاغاً، حتى في يوم لا تحتاجها فيه.",
+  "رائحة زيت أو عادم من هواء التدفئة: أغلقها وافتح الهواء الخارجي، ولا تعد فتحها قبل فحص الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Very weak heat with the knob pulled fully out deserves a report, even on a day when you do not need it.",
+  "A smell of oil or exhaust in the heating air: close it, open the outside air, and do not open the heat again before maintenance has looked at it."
+ ],
+ "related": [
+  "muffler_heat_shroud",
+  "heat_shroud",
+  "muffler_shell",
+  "cabin_heat_valve"
+ ],
+ "lessons": [
+  "E081",
+  "E080",
+  "P027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust System, p. 7-23; Cabin Heating, Ventilating and Defrosting System, pp. 7-39 – 7-40, Figure 7-8 (ram air to the muffler shroud)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, p. 16-58 (exhaust shroud heaters, Figure 16-96)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-36 (exhaust leak in the shroud, turn the cabin heater off); Section 7, p. 7-35"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المدخل على النصف السفلي من الأمام، وشكل رقبته وقطرها.",
+   "reason": "الدليل يرسم دخول الهواء إلى الغلاف ولا يعطي موضعه ولا شكله؛ اختيار في الرسم. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "خرطوم الهواء من مقدمة الغطاء إلى هذا المدخل لم يُرسم.",
+   "reason": "نقطة مفتوحة في TODO-VERIFY حتى يُعرف مساره."
+  },
+  {
+   "claim_ar": "انفصال الخرطوم يجعل الغلاف يسحب من حجرة المحرك.",
+   "reason": "استنتاج من شكل 7-8، لا جملة صريحة."
+  }
+ ]
+}

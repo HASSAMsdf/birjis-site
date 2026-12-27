@@ -1,0 +1,102 @@
+{
+ "id": "throttle_cable",
+ "no": 564,
+ "section": 1,
+ "group": "LL",
+ "ata": "76",
+ "name_ar": "كابل التحكم بالخانق",
+ "name_en": "Throttle control cable",
+ "function_ar": "كابل يدفع ويسحب، ينقل حركة مقبض الخانق من اللوحة عبر الجدار الناري إلى ذراع الخانق تحت المحرك.",
+ "function_en": "A push-pull cable that carries the movement of the throttle knob from the panel through the firewall to the throttle arm under the engine.",
+ "description_ar": "كابل التحكم بالخانق (Throttle control cable, ATA 76) يصل مقبض الخانق في اللوحة بذراعه على وحدة الوقود والهواء. وهو غير كابلات أسطح التحكم التي تشد فقط: هنا سلك قاسٍ داخل غلاف، فينقل الدفع كما ينقل السحب. وهذا لا ينجح إلا إذا بقي الغلاف ثابتاً في مكانه. فالغلاف ممسوك عند اللوحة وعند حامل قرب المحرك، والسلك وحده يتحرك فيه. إن ارتخى الحامل تحرك الغلاف بدل السلك، ودفع الطيار المقبض إلى آخره والخانق لم يصل. ويمر الكابل في حجرة حارة ومهتزة، ويطلب تعميم FAA للفحص والإصلاح التأكد أن العادم لا يحتك بكابلات المحرك. مثال من الورشة: شكا طالب من مقبض ثقيل في الصباح البارد. وجد الفني انحناءً حاداً في الغلاف خلف الجدار الناري ورطوبة تجمدت فيه، فلم ينفع تزييت المقبض، بل تعديل المسار وتبديل الكابل.",
+ "description_en": "The throttle control cable (ATA 76) joins the throttle knob on the panel to its arm on the fuel/air control unit. It is not like the cables of the control surfaces, which only pull: here a stiff wire runs inside a conduit, so it carries a push as well as a pull. That works only if the conduit stays fixed in its place. The conduit is held at the panel and at a bracket near the engine, and only the wire moves in it. If the bracket loosens, the conduit moves instead of the wire, and the pilot pushes the knob to its end while the throttle has not arrived. The cable passes through a hot and shaking compartment, and the FAA circular on inspection and repair asks for a check that the exhaust does not rub on the engine's control cables. A shop example: a student complained of a stiff knob on a cold morning. The technician found a sharp bend in the conduit behind the firewall and moisture frozen inside it; oiling the knob did not help, and the cure was to correct the route and change the cable.",
+ "location_ar": "من خلف مقبض الخانق في أسفل وسط اللوحة، عبر الجدار الناري، إلى حامل قرب المحرك ثم إلى ذراع الخانق على وحدة الوقود والهواء.",
+ "location_en": "From behind the throttle knob low in the middle of the panel, through the firewall, to a bracket near the engine and then to the throttle arm on the fuel/air control unit.",
+ "mesh_nodes": [
+  "throttle_cable"
+ ],
+ "camera": {
+  "pos": [
+   2.03,
+   1.56,
+   -1.98
+  ],
+  "target": [
+   1.36,
+   1.08,
+   -0.05
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  -0.05
+ ],
+ "inspection_ar": [
+  "حرّك المقبض على مداه كله: حركة ناعمة متساوية. خشونة في نقطة واحدة تدل على انحناء أو سلك متآكل داخل الغلاف.",
+  "راقب الغلاف عند الحامل وأنت تحرك المقبض: إذا تحرك الغلاف نفسه فمثبته مرتخٍ.",
+  "افحص طرفي الكابل: الوصلة على الذراع والبرغي ووسيلة التأمين، وخيوط الوصلة والصامولة التي تقفلها.",
+  "تتبع المسار كله: لا انحناء حاد، ولا احتكاك بخرطوم أو أنبوب عادم، والحلقة عند ثقب الجدار الناري سليمة."
+ ],
+ "inspection_en": [
+  "Move the knob through its whole travel: the movement is smooth and even. Roughness at one point suggests a bend or a worn wire inside the conduit.",
+  "Watch the conduit at the bracket while you move the knob: if the conduit itself moves, its clamp is loose.",
+  "Inspect both ends of the cable: the joint on the arm, the bolt and its safetying, and the threads of the rod end with the nut that locks it.",
+  "Follow the whole route: no sharp bend, no rubbing on a hose or an exhaust pipe, and a sound grommet where it passes the firewall."
+ ],
+ "pilot_notes_ar": [
+  "مقبض صار أثقل من رحلة إلى أخرى إنذار مبكر. أبلغ عنه وهو ثقيل، ولا تنتظر حتى يعلق.",
+  "إذا تحرك المقبض بلا أي تغير في الدورات فالوصل بينه وبين المحرك انقطع في مكان ما. تعامل معه كعطل محرك واتبع دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "A knob that grows stiffer from flight to flight is an early warning. Report it while it is stiff, and do not wait until it sticks.",
+  "If the knob moves with no change at all in engine speed, the link between it and the engine is broken somewhere. Treat it as an engine failure and follow your airplane's manual."
+ ],
+ "related": [
+  "throttle_control",
+  "throttle_arm",
+  "mixture_cable",
+  "firewall",
+  "fuel_air_control_unit"
+ ],
+ "lessons": [
+  "E013",
+  "E072",
+  "P019",
+  "E099"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Controls, p. 7-19"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-29 (rigging, play in linkage or cables, safetying)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-49, p. 8-26 (exhaust not chafing engine control cables)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصل بين المقبض والمحرك كابل يدفع ويسحب داخل غلاف، بطرف مفصلي على الذراع.",
+   "reason": "دليل المعلومات يصف المقبض ولا يصف ما خلفه؛ النوع من العادة في الطائرات الخفيفة. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "مسار الكابل وموضع الحامل وثقب الجدار الناري.",
+   "reason": "المسار والحامل في الرسم اختيار تعليمي بين نقطتين معروفتين؛ يُطابقان مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "الحركة بلا تغير في الدورات تُعامل كعطل محرك.",
+   "reason": "قاعدة عامة؛ الخطوات من POH الطائرة وحده."
+  }
+ ]
+}

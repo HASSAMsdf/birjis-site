@@ -1,0 +1,96 @@
+{
+ "id": "switch_contacts",
+ "no": 611,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "تلامسات المفتاح",
+ "name_en": "Switch contacts",
+ "function_ar": "قطعتان معدنيتان داخل المفتاح: تلتقيان فيمر التيار، وتفترقان فينقطع.",
+ "function_en": "Two metal pieces inside the switch: when they meet the current passes, and when they part it stops.",
+ "description_ar": "تلامسات المفتاح (Switch contacts, ATA 24) هي المكان الذي تُفتح فيه الدائرة وتُغلق، أما الذراع الذي تراه فهو يحركها فقط. داخل المفتاح قضيب متأرجح يحمل تلامساً متحركاً، وتحته تلامس ثابت موصول بأحد الطرفين الخارجيين. حين ترفع الذراع يدفع غمّاز بنابض هذا القضيب فيقفز إلى وضعه الآخر دفعة واحدة. والقفزة مقصودة: في اللحظة التي يفترق فيها التلامسان تقفز بينهما شرارة، وكلما قصرت اللحظة قل ما تأكله من المعدن. وأصعب ما يُشغّل هو المصباح ذو الفتيلة، لأن تياره لحظة التشغيل أكبر بكثير من تياره بعد أن يسخن، فقد يلحم التلامسين أحدهما بالآخر. القطعة المعروضة داخل أول مفتاح من مفاتيح الأضواء والذراع إلى أسفل: انظر إلى التلامسين السفليين، فهما مفترقان ودائرة الضوء مفتوحة. أما الطرف العلوي فاحتياطي لا سلك عليه، والقضيب يستند إليه الآن. مثال من الورشة: مصباح لا ينطفئ مع أن الذراع إلى أسفل. الذراع سليم ويتحرك، لكن التلامسين التحما، فبقيت الدائرة مغلقة.",
+ "description_en": "The switch contacts (ATA 24) are the place where the circuit is opened and closed; the lever that you see only moves them. Inside the switch a rocking bar carries a moving contact, and under it is a fixed contact joined to one of the two outside terminals. When you raise the lever a plunger with a spring pushes this bar and it jumps to its other position in one move. The jump is intended: at the moment when the two contacts part a spark jumps between them, and the shorter the moment, the less metal it eats. The hardest thing to switch is a lamp with a filament, because its current at the moment of switching on is much larger than its current once it is hot, so it may weld the two contacts to each other. The part shown is the inside of the first of the light switches with its lever down: look at the two lower contacts, which are apart, so the circuit of the light is open. The upper terminal is a spare with no wire on it, and the bar rests on it now. Example from the workshop: a lamp does not go off although the lever is down. The lever is good and it moves, but the two contacts were welded together, so the circuit stayed closed.",
+ "location_ar": "داخل جسم المفتاح، خلف لوحة المفاتيح على يسار شاشة الطيران الرئيسية. المعروض داخل المفتاح الأول في صف الأضواء.",
+ "location_en": "Inside the body of the switch, behind the switch panel to the left of the primary flight display. The one shown is inside the first switch in the row of lights.",
+ "mesh_nodes": [
+  "switch_contacts"
+ ],
+ "camera": {
+  "pos": [
+   0.78,
+   1.29,
+   -0.56
+  ],
+  "target": [
+   0.92,
+   1.18,
+   -0.18
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.03,
+  -0.05
+ ],
+ "inspection_ar": [
+  "والتغذية مقطوعة، قِس المقاومة بين الطرفين الموصولين بالأسلاك: شبه معدومة في وضع التشغيل، ومفتوحة تماماً في وضع الإطفاء.",
+  "حرّك الذراع إلى الجنب: ارتخاء غير معتاد ينذر بعطل قريب ولو نجح القياس.",
+  "اسمع القفزة: ذراع يتحرك بلا نقرة واضحة قد يكون نابضه مكسوراً.",
+  "ابحث خلف اللوحة عن لون غامق حول طرفي المفتاح، فهو أثر سخونة من تلامس ضعيف.",
+  "لا يُبدل المفتاح إلا بمثله نوعاً وطرازاً: مفتاح يشبهه شكلاً قد لا يتحمل تيار المصباح."
+ ],
+ "inspection_en": [
+  "With the power off, measure the resistance between the two terminals that have wires: almost none in the on position, and fully open in the off position.",
+  "Move the lever sideways: unusual looseness warns of a fault that is near, even if the measurement is good.",
+  "Listen for the jump: a lever that moves without a clear click may have a broken spring.",
+  "Look behind the panel for a dark colour round the two terminals of the switch: it is a trace of heat from a weak contact.",
+  "A switch is changed only for one of the same make and model: a switch that looks like it may not stand the current of the lamp."
+ ],
+ "pilot_notes_ar": [
+  "موضع الذراع لا يثبت وحده أن الضوء مطفأ أو مضاء. تأكد من الضوء نفسه في فحص ما قبل الطيران.",
+  "حرّك المفتاح حركة كاملة إلى آخرها، ولا تتركه في الوسط."
+ ],
+ "pilot_notes_en": [
+  "The position of the lever alone does not prove that a light is off or on. Check the light itself on the preflight.",
+  "Move the switch fully to its end, and do not leave it in the middle."
+ ],
+ "related": [
+  "light_switches",
+  "breaker_bimetal",
+  "circuit_breaker",
+  "landing_taxi_lights",
+  "terminal_lug"
+ ],
+ "lessons": [
+  "E093",
+  "E092",
+  "E138",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-95 to 9-97 (Figure 9-166)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-30"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-53, pp. 11-16 and 11-17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أجزاء هذا المفتاح من الداخل: القضيب المتأرجح والغمّاز والنابض وعدد التلامسات والطرف العلوي الاحتياطي.",
+   "reason": "دليل الطائرة يقول إن المفاتيح على لوحة يسار شاشة الطيران وإن الرفع تشغيل، ولا يصف داخلها. كتاب هيكل الطائرة يصف التلامسات والقفزة السريعة في مفاتيح الطائرات عموماً، والرسم مثال لمفتاح ذي ذراع. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "terminal_block",
+ "no": 602,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "لوح أطراف التوصيل",
+ "name_en": "Terminal block",
+ "function_ar": "لوح عازل عليه مسامير متجاورة تلتقي عليها أسلاك الدوائر، وبينها حواجز تمنع تلامسها.",
+ "function_en": "An insulating board with a row of studs where the wires of the circuits meet, with barriers that keep them from touching.",
+ "description_ar": "لوح أطراف التوصيل (Terminal block, ATA 24) مكان يلتقي فيه سلك قادم بسلك ذاهب، ويمكن فكهما بمفتاح صغير بلا قطع. اللوح نفسه من مادة لا توصل الكهرباء، ومساميره مثبتة فيه حتى لا تدور مع الصامولة. وبين كل مسمارين حاجز يمنع طرفاً مائلاً من لمس جاره. وإذا احتاجت الدائرة أكثر من المسموح على مسمار واحد يوضع قضيب معدني صغير يصل مسمارين متجاورين، كالذي تراه في الرسم. والتيار يمر من وجه الطرف إلى وجه الطرف الآخر، لا في المسمار، لذلك يجب أن تكون الوجوه نظيفة ومضغوطة. ويطلب كتاب هيكل الطائرة أن يُركب اللوح بحيث لا يسقط عليه شيء معدني: صامولة ضائعة بين مسمارين تصنع قوساً كهربائياً. مثال من الورشة: دائرتان لا علاقة بينهما تعملان معاً. فتح الفني الغطاء فوجد حلقة معدنية سقطت في عمل سابق واستقرت فوق حاجز مكسور بين مسمارين.",
+ "description_en": "The terminal block (ATA 24) is a place where an incoming wire meets an outgoing one, and both can be undone with a small spanner and no cutting. The board itself is of a material that does not conduct electricity, and its studs are anchored in it so that they do not turn with the nut. Between each two studs a barrier keeps a crooked lug from touching its neighbour. When a circuit needs more than is allowed on one stud, a small metal bar joins two neighbouring studs, like the one you see in the drawing. The current passes from the face of one lug to the face of the other and not through the stud, so the faces must be clean and pressed together. The airframe handbook asks that the block is mounted so that nothing metallic can fall on it: a lost nut between two studs makes an electric arc. Example from the workshop: two circuits that have nothing to do with each other work together. The mechanic opened the cover and found a washer, dropped during an earlier job, lying on a broken barrier between two studs.",
+ "location_ar": "في الرسم على الجدار الداخلي لوحدة توزيع الطاقة، من الجهة الخارجية، على الجدار الناري من جهة المحرك.",
+ "location_en": "In the drawing on the inner wall of the power distribution module, on the outboard side, on the engine side of the firewall.",
+ "mesh_nodes": [
+  "terminal_block"
+ ],
+ "camera": {
+  "pos": [
+   1.55,
+   1.27,
+   -0.03
+  ],
+  "target": [
+   1.33,
+   1.15,
+   -0.37
+  ]
+ },
+ "explode": [
+  0.18,
+  0.05,
+  -0.03
+ ],
+ "inspection_ar": [
+  "كل صامولة ثابتة، ومنها صواميل المسامير غير المستعملة.",
+  "الحواجز كاملة واللوح بلا شق: اللوح المشقوق أو المسمار التالف السن يُستبدل.",
+  "لا قطعة معدنية ضائعة ولا غبار ولا زيت بين المسامير.",
+  "لا تغير لون ولا مسحوق على الأطراف: أثر الحرارة يعني وصلة رخوة.",
+  "لا أكثر من أربعة أطراف على المسمار الواحد، ومنها القضيب الواصل إن وُجد."
+ ],
+ "inspection_en": [
+  "Every nut is tight, and so are the nuts of the studs that are not used.",
+  "The barriers are whole and the board has no crack: a cracked board or a stud with a damaged thread is replaced.",
+  "No lost metal piece, no dust and no oil between the studs.",
+  "No change of colour and no powder on the lugs: a trace of heat means a loose joint.",
+  "No more than four lugs on one stud, counting the joining bar if there is one."
+ ],
+ "pilot_notes_ar": [
+  "عطل في جهازين معاً في لحظة واحدة يوجه البحث إلى نقطة مشتركة بينهما، لا إلى الجهازين. اذكر ذلك في سجل الأعطال.",
+  "بعد أي عمل كهربائي على الطائرة جرّب كل الدوائر على الأرض قبل الإقلاع، لا الدائرة التي أُصلحت فقط."
+ ],
+ "pilot_notes_en": [
+  "Two units that fail together at the same moment point to something they share, not to the units. Say so in the defect log.",
+  "After any electrical work on the airplane try all the circuits on the ground before take-off, not only the one that was repaired."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "terminal_lug",
+  "main_fuse",
+  "bus_bar",
+  "wire_harness"
+ ],
+ "lessons": [
+  "E092",
+  "E035",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-90 to 9-92 (Figures 9-153, 9-154 and 9-157)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-98 (pp. 11-46 and 11-47) and 11-174 (pp. 11-67 and 11-68)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود لوح أطراف في هذا الموضع، وعدد مساميره وما يصل إليه.",
+   "reason": "الدليل يذكر ما في وحدة توزيع الطاقة من مرحّلات ومتحكم المولد وحساس التيار ولا يذكر لوح أطراف. القطعة من وصف كتاب هيكل الطائرة لصناديق التوصيل عموماً، والموضع من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "mixture_arm",
+ "no": 565,
+ "section": 1,
+ "group": "LL",
+ "ata": "76",
+ "name_ar": "ذراع الخليط على وحدة الوقود",
+ "name_en": "Mixture lever arm",
+ "function_ar": "ذراع على محور صمام الخليط في وحدة الوقود والهواء، يدوره الكابل بين الخليط الغني وقطع الوقود.",
+ "function_en": "An arm on the spindle of the mixture valve in the fuel/air control unit, turned by its cable between rich and fuel cutoff.",
+ "description_ar": "ذراع الخليط على وحدة الوقود (Mixture lever arm, ATA 76) يشبه ذراع الخانق في الشكل، لكنه يحرك صمام وقود لا صفيحة هواء. مثبت على محور صغير يخرج من الوحدة، وفي داخلها يدور معه صمام الخليط. عند طرف يمر الوقود كاملاً، وعند الطرف الآخر ينقطع فيقف المحرك. وبين الطرفين يفتح الطيار الطريق أو يضيقه حسب الارتفاع. وأهم موضع للفني هو القطع. الذراع يجب أن يبلغه تماماً على الوحدة، لا أن يقترب منه. فإذا قصر عنه بقي وقود قليل يمر، ويستمر المحرك متقطعاً بعد سحب المقبض، أو يبقى وقود في الأسطوانات والمروحة أمام الناس. ويطلب كتاب FAA لمحركات الطائرات تحريك المقبض على مداه كله ومراجعة الموضعين على الوحدة. مثال من الورشة: محرك لا يقف بالخليط إلا بعد مدة. لم يكن العيب داخل الوحدة، بل وصلة الكابل قصيرة بلفات قليلة.",
+ "description_en": "The mixture lever arm on the control unit (ATA 76) looks like the throttle arm, but it moves a fuel valve and not an air plate. It is fixed on a small spindle that comes out of the unit, and inside the unit the mixture valve turns with it. At one end the fuel passes in full; at the other it is cut off and the engine stops. Between the two the pilot opens or narrows the way according to altitude. The most important position for the technician is the cutoff. The arm must reach it fully on the unit, not merely come near it. If it falls short a little fuel still passes, and the engine runs on unevenly after the knob is pulled, or fuel is left in the cylinders while people stand in front of the propeller. The FAA powerplant handbook asks for the control to be moved through its whole range and for both positions to be checked at the unit. A shop example: an engine stopped on the mixture only after a while. The fault was not inside the unit; the joint of the cable was short by a few turns.",
+ "location_ar": "على وحدة التحكم بالوقود والهواء تحت المحرك، على طرف محور صمام الخليط، ويمسك به طرف كابل الخليط.",
+ "location_en": "On the fuel/air control unit under the engine, on the end of the mixture valve's spindle, held by the end of the mixture cable.",
+ "mesh_nodes": [
+  "mixture_arm"
+ ],
+ "camera": {
+  "pos": [
+   1.69,
+   0.83,
+   -0.37
+  ],
+  "target": [
+   1.85,
+   1.06,
+   -0.06
+  ]
+ },
+ "explode": [
+  0,
+  -0.07,
+  -0.05
+ ],
+ "inspection_ar": [
+  "والمحرك متوقف، راقب الذراع وزميلك يحرك المقبض: يجب أن يبلغ حدّ الغني وحدّ القطع على الوحدة نفسها.",
+  "امسك الذراع وحرّكه برفق على محوره: لا يتحرك وحده، ولا يهتز في ثقب البرغي.",
+  "ابحث حول المحور عن صبغة وقود أو رطوبة؛ تسرب من هنا يعني عملاً داخل الوحدة لورشة مرخصة لها.",
+  "بعد أي ضبط جرّب الإيقاف بالخليط: يجب أن يقف المحرك تماماً."
+ ],
+ "inspection_en": [
+  "With the engine stopped, watch the arm while a colleague moves the knob: it must reach the rich stop and the cutoff stop on the unit itself.",
+  "Hold the arm and move it gently on its spindle: it does not move by itself and does not shake in the hole of the bolt.",
+  "Look round the spindle for fuel stain or moisture; a leak here means work inside the unit, for a shop certificated for it.",
+  "After any adjustment try the shutdown on the mixture: the engine must stop completely."
+ ],
+ "pilot_notes_ar": [
+  "محرك يستمر متقطعاً بعد سحب الخليط إلى آخره يُبلَّغ عنه. لا تعتد عليه.",
+  "عامل المروحة دائماً كأنها قد تدور، حتى والخليط مقطوع؛ لا تعرف من القمرة هل بلغ الذراع حدّه."
+ ],
+ "pilot_notes_en": [
+  "An engine that runs on unevenly after the mixture is pulled fully out must be reported. Do not get used to it.",
+  "Always treat the propeller as if it could turn, even with the mixture cut off; from the cockpit you do not know whether the arm reached its stop."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "mixture_cable",
+  "mixture_control",
+  "throttle_arm"
+ ],
+ "lessons": [
+  "E077",
+  "E147",
+  "P019"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Controls, p. 7-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-36 (fuel/air control unit)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-22 – 2-23 (control unit levers), p. 2-29 (rigging the mixture control)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الذراع واتجاهه على وحدة 172S.",
+   "reason": "نقطة مفتوحة في TODO-VERIFY؛ تُطابق مع صورة للوحدة على المحرك أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "قصر وصلة الكابل يترك الوقود يمر عند القطع.",
+   "reason": "استنتاج من عمل الصمام وقاعدة الضبط في كتاب FAA، لا جملة صريحة."
+  }
+ ]
+}

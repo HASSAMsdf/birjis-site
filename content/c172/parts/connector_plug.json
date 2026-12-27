@@ -1,0 +1,93 @@
+{
+ "id": "connector_plug",
+ "no": 606,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "قابس متعدد الأسنان",
+ "name_en": "Multi-pin connector plug",
+ "function_ar": "يجمع أسلاكاً كثيرة في جسم واحد، فيُوصل الجهاز بها أو يُفصل عنها بحركة واحدة.",
+ "function_en": "Joins many wires in one body, so that a unit is connected to them or disconnected in one move.",
+ "description_ar": "القابس متعدد الأسنان (Multi-pin connector plug, ATA 24) هو ما يجعل الجهاز قطعة تُنزع وتُركب. إلى الشاشة تصل أسلاك كثيرة: تغذية وتأريض وبيانات. وبدل أن يُفك كل سلك وحده، تجلس كلها في جسم عازل واحد، ولكل سلك سنّ في ثقبه. القوابس المستطيلة تناسب العدد الكبير من الأسلاك، والصغيرة منها تُمسك ببراغٍ على طرفيها حتى لا يخرجها الاهتزاز. وعند تصميم الأسلاك يُختار للقوابس المتجاورة شكل أو مقاس مختلف، فلا يدخل القابس في غير مقبسه. وخلف القابس تُربط الأسلاك معاً وتُترك لها مسافة رخوة، لأن الشد يجب أن يقع على الحزمة لا على الأسنان، ولأن الماء الذي يسيل على السلك ينزل من هذا الارتخاء قبل أن يصل إلى القابس. مثال من الورشة: شاشة تنطفئ مع المطبات ثم تعود. لا يبدأ الفني بتبديل الشاشة. ينظر خلفها فيجد أحد برغيي القابس مفكوكاً والقابس مائلاً، فيدخله بالكامل ويشده، ويختفي العطل.",
+ "description_en": "The multi-pin connector plug (ATA 24) is what makes a unit a part that can be taken out and put back. Many wires reach the display: power, ground and data. Instead of undoing each wire by itself, they all sit in one insulating body, and each wire has a contact in its own hole. Rectangular connectors suit a large number of wires, and the smaller ones are held by screws at their two ends so that vibration does not push them out. When the wiring is designed, neighbouring connectors are given a different shape or size, so that a plug does not go into the wrong receptacle. Behind the plug the wires are tied together and left some slack, because the pull must fall on the bundle and not on the contacts, and because water that runs along the wire drops from this slack before it reaches the plug. Example from the workshop: a display goes off with the bumps and then comes back. The mechanic does not start by changing the display. He looks behind it and finds one of the plug's two screws undone and the plug tilted, so he pushes it fully in and tightens it, and the fault is gone.",
+ "location_ar": "على ظهر شاشة الطيران الرئيسية، أي على وجهها الأمامي خلف لوحة العدادات.",
+ "location_en": "On the back of the primary flight display, that is on its forward side, behind the instrument panel.",
+ "mesh_nodes": [
+  "connector_plug"
+ ],
+ "camera": {
+  "pos": [
+   1.33,
+   1.57,
+   -0.38
+  ],
+  "target": [
+   1.01,
+   1.37,
+   -0.2
+  ]
+ },
+ "explode": [
+  0.13,
+  0.03,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن القابس داخل بالكامل ومستوٍ مع مقبسه، وأن برغييه مشدودان.",
+  "انظر إلى الأسلاك عند خروجها من القابس: لا شد على الأسنان ولا انحناء حاد، والحزمة مربوطة خلفه.",
+  "ابحث عن لون غامق أو بلاستيك طري حول سن واحد: هذه علامة سخونة من تلامس ضعيف.",
+  "قبل الفصل أطفئ التغذية، واسحب من جسم القابس لا من الأسلاك.",
+  "غطِّ القابس المفصول ومقبسه من الغبار، وافحص الأسنان من الانثناء قبل الوصل."
+ ],
+ "inspection_en": [
+  "Make sure that the plug is fully in and level with its receptacle, and that its two screws are tight.",
+  "Look at the wires where they leave the plug: no pull on the contacts and no sharp bend, and the bundle is tied behind it.",
+  "Look for a dark colour or soft plastic round one contact: this is a sign of heat from a poor contact.",
+  "Before disconnecting turn the power off, and pull on the body of the plug and not on the wires.",
+  "Cover the disconnected plug and its receptacle against dust, and check the contacts for bending before you connect."
+ ],
+ "pilot_notes_ar": [
+  "جهاز ينطفئ ويعود مع الاهتزاز يشير إلى وصلة رخوة. لا تضرب اللوحة بيدك، بل اكتب ما رأيته ومتى.",
+  "لا تضع أغراضاً خلف لوحة العدادات أو تحتها: قد تعلق بالحزمة وتشد القوابس."
+ ],
+ "pilot_notes_en": [
+  "A unit that goes off and comes back with vibration points to a loose connection. Do not knock on the panel with your hand: write down what you saw and when.",
+  "Do not put things behind or under the instrument panel: they may catch the bundle and pull on the connectors."
+ ],
+ "related": [
+  "g1000_displays_gi275",
+  "connector_pin",
+  "pfd_screen",
+  "wire_harness",
+  "avionics_rack",
+  "cushion_clamp"
+ ],
+ "lessons": [
+  "E092",
+  "E096",
+  "E035",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13 to 7-15 (Figure 7-2)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-92 to 9-95 (Figures 9-158, 9-160, 9-161 and 9-162)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-100 (p. 11-47) and 11-235 (p. 11-99)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القابس وعدد أسنانه وعدد القوابس على ظهر الشاشة ومكانها عليه.",
+   "reason": "دليل الطائرة يصف الشاشة من الأمام ولا يصور ظهرها. الشكل من وصف كتاب هيكل الطائرة للقوابس المستطيلة المثبتة ببراغٍ، وعدد الأسنان من الرسم. يؤكده دليل التركيب عند صانع الشاشات أو دليل الصيانة عند صانع الطائرة."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "magneto_cap",
+ "no": 582,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "غطاء موزع المغنيطو",
+ "name_en": "Magneto distributor cap",
+ "function_ar": "الغطاء الخلفي للماغنيتو: يحمي الموزع ونقاط القطع من الرطوبة والزيت، ومنه تخرج أسلاك الإشعال إلى الشمعات.",
+ "function_en": "The magneto's back cover: it protects the distributor and the breaker points from moisture and oil, and the ignition leads leave it for the plugs.",
+ "description_ar": "غطاء موزع المغنيطو (Magneto distributor cap, ATA 74) هو النصف الخلفي من جسم الماغنيتو، وهو مجوف. وراءه كتلة الموزع وترسه ونقاط القطع والمكثف، ومنه تخرج أسلاك الإشعال، سلك لكل أسطوانة. والجهد داخله عالٍ جداً، ولذلك تعتمد سلامته على النظافة والجفاف. فالرطوبة أو قليل من الزيت على سطح عازل يفتح للشرارة طريقاً جانبياً، فتقفز إلى جسم الماغنيتو أو إلى سلك أسطوانة أخرى، ويسمى ذلك القفز السطحي (Flashover). وتحرق الشرارة ما على السطح من وسخ، فيبقى خط رفيع أسود من الكربون (Carbon track). والكربون يوصل الكهرباء، فتستمر الشرارة في الطريق الخاطئ حتى بعد أن يجف السطح. ولا يمكن إغلاق الماغنيتو تماماً، لأن الضغط والحرارة يتغيران مع الارتفاع، فله فتحات تهوية تُخرج الغازات التي يصنعها الشرر، ويجب أن تبقى مفتوحة. مثال من الورشة: محرك يخشن في الأيام الرطبة ثم يتحسن. يفتح الفني الغطاء ويفحص السطح العازل بضوء قوي، فيجد خطاً كأنه مرسوم بقلم رصاص بين مخرجين.",
+ "description_en": "The magneto distributor cap (ATA 74) is the back half of the magneto's body, and it is hollow. Behind it are the distributor block and its gear, the breaker points and the capacitor, and the ignition leads leave through it, one lead for each cylinder. The voltage inside it is very high, so its health depends on being clean and dry. Moisture or a little oil on an insulating surface opens a side road for the spark, which jumps to the magneto's body or to another cylinder's lead; this is called flashover. The spark burns the dirt on the surface and leaves a thin black line of carbon, a carbon track. Carbon conducts electricity, so the spark keeps to the wrong road even after the surface has dried. A magneto cannot be sealed completely, because pressure and temperature change with altitude, so it has vents that let out the gases the sparks make, and they must stay open. A shop example: an engine runs rough on damp days and then improves. The technician opens the cap, looks at the insulating surface under a strong light, and finds a line between two outlets that looks drawn with a pencil.",
+ "location_ar": "مؤخرة الماغنيتو المواجهة للجدار الناري. المرسوم هنا غطاء الماغنيتو الأيسر، ووراءه بقية القطع الداخلية؛ والأيمن مرسوم مغلقاً مع جسمه.",
+ "location_en": "The back of the magneto, facing the firewall. The one drawn here is the left magneto's cap, with the other inner parts behind it; the right one is drawn closed, with its body.",
+ "mesh_nodes": [
+  "magneto_cap"
+ ],
+ "camera": {
+  "pos": [
+   1.99,
+   2.01,
+   -0.98
+  ],
+  "target": [
+   1.33,
+   1.47,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.23,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "الخارج: بلا شق ولا كسر، والبراغي كاملة ومشدودة حسب الدليل.",
+  "السطح العازل من الداخل: خط أسود رفيع أو أثر حرق يعني أن الشرارة تهرب.",
+  "لا رطوبة ولا زيت ولا غبار، ولا يُترك مذيب التنظيف في الداخل.",
+  "فتحات التهوية: مفتوحة وغير مطلية ولا مسدودة بالوسخ.",
+  "نهايات الأسلاك: ثابتة في أماكنها، وكل سلك إلى أسطوانته حسب ترتيب الإشعال."
+ ],
+ "inspection_en": [
+  "Outside: no crack and no break, with all the screws in place and tightened as in the manual.",
+  "The insulating surface inside: a thin black line or a burn mark means that the spark is escaping.",
+  "No moisture, oil or dust, and no cleaning solvent left inside.",
+  "The vents: open, not painted over and not blocked with dirt.",
+  "The ends of the leads: firm in their places, each lead going to its own cylinder in the firing order."
+ ],
+ "pilot_notes_ar": [
+  "خشونة تظهر في الرطوبة أو في الارتفاع على ماغنيتو واحد معلومة ثمينة: اكتب الظروف والماغنيتو في سجل الأعطال.",
+  "لا تغسل المحرك بالماء أو المذيب إلا بطريقة دليل الصيانة، فالمغانيط تُحمى قبل الغسل."
+ ],
+ "pilot_notes_en": [
+  "Roughness that shows in damp weather or at altitude on one magneto is valuable information: write the conditions and the magneto in the discrepancy record.",
+  "Do not wash the engine with water or solvent except by the maintenance manual's method; the magnetos are protected before washing."
+ ],
+ "related": [
+  "magnetos",
+  "distributor_block",
+  "distributor_gear",
+  "breaker_points",
+  "magneto_capacitor",
+  "ignition_lead"
+ ],
+ "lessons": [
+  "E083",
+  "E071",
+  "E135",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-7 – 4-8; p. 4-10, Figure 4-17; p. 4-39; p. 4-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل غطاء ماغنيتو هذه الطائرة، وعدد براغيه ومخارج الأسلاك فيه، ومكان فتحات التهوية.",
+   "reason": "كتالوج قطع صانع المحرك وصانع الماغنيتو لم يُفتح من هذا الجهاز. PP الشكل 4-17 (ص 4-10) يبيّن ماغنيتو مفتوحاً من هذا النوع، وNAV III (القسم 7 ص 7-34) يثبت مغناطيسين ولا يفصّل أجزاءهما. الشكل والأعداد تُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "حماية المغانيط قبل غسل المحرك.",
+   "reason": "ملاحظة عملية عامة؛ الطريقة من دليل الصيانة، ولم يُفتح من هذا الجهاز."
+  }
+ ]
+}

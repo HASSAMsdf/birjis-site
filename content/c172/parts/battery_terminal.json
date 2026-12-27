@@ -1,0 +1,93 @@
+{
+ "id": "battery_terminal",
+ "no": 598,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "قطب البطارية",
+ "name_en": "Battery terminal",
+ "function_ar": "مسماران معدنيان على البطارية، موجب وسالب، يُشد عليهما طرفا الكابلين فتخرج الكهرباء منهما وتعود.",
+ "function_en": "Two metal studs on the battery, positive and negative, on which the ends of the cables are tightened, so that current leaves and returns.",
+ "description_ar": "قطب البطارية (Battery terminal, ATA 24) هو نقطة خروج الكهرباء من البطارية ورجوعها. يذهب كابل القطب الموجب إلى مرحّل البطارية، ويذهب كابل القطب السالب إلى هيكل الطائرة. يمر من هنا أكبر تيار في الطائرة لحظة تشغيل المحرك، ولذلك تصير أصغر مقاومة في هذه الوصلة حرارة وهبوطاً في الجهد. وتأتي المقاومة من صامولة مرتخية، أو من مسحوق التآكل الذي يتركه بخار الحمض، أو من سطح غير نظيف تحت طرف الكابل. والقطب خطر عند العمل: إذا وصلت أداة معدنية بين القطب الموجب والهيكل تفرغت البطارية فيها بشرارة قوية. لذلك يُفك كابل السالب أولاً ويُركب آخراً، كما يطلب AC 43.13. القطعة المعروضة هي القطبان: الموجب في حلقة حمراء والسالب في حلقة داكنة، وعلى كل منهما صامولته. مثال من الساحة: يضغط الطيار على البادئ فيسمع طقطقة فقط وتخفت الأضواء. يجد الفني القطب مغطى بمسحوق أبيض وصامولته رخوة، فينظف ويشد، ويعود البادئ إلى قوته بلا بطارية جديدة.",
+ "description_en": "The battery terminal (ATA 24) is the point where electricity leaves the battery and returns to it. The cable of the positive terminal goes to the battery relay, and the cable of the negative terminal goes to the airframe. The largest current in the airplane passes here at the moment of engine start, so the smallest resistance in this joint becomes heat and a drop in voltage. The resistance comes from a loose nut, from the corrosion powder that acid fumes leave, or from a surface that is not clean under the end of the cable. The terminal is a danger at work: if a metal tool joins the positive terminal to the airframe, the battery discharges through it with a strong spark. That is why the negative cable is removed first and fitted last, as AC 43.13 asks. The part shown is the two terminals: the positive one in a red ring and the negative one in a dark ring, each with its nut. Example from the ramp: the pilot turns the key to start and hears only clicks while the lights go dim. The mechanic finds the terminal covered with white powder and its nut loose. He cleans and tightens, and the starter has its strength back without a new battery.",
+ "location_ar": "على وجه البطارية فوق الجانب الأيسر من الجدار الناري، تحت غطاء المحرك. بين القطبين مخرج أنبوب التهوية.",
+ "location_en": "On the battery, on the left side of the firewall, under the cowling. Between the two terminals is the outlet of the vent tube.",
+ "mesh_nodes": [
+  "battery_terminal"
+ ],
+ "camera": {
+  "pos": [
+   1.76,
+   1.66,
+   -0.46
+  ],
+  "target": [
+   1.47,
+   1.41,
+   -0.3
+  ]
+ },
+ "explode": [
+  0.12,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "افصل الكابل السالب أولاً، ثم الموجب. وعند التركيب يكون السالب هو الأخير.",
+  "غطِّ القطب المكشوف بعازل ما دمت تعمل قربه، فقصر البطارية على الهيكل يحرق المعدن والأسلاك.",
+  "ابحث عن مسحوق أبيض أو أخضر، وعن تغير لون من الحرارة: الأول أثر حمض، والثاني وصلة رخوة.",
+  "تأكد أن الموجب على موجبه والسالب على سالبه قبل الشد: القطبية المعكوسة تتلف البطارية والأجهزة.",
+  "تأكد أن الوصلة مشدودة ولا يتحرك طرف الكابل باليد، وخذ مقدار الشد من دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Disconnect the negative cable first, then the positive one. When fitting, the negative one is the last.",
+  "Cover the bare terminal with an insulator as long as you work near it: a short from the battery to the airframe burns metal and wires.",
+  "Look for white or green powder and for a colour changed by heat: the first is a trace of acid, the second is a loose joint.",
+  "Make sure that positive is on positive and negative on negative before tightening: reversed polarity damages the battery and the units.",
+  "Make sure that the joint is tight and that the end of the cable does not move by hand, and take the tightening value from the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "طقطقة بلا دوران عند التشغيل قد تكون وصلة رخوة على البطارية لا بطارية فارغة. لا تكرر المحاولة، واطلب الفحص.",
+  "لا تضع أداة أو سلسلة مفاتيح فوق البطارية إذا كان الغطاء مفتوحاً أمامك."
+ ],
+ "pilot_notes_en": [
+  "Clicks without turning at start can be a loose joint on the battery and not a flat battery. Do not keep trying, and ask for a check.",
+  "Do not put a tool or a bunch of keys on the battery when the cowling is open in front of you."
+ ],
+ "related": [
+  "battery",
+  "battery_cable",
+  "battery_cell",
+  "battery_vent_tube",
+  "battery_relay",
+  "terminal_lug"
+ ],
+ "lessons": [
+  "E091",
+  "E129",
+  "E128",
+  "P023"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 and p. 7-45 (Figure 7-7, sheet 1)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-25 to 9-27 (Figure 9-39)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-22, pp. 11-9 and 11-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القطبين وأيهما في الجهة الخارجية، وشكل الصامولة والقاعدة.",
+   "reason": "مخطط الدليل يرسم قطبين بينهما مخرج التهوية، ويوصل السالب بالأرضي والموجب بمرحّل البطارية، ولا يعطي شكلاً ولا ترتيباً حقيقياً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

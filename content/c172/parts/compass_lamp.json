@@ -1,0 +1,96 @@
+{
+ "id": "compass_lamp",
+ "no": 627,
+ "section": 1,
+ "group": "OO",
+ "ata": "33",
+ "name_ar": "مصباح البوصلة",
+ "name_en": "Compass lamp",
+ "function_ar": "مصباح صغير يضيء قرص البوصلة من الداخل حتى تقرأه في الليل.",
+ "function_en": "A small lamp that lights the compass card from inside so you can read it at night.",
+ "description_ar": "مصباح البوصلة (Compass lamp, ATA 33) لمبة صغيرة في أعلى العلبة، فوق نافذة القراءة، ينزل ضوؤها على القرص وخط القراءة. البوصلة نفسها لا تحتاج كهرباء، والمصباح وحده يحتاجها. وهنا مشكلة صغيرة فيها درس كبير: التيار المار في سلك يصنع حوله مجالاً مغناطيسياً، وهذا السلك يقف عند جهاز يقيس المغناطيسية. لذلك يُلف سلكا المصباح حول بعضهما، فيلغي أثر أحدهما أثر الآخر تقريباً، أو يُغلَّفان بغلاف واقٍ. وفي طراز NAV III يتحكم بشدة الضوء منظم دوّار اسمه STDBY IND مع إضاءة الأجهزة الاحتياطية. وجدول التجهيزات في دليل هذا الطراز يطلب إضاءة البوصلة للطيران الليلي. مثال من الورشة: بعد تبديل المصباح تغيّرت قراءة البوصلة كلما أُضيء. وجد الفني أن السلكين رُكّبا متباعدين. لفهما من جديد، ثم قارن القراءة والمصباح مضاء ومطفأ.",
+ "description_en": "The compass lamp (ATA 33) is a small bulb at the top of the case, above the reading window, and its light falls on the card and the lubber line. The compass itself needs no electricity; only the lamp does. Here is a small problem with a big lesson in it: current flowing in a wire makes a magnetic field around it, and this wire stands beside a device that senses magnetism. So the lamp's two wires are twisted together, and the effect of one nearly cancels the effect of the other, or they are shielded. On the NAV III version a rotary dimmer called STDBY IND controls the brightness together with the lighting of the standby instruments. The equipment table in that version's manual requires the compass lighting for night flight. A shop example: after the lamp was replaced, the compass reading changed whenever it was lit. The technician found that the two wires had been installed apart. He twisted them again, then compared the reading with the lamp on and off.",
+ "location_ar": "في أعلى علبة البوصلة فوق نافذتها، وسلكاه يصعدان مع ذراع الحامل إلى الزجاج الأمامي.",
+ "location_en": "At the top of the compass case above its window; its two wires go up along the holder's arm to the windshield.",
+ "mesh_nodes": [
+  "compass_lamp"
+ ],
+ "camera": {
+  "pos": [
+   0.59,
+   1.76,
+   0.21
+  ],
+  "target": [
+   0.94,
+   1.64,
+   0
+  ]
+ },
+ "explode": [
+  -0.03,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "أضئ المصباح في مكان مظلم: القرص وخط القراءة يُقرآن بوضوح من مقعد الطيار.",
+  "أدر منظم الإضاءة من أوله إلى آخره: الضوء يتغير بنعومة ولا يرمش.",
+  "افحص السلكين: ملفوفان حول بعضهما على طولهما، ولا قطع في العازل ولا احتكاك.",
+  "راقب القراءة وأنت تشعل المصباح وتطفئه: يجب ألا يتحرك القرص حركة ملحوظة.",
+  "عند تبديل اللمبة استعمل النوع المحدد، ومفكاً لا يجذبه المغناطيس."
+ ],
+ "inspection_en": [
+  "Light the lamp in a dark place: the card and the lubber line can be read clearly from the pilot's seat.",
+  "Turn the dimmer from one end to the other: the light changes smoothly and does not flicker.",
+  "Inspect the two wires: twisted together along their length, with no cut in the insulation and no rubbing.",
+  "Watch the reading while you switch the lamp on and off: the card must not move noticeably.",
+  "When the bulb is replaced use the specified type, and a screwdriver that a magnet does not attract."
+ ],
+ "pilot_notes_ar": [
+  "أضف مصباح البوصلة إلى فحصك قبل كل رحلة ليلية، ولا تكتفِ بإضاءة الشاشات.",
+  "خفّف ضوءه مع بقية الإضاءة حتى تبقى عيناك معتادتين على الظلام.",
+  "احمل مصباحاً يدوياً: إذا انطفأ هذا المصباح فالبوصلة ما زالت تعمل وتحتاج ضوءاً فقط."
+ ],
+ "pilot_notes_en": [
+  "Add the compass lamp to your check before every night flight; the displays' lighting is not enough.",
+  "Dim it together with the other lighting so your eyes stay adapted to the dark.",
+  "Carry a flashlight: if this lamp goes out, the compass still works and only needs light."
+ ],
+ "related": [
+  "magnetic_compass",
+  "compass_card",
+  "compass_compensator",
+  "standby_indicator"
+ ],
+ "lessons": [
+  "E093",
+  "P133",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-42 and 10-43 and Figure 10-79; p. 10-82"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-56; Section 2, equipment table, p. 2-14"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المصباح في أعلى العلبة فوق النافذة في هذه الطائرة.",
+   "reason": "مكانه من Figure 10-79 لبوصلة نموذجية؛ دليل NAV III يثبت أن البوصلة مضاءة من الداخل ولا يذكر مكان المصباح."
+  },
+  {
+   "claim_ar": "إضاءة البوصلة في 172S الأقدم ذات الأجهزة التقليدية.",
+   "reason": "صفحات الإضاءة في دليل ذلك الطراز لا تسمي البوصلة؛ تُطابق مع مخططات الأسلاك."
+  },
+  {
+   "claim_ar": "نوع اللمبة وشكل قاعدتها ومسار السلكين.",
+   "reason": "رُسمت لمبة صغيرة وسلكان ملفوفان على ذراع الحامل؛ لا مصدر للتفاصيل، وقد يكون المصباح من نوع آخر."
+  }
+ ]
+}

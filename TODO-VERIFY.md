@@ -1249,6 +1249,81 @@
 - `pedal_return_spring`: Needs the maker's parts catalogue or maintenance manual.
 - `flap_limit_switch`: Needs the maker's parts catalogue or maintenance manual.
 
+## 71 قطعة: الهواء والإشعال والتوصيلات والمقاعد (القائمة الثالثة، 2026-12-27)
+
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+**الهواء والعادم**
+
+- `air_filter_element`: The element's material (pleated paper) is not in the manual; it stays in needs_review.
+- `air_filter_frame`: The bars and the metal of the 172S frame come from the general FAA book; they stay in needs_review.
+- `throttle_arm`: Which end of the unit carries the throttle lever is already an open point in TODO-VERIFY.
+- `throttle_cable`: The route is a drawing choice; it stays in needs_review.
+- `mixture_cable`: The route is a drawing choice; it stays in needs_review.
+- `exhaust_flange`: Two studs per flange is general practice, not in the manual; it stays in needs_review.
+- `exhaust_clamp`: The type of riser-to-muffler joint on the 172S is not in the manual; it stays in needs_review.
+- `muffler_shell`: The place and direction of the muffler under the engine are already open in TODO-VERIFY.
+- `heat_shroud_inlet`: The position of the neck and its hose from the front are not in the manual; needs_review and TODO-VERIFY.
+- `cabin_heat_cable`: The type of cable and its route are drawing choices; they stay in needs_review.
+- `firewall_fuel_hose`: The hose type and route are not in the manual; they stay in needs_review.
+- `divider_fuel_hose`: On airplanes with round gauges the hose would be one piece without the sensor; the drawing shows the version with displays.
+- `hose_fire_sleeve`: No page of the airplane's manual mentions a sleeve on this hose; it stays in needs_review.
+- `engine_pump_drain_line`: The manual does not mention a pump drain line on the 172S; existence, route and pump type stay in needs_review and TODO-VERIFY.
+- `rear_baffle`: The openings follow the present route of battery_cable and battery_vent_tube in wiring.js; if those move, the openings must move too.
+- `side_baffle`: The narrow strip still crosses the pushrod tubes a little. The strip is only about as high as the tube, so a notch would cut it in two; it was left as drawn.
+- `cowl_screw`: The fastener type on the 172S cowling is not in the manual and may be a quarter-turn type; it stays in needs_review.
+
+**الإشعال والبادئ والمولد**
+
+- `magneto_flange_clamp`: Whether this engine uses clamps or a slotted flange needs the engine maker's parts catalogue. Its site is blocked by this session's network settings. Already in needs_review.
+- `magneto_cap`: Shape, screws and vent positions need the parts catalogue (in needs_review).
+- `p_lead`: The route and the firewall hole are a choice of the drawing (in needs_review).
+- `ignition_lead_nut`: Thread size and straight or angled lead end are not proved for this airplane (in needs_review).
+- `ignition_lead_clamp`: The number and places of the clamps on this engine need the parts catalogue (in needs_review).
+- `plug_ground_electrode`: The electrodes overlap the edge of the cylinder barrel in the collision check. The existing plug body in the base model does the same, and it does not show in the pictures. The type of plug is in needs_review.
+- `plug_terminal`: Thread size and sealed type are in needs_review.
+- `starter_housing`: NOT FIXED: about the rear two thirds of the can (x 0.251 to 0.307 of 0.251 to 0.333) runs into the lower front corner of the crankcase. When the part is taken out it also ends up partly inside the crankcase. The cause is the shared STARTER position in powerplant.js and the crankcase in engine.js, both outside my files. Decide whether to move the starter or cut the crankcase corner. The side also needs a decision, see alternator_housing.
+- `starter_field_magnets`: Wound poles or permanent magnets needs the starter's parts list. It shares the overlap with the crankcase described under starter_housing.
+- `starter_brushes`: The number of brushes is a choice of the drawing (in needs_review). It shares the overlap with the crankcase described under starter_housing.
+- `starter_mount_bolt`: The number and places of the bolts need the parts catalogue (in needs_review).
+- `alternator_housing`: DECISION NEEDED: the alternator (left) and starter (right) may be mirrored in the model. The airplane in the FAA photo is not named, so this is a strong hint and not proof for the 172S. The engine maker's parts catalogue would settle it, but its site is blocked here. A change means editing the shared constants in powerplant.js and everything placed from them, and the text of alternator_pulley, which says left.
+- `alternator_fan`: The number and shape of the vanes on this airplane's alternator are in needs_review.
+- `alternator_bracket`: The real bracket's shape and bolts need the parts catalogue (in needs_review).
+- `alternator_tension_arm`: Whether the 172S has this kind of arm needs the parts catalogue (in needs_review). The arm still crosses the flat front baffle, as every part in front of the engine does in the base model.
+- `alternator_bearing`: Bearing type, ball count and sealing are in needs_review. They remain until the build, check:3d and fill_part_geometry steps, which I was told not to run, so errors=0 is not yet shown. The picture tool passed all 16 parts.
+
+**التوصيلات والكهرباء**
+
+- `battery_cell`: The battery type and the arrangement of the cells stay in needs_review.
+- `battery_vent_tube`: The lower end stops in the open. No page I opened shows its real outlet.
+- `main_fuse`: The row of fuses on the module body matches the older 172S better than the airplane with displays. Decide whether the model should show the later module.
+- `connector_plug`: The connector's exact shape and its place on the display's back stay in needs_review.
+- `cushion_clamp`: The back of the rubber loop still overlaps the edge of the firewall seal by a few millimetres, because the harness turns right at the seal. It hardly shows in the close-up. The clamp's place stays in needs_review.
+- `switch_contacts`: The number of terminals on the real switch is not in any source I opened. It is in needs_review.
+- `display_backlight`: The shaft of the model's control wheel touches the lower edge of the primary display. That is in model.js, which I may not change.
+- `display_softkey`: The model's control wheel shaft enters the panel right at this key's lower edge, so the two overlap. Either correct the shaft in model.js or show another key, which also needs a change in panel.js.
+- `display_card_slot`: NAV3-IM Figure 7-2 only shows two vertical lines on the edge; that they are card slots stays in needs_review until the display maker's guide is read.
+- `elt_battery`: Supplement 1, p. S1-4 puts the transmitter on the right side of the tailcone; the model has it on the centre line. The unit and its parts should be moved together.
+- `elt_g_switch`: The place on the centre line is wrong together with the transmitter (Supplement 1, p. S1-4: right side of the tailcone).
+- `elt_tray`: The place on the centre line is wrong together with the transmitter (Supplement 1, p. S1-4: right side of the tailcone); the card says so in needs_review. The tray's real form is not in any source I opened. it must be run again after c172_gen and the build.
+
+**المقاعد والمقصورة**
+
+- `seat_frame`: The model has one rail in the middle under each front seat, but SAFO 10016 speaks of rails, plural, for each seat. A true pair also means changing seat_rail_stop, the handle and the labs, so it is a coordinator or owner decision. The upholstered base block of pilot_seat in model.js hides part of the frame until it is pulled out.
+- `seat_roller`: Weakest proof of the twelve. Before approval, open the text of AD 2011-10-09 and check that it lists the 172S. www.govinfo.gov, www.federalregister.gov and drs.faa.gov are refused and have to be allowed in the session's network settings. The FAA Safety Briefing should be added to content/sources.json, which I may not edit. The number of rollers, their shape and their place are a choice of the picture.
+- `seat_lock_pin`: The number of pins per seat, the hole spacing and the spring are not in any opened source; they are in needs_review. In the normal view the seat's base block in model.js hides the pin.
+- `belt_anchor`: The detailed form of the fitting and bracket is a usual form, not from a drawing of this aircraft (in needs_review).
+- `vent_hose`: The hose material, clamps and exact path inside the wing are not in the manuals (in needs_review).
+- `compass_card`: The card is drawn without letters or numbers. I kept that because a printed N would stay fixed while the simulator flies another heading. If the owner wants letters, the card must first turn with the aircraft.
+- `compass_lamp`: The lamp's place is from a typical compass. The older 172S manual does not mention compass lighting (both in needs_review).
+- `extinguisher_gauge`: The two red sectors are the usual form; the manuals name only the green arc (in needs_review).
+- `extinguisher_bracket`: The form of the clamp and its latch should be compared with a photo of a real 172S or the parts catalogue.
+
+**قطع قديمة انرسمت من جديد أو انراجعت**
+
+- `external_power_receptacle`: 1) The drawn centre is at y about 0.98. The cowling side there runs from about 0.62 to 1.55 (middle about 1.08), so it sits about 10 cm below midway. Not moved, as the task asks; the place should be decided with the base model. 2) Its existing card still says the place is from memory, although IM p. 7-36 and NAV3-IM p. 7-52 prove it. I was not allowed to edit that card. 3) The small access door over the socket is not drawn.
+- `fuel_sampler_drain`: The catalogue name says 'sampler cup / quick-drain', but no cup is drawn, and none was in the base body; the writer's note that there is one is wrong. Three drain points are drawn, while the preflight list in IM Section 4 has several under each wing plus the reservoir and selector. Both are decisions about the base part.
+
 ## دروس التوسعة E198–E206 وE213 وE214 وE225 وE249: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
 
 كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):

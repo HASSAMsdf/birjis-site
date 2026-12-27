@@ -1,0 +1,99 @@
+{
+ "id": "display_card_slot",
+ "no": 615,
+ "section": 1,
+ "group": "NN",
+ "ata": "31",
+ "name_ar": "فتحة بطاقة الذاكرة في الشاشة",
+ "name_en": "Display memory card slot",
+ "function_ar": "فتحة رفيعة على حافة الشاشة تدخل فيها بطاقة ذاكرة تحمل بيانات للجهاز.",
+ "function_en": "A narrow opening on the edge of the display that takes a memory card with data for the unit.",
+ "description_ar": "فتحة بطاقة الذاكرة (Display memory card slot, ATA 31) باب صغير للبيانات. الخرائط وقواعد بيانات الملاحة تتغير، فلا تبقى في الجهاز إلى الأبد، بل تأتي إليه على بطاقة. في كل شاشة فتحتان واحدة فوق الأخرى على الحافة اليمنى، بين الزجاج والأزرار الدوارة. البطاقة تدخل بين دليلين رفيعين، وتلتقي أطرافها النحاسية بتلامسات في الداخل. والمهم للطالب تاريخ ما عليها: يطلب دليل معلومات الطيران أن تكون قاعدة البيانات محدّثة عند الطيران الآلي بنظام الملاحة، وينصح بتحديثها لكل أنواع الطيران. القطعة المعروضة فتحتا الشاشة متعددة الوظائف، وفي العليا بطاقة رُسمت خارجة قليلاً حتى تراها، والسفلى خالية. مثال من المقصورة: رسالة عند التشغيل تقول إن قاعدة البيانات انتهت. لم تتعطل الشاشة ولا الخريطة، لكن الطيار لا يبني نهجه الآلي على بيانات قديمة: يُحدّثها، أو يتحقق من النشرات السارية أن الإجراء لم يتغير، كما يسمح ملحق نظام الملاحة.",
+ "description_en": "The memory card slot (display memory card slot, ATA 31) is a small door for data. Maps and navigation databases change, so they do not stay in the unit for ever: they come to it on a card. Each display has two slots one above the other on its right edge, between the glass and the knobs. The card goes in between two thin guides, and its copper edges meet contacts inside. What matters to the student is the date of what is on it: the Aeronautical Information Manual asks for an updated database when flying by instruments with the navigation system, and advises updating it for all other kinds of flight. The part shown is the two slots of the multifunction display. In the upper one is a card, drawn a little way out so that you can see it, and the lower one is empty. Example from the cabin: a message at start-up says that the database has expired. Neither the display nor the map has failed, but the pilot does not build his instrument approach on old data: he has it updated, or he verifies in the current publications that the procedure has not changed, as the navigation system's supplement allows.",
+ "location_ar": "على الحافة اليمنى لإطار الشاشة متعددة الوظائف، بين الزجاج وعمود الأزرار الدوارة.",
+ "location_en": "On the right edge of the frame of the multifunction display, between the glass and the column of knobs.",
+ "mesh_nodes": [
+  "display_card_slot"
+ ],
+ "camera": {
+  "pos": [
+   0.67,
+   1.43,
+   -0.04
+  ],
+  "target": [
+   0.91,
+   1.33,
+   0.29
+  ]
+ },
+ "explode": [
+  -0.08,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "انظر داخل الفتحة بضوء: لا غبار ولا جسم غريب ولا بطاقة مكسورة الطرف.",
+  "البطاقة تدخل باتجاه واحد وبدفعة خفيفة. إذا قاومت فاقلبها ولا تضغط.",
+  "تأكد أن البطاقة مستوية في مكانها ولا تبرز فتصطدم بها يد أو ورقة.",
+  "انظر إلى أطراف البطاقة: نظيفة وبلا خدش، ولا تلمسها بأصابعك.",
+  "بعد التحديث تأكد من التواريخ على الشاشة، وقيّد العمل كما يحدد دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Look into the slot with a light: no dust, no foreign object, no card with a broken edge.",
+  "The card goes in one way round and with a light push. If it resists, turn it over and do not force it.",
+  "Make sure that the card sits level in its place and does not stand out where a hand or a paper would hit it.",
+  "Look at the card's contacts: clean and without scratches, and do not touch them with your fingers.",
+  "After an update check the dates on the display, and record the work as the maintenance manual sets."
+ ],
+ "pilot_notes_ar": [
+  "عند التشغيل اقرأ تاريخ قاعدة البيانات، ولا تضغط زر المتابعة قبل أن تقرأه.",
+  "لا تدخل بطاقة ولا تخرجها في الطيران.",
+  "في الطيران البصري أيضاً قد يكون تردد أو مجال جوي قد تغير بعد تاريخ البطاقة. قارن بالخريطة السارية."
+ ],
+ "pilot_notes_en": [
+  "At start-up read the date of the database, and do not press the key to go on before you have read it.",
+  "Do not put a card in or take it out in flight.",
+  "In visual flight too a frequency or an airspace may have changed after the date of the card. Compare with the current chart."
+ ],
+ "related": [
+  "mfd_screen",
+  "pfd_screen",
+  "g1000_displays_gi275",
+  "display_softkey",
+  "avionics_rack"
+ ],
+ "lessons": [
+  "P033",
+  "P031",
+  "P035",
+  "P057",
+  "E096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-13 (Figure 7-2)"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-17, pp. 1-1-27, 1-1-29, 1-1-30 and 1-1-41 (Table 1-1-6, notes 2 and 3)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, p. 9-26"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "هاتان فتحتا بطاقات ذاكرة، وعددهما اثنتان في كل شاشة.",
+   "reason": "تظهران في صورة اللوحة (الشكل 7-2) خطين رأسيين على الحافة اليمنى، ولا يسميهما نص دليل الطائرة. يؤكده دليل نظام الشاشات عند صانعه."
+  },
+  {
+   "claim_ar": "قواعد البيانات تُحمَّل من بطاقة في هذه الفتحة، واتجاه البطاقة وطريقة إخراجها.",
+   "reason": "دليل الطائرة لا يشرح ذلك ويحيل إلى دليل نظام الشاشات، ولم نقرأه لهذه البطاقة."
+  }
+ ]
+}

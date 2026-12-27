@@ -1,0 +1,105 @@
+{
+ "id": "p_lead",
+ "no": 583,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "سلك تأريض المغنيطو",
+ "name_en": "Magneto P-lead",
+ "function_ar": "سلك يصل دائرة الماغنيتو الأولية بمفتاح الإشعال: حين يوصله المفتاح بالأرض تتوقف الشرارة.",
+ "function_en": "The wire that connects the magneto's primary circuit to the ignition switch: when the switch grounds it, the spark stops.",
+ "description_ar": "سلك تأريض المغنيطو (Magneto P-lead, ATA 74) يخرج من مؤخرة كل ماغنيتو ويمر من الجدار الناري إلى مفتاح الإشعال. حرف P من كلمة Primary، أي الدائرة الأولية. وعمله معكوس عن بقية أسلاك الطائرة: حين يوضع المفتاح على OFF تُغلق الدائرة إلى الأرض، ولا تُفتح. فيجد التيار الأولي طريقاً إلى الأرض حتى حين تُفتح نقاط القطع، فلا ينهار المجال ولا تتولد شرارة. ومن هنا أهم ما في هذه البطاقة: إذا انقطع السلك أو ارتخى طرفه بقي الماغنيتو حياً مهما كان وضع المفتاح، ولا علامة ظاهرة تنبهك. وعندها قد يشتعل المحرك إذا حُركت المروحة باليد، حتى والمفتاح الرئيسي مطفأ. والعطل المعاكس ممكن أيضاً: سلك مجروح يلامس المعدن يطفئ الماغنيتو والمفتاح على BOTH. وحول السلك تدريع معدني يقلل التشويش على الراديو. مثال من الساحة: في فحص المغانيط لا تهبط الدورات أبداً على أحد الموضعين. يظن الطالب أن هذا ممتاز، ويوقف المدرب الطيران، لأن أحد الماغنيتوين لم ينطفئ.",
+ "description_en": "The magneto P-lead (ATA 74) leaves the back of each magneto and passes through the firewall to the ignition switch. The letter P comes from the word primary, the primary circuit. It works the opposite way to the airplane's other wires: when the switch is put at OFF, the circuit is closed to ground, not opened. The primary current then finds a path to ground even when the breaker points open, so the field does not collapse and no spark is made. From this comes the most important thing on this card: if the wire breaks or its end comes loose, the magneto stays live whatever the switch's position, and no visible sign warns you. The engine may then fire if the propeller is moved by hand, even with the master switch off. The opposite fault is also possible: a chafed wire touching metal shuts the magneto off with the switch at BOTH. Round the wire a metal shield reduces the interference on the radios. A flight line example: on the magneto check the rpm does not drop at all in one position. The student thinks this is excellent, and the instructor stops the flight, because one of the magnetos did not shut off.",
+ "location_ar": "من المسمار الملولب في مؤخرة كل ماغنيتو إلى ثقب مبطن بالمطاط في الجدار الناري، ثم إلى مفتاح الإشعال خلف اللوحة. المرسوم هو الجزء الذي في جهة المحرك.",
+ "location_en": "From the stud at the back of each magneto to a rubber-lined hole in the firewall, and on to the ignition switch behind the panel. The part drawn is the one on the engine side.",
+ "mesh_nodes": [
+  "p_lead"
+ ],
+ "camera": {
+  "pos": [
+   0.85,
+   1.5,
+   -0.2
+  ],
+  "target": [
+   1.3,
+   1.41,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "الطرف على مسمار الماغنيتو: مشدود ونظيف، ولا شعيرات مقطوعة عند الحلقة.",
+  "التدريع: موصول بالأرض ولا يلامس الموصل الداخلي، فشعيرة واحدة قد تطفئ الماغنيتو.",
+  "المسار: بلا احتكاك بحافة معدنية، وبعيد عن العادم، والبطانة المطاطية في الجدار الناري سليمة.",
+  "فحص مفتاح الإشعال بعد أي عمل: على OFF يجب أن تتوقف الشرارة تماماً، بالطريقة التي يحددها الدليل.",
+  "محرك لم يتوقف على OFF: ضع لوحة تحذير على المروحة، وابحث عن دائرة تأريض مفتوحة قبل أي عمل آخر."
+ ],
+ "inspection_en": [
+  "The terminal on the magneto's stud: tight and clean, with no broken strands at the ring.",
+  "The shield: grounded and not touching the conductor inside, because a single strand can shut the magneto off.",
+  "The run: no chafing on a metal edge, away from the exhaust, and the rubber lining in the firewall sound.",
+  "The ignition switch check after any work: at OFF the spark must stop completely, by the method the manual gives.",
+  "An engine that did not stop at OFF: put a warning tag on the propeller and look for an open ground circuit before any other work."
+ ],
+ "pilot_notes_ar": [
+  "عامل كل مروحة كأنها حية، حتى والمفتاح في جيبك: سلك مقطوع واحد يكفي.",
+  "«لا هبوط» في فحص المغانيط ليس نتيجة جيدة: قد يعني ماغنيتو لا ينطفئ أو توقيتاً متقدماً، فلا تطر قبل أن يُفحص.",
+  "إن لم يتوقف المحرك بالمفتاح فأوقفه بسحب الخليط إلى قطع الوقود، ثم أبلغ الصيانة ولا تترك الطائرة بلا تحذير."
+ ],
+ "pilot_notes_en": [
+  "Treat every propeller as live, even with the key in your pocket: one broken wire is enough.",
+  "No drop on the magneto check is not a good result: it may mean a magneto that does not shut off or a timing set too early, so do not fly before it is inspected.",
+  "If the engine does not stop with the switch, stop it by pulling the mixture to idle cutoff, then tell maintenance and do not leave the airplane without a warning."
+ ],
+ "related": [
+  "magnetos",
+  "ignition_switch",
+  "magneto_capacitor",
+  "breaker_points",
+  "firewall",
+  "propeller"
+ ],
+ "lessons": [
+  "E083",
+  "E071",
+  "E092",
+  "E135",
+  "P022",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-8 – 4-9, Figures 4-15, 4-16; p. 4-31; Glossary, p. G-20"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-29; p. 4-48; Section 7, p. 7-34 – 7-35"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار السلكين ومكان مرورهما في الجدار الناري، وطريقة وصل الطرف والتدريع على ماغنيتو هذه الطائرة.",
+   "reason": "كتالوج قطع صانع المحرك وصانع الماغنيتو لم يُفتح من هذا الجهاز. NAV III (القسم 4 ص 4-48) يثبت سلك تأريض لكل ماغنيتو ولا يرسم مساره، وPP (ص 4-31 وص G-20) يشرح عمله. المسار والثقب المرسومان في المجسّم اختيار للرسم يُطابق مع كتالوج صانع الطائرة."
+  },
+  {
+   "claim_ar": "سلك مجروح يلامس المعدن يطفئ الماغنيتو والمفتاح على BOTH.",
+   "reason": "نتيجة منطقية لعمل الدائرة في PP ص 4-9؛ لم أجد الجملة بنصها."
+  },
+  {
+   "claim_ar": "تعليق لوحة تحذير على المروحة.",
+   "reason": "ممارسة سلامة عامة؛ تُتبع إجراءات الورشة."
+  }
+ ]
+}

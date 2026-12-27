@@ -1,0 +1,101 @@
+{
+ "id": "ignition_lead_clamp",
+ "no": 585,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "مشبك أسلاك الإشعال",
+ "name_en": "Ignition lead clamp",
+ "function_ar": "مشبك مبطن بالمطاط يثبت أسلاك الإشعال على مسارها، بعيداً عن العادم وعن الحواف المعدنية.",
+ "function_en": "A rubber-lined clamp that holds the ignition leads on their route, away from the exhaust and from metal edges.",
+ "description_ar": "مشبك أسلاك الإشعال (Ignition lead clamp, ATA 74) شريط معدني يلتف حول سلكين، وبين المعدن والسلك بطانة من المطاط. يجتمع طرفا الشريط تحت برغي واحد يثبتهما على زاوية صغيرة فوق علبة الملحقات. وقد يبدو قطعة بسيطة، لكن سلك الإشعال طويل ومرن، ويمر فوق محرك ساخن يهتز في كل لحظة. فإن تُرك حراً احتك بحافة معدنية حتى ينكشف التدريع ثم العازل، أو اقترب من أنبوب العادم فاحترق غلافه. وفي الحالتين تجد الشرارة طريقاً إلى الأرض أقصر من الشمعة. ويجب أن يمسك المشبك السلك بلا أن يعصره: الشد الزائد يضغط العازل، والمشبك الواسع يترك السلك ينزلق فيحتك بالمشبك نفسه. ولهذا فالبطانة أهم جزء فيه، وإذا تلفت أو سقطت صار الشريط سكيناً على السلك. مثال من الورشة: خشونة متقطعة لا تظهر على الأرض. يتتبع الفني السلك بيده من الماغنيتو إلى الشمعة، فيجد تحت مشبك فقد مطاطه خدشاً وصل إلى الضفيرة. يبدل السلك والمشبك معاً.",
+ "description_en": "The ignition lead clamp (ATA 74) is a metal strap that goes round two leads, with a rubber lining between the metal and the lead. The two ends of the strap meet under one screw, which holds them on a small angle over the accessory housing. It may look like a simple piece, but an ignition lead is long and flexible and runs over a hot engine that never stops vibrating. Left free, it would rub on a metal edge until the shield and then the insulation were laid bare, or come near the exhaust pipe and have its coating burned. In both cases the spark finds a shorter way to ground than the plug. The clamp must hold the lead without squeezing it: too tight, and it presses the insulation; too wide, and the lead slides and rubs on the clamp itself. That is why the lining is its most important part: once it is damaged or falls out, the strap becomes a knife on the lead. A shop example: an intermittent roughness that does not show on the ground. The technician follows the lead by hand from the magneto to the plug and, under a clamp that has lost its rubber, finds a scratch that has reached the braid. He replaces the lead and the clamp together.",
+ "location_ar": "فوق علبة الملحقات في مؤخرة المحرك، مشبك في كل جهة يجمع السلكين الصاعدين إلى الشمعتين العلويتين في تلك الجهة. وعلى بقية المسار مشابك أخرى غير مرسومة.",
+ "location_en": "Over the accessory housing at the back of the engine, one clamp on each side, holding together the two leads that go to that side's two upper plugs. Along the rest of the route there are other clamps, which are not drawn.",
+ "mesh_nodes": [
+  "ignition_lead_clamp"
+ ],
+ "camera": {
+  "pos": [
+   1.04,
+   1.64,
+   0.12
+  ],
+  "target": [
+   1.44,
+   1.52,
+   0.07
+  ]
+ },
+ "explode": [
+  0,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "البطانة المطاطية: كاملة وفي مكانها، غير متشققة من الحرارة ولا مشبعة بالزيت.",
+  "القبضة: السلك لا ينزلق إذا سُحب برفق، ولا يظهر عليه انضغاط.",
+  "البرغي والزاوية: مشدودان بلا شق، والمشبك لا يدور حول برغيه.",
+  "المسار بين مشبك وآخر: لا يلامس العادم ولا حافة ولا أنبوب وقود، وفيه ارتخاء قليل يسمح للمحرك بالحركة.",
+  "بعد استبدال أي سلك تعود المشابك كلها إلى أماكنها، ولا يوضع رباط بلاستيكي بدل مشبك معدني."
+ ],
+ "inspection_en": [
+  "The rubber lining: complete and in place, not cracked by heat and not soaked with oil.",
+  "The grip: the lead does not slide when pulled gently, and shows no sign of being squeezed.",
+  "The screw and the angle: tight and without a crack, and the clamp does not turn round its screw.",
+  "The run from one clamp to the next: not touching the exhaust, an edge or a fuel line, with a little slack to let the engine move.",
+  "After any lead is replaced all the clamps go back to their places, and a plastic tie is not used in place of a metal clamp."
+ ],
+ "pilot_notes_ar": [
+  "انظر من فتحة تفقد الزيت: سلك إشعال متدلٍ أو يلامس شيئاً يُبلَّغ عنه قبل الطيران.",
+  "خشونة تظهر عند القدرة العالية وتختفي عند خفضها قد تكون سلكاً يسرب: سجّل القدرة والارتفاع."
+ ],
+ "pilot_notes_en": [
+  "Look through the oil access door: an ignition lead that hangs down or touches something is reported before flight.",
+  "Roughness that shows at high power and goes when power is reduced may be a leaking lead: record the power and the altitude."
+ ],
+ "related": [
+  "ignition_harness",
+  "ignition_lead",
+  "accessory_housing",
+  "magnetos",
+  "spark_plug"
+ ],
+ "lessons": [
+  "E083",
+  "E092",
+  "E110",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-8; p. 4-31; p. 4-33; p. 4-57 – 4-58, Figures 4-99 – 4-102"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-146 – 11-147"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-16"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد مشابك أسلاك الإشعال وأماكنها وشكلها على محرك هذه الطائرة.",
+   "reason": "كتالوج قطع صانع المحرك وصانع الماغنيتو لم يُفتح من هذا الجهاز. PP ص 4-8 يقول إن الأسلاك تُمسك بمشابك على مسارها، وص 4-33 يذكر حوامل للأسلاك المنفردة، بلا تفصيل لهذا المحرك. مكان المشبكين المرسومين اختيار للرسم يُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "ارتخاء قليل بين المشابك يسمح للمحرك بالحركة، والرباط البلاستيكي لا يصلح بديلاً هنا.",
+   "reason": "AC 43.13 الفقرة 11-146 تذكر هذا عن حزم الأسلاك عموماً؛ تطبيقه على أسلاك الإشعال يُطابق مع دليل المحرك."
+  },
+  {
+   "claim_ar": "ما يُرى من الأسلاك من فتحة تفقد الزيت.",
+   "reason": "يختلف حسب غطاء المحرك؛ يُتحقق منه على الطائرة."
+  }
+ ]
+}

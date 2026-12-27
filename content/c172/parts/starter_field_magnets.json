@@ -1,0 +1,100 @@
+{
+ "id": "starter_field_magnets",
+ "no": 589,
+ "section": 1,
+ "group": "MM",
+ "ata": "80",
+ "name_ar": "مغانط بادئ التشغيل",
+ "name_en": "Starter field magnets",
+ "function_ar": "أقطاب المجال الثابتة في بادئ التشغيل: تصنع المجال المغناطيسي الذي يدفع العضو الدوّار.",
+ "function_en": "The fixed field poles of the starter: they make the magnetic field that pushes the armature round.",
+ "description_ar": "مغانط بادئ التشغيل (Starter field magnets, ATA 80) أقطاب ثابتة موزعة على الجدار الداخلي لجسم البادئ، قريبة جداً من العضو الدوّار ولا تلمسه. تتعاقب شمالاً وجنوباً حول الدائرة، فيقع كل سلك في العضو الدوّار داخل مجال قوي، وحين يمر فيه التيار يُدفع جانباً ويدور العمود. ولهذه الأقطاب نوعان. الأول مغناطيس كهربائي: قطعة حديد حولها ملف من شريط نحاسي غليظ، يمر فيه تيار العضو الدوّار نفسه، فكلما زاد التيار قوي المجال والعزم معاً، وهذا هو المحرك متوالي اللف الذي تصفه كتب الصيانة لبادئات الطائرات الصغيرة. والثاني مغناطيس دائم لا يحتاج إلى تيار. والمجسّم يبيّن النوع الأول، ولم نثبت بعد أي النوعين في هذه الطائرة. مثال من الورشة: بادئ يدور بلا حمل على الطاولة، لكنه يعجز عن إدارة المحرك. الفرش والمبدّل سليمان، ويجد الفني قصراً بين لفات أحد الملفات، فضعف قطب واحد وضاع جزء من العزم.",
+ "description_en": "The starter field magnets (ATA 80) are fixed poles spread round the inner wall of the starter's housing, very close to the armature without touching it. They alternate north and south round the circle, so every wire of the armature lies in a strong field; when current passes through it, it is pushed sideways and the shaft turns. There are two kinds of these poles. The first is an electromagnet: a piece of iron with a coil of thick copper strip round it, through which the armature's own current passes, so the more the current, the stronger both the field and the torque; this is the series-wound motor that the maintenance handbooks describe for small aircraft starters. The second is a permanent magnet, which needs no current. The model shows the first kind; which of the two is in this airplane we have not yet proved. A shop example: a starter turns without a load on the bench but cannot turn the engine. The brushes and the commutator are good, and the technician finds a short circuit between the turns of one coil: one pole was weak and part of the torque was lost.",
+ "location_ar": "على الجدار الداخلي لجسم البادئ، حول العضو الدوّار، في مقدمة المحرك من الأسفل. لا تُرى إلا بعد فك البادئ.",
+ "location_en": "On the inner wall of the starter's housing, round the armature, at the lower front of the engine. They are seen only when the starter is taken apart.",
+ "mesh_nodes": [
+  "starter_field_magnets"
+ ],
+ "camera": {
+  "pos": [
+   1.81,
+   1.38,
+   0.36
+  ],
+  "target": [
+   2.09,
+   1.24,
+   0.08
+  ]
+ },
+ "explode": [
+  -0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "سطح الأقطاب من الداخل: بلا لمعان ولا خدوش، فأي أثر يعني أن العضو الدوّار يلمسها بسبب محمل مهترئ.",
+  "الملفات إن وُجدت: العازل سليم بلا سواد، والاستمرارية والعزل عن الجسم يُقاسان بجهاز.",
+  "المغانط الدائمة إن وُجدت: بلا كسر ولا شق ولا انفصال عن الجسم، ولا يُطرق على الجسم لأنها هشة.",
+  "تثبيت الأقطاب: لا يتحرك قطب من مكانه، فالفراغ بينه وبين العضو الدوّار صغير.",
+  "هذا فحص ورشة متخصصة؛ على الطائرة يُفحص البادئ كاملاً بأدائه وتياره."
+ ],
+ "inspection_en": [
+  "The inner face of the poles: no shine and no scratches; any mark means that the armature touches them because of a worn bearing.",
+  "The coils, if fitted: insulation sound and not blackened; continuity and insulation from the housing measured with a tester.",
+  "Permanent magnets, if fitted: not broken, cracked or loose from the housing; the housing is not struck, because they are brittle.",
+  "Attachment of the poles: none moves from its place, for the space between it and the armature is small.",
+  "This is a specialist shop's inspection; on the airplane the whole starter is checked by its performance and its current."
+ ],
+ "pilot_notes_ar": [
+  "بادئ يدور أبطأ من عادته مع بطارية مشحونة: سجّله ولا تنتظر حتى يتوقف بعيداً عن قاعدتك.",
+  "التيار الكبير هو ثمن العزم الكبير، فالتزم بمدة التشغيل وفترات التبريد في دليل الطائرة."
+ ],
+ "pilot_notes_en": [
+  "A starter that turns slower than usual with a charged battery: record it, and do not wait until it stops far from your base.",
+  "A large current is the price of a large torque, so keep to the cranking time and the cooling periods in the airplane's manual."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_armature",
+  "starter_housing",
+  "starter_brushes",
+  "battery"
+ ],
+ "lessons": [
+  "E088",
+  "E133",
+  "E128",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-3; p. 5-6 – 5-7"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-140 – 12-143, Figure 12-297"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-26; Section 7, p. 7-28"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مجال البادئ في هذه الطائرة: من ملفات حول أقطاب حديدية، أم من مغناطيس دائم. وعدد الأقطاب.",
+   "reason": "كتالوج قطع البادئ لم يُفتح من هذا الجهاز. PP ص 5-3 وGEN ص 12-141 و12-142 يصفان الملفات والمحرك متوالي اللف في بادئات الطائرات عموماً، واسم القطعة في كتالوج الموقع «مغانط». دليل الطائرة لا يحدد النوع. المجسّم يرسم أربعة أقطاب بملفات، وهو اختيار للرسم."
+  },
+  {
+   "claim_ar": "المغانط الدائمة هشة ولا يُطرق على الجسم.",
+   "reason": "معرفة عامة عن هذا النوع من البادئات؛ لم أجدها في كتب FAA التي قُرئت."
+  },
+  {
+   "claim_ar": "قصر في ملف واحد يضعف العزم.",
+   "reason": "نتيجة من شرح المجال في GEN؛ المثال تعليمي."
+  }
+ ]
+}

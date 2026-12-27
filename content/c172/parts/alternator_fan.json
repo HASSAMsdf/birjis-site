@@ -1,0 +1,100 @@
+{
+ "id": "alternator_fan",
+ "no": 593,
+ "section": 1,
+ "group": "MM",
+ "ata": "24",
+ "name_ar": "مروحة تبريد المولد",
+ "name_en": "Alternator cooling fan",
+ "function_ar": "مروحة صغيرة خلف بكرة المولد تدور معها، وتحرك الهواء خلال الجسم لتبرد الملفات والدايودات.",
+ "function_en": "A small fan behind the alternator's pulley that turns with it and moves air through the housing to cool the windings and the diodes.",
+ "description_ar": "مروحة تبريد المولد (Alternator cooling fan, ATA 24) قرص رقيق من صفيح مكبوس، على محيطه ريش مثنية، مركب على عمود الدوّار بين البكرة والغطاء الأمامي. لا محرك لها ولا مفتاح: تدور كلما دار السير، وبسرعة البكرة نفسها. ومع دورانها تدفع ريشها الهواء إلى الخارج، فيدخل بدلاً منه هواء من فتحات الجسم ويمر على الملفات والدايودات. وحاجة المولد إلى هذا الهواء حقيقية: التيار الكبير يسخن النحاس، وكل دايود يفقد جزءاً من القدرة حرارة، والمكان كله تحت غطاء محرك ساخن. وأصعب وقت هو الوقوف الطويل على الأرض: الدورات منخفضة فتدور المروحة ببطء، ولا يدخل هواء كثير من مقدمة الغطاء، والأحمال كلها تعمل. والقرص رقيق، فريشة منثنية تفقده الاتزان فيهتز العمود ويتعب المحمل. مثال من الورشة: أزيز يرتفع مع الدورات. ينزع الفني السير ويدير البكرة بيده، فيجد ريشة منثنية تحتك بالغطاء.",
+ "description_en": "The alternator cooling fan (ATA 24) is a thin disc of pressed sheet metal with bent vanes round its edge, fitted on the rotor's shaft between the pulley and the front frame. It has no motor and no switch: it turns whenever the belt turns, at the pulley's own speed. As it turns, its vanes throw the air outwards, and other air comes in through the housing's openings in its place and passes over the windings and the diodes. The alternator's need for this air is real: the large current heats the copper, each diode loses part of the power as heat, and the whole place is under the cowling of a hot engine. The hardest time is a long stand on the ground: the engine speed is low, so the fan turns slowly, little air comes in at the front of the cowling, and all the loads are on. The disc is thin, so one bent vane takes it out of balance, and the shaft shakes and tires the bearing. A shop example: a whine that rises with the engine speed. The technician takes the belt off, turns the pulley by hand and finds a bent vane rubbing on the frame.",
+ "location_ar": "في مقدمة المولد، بين بكرة السير والغطاء الأمامي للجسم، على عمود الدوّار.",
+ "location_en": "At the front of the alternator, between the belt's pulley and the housing's front frame, on the rotor's shaft.",
+ "mesh_nodes": [
+  "alternator_fan"
+ ],
+ "camera": {
+  "pos": [
+   1.95,
+   1.41,
+   -0.46
+  ],
+  "target": [
+   2.15,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  0.165,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الريش: كلها موجودة، بلا انثناء ولا كسر ولا شق عند أصلها.",
+  "الفراغ: القرص لا يلمس الغطاء الأمامي ولا السير حين يدور باليد والسير منزوع.",
+  "التثبيت: القرص لا ينزلق على العمود، وصامولة البكرة مشدودة حسب الدليل.",
+  "الوسخ والزيت على الريش يقللان الهواء ويخلان بالاتزان: نظّفها وابحث عن مصدر الزيت.",
+  "بعد نزع البكرة تعود المروحة والحلقات بالترتيب نفسه وبالاتجاه نفسه."
+ ],
+ "inspection_en": [
+  "The vanes: all present, with no bend, no break and no crack at the root.",
+  "Clearance: the disc touches neither the front frame nor the belt when it is turned by hand with the belt removed.",
+  "Attachment: the disc does not slip on the shaft, and the pulley's nut is tightened as in the manual.",
+  "Dirt and oil on the vanes reduce the air and upset the balance: clean them and find where the oil comes from.",
+  "After the pulley is removed the fan and the spacers go back in the same order and facing the same way."
+ ],
+ "pilot_notes_ar": [
+  "في الانتظار الطويل على الأرض أطفئ ما لا تحتاجه من الأحمال، وراقب الجهد وتيار البطارية.",
+  "إذا وقفت ومقدمة الطائرة إلى الريح دخل هواء أكثر من الغطاء، فيبرد المحرك وما حوله."
+ ],
+ "pilot_notes_en": [
+  "During a long wait on the ground switch off the loads you do not need, and watch the voltage and the battery's current.",
+  "If you stop with the nose into the wind, more air enters the cowling and cools the engine and what is round it."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_pulley",
+  "alternator_housing",
+  "alternator_rotor",
+  "alternator_diodes"
+ ],
+ "lessons": [
+  "E091",
+  "E070",
+  "E132",
+  "P023"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-39, Figures 9-64, 9-70"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-156, Figure 12-317"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-28"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مروحة مولد هذه الطائرة: شكلها وعدد ريشها واتجاه الهواء، وهل هي أمام الغطاء كما في المجسّم.",
+   "reason": "كتالوج قطع المولد وكتالوج صانع المحرك لم يُفتحا من هذا الجهاز. مروحة خلف البكرة ظاهرة في صور المولدات المدارة بسير في كتب FAA (AF الشكلان 9-64 و9-70 وGEN الشكل 12-317)، ولا يشرحها النص، ودليل NAV III لا يذكرها. عدد الريش في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "أصعب وقت لتبريد المولد هو الوقوف على الأرض بدورات منخفضة وأحمال كثيرة.",
+   "reason": "نتيجة منطقية من ربط المروحة بالسير؛ لم أجدها بنصها في المصادر التي قُرئت."
+  },
+  {
+   "claim_ar": "ريشة منثنية تصدر أزيزاً.",
+   "reason": "معرفة عامة؛ المثال تعليمي."
+  }
+ ]
+}

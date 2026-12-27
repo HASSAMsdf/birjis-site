@@ -1,0 +1,98 @@
+{
+ "id": "elt_battery",
+ "no": 616,
+ "section": 1,
+ "group": "NN",
+ "ata": "25",
+ "name_ar": "بطارية جهاز تحديد الطوارئ",
+ "name_en": "ELT battery pack",
+ "function_ar": "خمس خلايا داخل صندوق جهاز الطوارئ تعطيه الكهرباء وحدها، من غير بطارية الطائرة.",
+ "function_en": "Five cells inside the case of the emergency transmitter that power it by themselves, without the airplane's battery.",
+ "description_ar": "بطارية جهاز تحديد الطوارئ (ELT battery pack, ATA 25) تجعل الجهاز مستقلاً. بعد الحادث قد تنفصل بطارية الطائرة أو تُقطع أسلاكها، والجهاز يجب أن يبث مع ذلك. يصفها ملحق دليل الطائرة بأنها خمس خلايا قلوية متوسطة الحجم داخل صندوق الجهاز نفسه. الخلايا على التوالي: موجب كل واحدة إلى سالب التي بعدها بشريط معدني، ويخرج من الطرفين سلكان إلى قابس. وهي لا تُشحن، فعمرها يُحسب بتاريخ لا بجهد: لها تاريخ انتهاء مكتوب عليها وعلى صندوق الجهاز. وتُبدل قبل تاريخها إذا عمل الجهاز في طارئ، أو اشتغل مدة لا تُعرف، أو زاد مجموع تشغيله على ساعة. القطعة المعروضة الخلايا مربوطة معاً: ثلاث في الأسفل واثنتان فوقها. مثال من الفحص الدوري: الجهاز اجتاز الاختبار بإشارة قوية، لكن التاريخ على صندوقه مضى عليه شهر. تُبدل البطارية مع نجاح الاختبار، لأن أحداً لا يعرف كم ساعة بقيت فيها.",
+ "description_en": "The battery pack of the emergency locator transmitter (ELT battery pack, ATA 25) makes the unit independent. After an accident the airplane's battery may be torn off or its wires cut, and the unit must transmit all the same. The supplement of the airplane's manual describes it as five alkaline cells of medium size inside the case of the unit itself. The cells are in series: the positive of each one goes to the negative of the next by a metal strip, and from the two ends two wires go to a plug. They are not charged, so their life is counted by a date and not by voltage: they have an expiry date written on them and on the case of the unit. They are changed before their date if the unit worked in an emergency, or was on for a time that is not known, or if its total time of use passed one hour. The part shown is the cells tied together: three at the bottom and two above. Example from the periodic inspection: the unit passed the test with a strong signal, but the date on its case had passed a month ago. The battery is changed even though the test was good, because nobody knows how many hours are left in it.",
+ "location_ar": "داخل صندوق جهاز الطوارئ في النصف الخلفي منه، والجهاز في مخروط الذيل خلف حاجز المقصورة الخلفي.",
+ "location_en": "Inside the case of the emergency transmitter, in its rear half; the unit is in the tailcone behind the rear partition of the cabin.",
+ "mesh_nodes": [
+  "elt_battery"
+ ],
+ "camera": {
+  "pos": [
+   -1.98,
+   1.13,
+   0.3
+  ],
+  "target": [
+   -2.24,
+   0.98,
+   0
+  ]
+ },
+ "explode": [
+  -0.02,
+  0.17,
+  0.05
+ ],
+ "inspection_ar": [
+  "اقرأ تاريخ الانتهاء على الصندوق وقارنه بسجل الطائرة: يجب أن يتطابقا وألا يكون التاريخ قد مضى.",
+  "ابحث عن أثر تسرب أو مسحوق أبيض عند الخلايا والأشرطة والقابس.",
+  "تأكد أن الحزمة لا تتحرك داخل الصندوق وأن قابسها داخل بالكامل.",
+  "سجّل كل تشغيل للجهاز ومدته، فبها يُعرف متى تجاوز المجموع ساعة.",
+  "استعمل الحزمة التي يعتمدها صانع الجهاز، ولا تجمع خلايا من السوق بدلاً منها."
+ ],
+ "inspection_en": [
+  "Read the expiry date on the case and compare it with the airplane's records: the two must agree and the date must not have passed.",
+  "Look for a trace of leakage or white powder at the cells, the strips and the plug.",
+  "Make sure that the pack does not move in the case and that its plug is fully in.",
+  "Record each time the unit is on and for how long: this tells when the total passes one hour.",
+  "Use the pack that the unit's maker approves, and do not put together cells from the market in its place."
+ ],
+ "pilot_notes_ar": [
+  "قبل رحلة طويلة أو فوق أرض خالية انظر في السجل إلى تاريخ بطارية جهاز الطوارئ.",
+  "إذا وجدت الجهاز يبث على الأرض من غير حادث فأوقفه وأبلغ المراقبة، ثم اكتب المدة: قد تحتاج البطارية تبديلاً.",
+  "بعد هبوط اضطراري لا تطفئ الجهاز لتوفر بطاريته: دعه يبث حتى ترى من جاء لنجدتك، ثم اتبع خطوات ملحق الجهاز."
+ ],
+ "pilot_notes_en": [
+  "Before a long flight or one over empty land look in the records at the date of the emergency transmitter's battery.",
+  "If you find the unit transmitting on the ground without an accident, stop it and tell air traffic control, then write down how long it was on: the battery may need changing.",
+  "After a forced landing do not turn the unit off to save its battery: let it transmit until you see those who came to rescue you, then follow the steps of the unit's supplement."
+ ],
+ "related": [
+  "elt",
+  "elt_g_switch",
+  "elt_tray",
+  "elt_remote_switch",
+  "elt_antenna"
+ ],
+ "lessons": [
+  "E097",
+  "E130",
+  "E016",
+  "P003"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 1, pp. S1-4, S1-5, S1-9 and S1-11; Section 6, equipment list (item 25-18-R)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-64"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.207"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب الخلايا الخمس داخل الصندوق وشكل الأشرطة والقابس.",
+   "reason": "الملحق يعطي عدد الخلايا ونوعها ومكانها داخل الصندوق فقط، والترتيب من الرسم. يؤكده دليل صانع الجهاز."
+  },
+  {
+   "claim_ar": "الجهاز المركب في الطائرة من هذا النوع.",
+   "reason": "الملحق يصف جهازاً قديماً بترددين تناظريين. الأجهزة الأحدث لها حزمة بطارية أخرى وشروط تبديل أخرى، والمرجع لوحة الجهاز المركب وملحقه."
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "compass_compensator",
+ "no": 628,
+ "section": 1,
+ "group": "OO",
+ "ata": "34",
+ "name_ar": "لوالب تصحيح البوصلة",
+ "name_en": "Compass compensator screws",
+ "function_ar": "برغيان تحت نافذة البوصلة يحركان مغناطيسين صغيرين لتقليل خطأ الانحراف.",
+ "function_en": "Two screws under the compass window that move small magnets to reduce the deviation error.",
+ "description_ar": "لوالب تصحيح البوصلة (Compass compensator screws, ATA 34) برغيان صغيران في وجه العلبة. أحدهما لاتجاه الشمال والجنوب وعليه N-S، والآخر للشرق والغرب وعليه E-W. خلف كل برغي مغناطيس صغير يدور معه، فيصنع مجالاً ضعيفاً يعاكس ما تصنعه معادن الطائرة وتياراتها. تُضبط البوصلة على وردة مرسومة على الأرض: تُصف الطائرة مع كل اتجاه، ويُدار البرغي الخاص به. على الاتجاه المقابل لا يزيل الفني الخطأ كله بل نصفه، فيتوزع الباقي بين الجهتين. ثم تُسجَّل القراءات على بطاقة قرب البوصلة وتُؤرَّخ وتُوقَّع. وأي لمسة بعد ذلك تجعل البطاقة كلها غير صحيحة. مثال من الورشة: أدار شخص البرغي بمفك عادي ليصلح فرقاً صغيراً على اتجاه واحد. صحّت القراءة هناك وفسدت على الاتجاهات الأخرى، فأُعيدت المعايرة من أولها.",
+ "description_en": "The compass compensator screws (ATA 34) are two small screws in the face of the case. One is for north and south and is marked N-S, the other is for east and west and is marked E-W. Behind each screw a small magnet turns with it and makes a weak field against the one made by the airplane's metal and currents. The compass is adjusted on a compass rose painted on the ground: the airplane is lined up with each direction and the screw for that direction is turned. On the opposite direction the technician does not remove the whole error but half of it, so the rest is shared between the two sides. Then the readings are recorded on a card near the compass, which is dated and signed. Any touch after that makes the whole card wrong. A shop example: someone turned the screw with an ordinary screwdriver to correct a small difference on one heading. The reading became right there and wrong on the other headings, so the adjustment was done again from the start.",
+ "location_ar": "في وجه علبة البوصلة، أسفل نافذة القراءة، أحدهما بجانب الآخر.",
+ "location_en": "In the face of the compass case, below the reading window, side by side.",
+ "mesh_nodes": [
+  "compass_compensator"
+ ],
+ "camera": {
+  "pos": [
+   0.55,
+   1.69,
+   0.19
+  ],
+  "target": [
+   0.91,
+   1.58,
+   0
+  ]
+ },
+ "explode": [
+  -0.09,
+  -0.01,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن بطاقة التصحيح موجودة ومؤرخة وموقعة، وأن القراءات لا تبتعد عنها.",
+  "افحص رأسي البرغيين: لا خدش جديد ولا أثر مفك. الأثر الجديد يعني أن أحداً حركهما.",
+  "استعمل للضبط مفكاً لا يجذبه المغناطيس، وأبعد الأدوات والهاتف عن البوصلة.",
+  "أعد المعايرة بعد تركيب جهاز أو قطعة حديد في المقصورة، أو بعد هبوط قاسٍ أو صاعقة، أو عند الشك.",
+  "إذا لم يكفِ مدى البرغيين لتصحيح الخطأ فابحث عن السبب في الطائرة قبل أن تستبدل البوصلة."
+ ],
+ "inspection_en": [
+  "Make sure the correction card is present, dated and signed, and the readings do not move away from it.",
+  "Inspect the heads of the two screws: no new scratch and no screwdriver mark. A new mark means someone turned them.",
+  "For the adjustment use a screwdriver that a magnet does not attract, and keep tools and phones away from the compass.",
+  "Adjust again after a unit or an iron part was installed in the cabin, after a hard landing or a lightning strike, or when in doubt.",
+  "If the range of the two screws is not enough to correct the error, look for the cause in the airplane before you replace the compass."
+ ],
+ "pilot_notes_ar": [
+  "لا تلمس هذين البرغيين أبداً. ضبطهما عمل صيانة يُسجَّل.",
+  "استعمل البطاقة لا القراءة وحدها: خذ الاتجاه المطلوب، ثم طبّق عليه التصحيح المكتوب.",
+  "إذا لاحظت فرقاً ثابتاً فاكتب الاتجاه والفرق وما كان مشغلاً من الكهرباء. هذا يختصر عمل الفني."
+ ],
+ "pilot_notes_en": [
+  "Never touch these two screws. Adjusting them is maintenance work that is recorded.",
+  "Use the card, not the reading alone: take the heading you want, then apply the correction written for it.",
+  "If you notice a steady difference, write down the heading, the difference and what electrical equipment was on. This shortens the technician's work."
+ ],
+ "related": [
+  "magnetic_compass",
+  "compass_card",
+  "compass_lamp"
+ ],
+ "lessons": [
+  "P169",
+  "P133",
+  "P112",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-42 and 10-43 and Figure 10-79; pp. 10-82 and 10-83"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, Section 3, paragraph 12-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-22 (calibration card)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, p. 2-14 (calibration card)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "البرغيان في أسفل وجه العلبة في بوصلة هذه الطائرة.",
+   "reason": "مكانهما من Figure 10-79 لبوصلة نموذجية؛ يُطابق مع الطائرة أو تعليمات صانع البوصلة."
+  },
+  {
+   "claim_ar": "شكل المغناطيسين الصغيرين ومعدن رأسي البرغيين.",
+   "reason": "المصدر يذكر مغناطيسين تحركهما البراغي ومفكاً غير حديدي؛ النحاس الأصفر والشكل اختيار للرسم."
+  },
+  {
+   "claim_ar": "العلامتان N-S وE-W غير مرسومتين على العلبة.",
+   "reason": "تُركت الكتابة عن المجسّم؛ هي ظاهرة في Figure 10-79."
+  }
+ ]
+}

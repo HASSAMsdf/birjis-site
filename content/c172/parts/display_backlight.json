@@ -1,0 +1,91 @@
+{
+ "id": "display_backlight",
+ "no": 613,
+ "section": 1,
+ "group": "NN",
+ "ata": "31",
+ "name_ar": "الإضاءة الخلفية للشاشة",
+ "name_en": "Display backlight",
+ "function_ar": "مصابيح صغيرة ولوح يوزع ضوءها خلف الشاشة، ومن غيرها تبقى الصورة موجودة ولا تُرى.",
+ "function_en": "Small lamps and a plate that spreads their light behind the screen; without them the picture is there but cannot be seen.",
+ "description_ar": "الإضاءة الخلفية (Display backlight, ATA 31) هي ما يجعل شاشة الكريستال السائل مرئية. هذه الشاشة لا تصدر ضوءاً، بل تعمل كستارة ملونة تسمح للضوء أو تمنعه عند كل نقطة. الضوء يأتي من خلفها: صف من المصابيح الصغيرة على الحافة، ولوح شفاف ينقل ضوءها إلى كل المساحة، وغشاء ينشره حتى لا ترى المصابيح نفسها. وشدتها تتغير مع ما حولك. إذا كان مفتاح خفت الإلكترونيات على وضع الإطفاء قاست خلايا ضوئية داخل الشاشة ضوء المقصورة وضبطت الشدة وحدها، وهذا ما ينصح به الدليل نهاراً. وإذا أدرته صار الضبط بيدك، وهذا لليل. القطعة المعروضة خلف شاشة الطيران، وركن الغشاء مقصوص لترى اللوح تحته. وللإضاءة سطر في قائمة المعدات المطلوبة لأنواع الطيران في دليل الطائرة. مثال من طيران الليل: شاشة تبدو مطفأة، وبضوء مصباح اليد تظهر عليها صورة باهتة. الجهاز يعمل والإضاءة الخلفية هي المعطلة.",
+ "description_en": "The display backlight (ATA 31) is what makes a liquid crystal screen visible. Such a screen gives no light: it works like a coloured curtain that lets the light through or stops it at each point. The light comes from behind it: a row of small lamps on the edge, a clear plate that carries their light over the whole area, and a film that spreads it so that you do not see the lamps themselves. Its strength changes with what is around you. If the avionics dimmer is at off, light cells inside the display measure the light of the cabin and set the strength by themselves, and this is what the manual recommends by day. If you turn it, the setting is in your hand, and this is for the night. The part shown is behind the screen of the primary flight display, with a corner of the film cut away so that you see the plate below it. The backlight has a line of its own in the list of equipment required for the kinds of operation in the airplane's manual. Example from night flying: a display looks dead, and in the light of a hand torch a faint picture shows on it. The unit works, and it is the backlight that has failed.",
+ "location_ar": "داخل شاشة الطيران الرئيسية، خلف لوحها الزجاجي مباشرة. وفي الشاشة متعددة الوظائف واحدة مثلها.",
+ "location_en": "Inside the primary flight display, directly behind its glass panel. The multifunction display has one like it.",
+ "mesh_nodes": [
+  "display_backlight"
+ ],
+ "camera": {
+  "pos": [
+   0.34,
+   1.53,
+   0.05
+  ],
+  "target": [
+   0.92,
+   1.33,
+   -0.24
+  ]
+ },
+ "explode": [
+  -0.2,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل الشاشة في مكان مظلم: إضاءة متساوية، ولا ركن غامق ولا رمشة.",
+  "أدر مفتاح خفت الإلكترونيات من أوله إلى آخره: تتبعه الشاشتان وأزرارهما بلا قفزات.",
+  "أعده إلى الإطفاء وغطِّ حافة الشاشة بيدك: قد يتغير السطوع لأن الخلايا الضوئية تتحكم فيه.",
+  "نظّف الزجاج بقطعة ناعمة بلا وبر وبمنظف لا نشادر فيه: النشادر وزيت الأصابع يتلفان الطبقة المانعة للانعكاس.",
+  "لا تُبدل الإضاءة في الطائرة: الشاشة تُنزع وتذهب إلى ورشة معتمدة."
+ ],
+ "inspection_en": [
+  "Turn the display on in a dark place: even light, with no dark corner and no flicker.",
+  "Turn the avionics dimmer from one end to the other: both displays and their keys follow it without jumps.",
+  "Return it to off and cover the edge of the display with your hand: the brightness may change, because the light cells control it.",
+  "Clean the glass with a soft lint-free cloth and a cleaner without ammonia: ammonia and the oil of fingers damage the anti-reflection coating.",
+  "The backlight is not changed in the airplane: the display is taken out and goes to an approved shop."
+ ],
+ "pilot_notes_ar": [
+  "قبل طيران الليل اضبط الخفت على الأرض، ثم أعد ضبطه بعد أن تعتاد عينك الظلام.",
+  "شاشة سوداء نهاراً: تأكد أولاً أن أحداً لم يخفتها باليد، ثم اتبع قائمة عطل الشاشة.",
+  "إذا تعطلت إضاءة شاشة فاقرأ في دليل الطائرة ما المطلوب لنوع طيرانك قبل الإقلاع."
+ ],
+ "pilot_notes_en": [
+  "Before a night flight set the dimming on the ground, then set it again after your eyes are used to the dark.",
+  "A black display by day: first make sure that nobody dimmed it by hand, then follow the checklist for a display failure.",
+  "If the light of a display fails, read in the airplane's manual what is required for your kind of flight before takeoff."
+ ],
+ "related": [
+  "pfd_screen",
+  "mfd_screen",
+  "dimmer_knobs",
+  "g1000_displays_gi275",
+  "display_softkey"
+ ],
+ "lessons": [
+  "P030",
+  "P093",
+  "P185",
+  "E096",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-14; Section 7, p. 7-56; Section 8, p. 8-26"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-84; Chapter 11, p. 11-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان المصابيح على الحافة السفلى ونوعها ووجود لوح ناقل للضوء وغشاء ناشر في هذه الشاشة.",
+   "reason": "دليل الطائرة يذكر إضاءة خلفية وخلايا ضوئية ولا يصف ما في الداخل. كتاب هيكل الطائرة يذكر أن المصابيح الثنائية تُستعمل لإضاءة هذه الشاشات عموماً. الترتيب من الرسم، ويؤكده صانع الشاشات."
+  }
+ ]
+}

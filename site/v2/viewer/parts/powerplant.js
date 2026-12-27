@@ -8,14 +8,23 @@ import { forms } from "./forms.js";
 import { GEARS } from "./engine.js";
 // the numbers and shapes that ignition.js needs too: it draws what is inside these bodies, and the pieces that are parts of their own there (the alternator's pulley; one plug, ONE, taken apart, and its lead)
 export const STARTER = { y: -0.135, z: 0.082 }, ALT = { A: [0, -0.092, -0.121], BPX: 0.38, PR: 0.0315 }, ONE = 2;   // ONE: the upper plug of this cylinder, the front one on the right
-export function sparks({ HOUSE, plug, add, unit, bolt, turn, pipe }) {
+export function sparks({ THREE, solid, outward, HOUSE, plug, add, unit, bolt, turn, pipe, rr }) {
   const { y: GY } = GEARS.magneto_drive_gear, GZ = -GEARS.magneto_drive_gear.z, CAP = -0.0242, GC = HOUSE - 0.049, tower = (s, i) => [GC - 0.004, GY + 0.036, (GZ + 0.0165 - i * 0.011) * s], TD = unit([-0.35, 0.94, 0]);   // CAP: how far below the magneto's axis its condenser sits; GC: the plane of the cap; TD: the way the leads leave it
   const end = (x, s, u) => { const { p, d, k } = plug(x, s, u), q = add(p, d, 0.0245); return { d, k, g: [bolt(q, d, 0.0104, 0.0085), turn([[0.0072, 0.0085], [0.0072, 0.0125], [0.0045, 0.0125]], q, d, 7)], top: add(q, d, 0.0125) }; };
-  const lead = (m, i, x, s, u) => { const e = end(x, s, u), t = add(tower(m, i), TD, 0.0065), k = i % 2, w = add(add(e.top, e.d, 0.0075), [-0.004 * e.k, -0.001 * u, -0.026 * s]), P = u > 0
+  const way = (m, i, x, s, u, e = end(x, s, u)) => { const t = add(tower(m, i), TD, 0.0065), k = i % 2, w = add(add(e.top, e.d, 0.0075), [-0.004 * e.k, -0.001 * u, -0.026 * s]); return u > 0   // the points a lead goes through
         ? [t, add(t, TD, 0.011), [-0.445, 0.1525 + 0.0085 * k, (0.045 - 0.01 * k) * m], [-0.355, 0.15 + 0.0075 * k, (0.068 + 0.006 * k) * s], [-0.26, 0.1325 + 0.0085 * k, 0.095 * s], ...(x > -0.15 ? [[(x - 0.32) / 2, 0.1345, 0.1 * s]] : []), [w[0] - 0.03, 0.125, 0.142 * s], [w[0], 0.1125, 0.215 * s], w, e.top]
-        : [t, add(t, TD, 0.009), [-0.452, 0.138 - 0.005 * k, (0.108 + 0.004 * k) * m], [-0.443, 0.07, (0.129 + 0.001 * k) * m], [-0.415, 0.004, (0.154 + 0.006 * k) * m], [-0.372, -0.052 - 0.006 * k, (0.1665 + 0.003 * k) * m], [-0.302, -0.092 - 0.01 * k, 0.151 * s], [-0.255, -0.117 - 0.002 * k, (0.138 + 0.01 * k) * s], ...(x > -0.15 ? [[x - 0.09, -0.121, (0.132 + 0.01 * k) * s]] : []), [w[0] + 0.004 * e.k, -0.124, 0.2 * s], [w[0], w[1], w[2] + 0.004 * s], e.top];
-      return [e.g, pipe(P, 0.0046, 14, 5, false, [0, 0.3, 1])]; };
-  return { GY, GZ, CAP, tower, TD, lead };
+        : [t, add(t, TD, 0.009), [-0.452, 0.138 - 0.005 * k, (0.108 + 0.004 * k) * m], [-0.443, 0.07, (0.129 + 0.001 * k) * m], [-0.415, 0.004, (0.154 + 0.006 * k) * m], [-0.372, -0.052 - 0.006 * k, (0.1665 + 0.003 * k) * m], [-0.302, -0.092 - 0.01 * k, 0.151 * s], [-0.255, -0.117 - 0.002 * k, (0.138 + 0.01 * k) * s], ...(x > -0.15 ? [[x - 0.09, -0.121, (0.132 + 0.01 * k) * s]] : []), [w[0] + 0.004 * e.k, -0.124, 0.2 * s], [w[0], w[1], w[2] + 0.004 * s], e.top]; };
+  const lead = (m, i, x, s, u) => { const e = end(x, s, u); return [e.g, pipe(way(m, i, x, s, u, e), 0.0046, 14, 5, false, [0, 0.3, 1])]; };
+  // a magneto's square-shouldered housing: MS = its outline w behind the engine's face, h and k half as high and wide; its front half, its rear half (the cap), and what stands on the cap: the four lead sockets, two screws, the condenser's boss. CLAMP: the two directions (degrees from
+  // straight up, towards the engine's middle) where the flange has a lobe and a clamp (spark.js) holds it
+  const MS = (s, h, k, w) => [rr(GY, GZ * s, h, k, 0.011), HOUSE - w], FRONT = [[0.027, 0.0245, 0.0125], [0.0335, 0.0295, 0.016], [0.0335, 0.0295, 0.029], [0.0355, 0.0312, 0.0295]], REAR = [[0.0355, 0.0312, 0.033], [0.0335, 0.0295, 0.0335], [0.0335, 0.0295, 0.0465], [0.036, 0.0305, 0.047], [0.036, 0.0305, 0.052], [0.026, 0.024, 0.0595]], CLAMP = [60, 183];
+  const top = (s) => [[0, 1, 2, 3].map((i) => turn([[0.0052, -0.004], [0.0052, 0.007], [0.0036, 0.007]], tower(s, i), TD, 8)), [-1, 1].map((q) => bolt([HOUSE - 0.0595 + 0.003, GY - 0.021, GZ * s + q * 0.0165], [-1, 0, 0], 0.0032, 0.0045)), turn([[0.0064, 0], [0.0064, 0.0075], [0.0028, 0.0075], ...(s > 0 ? [[0.0028, 0.0165], [0, 0.0165]] : [])], [HOUSE - 0.054, GY + CAP, GZ * s], [-1, 0, 0], 10)];
+  // a flat plate with holes in it: the outline and the holes are lists of [a, b], put() sets them in space, h0 to h1 thick
+  const plate = (put, L0, H, h0, h1, crease = 35) => { const v2 = (L) => L.map(([a, b]) => new THREE.Vector2(a, b)), all = [L0, ...H].flat(), T = [], p = (i, h) => put(...all[i], h), area = (L) => L.reduce((q, [a, b], i) => { const [c, d] = L[(i + 1) % L.length]; return q + a * d - b * c; }, 0);
+    for (const t of THREE.ShapeUtils.triangulateShape(v2(L0), H.map(v2))) { const [i, j, k] = area(t.map((q) => all[q])) > 0 ? t : [t[0], t[2], t[1]]; T.push(...p(i, h1), ...p(j, h1), ...p(k, h1), ...p(i, h0), ...p(k, h0), ...p(j, h0)); }
+    let o = 0; [L0, ...H].forEach((L, n) => { const fwd = area(L) > 0 === !n; L.forEach((_, k) => { const a = o + k, b = o + ((k + 1) % L.length), [i, j] = fwd ? [a, b] : [b, a]; T.push(...p(i, h0), ...p(j, h0), ...p(j, h1), ...p(i, h0), ...p(j, h1), ...p(i, h1)); }); o += L.length; });
+    return solid(outward(T), crease); };
+  return { GY, GZ, CAP, tower, TD, way, lead, MS, FRONT, REAR, CLAMP, top, plate };
 }
 export function powerplant(K) {
   const { THREE, V, HP, rad, lerp, steps, at, box, cyl, lathe, sweep, solid, outward, ringSoup, merge, CYL, EX, EY, FX, R, add, unit, along, turn, bolt, pipe, bar, hull, rr, X, Y, Z, slab, band, onX, both, IN, OUT, HOUSE, plug } = forms(K);
@@ -95,31 +104,31 @@ export function powerplant(K) {
       [45, 135, 225, 315].map((g) => bolt([0.1085, -0.27 + 0.0372 * Math.sin(rad(g)), 0.0372 * Math.cos(rad(g))], [1, 0, 0], 0.0032, 0.0035)),
       [-0.08, -0.04, 0, 0.04, 0.08].map((z) => bolt([0.246, FY + 0.0455, z], [1, 0, 0], 0.0028, 0.0025))]); }
 
-  // the alternate air door in the rear wall of the box, on the right: the plate round the opening, the door on its hinge at the top, the spring wound on the hinge pin that keeps it shut
+  // the alternate air door in the rear wall of the box, on the right: the plate round the opening, the door on its hinge at the top; the spring wound on the hinge pin, which keeps it shut, is in airflow.js
   { const z0 = 0.05, z1 = 0.1, y0 = -0.327, y1 = -0.249, zm = (z0 + z1) / 2, x = BX - 0.001;
     const O = rr((y0 + y1) / 2, zm, (y1 - y0) / 2, (z1 - z0) / 2, 0.003, 2), I = rr(...DOOR, 0.004, 2), frame = solid(outward(ringSoup([...O, O[0]].map((o, i) => { const q = I[i % 8]; return [[x - 0.001, ...o], [x + 0.001, ...o], [x + 0.001, ...q], [x - 0.001, ...q]]; }), false, false)), 30);
     R("alternate_air_door", [frame, X([[rr(-0.2905, zm, 0.0315, 0.0205, 0.004), x - 0.001], [rr(-0.2905, zm, 0.0315, 0.0205, 0.004), x - 0.004], [rr(-0.2905, zm, 0.0215, 0.0115, 0.003), x - 0.0058]]), at(cyl(0.0028, 0.0028, z1 - z0 - 0.002, 8), x - 0.005, -0.2565, zm, HP),
-      [-1, 1].map((q) => at(box(0.0055, 0.0045, 0.009), x - 0.0028, -0.2565, zm + q * 0.0195)), steps(-0.0105, 0.0105, 6).map((k) => at(new THREE.TorusGeometry(0.0046, 0.0011, 4, 10), x - 0.005, -0.2565, zm + k)), bar([x - 0.0085, -0.2595, zm + 0.0115], [x - 0.0062, -0.285, zm + 0.0095], 0.0012, 4),
+      [-1, 1].map((q) => at(box(0.0055, 0.0045, 0.009), x - 0.0028, -0.2565, zm + q * 0.0195)),
       [[y0 + 0.004, z0 + 0.004], [y0 + 0.004, z1 - 0.004], [y1 - 0.0035, z0 + 0.004], [y1 - 0.0035, z1 - 0.004]].map(([a, b]) => bolt([x - 0.001, a, b], [-1, 0, 0], 0.0024, 0.002))]); }
 
   // ===== exhaust
   const QY = -0.41, QR = 0.07, stubX = { "-0.2": -0.125, "-0.07": -0.055, "0.07": 0.07, "0.2": 0.105 }, tilt = rad(24), stub = (x, s, r) => [stubX[x], QY + r * Math.sin(tilt), s * r * Math.cos(tilt)];   // stub: where a riser meets the muffler
-  // the four risers: a flange on the exhaust port, the bent pipe, and the clamped slip joint on the muffler's stub
+  // the four risers: the bent pipe from the exhaust port and the wider end that slips over the muffler's stub; the flange on the port and the clamp of the slip joint are in airflow.js
   R("exhaust_riser", CYL.map(([x, s]) => { const p = OUT(x, s), e = stub(x, s, 0.104), o = [0, Math.sin(tilt), s * Math.cos(tilt)], z = (v) => v * s;
-    return [flange(p, 0.0222, 0.028, 0.0065), pipe([add(p, [0, -0.004, 0]), add(p, [0, -0.055, z(-0.001)]), [lerp(p[0], e[0], 0.3), -0.25, z(0.277)], [lerp(p[0], e[0], 0.8), -0.332, z(0.2)], add(e, o, 0.005)], 0.0178, 8, 9),
-      turn([[0.0232, -0.013], [0.0232, -0.003], [0.0215, -0.002], [0.0215, 0.007], [0.0178, 0.0095]], e, o, 10), bolt(add(e, [-0.0085, 0.022, 0.009 * s]), [1, 0, 0], 0.0045, 0.017)]; }));
+    return [pipe([add(p, [0, -0.0005, 0]), add(p, [0, -0.055, z(-0.001)]), [lerp(p[0], e[0], 0.3), -0.25, z(0.277)], [lerp(p[0], e[0], 0.8), -0.332, z(0.2)], add(e, o, 0.005)], 0.0178, 8, 9),
+      turn([[0.0228, -0.013], [0.0228, 0.006], [0.0178, 0.0095]], e, o, 10)]; }));
   // the muffler: a can with rolled end plates and the four stubs the risers go on; the outlet goes down to the tailpipe. The jacket round it that heats the cabin's air, and what is inside it, are in exhaust.js
   R("muffler_heat_shroud", [at(lathe([[0, -0.206], [0.044, -0.2], [0.0545, -0.19], [0.0605, -0.186], [0.0605, -0.181], [0.0585, -0.178], [0.0585, 0.142], [0.0605, 0.145], [0.0605, 0.15], [0.0545, 0.154], [0.044, 0.163], [0, 0.167]], 18), 0, QY, 0),
     CYL.map(([x, s]) => turn([[0.0245, 0.054], [0.0222, 0.06], [0.0222, QR + 0.026]], [stubX[x], QY, 0], [0, Math.sin(tilt), s * Math.cos(tilt)], 10)),
     pipe([[-0.18, QY - 0.03, 0.018], [-0.166, QY - 0.058, 0.07], [-0.133, QY - 0.09, 0.142], [-0.1095, QY - 0.119, 0.189], [-0.1225, QY - 0.1415, 0.19]], 0.0255, 8, 10), turn([[0.0285, -0.012], [0.0315, -0.011], [0.0315, 0.0], [0.0285, 0.001]], [-0.12, QY - 0.137, 0.19], [-0.08, -0.14, 0], 12)]);
 
   // ===== ignition
-  // a magneto on the back of the accessory housing: the flange held by two clamps, the round neck, the square-shouldered housing in two halves, the cap with the four lead sockets, the boss the condenser's stud comes out of (the left magneto's condenser, stud and all, is in ignition.js) and the vent
-  const { GY, GZ, CAP, tower, TD, lead } = sparks(forms(K));
-  R("magnetos", both((s) => { const z = GZ * s, S = (h, k, x, r = 0.011) => [rr(GY, z, h, k, r), HOUSE - x];
-    return [slab(X, hull([[GY, z, 0.0285], [GY + 0.026, z - 0.017 * s, 0.0075], [GY - 0.026, z + 0.017 * s, 0.0075]], 16), HOUSE, HOUSE - 0.0065), [[1, -1], [-1, 1]].map(([a, b]) => bolt([HOUSE - 0.0065, GY + 0.0265 * a, z + 0.0172 * b * s], [-1, 0, 0], 0.005, 0.0055)),
-      X([[hull([[GY, z, 0.0245]], 12), HOUSE - 0.0065], [hull([[GY, z, 0.0245]], 12), HOUSE - 0.0125]]), X([S(0.027, 0.0245, 0.0125), S(0.0335, 0.0295, 0.016), S(0.0335, 0.0295, 0.029), S(0.0355, 0.0312, 0.0295), S(0.0355, 0.0312, 0.033), S(0.0335, 0.0295, 0.0335), S(0.0335, 0.0295, 0.0465), S(0.036, 0.0305, 0.047), S(0.036, 0.0305, 0.052), S(0.026, 0.024, 0.0595)]),
-      [0, 1, 2, 3].map((i) => turn([[0.0052, -0.004], [0.0052, 0.007], [0.0036, 0.007]], tower(s, i), TD, 8)), [-1, 1].map((q) => bolt([HOUSE - 0.0595 + 0.003, GY - 0.021, z + q * 0.0165], [-1, 0, 0], 0.0032, 0.0045)), turn([[0.0064, 0], [0.0064, 0.0075], [0.0028, 0.0075], ...(s > 0 ? [[0.0028, 0.0165], [0, 0.0165]] : [])], [HOUSE - 0.054, GY + CAP, z], [-1, 0, 0], 10), bolt([HOUSE - 0.038, GY - 0.0345, z], [0, -1, 0], 0.0046, 0.0045)]; }));
+  // a magneto on the back of the accessory housing: the flange with a lobe for each of its two clamps (spark.js), the round neck, the square-shouldered housing in two halves, the cap with the four lead sockets, the boss the condenser's stud comes out of and the vent. The left one
+  // is open behind: its cap is a part of its own (spark.js), and its condenser, stud and all, with the rest of its inside, is in ignition.js
+  const { GY, GZ, lead, MS, FRONT, REAR, CLAMP, top, plate } = sparks(forms(K));
+  R("magnetos", both((s) => { const z = GZ * s, S = (q) => MS(s, ...q);
+    return [slab(X, hull([[GY, z, 0.0285], ...CLAMP.map((g) => [GY + 0.0255 * Math.cos(rad(g)), z - 0.0255 * Math.sin(rad(g)) * s, 0.0085])], 20), HOUSE, HOUSE - 0.0065), X([[hull([[GY, z, 0.0245]], 12), HOUSE - 0.0065], [hull([[GY, z, 0.0245]], 12), HOUSE - 0.0125]]), bolt([HOUSE - 0.0245, GY - 0.0333, z], [0, -1, 0], 0.0046, 0.0045),
+      s > 0 ? [X([...FRONT, ...REAR].map(S)), top(s)] : X([...FRONT, [0.0355, 0.0312, 0.0312], [0.0334, 0.0291, 0.0312], [0.0318, 0.0278, 0.0285], [0.0318, 0.0278, 0.0165], [0.025, 0.0225, 0.0142]].map(S))]; }));
 
   // the spark plug: thread, gasket, hexagon, shielded barrel. Two to a cylinder, one above and one below
   R("spark_plug", CYL.flatMap(([x, s], i) => [1, -1].map((u) => { if (i === ONE && u > 0) return []; const { p, d } = plug(x, s, u); return [turn([[0.0035, -0.023], [0.0066, -0.0225], [0.0066, 0], [0.0112, 0], [0.0112, 0.0022]], p, d, 8), bolt(add(p, d, 0.0022), d, 0.0118, 0.0115), turn([[0.0088, 0.0137], [0.0088, 0.0275], [0.005, 0.0275]], p, d, 8)]; })));
@@ -128,29 +137,23 @@ export function powerplant(K) {
   { const near = CYL.filter(([, s]) => s > 0), far = CYL.filter(([, s]) => s < 0);
     R("ignition_harness", [near.map(([x, s], i) => lead(1, i, x, s, -1)), far.map(([x, s], i) => lead(1, 2 + i, x, s, 1)), far.map(([x, s], i) => lead(-1, i, x, s, -1)), near.map(([x, s], i) => (x === CYL[ONE][0] ? [] : lead(-1, 2 + i, x, s, 1)))]); }
 
-  // ===== the starter: the motor with its end cap, the two through bolts and the terminal, and ahead of it the drive housing, open towards the ring gear, with the foot that bolts it to the engine
-  { const { y, z } = STARTER, c = [0, y, z], up = Math.atan2(-y, -z), O = (r, g) => [y + r * Math.sin(g), z + r * Math.cos(g)], ear = [75, -75].map((g) => O(0.0405, up + rad(g)));   // up: the angle from the starter's axis to the crankshaft
+  // ===== the starter: its drive housing, open towards the ring gear, with the foot that bolts it to the engine and the two bosses behind the foot. The motor's own can, with the through bolts and the terminal, and the two mounting bolts are parts of their own (spark.js)
+  { const { y, z } = STARTER, c = [0, y, z], up = Math.atan2(-y, -z), O = (r, g) => [y + r * Math.sin(g), z + r * Math.cos(g)], ear = [75, -75].map((g) => O(0.0488, up + rad(g)));   // up: the angle from the starter's axis to the crankshaft
     const shell = solid(outward(ringSoup(steps(rad(64), 2 * Math.PI - rad(64), 9).map((g) => [[0.351, 0.0345], [0.408, 0.0335], [0.408, 0.0292], [0.351, 0.0292]].map(([x, r]) => [x, ...O(r, up + g)])))), 35);
-    R("starter_motor", [at(lathe([[0, 0.251], [0.013, 0.251], [0.013, 0.256], [0.036, 0.257], [0.0405, 0.261], [0.0405, 0.274], [0.0425, 0.275], [0.0425, 0.328], [0.0405, 0.329], [0.0405, 0.333], [0.0445, 0.334], [0.0445, 0.341], [0.036, 0.352], [0, 0.352]], 18), ...c), shell, at(lathe([[0, 0.4035], [0.0335, 0.4035], [0.0335, 0.411], [0.017, 0.4155], [0, 0.4155]], 16), ...c),
-      [0, 180].map((g) => { const [a, b] = O(0.0335, up + rad(90 + g)); return bolt([0.2575, a, b], [-1, 0, 0], 0.0042, 0.0045); }), turn([[0.0105, -0.004], [0.0105, 0.006], [0.0045, 0.006], [0.0045, 0.019], [0, 0.019]], [0.296, y - 0.0415, z + 0.006], [0, -1, 0], 10), bolt([0.296, y - 0.0505, z + 0.006], [0, -1, 0], 0.0078, 0.0045),
-      slab(X, hull([[...ear[0], 0.011], [...ear[1], 0.011], [y, z, 0.036]], 16), 0.333, 0.3405), ear.map((p) => [bolt([0.3405, ...p], [1, 0, 0], 0.0058, 0.005), turn([[0.0105, 0.285], [0.0095, 0.333]], [0, ...p], [1, 0, 0], 8)])]); }
+    R("starter_motor", [at(lathe([[0, 0.3332], [0.0445, 0.3332], [0.0445, 0.341], [0.036, 0.352], [0, 0.352]], 18), ...c), shell, at(lathe([[0, 0.4035], [0.0335, 0.4035], [0.0335, 0.411], [0.017, 0.4155], [0, 0.4155]], 16), ...c),
+      plate(onX, hull([[...ear[0], 0.011], [...ear[1], 0.011], [y, z, 0.036]], 20), ear.map(([a, b]) => hull([[a, b, 0.0036]], 8)), 0.333, 0.3405), ear.map((p) => turn([[0, 0.31], [0.0036, 0.31], [0.0036, 0.333], [0.0095, 0.333], [0.0105, 0.285], [0, 0.285]], [0, ...p], [1, 0, 0], 8))]); }
 
   // ===== electrical
-  // the alternator at the front, on the left: two cast end bells with their air slots round the wound ring, the pulley, the arm that sets the belt's tension, the hinge below; its V belt also runs in the groove of the wheel that carries
+  // the alternator at the front, on the left: the band round its wound ring and the belt; its case, fan, tension arm and lower bracket are parts of their own (spark.js), the pulley and the inside too (ignition.js). The V belt also runs in the groove of the wheel that carries
   // the starter's ring gear on the crankshaft (site/v2/viewer/parts/engine.js draws that wheel: the groove is GR out from the crankshaft, in the plane BPX)
-  { const { A, BPX, PR } = ALT, GR = 0.0675, r = 0.052, C = [[0, 0, GR], [A[1], A[2], PR]], lug = [-0.134, -0.09];
-    const slots = (x, q) => Array.from({ length: 10 }, (_, i) => { const g = (i / 10) * 2 * Math.PI; return at(box(0.0045, 0.011, 0.0055), x + q * 0.0005, A[1] + 0.037 * Math.cos(g), A[2] + 0.037 * Math.sin(g), g); });
-    R("alternator_belt", [at(lathe([[0, 0.297], [0.018, 0.297], [0.02, 0.301], [0.041, 0.302], [r, 0.31], [r, 0.318], [0.0492, 0.3185], [0.0492, 0.3345], [r, 0.335], [r, 0.3445], [0.041, 0.355], [0, 0.355]], 20), ...A), slots(0.355, 1),
-      at(lathe([[0.0125, 0.353], [0.0125, 0.3725]], 12), ...A),
-      band(onX, C, [[-0.0048, BPX - 0.0029], [0.0022, BPX - 0.0055], [0.0022, BPX + 0.0055], [-0.0048, BPX + 0.0029]], 30),
-      slab(X, hull([[A[1] + 0.054, A[2] + 0.008, 0.009], [A[1] + 0.03, A[2] + 0.004, 0.012]], 10), 0.3355, 0.3425), slab(X, hull([[...lug, 0.0105], [A[1] - 0.024, A[2] + 0.017, 0.015]], 12), 0.31, 0.3425), bolt([0.3425, ...lug], [1, 0, 0], 0.0062, 0.005), turn([[0.0105, 0.284], [0.0105, 0.31]], [0, ...lug], [1, 0, 0], 10),
-      slab(X, hull([[A[1] + 0.054, A[2] + 0.008, 0.0085], [0.085, -0.096, 0.0085]], 10), 0.343, 0.347), bolt([0.347, A[1] + 0.054, A[2] + 0.008], [1, 0, 0], 0.0062, 0.005), bolt([0.347, 0.085, -0.096], [1, 0, 0], 0.0062, 0.005), turn([[0.0095, 0.284], [0.0085, 0.343]], [0, 0.085, -0.096], [1, 0, 0], 8)]); }
+  { const { A, BPX, PR } = ALT, GR = 0.0675, C = [[0, 0, GR], [A[1], A[2], PR]];
+    R("alternator_belt", [at(lathe([[0.0487, 0.3186], [0.0492, 0.3186], [0.0492, 0.3344], [0.0487, 0.3344], [0.0487, 0.3186]], 24), ...A),
+      band(onX, C, [[-0.0048, BPX - 0.0029], [0.0022, BPX - 0.0055], [0.0022, BPX + 0.0055], [-0.0048, BPX + 0.0029]], 30)]); }
 
-  // the battery on the left of the firewall: the case with its ribs, the lid with the manifold over the cells and its two vents, the two terminals with their bolted lugs
+  // the battery on the left of the firewall: the case with its ribs, the lid with the manifold over the cells (its vent, its two terminals and their cables are parts of their own: wiring.js)
   { const x0 = FX + 0.001, x1 = -0.302, y0 = -0.09, y1 = 0.02, z0 = -0.357, z1 = -0.247, xm = (x0 + x1) / 2, zm = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, O = (d, y) => [rr(xm, zm, hx - d, hz - d, 0.007), y];
     R("battery", [Y([O(0.005, y0), O(0.003, y1), O(0, y1 + 0.001), O(0, y1 + 0.014), O(0.003, y1 + 0.017)]), steps(-0.6, 0.6, 4).flatMap((k) => both((s) => at(box(0.005, y1 - y0 - 0.004, 0.005), xm + k * hx, (y0 + y1) / 2, zm + s * (hz - 0.0025)))), steps(-0.5, 0.5, 2).map((k) => at(box(0.005, y1 - y0 - 0.004, 0.005), x1 - 0.0025, (y0 + y1) / 2, zm + k * hz)),
-      Y([[rr(xm - 0.008, zm, hx - 0.04, 0.0215, 0.006), y1 + 0.016], [rr(xm - 0.008, zm, hx - 0.04, 0.0215, 0.006), y1 + 0.026], [rr(xm - 0.008, zm, hx - 0.046, 0.0165, 0.005), y1 + 0.029]]), both((s) => turn([[0.0042, 0], [0.0042, 0.012], [0.0028, 0.012]], [xm - 0.008 + s * 0.02, y1 + 0.022, zm + 0.02], [0, 0, 1], 8)),
-      both((s) => { const p = [x1 - 0.021, y1 + 0.016, zm + s * 0.034]; return [turn([[0.0095, 0], [0.0095, 0.005], [0.0062, 0.005], [0.0062, 0.013], [0, 0.013]], p, [0, 1, 0], 10), at(box(0.026, 0.0035, 0.014), p[0] + 0.004, p[1] + 0.0068, p[2]), bolt(add(p, [0, 0.0085, 0]), [0, 1, 0], 0.0072, 0.0045), bar([p[0] + 0.014, p[1] + 0.007, p[2]], [p[0] + 0.027, p[1] + 0.005, p[2]], 0.0052)]; })]); }
+      Y([[rr(xm - 0.008, zm, hx - 0.04, 0.0215, 0.006), y1 + 0.016], [rr(xm - 0.008, zm, hx - 0.04, 0.0215, 0.006), y1 + 0.026], [rr(xm - 0.008, zm, hx - 0.046, 0.0165, 0.005), y1 + 0.029]])]); }
 
   // the alternator control unit, inside the power distribution module (section 7, p. 7-32): a small closed box on two feet, its cover's screws, and the round connector of its wires below
   { const x0 = FX + 0.003, x1 = -0.443, y0 = -0.258, y1 = -0.194, z0 = -0.3455, z1 = -0.2585, zm = (z0 + z1) / 2, ym = (y0 + y1) / 2;
@@ -160,6 +163,6 @@ export function powerplant(K) {
   // the power distribution module on the left forward side of the firewall, under the battery (section 7, p. 7-32): a sheet box flanged to the firewall, a cover with its screws, on the cover's step the three big studs for the heavy cables under their nuts, a block of fuses, two connectors below
   { const ym = -0.26, zm = -0.302, x1 = -0.424, S = (h, k, x, r = 0.006) => [rr(ym, zm, h, k, r), x], st = [-0.05, 0, 0.05];
     R("power_distribution_jbox", [slab(X, rr(ym, zm, 0.084, 0.084, 0.008), FX, FX + 0.003), X([S(0.076, 0.076, FX + 0.003), S(0.076, 0.076, x1 - 0.006), S(0.079, 0.079, x1 - 0.0058), S(0.079, 0.079, x1 - 0.001), S(0.0765, 0.0765, x1)]), [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [bolt([x1, ym + 0.07 * a, zm + 0.07 * b], [1, 0, 0], 0.0038, 0.003), bolt([FX + 0.003, ym + 0.0798 * a, zm + 0.0798 * b * 0.6], [1, 0, 0], 0.0036, 0.0035)]),
-      slab(X, rr(ym - 0.03, zm, 0.019, 0.0665, 0.005), x1, x1 + 0.005), st.map((k) => [turn([[0.0098, 0], [0.0098, 0.0035], [0.0042, 0.0035], [0.0042, 0.0165], [0, 0.0165]], [x1 + 0.005, ym - 0.03, zm + k], [1, 0, 0], 10), bolt([x1 + 0.0085, ym - 0.03, zm + k], [1, 0, 0], 0.0082, 0.0055)]),
-      slab(X, rr(ym + 0.034, zm - 0.018, 0.0175, 0.042, 0.004), x1, x1 + 0.006), steps(-0.03, 0.03, 4).map((k) => at(box(0.0055, 0.022, 0.0075), x1 + 0.0085, ym + 0.034, zm - 0.018 + k)), [-0.034, 0.034].map((k) => turn([[0.0135, 0], [0.0135, 0.004], [0.0112, 0.004], [0.0112, 0.0085], [0.013, 0.0085], [0.013, 0.02], [0.0062, 0.0225], [0.0062, 0.03]], [-0.455, ym - 0.0755, zm + k], [0, -1, 0], 12))]); }
+      slab(X, rr(ym - 0.03, zm, 0.019, 0.0665, 0.005), x1, x1 + 0.005), st.map((k) => [turn([[0.0098, 0], [0.0098, 0.0035], [0.0042, 0.0035], [0.0042, 0.0165], [0, 0.0165]], [x1 + 0.005, ym - 0.03, zm + k], [1, 0, 0], 10), bolt([x1 + (k > 0 ? 0.0085 : 0.0115), ym - 0.03, zm + k], [1, 0, 0], 0.0082, 0.0055)]),   // under two of the nuts lies the lug of a cable (wiring.js)
+      slab(X, rr(ym + 0.034, zm - 0.018, 0.0175, 0.042, 0.004), x1, x1 + 0.006), steps(-0.03, 0.015, 3).map((k) => at(box(0.0055, 0.022, 0.0075), x1 + 0.0085, ym + 0.034, zm - 0.018 + k)), [-0.034, 0.034].map((k) => turn([[0.0135, 0], [0.0135, 0.004], [0.0112, 0.004], [0.0112, 0.0085], [0.013, 0.0085], [0.013, 0.02], [0.0062, 0.0225], [0.0062, 0.03]], [-0.455, ym - 0.0755, zm + k], [0, -1, 0], 12))]); }
 }

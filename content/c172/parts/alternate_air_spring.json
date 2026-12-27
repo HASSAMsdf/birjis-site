@@ -1,0 +1,92 @@
+{
+ "id": "alternate_air_spring",
+ "no": 562,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "نابض باب الهواء البديل",
+ "name_en": "Alternate air door spring",
+ "function_ar": "نابض يمسك باب الهواء البديل مغلقاً، ولا يتركه ينفتح إلا حين يشتد سحب المحرك خلف مرشح مسدود.",
+ "function_en": "A spring that holds the alternate air door shut and lets it open only when the engine sucks hard behind a blocked filter.",
+ "description_ar": "نابض باب الهواء البديل (Alternate air door spring, ATA 71) قطعة سلك صغيرة تقرر متى يأخذ المحرك هواءه من الطريق الاحتياطي. يصف دليل معلومات الطائرة باباً محمّلاً بنابض في صندوق الهواء، يفتحه سحب المحرك إذا انسد المرشح. فالباب بين قوتين: النابض يشده إلى مقعده، وانخفاض الضغط داخل الصندوق يحاول فتحه. ما دام المرشح نظيفاً فالنابض أقوى ولا يتحرك شيء. وحين يسد الجليد أو الغبار المرشح يشتد السحب فيغلب النابض. لهذا ترتبط قوة النابض بعمل الباب كله. نابض ضعيف يترك الباب ينفتح في الطيران العادي فيدخل هواء بلا ترشيح، ونابض أقسى من المطلوب يؤخر الفتح حين تحتاجه. مثال من الورشة: غبار في صندوق الهواء والمرشح سليم. لمس الفني الباب فتحرك بلا مقاومة، ووجد نصف النابض فقط على المحور، فبحث عن النصف الآخر قبل أن يغلق.",
+ "description_en": "The alternate air door spring (ATA 71) is a small piece of wire that decides when the engine takes its air by the reserve way. The aircraft's information manual describes a spring-loaded door in the air box, opened by the engine's suction if the filter is blocked. So the door stands between two forces: the spring pulls it onto its seat, and the lower pressure inside the box tries to open it. As long as the filter is clean the spring is the stronger and nothing moves. When ice or dust blocks the filter the suction grows and overcomes the spring. That is why the strength of the spring governs the whole work of the door. A weak spring lets the door open in normal flight and unfiltered air comes in; one stiffer than required delays the opening when you need it. A shop example: dust in the air box although the filter was sound. The technician touched the door and it moved without resistance; he found only half of the spring on the pin, and looked for the other half before he closed up.",
+ "location_ar": "على محور باب الهواء البديل في صندوق الهواء، خلف المرشح، في أسفل مقدمة حجرة المحرك.",
+ "location_en": "On the hinge pin of the alternate air door in the air box, behind the filter, low in the front of the engine compartment.",
+ "mesh_nodes": [
+  "alternate_air_spring"
+ ],
+ "camera": {
+  "pos": [
+   1.54,
+   1.19,
+   0.27
+  ],
+  "target": [
+   1.9,
+   1.1,
+   0.07
+  ]
+ },
+ "explode": [
+  -0.06,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "افتح الباب بإصبعك ثم اتركه: يجب أن يعود وحده إلى مقعده، بلا رفرفة ولا توقف في الطريق.",
+  "افحص السلك كله بمصباح بحثاً عن صدأ أو حز أو لفة مكسورة، وانظر إلى طرفيه حيث يستندان إلى الباب والجدار.",
+  "إذا نقصت قطعة من النابض فابحث عنها قبل الإغلاق، فهذا المكان على طريق هواء المحرك.",
+  "قوة النابض وطريقة اختبارها من دليل الصيانة، ولا يُستبدل بنابض يشبهه فقط."
+ ],
+ "inspection_en": [
+  "Open the door with a finger and let it go: it must return to its seat by itself, without fluttering or stopping on the way.",
+  "Inspect the whole wire with a lamp for rust, a nick or a broken coil, and look at its two ends where they rest on the door and the wall.",
+  "If a piece of the spring is missing, find it before closing, because this place is on the way of the engine's air.",
+  "The strength of the spring and the way to test it come from the maintenance manual, and it is not replaced by one that merely looks like it."
+ ],
+ "pilot_notes_ar": [
+  "دليل المعلومات لا يذكر لهذا الباب مقبضاً في القمرة. عمله كله على هذا النابض وعلى سحب المحرك.",
+  "نقص في القدرة بعد المرور بثلج أو غبار، والمحرك ناعم، قد يعني أن الباب انفتح. اذكر ذلك للصيانة حتى لو عاد كل شيء طبيعياً."
+ ],
+ "pilot_notes_en": [
+  "The information manual mentions no knob for this door in the cockpit. Its whole work rests on this spring and on the engine's suction.",
+  "A loss of power after flying through snow or dust, with the engine smooth, may mean that the door opened. Tell maintenance even if everything went back to normal."
+ ],
+ "related": [
+  "alternate_air_door",
+  "air_box",
+  "induction_air_filter",
+  "air_filter_element"
+ ],
+ "lessons": [
+  "E079",
+  "P049",
+  "E148"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Air Induction System, p. 7-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-35"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-1 (alternate air valve, spring loaded closed), p. 3-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "النابض ملفوف على محور الباب، طرف على الباب وطرف على الجدار.",
+   "reason": "الدليل يقول إن الباب محمّل بنابض ولا يصف شكل النابض ولا مكانه؛ الرسم اختيار تعليمي. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "نابض أقسى من المطلوب يؤخر الفتح، والضعيف يفتح الباب في الطيران العادي.",
+   "reason": "استنتاج من توازن القوتين، لا جملة صريحة في المصدر."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "engine_pump_drain_line",
+ "no": 576,
+ "section": 1,
+ "group": "LL",
+ "ata": "73",
+ "name_ar": "خط تصريف مضخة الوقود",
+ "name_en": "Fuel pump drain line",
+ "function_ar": "أنبوب رفيع يأخذ ما يتسرب من داخل مضخة الوقود ويخرجه تحت الطائرة بعيداً عن المحرك الحار.",
+ "function_en": "A thin tube that takes whatever leaks inside the fuel pump and lets it out under the aircraft, away from the hot engine.",
+ "description_ar": "خط تصريف مضخة الوقود (Fuel pump drain line, ATA 73) أنبوب لا يمر فيه شيء والمضخة سليمة. المضخة الميكانيكية تفصل الوقود عن جهة المحرك بحاجز داخلي. وإذا بدأ الحاجز يسرب فالوقود يحتاج طريقاً، وأخطر طريقين هما الزيت في الداخل والعادم في الخارج. هذا الأنبوب يعطيه طريقاً ثالثاً، رُسم هنا ينزل أمام الجدار الناري ويخرج من فتحة هواء التبريد في أسفل الغطاء. لهذا فهو أنبوب يخبرك. قطرة عند طرفه لا تعني أن الأنبوب معيب، بل أن شيئاً داخل المضخة بدأ يتلف. ويضع كتاب FAA لمحركات الطائرات التسرب من منفذ المضخة بين أسباب زيادة استهلاك الزيت، وعلاجه تبديل مانع تسربها: فقد يخرج من المنفذ زيت لا وقود فقط. ويطلب فحص خطوط التنفيس والتصريف بحثاً عن انسداد. مثال من الورشة: طرف أنبوب سده الطين بعد هبوط على مدرج ترابي. نظفه الفني فنزلت قطرات وقود كانت محبوسة، فذهب إلى المضخة.",
+ "description_en": "The fuel pump drain line (ATA 73) is a tube in which nothing passes while the pump is sound. The engine-driven pump keeps fuel apart from the engine side with a barrier inside it. If the barrier begins to leak the fuel needs a way out, and the two most dangerous ways are the oil inside and the exhaust outside. This tube gives it a third, drawn here down ahead of the firewall and out through the cooling air opening at the bottom of the cowling. So it is a tube that tells you something. A drop at its end does not mean that the tube is faulty, but that something inside the pump has begun to fail. The FAA powerplant handbook puts leakage through the pump's vent among the causes of excessive oil consumption, and the remedy is a new pump seal: so oil may come out there, not only fuel. It also asks for vent and drain lines to be checked for obstructions. A shop example: the end of a tube blocked with mud after a landing on a dirt strip. The technician cleaned it and drops of trapped fuel came down, so he went to the pump.",
+ "location_ar": "من أسفل جسم المضخة الميكانيكية في مؤخرة المحرك، نزولاً أمام الجدار الناري، إلى فتحة خروج هواء التبريد أسفل الغطاء.",
+ "location_en": "From the lower part of the engine-driven pump's body at the rear of the engine, down ahead of the firewall, to the cooling air outlet at the bottom of the cowling.",
+ "mesh_nodes": [
+  "engine_pump_drain_line"
+ ],
+ "camera": {
+  "pos": [
+   2.32,
+   1.18,
+   -1.43
+  ],
+  "target": [
+   1.33,
+   0.92,
+   -0.12
+  ]
+ },
+ "explode": [
+  0.05,
+  0,
+  -0.13
+ ],
+ "inspection_ar": [
+  "انظر إلى طرفه السفلي: جاف ومفتوح. وقود أو زيت يعني عيباً في المضخة يُقيَّم بحدود دليل الصيانة.",
+  "تأكد أن الأنبوب غير مسدود بطين أو حشرة: المسدود يحبس الوقود حيث لا تراه.",
+  "افحص مشابكه على الجدار الناري وابحث عن انبعاج أو شق من الاهتزاز.",
+  "تأكد أن الطرف بعيد عن العادم وأن ما يخرج منه يسقط خارج الغطاء."
+ ],
+ "inspection_en": [
+  "Look at its lower end: dry and open. Fuel or oil means a fault in the pump, judged by the limits in the maintenance manual.",
+  "Make sure that the tube is not blocked by mud or an insect: a blocked one traps the fuel where you do not see it.",
+  "Inspect its clips on the firewall and look for a dent or a crack from vibration.",
+  "Make sure that the end is well away from the exhaust and that what comes out falls outside the cowling."
+ ],
+ "pilot_notes_ar": [
+  "تحت المقدمة أكثر من أنبوب صغير. اعرف أيها يجب أن يبقى جافاً في طائرتك، واسأل فنيك ليريك إياها مرة واحدة.",
+  "قطرة لها رائحة وقود ولون العينة عند طرف أنبوب ليست تكثف ماء. أبلغ عنها قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "There is more than one small tube under the nose. Know which of them must stay dry on your airplane, and ask your technician to show you them once.",
+  "A drop at the end of a tube with the smell of fuel and the color of the sample is not condensed water. Report it before the flight."
+ ],
+ "related": [
+  "engine_fuel_pump",
+  "firewall_fuel_hose",
+  "breather_tube",
+  "cooling_air_outlet"
+ ],
+ "lessons": [
+  "E076",
+  "E013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-32 (engine-driven pump: vent and drain lines checked for obstructions); Chapter 10, p. 10-37, Figure 10-52 (excessive oil consumption: leakage through the engine fuel pump vent)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel System, p. 7-23 (engine-driven fuel pump)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لمضخة 172S أنبوب تصريف، وهذا مساره ومكان خروجه.",
+   "reason": "دليل المعلومات يذكر المضخة ولا يذكر خط تصريفها؛ وجوده من كتاب FAA العام، ومساره اختيار في الرسم. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "المضخة تفصل الوقود عن جهة المحرك بحاجز داخلي له منفذ.",
+   "reason": "نوع المضخة وتصريفها نقطة مفتوحة في TODO-VERIFY."
+  }
+ ]
+}

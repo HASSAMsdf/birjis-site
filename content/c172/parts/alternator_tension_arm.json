@@ -1,0 +1,102 @@
+{
+ "id": "alternator_tension_arm",
+ "no": 595,
+ "section": 1,
+ "group": "MM",
+ "ata": "24",
+ "name_ar": "ذراع شد سير المولد",
+ "name_en": "Alternator belt tension arm",
+ "function_ar": "ذراع فيه شق طويل: يُسحب المولد إلى الخارج حتى يُشد السير، ثم يثبته برغي الشق على هذا الوضع.",
+ "function_en": "An arm with a long slot: the alternator is swung out until the belt is tight, and the bolt in the slot then holds it there.",
+ "description_ar": "ذراع شد سير المولد (Alternator belt tension arm, ATA 24) شريط معدني مقوس، طرفه الأول مثبت على المحرك، وفي طرفه الثاني شق طويل يمر فيه برغي أذن المولد العليا. والشق مقوس على دائرة مركزها البرغي السفلي، لأن المولد يدور حول ذلك البرغي، فتبقى الأذن أمام الشق في كل وضع. ولضبط السير يُرخى برغي الشق والبرغي السفلي، ويُبعد المولد عن المحرك حتى يصل الشد إلى القيمة التي يحددها دليل الصيانة، ثم يُشد البرغيان. والشد خير الأمور فيه الوسط: سير مرتخٍ ينزلق فيسخن ويلمع ويقل الشحن، وسير مشدود جداً يضغط محمل المولد ويهلكه. والسير الجديد يتمدد بعد أول عمل، فيُعاد فحصه. ولا يُدفع المولد بعتلة على ريش المروحة أو على جسمه الرقيق، فالألومنيوم ينكسر. مثال من الساحة: صرير قصير بعد كل تشغيل. يفحص الفني السير فيجده سليماً لكنه مرتخٍ، وعلى الذراع أثر لامع بطول الشق: برغي الشق لم يكن مشدوداً، فعاد المولد إلى الداخل.",
+ "description_en": "The alternator belt tension arm (ATA 24) is a curved metal strip; one end is fixed to the engine, and the other has a long slot through which the bolt of the alternator's upper ear passes. The slot is curved on a circle centered on the lower bolt, because the alternator turns round that bolt, and so the ear stays opposite the slot in every position. To set the belt, the slot's bolt and the lower bolt are slackened, the alternator is moved away from the engine until the tension reaches the value the maintenance manual gives, and then both bolts are tightened. With tension the middle way is best: a loose belt slips, heats up and becomes shiny, and the charging falls; a belt that is too tight loads the alternator's bearing and destroys it. A new belt stretches after its first work, so it is checked again. The alternator is not levered by the fan's vanes or by its thin housing, because the aluminum breaks. A flight line example: a short squeal after each start. The technician finds the belt sound but loose, and a shiny mark along the arm's slot: the slot's bolt was not tight, and the alternator had moved back in.",
+ "location_ar": "فوق المولد في مقدمة المحرك، بين بروز على علبة المرفق والأذن العليا للمولد.",
+ "location_en": "Above the alternator at the front of the engine, between a boss on the crankcase and the alternator's upper ear.",
+ "mesh_nodes": [
+  "alternator_tension_arm"
+ ],
+ "camera": {
+  "pos": [
+   2.5,
+   1.48,
+   -0.2
+  ],
+  "target": [
+   2.12,
+   1.34,
+   -0.11
+  ]
+ },
+ "explode": [
+  0,
+  0.13,
+  -0.07
+ ],
+ "inspection_ar": [
+  "برغي الشق وبرغي المحرك: مشدودان بعزم الدليل، ومعهما وسيلة الأمان المطلوبة.",
+  "الشق: حافته بلا أسنان ولا أخدود، ولا أثر لامع يدل على انزلاق البرغي.",
+  "الذراع: بلا انحناء ولا شق عند نهايتي الشق.",
+  "شد السير: بالطريقة والقيمة اللتين في دليل الصيانة، ويُعاد فحصه بعد تركيب سير جديد.",
+  "إن وصل البرغي إلى آخر الشق والسير ما زال مرتخياً فالسير تمدد أو مقاسه خطأ، ولا يُوسَّع الشق."
+ ],
+ "inspection_en": [
+  "The slot's bolt and the engine's bolt: tightened to the manual's torque, with the locking device required.",
+  "The slot: edges without notches or a groove, and no shiny mark that points to the bolt slipping.",
+  "The arm: no bend, and no crack at the two ends of the slot.",
+  "Belt tension: by the method and value in the maintenance manual, checked again after a new belt is fitted.",
+  "If the bolt has reached the end of the slot and the belt is still loose, the belt has stretched or is the wrong size; the slot is not lengthened."
+ ],
+ "pilot_notes_ar": [
+  "إن أمكنك رؤية السير من فتحة التبريد فابحث عن ارتخاء واضح أو شقوق أو حافة منسولة، ولا تضغطه بيدك إلا إذا كان المفتاح على OFF ومعك من علّمك ذلك.",
+  "صرير بعد التشغيل ينتهي بعد قليل ليس أمراً عادياً: اكتبه في السجل."
+ ],
+ "pilot_notes_en": [
+  "If you can see the belt through the cooling inlet, look for obvious slack, cracks or a frayed edge; do not press it by hand unless the switch is at OFF and someone who has taught you is with you.",
+  "A squeal after starting that soon stops is not normal: write it in the record."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_bracket",
+  "alternator_pulley",
+  "alternator_housing",
+  "alternator_bearing"
+ ],
+ "lessons": [
+  "E091",
+  "E105",
+  "E104",
+  "E102",
+  "P097",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33; Section 7, p. 7-28; Section 8, p. 8-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-38, Figure 9-64"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة شد سير هذه الطائرة: ذراع بشق كما في المجسّم أم وسيلة أخرى، ومكان طرفه على المحرك.",
+   "reason": "كتالوج قطع المولد وكتالوج صانع المحرك لم يُفتحا من هذا الجهاز. NAV III (القسم 8 ص 8-16) يطلب فحص السير وشده حسب دليل الصيانة ولا يصف الذراع. وصورة AF الشكل 9-64 تُظهر ذراعاً مقوسة بشق طويل فوق مولد مدار بسير، لكن الطائرة فيها غير مسماة ولا يشرح النص الذراع. يُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "الشد الزائد يهلك المحمل، والمرتخي ينزلق ويلمع، والسير الجديد يتمدد.",
+   "reason": "معرفة عامة معروفة؛ AFH ص 2-12 يذكر فحص الشد والاهتراء فقط."
+  },
+  {
+   "claim_ar": "لا يُدفع المولد بعتلة على الجسم أو الريش.",
+   "reason": "ملاحظة عمل عامة؛ الطريقة من دليل الصيانة."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "alternator_bracket",
+ "no": 594,
+ "section": 1,
+ "group": "MM",
+ "ata": "24",
+ "name_ar": "حامل المولد",
+ "name_en": "Alternator bracket",
+ "function_ar": "صفيحة سميكة مثبتة على المحرك تحمل المولد من أسفله، وعلى برغيها يتأرجح حين يُشد السير.",
+ "function_en": "A thick plate bolted to the engine that carries the alternator from below; on its bolt the alternator swings when the belt is tightened.",
+ "description_ar": "حامل المولد (Alternator bracket, ATA 24) صفيحة معدنية سميكة مثبتة ببراغٍ على مقدمة علبة المرفق، يخرج منها برغي طويل يمر في أذن المولد السفلى. هذا البرغي محور: حين يُرخى يدور المولد حوله قريباً من المحرك أو بعيداً عنه، وهكذا يُضبط شد السير، ثم يُشد البرغي فيصير المولد والمحرك قطعة واحدة. ومع الذراع العلوي يصنع الحامل مثلثاً ثابتاً: نقطتان على المولد وضلع على المحرك. وللحامل عمل ثانٍ هو المحاذاة: هو الذي يضع بكرة المولد في مستوى الحز الذي خلف المروحة تماماً، فلو انحنى قليلاً مال السير وأكل حافته. والحمل عليه لا ينقطع: وزن المولد معلق عليه، والسير يجذبه، والمحرك يهتز، ولذلك يبدأ التعب عند الثقوب وعند كل ثنية. مثال من الورشة: سير جديد يتآكل من جهة واحدة بعد ساعات قليلة. البكرة سليمة، ويضع الفني مسطرة على البكرتين فيجدهما غير متوازيتين، ثم يجد شقاً في الحامل عند أحد البراغي.",
+ "description_en": "The alternator bracket (ATA 24) is a thick metal plate bolted to the front of the crankcase, with a long bolt that passes through the alternator's lower ear. This bolt is a pivot: when it is slackened, the alternator swings round it towards the engine or away from it, and so the belt's tension is set; then the bolt is tightened, and the alternator and the engine become one piece. With the upper arm the bracket makes a fixed triangle: two points on the alternator and one side on the engine. The bracket's second job is alignment: it is what puts the alternator's pulley exactly in the plane of the groove behind the propeller, and if it bent a little the belt would lean and wear away its edge. The load on it never stops: the alternator's weight hangs on it, the belt pulls it and the engine vibrates, so fatigue begins at the holes and at every bend. A shop example: a new belt wears on one side after a few hours. The pulley is good; the technician lays a straightedge on the two pulleys, finds them out of line, and then finds a crack in the bracket at one of the bolts.",
+ "location_ar": "تحت المولد في مقدمة المحرك، بين علبة المرفق والأذن السفلى للمولد.",
+ "location_en": "Under the alternator at the front of the engine, between the crankcase and the alternator's lower ear.",
+ "mesh_nodes": [
+  "alternator_bracket"
+ ],
+ "camera": {
+  "pos": [
+   2.42,
+   1.33,
+   0.2
+  ],
+  "target": [
+   2.11,
+   1.24,
+   -0.07
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "الصفيحة: بلا شق حول الثقوب وعند الثنيات، وتُنظف قبل النظر إليها لأن الزيت يخفي الشق.",
+  "براغي التثبيت على المحرك: كاملة ومشدودة بعزم الدليل، ومعها وسيلة الأمان.",
+  "البرغي المحوري: بلا أخدود ولا انحناء، وثقب الأذن لم يصبح بيضاوياً.",
+  "المحاذاة: البكرتان في مستوى واحد بعد أي عمل على الحامل.",
+  "الأثر الأسود أو اللامع بين الحامل والمحرك يدل على حركة، فلا يُكتفى بشد البراغي بلا فحص ما تحتها."
+ ],
+ "inspection_en": [
+  "The plate: no crack round the holes and at the bends; it is cleaned before you look, because oil hides a crack.",
+  "The bolts to the engine: complete and tightened to the manual's torque, with their locking device.",
+  "The pivot bolt: no groove and no bend, and the hole in the ear not worn oval.",
+  "Alignment: the two pulleys in one plane after any work on the bracket.",
+  "A black or shiny mark between the bracket and the engine points to movement; tightening the bolts without looking at what is under them is not enough."
+ ],
+ "pilot_notes_ar": [
+  "اهتزاز جديد من المقدمة مع سير يصدر صوتاً: أبلغ الصيانة قبل الرحلة التالية، فالحامل المكسور قد يسقط السير ويوقف الشحن.",
+  "إن توقف الشحن في الجو فالمحرك يستمر، لأن المغانيط لا تحتاج إلى المولد؛ اتبع قائمة دليل الطائرة وخفف الأحمال."
+ ],
+ "pilot_notes_en": [
+  "A new vibration from the front with a noisy belt: tell maintenance before the next flight; a broken bracket may throw the belt off and stop the charging.",
+  "If the charging stops in flight the engine goes on, because the magnetos do not need the alternator; follow the airplane manual's checklist and reduce the loads."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_housing",
+  "alternator_tension_arm",
+  "alternator_pulley",
+  "crankcase"
+ ],
+ "lessons": [
+  "E091",
+  "E110",
+  "E028",
+  "E104",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-39, Figure 9-64"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-156, Figure 12-317"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33; Section 7, p. 7-28; Section 8, p. 8-16"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل حامل مولد هذه الطائرة وعدد براغيه ومكانها على المحرك.",
+   "reason": "كتالوج قطع المولد وكتالوج صانع المحرك لم يُفتحا من هذا الجهاز. NAV III (القسم 7 ص 7-28) يثبت مولداً مداراً بسير على مقدمة المحرك، وAF ص 9-39 يقول إن جسمه يثبت على المحرك، ولا يصفان الحامل. الشكل والمواضع في المجسّم اختيار للرسم يُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "المحاذاة يحددها الحامل، والتعب يبدأ عند الثقوب والثنيات.",
+   "reason": "معرفة عامة عن الوصلات المهتزة؛ لم أجدها في AF بهذا اللفظ."
+  },
+  {
+   "claim_ar": "فحص المحاذاة بمسطرة.",
+   "reason": "طريقة عامة للتقريب؛ الطريقة والحد من دليل الصيانة."
+  }
+ ]
+}

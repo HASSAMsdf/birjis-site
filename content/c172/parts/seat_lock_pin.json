@@ -1,0 +1,122 @@
+{
+ "id": "seat_lock_pin",
+ "no": 622,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "مسمار قفل المقعد على السكة",
+ "name_en": "Seat rail lock pin",
+ "function_ar": "المسمار الذي ينزل في ثقب السكة فيمنع مقعدك من الانزلاق إلى الأمام أو الخلف.",
+ "function_en": "The pin that drops into a hole of the rail and keeps your seat from sliding forward or back.",
+ "description_ar": "مسمار قفل المقعد (Seat lock pin, ATA 25) قطعة صغيرة يقف عليها ثبات المقعد كله. على السكة صف من الثقوب، والمسمار ينزل في واحد منها. ترفع المقبض فيخرج المسمار، فتحرّك المقعد، ثم تترك المقبض فيعود المسمار إلى الأسفل. لكنه لا يقفل إلا إذا كان تحته ثقب. وهنا سبب عادة يتعلمها كل طالب: بعد الضبط ادفع المقعد بجسمك إلى الأمام ثم إلى الخلف. إذا كان المسمار واقفاً على المعدن بين ثقبين فالدفعة تحرّك المقعد قليلاً، فينزل المسمار في الثقب التالي ويقفل، أو ينزلق المقعد فتعرف أنه غير مقفل. من الأفضل أن تعرف ذلك والطائرة واقفة، لا مع تسارع الإقلاع. ومع الاستعمال يتسع الثقب من جهة واحدة فيصير بيضاوياً، فيبقى المقعد مقفلاً لكنه يتحرك حركة صغيرة. مثال من الساحة: سمع طالب صوت المقبض وهو يرجع فظن أن المقعد قفل. طلب منه المدرب أن يدفع، فتحرك المقعد مسافة قصيرة ثم قفل.",
+ "description_en": "The seat lock pin (ATA 25) is a small piece on which the whole seat's hold depends. The rail has a row of holes, and the pin drops into one of them. You lift the handle and the pin comes out, you move the seat, then you release the handle and the pin goes back down. But it locks only if there is a hole under it. That is the reason for a habit every student learns: after adjusting, push the seat with your body forward and then back. If the pin is standing on the metal between two holes, the push moves the seat a little and the pin drops into the next hole and locks, or the seat slides and you know it is not locked. It is better to learn this while the airplane is standing still than with the acceleration of takeoff. With use the hole wears on one side and becomes oval, so the seat stays locked but moves a little. A ramp example: a student heard the handle return and thought the seat had locked. The instructor asked him to push, and the seat moved a short distance and then locked.",
+ "location_ar": "تحت مقدمة مقعد الطيار، فوق السكة، خلف مقبض تقديم المقعد وتأخيره.",
+ "location_en": "Under the front of the pilot's seat, above the rail, behind the seat's fore-and-aft handle.",
+ "mesh_nodes": [
+  "seat_lock_pin"
+ ],
+ "camera": {
+  "pos": [
+   0.51,
+   0.81,
+   -0.61
+  ],
+  "target": [
+   0.32,
+   0.69,
+   -0.26
+  ]
+ },
+ "explode": [
+  0.24,
+  0.07,
+  -0.16
+ ],
+ "inspection_ar": [
+  "ارفع المقبض واتركه وراقب المسمار نفسه: يخرج كاملاً من الثقب، ويعود كاملاً وحده.",
+  "افحص طرف المسمار: لا اهتراء ولا انثناء ولا حافة مكسورة.",
+  "افحص ثقوب السكة كلها: دائرية ونظيفة. الثقب البيضاوي يعني اهتراءً غير طبيعي.",
+  "جرّب القفل في كل موضع، لا في الموضع المعتاد وحده، وادفع المقعد في الجهتين كل مرة.",
+  "افحص ما يعيد المسمار إلى مكانه وما يصله بالمقبض: لا وسخ ولا ارتخاء ولا حركة بطيئة."
+ ],
+ "inspection_en": [
+  "Lift the handle and release it while you watch the pin itself: it comes fully out of the hole and goes fully back by itself.",
+  "Inspect the tip of the pin: no wear, no bend and no broken edge.",
+  "Inspect all the holes of the rail: round and clean. An oval hole means abnormal wear.",
+  "Try the lock in every position, not only in the usual one, and push the seat both ways each time.",
+  "Inspect what returns the pin to its place and what joins it to the handle: no dirt, no looseness and no slow movement."
+ ],
+ "pilot_notes_ar": [
+  "اترك المقبض أولاً، ثم ادفع بجسمك إلى الأمام وإلى الخلف. القفل يُختبر بالدفع لا بالصوت.",
+  "أعد الاختبار بعد كل تعديل، حتى لو كان التعديل صغيراً، وقبل الإقلاع والهبوط.",
+  "إذا تحرك المقعد أثناء الإقلاع فلا تسحب نفسك بعجلة التحكم؛ هذا ما يجعل الانزلاق خطراً.",
+  "مقعد لا يقفل من أول مرة يستحق بلاغاً، لا محاولات كثيرة."
+ ],
+ "pilot_notes_en": [
+  "Release the handle first, then push with your body forward and back. The lock is tested by pushing, not by the sound.",
+  "Repeat the test after every adjustment, even a small one, and before takeoff and landing.",
+  "If the seat moves during takeoff, do not pull yourself with the control wheel; that is what makes a sliding seat dangerous.",
+  "A seat that does not lock the first time deserves a report, not many tries."
+ ],
+ "related": [
+  "pilot_seat",
+  "seat_frame",
+  "seat_roller",
+  "seat_position_handle",
+  "seats_rails",
+  "seat_rail_stop",
+  "front_passenger_seat"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "P071",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "SAFO09002",
+   "loc": "p. 1"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المسمار ودليله ونابضه ووصلته بالمقبض.",
+   "reason": "الدليلان يصفان رفع المقبض وتركه فقط، وكتاب التدريب العام يسمي المسمار ويصور السكة؛ الأجزاء المرسومة اختيار معقول يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد مسامير القفل لكل مقعد ومكانها على الهيكل.",
+   "reason": "لم تذكره صفحة مفتوحة. المجسّم يرسم مسماراً واحداً فوق السكة المبسطة الواحدة."
+  },
+  {
+   "claim_ar": "عدد ثقوب السكة والمسافة بينها في المجسّم.",
+   "reason": "رُسم صف ثقوب للتوضيح من صورة كتاب التدريب؛ العدد والمسافة ليسا من مصدر."
+  },
+  {
+   "claim_ar": "تنبيه SAFO 09002 يخص 172S.",
+   "reason": "التنبيه يذكر طرازات 172 الأقدم. استُشهد به لأن الخطر نفسه، ولا يُفهم منه أن توجيه الصلاحية المذكور فيه يخص هذه الطائرة."
+  },
+  {
+   "claim_ar": "اختبار القفل بدفع المقعد إلى الأمام والخلف، وترك عجلة التحكم إذا انزلق المقعد.",
+   "reason": "دليل المعلومات يطلب التأكد من أن المقعد مقفول ولا يصف طريقة الدفع؛ الدفع والتحذير من سحب العجلة ممارسة تدريب عامة. نشرة السلطة الأسترالية عن أقفال هذه المقاعد لم تُفتح عند كتابة البطاقة، فلم يُستشهد بها؛ تُراجع قبل الاعتماد."
+  }
+ ]
+}

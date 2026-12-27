@@ -3,7 +3,7 @@
 // The wheel, the brake and the nose strut are one mesh each in model.js, so nothing here can be adopted: these shapes are laid over the simple ones and hide them.
 // A thickness or a bolt circle below is a choice of the picture, not a dimension of the aircraft.
 export function gear(K) {
-  const { V, M, rad, lerp, steps, solid, outward, ringSoup, lathe, sweep, tube, cyl, box, at, merge, both, detail, pair, redraw, sec, sectionAt, halfAt, mx, RM, MX, MZ, LT, RN, NX, nTop, nMid, nLow, nDir, HP, pedX } = K;
+  const { THREE, V, M, parts, rad, lerp, steps, solid, outward, ringSoup, lathe, sweep, tube, cyl, box, at, merge, both, detail, pair, redraw, sec, sectionAt, halfAt, mx, RM, MX, MZ, LT, RN, NX, nTop, nMid, nLow, nDir, HP, pedX } = K;
 
   // ---- around a main wheel: r from the axle, w metres inboard of the wheel's middle (minus: outboard), a the angle up from straight ahead, s the side
   const P = (r, a, w, s) => [MX + r * Math.cos(rad(a)), RM + r * Math.sin(rad(a)), (MZ - w) * s];
@@ -39,6 +39,20 @@ export function gear(K) {
   // its nut and the four bolts of the plate, which also hold the torque plate of the brake, are axle_nut and axle_attach_bolt (wheels.js)
   const axle = (s) => turned([[0, 0.119], [0.0505, 0.119], [0.0538, 0.1165], [0.0538, 0.1048], [0.026, 0.1048], [0.026, 0.0965], [0.022, 0.085], [0.0185, 0.08], [0.0185, -0.0692], [0.0198, -0.0692], [0.0198, -0.0775], [0.0145, -0.0775], [0.0145, -0.092], [0.012, -0.094], [0, -0.094]], s, 18);
   pair("main_axle", ["main_wheel_tire", "main_wheel_tire"], (s) => [[axle(s), M.metal]], { system: "gear", internal: true, explode: [0, -0.04, -0.45], look: [-0.3, 0.05, -1] });
+
+  // the tyres: a ring of rubber, not a drum. Out of the wheel's flange comes a thick moulded rib, then the sidewall swells to the widest line and rounds over the shoulder to the crown, where straight grooves run round the tyre: one toward each
+  // shoulder, and on the nose tyre one in the middle too. The outer radius and the width are the model's own. L: one half, [r, w], from the flange to the crown; the layers of the cut tyre (wheels.js) lie over the same line. It is turned so that one of its corners stands on the ground
+  const ring = (L, seg, x, y, z, out = 0) => lathe([1, -1].flatMap((f) => (f > 0 ? L : [...L].reverse().filter(([, w]) => w)).map(([r, w]) => [r, w * f + (w > 0.075 && out * f > 0 ? out : 0)])), seg, "z", 45).rotateZ(rad(270 % (360 / seg))).translate(x, y, z);
+  // the wheel in the tyre's hole, in metal: its two faces, each a flange, a web and a hub with the bore for the bearing, and the heads of the tie bolts (of the main wheel on the outer face only: the brake disc stands before the inner one). It is the one mesh a tyre has beside its rubber, and it stays a hair under the
+  // finer pieces of the wheel (wheel_half, bearing_cup, wheel_tie_bolt, brake_disc, nose_axle), which hide it where they are drawn. F: [r, w] of one face from the flange to the middle, B: of the other; T: [radius of the bolts' circle, where their heads start and end]
+  const disk = (F, B, T, seg, x, y, z, s = 1) => merge([lathe([...F, ...[...B].reverse()].map(([r, w]) => [r, -w * s]), seg, "z", 32), ...[90, 210, 330].flatMap((a) => T.map(([q, r, w0, w1]) => lathe([[0, -w1 * s], [r, -w1 * s], [r, -w0 * s]], 6, "z", 25).translate(q * Math.cos(rad(a)), q * Math.sin(rad(a)), 0)))]).translate(x, y, z);
+  const rim = (id, geo) => { const g = parts.get(id), me = new THREE.Mesh(geo.applyMatrix4(g.matrixWorld.clone().invert()), M.metal); me.name = id + "_rim"; me.castShadow = true; g.add(me); };
+  // the outer sidewall is a hair wider than the inner one: the look (look.js) weighs the two sides against each other, and so it first shows the outer face, with the hub and the bolts
+  redraw("main_wheel_tire", both((s) => ring([[0.1125, 0.0605], [0.128, 0.0705], [0.1305, 0.0685], [0.1745, 0.08], [0.2057, 0.0662], [0.2215, 0.036], [0.2171, 0.0325], [RM, 0.029]], 16, MX, RM, MZ * s, 0.0004 * s)));
+  // the edge of each face goes a little way into the rubber, so no gap shows between the two, and the bore goes right through: the axle passes there
+  rim("main_wheel_tire", both((s) => disk([[0.128, -0.0655], [0.112, -0.0655], [0.0942, -0.0515], [0.0435, -0.0525], [0.0402, -0.0757], [0.0309, -0.0757]], [[0.128, 0.0655], [0.1165, 0.0652], [0.0915, 0.0465], [0.0285, 0.0456]], [[0.071, 0.0079, -0.0515, -0.0612]], 10, MX, RM, MZ * s, s)));
+  redraw("nose_wheel_tire", ring([[0.075, 0.0475], [0.0852, 0.055], [0.0878, 0.0532], [0.1335, 0.065], [0.1655, 0.0515], [0.1775, 0.0335], [0.1735, 0.0305], [0.1788, 0.0275], [RN, 0.0032], [0.1758, 0]], 20, NX, RN, 0));
+  { const F = [[0.0785, -0.0455], [0.0785, -0.0512], [0.0715, -0.0512], [0.0575, -0.0375], [0.0295, -0.0345], [0.0262, -0.0362], [0.0158, -0.0362], [0.0094, -0.026], [0, -0.0235]], S = (L) => L.map(([r, w]) => [r, -w]), T = [0.0455, 0.0068, -0.035, -0.0435]; rim("nose_wheel_tire", disk(F, S(F), [T, [T[0], T[1], -T[2], -T[3]]], 12, NX, RN, 0)); }
 
   // the outer half of the split wheel: the flange that holds the tyre's bead, the drum that goes under the tyre, the web, the boss for the bearing and its grease seal; inside the boss a shoulder on which the bearing's cup sits
   const half = (s) => turned([[0.0305, -0.0765], [0.041, -0.0765], [0.0425, -0.06], [0.047, -0.054], [0.088, -0.0525], [0.106, -0.0665], [0.1185, -0.0665], [0.1185, -0.061], [0.1055, -0.05], [0.1015, 0], [0.095, 0], [0.092, -0.04], [0.045, -0.043], [0.041, 0], [0.0278, 0], [0.0278, -0.053], [0.0305, -0.053], [0.0305, -0.0765]], s, 22);
@@ -99,10 +113,11 @@ export function gear(K) {
   const bleed = (s) => { const a = -12, t = [Math.sin(rad(a)), -Math.cos(rad(a))], q = P(0.0955, a, 0.1335, s), S = (r, k0, k1, seg = 10, r1 = r) => sweep([k0, k1].map((k) => [q[0] + t[0] * k, q[1] + t[1] * k, q[2]]), (k) => [lerp(r, r1, k), lerp(r, r1, k)], [0, 0, 1], seg); return [[merge([S(0.0036, -0.006, 0.004), S(0.0062, 0.003, 0.0095, 6), S(0.0036, 0.0095, 0.0135), S(0.0044, 0.0135, 0.0165, 10, 0.003)]), M.metal], [merge([S(0.0056, 0.0165, 0.025, 12, 0.005), S(0.0036, 0.025, 0.0275, 10)]), M.rubber]]; };
   pair("brake_bleeder", ["disc_brake", "disc_brake"], bleed, { system: "gear", internal: true, explode: [0.32, 0.02, 0], look: [1, -0.3, -0.42] });
 
-  // the brake line: a metal tube along the back of the leg, with the fitting to which the hose is screwed; the rubber hose from there under the leg to the caliper is brake_hose (wheels.js)
+  // the brake line: a metal tube along the back of the leg, with the fitting to which the hose is screwed; the rubber hose from there under the leg to the caliper is brake_hose (wheels.js). It is drawn from inside the leg's fairing, which hides
+  // the rest of its way to the body: drawn up to the body, its cut end stood right before the eye when the brake is looked at alone (look.js), and hid it like a big cone
   const lineP = (s) => { const back = (z, r) => { const p = leg(z, s); return [p[0] - r, p[1], p[2]]; }, H = (x, y, w) => [MX + x, RM + y, (MZ - w) * s], z1 = MZ - 0.26, e = back(z1, 0.062), f = back(z1 + 0.024, 0.0605);
-    return [[back(Z0 - 0.04, 0.078), back(Z0 + 0.1, 0.077), back(lerp(Z0, z1, 0.6), 0.07), e], [e, [f[0], f[1] - 0.004, f[2]], H(-0.046, 0.09, 0.213), H(-0.008, 0.07, 0.197), H(0.036, 0.055, 0.184), H(0.074, 0.035, 0.17), H(0.0935, 0.0125, 0.153), P(0.095, inlet, 0.135, s)]]; };
-  const line = (s) => { const [a] = lineP(s); return merge([tube(a, 0.004, 10), sweep([lerpP(a[2], a[3], 0.93), lerpP(a[2], a[3], 1)], [0.0085, 0.0085], [0, 1, 0], 6)]); };
+    return [[back(lerp(Z0, z1, 0.3), 0.077), back(lerp(Z0, z1, 0.65), 0.07), e], [e, [f[0], f[1] - 0.004, f[2]], H(-0.046, 0.09, 0.213), H(-0.008, 0.07, 0.197), H(0.036, 0.055, 0.184), H(0.074, 0.035, 0.17), H(0.0935, 0.0125, 0.153), P(0.095, inlet, 0.135, s)]]; };
+  const line = (s) => { const [a] = lineP(s); return merge([sweep(a, [0.0032, 0.0032], [0, 1, 0], 8), sweep([lerpP(a[1], a[2], 0.84), a[2]], [0.0085, 0.0085], [0, 1, 0], 6)]); };
   detail("brake_line", "disc_brake", [[both(line), M.metal]], { system: "gear", internal: true, explode: [-0.2, -0.2, 0], look: [0.3, -0.35, -1] });
 
   // the nose strut's piston: the bright tube that slides in the strut's cylinder; the part that shows is the one the drawn strut shows, the rest is inside
@@ -137,12 +152,18 @@ export function gear(K) {
   const linkL = merge([arm([[lerpP(jL, jA, 0.3), 0.0128, 0.0108], [jA, 0.0125, 0.0128]]), two((s) => arm([[jL, 0.0055, 0.0088, 0.0212 * s], [lerpP(jL, jA, 0.6), 0.0045, 0.0092, 0.0118 * s]])), two((s) => across(0.0108, 0.0157 * s, 0.0268 * s, jL, 16))]);
   detail("torque_links", "nose_gear_strut", [[merge([linkU, linkL, across(0.0157, -0.0213, 0.0213, jA, 18)]), M.plate]], { system: "gear", explode: [-0.24, 0.02, 0], look: [-0.5, 0.24, -1] });
 
-  // the shimmy damper lies beside the strut: its body is held by an arm on the cylinder, and its shaft ends in an eye, bolted to the lug of the collar that turns with the wheel.
+  // the shimmy damper lies beside the strut: a small closed cylinder that is held by a lug on the fixed cylinder of the strut, and whose rod ends in an eye, bolted to the lug of the collar that turns with the wheel. The rod goes through both end caps
+  // (the handbook's photograph), and on top of the cylinder is the plug through which it is filled. The finer rod, its eye and bolt are shimmy_damper_rod (wheels.js): the ones here lie a hair inside them
   // t metres along it from its middle, plus toward the tail; the eye is level with the strut's axis
   const DT = Math.PI / 2.4, DC = [nMid[0] + 0.03, nMid[1] + 0.03, 0.07], dAt = (t, y = 0, z = 0) => [DC[0] - Math.sin(DT) * t + Math.cos(DT) * y, DC[1] + Math.cos(DT) * t + Math.sin(DT) * y, DC[2] + z], damp = (prof, seg = 16, crease) => at(lathe(prof, seg, "y", crease), ...DC, 0, 0, DT);
   const eyeT = (() => { let t = 0; for (let i = 0; i < 40; i++) { const p = dAt(t), k = (p[1] - nMid[1]) / nDir.y; t += (p[0] - (nMid[0] + nDir.x * k)) * 0.8; } return t; })(), eye = dAt(eyeT);
-  redraw("shimmy_damper", merge([damp([[0, -0.092], [0.0115, -0.092], [0.0178, -0.09], [0.0178, -0.077], [0.016, -0.076], [0.016, -0.004], [0.0178, -0.003], [0.0178, 0.008], [0.0115, 0.01], [0, 0.01]], 18, 30),
-    sweep([nAt(nMid, -0.05, -0.02, 0.022), dAt(-0.03, 0, -0.024), dAt(-0.045, 0, -0.012)], [0.0125, 0.006], [0, 1, 0], 10)]));
+  { const tA = -0.045, zA = -0.0305, over = (prof, n, p, a, cr = 30) => at(lathe(prof, n, "y", cr), ...p, 0, 0, a), UP = DT - HP, ALONG = Math.atan2(nDir.x, -nDir.y);   // tA, zA: the bolt of the fixed end, beside the band round the cylinder
+    const ears = [1, -1].map((f) => solid(outward(ringSoup([0.0046, 0.0082].map((y) => [[-0.0085, -0.012], [-0.0085, -0.031], [-0.0048, -0.038], [0.0048, -0.038], [0.0085, -0.031], [0.0085, -0.012]].map(([t, z]) => dAt(tA + t, y * f, z))))), 30));
+    redraw("shimmy_damper", merge([damp([[0, -0.1045], [0.0034, -0.1045], [0.0041, -0.1037], [0.0041, -0.0945], [0.009, -0.0945], [0.0098, -0.0905], [0.0178, -0.0895], [0.0178, -0.079], [0.0158, -0.0775], [0.0158, -0.0555], [0.0174, -0.0545], [0.0174, -0.0355], [0.0158, -0.0345], [0.0158, -0.0045], [0.0178, -0.003], [0.0178, 0.0075], [0.0098, 0.0085], [0.009, 0.0125], [0.0041, 0.0125], [0.0041, eyeT - 0.0055]], 14, 30),
+      over([[0.0038, -0.0042], [0.0087, -0.0042], [0.0087, 0.0042], [0.0038, 0.0042], [0.0038, -0.0042]], 12, eye, ALONG), over([[0.0072, 0.013], [0.0072, 0.0185], [0.0035, 0.0185]], 10, dAt(-0.02), UP), over([[0, 0.0245], [0.0056, 0.0245], [0.0056, 0.0185]], 6, dAt(-0.02), UP),
+      ...ears, over([[0, 0.0124], [0.0056, 0.0124], [0.0056, 0.0082]], 6, dAt(tA, 0, zA), UP), over([[0.0056, -0.0082], [0.0056, -0.0124], [0, -0.0124]], 6, dAt(tA, 0, zA), UP), over([[0.0078, -0.0042], [0.0078, 0.0042]], 10, dAt(tA, 0, zA), UP),
+      solid(outward(ringSoup(steps(-12, 60, 4).map((a) => [[0.0357, -0.0255], [0.0388, -0.0245], [0.0388, -0.0035], [0.0357, -0.0025]].map(([r, k]) => nAt(nMid, k, -r * Math.sin(rad(a)), r * Math.cos(rad(a))))))), 40),   // the foot of the lug, bent round the strut's cylinder
+      sweep([nAt(nMid, -0.014, -0.0155, 0.0335), nAt(nMid, -0.0105, -0.036, 0.0385), dAt(tA + 0.006, 0, zA)], (k) => [lerp(0.0098, 0.0042, k), lerp(0.0068, 0.005, k)], [nDir.x, nDir.y, 0], 8)])); }
   const turnZ = Math.atan2(nDir.x, -nDir.y);
   // the piston in the damper, a ring on the rod; the rod with its eye and the bolt of the eye: shimmy_damper_rod (wheels.js)
   const head = damp([[0.0046, -0.046], [0.0128, -0.046], [0.0136, -0.045], [0.0136, -0.0425], [0.0118, -0.042], [0.0118, -0.038], [0.0136, -0.0375], [0.0136, -0.035], [0.0128, -0.034], [0.0046, -0.034], [0.0046, -0.046]], 20, 30);

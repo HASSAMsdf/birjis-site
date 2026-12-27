@@ -1,0 +1,102 @@
+{
+ "id": "exhaust_clamp",
+ "no": 568,
+ "section": 1,
+ "group": "LL",
+ "ata": "78",
+ "name_ar": "مشبك العادم",
+ "name_en": "Exhaust clamp",
+ "function_ar": "طوق معدني يشد وصلة أنبوب العادم بمدخل الكاتم، ويسمح لها أن تتمدد دون أن تنفصل.",
+ "function_en": "A metal band that holds the joint between the exhaust riser and the muffler inlet, letting it expand without coming apart.",
+ "description_ar": "مشبك العادم (Exhaust clamp, ATA 78) طوق رقيق يلتف حول المكان الذي يدخل فيه طرف الأنبوب الصاعد على مدخل الكاتم، ويشده برغي بين أذنين. لماذا مشبك لا لحام؟ لأن المحرك يهتز، ولأن المعدن يطول حين يسخن، وكل أنبوب من الأربعة يسخن بقدره. الوصلة المشدودة بطوق تتحمل حركة صغيرة، واللحام الصلب ينقلها إلى أضعف نقطة فيشققها. ويصف كتاب FAA لمحركات الطائرات أنابيب عادم تُثبت إلى أنبوب التجميع بمشابك حلقية. ويقول إن التسرب يأتي غالباً من سوء محاذاة القطعتين، فالحل إرخاء المشابك وإعادة ضبط الموضع، لا الشد فوق الشد. مثال من الورشة: خط رمادي عند مشبك واحد. شده الفني فعاد الأثر بعد أيام. في المرة الثانية أرخى المشابك كلها، فتحرك الأنبوب وحده إلى مكانه، ثم شدها بالترتيب فتوقف الأثر.",
+ "description_en": "The exhaust clamp (ATA 78) is a thin band round the place where the end of the riser goes over the inlet of the muffler, drawn tight by a bolt between two lugs. Why a clamp and not a weld? Because the engine shakes, and because metal grows longer when it heats, and each of the four pipes heats by its own amount. A joint held by a band bears a small movement; a rigid weld carries that movement to its weakest point and cracks it. The FAA powerplant handbook describes stacks secured to the collector tube by ring clamps. It says that a leak usually comes from poor alignment of the two parts, so the cure is to loosen the clamps and set the position again, not to tighten and tighten. A shop example: a gray line at one clamp. The technician tightened it and the trace was back after some days. The second time he loosened all the clamps, the pipe moved into its place by itself, he tightened them in order and the trace stopped.",
+ "location_ar": "حول الطرف السفلي لكل أنبوب صاعد، عند دخوله على مدخل الكاتم تحت المحرك.",
+ "location_en": "Round the lower end of each riser, where it goes over the inlet of the muffler under the engine.",
+ "mesh_nodes": [
+  "exhaust_clamp"
+ ],
+ "camera": {
+  "pos": [
+   2,
+   1.26,
+   0.55
+  ],
+  "target": [
+   1.76,
+   1,
+   0.09
+  ]
+ },
+ "explode": [
+  0,
+  0.06,
+  0.1
+ ],
+ "inspection_ar": [
+  "افحص الطوق كله بحثاً عن شق، خصوصاً عند ثني الأذنين وثقب البرغي.",
+  "ابحث عن خط رمادي أو سخام يخرج من تحت الطوق على الأنبوب أو على غلاف التسخين.",
+  "تأكد أن الأذنين لم تتلامسا: طوق وصل إلى نهاية شدّه لا يمسك شيئاً ويُستبدل.",
+  "تأكد من البرغي والصامولة ووسيلة تأمينها، وأن الطوق لا يلمس خرطوماً أو كابلاً أو غطاء المحرك.",
+  "لا تعلّم مكانه بقلم رصاص ولا تستعمل عليه عدة مطلية بالزنك؛ أثرهما يضعف معدن العادم حين يسخن."
+ ],
+ "inspection_en": [
+  "Inspect the whole band for a crack, above all at the bend of the lugs and at the bolt hole.",
+  "Look for a gray line or soot coming from under the band onto the pipe or the heat shroud.",
+  "Make sure that the two lugs have not met: a band that has reached the end of its travel holds nothing and is replaced.",
+  "Check the bolt, the nut and its safetying, and that the band does not touch a hose, a cable or the engine cowling.",
+  "Do not mark its position with a lead pencil or use zinc-plated tools on it; what they leave weakens the exhaust metal when it heats."
+ ],
+ "pilot_notes_ar": [
+  "سخام أو خط رمادي على الغطاء السفلي قرب مخرج العادم ليس وسخاً عادياً. أره للصيانة قبل أن تمسحه.",
+  "رائحة عادم في المقصورة: أغلق التدفئة وافتح الهواء الخارجي واتبع دليل طائرتك، ثم اهبط ليُفحص النظام كله."
+ ],
+ "pilot_notes_en": [
+  "Soot or a gray line on the lower cowling near the exhaust outlet is not ordinary dirt. Show it to maintenance before you wipe it off.",
+  "A smell of exhaust in the cabin: close the heat, open the outside air and follow your airplane's manual, then land so that the whole system can be inspected."
+ ],
+ "related": [
+  "exhaust_riser",
+  "exhaust_flange",
+  "muffler_heat_shroud",
+  "muffler_shell"
+ ],
+ "lessons": [
+  "E080",
+  "E013",
+  "P027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-21 (ring clamps), p. 3-23 (leak streaks, loosening and repositioning, zinc and lead marks)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraphs 8-47 – 8-49, pp. 8-23 – 8-26 (clamped joints, clamps, slip joints)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust System, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-36 (exhaust leak and cabin heat)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وصلة الأنبوب بالكاتم في 172S منزلقة يشدها طوق بأذنين وبرغي.",
+   "reason": "دليل المعلومات لا يصف الوصلة؛ الشكل من كتاب FAA العام. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "أذنان متلامستان تعنيان طوقاً لا يمسك.",
+   "reason": "ممارسة ورشة عامة لم تُربط بصفحة."
+  }
+ ]
+}

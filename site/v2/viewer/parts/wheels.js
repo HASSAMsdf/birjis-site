@@ -40,14 +40,14 @@ export function wheels(K) {
   pair("hub_cap", ["main_axle", "main_axle_l"], (s) => [[cap(s), M.prop]], { system: "gear", internal: true, explode: [0, 0.04, 1.08], look: [0.6, 0.35, 1] });
 
   // ===================== the tyre of the right main wheel, cut open: every layer is a piece of a ring that ends behind the same cut (165 degrees up from straight ahead) and starts a step further forward than the one over it.
-  // The outside follows the drawn tyre: from its widest line in to the wheel, and out over the shoulder to the crown
-  const CUT = 165, skin = [[0.1224, 0.0608], [0.1525, 0.0712], [0.178, 0.08], [0.2114, 0.064], [0.2225, 0.0288]], TY = { system: "gear", internal: true, look: [0.72, 0.62, 1] };
-  const crown = (w) => { const k = Math.abs(w); return (k < 0.0288 ? 0.2225 : lerp(0.2225, 0.2114, (k - 0.0288) / 0.0352)) + 0.0004; }, turnsTo = (a, n) => steps(a, CUT, n);
+  // The outside follows the drawn tyre (main_wheel_tire, gear.js): from the wheel's flange over the moulded rib and the widest line up to the shoulder, and over the shoulder to the crown
+  const CUT = 165, skin = [[0.12, 0.0664], [0.128, 0.0705], [0.1305, 0.0685], [0.1745, 0.08], [0.2057, 0.0662]], TY = { system: "gear", internal: true, look: [0.72, 0.62, 1] };
+  const crown = (w) => { const k = Math.abs(w); return (k < 0.029 ? RM : k < 0.036 ? lerp(RM, 0.2215, (k - 0.029) / 0.007) : lerp(0.2215, 0.2057, (k - 0.036) / 0.0302)) + 0.0004; }, turnsTo = (a, n) => steps(a, CUT, n);
   // ===== the tread: the rubber that meets the runway, with grooves that run round the tyre
-  { const top = [0.0638, 0.0312, 0.0298, 0.0262, 0.0248, 0.0132, 0.0118, 0.0082, 0.0068], dip = (w, i) => [crown(w) - ([2, 3, 6, 7].includes(i) ? 0.0044 : 0), w], L = [...top.map(dip), ...[...top].reverse().map((w, i) => dip(-w, 8 - i)), [0.209, -0.0625], [0.2158, -0.0288], [0.2158, 0.0288], [0.209, 0.0625]];
+  { const top = [0.0638, 0.036, 0.0343, 0.0307, 0.029], dip = (w, i) => [crown(w) - ([2, 3].includes(i) ? 0.0044 : 0), w], L = [...top.map(dip), ...[...top].reverse().map((w, i) => dip(-w, 4 - i)), [0.2052, -0.0622], [0.2158, -0.0288], [0.2158, 0.0288], [0.2052, 0.0622]];
     detail("tire_tread", "main_wheel_tire", [[arc(L, turnsTo(76, 12), 1, 40), M.rubber]], { ...TY, explode: [0, 0.34, 0] }); }
   // ===== the two sidewalls: from under the edge of the tread down to the bead
-  { const T = 0.0032, side = (f) => arc([...skin.slice(0, 4).map(([r, w], i) => [r, (w + 0.0011) * f]), ...skin.slice(0, 4).reverse().map(([r, w]) => [r - (r > 0.2 ? 0.0028 : 0), (w - T) * f])].map(([r, w]) => [r, w]), turnsTo(60, 14), 1, 50);
+  { const T = 0.0032, side = (f) => arc([...skin.map(([r, w]) => [r, (w + 0.0011) * f]), ...[...skin].reverse().map(([r, w]) => [r - (r > 0.2 ? 0.0028 : 0), (w - T) * f])], turnsTo(60, 14), 1, 50);
     detail("tire_sidewall", "main_wheel_tire", [[merge([side(1), side(-1)]), M.rubber]], { ...TY, explode: [0, 0.25, 0] }); }
   // ===== the plies: layers of cord cloth from bead to bead, each ending a step further on; on the two bare steps the cords show, and they cross the ones of the next layer
   { const half = [[0.119, 0.0566, -0.2, 1], [0.1525, 0.0676, -0.2, 1], [0.178, 0.0764, 0, 1], [0.208, 0.0598, 0.7, 0.7], [0.2154, 0.0288, 1, 0.15]], t = 0.0013, at3 = (d) => half.map(([r, w, i, j]) => [r - i * d, w - j * d]), loop = (d) => { const o = at3(d), q = at3(3 * t); return [...o, ...[...o].reverse().map(([r, w]) => [r, -w]), ...q.map(([r, w]) => [r, -w]), ...[...q].reverse()]; };
@@ -104,6 +104,12 @@ export function wheels(K) {
 
   // ===================== the nose strut
   const LEN = Math.hypot(nMid[0] - nTop[0], nMid[1] - nTop[1]);
+  // ===== the strut itself: a cylinder closed on top by a flange with the boss of its filler valve, a band with two ears for the upper torque link, a thicker mouth, and out of it the piston, plainly thinner. It stays a hair inside the finer pieces of
+  // the strut (nose_strut_cylinder, nose_strut_valve, nose_strut_piston, steering_collar), which hide it where they are drawn
+  { const T = (prof, n = 16, cr = 30) => turn(prof, nTop, DOWN, n, cr), hex = (r, k0, k1) => sweep([nAt(nTop, -k0), nAt(nTop, -k1)], [r, r], [0, 0, 1], 6), hU = nAt(nMid, -0.012, 0.0415);
+    redraw("nose_gear_strut", merge([T([[0.0055, -0.052], [0.0055, -0.026], [0.0142, -0.0085], [0.0294, -0.0085], [0.0294, -0.0036], [0.0348, -0.0036], [0.0358, -0.0026], [0.0358, 0.0116], [0.0338, 0.0122], [0.0338, LEN - 0.036], [0.0402, LEN - 0.0355], [0.0402, LEN - 0.027], [0.0338, LEN - 0.0265], [0.0338, LEN - 0.0162], [0.0354, LEN - 0.0132], [0.0354, LEN - 0.0012], [0.0342, LEN - 0.0002], [0.0214, LEN - 0.0002], [0.0214, LEN + 0.058], [0.0196, LEN + 0.061], [0, LEN + 0.061]]),
+      T([[0, -0.0702], [0.006, -0.0702], [0.007, -0.0692], [0.007, -0.05]], 10), hex(0.0144, 0.0085, 0.0254), hex(0.0112, 0.0304, 0.0406),
+      two((s) => [sweep([nAt(nMid, -0.031, 0.022), hU].map((p) => [p[0], p[1], 0.0316 * s]), (k) => [lerp(0.0049, 0.0092, k), 0.0013], [0.5, 0.85, 0], 8), across(0.0098, 0.0304 * s, 0.0328 * s, hU, 12)])])); }
   // ===== the outer cylinder: a tube with a thicker mouth, where the seals sit and the piston comes out, and a groove for the ring that holds them
   detail("nose_strut_cylinder", "nose_gear_strut", [[turn([[0.0319, 0.0004], [0.0319, LEN - 0.0095], [0.0332, LEN - 0.0095], [0.0332, LEN - 0.0065], [0.0319, LEN - 0.0065], [0.0319, LEN + 0.0004], [0.036, LEN + 0.0004], [0.036, LEN - 0.0135], [0.0344, LEN - 0.016], [0.0344, 0.0004], [0.0319, 0.0004]], nTop, DOWN, 26, 30), M.metal]], { system: "gear", internal: true, explode: [0.16, 0.03, 0], look: [0.75, -0.35, 1] });
   // ===== the two mounts: a collar in two halves, bolted together round the cylinder, on two arms from a foot that is bolted to the bottom of the firewall; they come off upward, along the cylinder. The lower foot is under the edge of the drawn firewall, so it is thicker and reaches the front face of the body (back)
@@ -122,7 +128,13 @@ export function wheels(K) {
   // ===== the steering rods: from the front end of each spring link a round rod runs down and forward, out under the cowl, to the arm of the collar; its end is an eye, screwed on and locked with a nut, and bolted to the arm.
   // the link itself (steering_bungee) ended in the air over the strut: it is drawn again on the line from its pedal to the collar, a tube with a cap at each end
   { const Q = (s) => [pedX + 0.05, 0.72, 0.192 * s], top = (s) => add(HORN(s), DOWN, -0.0095), dir = (s) => unit(add(Q(s), top(s), -1)), len = Math.hypot(...add(Q(1), top(1), -1)), G = len * 0.6;
-    redraw("steering_bungee", two((s) => [turn([[0, G], [0.0082, G], [0.0082, G + 0.006], [0.0125, G + 0.008], [0.0125, len - 0.022], [0.0082, len - 0.02], [0.0082, len - 0.008], [0, len - 0.008]], top(s), dir(s), 12, 30), across(0.0095, Q(s)[2] - 0.006, Q(s)[2] + 0.006, Q(s), 12)]));
+    // from the collar's end to the pedal's: an eye, its lock nut, the rod; the housing of the springs, a tube with a screwed cap at each end; a short rod with its lock nut, and the eye that is bolted to the arm of the pedal bar.
+    // The rod and the eye at the collar's end stay a hair inside steering_rod, which hides them where it is drawn
+    const link = (s) => { const p = top(s), d = dir(s), T = (prof, n, cr = 30) => turn(prof, p, d, n, cr), E = len - 0.0085;
+      return [T([[0.0033, 0.0065], [0.0033, 0.0268], [0.0061, 0.0278], [0.0061, 0.0338], [0.0048, 0.0348], [0.0048, G], [0.0092, G], [0.0092, G + 0.005], [0.0138, G + 0.006], [0.0138, G + 0.018], [0.0124, G + 0.019], [0.0124, len - 0.052], [0.0138, len - 0.051], [0.0138, len - 0.039], [0.0092, len - 0.038], [0.0092, len - 0.032], [0.005, len - 0.032], [0.005, E], [0, E]], 10),
+        T([[0.0033, 0.0183], [0.0064, 0.0183], [0.0064, 0.0232], [0.0033, 0.0232]], 6, 25), T([[0.005, len - 0.026], [0.0085, len - 0.026], [0.0085, len - 0.02], [0.005, len - 0.02]], 6, 25),
+        turn([[0.0034, -0.0031], [0.0075, -0.0031], [0.0075, 0.0031], [0.0034, 0.0031], [0.0034, -0.0031]], p, DOWN, 8), turn([[0.0038, -0.0055], [0.0098, -0.0055], [0.0098, 0.0055], [0.0038, 0.0055], [0.0038, -0.0055]], Q(s), [0, 0, 1], 10)]; };
+    redraw("steering_bungee", two(link));
     const rods = two((s) => { const p = top(s), d = dir(s), T = (prof, n, cr) => turn(prof, p, d, n, cr); return [T([[0.0052, 0.03], [0.0052, G + 0.02], [0, G + 0.02]], 8), T([[0.0036, 0.006], [0.0036, 0.031]], 8), T([[0.0036, 0.018], [0.0068, 0.018], [0.0068, 0.0235], [0.0036, 0.0235]], 6, 25), T([[0.0036, 0.0265], [0.0066, 0.0275], [0.0066, 0.034], [0.0052, 0.035]], 8, 30),
         turn([[0.0032, -0.0035], [0.0078, -0.0035], [0.0084, 0], [0.0078, 0.0035], [0.0032, 0.0035]], p, DOWN, 12), turn([[0, -0.0085], [0.0055, -0.0085], [0.0055, -0.0045], [0.0032, -0.0045], [0.0032, 0.0146], [0.0055, 0.0146], [0.0055, 0.0186], [0, 0.0186]], p, DOWN, 6, 25)]; });
     detail("steering_rod", "steering_bungee", [[rods, M.metal]], { system: "gear", internal: true, explode: [0.1, -0.14, 0], look: [0.8, 0.15, 1] }); }

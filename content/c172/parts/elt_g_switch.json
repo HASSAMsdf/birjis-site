@@ -1,0 +1,105 @@
+{
+ "id": "elt_g_switch",
+ "no": 617,
+ "section": 1,
+ "group": "NN",
+ "ata": "25",
+ "name_ar": "مفتاح الصدمة في جهاز الطوارئ",
+ "name_en": "ELT impact switch",
+ "function_ar": "مفتاح داخل جهاز الطوارئ يحس توقف الطائرة المفاجئ، فيشغل البث وحده.",
+ "function_en": "A switch inside the emergency transmitter that feels the airplane stop suddenly and starts the transmission by itself.",
+ "description_ar": "مفتاح الصدمة (ELT impact switch, G-switch, ATA 25) هو ما يجعل الجهاز يعمل ولو لم تكن هناك يد تشغله. فكرته بسيطة: ثقل صغير يمسكه نابض داخل أنبوب ممتد مع طول الطائرة. في الطيران العادي وفي المطبات تكفي قوة النابض ليبقى الثقل في مكانه. وإذا توقفت الطائرة فجأة واصل الثقل حركته إلى الأمام، فضغط النابض وأغلق تلامسين، ويبدأ البث. لذلك يهم الاتجاه: يقول ملحق دليل الطائرة إن المفتاح يحس القوى الطولية، فجهاز مركب بالعرض أو مقلوباً لا يحس الصدمة كما يجب. ولا يعمل المفتاح وحده إلا إذا كان الجهاز على الوضع التلقائي. القطعة المعروضة أنبوب مفتوح الجانب ترى فيه الثقل والنابض والتلامسين متباعدين. مثال من الساحة: بعد هبوط قاسٍ جداً أضاء مصباح مفتاح التحكم البعيد في اللوحة. الطائرة سليمة، لكن المفتاح أحس الصدمة. أعاد الطيار الجهاز إلى وضعه وأبلغ البرج أن الإشارة غير مقصودة.",
+ "description_en": "The impact switch (ELT impact switch, G-switch, ATA 25) is what makes the unit work even if there is no hand to turn it on. Its idea is simple: a small weight held by a spring in a tube that lies along the length of the airplane. In normal flight and in bumps the force of the spring is enough to keep the weight in its place. If the airplane stops suddenly the weight goes on moving forward, presses the spring and closes two contacts, and the transmission starts. That is why the direction matters: the supplement of the airplane's manual says that the switch feels forces along the length, so a unit fitted across or the wrong way round does not feel the impact as it should. The switch works by itself only if the unit is at the automatic position. The part shown is a tube with its side open, in which you see the weight, the spring and the two contacts apart. Example from the ramp: after a very hard landing the lamp of the remote switch on the panel came on. The airplane is sound, but the switch felt the impact. The pilot reset the unit and told the tower that the signal was not intended.",
+ "location_ar": "داخل صندوق جهاز الطوارئ في النصف الأمامي منه، ممتداً مع طول الطائرة، والجهاز في مخروط الذيل.",
+ "location_en": "Inside the case of the emergency transmitter, in its front half, lying along the length of the airplane; the unit is in the tailcone.",
+ "mesh_nodes": [
+  "elt_g_switch"
+ ],
+ "camera": {
+  "pos": [
+   -2.01,
+   1.14,
+   0.36
+  ],
+  "target": [
+   -2.15,
+   0.96,
+   0
+  ]
+ },
+ "explode": [
+  0.04,
+  0.15,
+  0.06
+ ],
+ "inspection_ar": [
+  "تأكد أن سهم الاتجاه على صندوق الجهاز يشير إلى الجهة التي يطلبها صانعه.",
+  "يُختبر المفتاح في الفحص الدوري بالحركة التي يصفها دليل صانع الجهاز، لا بضربه على الطاولة.",
+  "قبل الاختبار افصل الهوائي أو احجب الإشارة كما يطلب دليل الجهاز، واختر الدقائق الأولى من الساعة.",
+  "بعد الاختبار أعد الضبط، وتأكد أن المصباح مطفأ وأن المفتاح عاد إلى الوضع التلقائي.",
+  "فحص الجهاز ومفتاحه دوري، وآخر فحص يجب أن يقع ضمن {{fact:reg.elt_inspection_months}}."
+ ],
+ "inspection_en": [
+  "Make sure that the direction arrow on the case of the unit points the way its maker asks.",
+  "The switch is tested at the periodic inspection by the movement that the unit maker's manual describes, not by striking it on the bench.",
+  "Before the test disconnect the antenna or shield the signal as the unit's manual asks, and choose the first minutes of the hour.",
+  "After the test reset the unit, and make sure that the lamp is off and that the selector is back at the automatic position.",
+  "The check of the unit and its switch is periodic, and the last one must fall within {{fact:reg.elt_inspection_months}}."
+ ],
+ "pilot_notes_ar": [
+  "في فحص ما قبل الطيران تأكد أن مفتاح التحكم البعيد على الوضع التلقائي: على غيره لا يعمل مفتاح الصدمة.",
+  "بعد هبوط قاسٍ أو ضربة برق انظر إلى مصباح الجهاز واستمع على {{fact:com.emergency_vhf}} قبل أن تطفئ الراديو.",
+  "لا تعتمد على المفتاح وحده: إذا كان الهبوط الاضطراري هادئاً فقد لا يحس شيئاً. شغّل الجهاز بيدك."
+ ],
+ "pilot_notes_en": [
+  "On the preflight make sure that the remote switch is at the automatic position: at any other the impact switch does not work.",
+  "After a hard landing or a lightning strike look at the lamp of the unit and listen on {{fact:com.emergency_vhf}} before you turn the radio off.",
+  "Do not rely on the switch alone: if the forced landing is gentle it may feel nothing. Turn the unit on by hand."
+ ],
+ "related": [
+  "elt",
+  "elt_battery",
+  "elt_tray",
+  "elt_remote_switch",
+  "elt_antenna"
+ ],
+ "lessons": [
+  "E097",
+  "P115",
+  "P075",
+  "P098"
+ ],
+ "facts_used": [
+  "reg.elt_inspection_months",
+  "com.emergency_vhf"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 1, pp. S1-4, S1-6 and S1-10; Section 7, p. 7-71"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-64"
+  },
+  {
+   "id": "AIM",
+   "loc": "6-2-4, pp. 6-2-2 to 6-2-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9, p. 9-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تركيب المفتاح من الداخل: ثقل ونابض وتلامسان في أنبوب، ومكانه داخل الصندوق.",
+   "reason": "الملحق يقول إنه مفتاح يعمل بالقصور الذاتي ويحس القوى الطولية، وكتاب هيكل الطائرة يقول إنه على محور الطائرة الطولي. ما في الداخل من الرسم لتوضيح الفكرة. يؤكده دليل صانع الجهاز."
+  },
+  {
+   "claim_ar": "على صندوق الجهاز سهم يبين اتجاه التركيب.",
+   "reason": "معتاد في هذه الأجهزة، ولم نجده في صفحة من دليل الطائرة. يُطابق مع الجهاز المركب."
+  }
+ ]
+}

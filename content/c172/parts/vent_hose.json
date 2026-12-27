@@ -1,0 +1,100 @@
+{
+ "id": "vent_hose",
+ "no": 625,
+ "section": 1,
+ "group": "OO",
+ "ata": "21",
+ "name_ar": "خرطوم فتحة التهوية العلوية",
+ "name_en": "Overhead vent hose",
+ "function_ar": "المجرى الذي يوصل هواء مدخل الجناح إلى الفتحة العلوية قرب الزجاج الأمامي.",
+ "function_en": "The duct that brings air from the inlet in the wing to the upper vent near the windshield.",
+ "description_ar": "خرطوم فتحة التهوية العلوية (Overhead vent hose, ATA 21) هو الجزء المخفي بين مدخل الهواء في الجناح والفتحة التي تلمسها بيدك. الطائرة تتحرك، فيدخل الهواء من فتحة عند جذر الجناح، ويمشي في المجرى خلف البطانة، ثم يخرج قرب وجهك. ومخطط الدليل يبيّن المجرى نفسه يكمل إلى الخلف حتى فتحة الراكب الخلفي. المجسّم يرسم هنا فرع فتحة الطيار وحده. ليس في هذا الطريق مروحة، ولا يمر قرب العادم، فهو هواء خارجي فقط. وعيوبه كلها من نوع واحد: الهواء لا يصل. قد ينفصل المجرى عن الفتحة، أو ينضغط خلف البطانة، أو ينثقب، أو يسده عش حشرة أو قطعة قماش. مثال من الورشة: هواء فتحة الطيار ضعيف وهواء الجهة الأخرى قوي. المدخل في الجناح نظيف والفتحة تدور بسهولة. رفع الفني طرف البطانة فوجد المجرى قد خرج من مكانه، والهواء يضيع خلف البطانة.",
+ "description_en": "The overhead vent hose (ATA 21) is the hidden piece between the air inlet in the wing and the vent you touch with your hand. The airplane moves, so air enters an opening at the wing root, travels through the duct behind the lining, and comes out near your face. The manual's diagram shows the same duct continuing back to the rear passenger's vent. The model draws only the branch to the pilot's vent here. There is no fan on this path and it does not pass near the exhaust, so it is outside air only. Its faults are all of one kind: the air does not arrive. The duct can come off the vent, be crushed behind the lining, get a hole, or be blocked by an insect nest or a piece of cloth. A shop example: the air of the pilot's vent was weak and the other side was strong. The inlet in the wing was clean and the vent turned easily. The technician lifted the edge of the lining and found that the duct had slipped out of its place and the air was being lost behind the lining.",
+ "location_ar": "خلف البطانة في الزاوية العليا اليسرى قرب الزجاج الأمامي، ويمتد إلى داخل جذر الجناح الأيسر حتى حافته الأمامية.",
+ "location_en": "Behind the lining at the upper left corner near the windshield, running into the left wing root to its leading edge.",
+ "mesh_nodes": [
+  "vent_hose"
+ ],
+ "camera": {
+  "pos": [
+   1.25,
+   2.34,
+   -1.48
+  ],
+  "target": [
+   0.5,
+   1.87,
+   -0.55
+  ]
+ },
+ "explode": [
+  0.1,
+  0.22,
+  -0.1
+ ],
+ "inspection_ar": [
+  "قارن قوة الهواء بين الجهتين في الطيران: الفرق الواضح يعني انسداداً أو مجرى منفصلاً.",
+  "افحص مدخل الهواء في الجناح بالمصباح: لا عش ولا ورقة ولا قطعة قماش.",
+  "حين تُرفع البطانة افحص المجرى على طوله: لا ثقب ولا انضغاط ولا احتكاك بحافة معدنية.",
+  "افحص طرفيه وما يثبتهما: لا ارتخاء، والمجرى داخل على كامل مكانه.",
+  "ابحث عن أثر ماء حول المجرى والبطانة: قد يدخل المطر من مدخل الجناح."
+ ],
+ "inspection_en": [
+  "Compare the strength of the air on the two sides in flight: a clear difference means a blockage or a duct that has come off.",
+  "Inspect the air inlet in the wing with a flashlight: no nest, no leaf and no piece of cloth.",
+  "When the lining is off, inspect the duct along its length: no hole, no crushed place and no rubbing on a metal edge.",
+  "Inspect both ends and what holds them: not loose, and the duct is fully on in its place.",
+  "Look for traces of water around the duct and the lining: rain can enter from the inlet in the wing."
+ ],
+ "pilot_notes_ar": [
+  "على الأرض الهواء ضعيف حتى لو كان المجرى سليماً. احكم عليه في الطيران.",
+  "فتحة ضعيفة وحدها: جرّب أن تفتحها كاملة أولاً، ثم سجّلها للصيانة. لا تسحب البطانة بيدك.",
+  "في الفحص الخارجي انظر إلى مدخل الهواء عند جذر كل جناح، فهو أول هذا الطريق."
+ ],
+ "pilot_notes_en": [
+  "On the ground the air is weak even if the duct is good. Judge it in flight.",
+  "If only one vent is weak, first try opening it fully, then write it up for maintenance. Do not pull on the lining.",
+  "On the walk-around look at the air inlet at the root of each wing; it is the start of this path."
+ ],
+ "related": [
+  "overhead_vent",
+  "cabin_air_inlet",
+  "headliner",
+  "cabin_heat_air_controls"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-39 and 7-40 and Figure 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-57 to 7-59 and Figure 7-8"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المجرى خرطوم مرن بسلك أو حلقات، مثبت بمشبكين.",
+   "reason": "Figure 7-8 يبيّن المجرى واتجاه الهواء فيه فقط، ولا يسمي مادته ولا تثبيته؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "مساره في المجسّم: من خلف الفتحة إلى جذر الجناح، ثم من ثقب في الضلع الأول إلى الحافة الأمامية.",
+   "reason": "المخطط يبيّن البداية والنهاية ولا يبيّن المسار داخل الجناح؛ رُسم أقصر طريق معقول."
+  },
+  {
+   "claim_ar": "قطر المجرى ولونه.",
+   "reason": "لا مقاس في المصدر، واللون للتوضيح."
+  }
+ ]
+}

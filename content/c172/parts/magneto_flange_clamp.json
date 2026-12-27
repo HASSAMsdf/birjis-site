@@ -1,0 +1,97 @@
+{
+ "id": "magneto_flange_clamp",
+ "no": 581,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "ماسك شفة المغنيطو",
+ "name_en": "Magneto flange clamp",
+ "function_ar": "قطعة معدنية صغيرة تضغط شفة الماغنيتو على علبة الملحقات: تثبته في مكانه وتحفظ توقيته بعد ضبطه.",
+ "function_en": "A small metal piece that presses the magneto's flange on the accessory housing: it holds the magneto in place and keeps its timing once it is set.",
+ "description_ar": "ماسك شفة المغنيطو (Magneto flange clamp, ATA 74) قطعة معدنية قصيرة وسميكة تمسك الماغنيتو من شفته، وهي الحافة التي يستند بها إلى علبة الملحقات. طرف الماسك الأول يضغط على الشفة، وطرفه الثاني يستند إلى العلبة، وبينهما مسمار ملولب ثابت في العلبة عليه حلقة وصامولة. وفي المجسّم ماسكان لكل ماغنيتو، واحد على كل جانب. وللماسك عملان: يثبت الماغنيتو وهو يهتز مع المحرك، ويحفظ توقيته. فحين تُرخى الصامولتان قليلاً يمكن تدوير الماغنيتو كله زاوية صغيرة حول محوره. هكذا يضبط الفني لحظة فتح نقاط القطع على وضع المكبس، ثم يشد الصامولتين ويعيد الفحص. لذلك فالماسك المرتخي ليس مشكلة تثبيت فقط، فقد يدور الماغنيتو قليلاً ويتغير توقيته. وفي محركات أخرى لا يوجد ماسك، بل شقوق طويلة في الشفة نفسها تؤدي العمل نفسه. مثال من الورشة: يجد الفني لمعاناً جديداً على الشفة بجانب الماسك، فيعرف أن الماغنيتو تحرك. لا يكتفي بشد الصامولة، بل يفحص التوقيت أولاً.",
+ "description_en": "The magneto flange clamp (ATA 74) is a short, thick metal piece that grips the magneto by its flange, the rim with which it sits against the accessory housing. One end of the clamp presses on the flange, the other end rests on the housing, and between them a stud fixed in the housing carries a washer and a nut. In the model each magneto has two clamps, one on each side. The clamp has two jobs: it holds the magneto while it vibrates with the engine, and it keeps its timing. When the two nuts are slackened a little, the whole magneto can be turned through a small angle about its axis. That is how the technician sets the moment the breaker points open to the piston's position; then he tightens the nuts and checks again. So a loose clamp is not only a matter of attachment: the magneto may turn a little and its timing change. On other engines there is no clamp; long slots in the flange itself do the same work. A shop example: a technician finds a newly shiny patch on the flange beside the clamp and knows that the magneto has moved. He does not just tighten the nut; he checks the timing first.",
+ "location_ar": "على جانبي قاعدة كل ماغنيتو، حيث تلتقي شفته بعلبة الملحقات في مؤخرة المحرك.",
+ "location_en": "On both sides of the base of each magneto, where its flange meets the accessory housing at the back of the engine.",
+ "mesh_nodes": [
+  "magneto_flange_clamp"
+ ],
+ "camera": {
+  "pos": [
+   1.02,
+   1.55,
+   0.27
+  ],
+  "target": [
+   1.37,
+   1.46,
+   0
+  ]
+ },
+ "explode": [
+  -0.1,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الصامولتان: مشدودتان بعزم دليل الصيانة، ووسيلة الأمان التي يطلبها الدليل موجودة.",
+  "الماسك: بلا شق ولا انحناء، وطرفه جالس كاملاً على الشفة لا على حافتها.",
+  "ثبات الماغنيتو: لا يتحرك باليد، ولا أثر احتكاك أو لمعان جديد حول الماسك.",
+  "حشوة القاعدة: زيت يسيل من تحت الشفة يدل على حشوة تالفة أو تثبيت غير متساوٍ.",
+  "بعد أي إرخاء للصامولتين يُفحص توقيت الماغنيتو من جديد، ولو لم يُنزع من مكانه."
+ ],
+ "inspection_en": [
+  "The two nuts: tightened to the maintenance manual's torque, with the locking device the manual calls for in place.",
+  "The clamp: no crack and no bend, its end seated fully on the flange and not on its edge.",
+  "Security of the magneto: it does not move by hand, and there is no rubbing mark or fresh shine around the clamp.",
+  "The base gasket: oil running from under the flange points to a damaged gasket or an uneven attachment.",
+  "After any slackening of the two nuts the magneto's timing is checked again, even if the magneto was not removed."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الماسك في الفحص الخارجي المعتاد، لكن فحص المغانيط قبل الإقلاع يكشف توقيتاً تغير: هبوط غير معتاد، أو لا هبوط أبداً.",
+  "إذا اختلف الهبوط عما تعرفه من طائرتك بعد عمل على الماغنيتو فارجع إلى الصيانة قبل الإقلاع."
+ ],
+ "pilot_notes_en": [
+  "You do not see the clamp on a normal preflight inspection, but the magneto check before takeoff shows a timing that has changed: an unusual drop, or no drop at all.",
+  "If the drop differs from what you know of your airplane after work on a magneto, go back to maintenance before you take off."
+ ],
+ "related": [
+  "magnetos",
+  "accessory_housing",
+  "magneto_drive_gear",
+  "breaker_points",
+  "impulse_coupling"
+ ],
+ "lessons": [
+  "E083",
+  "E071",
+  "E028",
+  "E031",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-10 – 4-11, Figure 4-19; p. 4-30"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-29; Section 7, p. 7-28; p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة تثبيت ماغنيتو هذا المحرك: ماسكان على الشفة، أم شفة بشقوق طويلة، وعدد نقاط التثبيت.",
+   "reason": "كتالوج قطع صانع المحرك وصانع الماغنيتو لم يُفتح من هذا الجهاز. NAV III (القسم 7 ص 7-28 و7-34) يثبت مغناطيسين على علبة الملحقات ولا يذكر طريقة التثبيت، وPP الفصل 4 ص 4-10 يذكر الطريقتين: شفة بشقوق، أو شفة بماسك من كل جانب. الشكل يُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "حشوة تحت الشفة، والزيت من تحتها علامة على تلفها.",
+   "reason": "ملاحظة عامة معروفة في الورش؛ لم أجدها في صفحات PP التي قُرئت."
+  },
+  {
+   "claim_ar": "اللمعان بجانب الماسك دليل على حركة الماغنيتو.",
+   "reason": "معرفة عامة عن أثر الاحتكاك؛ المثال تعليمي."
+  }
+ ]
+}

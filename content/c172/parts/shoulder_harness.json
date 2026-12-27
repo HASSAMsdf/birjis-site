@@ -1,0 +1,109 @@
+{
+ "id": "shoulder_harness",
+ "no": 623,
+ "section": 1,
+ "group": "OO",
+ "ata": "25",
+ "name_ar": "حزام الكتف",
+ "name_en": "Shoulder harness strap",
+ "function_ar": "شريط النسيج المائل على الصدر، يمنع أعلى الجسم من الاندفاع إلى الأمام عند توقف مفاجئ.",
+ "function_en": "The webbing strap that crosses the chest and keeps the upper body from being thrown forward in a sudden stop.",
+ "description_ar": "حزام الكتف (Shoulder harness, ATA 25) هو الشريط الذي ينزل من بكرته في أعلى المقصورة، ويمر على الكتف، ثم يعبر الصدر مائلاً إلى لسان الحزام عند الورك. حزام الحوض يمسك وسطك في المقعد، وهذا يمسك أعلى جسمك فلا يصل صدرك ورأسك إلى اللوحة. والاثنان في الأحزمة المدمجة على لسان واحد، فتربطهما بحركة واحدة. وهو شريط عريض ومسطح لسبب: العرض يوزع الشد على مساحة أكبر من الصدر. فإذا التوى صار حافة ضيقة. والنسيج يضعف بمرور الوقت من الاستعمال والتنظيف والعمر، وأول علامة تراها هي التنسّل عند الأطراف. مثال من الساحة: ربطت طالبة حزامها بسرعة وفيه لفة عند الكتف. كان اللسان مقفلاً والبكرة تعمل، لكن النسيج يضغط بحافته. فكته وسحبته مسطحاً من الكتف إلى الورك، ثم ربطته من جديد قبل تشغيل المحرك.",
+ "description_en": "The shoulder harness (ATA 25) is the strap that comes down from its reel at the top of the cabin, passes over the shoulder, and crosses the chest at an angle to the belt's link at the hip. The lap belt holds your middle in the seat; this one holds your upper body, so your chest and head do not reach the panel. On the integrated belts both are on one link, so you fasten them in one movement. The strap is wide and flat for a reason: the width spreads the pull over more of the chest. If it is twisted it becomes a narrow edge. Webbing weakens with time from use, cleaning and age, and the first sign you see is fraying at the edges. A ramp example: a student fastened her belt quickly with a twist in it at the shoulder. The link was locked and the reel worked, but the webbing pressed with its edge. She opened it, pulled it flat from the shoulder to the hip, and fastened it again before engine start.",
+ "location_ar": "أمام صدر الطيار: من الكتف الداخلي القريب من وسط المقصورة إلى الورك الخارجي من جهة الباب.",
+ "location_en": "In front of the pilot's chest: from the inboard shoulder, near the middle of the cabin, to the outboard hip on the door side.",
+ "mesh_nodes": [
+  "shoulder_harness"
+ ],
+ "camera": {
+  "pos": [
+   1.36,
+   1.59,
+   -1.01
+  ],
+  "target": [
+   0.03,
+   1.19,
+   -0.28
+  ]
+ },
+ "explode": [
+  0.32,
+  0.08,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب الشريط كله ومرّره بين أصابعك: لا تنسّل ولا قطع ولا خيط مسحوب، وخصوصاً عند الحواف.",
+  "افحص الخياطة حيث يرجع الشريط على نفسه عند اللسان: لا خيط مقطوع ولا مفتوح.",
+  "ابحث عن بهتان اللون والبقع والأماكن القاسية: قد يكون النسيج أضعف مما يبدو.",
+  "تأكد أن الشريط يمر مسطحاً بلا لفة من بكرته إلى اللسان.",
+  "لا يُخاط الحزام المتضرر في الورشة باجتهاد: يُستبدل بنوع معتمد، أو يُصلح حسب مواصفات معتمدة."
+ ],
+ "inspection_en": [
+  "Pull out the whole strap and run it between your fingers: no fraying, no cut and no pulled thread, especially at the edges.",
+  "Inspect the stitching where the strap turns back on itself at the link: no broken or open stitch.",
+  "Look for faded color, stains and stiff places: the webbing may be weaker than it looks.",
+  "Make sure the strap runs flat, with no twist, from its reel to the link.",
+  "A damaged belt is not sewn in the shop by guesswork: it is replaced with an approved type, or repaired to approved specifications."
+ ],
+ "pilot_notes_ar": [
+  "مرّره فوق الكتف وعلى وسط الصدر، ولا تضعه تحت الذراع أبداً.",
+  "بعد الربط انحنِ ببطء إلى الأمام وتأكد أنك تصل إلى كل الأدوات.",
+  "إذا كان الحزام من النوع الذي يُضبط باليد فاضبط طوله حتى تجلس معتدلاً ولا يصل جسمك إلى اللوحة."
+ ],
+ "pilot_notes_en": [
+  "Pass it over the shoulder and across the middle of the chest, and never put it under the arm.",
+  "After fastening, lean forward slowly and make sure you can reach all the controls.",
+  "If the belt is the type adjusted by hand, set its length so you can sit erect and your body does not reach the panel."
+ ],
+ "related": [
+  "safety_belts",
+  "inertia_reel",
+  "belt_buckle",
+  "belt_anchor",
+  "pilot_seat"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-15 and 7-17; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-23 and 7-24; Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-46 b, p. 9-37"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشريط ينزل على الكتف الداخلي ويعبر إلى الورك الخارجي.",
+   "reason": "من Figure 7-4؛ النص يذكر بكرتي المقعدين الأماميين على خط وسط المقصورة ولا يصف مسار الشريط."
+  },
+  {
+   "claim_ar": "طرف الشريط المطوي والمخيط والزر المعدني قرب اللسان.",
+   "reason": "من الرسم الصغير نفسه؛ شكل الخياطة ووظيفة الزر يُطابقان مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "لا يوضع حزام الكتف تحت الذراع.",
+   "reason": "قاعدة سلامة عامة معروفة؛ لم ترد في الصفحات المفتوحة من مصادر هذه البطاقة."
+  }
+ ]
+}

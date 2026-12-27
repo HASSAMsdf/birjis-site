@@ -1,0 +1,109 @@
+{
+ "id": "hose_fire_sleeve",
+ "no": 575,
+ "section": 1,
+ "group": "LL",
+ "ata": "73",
+ "name_ar": "غلاف الخرطوم المقاوم للنار",
+ "name_en": "Hose fire sleeve",
+ "function_ar": "كمّ من نسيج يقاوم النار يُلبس فوق خرطوم الوقود، فيؤخر وصول الحرارة واللهب إليه.",
+ "function_en": "A sleeve of fire-resistant fabric worn over a fuel hose, delaying heat and flame from reaching it.",
+ "description_ar": "غلاف الخرطوم المقاوم للنار (Hose fire sleeve, ATA 73) كمّ سميك يُلبس فوق الخرطوم ويُشد عند وصلتيه بأطواق من الفولاذ. لا يمر فيه وقود ولا يحمل ضغطاً. عمله الوقت: إذا اشتعلت حجرة المحرك تأخر احتراق الخرطوم تحته، وتلك المدة يحتاجها الطيار ليقطع الوقود. وفي الأيام العادية يخفف عن الخرطوم حرارة العادم القريب، ويحميه من الاحتكاك. ويصفه كتاب FAA لهياكل الطائرات وسيلة يضيفها الصانع فوق بعض الخطوط المرنة أو الصلبة. لكن له عيباً يعرفه الفنيون: يغطي ما تحته. وإذا تشبع بالزيت أو الوقود صار فتيلاً، لا واقياً. رُسم هنا على الخرطوم الذاهب إلى وحدة التحكم وقُصر قليلاً عند طرفه حتى يظهر الخرطوم. مثال من الورشة: كمّ نظيف الشكل، لكنه ثقيل ولين. عصره الفني فخرج زيت، فاستبدله وبحث عن مصدر الزيت فوقه.",
+ "description_en": "The hose fire sleeve (ATA 73) is a thick sleeve worn over the hose and held at its two fittings by steel bands. No fuel passes through it and it bears no pressure. Its work is time: if the engine compartment catches fire the hose under it burns later, and the pilot needs that time to cut off the fuel. On ordinary days it eases the heat of the nearby exhaust on the hose and guards it from rubbing. The FAA airframe handbook describes it as something the manufacturer adds over some flexible or rigid lines. But it has a drawback that technicians know: it hides what is under it. And once it is soaked with oil or fuel it becomes a wick, not a guard. It is drawn here on the hose that goes to the control unit, cut a little short at its end so that the hose can be seen. A shop example: a sleeve that looked clean but was heavy and soft. The technician squeezed it and oil came out; he replaced it and looked for the source of the oil above it.",
+ "location_ar": "فوق خرطوم الوقود من المضخة الميكانيكية إلى وحدة التحكم، في مؤخرة المحرك وتحته، حيث يمر قرب العادم.",
+ "location_en": "Over the fuel hose from the engine-driven pump to the control unit, at the rear of the engine and under it, where it passes near the exhaust.",
+ "mesh_nodes": [
+  "hose_fire_sleeve"
+ ],
+ "camera": {
+  "pos": [
+   1.82,
+   1.44,
+   -0.98
+  ],
+  "target": [
+   1.5,
+   1.16,
+   -0.05
+  ]
+ },
+ "explode": [
+  0,
+  -0.1,
+  -0.1
+ ],
+ "inspection_ar": [
+  "اعصر الكمّ بيدك على طوله: ليونة أو رطوبة أو رائحة وقود تعني أنه تشبع، فيُستبدل ويُبحث عن المصدر.",
+  "افحص طرفيه: الطوق موجود ومشدود، والنسيج لم ينسل عنده.",
+  "ابحث عن بقعة متفحمة أو قاسية أو بيضاء، فهي تدل على مكان حرارة يجب إبعاد الخرطوم عنه.",
+  "تذكر أن الخرطوم تحته لا يُرى: افحصه من الطرفين، واتبع عمره وطريقة فحصه من دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Squeeze the sleeve along its length: softness, moisture or a smell of fuel means that it is soaked; it is replaced and the source is looked for.",
+  "Inspect its two ends: the band is there and tight, and the fabric has not frayed at it.",
+  "Look for a charred, hard or white patch, because it marks a hot place that the hose must be kept away from.",
+  "Remember that the hose under it cannot be seen: inspect it from both ends, and follow its life and the way to inspect it in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "هذا الكمّ يعطيك وقتاً ولا يطفئ ناراً. في حريق المحرك نفذ خطوات دليل طائرتك فوراً، وأولها ما يقطع الوقود.",
+  "إن رأيت من فتحة الغطاء نسيجاً متدلياً أو محترقاً حول خرطوم فلا تطر قبل أن يراه فني."
+ ],
+ "pilot_notes_en": [
+  "This sleeve gives you time; it does not put out a fire. In an engine fire carry out the steps of your airplane's manual at once, those that cut off the fuel first.",
+  "If through the cowling opening you see fabric hanging or burned round a hose, do not fly before a technician has seen it."
+ ],
+ "related": [
+  "engine_fuel_pump",
+  "servo_fuel_hose",
+  "firewall_fuel_hose",
+  "exhaust_riser",
+  "firewall"
+ ],
+ "lessons": [
+  "E099",
+  "E032",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 14, pp. 14-23 – 14-24, Figures 14-34 – 14-36 (fire sleeve held by steel clamps at the end fittings)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Engine Fire in Flight, p. 3-7 (mixture and fuel shutoff first)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine Fire in Flight, p. 3-10"
+  },
+  {
+   "id": "PP",
+   "loc": "Glossary, p. G-12 (fire sleeve)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-49, p. 8-26 (hoses and fuel lines protected from exhaust heat)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-21 (shrouds round flexible hoses)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على خرطوم وحدة التحكم في 172S كمّ مقاوم للنار.",
+   "reason": "لا صفحة في دليل معلومات الطائرة تذكره؛ وصفه من كتاب FAA العام لخطوط الوقود. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "كمّ مشبع بالزيت أو الوقود يعمل كفتيل.",
+   "reason": "معرفة ورشة عامة لم تُربط بصفحة."
+  }
+ ]
+}

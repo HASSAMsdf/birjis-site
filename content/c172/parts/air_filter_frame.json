@@ -1,0 +1,92 @@
+{
+ "id": "air_filter_frame",
+ "no": 561,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "إطار مرشح الهواء",
+ "name_en": "Air filter frame",
+ "function_ar": "إطار معدني يشد العنصر المطوي ويحفظ شكله، ويُحكمه على مقعده فلا يلتف الهواء حوله.",
+ "function_en": "A metal frame that holds the folded element in shape and seals it on its seat, so that no air goes round it.",
+ "description_ar": "إطار مرشح الهواء (Air filter frame, ATA 71) يجعل من مادة طرية قطعة يمكن تركيبها وفكها. يحيط بالعنصر من جوانبه الأربعة، وتعبر وجهه قضبان رفيعة تمنع الطيات من الانثناء تحت سحب المحرك. ويصف كتاب FAA لمحركات الطائرات بناءً من هذا النوع: إطار من سبيكة ألومنيوم فيه شبكة عميقة الطيات. لكن أهم مكان في الإطار حافته. الهواء يأخذ أسهل طريق، فإذا بقيت فرجة بين الإطار ومقعده مر منها بدل أن يمر من المرشح، ومر معه الغبار. لذلك قد يكون العنصر جديداً والمحرك يبتلع غباراً. مثال من الورشة: وجد فني خطاً رفيعاً من الغبار على جدار صندوق الهواء، يبدأ من زاوية واحدة. قارن الخط بالإطار فرأى زاوية مثنية قليلاً لا تلامس مقعدها. الأثر دلّه على مكان العيب قبل أن يقيس شيئاً.",
+ "description_en": "The air filter frame (ATA 71) turns a soft material into a part that can be fitted and removed. It surrounds the element on its four sides, and thin bars cross its face so that the pleats do not bend under the engine's suction. The FAA powerplant handbook describes a construction of this kind: an aluminum alloy frame with a deeply pleated screen in it. But the most important place on the frame is its edge. Air takes the easiest way, so if a gap is left between the frame and its seat it goes through the gap instead of the filter, and the dust goes with it. That is why an element can be new while the engine is swallowing dust. A shop example: a technician found a thin line of dust on the wall of the air box, starting from one corner. He compared the line with the frame and saw a corner that was slightly bent and did not touch its seat. The trace led him to the fault before he measured anything.",
+ "location_ar": "حول العنصر المطوي، في فتحة دخول الهواء أسفل مقدمة غطاء المحرك، مستنداً إلى صندوق الهواء خلفه.",
+ "location_en": "Round the folded element, in the air intake low on the front of the engine cowling, resting against the air box behind it.",
+ "mesh_nodes": [
+  "air_filter_frame"
+ ],
+ "camera": {
+  "pos": [
+   2.44,
+   1.26,
+   0.29
+  ],
+  "target": [
+   2.05,
+   1.12,
+   0
+  ]
+ },
+ "explode": [
+  0.05,
+  -0.1,
+  0
+ ],
+ "inspection_ar": [
+  "ضع الإطار على سطح مستوٍ بعد فكه: زاوية مرفوعة تعني التواءً، والإطار الملتوي لا يُحكم.",
+  "افحص الزوايا والقضبان بحثاً عن شق أو مثبت مرتخٍ؛ قضيب سائب يمزق الطيات خلفه.",
+  "افحص الحافة التي تستند إلى المقعد، وابحث خلفها في صندوق الهواء عن خطوط غبار تبدأ من مكان الفرجة.",
+  "بعد التركيب تأكد أن المثبتات كلها موجودة وأن الإطار جالس على مقعده من كل الجهات."
+ ],
+ "inspection_en": [
+  "Lay the frame on a flat surface once it is out: a raised corner means that it is twisted, and a twisted frame does not seal.",
+  "Inspect the corners and the bars for a crack or a loose fastening; a loose bar tears the pleats behind it.",
+  "Inspect the edge that rests on the seat, and look behind it in the air box for lines of dust that start where the gap is.",
+  "After fitting, make sure that all the fasteners are there and that the frame sits on its seat on every side."
+ ],
+ "pilot_notes_ar": [
+  "من فتحة الهواء ترى الإطار وقضبانه: يجب أن يكون مستقيماً في مكانه، لا مائلاً ولا غائراً من جهة.",
+  "إن رأيته يتحرك أو مائلاً فلا تدفعه بيدك لتعدله. أبلغ الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Through the air intake you can see the frame and its bars: it should stand straight in its place, not tilted or sunk on one side.",
+  "If you see it move or tilt, do not push it straight by hand. Tell maintenance before the flight."
+ ],
+ "related": [
+  "induction_air_filter",
+  "air_filter_element",
+  "air_box",
+  "cowl_lower"
+ ],
+ "lessons": [
+  "E079",
+  "E013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-2 (aluminum alloy frame and pleated screen, Figure 3-6)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Air Induction System, p. 7-22; Section 6, p. 6-23 (air intake filter)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-35; Section 4, p. 4-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لإطار مرشح 172S قضبان تعبر وجهه، ومادته معدن.",
+   "reason": "دليل المعلومات لا يصف الإطار؛ الشكل من كتاب FAA العام ومن العادة في مرشحات من هذا النوع. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "خطوط الغبار خلف الإطار تدل على مكان الفرجة.",
+   "reason": "استنتاج من مرور الهواء وممارسة ورشة عامة، بلا صفحة صريحة."
+  }
+ ]
+}

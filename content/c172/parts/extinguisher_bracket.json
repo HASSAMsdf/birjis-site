@@ -1,0 +1,104 @@
+{
+ "id": "extinguisher_bracket",
+ "no": 630,
+ "section": 1,
+ "group": "OO",
+ "ata": "26",
+ "name_ar": "حامل المطفأة",
+ "name_en": "Extinguisher bracket",
+ "function_ar": "الحامل والطوق اللذان يثبتان المطفأة بالأرضية، ويُفتحان باليد بسرعة عند الحريق.",
+ "function_en": "The bracket and clamp that hold the extinguisher to the floor and open quickly by hand in a fire.",
+ "description_ar": "حامل المطفأة (Extinguisher bracket, ATA 26) له عملان متعاكسان. الأول أن يمسك الأسطوانة بقوة حتى لا تتحرك في الاضطراب أو الهبوط القاسي. والثاني أن يتركها فوراً حين تحتاجها يدك. لذلك فيه قاعدة على الأرضية تجلس فيها الأسطوانة، وطوق يلتف حولها ويُفتح باليد بلا أداة. وأول خطوة في استعمال المطفأة هي فتح هذا الطوق، قبل سحب المسمار. والدليل صريح: بعد إعادة التعبئة ترجع المطفأة إلى حاملها، ولا تُترك سائبة على رف أو مقعد. فالأسطوانة السائبة ثقيلة، وقد تتدحرج نحو الدواسات أو تضرب أحداً. مثال من الورشة: أُخرجت المطفأة للفحص ثم وُضعت في الحامل والطوق غير مقفل. بدت في مكانها. هزّها الفني بيده فتحركت، فأقفل الطوق ثم فتحه وأقفله مرة ثانية ليتأكد أنه يعمل في الحالتين.",
+ "description_en": "The extinguisher bracket (ATA 26) has two opposite jobs. The first is to hold the bottle firmly so it does not move in turbulence or a hard landing. The second is to let it go at once when your hand needs it. So it has a base on the floor in which the bottle sits, and a clamp that goes around it and opens by hand with no tool. The first step in using the extinguisher is to open this clamp, before the pin is pulled. The manual is clear: after recharging, the extinguisher goes back to its bracket and is not left loose on a shelf or a seat. A loose bottle is heavy; it can roll toward the pedals or hit someone. A shop example: the extinguisher was taken out for inspection and then put in the bracket with the clamp not latched. It looked in place. The technician shook it by hand and it moved, so he latched the clamp, then opened and latched it once more to make sure it worked both ways.",
+ "location_ar": "على أرضية المقصورة بين المقعدين الأماميين، تحت أسطوانة المطفأة وحولها.",
+ "location_en": "On the cabin floor between the two front seats, under the extinguisher's bottle and around it.",
+ "mesh_nodes": [
+  "extinguisher_bracket"
+ ],
+ "camera": {
+  "pos": [
+   0.36,
+   0.97,
+   -0.43
+  ],
+  "target": [
+   0.17,
+   0.67,
+   -0.01
+  ]
+ },
+ "explode": [
+  -0.28,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "هزّ المطفأة بيدك وهي مثبتة: لا تتحرك ولا تصدر صوتاً في حاملها.",
+  "افتح الطوق وأقفله باليد: يفتح من أول حركة بلا أداة، ثم يمسك بإحكام.",
+  "افحص براغي الحامل والأرضية حولها: لا ارتخاء ولا شق.",
+  "افحص الطوق والقفل: لا انثناء ولا صدأ ولا تعب عند موضع الطي.",
+  "تأكد أن لا شيء موضوع فوق الطوق، وأن المقعدين لا يمنعان اليد من الوصول إليه."
+ ],
+ "inspection_en": [
+  "Shake the extinguisher by hand while it is held: it does not move or rattle in its bracket.",
+  "Open and latch the clamp by hand: it opens on the first movement with no tool, then holds firmly.",
+  "Inspect the bracket's screws and the floor around them: no looseness and no crack.",
+  "Inspect the clamp and its latch: no bend, no rust and no fatigue where the metal is folded.",
+  "Make sure nothing is lying on the clamp and the seats do not keep the hand from reaching it."
+ ],
+ "pilot_notes_ar": [
+  "جرّب مرة على الأرض وبإذن مدربك أن تجد الطوق بيدك وأنت جالس ومربوط.",
+  "في شرح الركاب بيّن لهم الطوق أيضاً: كيف يُفتح، لا أين المطفأة فقط.",
+  "لا تعلّق على الحامل حقيبة أو سلك سماعة. ما يتعلق به يؤخرك وقت الحريق."
+ ],
+ "pilot_notes_en": [
+  "Once on the ground, and with your instructor's permission, practice finding the clamp by hand while seated and belted.",
+  "In the passenger briefing show them the clamp too: how it opens, not only where the extinguisher is.",
+  "Do not hang a bag or a headset cord on the bracket. Anything caught on it delays you in a fire."
+ ],
+ "related": [
+  "fire_extinguisher",
+  "extinguisher_gauge",
+  "floor_panel",
+  "seats_rails"
+ ],
+ "lessons": [
+  "E099",
+  "P096",
+  "P071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-49 and 7-50; Section 6, p. 6-20 (mounting clamp)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-71 and 7-72; Section 6, p. 6-20"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القاعدة والطوق وقفله وعدد البراغي.",
+   "reason": "الدليلان يذكران حاملاً وطوقاً أو أكثر ولا يرسمانهما؛ الشكل يُطابق مع كتالوج القطع أو صورة الطائرة."
+  },
+  {
+   "claim_ar": "الحامل بين المقعدين الأماميين في كل طائرات 172S.",
+   "reason": "دليل NAV III يقول بين المقعدين، ودليل الطراز الأقدم يقول على الأرضية قرب مقعد الطيار؛ المكان في طائرة بعينها يُطابق معها."
+  },
+  {
+   "claim_ar": "بطانة المطاط بين الأسطوانة والحامل.",
+   "reason": "أُضيفت للرسم حتى لا يحتك المعدن بالمعدن؛ لا ذكر لها في المصدر."
+  },
+  {
+   "claim_ar": "الطوق يُفتح باليد بلا أداة ومن أول حركة.",
+   "reason": "الدليلان يطلبان إرخاء الطوق أولاً لإخراج الأسطوانة، ولا يصفان كيف يُفتح ولا يقولان إنه بلا أداة؛ يُطابق مع الطائرة نفسها."
+  }
+ ]
+}

@@ -6,6 +6,8 @@
 // A thickness, a number of screws or a bend below is a choice of the picture, not a dimension of the aircraft.
 // the numbers that servo.js needs too: it draws what is inside these bodies. UNIT, from the middle of the control unit: the throttle's shaft and the mixture valve's spindle; DIVY: the height of the flow divider above the middle of the engine
 export const UNIT = { TX: -0.02, MX: 0.014, MZ: -0.043 }, DIVY = 0.155;
+// and airflow.js: the ways of the three hoses ahead of the firewall, in the aircraft's axes (strainer to pump, pump to control unit, control unit to flow divider); it draws them round the line drawn here
+export const HOSES = {};
 export function fuel(K) {
   const { THREE, V, M, HP, rad, lerp, redraw, detail, pair, find, merge, at, box, cyl, lathe, sweep, solid, outward, ringSoup, wingPt, wingAt, onWing, both, fwS, FLOOR, EX, EY, CYL, DOOR, mx, halfAt, sectionAt } = K;
   const E = (x, y, z) => [EX + x, EY + y, z], AMBER = K.sys("fuel"), add = (a, b) => a.map((v, i) => v + b[i]);
@@ -60,7 +62,7 @@ export function fuel(K) {
     redraw("engine_fuel_pump", merge([bodyP, ...rim, top, neck, plate, ...bolts, ...port(1, [0, 0, -1]), ...port(-1, [-0.5, 0, 0.866]), ...drain])); }
 
   // ===== the fuel/air control unit under the engine: the throttle body, its bore fore and aft between two square flanges, the round regulator on its right and the fuel metering block on its left. The throttle's shaft and
-  // the mixture valve's spindle stand across the regulator's axis (powerplant handbook, figure 2-31), upright here, and their levers swing under the unit. The idle valve comes into the same bore of the block from the other end, the top (figure 2-34); its lever is joined
+  // the mixture valve's spindle stand across the regulator's axis (powerplant handbook, figure 2-31), upright here, and their levers (airflow.js) swing under the unit. The idle valve comes into the same bore of the block from the other end, the top (figure 2-34); its lever is joined
   // to the throttle's shaft by a link with a wheel in the middle that makes it longer or shorter (figure 2-47). The block stands out past the flanges, so that the lines screwed into its ends (fuel in and the return behind, metered fuel out in front) pass beside them
   const F = E(0.05, -0.27, 0), FIN = [-0.0265, 0.0068, -0.0478], FRT = [-0.0265, -0.0155, -0.0478], FOUT = [0.0305, 0.002, -0.0478];   // from the middle of the unit: fuel in, the return line, metered fuel out
   { const N = 12, ringAt = (x, f) => Array.from({ length: N }, (_, i) => { const g = ((i + 0.5) / N) * 2 * Math.PI, c = Math.cos(g), n = Math.sin(g), r = f(c, n); return [F[0] + x, F[1] + r * c, F[2] + r * n]; }), sq = (x) => ringAt(x, (c, n) => 0.037 / (Math.abs(c) ** 9 + Math.abs(n) ** 9) ** (1 / 9)), rd = (x, r) => ringAt(x, () => r);   // sq: the edge of a square flange (a point of the ring stands on each corner), rd: a circle
@@ -69,13 +71,12 @@ export function fuel(K) {
     const nuts = [-0.0385, 0.0385].flatMap((x) => [-1, 1].flatMap((a) => [-1, 1].map((b) => hex([F[0] + x, F[1] + a * 0.03, F[2] + b * 0.03], [1, 0, 0], 0.005, 0.006))));
     const reg = turn([[0.021, 0.028], [0.021, 0.036], [0.0355, 0.039], [0.0355, 0.0485], [0.0275, 0.0495], [0.0235, 0.0555], [0.011, 0.058], [0.011, 0.0625], [0, 0.0625]], F, [0, 0, 1], 13), rs = ringOf(5, 0.0315, (a, b) => hex([F[0] + a, F[1] + b, F[2] + 0.0503], [0, 0, 1], 0.0032, 0.0035), rad(22.5));
     const { TX, MX, MZ } = UNIT, post = (x, z, r, a, b) => turn([[r, a], [r, b], [r * 0.52, b], [r * 0.52, b + 0.0072]], [F[0] + x, F[1], F[2] + z], [0, -1, 0], 10), block = [at(box(0.058, 0.044, 0.028), F[0] + 0.002, F[1] - 0.004, F[2] - 0.043), post(TX, 0, 0.0115, 0.0305, 0.0385), post(MX, MZ, 0.0095, 0.026, 0.0315)];
-    const lever = (x, y, z, g, l) => { const c = Math.cos(rad(g)), s = Math.sin(rad(g)), q = (k, h) => [F[0] + x + c * k, F[1] + y + h, F[2] + z + s * k]; return [at(box(l, 0.0032, 0.0095), ...q(l / 2, 0), 0, -rad(g)), hex(q(0, -0.0037), [0, 1, 0], 0.0058, 0.005), at(cyl(0.0036, 0.0036, 0.009, 8), ...q(l - 0.006, -0.004))]; };
     // on top, between the unit and the sump: a short arm on the throttle's shaft, one on the idle valve, both square to the link that joins their ends, the link under the first and over the second
     const ln = Math.hypot(MX - TX, MZ), ax = [MZ / ln, 0, (TX - MX) / ln], end = (x, z, y) => add(F, [x + ax[0] * 0.016, y, z + ax[2] * 0.016]), T1 = end(TX, 0, 0.0329), I1 = end(MX, MZ, 0.0329), UPW = [0, 1, 0];
     const arm = (x, z, y0, y) => [turn([[0.0085, y0], [0.0085, y - 0.0012], [0.0042, y - 0.0012], [0.0042, y + 0.0036], [0, y + 0.0036]], [F[0] + x, F[1], F[2] + z], UPW, 8), at(box(0.0225, 0.0022, 0.0076), F[0] + x + ax[0] * 0.0085, F[1] + y, F[2] + z + ax[2] * 0.0085, 0, Math.atan2(-ax[2], ax[0])), hex([F[0] + x, F[1] + y + 0.0021, F[2] + z], UPW, 0.0058, 0.0022)];
     const idle = [...arm(TX, 0, 0.03, 0.0357), ...arm(MX, MZ, 0.017, 0.0301), sweep([T1, I1], [0.0017, 0.0017], [0, 1, 0], 6), along(cyl(0.0048, 0.0048, 0.0045, 10), T1.map((v, i) => (v + I1[i]) / 2), I1.map((v, i) => v - T1[i])), hex(add(T1, [0, 0.0018, 0]), UPW, 0.0026, 0.007), hex(add(I1, [0, -0.0015, 0]), UPW, 0.0026, 0.0068)];
     const fit = (p, k, q) => [turn([[q * 0.9, 0], [q * 0.9, 0.007]], add(F, p), [k, 0, 0], 8), hex(add(F, [p[0] + k * 0.0105, p[1], p[2]]), [1, 0, 0], q, 0.0075)];
-    redraw("fuel_air_control_unit", merge([shell, wall, ...nuts, reg, ...rs, ...block, ...lever(TX, -0.0425, 0, 250, 0.05), ...lever(MX, -0.0355, MZ, 250, 0.046), ...idle, ...fit(FIN, -1, 0.0092), ...fit(FRT, -1, 0.008), ...fit(FOUT, 1, 0.0072)])); }
+    redraw("fuel_air_control_unit", merge([shell, wall, ...nuts, reg, ...rs, ...block, ...idle, ...fit(FIN, -1, 0.0092), ...fit(FRT, -1, 0.008), ...fit(FOUT, 1, 0.0072)])); }
 
   // ===== the flow divider on top of the engine, astride the ridge where the two halves of the case meet: a small round body with the fittings, on it the cover held by screws round the edge of its diaphragm, and the dome of its
   // spring. The fuel comes in by the larger fitting on the left; from the other four, set round the body, a line goes to each nozzle
@@ -147,7 +148,7 @@ export function fuel(K) {
       [[P[0] - 0.0175, P[1] + 0.0195, P[2] + 0.0303], [1.326, 1.302, -0.036], [1.318, 1.27, -0.035], [1.325, 1.18, -0.045], [1.39, 1.1, -0.06], [1.56, 1.079, -0.065], [1.7, 1.092, -0.052], [1.76, F[1] + FIN[1], FIN[2] + F[2]], f(FIN, -0.012)]];
     const thin = [f(FOUT, 0.012), f(FOUT, 0.022), [1.892, 1.1035, -0.063], [1.886, 1.115, -0.105], [1.866, 1.153, -0.138], [1.857, 1.24, -0.155], [1.855, 1.38, -0.154], [1.853, 1.45, -0.152], [1.849, 1.495, -0.144], [1.835, 1.518, -0.124], [1.808, 1.5235, -0.088], [1.79, 1.5225, -0.05], DIV(270, 0.0325)];
     redraw("fuel_tank", merge([duct(down(1), 0.009, 24), duct(down(-1), 0.009, 24), ...run.map((p, i) => duct(p, 0.0085, [7, 22, 10, 18, 16, 22][i])), duct(thin, 0.0042, 28, 6), hex(fwd, tilt, 0.0125, 0.01), hex([fwS.x - 0.012, 0.784, -0.027], tilt, 0.0125, 0.01)]), "fuel_lines");
-    find("fuel_lines").userData.flowPath = [...down(-1), ...run.flat(), ...thin]; }
+    Object.assign(HOSES, { wall: run[4], servo: run[5], thin }); find("fuel_lines").userData.flowPath = [...down(-1), ...run.flat(), ...thin]; }
 
   // ===== the rotor of the selector valve: a cone that turns in the body, its passage open to both sides and to the back (the handle on BOTH), its stem up to the handle
   { const S0 = [0.55, FLOOR + 0.03, 0], c = (x, y, z) => add(S0, [x, y, z]);
@@ -155,10 +156,10 @@ export function fuel(K) {
     const mouth = (g) => { const d = [Math.cos(rad(g)), -0.162, Math.sin(rad(g))], p = c(0, 0.0006, 0); return [turn([[0.0088, 0.0155], [0.0088, 0.0207], [0.007, 0.0207], [0.007, 0.0195]], p, d, 12), turn([[0, 0.0185], [0.0071, 0.0185], [0.0071, 0.0199], [0, 0.0199]], p, d, 10)]; }, M3 = [90, -90, 180].map(mouth);
     detail("selector_rotor", "fuel_selector_valve", [[merge([cone, rib, key, ...M3.map((m) => m[0])]), M.metal], [merge(M3.map((m) => m[1])), M.dark]], { system: "fuel", internal: true, explode: [0, 0.2, 0], look: [-0.7, 0.55, 0.9] }); }
 
-  // ===== under the head of the strainer, round the standpipe: the bowl, open at the top, where water and dirt settle, with the washer and the nut that hold it and the boss for its drain; and in it the screen the fuel passes on
+  // ===== under the head of the strainer, round the standpipe: the bowl, open at the top, where water and dirt settle, with the washer and the nut that hold it and the boss for its drain (the gasket between the two: airflow.js); and in it the screen the fuel passes on
   // its way up to the outlet. Both come down off the pipe
   { const cup = at(lathe([[0.0255, 0.0165], [0.0305, 0.0165], [0.0305, 0.0125], [0.0275, 0.0115], [0.0272, -0.017], [0.0235, -0.0245], [0.0145, -0.0282], [0.0112, -0.0282], [0.0112, -0.0298], [0.0062, -0.0298], [0.0062, -0.0385], [0, -0.0385]], 18, "y"), ...S), nut = hex(add(S, [0, -0.0336, 0]), [0, 1, 0], 0.0098, 0.0072), lining = solid(outward(ringSoup([0.0165, -0.016, -0.0225, -0.0262].map((h, i) => { const r = [0.0255, 0.0252, 0.022, 0.0001][i]; return Array.from({ length: 18 }, (_, k) => { const g = (k / 18) * 2 * Math.PI; return [S[0] + r * Math.cos(g), S[1] + h, S[2] + r * Math.sin(g)]; }); }), false, false)).map((v, i, T) => T[i - (i % 9) + [0, 1, 2, 6, 7, 8, 3, 4, 5][i % 9]]), 40);
-    detail("strainer_bowl", "fuel_strainer", [[merge([cup, nut, lining]), M.metal], [merge([turn([[0.0258, 0.0163], [0.0258, 0.0172], [0.0302, 0.0172], [0.0302, 0.0163]], S, [0, 1, 0], 18), turn([[0, -0.0262], [0.0046, -0.0262], [0.0046, -0.0254], [0, -0.0254]], S, [0, 1, 0], 12)]), M.rubber]], { system: "fuel", internal: true, explode: [0, -0.19, 0], look: [0.9, 0.55, -1] });
+    detail("strainer_bowl", "fuel_strainer", [[merge([cup, nut, lining]), M.metal], [merge([turn([[0, -0.0262], [0.0046, -0.0262], [0.0046, -0.0254], [0, -0.0254]], S, [0, 1, 0], 12)]), M.rubber]], { system: "fuel", internal: true, explode: [0, -0.19, 0], look: [0.9, 0.55, -1] });
     detail("strainer_screen", "fuel_strainer", [[turn([[0.0135, 0.0185], [0.0205, 0.0185], [0.0205, 0.0155], [0.0165, 0.015], [0.0165, -0.0135], [0.0178, -0.0142], [0.0178, -0.0165], [0.0054, -0.0165], [0.0054, -0.0148], [0.016, -0.0148]], S, [0, 1, 0], 18), M.metal], [merge([at(holes(0.0168, -0.0125, 0.0142, 6, 18, 0.62), ...S), turn([[0.0054, 0.0165], [0.0134, 0.0165], [0.0134, 0.0174], [0.0054, 0.0174], [0.0054, 0.0165]], S, [0, 1, 0], 14)]), M.dark]], { system: "fuel", internal: true, explode: [0, -0.1, 0], look: [0.9, 0.35, -1] }); }
 
   // ===== inside the auxiliary pump: the armature of the electric motor (slotted core, windings, commutator and its two brushes) between the two field magnets, on the shaft that drives the pump
@@ -182,4 +183,13 @@ export function fuel(K) {
   { const one = (s) => { const p = add(P, [0, 0.0195, 0.0112 * s]), d = [0, s, 0], q = (k) => add(p, [0, s * k, 0]);   // s 1: opens up (outlet), -1: opens down (inlet)
       return [merge([turn([[0.0052, -0.0055], [0.0092, -0.0055], [0.0092, -0.0015], [0.0078, -0.0015], [0.0078, -0.0025], [0.0052, -0.0025], [0.0052, -0.0055]], p, d, 12), turn([[0, -0.0015], [0.0014, -0.0015], [0.0014, 0.0068], [0.0036, 0.0068], [0.0036, 0.008], [0, 0.008]], p, d, 8), spring(p, (t) => lerp(0.0048, 0.0028, t), s * -0.0008, s * 0.0064, 3, 0.00055)]), turn([[0, -0.0025], [0.0068, -0.0025], [0.0068, -0.0012], [0, -0.0012]], p, d, 14)]; }, v = [one(1), one(-1)];
     detail("engine_pump_valves", "engine_fuel_pump", [[merge(v.map((m) => m[0])), M.metal], [merge(v.map((m) => m[1])), M.dark]], { system: "fuel", internal: true, explode: [0, 0.14, -0.1], look: [-0.7, 0.45, -1] }); }
+
+  // ===== the filler caps, one on each wing, at the place model.js gave them (h: up from the middle of the old disc, as in skins.js, which draws the neck, the gasket and the vent's valve under the cap). The manuals say only that both caps are vented;
+  // what such a cap looks like: figure 1-32 of the FAA general handbook, a round plate with a thick rim, a grip across its top that the fingers go under, a narrower plug below. The grip's hinge, the vent's mouth and the two ears that lock the plug are choices of the picture
+  { const cap = (s) => { const [x, y, z] = wingPt(0.88 * s, 0.25, 1, 0.004), T = (prof, n = 22, c = 40) => turn(prof, [x, y, z], [0, 1, 0], n, c), bx = (l, h, w, a, u, b, r = 0) => at(box(l, h, w), x + a, y + u, z + b, r, 0, 0);
+      const G = 0.0235, cut = [[-0.0095, 0.0036], [-0.0095, 0.0082], [0.0085, 0.0138], [0.0112, 0.0134], [0.0112, 0.0036]], cheek = (e) => solid(outward(ringSoup([G * e, (G - 0.0024) * e].map((a) => cut.map(([b, u]) => [x + a, y + u, z + b])))), 30);
+      const flap = solid(outward(ringSoup([-G, G].map((a) => [[-0.0095, 0.0082], [0.0085, 0.0138], [0.0112, 0.0134], [0.0112, 0.0112], [0.0088, 0.0116], [-0.0095, 0.0062]].map(([b, u]) => [x + a, y + u, z + b])))), 30);
+      return [T([[0, LOW], [0.039, LOW], [0.04, -0.007], [0.04, 0.0002], [0.0335, 0.0018], [0.032, 0.0032], [0, 0.0062]]), T([[0.0205, LOW], [0.0205, -0.0165], [0.0178, -0.0165], [0.0178, LOW]], 12), ...[1, -1].map((e) => bx(0.011, 0.0022, 0.009, 0, -0.0152, 0.0238 * e)),
+        cheek(1), cheek(-1), flap, ...[-1, 0, 1].map((k) => at(cyl(0.0026, 0.0026, k ? 0.0125 : 0.0165, 7), x + k * 0.0152, y + 0.0066, z - 0.0106, 0, 0, HP)), turn([[0.0014, 0.0046], [0.0014, 0.0072], [0.0034, 0.0066], [0.0036, 0.004]], [x, y, z + 0.0232], [0, 1, 0], 12)]; }, LOW = -0.008;
+    redraw("fuel_filler_cap", merge([...cap(1), ...cap(-1)])); }
 }

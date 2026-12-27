@@ -13,7 +13,7 @@ const KINDS = {
   steel: [0xb4b8bd, 0.3, 1, 0.35, 9], alu: [0xd3d6d9, 0.36, 1, 0.4, 7], cast: [0xb3b5b6, 0.6, 0.85, 0.5, 34], brass: [0xc79a4b, 0.3, 1, 0.3, 9], bronze: [0xa9784a, 0.38, 1, 0.4, 9],
   copper: [0xc9764a, 0.32, 1, 0.3, 9], stain: [0x8d7a69, 0.5, 0.9, 0.9, 5], prop: [0xb9bdc2, 0.34, 0.95, 0.4, 6],
   black: [0x1b1d20, 0.5, 0.25, 0.5, 22], rubber: [0x17181a, 0.86, 0, 0.6, 26], plastic: [0x23262a, 0.55, 0, 0.25, 26], grey: [0x5b6067, 0.6, 0.1, 0.4, 20],
-  white: [0xcdd0d3, 0.42, 0, 0.15, 16], paint: [0xd2d6da, 0.34, 0, 0.1, 10], red: [0xb3161b, 0.4, 0, 0.2, 16], orange: [0xd9601a, 0.42, 0, 0.2, 16],
+  white: [0xcdd0d3, 0.42, 0, 0.15, 16], paint: [0xd2d6da, 0.34, 0, 0.1, 10], red: [0xb3161b, 0.4, 0, 0.2, 16], orange: [0xd9601a, 0.42, 0, 0.2, 16], green: [0x2f8f4e, 0.45, 0, 0.2, 16],
   cloth: [0x857a6e, 0.95, 0, 0.8, 40], belt: [0x3b3f45, 0.92, 0, 0.8, 40], paper: [0xd8c79c, 0.95, 0, 0.7, 34], liner: [0xa9abae, 0.92, 0, 0.4, 24], wire: [0xe9e7e0, 0.5, 0, 0.1, 16],
 };
 // the model's own material -> its kind here; a name that is not listed keeps the model's colour
@@ -25,7 +25,7 @@ const OF = {
   alu: "oil_cooler fuel_tank fuel_vent_line fuel_reservoir_tank shimmy_damper brake_master_cylinder power_distribution_jbox alternate_air_door pushrod_tube intercylinder_baffle",
   brass: "fuel_injection_nozzle turnbuckle tank_outlet_screen", bronze: "valve_guide", copper: "plug_gasket starter_armature alternator_stator alternator_rotor alternator_brushes",
   stain: "exhaust_valve exhaust_riser", black: "starter_motor aux_fuel_pump alternator_control_unit", rubber: "alternator_belt", plastic: "standby_battery_controller", white: "oil_filter battery distributor_gear propeller_tip",
-  paper: "induction_air_filter", grey: "air_box baggage_compartment", wire: "wire_harness", orange: "elt servo_fuel_diaphragm divider_diaphragm", cast: "magnetos intake_pipe",
+  paper: "induction_air_filter", grey: "air_box baggage_compartment", wire: "wire_harness", orange: "elt servo_fuel_diaphragm divider_diaphragm", green: "extinguisher_gauge", cast: "magnetos intake_pipe alternator_housing",
 };
 const KIND = {}; for (const [k, ids] of Object.entries(OF)) for (const id of ids.split(" ")) KIND[id] = k;
 // what a part's plain metal is, where it is not steel
@@ -123,7 +123,8 @@ function piece(all, total) { const V = new Map(), up = [], find = (i) => { while
     const keep = G.filter((g) => dg(g) > total * 0.08 || g.lo.every((x, d) => x - total * 0.1 <= big.hi[d] && big.lo[d] - total * 0.1 <= g.hi[d])); return keep.length < G.length ? keep.flatMap((g) => g.t) : null; }
   G.sort((a, b) => b.t.length - a.t.length || dg(b) - dg(a)); return G[0].t; }
 // what is looked at from one side only is first shown from there: the propeller from the front, what the pilot faces from the seats
-const FRONT = new Set("propeller spinner propeller_tip cooling_air_inlet landing_taxi_lights".split(" "));
+const FRONT = new Set("propeller spinner propeller_tip cooling_air_inlet landing_taxi_lights extinguisher_gauge alternator_tension_arm seats_rails pilot_seat front_passenger_seat headrest".split(" "));
+const LEFT = new Set(["external_power_receptacle"]);   // a panel in the left side of the cowl: from outside
 const SEAT = new Set(("instrument_panel g1000_displays_gi275 pfd_screen mfd_screen audio_panel standby_indicator circuit_breaker_panel circuit_breaker light_switches master_avionics_switches ignition_switch throttle_control mixture_control " +
   "flap_switch_indicator trim_wheel_indicator center_pedestal cabin_heat_air_controls elt_remote_switch pitot_heat_switch fuel_pump_switch parking_brake_handle alternate_static_knob dimmer_knobs hour_meter magnetic_compass fuel_shutoff_knob headset_jacks " +
   "power_outlet control_wheel control_column ap_disconnect ptt_switch electric_trim_switch friction_lock rudder_pedals toe_brake standby_battery_switch data_plate").split(" "));
@@ -173,7 +174,7 @@ export function makeLook(ren) {
     const D = [], out = new Map(); for (let i = 0; i < 90; i++) { const y = 1 - (2 * i + 1) / 90, r = Math.sqrt(1 - y * y), a = i * 2.399963; D.push([r * Math.cos(a), y, r * Math.sin(a), -1e9, 0, 0, 0]); }
     for (const P of S) for (let i = 0; i < P.length; i += 3) for (const d of D) { const s = P[i] * d[0] + P[i + 1] * d[1] + P[i + 2] * d[2]; if (s > d[3]) { d[3] = s; d[4] = P[i]; d[5] = P[i + 1]; d[6] = P[i + 2]; } }
     for (const d of D) out.set(d.slice(4).map((x) => x.toFixed(4)).join(), new THREE.Vector3(d[4], d[5], d[6])); pts = [...out.values()];
-    const nose = across === 0 ? Math.PI : Math.PI / 2; home = best(S, FRONT.has(me) ? nose : SEAT.has(me) ? nose + Math.PI : null); [th, ph] = home; zoom = 1; fresh = true;
+    const nose = across === 0 ? Math.PI : Math.PI / 2; home = best(S, FRONT.has(me) ? nose : SEAT.has(me) ? nose + Math.PI : LEFT.has(me) ? nose + Math.PI / 2 : null); [th, ph] = home; zoom = 1; fresh = true;
   }
   const dir = (a, b, o) => o.set(Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a));
   const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
@@ -184,8 +185,8 @@ export function makeLook(ren) {
   // the side it is first seen from: where most of it can be seen, a little from above
   function best(S, from) { const T = []; let n = 0; for (const P of S) n += P.length / 9; const every = Math.max(1, Math.floor(n / 1500)); let c = 0;
     const a = new THREE.Vector3(), b = new THREE.Vector3(), e = new THREE.Vector3(); for (const P of S) for (let i = 0; i < P.length; i += 9) if (c++ % every === 0) { a.fromArray(P, i); b.fromArray(P, i + 3).sub(a); e.fromArray(P, i + 6).sub(a); T.push(b.clone().cross(e)); }
-    let len = 0; Z.set(0, 0, 0); for (const p of pts) if (p.length() > len) { len = p.length(); Z.copy(p); } Z.normalize(); let wide = 0; for (const p of pts) wide = Math.max(wide, Math.sqrt(Math.max(0, p.lengthSq() - p.dot(Z) ** 2))); const slim = wide < len * 0.3 ? 1.4 : 0.6;   // a long thin part is looked at along its length, so that it fills the picture
-    let top = -1, r = [0.7, 1.1]; for (const q of [1.12, 0.8]) for (let i = 0; i < 16; i++) { const t = (i * Math.PI) / 8 + 0.35; if (from !== null && Math.cos(t - from) < 0.75) continue; const [D] = fit(t, q, cam.aspect || 1); dir(t, q, Z); let s = 0; for (const x of T) s += Math.abs(x.dot(Z)); s *= (q > 1 ? 1.12 : 1) / Math.pow(D, slim); if (s > top) { top = s; r = [t, q]; } } return r; }
+    let len = 0; Z.set(0, 0, 0); for (const p of pts) if (p.length() > len) { len = p.length(); Z.copy(p); } Z.normalize(); let wide = 0; for (const p of pts) wide = Math.max(wide, Math.sqrt(Math.max(0, p.lengthSq() - p.dot(Z) ** 2))); const thin = wide < len * 0.3, slim = thin ? 1.4 : 0.6, axis = Z.clone();   // a long thin part is looked at along its length, so that it fills the picture, but never from its very end
+    let top = -1, r = [0.7, 1.1]; for (const q of [1.12, 0.8]) for (let i = 0; i < 16; i++) { const t = (i * Math.PI) / 8 + 0.35; if (from !== null && Math.cos(t - from) < 0.75) continue; const [D] = fit(t, q, cam.aspect || 1); dir(t, q, Z); if (thin && Math.abs(Z.dot(axis)) > 0.86) continue; let s = 0; for (const x of T) s += Math.abs(x.dot(Z)); s *= (q > 1 ? 1.12 : 1) / Math.pow(D, slim); if (s > top) { top = s; r = [t, q]; } } return r; }
   function clear() { for (const o of [...body.children]) { body.remove(o); o.geometry.dispose(); o.material.dispose(); } pts = []; id = null; }
   // pad: what lies over the picture's edges (the two buttons, the tool bar, an open card), in pixels: [top, right, bottom, left]. The part is framed in what is left between them
   function render(w, h, pad = [0, 0, 0, 0]) {

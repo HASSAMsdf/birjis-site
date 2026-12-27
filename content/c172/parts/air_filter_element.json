@@ -1,0 +1,95 @@
+{
+ "id": "air_filter_element",
+ "no": 560,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "عنصر مرشح الهواء",
+ "name_en": "Air filter element",
+ "function_ar": "السطح المطوي الذي يمر عبره هواء المحرك فيبقى الغبار على وجهه.",
+ "function_en": "The folded surface the engine's air passes through, leaving its dust on the face.",
+ "description_ar": "عنصر مرشح الهواء (Air filter element, ATA 71) هو الجزء الذي ينظف الهواء فعلاً داخل مرشح السحب، أما الإطار فيمسكه فقط. مادته مطوية طيات عميقة متلاصقة، والسبب بسيط: الطي يضع في فتحة صغيرة سطحاً أكبر منها بكثير، فيمر الهواء من نقاط كثيرة ويبقى مكان للغبار قبل أن يضيق الطريق. ويذكر كتاب FAA لمحركات الطائرات أنواعاً منها الورق والإسفنج، ولكل نوع طريقة خدمته. وما ينظف نوعاً قد يتلف آخر. والثقب أخطر من الانسداد: المرشح المسدود يفتح باب الهواء البديل فتلاحظ نقص القدرة، والمثقوب يمرر الغبار بلا أي علامة في القمرة. مثال من الورشة: مرشح بدا نظيفاً من الأمام. رفعه الفني أمام مصباح فظهرت نقطة ضوء حادة عند قاع طية. استبدله، ثم مسح داخل صندوق الهواء بقطعة قماش بيضاء ليعرف هل مر الغبار من الثقب.",
+ "description_en": "The air filter element (ATA 71) is the part of the induction filter that really cleans the air; the frame only holds it. Its material is folded into deep, close pleats for a simple reason: folding puts into a small opening a surface much larger than the opening itself, so the air passes at many points and there is room for dust before the way narrows. The FAA powerplant handbook names several types, paper and foam among them, and each type has its own way of being serviced. What cleans one type may ruin another. A hole is more dangerous than a blockage: a blocked filter opens the alternate air door and you notice the loss of power, while a holed one lets dust through with no sign in the cockpit. A shop example: a filter looked clean from the front. The technician held it up to a lamp and a sharp point of light showed at the bottom of a pleat. He replaced it, then wiped the inside of the air box with a white cloth to learn whether dust had come through the hole.",
+ "location_ar": "داخل إطار مرشح السحب، خلف فتحة الهواء في أسفل مقدمة غطاء المحرك، وأمام صندوق الهواء.",
+ "location_en": "Inside the frame of the induction filter, behind the air intake low on the front of the engine cowling and ahead of the air box.",
+ "mesh_nodes": [
+  "air_filter_element"
+ ],
+ "camera": {
+  "pos": [
+   2.48,
+   1.25,
+   0.13
+  ],
+  "target": [
+   2.05,
+   1.12,
+   0
+  ]
+ },
+ "explode": [
+  0.14,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الوجه الأمامي أولاً: غبار كثيف أو زيت أو حشرات بين الطيات يضيّق طريق الهواء.",
+  "ضع مصباحاً خلف العنصر بعد فكه: نقطة ضوء حادة تعني ثقباً، والعنصر المثقوب يُستبدل ولا يُرقّع.",
+  "تتبع خط التقاء الطيات بالإطار: انفصال صغير هناك يمرر الهواء بلا ترشيح.",
+  "اعتنِ به بالطريقة التي يحددها دليل الصيانة لهذا النوع، واستبدله حين تستدعي حالته ذلك، ولا يبقى في الخدمة أطول من {{fact:filter.induction_max}}."
+ ],
+ "inspection_en": [
+  "Look at the front face first: thick dust, oil or insects between the pleats narrow the way of the air.",
+  "Put a lamp behind the element once it is out: a sharp point of light means a hole, and a holed element is replaced, not patched.",
+  "Follow the line where the pleats meet the frame: a small separation there lets air pass unfiltered.",
+  "Service it by the method that the maintenance manual gives for this type, replace it when its condition calls for it, and never keep it in service longer than {{fact:filter.induction_max}}."
+ ],
+ "pilot_notes_ar": [
+  "قائمة الفحص الخارجي تطلب النظر إلى مرشح الهواء بحثاً عن غبار أو جسم غريب يسده. انحنِ وانظر إلى وجهه، ولا تكتفِ بالمرور بجانبه.",
+  "لا تنفخ المرشح ولا تمسحه بيدك على الساحة. إن رأيته مسدوداً فأبلغ الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "The walk-around checklist asks you to look at the air filter for dust or a foreign object blocking it. Bend down and look at its face; do not just walk past.",
+  "Do not blow through the filter or wipe it by hand on the ramp. If you see that it is blocked, tell maintenance before the flight."
+ ],
+ "related": [
+  "induction_air_filter",
+  "air_filter_frame",
+  "air_box",
+  "alternate_air_door"
+ ],
+ "lessons": [
+  "E079",
+  "E013",
+  "P069",
+  "P049"
+ ],
+ "facts_used": [
+  "filter.induction_max"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Air Induction System, p. 7-22; Section 6, Equipment List, p. 6-23 (air intake filter); Section 8, Engine Care, p. 8-23 (replacement limit)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-35; Section 4, Preflight Inspection, p. 4-10; Section 8, p. 8-25"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, pp. 3-1 – 3-2 (air filter, types of filters), p. 3-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عنصر مرشح 172S ورق مطوي كما رُسم.",
+   "reason": "دليل المعلومات يذكر مرشحاً يزيل الغبار ولا يذكر مادته؛ الطيات من كتاب FAA العام. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "فحص العنصر بمصباح من الخلف، والثقب يستوجب الاستبدال.",
+   "reason": "ممارسة ورشة عامة لم تُربط بصفحة؛ تُطابق مع دليل الصيانة."
+  }
+ ]
+}

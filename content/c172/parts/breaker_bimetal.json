@@ -1,0 +1,101 @@
+{
+ "id": "breaker_bimetal",
+ "no": 610,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "الشريط ثنائي المعدن في القاطع",
+ "name_en": "Circuit breaker bimetal strip",
+ "function_ar": "شريط من معدنين ينحني حين يسخنه التيار الزائد، فيحرر القفل ويفتح القاطع.",
+ "function_en": "A strip of two metals that bends when too much current heats it, frees the catch and opens the breaker.",
+ "description_ar": "الشريط ثنائي المعدن (Circuit breaker bimetal strip, ATA 24) هو الجزء الذي يقرر داخل القاطع الحراري. يتكون من معدنين ملتصقين، يتمدد أحدهما بالحرارة أكثر من الآخر. يمر تيار الدائرة في الشريط نفسه، فإذا زاد سخن الشريط وانحنى مبتعداً عن اللسان الذي يمسكه، فيدفع النابض التلامس المتحرك ويفتح الدائرة ويخرج الزر. من هذا العمل نفهم سلوك القاطع: زيادة صغيرة تحتاج وقتاً حتى يسخن الشريط، وقصر كبير يسخنه في لحظة، والتيار العابر القصير عند بدء محرك صغير لا يفتحه. ونفهم أيضاً لماذا لا يثبت الزر إذا دُفع فوراً: الشريط ما زال ساخناً ومنحنياً. القطعة المعروضة داخل قاطع مغلق سليم: الشريط بمعدنيه، واللسان، والضفيرة المرنة، والتلامسان، والنابض. مثال: خرج الزر مرة، فانتظر الطيار ثم أعاده مرة واحدة كما تسمح القائمة. خرج ثانية بعد دقيقة، فتركه، لأن الشريط لا يسخن وحده: التيار الزائد ما زال موجوداً.",
+ "description_en": "The bimetal strip (circuit breaker bimetal strip, ATA 24) is the piece that decides inside a thermal breaker. It is made of two metals bonded together, one of which expands with heat more than the other. The current of the circuit passes through the strip itself. If the current is too high the strip heats up and bends away from the catch that holds it, so the spring moves the moving contact, opens the circuit and pushes the button out. From this we understand how a breaker behaves: a small excess needs time until the strip is hot, a large short heats it in a moment, and the brief surge when a small motor starts does not open it. We also understand why the button does not stay in if it is pushed at once: the strip is still hot and bent. The part shown is the inside of a good, closed breaker: the strip with its two metals, the catch, the flexible braid, the two contacts and the spring. Example: the button came out once, so the pilot waited and then reset it one time, as the checklist allows. It came out again a minute later and he left it, because the strip does not heat up by itself: the excess current is still there.",
+ "location_ar": "داخل جسم القاطع، خلف لوحة القواطع أسفل الجهة اليسرى من لوحة العدادات. المعروض داخل القاطع الأول.",
+ "location_en": "Inside the body of the breaker, behind the breaker panel at the bottom of the left side of the instrument panel. The one shown is inside the first breaker.",
+ "mesh_nodes": [
+  "breaker_bimetal"
+ ],
+ "camera": {
+  "pos": [
+   0.79,
+   1.21,
+   0.03
+  ],
+  "target": [
+   0.93,
+   1.1,
+   -0.35
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.05,
+  0.03
+ ],
+ "inspection_ar": [
+  "لا يُفتح القاطع لفحص الشريط: القاطع المشكوك فيه يُبدل كاملاً بمثله.",
+  "اسحب الزر وأعده والدائرة بلا حمل من وقت إلى آخر: هذا ينظف سطح التلامسين.",
+  "تحسس جسم القاطع بعد العمل: سخونة غير معتادة بلا حمل زائد تعني تلامساً ضعيفاً أو طرف سلك مرتخياً.",
+  "قاطع يفتح من غير حمل زائد مقيس قد يكون شريطه قد ضعف. قِس التيار أولاً، ثم احكم على القاطع.",
+  "تأكد أن القاطع المركب من القيمة نفسها التي يحددها دليل الصيانة لهذه الدائرة: القيمة تحمي السلك."
+ ],
+ "inspection_en": [
+  "A breaker is not opened to check the strip: a doubtful breaker is changed whole for one like it.",
+  "Pull the button and push it back with no load on the circuit from time to time: this cleans the surface of the two contacts.",
+  "Feel the body of the breaker after work: unusual heat without an overload means a weak contact or a loose wire end.",
+  "A breaker that opens without a measured overload may have a weakened strip. Measure the current first, then judge the breaker.",
+  "Make sure that the breaker fitted is of the same rating that the maintenance manual gives for this circuit: the rating protects the wire."
+ ],
+ "pilot_notes_ar": [
+  "إذا أردت إعادة قاطع تسمح القائمة بإعادته، فأعطه وقتاً ليبرد أولاً، ثم أعده مرة واحدة فقط.",
+  "لا تستعمل القاطع مفتاحاً يومياً لإطفاء جهاز: هذا يقصر عمره.",
+  "الضغط على الزر بإصبعك لا يمنع القاطع من الفتح: الشريط يعمل في الداخل من غير الزر."
+ ],
+ "pilot_notes_en": [
+  "If you want to reset a breaker that the checklist allows you to reset, give it time to cool first, then reset it one time only.",
+  "Do not use the breaker as a daily switch to turn a unit off: this shortens its life.",
+  "Pressing the button with your finger does not keep the breaker from opening: the strip works inside without the button."
+ ],
+ "related": [
+  "circuit_breaker",
+  "circuit_breaker_panel",
+  "switch_contacts",
+  "main_fuse",
+  "alternator_control_unit"
+ ],
+ "lessons": [
+  "E092",
+  "E132",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, pp. 12-29 and 12-30 (Figure 12-68)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-52"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-99 and 9-100"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-50 and 11-51 (p. 11-15) and 11-52 (p. 11-16)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قواطع هذه الطائرة من النوع الحراري ذي الشريط ثنائي المعدن.",
+   "reason": "دليل الطائرة يقول إن القواطع تُسحب باليد ولا يذكر كيف تعمل من الداخل. كتاب المعلومات العامة يصف نوعين: حرارياً ومغناطيسياً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "ترتيب الأجزاء داخل القاطع: اللسان والضفيرة والنابض والتلامسان.",
+   "reason": "رُسمت من وصف كتاب المعلومات العامة لعمل القاطع الحراري، لا من قطعة بعينها. يؤكدها صانع القاطع."
+  }
+ ]
+}

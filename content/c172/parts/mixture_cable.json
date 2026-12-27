@@ -1,0 +1,98 @@
+{
+ "id": "mixture_cable",
+ "no": 566,
+ "section": 1,
+ "group": "LL",
+ "ata": "76",
+ "name_ar": "كابل التحكم بالخليط",
+ "name_en": "Mixture control cable",
+ "function_ar": "كابل يدفع ويسحب، ينقل حركة المقبض الأحمر من اللوحة إلى ذراع الخليط على وحدة الوقود والهواء.",
+ "function_en": "A push-pull cable that carries the movement of the red knob on the panel to the mixture arm on the fuel/air control unit.",
+ "description_ar": "كابل التحكم بالخليط (Mixture control cable, ATA 76) جار كابل الخانق: يعبر الجدار الناري بجانبه ويمسكهما قرب المحرك حامل واحد في هذا الرسم. لكن حركته مختلفة. الخانق يتحرك بيد الطيار مرات كثيرة في الرحلة، أما الخليط فيُضبط بلفات صغيرة ثم يُترك حتى يتغير الارتفاع أو القدرة. لذلك لا يحتاج هذا الكابل إلى قوة كبيرة بقدر ما يحتاج إلى دقة: لعب صغير في الوصلة أو في الغلاف يجعل اللفة الأولى تضيع بلا أثر، فيدير الطيار المقبض ولا يتغير تدفق الوقود. وله طرف ثانٍ مهم، هو سحبه كاملاً لإيقاف المحرك. مثال من الورشة: قال طيار إن المقبض يحتاج لفتين قبل أن يتحرك مؤشر التدفق. أمسك الفني طرف الكابل عند المحرك وزميله يدير المقبض، فرأى البرغي يتحرك داخل ثقب متسع ثم يتبعه الذراع. تبدلت الوصلة، ولم تكن وحدة الوقود مذنبة.",
+ "description_en": "The mixture control cable (ATA 76) is the neighbor of the throttle cable: it passes the firewall beside it, and in this drawing one bracket near the engine holds them both. But its movement is different. The pilot's hand moves the throttle many times in a flight, while the mixture is set by small turns and then left until the altitude or the power changes. So this cable needs precision more than strength: a little play in the joint or in the conduit makes the first turn go to waste, and the pilot turns the knob while the fuel flow does not change. Its other important end is the full pull that stops the engine. A shop example: a pilot said that the knob needed two turns before the flow indication moved. The technician held the end of the cable at the engine while a colleague turned the knob, and saw the bolt move inside a widened hole before the arm followed. The joint was replaced; the fuel unit had not been to blame.",
+ "location_ar": "من خلف المقبض الأحمر في أسفل وسط اللوحة، عبر الجدار الناري بجانب كابل الخانق، إلى ذراع الخليط على وحدة الوقود والهواء تحت المحرك.",
+ "location_en": "From behind the red knob low in the middle of the panel, through the firewall beside the throttle cable, to the mixture arm on the fuel/air control unit under the engine.",
+ "mesh_nodes": [
+  "mixture_cable"
+ ],
+ "camera": {
+  "pos": [
+   2.08,
+   1.57,
+   -2.03
+  ],
+  "target": [
+   1.38,
+   1.06,
+   -0.02
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0.05
+ ],
+ "inspection_ar": [
+  "أدر المقبض لفات صغيرة وراقب الذراع عند المحرك: يجب أن يتبعه من أول حركة. التأخر يعني لعباً في الوصلة أو الغلاف.",
+  "اضغط زر القفل واسحب المقبض كاملاً: يصل الذراع إلى القطع والغلاف لا يتحرك في حامله.",
+  "افحص الغلاف من اللوحة إلى المحرك بحثاً عن انثناء أو احتكاك أو أثر حرارة، وافصله عن الخراطيم القريبة.",
+  "تأكد من تأمين الوصلات كلها ضد الارتخاء بالاهتزاز، كما يطلب كتاب FAA بعد ضبط أدوات التحكم."
+ ],
+ "inspection_en": [
+  "Turn the knob by small amounts and watch the arm at the engine: it must follow from the first movement. A delay means play in the joint or the conduit.",
+  "Press the lock button and pull the knob fully out: the arm reaches the cutoff and the conduit does not move in its bracket.",
+  "Inspect the conduit from the panel to the engine for a kink, rubbing or a mark of heat, and keep it clear of the hoses near it.",
+  "Make sure that all the joints are safetied against loosening by vibration, as the FAA handbook asks after the controls are rigged."
+ ],
+ "pilot_notes_ar": [
+  "إن احتاج المقبض لفات كثيرة قبل أن يتغير تدفق الوقود فقل ذلك للصيانة؛ إنه لعب في الوصل.",
+  "إن لم يستجب المحرك للخليط عند الإيقاف فاتبع دليل طائرتك، ثم سجّل العيب قبل أن يطير غيرك بها."
+ ],
+ "pilot_notes_en": [
+  "If the knob needs many turns before the fuel flow changes, tell maintenance; it is play in the linkage.",
+  "If the engine does not answer to the mixture at shutdown, follow your airplane's manual, then write the fault up before someone else flies it."
+ ],
+ "related": [
+  "mixture_control",
+  "mixture_arm",
+  "throttle_cable",
+  "firewall",
+  "fuel_air_control_unit"
+ ],
+ "lessons": [
+  "E013",
+  "E072",
+  "P019",
+  "E147"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Controls, p. 7-19"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-29 (rigging, play in linkage or cables, safetying)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-49, p. 8-26"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصل بين المقبض والمحرك كابل يدفع ويسحب داخل غلاف.",
+   "reason": "دليل المعلومات يصف المقبض والزر ولا يصف ما خلفهما. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "حامل واحد يمسك كابلي الخانق والخليط قرب المحرك.",
+   "reason": "اختيار في الرسم لا صفحة له؛ يُطابق مع صورة أو دليل الصيانة."
+  }
+ ]
+}

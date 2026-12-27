@@ -1,0 +1,99 @@
+{
+ "id": "rear_baffle",
+ "no": 578,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "الحاجز الخلفي لهواء التبريد",
+ "name_en": "Rear engine baffle",
+ "function_ar": "صفيحة خلف الأسطوانات الخلفية تغلق الطريق أمام هواء التبريد، فتجبره على النزول بين الزعانف.",
+ "function_en": "A sheet behind the rear cylinders that closes the way to the cooling air and forces it down between the fins.",
+ "description_ar": "الحاجز الخلفي لهواء التبريد (Rear engine baffle, ATA 71) جدار من صفيحة رقيقة يقف خلف الأسطوانتين الخلفيتين. لولاه لدخل الهواء من الأمام وخرج من الخلف فوق المحرك دون أن يبرد أحداً. هو يوقفه، فيرتفع الضغط فوق المحرك، ولا يبقى للهواء طريق إلا للأسفل. وله في هذه الطائرة عمل ثانٍ يذكره دليل المعلومات: مبرد الزيت مركّب على جانبه الأيمن، فيأخذ حصته من هذا الهواء المضغوط، وعليه أيضاً حساس ضغط الزيت في الطائرات ذات العدادات. لذلك فيه فتحات كثيرة: للمبرد، ولأنبوب تعبئة الزيت، ولأسلاك الإشعال. وكل فتحة أكبر من لزومها هواء ضائع. وهو يحمل وزن المبرد وهو يهتز، فتبدأ شقوقه من ثقوب التثبيت. مثال من الورشة: حرارة الزيت أعلى من المعتاد والمبرد نظيف. وجد الفني شقاً في الصفيحة عند زاوية المبرد يفتح ويغلق مع الاهتزاز.",
+ "description_en": "The rear engine baffle (ATA 71) is a wall of thin sheet that stands behind the two rear cylinders. Without it the air would come in at the front and leave at the rear above the engine without cooling anything. It stops the air, the pressure above the engine rises, and the only way left for the air is down. On this airplane it has a second job that the information manual mentions: the oil cooler is mounted on its right side and takes its share of this pressurized air, and on the airplanes with round gauges the oil pressure transducer is on it too. So it has many openings: for the cooler, for the oil filler tube and for the ignition leads. Every opening larger than it needs to be is wasted air. It also carries the weight of the cooler while it shakes, so its cracks start at the mounting holes. A shop example: the oil ran hotter than usual and the cooler was clean. The technician found a crack in the sheet at the corner of the cooler that opened and closed with the vibration.",
+ "location_ar": "خلف الأسطوانتين الخلفيتين بعرض المحرك، أمام الجدار الناري، ومبرد الزيت على جانبه الأيمن.",
+ "location_en": "Behind the two rear cylinders across the width of the engine, ahead of the firewall, with the oil cooler on its right side.",
+ "mesh_nodes": [
+  "rear_baffle"
+ ],
+ "camera": {
+  "pos": [
+   3.01,
+   2.1,
+   0.89
+  ],
+  "target": [
+   1.49,
+   1.38,
+   0.01
+  ]
+ },
+ "explode": [
+  -0.02,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الصفيحة حول مبرد الزيت وحول كل ثقب تثبيت بحثاً عن شقوق؛ هنا يجتمع الوزن والاهتزاز.",
+  "تأكد أن فتحات الأسلاك والأنابيب محمية الحواف ومسدودة حول ما يمر فيها.",
+  "افحص المسامير والدعامات: قطعة مرتخية هنا تأكل المعدن المجاور وتقطع سلكاً.",
+  "انظر من فوق بمصباح إلى خط التقاء الحاجز بالمحرك والأسطوانات: ضوء من الجهة الأخرى يعني هواء ضائعاً.",
+  "إيقاف الشق بثقب عند نهايته، أو الترقيع، يتم فقط بالطريقة التي يسمح بها الدليل."
+ ],
+ "inspection_en": [
+  "Inspect the sheet round the oil cooler and round every mounting hole for cracks; weight and vibration meet here.",
+  "Make sure that the openings for wires and tubes have protected edges and are closed round what passes through them.",
+  "Inspect the screws and braces: a loose piece here eats the metal beside it and cuts a wire.",
+  "Look down with a lamp at the line where the baffle meets the engine and the cylinders: light from the other side means wasted air.",
+  "Stopping a crack with a hole at its end, or patching it, is done only by a method that the manual allows."
+ ],
+ "pilot_notes_ar": [
+  "ارتفاع حرارة الزيت والأسطوانات الخلفية معاً في الصعود قد يعني هواءً يهرب من الخلف. سجّل متى يبدأ وأبلغ به.",
+  "انظر من فتحتي التبريد إلى آخر ما تراه: صفيحة مائلة أو عش أو قطعة قماش منسية تُحل قبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "Oil temperature and rear cylinder temperatures rising together in the climb may mean air escaping at the rear. Note when it starts and report it.",
+  "Look in through the cooling openings as far as you can see: a tilted sheet, a nest or a forgotten rag is dealt with before starting."
+ ],
+ "related": [
+  "cowling_baffling",
+  "side_baffle",
+  "baffle_seal",
+  "oil_cooler",
+  "intercylinder_baffle"
+ ],
+ "lessons": [
+  "E070",
+  "E151",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Oil system and instruments, pp. 7-20 – 7-21 (rear engine baffle, oil cooler and oil pressure transducer); Cooling System, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34 (oil cooler on the rear baffle); Cooling System, p. 7-36"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-32 – 6-37, Figures 6-50 and 6-57 (baffles and their inspection)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الصفيحة وفتحاتها وحدودها.",
+   "reason": "الدليل يذكر الحاجز وما رُكّب عليه ولا يرسمه؛ الشكل اختيار بين القطع المعروفة حوله. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "ارتفاع حرارة الزيت والأسطوانات الخلفية معاً يدل على هروب الهواء من الخلف.",
+   "reason": "استنتاج من طريقة التبريد؛ التشخيص للصيانة."
+  }
+ ]
+}

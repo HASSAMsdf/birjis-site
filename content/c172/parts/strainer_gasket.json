@@ -1,0 +1,96 @@
+{
+ "id": "strainer_gasket",
+ "no": 577,
+ "section": 1,
+ "group": "LL",
+ "ata": "28",
+ "name_ar": "حشية مصفاة الوقود",
+ "name_en": "Fuel strainer gasket",
+ "function_ar": "حلقة لينة بين رأس مصفاة الوقود وكأسها، تمنع خروج الوقود ودخول الهواء.",
+ "function_en": "A soft ring between the head of the fuel strainer and its bowl; it keeps fuel in and air out.",
+ "description_ar": "حشية مصفاة الوقود (Fuel strainer gasket, ATA 28) أرخص قطعة في المصفاة، وأكثرها أثراً بعد كل تنظيف. رأس المصفاة وكأسها معدنان صلبان لا ينطبقان وحدهما، فتملأ الحشية الفروق الصغيرة بينهما حين تُشد الكأس. وتعمل مرة واحدة جيداً، لأنها تأخذ شكل المكان الذي ضُغطت فيه. إن أُعيدت بزاوية أخرى وقعت الآثار القديمة في غير مكانها وبقي طريق للوقود. ويطلب كتاب FAA لهياكل الطائرات حشية جديدة بعد أعمال الصيانة وتنظيف السطحين من بقايا القديمة، ويذكر أن لهذه القطع عمراً على الرف قبل أن تُركّب. ويعد كتاب المحركات الحشيات التالفة بين ما يُفحص عند المصفاة. مثال من الورشة: بعد تنظيف الشبكة بقيت قطرة تتكون عند حافة الكأس. فك الفني الكأس فوجد حشيتين، القديمة ملتصقة بالرأس والجديدة تحتها. نزع القديمة ونظف السطح فجف المكان.",
+ "description_en": "The fuel strainer gasket (ATA 28) is the cheapest part of the strainer and the one that matters most after every cleaning. The head of the strainer and its bowl are two hard metals that do not seal by themselves, so the gasket fills the small differences between them when the bowl is tightened. It works well once, because it takes the shape of the place where it was pressed. Put back at another angle, its old marks fall in the wrong places and a way is left for the fuel. The FAA airframe handbook asks for a new gasket after maintenance work and for both faces to be cleaned of what is left of the old one, and notes that such parts have a shelf life before they are fitted. The powerplant handbook counts damaged gaskets among the things checked at the strainer. A shop example: after the screen was cleaned a drop kept forming at the edge of the bowl. The technician removed the bowl and found two gaskets, the old one stuck to the head and the new one under it. He took off the old one, cleaned the face, and the place stayed dry.",
+ "location_ar": "بين رأس مصفاة الوقود وحافة كأسها، على الجدار الناري من جهة المحرك في الأسفل. لا يُرى منها إلا حافتها.",
+ "location_en": "Between the head of the fuel strainer and the rim of its bowl, low on the firewall on the engine side. Only its edge can be seen.",
+ "mesh_nodes": [
+  "strainer_gasket"
+ ],
+ "camera": {
+  "pos": [
+   1.59,
+   1.03,
+   -0.48
+  ],
+  "target": [
+   1.36,
+   0.82,
+   -0.2
+  ]
+ },
+ "explode": [
+  0,
+  -0.07,
+  0
+ ],
+ "inspection_ar": [
+  "كلما فُتحت المصفاة ركّب حشية جديدة من النوع الذي يحدده الدليل للوقود، وتأكد أن القديمة خرجت كلها.",
+  "افحص الحشية الجديدة قبل تركيبها: لا قطع ولا طية، ولم ينتهِ عمرها على الرف.",
+  "نظف وجهي الرأس والكأس وابحث عن خدش عميق؛ الحشية لا تعالج معدناً محفوراً.",
+  "بعد التركيب افحص الحافة كلها والوقود تحت ضغط المضخة الإضافية، ثم مرة ثانية بعد تشغيل المحرك."
+ ],
+ "inspection_en": [
+  "Whenever the strainer is opened fit a new gasket of the type that the manual gives for fuel, and make sure that the old one has come out completely.",
+  "Inspect the new gasket before fitting it: no cut, no fold, and its shelf life not expired.",
+  "Clean the faces of the head and the bowl and look for a deep scratch; a gasket does not cure pitted metal.",
+  "After fitting, check the whole edge with fuel under the pressure of the auxiliary pump, and again after the engine has run."
+ ],
+ "pilot_notes_ar": [
+  "بعد أخذ عينة المصفاة انتظر لحظة وانظر تحتها: التنقيط يجب أن يتوقف. إن استمر فالصمام أو الحشية يسرب.",
+  "أول رحلة بعد صيانة نظام الوقود تستحق فحصاً أبطأ حول المقدمة: انظر وشم قبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "After taking the strainer sample wait a moment and look under it: the dripping must stop. If it goes on, the valve or the gasket is leaking.",
+  "The first flight after work on the fuel system deserves a slower check round the nose: look and smell before starting."
+ ],
+ "related": [
+  "fuel_strainer",
+  "strainer_bowl",
+  "firewall_fuel_hose",
+  "fuel_sampler_drain"
+ ],
+ "lessons": [
+  "E074",
+  "E075",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 14, pp. 14-33 – 14-34, Figures 14-59 – 14-60 (strainer bowl, lower and upper gaskets), p. 14-46 (replacement of gaskets, shelf life)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-32 (main line strainers: leaks and damaged gaskets)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel System, p. 7-23 and Figure 7-6 (fuel strainer)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بين رأس مصفاة 172S وكأسها حشية بهذا الشكل.",
+   "reason": "دليل المعلومات يذكر المصفاة ولا يذكر حشيتها؛ وجودها من كتاب FAA لمصافٍ من هذا النوع، وتثبيت الكأس نقطة مفتوحة في TODO-VERIFY. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "إعادة استعمال الحشية بزاوية أخرى تترك طريقاً للتسرب.",
+   "reason": "معرفة ورشة عامة لم تُربط بصفحة."
+  }
+ ]
+}

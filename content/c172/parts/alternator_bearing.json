@@ -1,0 +1,104 @@
+{
+ "id": "alternator_bearing",
+ "no": 596,
+ "section": 1,
+ "group": "MM",
+ "ata": "24",
+ "name_ar": "محمل المولد",
+ "name_en": "Alternator bearing",
+ "function_ar": "محمل كرات في الغطاء الأمامي للمولد: يحمل عمود الدوّار من جهة السير ويتركه يدور باحتكاك قليل.",
+ "function_en": "A ball bearing in the alternator's front frame: it carries the rotor's shaft at the belt's end and lets it turn with little friction.",
+ "description_ar": "محمل المولد (Alternator bearing, ATA 24) حلقتان من الفولاذ الصلب بينهما صف من الكرات، وقفص رقيق يبقي المسافات بينها متساوية. الحلقة الداخلية تدور مع عمود الدوّار، والخارجية ثابتة في الغطاء الأمامي. والمرسوم هو محمل جهة الإدارة، خلف البكرة مباشرة، وعليه أكبر حمل: السير يجذب العمود إلى جانب واحد طوال الرحلة. وفي مؤخرة المولد محمل آخر أصغر وغير مرسوم. وتتدحرج الكرات ولا تنزلق، فيبقى الاحتكاك قليلاً حتى على دورات المولد العالية. والمحامل في كثير من المولدات محكمة الإغلاق ومشحمة من المصنع، فلا تُشحم على الطائرة. وحين يجف الشحم أو يدخل الوسخ يخشن المسار ويبدأ صوت يرتفع مع الدورات. فإن اتسع الارتخاء مال الدوّار واحتك بالثابت، وقد يتوقف المولد فجأة ويقطع السير. مثال من الورشة: صوت طحن خفيف من المقدمة. يرخي الفني السير ويدير البكرة بيده، فيشعر بخشونة في كل دورة، فيُرسل المولد إلى ورشته.",
+ "description_en": "The alternator bearing (ATA 24) is two rings of hard steel with a row of balls between them and a thin cage that keeps the distances between the balls equal. The inner ring turns with the rotor's shaft; the outer one is fixed in the front frame. The one drawn is the drive end bearing, just behind the pulley, and it has the greatest load: the belt pulls the shaft to one side for the whole flight. At the back of the alternator there is another, smaller bearing, which is not drawn. The balls roll and do not slide, so the friction stays small even at the alternator's high speed. In many alternators the bearings are sealed and greased at the factory, so they are not greased on the airplane. When the grease dries or dirt gets in, the track becomes rough and a noise begins that rises with the engine speed. If the looseness grows, the rotor tilts and rubs on the stator, and the alternator may seize and break the belt. A shop example: a light grinding noise from the front. The technician slackens the belt, turns the pulley by hand and feels a roughness in every turn, so the alternator is sent to its shop.",
+ "location_ar": "داخل الغطاء الأمامي لجسم المولد، حول عمود الدوّار، خلف المروحة والبكرة. لا يُرى إلا بعد فك المولد.",
+ "location_en": "Inside the front frame of the alternator's housing, round the rotor's shaft, behind the fan and the pulley. It is seen only when the alternator is taken apart.",
+ "mesh_nodes": [
+  "alternator_bearing"
+ ],
+ "camera": {
+  "pos": [
+   2.45,
+   1.42,
+   -0.36
+  ],
+  "target": [
+   2.14,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  0.145,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الدوران باليد والسير مرتخٍ: ناعم وصامت، بلا خشونة ولا نقطة تعلق.",
+  "الارتخاء: لا حركة جانبية للبكرة يمكن أن تُحس، إلا ما يسمح به دليل صانع المولد.",
+  "الشحم: أثر شحم مقذوف حول العمود أو خلف البكرة يعني أن الإحكام تلف.",
+  "السير: محمل يُتلف مرة بعد مرة قد يكون سببه سيراً مشدوداً أكثر من اللازم أو بكرتين غير متحاذيتين.",
+  "في الورشة تُفحص الكرات والمسارات بالنظر واللمس: لا تقشر ولا حفر ولا بقعة مسطحة، والمشكوك فيه يُستبدل ولا يُعاد."
+ ],
+ "inspection_en": [
+  "Turning by hand with the belt slack: smooth and silent, without roughness or a catching point.",
+  "Looseness: no side movement of the pulley that can be felt, except what the alternator manufacturer's manual allows.",
+  "Grease: grease thrown round the shaft or behind the pulley means that the seal has failed.",
+  "The belt: a bearing that fails again and again may be caused by a belt that is too tight or by pulleys out of line.",
+  "In the shop the balls and tracks are inspected by sight and by feel: no flaking, pitting or flat spots; a doubtful one is replaced and not put back."
+ ],
+ "pilot_notes_ar": [
+  "أزيز أو طحن من مقدمة المحرك يتبع الدورات: سجّل عند أي دورات ظهر، ولا تنتظر تنبيه الجهد.",
+  "إذا توقف الشحن بعد هذا الصوت فاتبع قائمة دليل الطائرة، وخفف الأحمال، واهبط في أقرب وقت عملي."
+ ],
+ "pilot_notes_en": [
+  "A whine or grinding from the front of the engine that follows its speed: record the speed at which it appeared, and do not wait for the voltage alert.",
+  "If the charging stops after this noise, follow the airplane manual's checklist, reduce the loads and land as soon as practical."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_rotor",
+  "alternator_housing",
+  "alternator_pulley",
+  "alternator_tension_arm"
+ ],
+ "lessons": [
+  "E091",
+  "E105",
+  "E058",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-22, Figure 1-32; Chapter 10, p. 10-3 – 10-4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-141; p. 12-153 – 12-154"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-29, Figure 9-45; p. 9-38 – 9-39"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33; Section 7, p. 7-28"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع محمل مولد هذه الطائرة وعدد كراته، وهل هو محكم الإغلاق.",
+   "reason": "كتالوج قطع المولد وكتالوج صانع المحرك لم يُفتحا من هذا الجهاز. AF الشكل 9-45 (ص 9-29) يبيّن محامل كرات محكمة في مولد تيار مستمر للطائرات، وGEN ص 12-141 يضع محمل جهة الإدارة في الغطاء الأمامي للمحركات الكهربائية. لا تصف المصادر المقروءة محمل المولد المتناوب المدار بسير. العدد في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "المحمل الخلفي أصغر، وأكبر حمل على الأمامي بسبب السير.",
+   "reason": "نتيجة منطقية من مكان السير؛ تُطابق مع كتالوج المولد."
+  },
+  {
+   "claim_ar": "صوت المحمل يسبق توقف المولد، والتوقف قد يقطع السير.",
+   "reason": "معرفة عامة؛ NAV III القسم 3 ص 3-33 يذكر السير المقطوع بين أسباب تعطل المولد ولا يذكر المحمل."
+  }
+ ]
+}

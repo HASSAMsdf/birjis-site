@@ -1,0 +1,90 @@
+{
+ "id": "battery_cell",
+ "no": 597,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "خلية البطارية",
+ "name_en": "Battery cell",
+ "function_ar": "وحدة واحدة من البطارية: ألواح وحمض في وعاء معزول، تعطي جزءاً من جهد البطارية.",
+ "function_en": "One unit of the battery: plates and acid in an insulated jar that give a part of the battery's voltage.",
+ "description_ar": "خلية البطارية (Battery cell, ATA 24) أصغر وحدة تخزن الكهرباء. فيها ألواح موجبة وألواح سالبة متعاقبة، وبين كل لوحين فاصل يمنع تلامسهما ويسمح للحمض بالعمل. ألواح كل نوع مجموعة بجسر واحد من أعلاها، ومن الجسر يصعد عمود التوصيل. جهد الخلية الواحدة صغير، لذلك تُوصل اثنتا عشرة خلية على التوالي داخل صندوق واحد حتى يبلغ جهد البطارية {{fact:elec.battery}}. والتوالي يعني أن التيار كله يمر في كل خلية، فتكفي خلية ضعيفة واحدة لإضعاف البطارية كلها. وبطاريات الرصاص نوعان: نوع مفتوح فيه حمض سائل يفقد الماء مع الشحن، ونوع مغلق يمسك الحمض فيه فاصل من نسيج زجاجي. الخلية المعروضة مفتوحة الجانب، وطبقاتها الأولى مقصوصة بالتدرج حتى ترى اللوح ثم الفاصل ثم اللوح الآخر. مثال من الورشة: جهد البطارية مقبول وهي ساكنة، لكنه ينهار حين يدور البادئ. لا يحكم الفني من الجهد الساكن، بل يجري اختبار حمل، فيظهر أن إحدى الخلايا تالفة.",
+ "description_en": "The battery cell (ATA 24) is the smallest unit that stores electricity. In it positive and negative plates follow each other, and between each two a separator keeps them from touching and lets the acid work. The plates of each kind are joined by one strap at the top, and from the strap a connecting post goes up. The voltage of one cell is small, so twelve cells are connected in series in one box until the battery reaches {{fact:elec.battery}}. In series means that the whole current passes through every cell, so one weak cell is enough to weaken the whole battery. Lead batteries come in two kinds: an open kind with liquid acid that loses water while it is charged, and a sealed kind in which a glass-mat separator holds the acid. The cell shown has its side open, and its first layers are cut back in steps so that you see the plate, then the separator, then the other plate. Example from the workshop: the battery's voltage is acceptable at rest but it collapses when the starter turns. The mechanic does not judge by the voltage at rest: he does a load test, and it shows that one of the cells has failed.",
+ "location_ar": "داخل صندوق البطارية، وهو على الجانب الأيسر من الجدار الناري من جهة المحرك. المعروضة هي الخلية الأمامية من الجهة الخارجية.",
+ "location_en": "Inside the battery, which is on the left side of the firewall, on the engine side. The one shown is the front cell on the outboard side.",
+ "mesh_nodes": [
+  "battery_cell"
+ ],
+ "camera": {
+  "pos": [
+   1.75,
+   1.48,
+   -0.6
+  ],
+  "target": [
+   1.47,
+   1.33,
+   -0.32
+  ]
+ },
+ "explode": [
+  0.26,
+  0.08,
+  -0.16
+ ],
+ "inspection_ar": [
+  "لا تفتح البطارية لتبدل خلية: خلايا بطارية الرصاص لا تُنزع منفردة، والخلية التالفة تعني بطارية أخرى.",
+  "انظر إلى الغلاف: انتفاخ أو شق أو أثر حمض على جوانبه علامة عطل في الداخل.",
+  "في النوع المفتوح قارن كثافة الحمض بين الخلايا: خلية بعيدة عن أخواتها تعني أن عمر البطارية يقترب من نهايته.",
+  "في النوع المفتوح عوّض النقص بماء مقطر لا بحمض، ولا تتجاوز المستوى الذي يحدده صانع البطارية.",
+  "احكم على البطارية باختبار حمل، فالجهد الساكن وحده لا يكفي."
+ ],
+ "inspection_en": [
+  "Do not open the battery to change a cell: the cells of a lead battery are not removed one by one, and a failed cell means another battery.",
+  "Look at the case: a bulge, a crack or a trace of acid on its sides is a sign of a fault inside.",
+  "In the open kind compare the density of the acid between the cells: a cell far from the others means that the battery is near the end of its life.",
+  "In the open kind make up a low level with distilled water, not with acid, and do not go over the level set by the battery's maker.",
+  "Judge the battery by a load test: the voltage at rest alone is not enough."
+ ],
+ "pilot_notes_ar": [
+  "إذا دار البادئ ببطء والبطارية مشحونة فقد تكون فيها خلية ضعيفة. اطلب اختبارها قبل رحلة بعيدة.",
+  "لا تترك البطارية فارغة في البرد: حمض البطارية الفارغة يتجمد أسهل، والتجمد يتلف الألواح."
+ ],
+ "pilot_notes_en": [
+  "If the starter turns slowly with a charged battery, it may have a weak cell. Ask for a test before a long trip.",
+  "Do not leave the battery flat in the cold: the acid of a flat battery freezes more easily, and freezing damages the plates."
+ ],
+ "related": [
+  "battery",
+  "battery_terminal",
+  "battery_vent_tube",
+  "battery_relay",
+  "standby_battery"
+ ],
+ "lessons": [
+  "E091",
+  "E130",
+  "E128",
+  "P023"
+ ],
+ "facts_used": [
+  "elec.battery"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 and p. 7-45 (Figure 7-7, sheet 1)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-20 to 9-24 (Figures 9-32, 9-33 and 9-36)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع البطارية المركبة (مفتوحة أو مغلقة)، وعدد الألواح في الخلية، وترتيب الخلايا داخل الصندوق.",
+   "reason": "الدليل يذكر جهد البطارية وموضعها فقط. تركيب الخلية من وصف كتاب هيكل الطائرة لبطاريات الرصاص عموماً، وعدد الألواح وترتيب الخلايا من الرسم. يؤكده كتيب صانع البطارية أو كتالوج قطع الهيكل عند الصانع."
+  }
+ ]
+}

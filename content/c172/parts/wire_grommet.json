@@ -1,0 +1,91 @@
+{
+ "id": "wire_grommet",
+ "no": 609,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "حلقة حماية الأسلاك",
+ "name_en": "Wire grommet",
+ "function_ar": "حلقة مطاطية تغطي حافة الثقب في الصفيحة، فتمر الأسلاك منه ولا يقطعها المعدن.",
+ "function_en": "A rubber ring that covers the edge of a hole in the sheet, so that the wires pass through and the metal does not cut them.",
+ "description_ar": "حلقة حماية الأسلاك (Wire grommet, ATA 24) تحل خطراً بسيطاً في شكله وكبيراً في أثره: حافة ثقب في صفيحة رقيقة تعمل عمل السكين، والاهتزاز يحرك السلك عليها ما دام المحرك يدور. للحلقة أخدود على محيطها تدخل فيه حافة الصفيحة، فتمسك نفسها ولا يلامس السلك إلا المطاط. وفي الجدار الناري لها شأن آخر: كل ثقب فيه يجب أن يبقى مسدوداً حتى لا يمر منه غاز العادم أو اللهب إلى المقصورة، فلا يُترك حول الأسلاك فراغ. ولا تكفي الحلقة وحدها: يرسم كتاب هيكل الطائرة معها مشبكاً يمسك الحزمة في وسط الثقب، فالحلقة حماية احتياطية لا سنداً دائماً. القطعة المعروضة في ثقب صغير من الجدار الناري تمر منه خمسة أسلاك رفيعة مربوطة معاً. مثال من الورشة: يجد الفني حلقة خرجت نصفها من الثقب ورجعت على الأسلاك. لم يتضرر العازل بعد، فيعيدها إلى مكانها ويضيف مشبكاً يوسّط الحزمة.",
+ "description_en": "The wire grommet (ATA 24) solves a danger that is simple in its form and large in its effect: the edge of a hole in a thin sheet works like a knife, and vibration moves the wire on it as long as the engine runs. The ring has a groove round it into which the edge of the sheet goes, so it holds itself and the wire touches nothing but rubber. In the firewall it has another side: every hole in it must stay closed so that no exhaust gas or flame passes through to the cabin, so no gap is left round the wires. The grommet is not enough by itself: the airframe handbook draws with it a clamp that holds the bundle in the middle of the hole, because the grommet is a reserve protection and not a permanent support. The part shown is in a small hole of the firewall through which five thin wires tied together pass. Example from the workshop: the mechanic finds a grommet with half of it out of the hole and slid back along the wires. The insulation is not damaged yet, so he puts it back in its place and adds a clamp that centres the bundle.",
+ "location_ar": "في ثقب صغير من الجدار الناري على الجانب الأيمن، حيث تعبر أسلاك رفيعة من جهة المحرك إلى المقصورة.",
+ "location_en": "In a small hole of the firewall on the right side, where thin wires cross from the engine side to the cabin.",
+ "mesh_nodes": [
+  "wire_grommet"
+ ],
+ "camera": {
+  "pos": [
+   1.65,
+   1.42,
+   0.43
+  ],
+  "target": [
+   1.31,
+   1.3,
+   0.22
+  ]
+ },
+ "explode": [
+  0.13,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الحلقة في مكانها على محيط الثقب كله، وأن الأخدود يمسك حافة الصفيحة.",
+  "انظر إلى المطاط: لا تصلب ولا شق ولا طراوة من الزيت أو الوقود.",
+  "تأكد أن الأسلاك في وسط الثقب ولا تستند بثقلها على الحلقة.",
+  "في الجدار الناري انظر إلى السد حول الأسلاك: لا فراغ يرى منه الضوء بين الجهتين.",
+  "حيث توجد سوائل فضّل حلقة من مادة لا يتلفها الزيت، كما يحدد دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Make sure that the grommet is in its place round the whole hole, and that its groove holds the edge of the sheet.",
+  "Look at the rubber: not hard, not cracked, and not softened by oil or fuel.",
+  "Make sure that the wires are in the middle of the hole and do not rest their weight on the grommet.",
+  "In the firewall look at the seal round the wires: no gap through which light is seen from one side to the other.",
+  "Where there are fluids prefer a grommet of a material that oil does not damage, as the maintenance manual sets."
+ ],
+ "pilot_notes_ar": [
+  "رائحة عادم في المقصورة قد تدخل من ثقب غير مسدود في الجدار الناري. افتح الهواء النقي، وأغلق التدفئة، واهبط.",
+  "في فحص ما قبل الطيران لا تدفع أسلاكاً متدلية إلى داخل الثقب بيدك، بل نبّه الفني."
+ ],
+ "pilot_notes_en": [
+  "A smell of exhaust in the cabin may come in through a hole of the firewall that is not closed. Open the fresh air, close the heat, and land.",
+  "On the preflight do not push hanging wires into the hole with your hand: tell the mechanic."
+ ],
+ "related": [
+  "firewall",
+  "wire_harness",
+  "cushion_clamp",
+  "ground_stud",
+  "power_distribution_jbox"
+ ],
+ "lessons": [
+  "E092",
+  "E099",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-81 to 9-83 (Figure 9-139)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-146 and 11-147 (p. 11-57) and 11-236 (p. 11-99)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-24; Chapter 8, pp. 8-3 and 8-4 (Figure 8-2)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان هذا الثقب في الجدار الناري وعدد الأسلاك فيه ومادة الحلقة وطريقة سدها.",
+   "reason": "لا صفحة من دليل الطائرة تبين ثقوب الجدار الناري. كتاب هيكل الطائرة وAC 43.13 يصفان الحلقة وسيلة معتادة عند كل ثقب، ومقاومة الحريق في الجدار الناري قد تحتاج نوعاً خاصاً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}
