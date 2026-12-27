@@ -6423,20 +6423,6 @@
    "parent": "control_column"
   },
   {
-   "no": 486,
-   "id": "column_sprocket",
-   "group": "II",
-   "group_title_ar": "نقل الحركة إلى الأسطح",
-   "name_en": "Control column sprocket",
-   "name_ar": "الترس المسنن لعمود التحكم",
-   "ata": "27",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "PANEL",
-   "parent": "control_column"
-  },
-  {
    "no": 487,
    "id": "aileron_cable",
    "group": "II",
@@ -6493,20 +6479,6 @@
    "parent": "rudder_pedals"
   },
   {
-   "no": 491,
-   "id": "pedal_return_spring",
-   "group": "II",
-   "group_title_ar": "نقل الحركة إلى الأسطح",
-   "name_en": "Rudder pedal return spring",
-   "name_ar": "نابض رجوع الدواسة",
-   "ata": "27",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "CABIN",
-   "parent": "rudder_pedals"
-  },
-  {
    "no": 492,
    "id": "trim_wheel_sprocket",
    "group": "II",
@@ -6547,20 +6519,6 @@
    "schematic": false,
    "show": "PANEL",
    "parent": "flap_switch_indicator"
-  },
-  {
-   "no": 495,
-   "id": "flap_limit_switch",
-   "group": "II",
-   "group_title_ar": "نقل الحركة إلى الأسطح",
-   "name_en": "Flap limit switch",
-   "name_ar": "مفتاح حد حركة القلابات",
-   "ata": "27",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "PANEL",
-   "parent": "wing_flaps"
   },
   {
    "no": 496,
