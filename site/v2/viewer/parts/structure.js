@@ -28,8 +28,9 @@ export function structure(K) {
   const F = wingPt(0.6, 0.24, 0), B = wingPt(0.6, 0.66, 0), RISE = wingPt(1.6, 0.24, 0)[1] - wingPt(0.6, 0.24, 0)[1], FRONT = [-0.028, 0.028, -0.002, 0.002], REAR = [-0.0195, 0.0215, -0.0195, -0.0165];
   const skinY = (x, s, z = 0.6) => wingPt(z, (wingPt(z, 0, 0)[0] - x) / wingAt(z).c, s)[1] - 0.005 * s;   // the wing's skin at x, 5 mm inside
   const beam = (x, z, [a, b, p, q], f = 0.005) => [[a, 1, 0], [b, 1, 0], [b, 1, f], [q, 1, f], [q, -1, f], [b, -1, f], [b, -1, 0], [a, -1, 0], ...(p > a ? [[a, -1, f], [p, -1, f], [p, 1, f], [a, 1, f]] : [])].map(([d, s, k]) => [x + d, skinY(x + d, s, z) - k * s]);
-  const wingSpar = (u, S) => one((s) => prism([0.6, ZT, 5.2].map((z) => [beam(wingPt(z, u, 0)[0], z, S), z]), (a, b, z) => [a, b, z * s]));
-  redraw("front_spar", wingSpar(0.24, FRONT)); redraw("rear_spar", wingSpar(0.66, REAR));
+  const wingSpar = (u, S, L = [[0.6, ZT, 5.2]]) => one((s) => L.map((Z) => prism(Z.map((z) => [beam(wingPt(z, u, 0)[0], z, S), z]), (a, b, z) => [a, b, z * s])));
+  redraw("front_spar", wingSpar(0.24, FRONT, [[1.62, ZT, 5.2], [0.6, 1.24]]));   // the bay between is taken apart in skins.js (spar_web, spar_cap); the long length first, detail.js reads the spar's line off it
+  redraw("rear_spar", wingSpar(0.66, REAR));
 
   // over the cabin: the two beams that carry the wings through the body, on the same two lines, in the middle piece of the wing between its two skins, above the headliner; upright stiffeners on the web, a thick pad at each end for the joint
   const END = 0.5, PAD = 0.0105, across = ([x], S) => { const q = S[3], y0 = skinY(x + q, -1) + 0.005, y1 = skinY(x + q, 1) - 0.005, mid = (y0 + y1) / 2, w = Math.min(0.03, S[1] - q);
@@ -38,7 +39,7 @@ export function structure(K) {
 
   // the wing's end of each joint is a plate riveted on the forward side of the spar's web, with a lug that reaches in past the end of the spar; the body's end is a fork, a plate on each side of the beam's end; one bolt goes through both,
   // fore and aft. Both plates of the wing come off forward, away from their web
-  const rivet = (x, y, z) => bolt([x, y, z], [1, 0, 0], 0.0048, 0.0026, 5), through = (x, y, z, a, b, r) => [bolt([x + b, y, z], [1, 0, 0], r, 0.008), bolt([x + a, y, z], [-1, 0, 0], r, 0.01)];   // a bolt through a fork: its head ahead, its nut behind
+  const rivet = (x, y, z) => bolt([x, y, z], [1, 0, 0], 0.0048, 0.0026, 5), through = (x, y, z, a, b, r) => [bolt([x + b, y, z], [1, 0, 0], r * 0.6, 0.0004, 12), bolt([x + a, y, z], [-1, 0, 0], r * 0.6, 0.0004, 12)];   // the hole through a fork, seen from both sides; the bolt in it is a part of its own (skins.js), r half the width of its head
   const EYE = 0.553, up = (z) => Math.max(0, z - 0.6) * RISE, eye = (q, g0, g1, n) => round(EYE, 0, q, n, g0, g1);
   const joint = ([x0, y], S, h, s) => { const x = x0 + S[3], put = (z, b, a) => [x + a, y + up(z) + b, z * s], fork = [[0.375, -h], [0.465, -h], ...eye(0.026, -60, 60, 3), [0.465, h], [0.375, h]], lug = [...eye(0.024, 110, 250, 3), [0.605, -h * 0.66], [0.645, -h], [0.75, -h], [0.75, h], [0.645, h], [0.605, h * 0.66]];
     return [plate(fork, put, PAD, PAD + 0.005), plate(fork, put, S[2] - S[3] - 0.0015, S[2] - S[3] + 0.0035), plate(lug, put, 0, PAD - 0.0005), ...[0.665, 0.725].flatMap((z) => [1, -1].map((k) => rivet(x + PAD - 0.0005, y + up(z) + k * h * 0.62, z * s))), ...[1, -1].map((k) => rivet(x + PAD + 0.005, y + k * h * 0.62, 0.405 * s))]; };
@@ -48,7 +49,7 @@ export function structure(K) {
   const angle = (u, q, s) => prism([0.63, 2.6, 5.14].map((z) => { const c = wingAt(z).c, d = Math.max(0.0085, 0.13 * nacaT(u, 0.12) * c), L = [[0, 0.004], [0.024, 0.004], [0.024, 0.006], [0.002, 0.006], [0.002, d], [0, d]]; return [L, z]; }), (a, d, z) => wingPt(z * s, u + a / wingAt(z).c, q, -d));
   detail("wing_stringer", "wing_skin", [[one((s) => [...[0.11, 0.18, 0.33, 0.42, 0.51, 0.59].map((u) => angle(u, 1, s)), ...[0.12, 0.36, 0.57].map((u) => angle(u, -1, s))]), SHEET]], { system: "structure", internal: true, explode: [0, 0.3, 0], look: [0.7, 0.8, 0.9] });
 
-  // ---- the door posts: a channel ahead of the door and one behind it, just inside the skin, standing on a bulkhead under the floor; a gusset over the door's corner takes the forward one up to the beam
+  // ---- the door posts: a channel ahead of the door and one behind it, just inside the skin, standing on a bulkhead under the floor; a gusset over the door's corner takes the forward one up to the beam (the bulkhead under the rear one is gear_bulkhead, hull.js)
   // the drawn skin is flat between its lines, so here and there it lies inside the body's true section, most of all beside the windshield: DIP, by height, at the belly, ahead of the door and aft of it
   const DIP = [[0.5, 0.008], [0.525, 0.004], [0.612, 0], [1.3, 0]], ahead = [...DIP, [1.42, 0.01], [1.55, 0.016], [1.8, 0.017], [1.845, 0.007]], aft = [...DIP, [1.55, 0.006], [1.65, 0.008], [1.79, 0.012], [1.87, 0.003]], dip = (x, y) => (x > 0 ? tab(ahead, y) * lerp(0.3, 1, Math.min(1, Math.max(0, (x - 0.4) / 0.13))) : tab(aft, y));
   const wall = (x, y, e = 0.004) => halfAt(sectionAt(X0 - x), y) - e - dip(x, y), TOPF = 0.612;
@@ -59,7 +60,7 @@ export function structure(K) {
   const corner = (s) => { const T = [], C = [[2.02, 1.715, 1.81], [2.16, 1.715, 1.845], [2.29, 1.755, 1.864], [2.367, 1.787, TOPS[0]], [2.422, 1.81, TOPS[0]]], P = (X, y, e = 0.008) => [X0 - X, y, wall(X0 - X, y, e) * s], row = (k) => C.map(([X, a, b]) => P(X, lerp(a, b, k)));
     strip(T, row(0), row(0.5)); strip(T, row(0.5), row(1)); strip(T, row(0), C.map(([X, a]) => P(X, a, 0.03))); strip(T, row(1).slice(3), C.slice(3).map(([X, , b]) => P(X, b, 0.034))); return solid(T, 40); };
   const PF = 0.605, PB = B[0] - 0.004;
-  detail("door_post", "fuselage", [[merge([one((s) => [post(PF, PF - 0.06, [TOPF, 0.78, 1.1, 1.42, 1.65, 1.8], s, true), post(PB, PB + 0.053, [TOPF, 0.78, 1.1, 1.42, 1.65, 1.79, TOPS[1]], s), corner(s)]), under(PF, -1), under(PB, 1)]), SHEET]], { system: "structure", internal: true, explode: [0, -0.5, 0], look: [0.8, 0.35, 0.9] });
+  detail("door_post", "fuselage", [[merge([one((s) => [post(PF, PF - 0.06, [TOPF, 0.78, 1.1, 1.42, 1.65, 1.8], s, true), post(PB, PB + 0.053, [TOPF, 0.78, 1.1, 1.42, 1.65, 1.79, TOPS[1]], s), corner(s)]), under(PF, -1)]), SHEET]], { system: "structure", internal: true, explode: [0, -0.5, 0], look: [0.8, 0.35, 0.9] });
 
   // ---- the strut's two joints. The strut stops short of both, with a flat tongue on each end between the two ears of the fitting; the cuffs of wing.js cover that
   const lo = [mx(SB[0]) - 0.02, SB[2], SB[1]], hi = wingPt(ST[1], (wingPt(ST[1], 0)[0] - mx(ST[0])) / wingAt(ST[1]).c, -1, -0.01), T3 = V(...hi).sub(V(...lo)), LEN = T3.length(), dir = T3.normalize();
@@ -96,8 +97,8 @@ export function structure(K) {
 
   // ---- the fin: one swept channel just ahead of the rudder's hinges, its foot over the tailplane in the tail cone; level ribs from the leading edge back to it
   const finT = vSt(1, () => ({})).t, tAt = (y, x, e) => { const le = finLE(y), c = rudTE(y) - le; return nacaT(Math.max(0, (X0 - x - le) / c), finT) * c - e; }, line = (y) => mx(hingeX(y)) + 0.0195, stand = (a, b, y) => [a, y, b], FOOT = 0.934;
-  const finSpar = [prism([FOOT, 1.25, 1.557, 1.9, 2.124].map((y) => [chan(line(y), line(y) + 0.028, (x) => tAt(Math.max(y, 0.95), x, 0.003)), y]), stand), ...[1.03, 1.62, 2.09].map((y) => plate([[-0.034, -0.026], [0.034, -0.026], [0.034, 0.026], [-0.034, 0.026]], (a, b, h) => [line(y + a) + h, y + a, b], 0.0035, 0.007)),
-    at(box(0.1, 0.004, 0.084), line(FOOT) + 0.053, FOOT + 0.002, 0), ...[0.03, -0.03].map((z) => plate([[0, 0], [0.095, 0], [0.012, 0.13], [0, 0.13]], (a, b, h) => [line(FOOT + b) + 0.004 + a, FOOT + 0.004 + b, z + h], -0.0015, 0.0015)), ...[0.03, 0.075].flatMap((a) => [0.018, -0.018].map((z) => bolt([line(FOOT) + a, FOOT + 0.004, z], [0, 1, 0], 0.007, 0.005)))];
+  const finSpar = [prism([FOOT, 1.25, 1.557, 1.9, 2.124].map((y) => [chan(line(y), line(y) + 0.028, (x) => tAt(Math.max(y, 0.95), x, y === FOOT ? 0.009 : 0.003)), y]), stand), ...[1.03, 1.62, 2.09].map((y) => plate([[-0.034, -0.026], [0.034, -0.026], [0.034, 0.026], [-0.034, 0.026]], (a, b, h) => [line(y + a) + h, y + a, b], 0.0035, 0.007)),
+    at(box(0.1, 0.004, 0.084), line(FOOT) + 0.053, FOOT + 0.002, 0), ...[0.03, -0.03].map((z) => plate([[0, 0], [0.095, 0], [0.012, 0.13], [0, 0.13]], (a, b, h) => [line(FOOT + b) + 0.004 + a, FOOT + 0.004 + b, z + h], -0.0015, 0.0015)), ...[0.03, 0.075].flatMap((a) => [0.018, -0.018].map((z) => bolt([line(FOOT) + a, FOOT + 0.004, z], [0, 1, 0], 0.0042, 0.0004, 10)))];   // the holes in the foot; the bolts are a part of their own (fin_attach_bolt, empennage.js)
   detail("fin_spar", "vertical_stabilizer", [[merge(finSpar), SHEET]], { system: "structure", internal: true, explode: [0, 0, 0.35], look: [0.75, 0.3, 0.9] });
   const finRibs = [1.15, 1.57, 1.99].map((y0) => { const T = [], P = (k, q, w) => { const y = y0 + w, x = lerp(mx(finLE(y)) - 0.012 * (rudTE(y) - finLE(y)), line(y) + 0.004, k); return [x, tAt(y, x, 0.0062) * q]; }; P.put = ([x, z], w) => [x, y0 + w, z]; const f = (k) => P(k, 1, 0)[0], L = f(0) - f(1);
     rib(T, [0, 0.045, 0.16, 0.36, 0.7, 1], P, [0.27, 0.52, 0.77].map((k) => round(f(k), 0, Math.min(0.66 * tAt(y0, f(k), 0), 0.1 * L), 12)), 0.016); return solid(T, 30); });

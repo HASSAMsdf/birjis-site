@@ -51,8 +51,8 @@ export function wing(K) {
   const aZ = [AL[0] + 0.3, (AL[0] + AL[1]) / 2, AL[1] - 0.3], rodZ = 3.85;   // rodZ: where model.js has the aileron's bellcrank
   const hingeA = (z) => { const n = nose(z, ac0), xm = n.xw / 2, ym = (n.y(n.xw, 1) + n.y(0, 1)) / 2 + 0.001, W = 0.1, w = W / 3, leaf = (x, l) => { const u = n.u0 + (n.rn - x) / n.c; return [onWing(box(l, 0.0024, W), z, u, 1, 0.0012), ...[-1, 0, 1].map((k) => onWing(at(rivet(), 0, 0.0024, k * 0.034), z, u, 1))]; };
     return merge([...leaf(n.xw + 0.012, 0.03), ...leaf(-0.012, 0.03), n.put(merge([...[-1, 0, 1].flatMap((k) => { const x = k ? 0.002 : n.xw, y = n.y(x, 1) + 0.0012; return [at(cyl(0.0056, 0.0056, w - 0.002, 7), xm, ym, k * w, HP, 0, 0), at(box(Math.abs(xm - x), 0.0024, w - 0.004), (xm + x) / 2, (ym + y) / 2, k * w, 0, 0, Math.atan2(ym - y, xm - x) + (k ? 0 : Math.PI)),
-      ...((X, Y) => { const l = Math.abs(xm - X), m = (l - 0.0075) / 2, q = m / l; return m > 0 ? [at(box(2 * m, 0.0024, w), lerp(X, xm, q), lerp(Y, ym, q), k * w, 0, 0, Math.atan2(ym - Y, xm - X) + (k ? Math.PI : 0))] : []; })(k ? n.xw : 0.002, n.y(k ? n.xw : 0.002, 1) + 0.0012)]; }),   // the last piece: the other leaf, up to this knuckle
-      at(cyl(0.0024, 0.0024, W + 0.02, 5), xm, ym, 0, HP, 0, 0), at(box(0.013, 0.002, 0.002), xm, ym, W / 2 + 0.006)]))]); };
+      ...((X, Y) => { const l = Math.abs(xm - X), m = (l - 0.0075) / 2, q = m / l; return m > 0 ? [at(box(2 * m, 0.0024, w), lerp(X, xm, q), lerp(Y, ym, q), k * w, 0, 0, Math.atan2(ym - Y, xm - X) + (k ? Math.PI : 0))] : []; })(k ? n.xw : 0.002, n.y(k ? n.xw : 0.002, 1) + 0.0012)]; }),   // the last piece: the other leaf, up to this knuckle. The pin through the knuckles is a part of its own (aileron_hinge_pin, skins.js)
+      ]))]); };
   detail("aileron_hinge", "aileron", [[both((s) => merge(aZ.map((z) => hingeA(z * s)))), M.metal]], { system: "controls", explode: [0, 0.2, 0], look: [-0.25, 1, 0.55] });
   // the weights that balance the surface about its hinge: bars along the lower front of its nose, ahead of the hinge line
   const weight = (z, l) => { const g = [-88, -76, -64, -52].map(rad), end = (q) => { const n = nose(q, ac0), P = (r, a) => [0, 1, 2].map((i) => n.O[i] + n.ex[i] * r * Math.cos(a) + n.ey[i] * r * Math.sin(a)); return [...g.map((a) => P(n.rn + 0.01, a)), ...g.slice().reverse().map((a) => P(n.rn - 0.003, a))]; };
@@ -129,10 +129,11 @@ export function wing(K) {
 
   // static wicks: a thin rod on a small base at the aileron's trailing edge, pointing aft; they move with the aileron
   const wick = (z) => { const u = 1 - 0.03 / wingAt(z).c, a = wingPt(z, u, 1), b = wingPt(z, u + 0.02 / wingAt(z).c, 1), g = Math.atan2(b[1] - a[1], a[0] - b[0]);
-    return merge([onWing(at(box(0.034, 0.003, 0.016), 0, 0.0015, 0), z, u, 1), ...[1, -1].map((k) => onWing(at(rivet(0.0032, 0.0018), k * 0.009, 0.003, 0), z, u, 1)), at(lathe([[0, 0.012], [0.0042, 0.011], [0.0042, -0.026], [0.0022, -0.032]], 10, "x"), a[0] - 0.004, a[1] + 0.0062, z, 0, 0, -g)]); };
+    return at(lathe([[0, 0.012], [0.0042, 0.011], [0.0042, -0.026], [0.0022, -0.032]], 10, "x"), a[0] - 0.004, a[1] + 0.0062, z, 0, 0, -g); };
+  const wickFoot = (z) => { const u = 1 - 0.03 / wingAt(z).c; return merge([onWing(at(box(0.036, 0.0024, 0.021), 0, 0.0012, 0), z, u, 1), ...[1, -1].flatMap((k) => [1, -1].map((q) => onWing(at(rivet(0.0024, 0.0014), k * 0.0125, 0.0024, q * 0.0074), z, u, 1)))]); };   // the riveted plate: its own mesh, lamps.js makes it a part (static_wick_base)
   const wickRod = (z) => { const u = 1 - 0.03 / wingAt(z).c, a = wingPt(z, u, 1), b = wingPt(z, u + 0.02 / wingAt(z).c, 1), g = Math.atan2(b[1] - a[1], a[0] - b[0]); return at(lathe([[0.0028, -0.024], [0.0025, -0.15], [0.0014, -0.157], [0, -0.157]], 8, "x"), a[0] - 0.004, a[1] + 0.0062, z, 0, 0, -g); };
   const wZ = [0.12, 0.62, 1.12].map((q) => AL[1] - q);   // three on each: with the four on the tail they make the ten of the equipment list, and its arm fits that share best
-  pair("wing_static_wicks", AILERON, (s) => [[merge(wZ.map((z) => wick(z * s))), M.metal], [merge(wZ.map((z) => wickRod(z * s))), M.dark]], { system: "electrical", explode: [-0.2, 0, 0], look: [-0.6, 0.75, 0.7] });
+  pair("wing_static_wicks", AILERON, (s) => [[merge(wZ.map((z) => wick(z * s))), M.metal], [merge(wZ.map((z) => wickRod(z * s))), M.dark], [merge(wZ.map((z) => wickFoot(z * s))), M.metal, "wick_feet"]], { system: "electrical", explode: [-0.2, 0, 0], look: [-0.6, 0.75, 0.7] });
 
   // the opening in the leading edge between the cabin and the strut that takes outside air to the cabin: an oval lip round a dark mouth
   const iz = ZR + 0.215, mouth = (g, s) => setOn(oval(g, 1.85), leP(iz * s, 0), sub(leP(iz * s, 0, 1), leP(iz * s, 0)));

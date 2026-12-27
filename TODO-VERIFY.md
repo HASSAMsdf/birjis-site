@@ -1018,3 +1018,100 @@
 - `P260`: The advice to choose a long and wide runway is an inference, not in the 172S books.
 - `P261`: The lesson gives the general 10-degree limit and also points to the 172S book's own timed turn, which uses a different bank (15 degrees for 60 seconds, NAV3 p. 3-26/3-27). The lesson explains the difference without printing the numbers; an instructor should confirm this is how it should be taught. Emergency radio rules (121.5, 7700) are from the American AIM.
 - `P262`: Statistics and migration months are American; months for Iraq need a local source. The propeller and induction filter remark, 'power first', and the go-around advice are inferences. AIM encourages the landing light while the 172S book (NAV3 p. 4-30) prefers the taxi light alone for visibility; the lesson says to follow the airplane's book.
+
+## 82 قطعة: الجناح والأضواء والبدن والذيل (القائمة الثالثة، 2026-12-27)
+
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+**الجناح وخزاناته**
+
+- `wing_leading_edge_skin`: The rivets and the length of the piece are choices of the picture (in needs_review).
+- `wing_nose_rib`: Number and stations of the ribs are not in an open source.
+- `wing_trailing_rib`: Number and stations of the ribs are not in an open source.
+- `wing_root_rib`: The picture tool flags it because it is mounted on front_spar while the catalogue parent is wing_rib. This is deliberate: detail.js paints rivet rows on children of wing_rib. The openings for the fuel and vent lines follow the model's own lines, not a drawing.
+- `spar_web`: Naming decision: the catalogue says «جذع العارضة», the glossary says «جسد العارضة». The spar's real section is not in an open source.
+- `spar_cap`: A structures engineer should confirm the load distribution. The cap section drawn is a choice of the picture.
+- `wing_attach_bolt`: One bolt per fitting, its fore-and-aft direction and the locking method are not in an open source.
+- `strut_tube`: The real section, wall thickness and drain holes are not in an open source.
+- `strut_end_fitting`: How the end is joined to the tube is not in an open source.
+- `strut_upper_bolt`: One bolt running fore and aft through two ears and an eye is a choice of the picture.
+- `strut_lower_bolt`: One bolt per fitting and its direction are not in an open source.
+- `aileron_skin`: Number and height of the corrugations are choices of the picture. 752 triangles for both sides.
+- `aileron_spar`: It is about 2.6 m long, so its close-up shows a thin line until the student zooms in. The section is a choice of the picture.
+- `aileron_rib`: Number and stations of the ribs are not in an open source.
+- `aileron_hinge_pin`: The hinge type and the way the pin is secured are not in an open source.
+- `flap_skin`: Number and height of the corrugations are choices of the picture.
+- `flap_spar`: Long and thin in its close-up. The section is a choice of the picture.
+- `flap_rib`: Number and stations of the ribs are not in an open source.
+- `wingtip_screw`: Head type and number of screws are not in an open source; one screw of the row is drawn on each side.
+- `tank_access_cover`: The three shapes over each tank in nav3 Figure 1-1 carry no label, so reading them as tank covers is probable, not proved. The tool's 15 mm flag is right as drawn: the cover lies in the wing skin above the drawn tank body.
+- `tank_filler_neck`: Base-model decision, not mine to change: the drawn cap (25 % chord) sits right over the drawn front spar (24 %), so the tube has to lean aft. In nav3 Figure 1-1 the tank panel starts at about 14 % chord, which suggests the spar line is drawn too far aft.
+- `tank_sealant_bead`: The type of sealant and the form of the bead on this aircraft are not in an open source.
+- `fuel_cap_gasket`: The section and material of the ring are not in an open source.
+- `fuel_cap_vent_valve`: The inside of the cap (disc, spring, cage) is a general form, not from a source for this aircraft.
+- `sampler_poppet`: The model shows three drain points and the manual lists more; adding them is a decision for the base part fuel_sampler_drain. The inside of the valve is a general form.
+
+**الأضواء وبيتو والضغط الساكن**
+
+- `nav_light_lens`: The exact outline of the lens needs the parts catalogue or a photo of a 172S.
+- `nav_light_lamp`: Whether a given 172S has a filament bulb or LED light is not settled by the two manuals; it is in needs_review.
+- `strobe_flash_tube`: Waiting time before touching the unit, and the lamp type on 172S, need the light maker's instructions.
+- `strobe_power_supply`: One supply near each wing tip is the writer's choice: the manuals I read do not say where it is or how many there are. Needs the parts catalogue or a photo.
+- `landing_light_lamp`: Which of the two lamps is outboard (drawn: landing outboard, taxi inboard), and filament or LED on a given aircraft, need the parts catalogue or a photo.
+- `taxi_light_lamp`: Same as the landing lamp: the order of the two lamps and the lamp type need the parts catalogue or a photo.
+- `courtesy_light_lamp`: Bulb shape and size are not in the manuals; they need the parts catalogue or a photo.
+- `stall_warning_tube`: The tube lightly touches the sun visor bracket behind the lining (about x 0.59, y 1.83, z -0.30 m); the route was there before and I left it. The real route needs the maintenance manual.
+- `pitot_heater_element`: The form of the element inside the tube is a teaching drawing; the manuals do not show it.
+- `pitot_drain_hole`: The 172S manuals I read do not mention this drain hole; its presence and position are in needs_review and need a photo or the parts catalogue.
+- `pitot_line`: The real route in the wing needs the maintenance manual.
+- `static_line`: The real route, and how water in the line shows on the instruments, need the maintenance manual. The picture tool prints LOOK for the parent only because of the limited --place list; in the full model it is on static_port.
+- `alternate_static_valve`: Decide whether the card should name both positions, since the two 172S versions differ; the drawing follows the screen version. The picture tool prints LOOK for the parent only because of the limited --place list; in the full model it is on alternate_static_knob.
+- `static_wick_base`: How the base is fixed to the skin needs the parts catalogue or a photo.
+- `bonding_jumper`: Neither 172S manual mentions this jumper, so its presence, number and place are unconfirmed. Decide whether to keep the part on general AC 43.13 grounds or wait for the parts catalogue or a photo.
+
+**البدن والأبواب**
+
+- `fuselage_frame`: No public source gives the number or place of the frames in the 172S; the card says so in needs_review.
+- `fuselage_skin`: The panel borders and rivet rows are a drawing choice, stated in needs_review.
+- `tailcone_skin`: The panel borders between the bulkheads are a drawing choice, stated in needs_review.
+- `gear_bulkhead`: In the model the gear leg enters the body ahead of the rear post, while the manual puts the attachment at the base of the post. This was already in needs_review and is not solved.
+- `door_sill`: The form of the lower sill and its strip is a drawing choice, stated in needs_review. Its foot meets the top of the gear leg by about 2 mm, by the shape writer's own figure; I saw nothing wrong there in the views.
+- `baggage_floor`: The proper cure is a floor that rises to the rear. That needs the net, rings and baggage block in cabin.js to move too. When lifted out, the floor goes up through the block that stands for the baggage.
+- `baggage_aft_wall`: The model has no opening to baggage area 2 and does not draw the second wall at its end. The baggage block and net still run slightly through this wall (cabin.js).
+- `firewall_stiffener`: This part has the weakest proof of existence: no public source shows beads on the 172S firewall, nor their number or direction. The card says so in needs_review.
+- `firewall_seal`: Where the bundle crosses the firewall and the seal's material are not proven; both are in needs_review.
+- `windshield_seal`: Whether the 172S uses a strip, tape or sealant is not proven; it is in needs_review.
+- `door_inner_pan`: The number and shape of the openings are a drawing choice, stated in needs_review.
+- `door_latch_bolt`: The form of the bolt is inferred, and the tip of the left bolt sits slightly inside the post flange. The form is in needs_review.
+- `door_striker_plate`: The catalogue gives cabin_door as its parent, but the plate is fixed to door_post. Changing the catalogue needs a decision.
+- `door_lock_cylinder`: The exact place under the handle is a drawing choice, stated in needs_review.
+- `door_hinge_pin`: The head, the way it is retained and the metal are not proven; they are in needs_review.
+- `window_hinge`: The place on the upper edge is inferred, and the count of two for each window is a drawing choice; both are in needs_review.
+- `baggage_door_hinge`: The front edge is inferred from the latch near the rear edge, and the number of hinges is not proven; both are in needs_review.
+- `baggage_door_seal`: No source names this seal on the 172S; it is in needs_review.
+- `antenna_gasket`: Whether the 172S has a separate gasket or only sealant is not proven; it is in needs_review.
+- `coax_cable`: The route is a drawing choice, stated in needs_review. The close-up shows only the first length, at the antenna.
+- `coax_connector`: The connector series is not proven; it is in needs_review. Outside my files: site/v2/viewer/parts/lamps.js line 10 calls removeFromParent, which three.js r128 does not have, so the model fails to build in the older app until that line is changed. With that one call supplied in my own test, the whole model builds on r128, including hull.js.
+
+**الذيل**
+
+- `stabilizer_skin`: Panel limits and rivet rows are drawing choices (in needs_review). The shape has 696 triangles, a little over the usual 600 and well under the cap of 1500.
+- `stabilizer_attach_bolt`: No public source gives the number, place or form of these bolts on the 172S (in needs_review). tailcone_bulkhead now also shows these four angles and the fin seat: whoever owns that part should look at it.
+- `elevator_skin`: The number and pitch of the ridges are drawing choices (in needs_review).
+- `elevator_spar`: The section, and the hinge brackets sitting on the forward spar, are by analogy with the rudder (in needs_review).
+- `elevator_rib`: The number and position of the ribs are drawing choices (in needs_review).
+- `elevator_hinge_bolt`: The 172S manuals name hinges and brackets but not what passes through them, so the bolt type, count and head direction stay in needs_review. The bolt heads enter the glass rear closing face of the stabilizer slightly.
+- `elevator_stop_bolt`: Place, number and form are drawing choices (in needs_review). The part is mounted on horizontal_stabilizer while the catalogue says elevator, because the elevator turns; the tool's LOOK line is therefore expected and needs acceptance.
+- `elevator_cable`: Mounted on control_cable while the catalogue says elevator (LOOK line expected). The cables do not move when the elevator is posed. The motion scenes shadow_board, tail_strike, say_direction and wash_evidence name only control_cable: decide whether they also need elevator_cable and rudder_cable. The pitch servo clamps fit the new upper cable only within about 1 cm.
+- `trim_cable`: No opening is drawn where it passes the floor and the lower skin of the stabilizer (stated in needs_review). Mounted on control_cable while the catalogue says elevator_trim_tab (LOOK line expected).
+- `fin_skin`: Panel limits and rivet rows are drawing choices (in needs_review). The shape has 680 triangles, a little over the usual 600.
+- `fin_attach_bolt`: Number and place of the bolts are not in a public source for the 172S (in needs_review). The nuts reach about 1 cm into the drawn center panel of the stabilizer.
+- `rudder_skin`: The light ridges follow the base model. The manuals call only the elevator skin corrugated, and nav3 Figure 1-1 shows the rudder plain; the card says so. Compare with a photo of a real 172S and decide whether the ridges stay.
+- `rudder_spar`: The sections and the foot plates are drawing choices (in needs_review).
+- `rudder_rib`: The number and heights of the ribs are drawing choices (in needs_review).
+- `rudder_hinge_bolt`: Bolt type and head direction are by analogy with AC 43.13 (in needs_review). The head enters the glass rear closing face of the fin slightly.
+- `rudder_stop_bolt`: Place, number and form are drawing choices (in needs_review). Mounted on horizontal_stabilizer while the catalogue says rudder, because the rudder turns (LOOK line expected).
+- `rudder_cable`: Mounted on control_cable while the catalogue says rudder (LOOK line expected). The cables do not move when the rudder is posed. The fork ends are in needs_review.
+- `beacon_lens`: The manuals give neither the colour of the beacon nor its light source. Red comes from the airframe handbook and the part's name (in needs_review).
+- `beacon_lamp`: The lamp type is not in the manuals; an older filament lamp is drawn and the card says so. Newer aircraft may have an LED unit.
+- `tail_light_lens`: The white colour is from the airframe handbook, not the 172S manuals (in needs_review). For all 20 cards the camera is still zero and waits for fill_part_geometry.

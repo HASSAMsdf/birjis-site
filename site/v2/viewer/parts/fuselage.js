@@ -117,10 +117,10 @@ export function fuselage(K) {
   const slab = (pts, t0, t1, s, x = 0, u = 0, cut = 0) => solid(outward(ringSoup([[t0, 0], [t1 - cut, 0], ...(cut ? [[t1, cut]] : [])].map(([t, c]) => pts.map(([p, q]) => { const l = Math.hypot(p, q) || 1, k = (l - c) / l; return [x + p * k, t, -s * (u + q * k)]; })))), 35);
   const stud = at(new THREE.ConeGeometry(0.0044, 0.0022, 8, 1, true), 0, 0.001, 0), studs = (pts, t, s) => pts.map(([x, u]) => at(stud, x, t, -s * u)), upright = (r, h, x, t, u, s, n = 10) => at(cyl(r, r, h, n), x, t, -s * u, HP, 0, 0);
 
-  // ===== the door's hinges: an upper and a lower one on its front edge, one leaf screwed to the body, one to the door, the knuckles between them on one pin
+  // ===== the door's hinges: an upper and a lower one on its front edge, one leaf screwed to the body, one to the door, the knuckles between them on one pin (door_hinge_pin, hull.js)
   const hingeD = (s) => { const W = 0.074, w = W / 3, y = 0.006, each = (f) => merge([SILL - 0.075, lerp(DOOR[2], DOOR[3], 0.17)].map((H) => onBody(merge(f()), DOOR[0], H, s)));
     return [[each(() => [1, -1].map((k) => slab(rr(0.046, W, 0.008, 2), -0.003, 0.0028, s, k * 0.029))), M.plate], [each(() => [...studs([-1, 1].flatMap((k) => [-1, 1].flatMap((q) => [[k * 0.022, q * 0.025], [k * 0.041, q * 0.025]])), 0.0028, s),
-      ...[-1, 0, 1].flatMap((k) => [upright(0.0068, w - 0.0025, 0, y, k * w, s, 8), at(box(0.012, 0.0042, w - 0.0035), (k ? 1 : -1) * 0.007, 0.0033, -s * k * w)]), upright(0.0033, W + 0.012, 0, y, 0, s, 6), upright(0.0055, 0.004, 0, y, W / 2 + 0.006, s, 8)]), M.metal]]; };
+      ...[-1, 0, 1].flatMap((k) => [upright(0.0068, w - 0.0025, 0, y, k * w, s, 8), at(box(0.012, 0.0042, w - 0.0035), (k ? 1 : -1) * 0.007, 0.0033, -s * k * w)])]), M.metal]]; };
   pair("door_hinge", DOORS, hingeD, { system: "cabin", explode: [0.1, 0, 0.2], look: [0.75, 0.25, 1] });
 
   // ===== the outside handle: just below the window's sill, near the door's rear edge (information manual, figures 1-1 and 6-4). A lever that lies flush in its recess, held at its
@@ -147,7 +147,7 @@ export function fuselage(K) {
     return solid(outward(ringSoup([...rings, rings[0]], false, false)), 50); };
   pair("door_seal", DOORS, (s) => [[sealD(s), M.rubber]], { system: "cabin", explode: [0, 0, 0.28], look: [-0.62, 0.12, 1] });
 
-  // ===== the baggage door on the left side: a panel that lies on the skin and carries the paint's two lines across it, two short hinges on its front edge. It hangs on the body (the compartment inside is drawn only in the X-ray)
+  // ===== the baggage door on the left side: a panel that lies on the skin and carries the paint's two lines across it, its two short hinges on its front edge are baggage_door_hinge (hull.js). It hangs on the body (the compartment inside is drawn only in the X-ray)
   const BD = d("baggage_door.box"), bL = -1; { const [x0, x1, h0, h1] = BD, G = 0.004, R = 0.035, a0 = x0 + G, a1 = x1 - G, b0 = h0 + G, b1 = h1 - G, P = find("side_stripe").geometry.attributes.position, S = new Map();
     for (let i = 0; i < P.count; i++) if (P.getZ(i) < 0) { const X = Math.round((mx(0) - P.getX(i)) * 1e4) / 1e4, e = S.get(X) || S.set(X, [9, -9]).get(X); e[0] = Math.min(e[0], P.getY(i)); e[1] = Math.max(e[1], P.getY(i)); }
     const SK = [...S.keys()].sort((p, q) => p - q), line = (X, k) => { const i = Math.max(1, SK.findIndex((x) => x >= X)); return lerp(S.get(SK[i - 1])[k], S.get(SK[i])[k], (X - SK[i - 1]) / (SK[i] - SK[i - 1])); };
@@ -156,8 +156,8 @@ export function fuselage(K) {
     const on = (i, j, t) => off(skinP(Xs[i], col[i][j], bL), V(...skinN(Xs[i], col[i][j], bL)), t), T = [[], [], []], t1 = 0.006, t0 = -0.012;
     for (let i = 0; i < Xs.length - 1; i++) for (let j = 0; j < J; j++) { const C = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], o = C.map(([p, q]) => on(p, q, t1)), u = C.map(([p, q]) => on(p, q, t0)), O = T[zone(j)]; quad(O, o[0], o[3], o[2], o[1]); quad(T[2], u[0], u[1], u[2], u[3]);   // the inner face (u) carries no paint lines
       for (const [k, edge] of [[0, i === 0], [1, j === J - 1], [2, i === Xs.length - 2], [3, j === 0]]) if (edge) { const m = (k + 1) % 4; quad(O, o[k], o[m], u[m], u[k]); } }
-    const zones = solids(T, 35), M3 = [M.stripe2, M.stripe, M.plate], knuckle = [0.2, 0.82].flatMap((k) => [-1, 0, 1].map((q) => upright(0.0062, 0.021, 0, 0.0055, q * 0.023, bL, 10)).concat(upright(0.003, 0.078, 0, 0.0055, 0, bL, 6)).map((g) => onBody(g, x0 - 0.001, lerp(h0, h1, k), bL)));
-    detail("baggage_door", "fuselage", [...zones.map((g, i) => [g, M3[i]]), [merge(knuckle), M.metal]], { system: "cabin", explode: [0, 0, -0.32], look: [-0.25, 0.2, -1] }); }
+    const zones = solids(T, 35), M3 = [M.stripe2, M.stripe, M.plate];
+    detail("baggage_door", "fuselage", zones.map((g, i) => [g, M3[i]]), { system: "cabin", explode: [0, 0, -0.32], look: [-0.25, 0.2, -1] }); }
 
   // ===== its latch: near the rear edge, a little below the middle (the same two figures): a turning handle with two wings on a round base, the key's slot in its middle. It is on the door and goes with it
   { const put = (g) => onBody(g, BD[1] - 0.088, lerp(BD[3], BD[2], 0.64), bL, 0.0055), wing = (k) => slab(rr(0.036, 0.0165, 0.005), 0.003, 0.0085, bL, k * 0.029, 0, 0.0015);
