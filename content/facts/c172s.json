@@ -9036,5 +9036,95 @@
   "loc": "Chapter 9, p. 9-82",
   "status": "verified",
   "note": "إذا قل الفراغ بين الحزمة وحافة الثقب عن هذه القيمة تُركّب حلقة واقية (Figure 9-139)"
+ },
+ {
+  "key": "rivet.ex_dia",
+  "value": "3/32",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-34",
+  "status": "verified",
+  "note": "Worked example of the handbook (edge distance, protruding head): the rivet diameter. An example, not a value of this aircraft"
+ },
+ {
+  "key": "rivet.ex_edge_min",
+  "value": "3/16",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-34",
+  "status": "verified",
+  "note": "Worked example: two times the example diameter"
+ },
+ {
+  "key": "rivet.ex_edge_add",
+  "value": "1/16",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-34",
+  "status": "verified",
+  "note": "Worked example: what is added to the minimum so the hole can be made larger later"
+ },
+ {
+  "key": "rivet.ex_edge_pref",
+  "value": "1/4",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-34",
+  "status": "verified",
+  "note": "Worked example: the preferred edge distance, reached by both methods"
+ },
+ {
+  "key": "rivet.ex_dia_next",
+  "value": "1/8",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-34",
+  "status": "verified",
+  "note": "Worked example: the next larger rivet size"
+ },
+ {
+  "key": "ex.pascal_force_in",
+  "value": 5,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-28; Figures 5-43 and 5-44, p. 5-29",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة على المكبس الصغير"
+ },
+ {
+  "key": "ex.pascal_area_in",
+  "value": "1/2",
+  "unit": "in²",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-28; Figures 5-43 and 5-44, p. 5-29",
+  "status": "verified",
+  "note": "مثال الكتاب: مساحة المكبس الصغير"
+ },
+ {
+  "key": "ex.pascal_pressure",
+  "value": 10,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-28; Figures 5-43 and 5-44, p. 5-29",
+  "status": "verified",
+  "note": "مثال الكتاب: الضغط في السائل كله"
+ },
+ {
+  "key": "ex.pascal_area_out",
+  "value": 5,
+  "unit": "in²",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-28; Figure 5-44, p. 5-29",
+  "status": "verified",
+  "note": "مثال الكتاب: مساحة المكبس الكبير"
+ },
+ {
+  "key": "ex.pascal_force_out",
+  "value": 50,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-28; Figure 5-44, p. 5-29",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة التي يخرج بها المكبس الكبير"
  }
 ]

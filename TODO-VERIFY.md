@@ -894,3 +894,21 @@
 - `E234`: elec.stby_batt_min is marked verified in content/facts/c172s.json but its page (loc) is empty, and I did not see the value at its source; someone should add the page.
 - `E235`: Errors in the handbooks, avoided by the lesson: GEN p. 7-7 names 6061 under the 7000 series; AF p. 4-30 says 3003 contains magnesium, while GEN p. 7-7/7-8 says manganese. The alloy of each 172S part is in the structural repair manual, which was not opened.
 - `E236`: The books differ on 2017 rivets: AC 43.13-1B p. 4-19 asks for cold storage only above a certain diameter, GEN p. 7-24 and older lesson E029 say it for all. The lesson speaks of 2024 only; E029 may need a small correction, which I did not make. GEN p. 7-52 and AF p. 4-31 call icebox rivets 'annealed'; the lesson corrects this.
+
+## دروس التوسعة E237–E251 (الصفائح والبرشام، الفرامل والإطارات): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E237`: GEN p. 7-56 points to the wrong figure for the head marks (they are in Fig. 7-35). The marks actually used on each row of the 172S are only in the structural repair manual, which was not opened; the lesson sends the student there.
+- `E238`: The handbook disagrees with itself: usual pitch 4 to 6D on p. 4-34, 6 to 8D at Fig. 4-81; the spacing on p. 4-33 is not the same as the minimum in Fig. 4-80. The lesson follows p. 4-34 and Fig. 4-80. The five needs_review notes on the worked example can be closed: I saw all five values on AF p. 4-34.
+- `E239`: The books differ on the smallest shop head width: AF Fig. 4-76 accepts 1.25D, AC 43.13 Fig. 4-6 asks for 1.5D. The lesson gives only the preferred shape and keeps its needs_review note.
+- `E240`: The sources differ on the drill: AF p. 4-44 to 4-46 says one size smaller (another figure for flush rivets), AC 43.13 p. 4-12 allows the same size as the shank. The lesson follows AF and gives no figure.
+- `E241`: GEN p. 7-58 says mechanical-lock rivets can in most cases replace solid ones one for one, while AF and AC 43.13 restrict them; the lesson takes the stricter rule. Where the manufacturer authorizes blind rivets on the 172S needs the structural repair manual, not opened (needs_review kept).
+- `E243`: The opening story (elevator hinge changed because of a small dent) is an invented example that rests on the general rule, not on a 172S page. The scene packs to 5880 of 6000 bytes, so there is almost no room for later additions.
+- `E244`: AF 4-90 lets some small stop-drilled cracks count as negligible, while AC 43.13 p. 4-40 asks for reinforcement: the lesson follows 'only when the maker's manual allows it', which a mechanic should confirm. Two needs_review items: looking again after drilling, and cracks starting at rivet holes on the 172S.
+- `E245`: That the 172S wheel piston has a larger area than its master cylinder piston has no public source and stays needs_review.
+- `E246`: AF 12-3 says the seals of one fluid suit none of the others, against AF 12-2 on polyalphaolefin: the lesson follows 12-2. Four needs_review items have no opened page in these words: automotive brake fluid, the swollen butyl ring making the piston stick, the seal material of the 172S, and worn linings lowering the fluid level (added by me from E060).
+- `E247`: Which seals the 172S brakes and nose strut use, and whether they have backup rings, must be read in the airplane's parts catalog, which was not available.
+- `E248`: The bleeding method for the 172S, and whether a lining wetted by fluid is cleaned or replaced, must come from the maintenance manual, which was not available.
+- `E250`: The sources give two wear limits: AC 43.13-1B says the base of any groove at any spot, while AF 13-79 says more than 1/8 of the circumference when the maker gives no instructions. The lesson teaches the stricter one and sends the student to the maintenance manual. Whether a given airplane has inner tubes must be read in its own equipment list.
+- `E251`: AF 13-37 and AC 43.13-1B par. 9-16/9-17 say to deflate before removing the wheel, while AF 13-84 allows an airworthy assembly to come off inflated. The lesson teaches the safer rule; the 172S maintenance manual decides and was not available.

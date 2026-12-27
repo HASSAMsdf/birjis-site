@@ -1,0 +1,8 @@
+[
+ {"id": "neutral_line", "en": "Neutral line (neutral axis)", "ar": "الخط المحايد", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طبقة داخل الصفيحة لا يتغير طولها عند الثني"},
+ {"id": "bend_radius", "en": "Bend radius", "ar": "نصف قطر الثني", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من مركز الثنية إلى وجهها الداخلي"},
+ {"id": "grain_direction", "en": "Grain direction (of rolled sheet)", "ar": "اتجاه الحبيبات", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الاتجاه الذي امتدت معه حبيبات المعدن عند درفلة اللوح"},
+ {"id": "mold_line", "en": "Mold line", "ar": "خط القالب", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ امتداد الوجه المستوي بعد بداية الثنية"},
+ {"id": "setback", "en": "Setback (sheet metal)", "ar": "مسافة التراجع", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من خط القالب إلى بداية الثني؛ في الثنية القائمة نصف القطر زائد السماكة"},
+ {"id": "relief_hole", "en": "Relief hole", "ar": "ثقب تخفيف الإجهاد", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ثقب عند التقاء خطي ثني يمنع تمزق المعدن"}
+]

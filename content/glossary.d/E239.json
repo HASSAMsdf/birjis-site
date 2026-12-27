@@ -1,0 +1,4 @@
+[
+  {"id": "rivet_gun", "en": "Pneumatic rivet gun", "ar": "مطرقة البرشام", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "rivet_set", "en": "Rivet set (rivet header)", "ar": "قالب البرشام", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القطعة التي تلامس رأس البرشامة وتنقل إليه ضربات المطرقة"}
+]

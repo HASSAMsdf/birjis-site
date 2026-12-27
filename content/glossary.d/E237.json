@@ -1,0 +1,6 @@
+[
+  {"id": "manufactured_head", "en": "Manufactured head (factory head)", "ar": "الرأس المصنوع", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "universal_head", "en": "Universal head (rivet)", "ar": "الرأس العام", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شكل رأس برشامة بارز فيه مساحة مستوية صغيرة"},
+  {"id": "countersunk_head", "en": "Countersunk head (flush head)", "ar": "الرأس الغاطس", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "head_marking", "en": "Head marking (rivet)", "ar": "علامة الرأس", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ علامة صغيرة على رأس البرشامة تدل على سبيكتها"}
+]

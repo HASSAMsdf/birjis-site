@@ -1,0 +1,30 @@
+[
+ {
+  "id": "tie_bolt",
+  "en": "Wheel tie bolts",
+  "ar": "براغي ربط نصفي العجلة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "valve_core",
+  "en": "Valve core",
+  "ar": "قلب الصمام",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bead_seat",
+  "en": "Bead seat",
+  "ar": "مقعد حافة الإطار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "inflation_cage",
+  "en": "Tire inflation safety cage",
+  "ar": "قفص النفخ",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]
