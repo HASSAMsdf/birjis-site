@@ -1,0 +1,346 @@
+{
+ "id": "P195",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 195,
+ "title_ar": "الإقلاع المرفوض",
+ "title_en": "The rejected takeoff",
+ "acs": [
+  "IV.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يُتخذ قرار الإلغاء قبل بدء الجري لا أثناءه.",
+  "أن يحدد نقطة إلغاء مناسبة، ويقدّر المسافة اللازمة للتسارع ثم التوقف.",
+  "أن يذكر الأسباب التي تستحق إلغاء الإقلاع، ومتى يبحث عنها.",
+  "أن يرتب حركات الإلغاء: الخانق والفرامل والاتجاه، ثم بقية القائمة.",
+  "أن يفسر لماذا تطول مسافة التوقف بسرعة مع زيادة السرعة."
+ ],
+ "objectives_en": [
+  "Explain why the decision to reject is made before the roll begins, not during it.",
+  "Choose a suitable rejection point, and estimate the distance needed to accelerate and then stop.",
+  "Name the reasons that are worth a rejected takeoff, and when to look for them.",
+  "Put the actions of a rejection in order: throttle, brakes and direction, then the rest of the checklist.",
+  "Explain why the stopping distance grows quickly with speed."
+ ],
+ "summary_ar": "إلغاء الإقلاع حركات قليلة وقرار صعب. تعلّم كيف تختار نقطة الإلغاء قبل أن تتحرك، وكيف تقدّر المسافة التي تكفي لتتسارع ثم تقف، ولماذا تكلفك الثانية المتأخرة أكثر بكثير من المبكرة.",
+ "summary_en": "A rejected takeoff is a few actions and a hard decision. Learn how to choose the rejection point before you move, how to estimate the distance that is enough to accelerate and then stop, and why a late second costs you far more than an early one.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "كل إقلاع قد ينتهي بالتوقف على المدرج. محرك يخشن صوته، أو سرعة لا تزيد كالمعتاد، أو مركبة تدخل المدرج أمامك. وإلغاء الإقلاع (Rejected takeoff)، ويسمى أيضاً الإقلاع المرفوض، حركات قليلة: تغلق الخانق، وتفرمل، وتبقى مستقيماً.\n\nالصعب فيه هو القرار. فكل ثانية تردد تضرك من جهتين: تصير أسرع، ويصير المدرج الباقي أقصر. لذلك لا تتخذ القرار وأنت تجري، بل قبل أن تبدأ. قلته في إحاطة الإقلاع في الدرس P074، وهنا تتعلم أين تضع النقطة التي لا تكمل بعدها.",
+   "text_en": "Any takeoff may end with a stop on the runway. An engine that begins to run rough, a speed that does not grow as usual, or a vehicle that enters the runway ahead of you. A rejected takeoff, also called an aborted takeoff, is only a few actions: you close the throttle, brake and stay straight.\n\nThe hard part is the decision. Every second of hesitation harms you in two ways: you become faster, and the runway that is left becomes shorter. So you do not make the decision while you roll, but before you begin. You said it in the takeoff briefing in lesson P074; here you learn where to put the point beyond which you do not continue."
+  },
+  {
+   "type": "text",
+   "heading": "نقطة تختارها قبل أن تتحرك",
+   "heading_en": "A point that you choose before you move",
+   "text": "اختر علامة تراها بوضوح إلى جانب المدرج: تقاطع ممر، أو لوحة. يجب أن تكون الطائرة في الهواء قبلها. هذه نقطة الإلغاء. إذا وصلت إليها والعجلات ما زالت على المدرج فتوقف فوراً، ولا تعطِ الطائرة فرصة أخرى.\n\nكيف تعرف أين تضعها؟ من جداول الأداء (Performance chart) في دليل طائرتك. مسافة الدرج على الأرض (Ground roll) في الإقلاع تقول لك أين تنفصل الطائرة السليمة. ثم تسأل: هل يكفي الباقي لأتوقف؟ والتقدير بسيط: اجمع مسافة درج الإقلاع ومسافة درج الهبوط.\n\nمثال من دليل 172S بالوزن الأقصى، في جو قياسي، على مدرج صلب مستوٍ جاف بلا ريح: {{fact:perf.to_ground_roll}} للإقلاع و{{fact:perf.ldg_ground_roll}} للهبوط. المجموع {{fact:perf.stop_sum_ex}}. وهو تقدير لطائرة سليمة وفرملة قوية. الحرارة العالية والعشب والريح الخلفية تطيله. فاحسب بأرقام يومك، وأضف هامشاً (راجع الدرس P041).",
+   "text_en": "Choose a mark beside the runway that you can see clearly: a taxiway intersection or a sign. The aircraft must be in the air before it. This is the rejection point. If you reach it with the wheels still on the runway, stop at once, and do not give the aircraft another chance.\n\nHow do you know where to put it? From the performance charts in your aircraft's handbook. The takeoff ground roll tells you where a healthy aircraft leaves the ground. Then you ask: is what remains enough for me to stop? The estimate is simple: add the takeoff ground roll and the landing ground roll.\n\nAn example from the 172S handbook at maximum weight, in a standard atmosphere, on a hard, level, dry runway with no wind: {{fact:perf.to_ground_roll}} for the takeoff and {{fact:perf.ldg_ground_roll}} for the landing. The sum is {{fact:perf.stop_sum_ex}}. It is an estimate for a healthy aircraft and strong braking. High temperature, grass and a tailwind make it longer. So work with the numbers of your day, and add a margin (see lesson P041)."
+  },
+  {
+   "type": "text",
+   "heading": "ثمن الثانية المتأخرة",
+   "heading_en": "The price of a late second",
+   "text": "مسافة التوقف تتبع مربع السرعة. طائرة بضعف السرعة تحتاج أربعة أضعاف المسافة لتقف بالفرملة نفسها. لذلك يكون الإلغاء في أول الجري سهلاً: سرعة قليلة، ومدرج طويل أمامك. وعند نقطة الإلغاء يكفي المدرج إن تصرفت فوراً. وبعدها قد لا يكفي مهما ضغطت على الفرامل.",
+   "text_en": "The stopping distance follows the square of the speed. An aircraft at twice the speed needs four times the distance to stop with the same braking. That is why a rejection early in the roll is easy: low speed, and a long runway ahead of you. At the rejection point the runway is enough if you act at once. Beyond it, it may not be enough, however hard you press the brakes."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "late_stop",
+   "caption": "المدرج نفسه وثلاث لحظات للقرار",
+   "caption_en": "The same runway and three moments of the decision",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "قبل أن تتحرك تضع المسافتين واحدة بعد الأخرى: {{fact:perf.to_ground_roll}} للإقلاع ثم {{fact:perf.ldg_ground_roll}} للتوقف. وبينهما نقطة الإلغاء.",
+     "text_en": "Before you move you lay the two distances end to end: {{fact:perf.to_ground_roll}} for the takeoff, then {{fact:perf.ldg_ground_roll}} for the stop. The rejection point is between them."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "محرك خشن في أول الجري: تغلق الخانق وتفرمل والسرعة قليلة، فتقف بعد مسافة قصيرة.",
+     "text_en": "A rough engine early in the roll: you close the throttle and brake while the speed is low, and you stop after a short distance."
+    },
+    {
+     "at": 0.425,
+     "show": 0.62,
+     "text": "وصلت إلى النقطة والعجلات على الأرض، فتوقفت فوراً: السرعة أعلى والفرملة أطول، لكن المدرج يكفي.",
+     "text_en": "You reached the point with the wheels on the ground and stopped at once: the speed is higher and the braking longer, but the runway is enough."
+    },
+    {
+     "at": 0.645,
+     "show": 0.86,
+     "text": "ترددت قليلاً بعد النقطة: صرت أسرع والباقي أقصر، فخرجت الطائرة من نهاية المدرج والفرامل مضغوطة.",
+     "text_en": "You hesitated a little beyond the point: you became faster and less runway was left, so the aircraft ran off the end with the brakes pressed."
+    },
+    {
+     "at": 0.885,
+     "text": "قارن الثلاثة: قليل من التأخير بعد النقطة يكفي لتخرج من المدرج. لذلك يكون القرار جاهزاً قبل أن تبدأ الجري.",
+     "text_en": "Compare the three: a little delay beyond the point is enough to run off the runway. That is why the decision is ready before you begin the roll."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يستحق الإلغاء؟",
+   "heading_en": "What is worth a rejection?",
+   "text": "محرك لا يعطي قدرته، أو تسارع أبطأ من المعتاد، أو طائرة أو مركبة في غير مكانها على المدرج، أي التوغل على المدرج (Runway incursion)، أو تعارض مع حركة جوية. وكذلك اتجاه لا تستطيع أن تمسكه (راجع الدرس P193).\n\nوتبحث عن هذه العلامات مبكراً. دليل 172S يطلب فحص القدرة في أول الجري: الدورات بكامل الخانق في المدى {{fact:engine.static_rpm}}، والمحرك ناعم، والتسارع طبيعي. فإن لم يكن واحد من الثلاثة كما ينبغي فألغِ الإقلاع. لا تحاول أن تفهم العطل وأنت تجري. توقف أولاً، ثم افهم.",
+   "text_en": "An engine that does not give its power, an acceleration that is slower than usual, an aircraft or a vehicle where it should not be on the runway, which is a runway incursion, or a conflict with air traffic. The same goes for a direction that you cannot hold (see lesson P193).\n\nYou look for these signs early. The 172S handbook asks for a power check at the start of the roll: the RPM at full throttle in the range {{fact:engine.static_rpm}}, a smooth engine and a normal acceleration. If one of the three is not as it should be, reject the takeoff. Do not try to understand the fault while you roll. Stop first, then understand."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تفعل (بكلماتنا؛ القائمة في دليل طائرتك)",
+   "title_en": "What you do (in our words; the checklist is in your handbook)",
+   "items": [
+    "أغلق الخانق إلى الخمول فوراً. هذه الحركة الأولى دائماً، لأنها تزيل الدفع.",
+    "اضغط الفرامل بالقدمين معاً وبالتساوي، بقوة دون أن تقفل العجلات.",
+    "أبقِ المقدمة على امتداد المدرج بالدواستين. الاتجاه أهم من قوة الفرملة.",
+    "إذا كان المحرك قد تعطل فارفع القلابات (Flaps)، ثم ضع الخليط (Mixture) على قطع الخمول، وأطفئ مفتاح الإشعال، ثم البطارية الاحتياطية، ثم المفتاح الرئيسي.",
+    "إذا كان السبب حريقاً في المحرك فأوقف المحرك أيضاً: الخليط على قطع الخمول، ثم أطفئ الإشعال. واتبع قائمة الحريق في دليل طائرتك."
+   ],
+   "items_en": [
+    "Close the throttle to idle at once. This is always the first action, because it takes the thrust away.",
+    "Press the brakes with both feet together and equally, firmly but without locking the wheels.",
+    "Keep the nose along the runway with the pedals. The direction matters more than the strength of the braking.",
+    "If the engine has failed, raise the flaps, then set the mixture to idle cutoff, and turn off the ignition switch, then the standby battery, then the master switch.",
+    "If the reason is a fire in the engine, shut the engine down too: mixture to idle cutoff, then ignition off. Follow the fire checklist in your handbook."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا ترتفع القلابات؟",
+   "heading_en": "Why do the flaps go up?",
+   "text": "العجلة لا تفرمل إلا بقدر ما يضغطها الوزن على المدرج. وفي السرعة العالية يحمل الجناح جزءاً من الوزن، والقلابات تزيد هذا الجزء. برفعها يعود الوزن إلى العجلات فتمسك الفرامل أفضل. ولهذا أيضاً قد تنزلق العجلة إذا ضغطت بأقصى قوتك والطائرة ما زالت سريعة. لكن الخانق والفرامل والاتجاه قبل القلابات دائماً.",
+   "text_en": "A wheel brakes only as well as the weight presses it on the runway. At high speed the wing carries a part of the weight, and the flaps make this part larger. When you raise them the weight returns to the wheels, and the brakes hold better. This is also why a wheel may skid if you press with all your strength while the aircraft is still fast. But the throttle, the brakes and the direction always come before the flaps."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الخانق ومكابح أطراف الدواسات والمكبح القرصي والعجلتان الرئيسيتان والقلابات",
+   "label_en": "Show on the aircraft: the throttle, the toe brakes, the disc brake, the main wheels and the flaps",
+   "parts": [
+    "throttle_control",
+    "toe_brake",
+    "disc_brake",
+    "main_wheel_tire",
+    "wing_flaps"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق ومؤشرات المحرك وشريط السرعة والقلابات والخليط ومفتاح الإشعال ومفتاح البطارية الاحتياطية والمفتاح الرئيسي",
+   "label_en": "Show in the cockpit: the throttle, the engine indications, the airspeed tape, the flaps, the mixture, the ignition switch, the standby battery switch and the master switch",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "eis_strip",
+    "airspeed_tape",
+    "flap_lever_indicator",
+    "mixture",
+    "ignition_switch",
+    "stby_batt_switch",
+    "master_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "بعد أن تترك العجلات الأرض",
+   "title_en": "After the wheels have left the ground",
+   "text": "إذا تعطل المحرك وأنت في الهواء فهذه حالة أخرى: أول حركة خفض الأنف، لا الفرامل ولا البحث عن السبب. راجع الدرس P094. وتتدرب على إلغاء الإقلاع مع مدربك فقط، وهو يختار السرعة والمدرج. هذا الدرس يجهز قرارك فقط.",
+   "text_en": "If the engine fails when you are in the air, that is another case: the first action is to lower the nose, not the brakes and not the search for the cause. See lesson P094. You practice the rejected takeoff only with your instructor, who chooses the speed and the runway. This lesson only prepares your decision."
+  },
+  {
+   "type": "check",
+   "q_ar": "وصلت إلى نقطة الإلغاء، والمحرك يعمل، لكن العجلات ما زالت على المدرج والسرعة أقل من المعتاد. ماذا تفعل؟",
+   "q_en": "You have reached the rejection point. The engine is running, but the wheels are still on the runway and the speed is lower than usual. What do you do?",
+   "a_ar": "تلغي الإقلاع فوراً. النقطة قرار اتخذته قبل أن تتحرك، ولا تحتاج أن تعرف السبب. بعدها ينقص المدرج الباقي وتزيد المسافة التي تحتاجها.",
+   "a_en": "You reject the takeoff at once. The point is a decision that you made before you moved, and you do not need to know the cause. Beyond it the runway that is left shrinks while the distance that you need grows."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تبدأ الجري بلا نقطة إلغاء. وأن تقول «ثانية أخرى فقط». وأن تتأخر في إغلاق الخانق لأنك تبحث عن سبب العطل. وأن تفرمل بقدم واحدة أقوى من الأخرى فتنحرف الطائرة. وأن تشد عجلة التحكم لتنتزع الطائرة من المدرج لأن نهايته اقتربت. وأن تنشغل بقائمة طويلة قبل أن تتوقف.",
+   "text_en": "To begin the roll without a rejection point. To say \"just one more second\". To close the throttle late because you are looking for the cause of the fault. To brake harder with one foot than with the other, so that the aircraft swerves. To pull the control wheel hard and drag the aircraft off the runway because its end is near. To busy yourself with a long checklist before you have stopped."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اختر نقطة الإلغاء قبل أن تتحرك، واحسب أن الباقي بعدها يكفي للتوقف. افحص القدرة والتسارع في أول الجري. وإذا رأيت شيئاً غير طبيعي، أو وصلت إلى النقطة وأنت على الأرض، فالخانق ثم الفرامل ثم الاتجاه، بلا نقاش. إقلاع ملغى مبكراً يكلفك دقائق فقط.",
+   "text_en": "Choose the rejection point before you move, and work out that what remains beyond it is enough to stop. Check the power and the acceleration at the start of the roll. If you see something abnormal, or reach the point while still on the ground, it is throttle, then brakes, then direction, without debate. A takeoff rejected early costs you only minutes."
+  }
+ ],
+ "key_terms": [
+  "rejected_takeoff",
+  "takeoff_briefing",
+  "ground_roll",
+  "performance_chart",
+  "runway_incursion",
+  "static_rpm",
+  "throttle",
+  "toe_brakes",
+  "mixture",
+  "idle_cutoff"
+ ],
+ "facts_used": [
+  "perf.to_ground_roll",
+  "perf.ldg_ground_roll",
+  "perf.stop_sum_ex",
+  "engine.static_rpm"
+ ],
+ "parts": [
+  "throttle_control",
+  "toe_brake",
+  "disc_brake",
+  "main_wheel_tire",
+  "wing_flaps"
+ ],
+ "cockpit": [
+  "throttle",
+  "eis_strip",
+  "airspeed_tape",
+  "flap_lever_indicator",
+  "mixture",
+  "ignition_switch",
+  "stby_batt_switch",
+  "master_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى تختار نقطة إلغاء الإقلاع؟",
+   "q_en": "When do you choose the rejection point?",
+   "choices_ar": [
+    "حين تسمع صوتاً غريباً",
+    "بعد أن تبلغ سرعة رفع الأنف",
+    "قبل أن تبدأ الجري",
+    "حين ترى نهاية المدرج"
+   ],
+   "choices_en": [
+    "When you hear a strange sound",
+    "After you reach the rotation speed",
+    "Before you begin the roll",
+    "When you see the end of the runway"
+   ],
+   "answer": 2,
+   "explain_ar": "تختارها بهدوء من جداول الأداء وطول المدرج. أثناء الجري لا وقت للحساب، بل للتنفيذ فقط.",
+   "explain_en": "You choose it calmly from the performance charts and the runway length. During the roll there is no time to calculate, only to act."
+  },
+  {
+   "q_ar": "كيف تقدّر المسافة اللازمة لتتسارع ثم تقف؟",
+   "q_en": "How do you estimate the distance needed to accelerate and then stop?",
+   "choices_ar": [
+    "تجمع مسافة درج الإقلاع ومسافة درج الهبوط",
+    "تضاعف طول المدرج",
+    "تأخذ مسافة درج الهبوط وحدها",
+    "تطرح مسافة الهبوط من مسافة الإقلاع"
+   ],
+   "choices_en": [
+    "Add the takeoff ground roll and the landing ground roll",
+    "Double the runway length",
+    "Take the landing ground roll alone",
+    "Subtract the landing distance from the takeoff distance"
+   ],
+   "answer": 0,
+   "explain_ar": "الأولى تمثل التسارع حتى سرعة الانفصال، والثانية تمثل التوقف من سرعة قريبة منها. ثم أضف هامشاً.",
+   "explain_en": "The first stands for the acceleration to the liftoff speed, the second for the stop from a speed near it. Then add a margin."
+  },
+  {
+   "q_ar": "ما أول حركتين عند إلغاء الإقلاع؟",
+   "q_en": "What are the first two actions of a rejected takeoff?",
+   "choices_ar": [
+    "القلابات ثم المفتاح الرئيسي",
+    "الاتصال بالبرج ثم الخليط",
+    "سحب عجلة التحكم ثم الدواسة اليمنى",
+    "الخانق إلى الخمول ثم الفرامل، والاتجاه مستقيم"
+   ],
+   "choices_en": [
+    "The flaps, then the master switch",
+    "A call to the tower, then the mixture",
+    "Pull the control wheel, then the right pedal",
+    "The throttle to idle, then the brakes, with the direction straight"
+   ],
+   "answer": 3,
+   "explain_ar": "تزيل الدفع أولاً ثم توقف الطائرة وأنت مستقيم. بقية القائمة بعد ذلك.",
+   "explain_en": "You take away the thrust first, then stop the aircraft while you stay straight. The rest of the checklist comes after that."
+  },
+  {
+   "q_ar": "لماذا يكون الإلغاء المتأخر أصعب بكثير من المبكر؟",
+   "q_en": "Why is a late rejection so much harder than an early one?",
+   "choices_ar": [
+    "لأن الفرامل تبرد مع الوقت",
+    "لأن مسافة التوقف تتبع مربع السرعة، والمدرج الباقي أقصر",
+    "لأن المحرك لا ينطفئ عند السرعة العالية",
+    "لأن البرج يمنع التوقف"
+   ],
+   "choices_en": [
+    "Because the brakes cool with time",
+    "Because the stopping distance follows the square of the speed, and less runway is left",
+    "Because the engine cannot be shut down at high speed",
+    "Because the tower forbids stopping"
+   ],
+   "answer": 1,
+   "explain_ar": "السرعة الأعلى تحتاج مسافة أطول بكثير، وفي الوقت نفسه بقي أمامك مدرج أقل.",
+   "explain_en": "The higher speed needs a much longer distance, and at the same time there is less runway ahead of you."
+  },
+  {
+   "q_ar": "لماذا تأتي القلابات إلى الأعلى في قائمة تعطل المحرك أثناء الجري؟",
+   "q_en": "Why do the flaps go up in the checklist for an engine failure during the roll?",
+   "choices_ar": [
+    "لتبريد المحرك",
+    "لتزيد سرعة الطائرة",
+    "ليعود الوزن إلى العجلات فتمسك الفرامل أفضل",
+    "لتحسين الرؤية من النافذة"
+   ],
+   "choices_en": [
+    "To cool the engine",
+    "To make the aircraft faster",
+    "So that the weight returns to the wheels and the brakes hold better",
+    "To improve the view from the window"
+   ],
+   "answer": 2,
+   "explain_ar": "القلابات النازلة تزيد الرفع فتخف العجلات. رفعها يعيد الوزن إليها. لكنها تأتي بعد الخانق والفرامل.",
+   "explain_en": "Lowered flaps increase the lift, so the wheels become light. Raising them brings the weight back to them. But they come after the throttle and the brakes."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Rejected Takeoff/Engine Failure, p. 6-14; Takeoff Roll, p. 6-3; Chapter 9, After-Landing Roll, p. 9-10 (weight on the wheels and braking)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Takeoff Performance, p. 11-16; Landing Performance, pp. 11-16 to 11-17"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; Section 3, Engine Failure During Takeoff Roll, p. 3-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine Failure During Takeoff Roll, p. 3-6; Section 4, Takeoff, Power Check, p. 4-30; Short Field Landing, p. 4-46"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task A, PA.IV.A.R3a, p. 18"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المجموع {{fact:perf.stop_sum_ex}} مثال للتسارع ثم التوقف، من جمع مسافتي الدرج في دليل 172S.",
+   "reason": "الرقمان مطبوعان في مقدمة IM صفحة ii، والطريقة من AFH صفحة 6-14. يحتاج مراجعة ثانية لأنه مجموع محسوب لا رقم مطبوع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

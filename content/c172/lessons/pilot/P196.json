@@ -1,0 +1,330 @@
+{
+ "id": "P196",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 196,
+ "title_ar": "الاقتراب النهائي: نقطة التصويب",
+ "title_en": "Final approach: the aiming point",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا تبقى نقطة التصويب ساكنة بينما تتحرك الأرض من حولها.",
+  "أن يميز بين العلامة التي اختارها ونقطة التصويب الحقيقية بمقارنة العلامة بالأفق.",
+  "أن يفسر كيف تغير القدرة والوضع والريح مكان النقطة.",
+  "أن يوزع نظره في الاقتراب بين العلامة والأفق والأرض والسرعة.",
+  "أن يشرح لماذا يأتي اللمس بعد نقطة التصويب."
+ ],
+ "objectives_en": [
+  "Explain why the aiming point stays at rest while the ground moves around it.",
+  "Tell the mark that he chose from the true aiming point by comparing the mark with the horizon.",
+  "Explain how power, attitude and wind change the place of the point.",
+  "Divide the eyes on the approach between the mark, the horizon, the ground and the speed.",
+  "Explain why the touchdown comes beyond the aiming point."
+ ],
+ "summary_ar": "في الاقتراب النهائي تتحرك الأرض كلها أمامك إلا نقطة واحدة: هناك ينتهي مسارك. تعلّم لماذا تثبت هذه النقطة، وكيف تكتشف أنها ليست العلامة التي اخترتها، وأين تنظر حتى تصحح مبكراً.",
+ "summary_en": "On final approach the whole ground ahead of you moves except one point: that is where your path ends. Learn why this point stands still, how you discover that it is not the mark that you chose, and where to look so that you correct early.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الاقتراب النهائي (Final approach) تسأل سؤالاً واحداً كل بضع ثوانٍ: أين ستصل الطائرة إن لم أغيّر شيئاً؟ ولا تحتاج جهازاً لتعرف الجواب. هو مكتوب على الأرض أمامك: نقطة واحدة لا تتحرك.\n\nالدرس P077 يعلّمك الاقتراب والهبوط كله، ويذكر ماذا تفعل حين تصعد النقطة أو تنزل. وهنا نقف عند النقطة نفسها: لماذا تثبت، وكيف تجدها، وما الذي يخدعك فيها.",
+   "text_en": "On final approach you ask one question every few seconds: where will the aircraft arrive if I change nothing? You need no instrument to know the answer. It is written on the ground ahead of you: one single point that does not move.\n\nLesson P077 teaches the whole approach and landing, and tells you what to do when the point rises or sinks. Here we stop at the point itself: why it stands still, how you find it, and what fools you about it."
+  },
+  {
+   "type": "text",
+   "heading": "نقطة ثابتة في أرض تتحرك",
+   "heading_en": "One still point on a moving ground",
+   "text": "طائرة تنزل بسرعة ثابتة ومعدل نزول ثابت تسير على خط مستقيم. هذا الخط يلتقي بالأرض في مكان واحد، وهو نقطة التصويب (Aiming point). لو لم تسوِّ الطائرة قبل اللمس لضربت الأرض هناك.\n\nتخيل أنك تمشي نحو عمود في ساحة. العمود يكبر ويبقى أمام عينيك في مكانه. أما الأشياء عن جانبيه فتبتعد عنه. هذا ما تراه من الزجاج الأمامي أيضاً. الأرض التي قبل النقطة تنزلق إلى أسفل وتختفي تحت الأنف. والأرض التي بعدها تصعد نحو الأفق. وبين الحركتين مكان واحد ساكن: هناك ينتهي مسارك.",
+   "text_en": "An aircraft that descends at a constant speed and a constant rate of descent moves along a straight line. That line meets the ground at one place, the aiming point. Without a round out before the touchdown, the aircraft would hit the ground there.\n\nImagine that you walk toward a post in an open yard. The post grows and stays in its place before your eyes. The things on both sides of it move away from it. You see the same through the windshield. The ground before the point slides down and disappears under the nose. The ground beyond it climbs toward the horizon. Between the two movements there is one place at rest: that is where your path ends."
+  },
+  {
+   "type": "text",
+   "heading": "علامتك ليست دائماً نقطتك",
+   "heading_en": "Your mark is not always your point",
+   "text": "تختار علامة على المدرج تريد الوصول إليها. وعلى كثير من المدارج مستطيلان أبيضان عريضان عن جانبي خط الوسط بعد العتبة، وضعا لهذا الغرض (راجع الدرس P062). لكن اختيار العلامة لا يعني أن المسار يقود إليها.\n\nلذلك قارن علامتك بالأفق. إن بقيت المسافة بينهما ثابتة فالعلامة هي نقطة التصويب الحقيقية. وإن زحفت العلامة نحو الأفق فالنقطة الحقيقية قبلها: ستصل أقصر مما تريد. وإن نزلت بعيداً عن الأفق فالنقطة الحقيقية بعدها على المدرج: ستصل أبعد مما تريد.\n\nلماذا الأفق، لا بقعة على الزجاج؟ لأن الزجاج يتحرك مع الأنف. إذا رفعت الأنف قليلاً تغير مكان كل شيء على الزجاج، والمسافة بين العلامة والأفق لم تتغير.",
+   "text_en": "You choose a mark on the runway that you want to reach. Many runways have two broad white rectangles on both sides of the centerline beyond the threshold, put there for this purpose (see lesson P062). But choosing a mark does not mean that the path leads to it.\n\nSo compare your mark with the horizon. If the distance between them stays constant, the mark is the true aiming point. If the mark creeps up toward the horizon, the true point is before it: you will arrive shorter than you want. If it moves down, away from the horizon, the true point is farther down the runway: you will arrive longer than you want.\n\nWhy the horizon, and not a spot on the glass? Because the glass moves with the nose. If you raise the nose a little, everything changes its place on the glass, while the distance between the mark and the horizon has not changed."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "still_point",
+   "caption": "أين تقف الأرض عن الحركة؟",
+   "caption_en": "Where does the ground stop moving?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "اخترت علامة على المدرج، ولاحظت المسافة بينها وبين الأفق. هل يقودك المسار إليها حقاً؟",
+     "text_en": "You have chosen a mark on the runway and noticed its distance to the horizon. Does the path really lead to it?"
+    },
+    {
+     "at": 0.1,
+     "show": 0.33,
+     "text": "الأرض القريبة تنزلق إلى أسفل، والبعيدة تصعد نحو الأفق، والعلامة وحدها ساكنة: هنا ينتهي مسارك.",
+     "text_en": "The near ground slides down, the far ground climbs toward the horizon, and only the mark is at rest: your path ends here."
+    },
+    {
+     "at": 0.39,
+     "show": 0.55,
+     "text": "قلّت القدرة فاشتد الانحدار: صار المكان الساكن قبل المدرج، وعلامتك تزحف نحو الأفق.",
+     "text_en": "The power fell and the path became steeper: the place at rest is now before the runway, and your mark creeps toward the horizon."
+    },
+    {
+     "at": 0.59,
+     "show": 0.72,
+     "text": "تزيد القدرة وترفع الأنف قليلاً: ينبسط المسار، وتعود العلامة إلى مسافتها الأولى من الأفق.",
+     "text_en": "You add power and raise the nose a little: the path flattens, and the mark returns to its first distance from the horizon."
+    },
+    {
+     "at": 0.735,
+     "show": 0.81,
+     "text": "تتابع النزول، وتسكن العلامة من جديد، والأرض تبتعد عنها من كل جهة.",
+     "text_en": "You continue the descent, the mark is at rest again, and the ground moves away from it on every side."
+    },
+    {
+     "at": 0.875,
+     "text": "قرب الأرض تسوّي الطائرة فينبسط المسار، ويأتي اللمس بعد العلامة لا عليها.",
+     "text_en": "Near the ground you round out and the path flattens, so the touchdown comes beyond the mark, not on it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يحرك النقطة؟",
+   "heading_en": "What moves the point?",
+   "text": "كل ما يغير انحدار المسار فوق الأرض: القدرة والوضع والقلابات (Flaps)، والريح أيضاً. الريح المقابلة تبطئ تقدمك فوق الأرض ولا تبطئ نزولك، فيصير المسار أشد انحداراً وتقترب النقطة منك. عيناك تريان هذا كله في علامة واحدة، قبل أن تحسبه.\n\nلكن النقطة لا تصدق إلا إذا كانت السرعة ثابتة. لذلك تنظر إلى شريط السرعة من وقت إلى آخر. في 172S بالقلابات الكاملة يكون المدى {{fact:speed.approach_flaps30}}، وتضبط الموازنة حتى تحمل الطائرة هذه السرعة وحدها.",
+   "text_en": "Everything that changes the slope of the path over the ground: the power, the attitude and the flaps, and the wind too. A headwind slows your progress over the ground but not your descent, so the path becomes steeper and the point comes closer to you. Your eyes see all of this in one mark, before you work it out.\n\nBut the point tells the truth only while the speed is constant. So you glance at the airspeed tape from time to time. In the 172S with full flaps the range is {{fact:speed.approach_flaps30}}, and you set the trim so that the aircraft holds this speed by itself."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تقرأ النقطة في الاقتراب",
+   "title_en": "How to read the point on the approach",
+   "items": [
+    "ثبّت السرعة والقدرة ومعدل النزول، واضبط الموازنة. بلا ثبات لا معنى للنقطة.",
+    "انظر إلى علامتك ثم إلى الأفق، ولاحظ المسافة بينهما.",
+    "انظر إلى الأرض قبل المدرج، ثم إلى جانبيه. أين يتوقف كل شيء عن الحركة؟",
+    "عد إلى العلامة. هل تغيرت المسافة إلى الأفق؟ لا تحدّق في مكان واحد، فالتحديق يخفي التغير البطيء.",
+    "ألقِ نظرة على السرعة، ثم أعد الدورة. وصحّح تصحيحاً صغيراً ومبكراً."
+   ],
+   "items_en": [
+    "Settle the speed, the power and the rate of descent, and set the trim. Without steadiness the point means nothing.",
+    "Look at your mark, then at the horizon, and notice the distance between them.",
+    "Look at the ground before the runway, then along its sides. Where does everything stop moving?",
+    "Return to the mark. Has its distance to the horizon changed? Do not stare at one place, for staring hides a slow change.",
+    "Glance at the speed, then repeat the cycle. Make your corrections small and early."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي وعجلة التحكم والخانق والقلابات",
+   "label_en": "Show on the aircraft: the windshield, the control wheel, the throttle and the flaps",
+   "parts": [
+    "windshield",
+    "control_wheel",
+    "throttle_control",
+    "wing_flaps"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط السرعة والوضع وشريط الارتفاع والخانق ومؤشر الموازنة",
+   "label_en": "Show in the cockpit: the airspeed tape, the attitude, the altitude tape, the throttle and the trim indicator",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "altitude_tape",
+    "throttle",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "النقطة ليست مكان اللمس",
+   "heading_en": "The point is not where you touch down",
+   "text": "قبل نقطة التصويب بقليل تبدأ التسوية (راجع الدرس P197)، فينبسط المسار وتطفو الطائرة قليلاً، ثم تلمس بعد النقطة. لذلك تختار علامة قبل المكان الذي تريد اللمس فيه. وإذا كانت سرعتك زائدة طال الطفو وابتعد اللمس أكثر.",
+   "text_en": "Shortly before the aiming point the round out begins (see lesson P197), so the path flattens, the aircraft floats a little and touches down beyond the point. That is why you choose a mark before the place where you want to touch down. If your speed is too high, the float is longer and the touchdown is farther away."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تمدّ المسار بالسحب وحده",
+   "title_en": "Do not stretch the path by pulling alone",
+   "text": "إذا كانت النقطة الحقيقية قبل المدرج فالإغراء أن تسحب عجلة التحكم. السحب وحده يرفع زاوية الهجوم وينقص السرعة، فيزيد النزول وقد يحدث الانهيار الهوائي (Stall) قريباً من الأرض. الحل قدرة أكثر مع رفع الأنف (راجع الدرس P085). وإذا لم تستقر النقطة مبكراً فأعد المحاولة (راجع الدرس P084). هذه العين تتدرب عليها مع مدربك في الجو، والدرس يخبرك فقط أين تنظر.",
+   "text_en": "If the true point is before the runway, you are tempted to pull the control wheel. Pulling alone raises the angle of attack and lowers the speed, so the descent grows and a stall may follow close to the ground. The answer is more power together with a higher nose (see lesson P085). If the point does not settle early, go around (see lesson P084). You train this eye with your instructor in the air; the lesson only tells you where to look."
+  },
+  {
+   "type": "check",
+   "q_ar": "مدرجك أمامك، وعلامتك تقترب ببطء من الأفق. ما الذي ستصل إليه الطائرة لو لم تغيّر شيئاً؟",
+   "q_en": "The runway is ahead of you, and your mark slowly comes closer to the horizon. What will the aircraft reach if you change nothing?",
+   "a_ar": "أرضاً قبل العلامة. فالأشياء التي تصعد نحو الأفق تقع بعد نهاية مسارك. ابحث عن المكان الساكن تحت العلامة، فهو نقطتك الحقيقية.",
+   "a_en": "Ground that lies before the mark. Things that climb toward the horizon are beyond the end of your path. Look for the place at rest below the mark: it is your true point."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن العلامة هي نقطة التصويب لأنك اخترتها. وأن تقيس ببقعة على الزجاج والأنف يصعد وينزل. وأن تحدّق في بداية المدرج وتنسى السرعة. وأن تحكم من شكل المدرج وحده: عرضه وميله يخدعان العين (راجع الدرس P184). وأن تنتظر حتى يصير الخطأ كبيراً ثم تصحح بعنف.",
+   "text_en": "To believe that the mark is the aiming point because you chose it. To measure with a spot on the glass while the nose goes up and down. To stare at the beginning of the runway and forget the speed. To judge by the shape of the runway alone: its width and its slope fool the eye (see lesson P184). To wait until the error is large and then correct it roughly."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مسارك ينتهي عند المكان الساكن في أرض تتحرك. ما قبله ينزل وما بعده يصعد. قارن علامتك بالأفق: مسافة ثابتة تعني أنك ذاهب إليها. ثبّت السرعة أولاً، وصحّح مبكراً بالقدرة والأنف معاً، وتذكر أن اللمس يأتي بعد النقطة.",
+   "text_en": "Your path ends at the place at rest on a moving ground. What is before it moves down, what is beyond it moves up. Compare your mark with the horizon: a constant distance means that you are going there. Settle the speed first, correct early with power and nose together, and remember that the touchdown comes beyond the point."
+  }
+ ],
+ "key_terms": [
+  "aiming_point",
+  "stabilized_approach",
+  "natural_horizon",
+  "touchdown",
+  "flare",
+  "go_around",
+  "angle_of_attack",
+  "stall"
+ ],
+ "facts_used": [
+  "speed.approach_flaps30"
+ ],
+ "parts": [
+  "windshield",
+  "control_wheel",
+  "throttle_control",
+  "wing_flaps"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "altitude_tape",
+  "throttle",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف تعرف نقطة التصويب الحقيقية من الزجاج الأمامي؟",
+   "q_en": "How do you recognize the true aiming point through the windshield?",
+   "choices_ar": [
+    "هي أقرب نقطة إلى أنف الطائرة",
+    "هي النقطة الساكنة والأرض تبتعد من حولها",
+    "هي بداية المدرج دائماً",
+    "هي أبعد نقطة تراها على المدرج"
+   ],
+   "choices_en": [
+    "It is the point nearest to the nose of the aircraft",
+    "It is the point at rest while the ground moves away around it",
+    "It is always the beginning of the runway",
+    "It is the farthest point that you see on the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "ما قبلها ينزل نحو أسفل الزجاج، وما بعدها يصعد نحو الأفق، وهي وحدها لا تتحرك.",
+   "explain_en": "What is before it moves down in the glass, what is beyond it climbs toward the horizon, and it alone does not move."
+  },
+  {
+   "q_ar": "المسافة بين علامتك والأفق تكبر أثناء الاقتراب. أين نقطة التصويب الحقيقية؟",
+   "q_en": "The distance between your mark and the horizon grows during the approach. Where is the true aiming point?",
+   "choices_ar": [
+    "قبل العلامة، والاقتراب قصير",
+    "عند العلامة تماماً",
+    "خلف الطائرة",
+    "بعد العلامة على امتداد المدرج"
+   ],
+   "choices_en": [
+    "Before the mark; the approach is short",
+    "Exactly at the mark",
+    "Behind the aircraft",
+    "Beyond the mark, farther down the runway"
+   ],
+   "answer": 3,
+   "explain_ar": "العلامة تنزل بعيداً عن الأفق، أي أنها من الأشياء التي تمر تحتك. مسارك ينتهي بعدها.",
+   "explain_en": "The mark moves down, away from the horizon, so it is one of the things that will pass beneath you. Your path ends beyond it."
+  },
+  {
+   "q_ar": "لماذا تقارن العلامة بالأفق لا ببقعة على الزجاج؟",
+   "q_en": "Why do you compare the mark with the horizon and not with a spot on the glass?",
+   "choices_ar": [
+    "لأن الزجاج يتحرك مع الأنف فيتغير مكان العلامة عليه",
+    "لأن الأفق أقرب إلى الطائرة",
+    "لأن الزجاج يكبّر الصورة",
+    "لأن الأفق يختفي قرب الأرض"
+   ],
+   "choices_en": [
+    "Because the glass moves with the nose, so the place of the mark on it changes",
+    "Because the horizon is nearer to the aircraft",
+    "Because the glass magnifies the picture",
+    "Because the horizon disappears near the ground"
+   ],
+   "answer": 0,
+   "explain_ar": "تغيير صغير في وضع الأنف يحرك كل شيء على الزجاج. أما المسافة بين العلامة والأفق فيغيرها المسار.",
+   "explain_en": "A small change of the pitch attitude moves everything on the glass. The distance between the mark and the horizon changes only with the path."
+  },
+  {
+   "q_ar": "أين تلمس الطائرة المدرج بالنسبة إلى نقطة التصويب؟",
+   "q_en": "Where does the aircraft touch down in relation to the aiming point?",
+   "choices_ar": [
+    "قبلها",
+    "عندها تماماً",
+    "بعدها، لأن التسوية تبسط المسار",
+    "لا علاقة بينهما"
+   ],
+   "choices_en": [
+    "Before it",
+    "Exactly on it",
+    "Beyond it, because the round out flattens the path",
+    "There is no relation between them"
+   ],
+   "answer": 2,
+   "explain_ar": "التسوية تقلل معدل النزول، فتتقدم الطائرة أكثر قبل أن تلمس.",
+   "explain_en": "The round out reduces the rate of descent, so the aircraft travels farther before it touches."
+  },
+  {
+   "q_ar": "اشتدت الريح المقابلة وأنت لم تغيّر القدرة ولا السرعة. ماذا يحدث للنقطة الحقيقية؟",
+   "q_en": "The headwind becomes stronger while you change neither power nor airspeed. What happens to the true point?",
+   "choices_ar": [
+    "تبتعد عنك على المدرج",
+    "تقترب منك لأن المسار يصير أشد انحداراً",
+    "لا تتغير لأن السرعة ثابتة",
+    "تصعد إلى الأفق"
+   ],
+   "choices_en": [
+    "It moves away from you along the runway",
+    "It comes closer to you because the path becomes steeper",
+    "It does not change because the airspeed is constant",
+    "It climbs to the horizon"
+   ],
+   "answer": 1,
+   "explain_ar": "تتقدم فوق الأرض أبطأ وتنزل بالمعدل نفسه، فيلتقي مسارك بالأرض قبل المكان السابق.",
+   "explain_en": "You advance more slowly over the ground and descend at the same rate, so your path meets the ground before the earlier place."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Final Approach and Stabilized Approach Concept, pp. 9-3 to 9-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 2, Section 3, Runway Aiming Point Marking, p. 2-3-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Landing, pp. 4-22 and 4-46"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task B, pp. 19–20"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

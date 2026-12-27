@@ -1,0 +1,338 @@
+{
+ "id": "P197",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 197,
+ "title_ar": "تسوية الطائرة قبل اللمس",
+ "title_en": "The round out",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح كيف تحوّل التسوية مسار النزول إلى مسار موازٍ للمدرج.",
+  "أن يحدد متى تبدأ التسوية، ولماذا يتبع معدل رفع الأنف سرعة اقتراب الأرض.",
+  "أن يصف أين ينظر في التسوية، ولماذا لا ينظر إلى القريب جداً ولا إلى البعيد جداً.",
+  "أن يقرأ حركة نقطة النظر على المدرج: تقترب أم تبتعد.",
+  "أن يذكر ما يفعله إذا سحب أكثر من اللازم."
+ ],
+ "objectives_en": [
+  "Explain how the round out turns the descending path into one parallel to the runway.",
+  "State when the round out begins, and why the rate of raising the nose follows the rate at which the ground comes closer.",
+  "Describe where to look in the round out, and why neither too near nor too far.",
+  "Read the movement of the spot on the runway where the eyes look: coming closer or moving away.",
+  "State what to do after pulling too much."
+ ],
+ "summary_ar": "بين النزول واللمس حركة واحدة تستغرق ثواني. تعلّم متى تبدأ التسوية، وبأي سرعة ترفع الأنف، وأين تنظر: نقطة على المدرج تقترب منك فتعرف أنك تنزل، أو تبتعد فتعرف أنك ترتفع.",
+ "summary_en": "Between the descent and the touchdown there is one movement that takes seconds. Learn when the round out begins, how fast to raise the nose and where to look: a spot on the runway comes closer and you know that you are descending, or moves away and you know that you are climbing.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تنزل الطائرة نحو المدرج على خط مستقيم. لو بقيت عليه فقد تضرب المدرج بالعجلة الأمامية. وبين هذا النزول واللمس الهادئ حركة واحدة تستغرق ثواني: التسوية (Round out / Flare).\n\nلا رقم في القمرة يقول لك كم تسحب، ولا وقت لتنظر إلى العدادات. عيناك تقيسان الارتفاع ويدك ترد عليهما. لذلك يهتم هذا الدرس بثلاثة أسئلة: متى تبدأ، وبأي سرعة ترفع الأنف، وإلى أين تنظر. أما الاقتراب كله ففي الدرس P077، واللمس وما بعده في الدرس P198.",
+   "text_en": "The aircraft descends toward the runway along a straight line. If it stayed on it, it could hit the runway with the nosewheel. Between this descent and a gentle touchdown there is one movement that takes seconds: the round out, or flare.\n\nNo number in the cockpit tells you how much to pull, and there is no time to look at the gauges. Your eyes measure the height and your hand answers them. So this lesson deals with three questions: when you begin, how fast you raise the nose, and where you look. The whole approach is in lesson P077, and the touchdown and what follows it in lesson P198."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث حين تسحب؟",
+   "heading_en": "What happens when you pull?",
+   "text": "تسحب عجلة التحكم برفق، فترتفع دفة الارتفاع (Elevator) ويرتفع الأنف. تكبر زاوية الهجوم (Angle of attack) فيزيد الرفع قليلاً، ويتباطأ النزول. وفي الوقت نفسه تسحب الخانق نحو الخمول، فتنقص السرعة وينقص الرفع معها. فتسحب قليلاً مرة أخرى.\n\nلهذا ليست التسوية سحبة واحدة، بل سحب متواصل يزيد شيئاً فشيئاً. المسار ينحني حتى يصير موازياً للمدرج والعجلات فوقه بقليل. والهدف أن يأتي ثلاثة أشياء معاً: الأنف في وضع الهبوط، والسرعة قليلة، والعجلتان الرئيسيتان تلمسان.",
+   "text_en": "You pull the control wheel gently, so the elevator goes up and the nose rises. The angle of attack grows, the lift increases a little, and the descent slows. At the same time you bring the throttle toward idle, so the speed falls and the lift falls with it. So you pull a little more.\n\nThat is why the round out is not one single pull but a continuous one that grows little by little. The path bends until it is parallel to the runway with the wheels just above it. The aim is that three things come together: the nose in the landing attitude, the speed low, and the main wheels touching."
+  },
+  {
+   "type": "text",
+   "heading": "متى تبدأ، وبأي سرعة ترفع؟",
+   "heading_en": "When do you begin, and how fast do you raise?",
+   "text": "في نزول عادي تبدأ التسوية حين تصير الطائرة على ارتفاع نحو {{fact:afh.flare_height}} فوق المدرج. هذا ارتفاع بيت من طابق أو طابقين، لا أكثر.\n\nوالقاعدة لسرعة الرفع بسيطة: ارفع الأنف بقدر ما تقترب الأرض. إذا كانت تقترب بسرعة فارفع أسرع، وإذا كانت تقترب ببطء فارفع أبطأ. وإذا بدأت أعلى من المعتاد فاجعل السحب أبطأ، وإلا انتهيت من التسوية والعجلات ما زالت عالية.\n\nوالقلابات تغير الحساب. بالقلابات الكاملة يكون الأنف في الاقتراب أخفض، فعليه أن يقطع زاوية أكبر حتى وضع الهبوط، والارتفاع الذي تبدأ منه هو نفسه تقريباً. لذلك ترفعه أسرع مما ترفعه بلا قلابات.",
+   "text_en": "In a normal descent the round out begins when the aircraft is about {{fact:afh.flare_height}} above the runway. That is the height of a house with one or two floors, no more.\n\nThe rule for the rate is simple: raise the nose as fast as the ground comes closer. If it comes quickly, raise faster; if it comes slowly, raise more slowly. If you began higher than usual, make the pull slower, or you will finish the round out with the wheels still high.\n\nThe flaps change the sum. With full flaps the nose is lower on the approach, so it has a larger angle to travel to the landing attitude, while the height at which you begin is about the same. So you raise it faster than you would without flaps."
+  },
+  {
+   "type": "text",
+   "heading": "إلى أين تنظر؟",
+   "heading_en": "Where do you look?",
+   "text": "السرعة تطمس الأشياء القريبة. من نافذة سيارة مسرعة ترى الرصيف خطوطاً، وترى الشجر البعيد واضحاً. وعلى المدرج كذلك: إذا نظرت أمام الأنف مباشرة رأيت ضباباً، وإذا نظرت إلى آخر المدرج رأيت صورة واضحة لا تقول لك شيئاً عن ارتفاعك.\n\nالمكان المفيد بينهما. ارفع رأسك إلى وضعه الطبيعي، وانظر إلى سطح المدرج أمامك وإلى جانب قليلاً، بزاوية خفيفة إلى الأسفل نحو {{fact:afh.flare_look_down}}. وثبّت هذه الزاوية. ستلتقي عينك بالمدرج في نقطة، وحركة هذه النقطة تخبرك بارتفاعك:\n\nإذا اقتربت منك فالارتفاع ينقص، وسرعة اقترابها هي سرعة نزولك. وإذا ابتعدت فأنت ترتفع، أي أنك سحبت أسرع مما ينبغي. وفي الوقت نفسه تحس الرؤية المحيطية (Peripheral vision) بحافتي المدرج تتسعان وترتفعان من حولك.",
+   "text_en": "Speed smears the things that are near. From the window of a fast car you see the curb as streaks, while the distant trees are clear. It is the same on the runway: if you look just ahead of the nose you see a blur, and if you look at the far end you see a clear picture that tells you nothing about your height.\n\nThe useful place is between the two. Hold your head in its natural position and look at the runway surface ahead of you and slightly to the side, at a shallow downward angle of about {{fact:afh.flare_look_down}}. Keep this angle. Your eye meets the runway at a spot, and the movement of this spot tells you about your height:\n\nIf it comes closer to you, the height is falling, and the speed at which it comes is the speed of your descent. If it moves away, you are climbing, which means that you pulled faster than you should. At the same time your peripheral vision feels the edges of the runway widen and rise around you."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "flare_gaze",
+   "caption": "عينك على المدرج ويدك على عجلة التحكم",
+   "caption_en": "Your eye on the runway, your hand on the control wheel",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "قرب المدرج تنظر إلى سطحه أمامك بزاوية خفيفة ثابتة. الخط المتقطع هو نظرك، وفي الدائرة ما تراه.",
+     "text_en": "Near the runway you look at its surface ahead of you at a shallow, steady angle. The dashed line is your look, and the circle shows what you see."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "كلما نقص الارتفاع اقتربت نقطة النظر، فترفع الأنف بقدر ما تقترب، وتعيد الخانق إلى الخمول.",
+     "text_en": "As the height falls, the spot comes closer. You raise the nose at the rate at which it comes, and bring the throttle back to idle."
+    },
+    {
+     "at": 0.38,
+     "show": 0.51,
+     "text": "العجلات فوق المدرج بقليل. تواصل السحب حتى تلمس العجلتان الرئيسيتان، والأنف مرفوع.",
+     "text_en": "The wheels are just above the runway. You continue to pull until the main wheels touch with the nose raised."
+    },
+    {
+     "at": 0.555,
+     "show": 0.705,
+     "text": "نظرك قريب جداً: السطح ضباب، فتسحب فجأة وأنت عالٍ، ثم تبطؤ الطائرة وتسقط على عجلاتها.",
+     "text_en": "You look too near: the surface is a blur, so you pull suddenly while high. Then the aircraft slows and drops onto its wheels."
+    },
+    {
+     "at": 0.74,
+     "show": 0.85,
+     "text": "نظرك على آخر المدرج: الصورة واضحة لكنك لا تحس بالأرض، فلا تسحب، وتلمس العجلة الأمامية أولاً.",
+     "text_en": "You look at the far end: the picture is clear, but you do not feel the ground. You do not pull, and the nosewheel touches first."
+    },
+    {
+     "at": 0.885,
+     "text": "سحبت أسرع مما ينبغي فابتعدت النقطة: ترخي السحب قليلاً ولا تدفع، حتى تعود وتقترب.",
+     "text_en": "You pulled too fast and the spot moved away: you relax the pull slightly, without pushing, until the spot comes closer again."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "تسلسل التسوية",
+   "title_en": "The sequence of the round out",
+   "items": [
+    "على الاقتراب المستقر: يد على عجلة التحكم ويد على الخانق، والسرعة مضبوطة.",
+    "قرب المدرج: انقل نظرك بهدوء من نقطة التصويب إلى سطح المدرج أمامك. نقل النظر يأخذ لحظة، والطائرة تنزل فيها، فلا تؤخره.",
+    "عند ارتفاع التسوية: ابدأ سحباً خفيفاً، وأعد الخانق تدريجياً إلى الخمول.",
+    "راقب النقطة وهي تقترب منك، واسحب بقدر ما تقترب.",
+    "والعجلات فوق المدرج بقليل: واصل السحب حتى تلمس العجلتان الرئيسيتان، والمحرك على الخمول."
+   ],
+   "items_en": [
+    "On the stabilized approach: one hand on the control wheel and one on the throttle, with the speed settled.",
+    "Near the runway: move your eyes calmly from the aiming point to the runway surface ahead of you. Moving the eyes takes a moment in which the aircraft goes on descending, so do not leave it late.",
+    "At the round out height: begin a light pull, and bring the throttle gradually back to idle.",
+    "Watch the spot coming closer to you, and pull at the rate at which it comes.",
+    "With the wheels just above the runway: continue to pull until the main wheels touch, with the engine at idle."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع وعجلة التحكم والخانق والزجاج الأمامي والعجلتان الرئيسيتان والعجلة الأمامية",
+   "label_en": "Show on the aircraft: the elevator, the control wheel, the throttle, the windshield, the main wheels and the nosewheel",
+   "parts": [
+    "elevator",
+    "control_wheel",
+    "throttle_control",
+    "windshield",
+    "main_wheel_tire",
+    "nose_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: عجلة التحكم والخانق وشريط السرعة ومبيّن القلابات",
+   "label_en": "Show in the cockpit: the control wheel, the throttle, the airspeed tape and the flap indicator",
+   "panel": "nxi",
+   "hotspots": [
+    "control_wheel",
+    "throttle",
+    "airspeed_tape",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "إذا لم تأتِ الصورة كما تريد",
+   "heading_en": "When the picture is not what you want",
+   "text": "سحبت أكثر من اللازم؟ ثبّت السحب أو أرخه قليلاً، ودع الطائرة تعود إلى النزول. ولا تدفع عجلة التحكم إلى الأمام بعد أن بدأت التسوية: المدرج قريب، والعجلة الأمامية أول ما سيضربه.\n\nوإذا صار النزول أسرع مما ينبغي والسرعة قليلة، فقليل من القدرة يخففه. لهذا تبقى يدك على الخانق. أما ارتفاع الطائرة من جديد، أي الانتفاخ (Ballooning)، والطفو فوق المدرج (Floating) فلهما الدرس P199.",
+   "text_en": "You pulled too much? Hold the pull or relax it slightly, and let the aircraft return to its descent. Do not push the control wheel forward once the round out has begun: the runway is close, and the nosewheel is the first thing that would hit it.\n\nIf the descent becomes too fast while the speed is low, a little power softens it. That is why your hand stays on the throttle. Rising again, which is ballooning, and floating have their own lesson, P199."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "العين تتدرب في الجو",
+   "title_en": "The eye is trained in the air",
+   "text": "هذا الدرس يشرح لك ما تبحث عنه. أما الإحساس بالارتفاع فلا يأتي من القراءة، بل من تسويات كثيرة مع مدربك. وإذا بدأت التسوية بسرعة زائدة أو من ارتفاع غريب أو والطائرة تنجرف، فإعادة المحاولة (Go-around) أفضل من إنقاذ الهبوط (راجع الدرس P084).",
+   "text_en": "This lesson explains what to look for. The feeling for height does not come from reading, but from many round outs with your instructor. If you begin the round out too fast, from an odd height or while the aircraft drifts, a go-around is better than rescuing the landing (see lesson P084)."
+  },
+  {
+   "type": "check",
+   "q_ar": "في منتصف التسوية لاحظت أن النقطة التي تلتقي عندها عينك بالمدرج بدأت تبتعد. ماذا حدث، وماذا تفعل؟",
+   "q_en": "In the middle of the round out you notice that the spot where your eye meets the runway begins to move away. What has happened, and what do you do?",
+   "a_ar": "الطائرة ترتفع لأنك رفعت الأنف أسرع مما ينبغي. ثبّت السحب أو أرخه قليلاً حتى تعود النقطة وتقترب، ولا تدفع. وإذا كان الارتفاع كبيراً فأعد المحاولة.",
+   "a_en": "The aircraft is climbing because you raised the nose faster than you should. Hold the pull or relax it slightly until the spot comes closer again, and do not push. If the climb is large, go around."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنظر أمام الأنف مباشرة، فترى ضباباً وتسحب فجأة وأنت عالٍ. وأن تثبت نظرك على آخر المدرج فلا تحس بالأرض حتى تضربها. وأن تسحب سحبة واحدة وتنتظر. وأن ترفع الأنف بالسرعة نفسها كل مرة مهما كانت القلابات والنزول. وأن تغلق الخانق فجأة وأنت عالٍ. وأن تدفع عجلة التحكم لتلمس بسرعة.",
+   "text_en": "To look just ahead of the nose, see a blur and pull suddenly while you are high. To fix your eyes on the far end, so that you do not feel the ground until you hit it. To make one single pull and wait. To raise the nose at the same rate every time, whatever the flaps and the descent are. To close the throttle suddenly while you are high. To push the control wheel in order to touch down quickly."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ابدأ التسوية قريباً من المدرج، وارفع الأنف بقدر ما تقترب الأرض، بسحب متواصل لا بسحبة واحدة. انظر إلى سطح المدرج أمامك بزاوية خفيفة ثابتة: نقطة تقترب تعني أنك تنزل، ونقطة تبتعد تعني أنك سحبت أكثر من اللازم. والخانق إلى الخمول، والعجلتان الرئيسيتان أولاً.",
+   "text_en": "Begin the round out close to the runway, and raise the nose as fast as the ground comes closer, with a continuous pull and not a single one. Look at the runway surface ahead of you at a shallow, steady angle: a spot that comes closer means that you are descending, a spot that moves away means that you pulled too much. The throttle goes to idle, and the main wheels touch first."
+  }
+ ],
+ "key_terms": [
+  "flare",
+  "touchdown",
+  "aiming_point",
+  "angle_of_attack",
+  "elevator",
+  "peripheral_vision",
+  "pitch_attitude",
+  "go_around"
+ ],
+ "facts_used": [
+  "afh.flare_height",
+  "afh.flare_look_down"
+ ],
+ "parts": [
+  "elevator",
+  "control_wheel",
+  "throttle_control",
+  "windshield",
+  "main_wheel_tire",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "throttle",
+  "airspeed_tape",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا لا تنظر أمام الأنف مباشرة أثناء التسوية؟",
+   "q_en": "Why do you not look just ahead of the nose during the round out?",
+   "choices_ar": [
+    "لأن المروحة تحجب المدرج تماماً",
+    "لأن السرعة تطمس السطح القريب فلا تقدّر الارتفاع",
+    "لأن النظر إلى الأسفل يخفض الأنف",
+    "لأن المدرج يبدو أضيق من حقيقته"
+   ],
+   "choices_en": [
+    "Because the propeller hides the runway completely",
+    "Because speed smears the near surface and you cannot judge the height",
+    "Because looking down lowers the nose",
+    "Because the runway looks narrower than it is"
+   ],
+   "answer": 1,
+   "explain_ar": "السطح القريب يصير خطوطاً، فيأتي رد فعلك مفاجئاً أو متأخراً. انظر أبعد قليلاً بزاوية خفيفة.",
+   "explain_en": "The near surface turns into streaks, so your reaction comes suddenly or late. Look a little farther ahead at a shallow angle."
+  },
+  {
+   "q_ar": "بأي سرعة ترفع الأنف في التسوية؟",
+   "q_en": "How fast do you raise the nose in the round out?",
+   "choices_ar": [
+    "بأقصى سرعة ممكنة",
+    "بالسرعة نفسها في كل هبوط",
+    "ببطء شديد مهما كان النزول",
+    "بقدر سرعة اقتراب الأرض منك"
+   ],
+   "choices_en": [
+    "As fast as possible",
+    "At the same rate in every landing",
+    "Very slowly, whatever the descent is",
+    "At the rate at which the ground comes closer to you"
+   ],
+   "answer": 3,
+   "explain_ar": "نزول أسرع يحتاج رفعاً أسرع، ونزول أبطأ يحتاج رفعاً أبطأ. بهذا ينتهي النزول والعجلات قرب المدرج.",
+   "explain_en": "A faster descent needs a faster raise and a slower descent a slower one. That way the descent ends with the wheels close to the runway."
+  },
+  {
+   "q_ar": "ثبّتَّ زاوية نظرك، والنقطة التي تراها على المدرج تقترب منك. ماذا يعني هذا؟",
+   "q_en": "You keep the angle of your look steady, and the spot that you see on the runway comes closer to you. What does it mean?",
+   "choices_ar": [
+    "الارتفاع ينقص",
+    "الطائرة ترتفع",
+    "السرعة تزيد",
+    "الطائرة تنجرف جانباً"
+   ],
+   "choices_en": [
+    "The height is falling",
+    "The aircraft is climbing",
+    "The speed is increasing",
+    "The aircraft is drifting sideways"
+   ],
+   "answer": 0,
+   "explain_ar": "بزاوية ثابتة تكون المسافة إلى النقطة بنسبة الارتفاع. كلما نزلت اقتربت النقطة.",
+   "explain_en": "At a steady angle the distance to the spot is in proportion to the height. The lower you are, the closer the spot."
+  },
+  {
+   "q_ar": "لماذا تحتاج القلابات الكاملة إلى رفع أسرع للأنف؟",
+   "q_en": "Why do full flaps need a faster raise of the nose?",
+   "choices_ar": [
+    "لأن الطائرة أثقل بها",
+    "لأن دفة الارتفاع لا تعمل معها",
+    "لأن الأنف أخفض في الاقتراب، فعليه أن يقطع زاوية أكبر",
+    "لأن التسوية تبدأ من ارتفاع مضاعف"
+   ],
+   "choices_en": [
+    "Because the aircraft is heavier with them",
+    "Because the elevator does not work with them",
+    "Because the nose is lower on the approach and has a larger angle to travel",
+    "Because the round out begins at twice the height"
+   ],
+   "answer": 2,
+   "explain_ar": "ارتفاع البداية هو نفسه تقريباً، والزاوية أكبر، فلا بد أن يكون الرفع أسرع.",
+   "explain_en": "The starting height is about the same and the angle is larger, so the raise has to be faster."
+  },
+  {
+   "q_ar": "سحبت أكثر من اللازم في التسوية فتوقف النزول. ما التصرف الصحيح؟",
+   "q_en": "You pulled too much in the round out and the descent has stopped. What is the right action?",
+   "choices_ar": [
+    "تدفع عجلة التحكم إلى الأمام",
+    "تثبّت السحب أو ترخيه قليلاً، والقدرة جاهزة",
+    "ترفع القلابات فوراً",
+    "تضغط الفرامل"
+   ],
+   "choices_en": [
+    "Push the control wheel forward",
+    "Hold the pull or relax it slightly, with power ready",
+    "Raise the flaps at once",
+    "Press the brakes"
+   ],
+   "answer": 1,
+   "explain_ar": "الدفع قد ينزل العجلة الأمامية على المدرج أولاً. وقليل من القدرة يخفف النزول إذا اشتد.",
+   "explain_en": "Pushing may put the nosewheel on the runway first. A little power softens the descent if it becomes too fast."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Estimating Airplane Movement and Height, p. 9-7; Round Out (Flare) and Touchdown, pp. 9-8 to 9-9"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Landing, pp. 4-22 and 4-46"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task B, pp. 19–20"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تبدأ التسوية على ارتفاع نحو {{fact:afh.flare_height}} فوق المدرج.",
+   "reason": "الرقم من AFH صفحة 9-8، لطائرات التدريب عموماً لا للطراز 172S وحده. يحتاج مراجعة ثانية."
+  },
+  {
+   "claim_ar": "زاوية النظر إلى الأسفل نحو {{fact:afh.flare_look_down}}.",
+   "reason": "الرقم من AFH صفحة 9-7. يحتاج مراجعة ثانية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

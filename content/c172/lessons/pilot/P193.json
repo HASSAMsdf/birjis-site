@@ -1,0 +1,339 @@
+{
+ "id": "P193",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 193,
+ "title_ar": "الجري على المدرج: البقاء على خط الوسط",
+ "title_en": "The takeoff roll: keeping the centerline",
+ "acs": [
+  "IV.A"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يفسر لماذا يذهب الأنف إلى اليسار عند دفع الخانق.",
+  "أن يذكر الدواسة الصحيحة، وما الذي تحركه في 172S على الأرض.",
+  "أن يشرح لماذا تصغر حركة القدم كلما زادت السرعة.",
+  "أن يصف كيف ينشأ التمايل من الإفراط في التصحيح، وكيف يتجنبه.",
+  "أن يتوقع أثر الريح الجانبية على حاجته إلى الدواسة."
+ ],
+ "objectives_en": [
+  "Explain why the nose goes to the left when the throttle is pushed.",
+  "Name the right pedal to use, and what it moves in the 172S on the ground.",
+  "Explain why the movement of the foot becomes smaller as the speed grows.",
+  "Describe how a weave comes from over-controlling, and how to avoid it.",
+  "Predict how a crosswind changes the need for the pedal."
+ ],
+ "summary_ar": "حين تدفع الخانق يذهب الأنف إلى اليسار وحده. تعلّم في هذا الدرس أي دواسة تعيده، ولماذا تصغر حركة القدم كلما زادت السرعة، وكيف يصنع الإفراط في التصحيح تمايلاً يكبر حتى حافة المدرج.",
+ "summary_en": "When you push the throttle the nose goes to the left by itself. In this lesson you learn which pedal brings it back, why the movement of the foot becomes smaller as the speed grows, and how over-controlling makes a weave that grows toward the edge of the runway.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "اصطففت جيداً والمقدمة مستقيمة (راجع الدرس P166). ثم دفعت الخانق (Throttle)، فذهب الأنف إلى اليسار وحده، وأنت لم تلمس شيئاً. من هذه اللحظة قدماك هما اللتان تقودان الطائرة، لا يداك.\n\nالمدرج ضيق، والسرعة تزيد في كل لحظة. والانحراف الصغير الذي تتركه الآن تصححه بعد قليل وأنت أسرع وأقرب إلى الحافة. هذا الدرس عن مرحلة واحدة فقط: من دفع الخانق حتى قبيل رفع الأنف. أما الإقلاع كله فتجده في الدرس P076.",
+   "text_en": "You lined up well and the nose is straight (see lesson P166). Then you pushed the throttle, and the nose went to the left by itself, although you touched nothing. From this moment it is your feet that lead the aircraft, not your hands.\n\nThe runway is narrow, and the speed grows every moment. A small deviation that you leave alone now is one that you correct a little later, when you are faster and nearer to the edge. This lesson is about one phase only: from pushing the throttle until just before the nose is raised. The whole takeoff is in lesson P076."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا إلى اليسار؟",
+   "heading_en": "Why to the left?",
+   "text": "المروحة (Propeller) تدور باتجاه عقارب الساعة كما تراها من مقعدك، والمحرك الآن على أقصى قدرته. فيعمل سببان من أول الجري. الأول رد فعل العزم (Torque reaction): يضغط العجلة الرئيسية اليسرى على المدرج أكثر من اليمنى، فيزيد احتكاكها وتشد الطائرة إلى اليسار. والثاني التيار الحلزوني (Spiraling slipstream): الهواء الذي تدفعه المروحة يلتف حول البدن، ويضرب المثبت العمودي (Vertical stabilizer) من يساره، فيذهب الذيل إلى اليمين والأنف إلى اليسار.\n\nوهذا التيار أشد ما يكون والقدرة عالية والسرعة منخفضة، أي في أول الجري بالضبط. وهناك سبب ثالث، الحمل غير المتماثل للمروحة (P-factor)، يكبر حين يرتفع الأنف. ستلقاه في الدرس P194. وشرح الأسباب كلها في الدرس P014.\n\nفالانحراف طبيعي، وليس عطلاً. لكن دفع الخانق فجأة يجعله حاداً. ادفعه بسلاسة ودون توقف، لتأخذ قدمك وقتها.",
+   "text_en": "The propeller turns clockwise as you see it from your seat, and the engine is now at full power. So two causes work from the start of the roll. The first is torque reaction: it presses the left main wheel on the runway more than the right one, so the friction of that wheel grows and it pulls the aircraft to the left. The second is the spiraling slipstream: the air that the propeller pushes back winds around the fuselage and strikes the vertical stabilizer on its left side, so the tail goes to the right and the nose to the left.\n\nThis stream is at its strongest with high power and low speed, which is exactly the start of the roll. There is a third cause, P-factor, which grows when the nose rises. You will meet it in lesson P194. All the causes are explained in lesson P014.\n\nSo the deviation is natural, not a fault. But a sudden push on the throttle makes it sharp. Push it smoothly and without a pause, so that your foot has its time."
+  },
+  {
+   "type": "text",
+   "heading": "دواسة واحدة وعملان",
+   "heading_en": "One pedal, two jobs",
+   "text": "الجواب هو الدواسة اليمنى. وهي في 172S تحرّك شيئين معاً. تدير العجلة الأمامية (Nose wheel) إلى اليمين عبر نابض التوجيه (Steering bungee)، حتى نحو {{fact:steer.bungee_deg}}. وتحرّك الحافة الخلفية لدفة الاتجاه (Rudder) إلى اليمين أيضاً. راجع الدرس E050.\n\nفي أول الجري توجّهك العجلة الأمامية أكثر، لأن الهواء حول الذيل ما زال بطيئاً. لكن الدفة تقف في تيار المروحة، فيبدأ أثرها قبل الجنيحين (Ailerons). وكلما زادت السرعة اشتد الهواء عليها، فدفعت الذيل إلى اليسار بقوة أكبر، وجاء الأنف إلى اليمين.",
+   "text_en": "The answer is the right pedal. In the 172S it moves two things together. It turns the nosewheel to the right through the steering bungee, up to about {{fact:steer.bungee_deg}}. It also moves the trailing edge of the rudder to the right. See lesson E050.\n\nAt the start of the roll the nosewheel does more of the steering, because the air around the tail is still slow. But the rudder stands in the propeller's slipstream, so it begins to work before the ailerons do. As the speed grows, the air on it grows stronger, it pushes the tail to the left with more force, and the nose comes to the right."
+  },
+  {
+   "type": "text",
+   "heading": "كم تضغط؟",
+   "heading_en": "How much do you press?",
+   "text": "لا يوجد مقدار ثابت تحفظه. القاعدة: ما يلزم ليبقى الأنف موازياً لخط الوسط (Centerline)، لا أكثر ولا أقل.\n\nوهذا المقدار يتغير وأنت تجري. حركة الدواسة الكبيرة التي كانت مناسبة في أول المدرج تصير كبيرة جداً وأنت تقترب من سرعة رفع الأنف {{fact:speed.rotate_normal}}. الدفة صارت أقوى، فتحتاج حركة أصغر فأصغر. ومن يبقي الدواسة كما هي يجد الطائرة تندفع إلى اليمين.\n\nوستحس بشيء يبدو عكس ذلك: حركة الدواسة تصغر، لكنها تصير أثقل تحت قدمك، لأن الهواء يقاوم الدفة أكثر. هذه المقاومة تخبرك كم صارت الدفة تتحكم بالطائرة، ولا تقيس السرعة. السرعة تقرؤها من شريط السرعة (Airspeed tape).",
+   "text_en": "There is no fixed amount to memorize. The rule: whatever keeps the nose parallel to the centerline, no more and no less.\n\nThis amount changes as you roll. The large pedal movement that was right at the beginning of the runway becomes far too large as you come near the rotation speed of {{fact:speed.rotate_normal}}. The rudder is stronger now, so you need smaller and smaller movements. A pilot who leaves the pedal as it was finds the aircraft rushing to the right.\n\nYou will feel something that seems the opposite: the pedal moves less, yet it grows heavier under your foot, because the air resists the rudder more. This resistance tells you how well the rudder now controls the aircraft; it does not measure the speed. You read the speed from the airspeed tape."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "runway_weave",
+   "caption": "القدم نفسها، والسرعة تغيّر أثرها",
+   "caption_en": "The same foot, and speed changes its effect",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "تدفع الخانق بسلاسة: يضرب التيار الحلزوني المثبت العمودي من يساره، فيذهب الذيل إلى اليمين والأنف إلى اليسار.",
+     "text_en": "You push the throttle smoothly: the spiraling slipstream strikes the vertical stabilizer on its left side, so the tail goes to the right and the nose to the left."
+    },
+    {
+     "at": 0.18,
+     "show": 0.3,
+     "text": "تضغط الدواسة اليمنى: تتحرك دفة الاتجاه إلى اليمين، فيُدفع الذيل إلى اليسار ويعود الأنف نحو الخط.",
+     "text_en": "You press the right pedal: the rudder moves to the right, so the tail is pushed to the left and the nose comes back toward the line."
+    },
+    {
+     "at": 0.34,
+     "show": 0.49,
+     "text": "السرعة تزيد والهواء على الدفة يشتد. يبقى دفع الذيل كافياً، مع أن حركة الدواسة صارت أصغر.",
+     "text_en": "The speed grows and the air on the rudder grows stronger. The push on the tail is still enough, although the pedal now moves less."
+    },
+    {
+     "at": 0.505,
+     "show": 0.585,
+     "text": "لو حرّكت الدواسة الآن بقدر ما حرّكتها في أول الجري لاندفعت الطائرة إلى اليمين.",
+     "text_en": "If you now moved the pedal as far as at the start of the roll, the aircraft would rush to the right."
+    },
+    {
+     "at": 0.61,
+     "show": 0.735,
+     "text": "ثم تعكس القدم بقوة، فتذهب إلى الجهة الأخرى أكثر مما ذهبت أولاً. هذا هو التمايل، وهو يكبر نحو الحافة.",
+     "text_en": "Then you reverse the foot hard, and the aircraft goes to the other side more than it went at first. This is the weave, and it grows toward the edge."
+    },
+    {
+     "at": 0.76,
+     "text": "المسافة نفسها بضغطات صغيرة وانتظار الجواب بعد كل ضغطة: تبقى على الخط حتى سرعة رفع الأنف.",
+     "text_en": "The same stretch with small pushes, waiting for the answer after each one: you stay on the line until the rotation speed."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تفعل قدماك وعيناك",
+   "title_en": "What your feet and eyes do",
+   "items": [
+    "ضع كعبيك على الأرضية ومقدمتي قدميك على الجزء الأسفل من الدواستين، بعيداً عن مكابح أطراف الدواسات (Toe brakes).",
+    "ادفع الخانق بسلاسة إلى أقصاه، واضغط الدواسة اليمنى مع زيادة القدرة.",
+    "انظر بعيداً إلى نقطتين على امتداد المدرج، لا إلى المقدمة ولا إلى الخطوط القريبة.",
+    "إذا تحرّك الأنف فأوقف حركته أولاً بضغطة صغيرة، وانتظر جواب الطائرة قبل أن تضغط ثانية.",
+    "إذا صرت إلى جانب الخط وأنت موازٍ له فعد إليه بزاوية صغيرة وبرفق.",
+    "كلما زادت السرعة صغّر حركة قدميك."
+   ],
+   "items_en": [
+    "Put your heels on the floor and the balls of your feet on the lower part of the pedals, away from the toe brakes.",
+    "Push the throttle smoothly all the way, and press the right pedal as the power grows.",
+    "Look far ahead at two points in line with the runway, not at the nose and not at the near stripes.",
+    "If the nose moves, first stop its movement with a small push, and wait for the aircraft's answer before you push again.",
+    "If you are beside the line but parallel to it, come back to it gently and at a small angle.",
+    "The higher the speed, the smaller you make the movement of your feet."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تتمايل الطائرة؟",
+   "heading_en": "Why does the aircraft weave?",
+   "text": "أكثر ما يخطئ فيه الطالب هنا ليس قلة الضغط بل كثرته، أي الإفراط في التصحيح (Over-controlling). الطائرة تتأخر قليلاً في الجواب، فيظن أن ضغطته لم تكفِ، فيزيدها. ثم يأتي الجواب كله معاً، فيعكس القدم بقوة. وهكذا تسير الطائرة متمايلة من جانب إلى جانب. والتمايل يكبر، لأن الحركة نفسها تعطي مع السرعة أثراً أكبر.\n\nالعلاج أن تتبع مقاومة الدواسة وجواب الطائرة، لا طول حركة قدمك. اضغط قليلاً، وانتظر، ثم قرر.",
+   "text_en": "What students get wrong here most is not too little pressure but too much: over-controlling. The aircraft answers a little late, so the student thinks that the push was not enough and adds more. Then the whole answer comes at once, and the student reverses the foot hard. So the aircraft weaves from side to side. The weave grows, because with speed the same movement has a larger effect.\n\nThe cure is to follow the resistance of the pedal and the answer of the aircraft, not how far your foot moves. Press a little, wait, then decide."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الدواسات ونابض التوجيه والعجلة الأمامية ودفة الاتجاه والمثبت العمودي",
+   "label_en": "Show on the aircraft: the pedals, the steering bungee, the nosewheel, the rudder and the vertical stabilizer",
+   "parts": [
+    "rudder_pedals",
+    "steering_bungee",
+    "nose_wheel_tire",
+    "rudder",
+    "vertical_stabilizer"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق وشريط السرعة وشريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the throttle, the airspeed tape and the engine indications",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "airspeed_tape",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الريح الجانبية تغيّر الحساب",
+   "heading_en": "A crosswind changes the sum",
+   "text": "الذيل سطح كبير خلف العجلات، فتدفعه الريح الجانبية وتدير الأنف نحوها مثل دوّارة الريح. هذا هو الاتجاه نحو الريح (Weathervaning). ريح من اليسار تضيف إلى ميل المروحة، فتحتاج دواسة يمنى أكبر. وريح من اليمين تعمل ضده، فتحتاج أقل، وقد تحتاج اليسرى.\n\nلذلك لا تحفظ «اليمنى دائماً». انظر إلى الأنف، واضغط ما يعيده موازياً للخط. وعجلة التحكم (Control wheel) نحو الريح من البداية (راجع الدرس P078).",
+   "text_en": "The tail is a large surface behind the wheels, so a crosswind pushes it and turns the nose toward the wind, like a weathervane. This is weathervaning. A wind from the left adds to the propeller's tendency, so you need more right pedal. A wind from the right works against it, so you need less, and you may need the left one.\n\nSo do not memorize \"always the right one\". Look at the nose, and press what brings it back parallel to the line. The control wheel is turned into the wind from the start (see lesson P078)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إذا لم يستقم الأنف",
+   "title_en": "If the nose will not come straight",
+   "text": "إذا ضغطت بما يكفي ولم يعد الأنف إلى الخط، فلا تنتظر أن تصلحه السرعة، ولا تنتزع الطائرة من الأرض لتهرب من الحافة. أغلق الخانق، وحافظ على الاتجاه، وتوقف (راجع الدرس P195). هذا الدرس يشرح لك السبب، أما القدم فتتعلم على المدرج مع مدربك.",
+   "text_en": "If you press enough and the nose does not come back to the line, do not wait for the speed to put it right, and do not pull the aircraft off the ground to escape the edge. Close the throttle, keep the direction and stop (see lesson P195). This lesson explains the reason to you; the foot learns on the runway with your instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "في أول الجري احتجت حركة كبيرة للدواسة اليمنى لتبقى على الخط. لماذا تصير هذه الحركة أكبر من اللازم قرب سرعة رفع الأنف؟",
+   "q_en": "At the start of the roll you needed a large movement of the right pedal to stay on the line. Why does the same movement become too much near the rotation speed?",
+   "a_ar": "لأن الهواء على دفة الاتجاه صار أسرع، فالحركة نفسها تعطي قوة أكبر. والتيار الحلزوني ضعف أثره مع السرعة. فإذا بقيت الدواسة كما هي ذهبت الطائرة إلى اليمين.",
+   "a_en": "Because the air over the rudder is faster now, so the same movement gives a larger force. The spiraling slipstream has also lost part of its effect with the speed. If the pedal stays where it was, the aircraft goes to the right."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تدفع الخانق بضربة واحدة وقدمك نائمة. وأن تنتظر حتى ترى الانحراف كبيراً ثم تصحح. وأن تدير عجلة التحكم كأنها مقود سيارة، وهي لا توجه الطائرة على الأرض. وأن توجّه بالفرامل: الفرملة تبطئ التسارع وتطيل الجري، وقد تسبب انحرافاً شديداً. وأن تنظر إلى الشاشة طويلاً. وأن تدفع عجلة التحكم إلى الأمام بلا حاجة، فتثقل العجلة الأمامية.",
+   "text_en": "To push the throttle in one stroke while your foot sleeps. To wait until the deviation is large and only then correct. To turn the control wheel like a car's steering wheel, although it does not steer the aircraft on the ground. To steer with the brakes: braking slows the acceleration and lengthens the roll, and it may cause a severe swerve. To look at the display for long. To push the control wheel forward without need, which loads the nosewheel."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القدرة تسحب الأنف إلى اليسار، والدواسة اليمنى تعيده. اضغط مع القدرة لا بعدها، وانظر بعيداً، وصحح مبكراً وقليلاً، وانتظر الجواب. وكلما زادت السرعة صغّر الحركة. وحين تصير دفة الارتفاع (Elevator) فعالة تكون جاهزاً للخطوة التالية: رفع الأنف، في الدرس P194.",
+   "text_en": "The power pulls the nose to the left, and the right pedal brings it back. Press with the power, not after it; look far ahead; correct early and a little; wait for the answer. The higher the speed, the smaller the movement. When the elevator becomes effective you are ready for the next step: rotation, in lesson P194."
+  }
+ ],
+ "key_terms": [
+  "throttle",
+  "torque_reaction",
+  "spiraling_slipstream",
+  "p_factor",
+  "rudder",
+  "vertical_stabilizer",
+  "steering_bungee",
+  "toe_brakes",
+  "weathervaning"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "speed.rotate_normal"
+ ],
+ "parts": [
+  "rudder_pedals",
+  "steering_bungee",
+  "nose_wheel_tire",
+  "rudder",
+  "vertical_stabilizer"
+ ],
+ "cockpit": [
+  "throttle",
+  "airspeed_tape",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يجعل الأنف يذهب إلى اليسار في أول الجري؟",
+   "q_en": "What makes the nose go to the left at the start of the roll?",
+   "choices_ar": [
+    "ميلان المدرج إلى اليسار دائماً",
+    "رد فعل العزم والتيار الحلزوني والمحرك على أقصى قدرته",
+    "عطل في نابض التوجيه",
+    "العجلة الأمامية مصنوعة لتميل إلى اليسار"
+   ],
+   "choices_en": [
+    "The runway always slopes to the left",
+    "Torque reaction and the spiraling slipstream with the engine at full power",
+    "A fault in the steering bungee",
+    "The nosewheel is built to lean to the left"
+   ],
+   "answer": 1,
+   "explain_ar": "رد فعل العزم يثقل العجلة اليسرى، والتيار الحلزوني يضرب المثبت العمودي من يساره. هذا طبيعي مع القدرة العالية والسرعة المنخفضة، وليس عطلاً.",
+   "explain_en": "Torque reaction loads the left wheel, and the spiraling slipstream strikes the vertical stabilizer on its left side. This is natural with high power and low speed, not a fault."
+  },
+  {
+   "q_ar": "ضغطت الدواسة اليمنى. ماذا يحدث في 172S على الأرض؟",
+   "q_en": "You press the right pedal. What happens in the 172S on the ground?",
+   "choices_ar": [
+    "تُفرمل العجلة اليمنى وحدها",
+    "تتحرك دفة الاتجاه وحدها، والعجلة الأمامية ثابتة",
+    "يرتفع الجنيح الأيمن",
+    "تتجه العجلة الأمامية إلى اليمين، وتتحرك الحافة الخلفية لدفة الاتجاه إلى اليمين"
+   ],
+   "choices_en": [
+    "Only the right wheel is braked",
+    "Only the rudder moves, and the nosewheel stays fixed",
+    "The right aileron goes up",
+    "The nosewheel turns to the right, and the trailing edge of the rudder moves to the right"
+   ],
+   "answer": 3,
+   "explain_ar": "الدواسة موصولة بالاثنين معاً. الفرملة عمل آخر: ضغط أعلى الدواسة بمقدمة القدم.",
+   "explain_en": "The pedal is connected to both of them. Braking is another action: pressing the top of the pedal with the toes."
+  },
+  {
+   "q_ar": "زادت السرعة وأنت تقترب من رفع الأنف. ماذا تفعل بحركة قدميك؟",
+   "q_en": "The speed has grown and you are near rotation. What do you do with the movement of your feet?",
+   "choices_ar": [
+    "تصغّرها، لأن دفة الاتجاه صارت أقوى",
+    "تكبّرها، لأن الطائرة أسرع",
+    "تبقيها كما كانت في أول الجري",
+    "ترفع قدميك عن الدواستين"
+   ],
+   "choices_en": [
+    "Make it smaller, because the rudder is stronger now",
+    "Make it larger, because the aircraft is faster",
+    "Keep it as it was at the start of the roll",
+    "Take your feet off the pedals"
+   ],
+   "answer": 0,
+   "explain_ar": "كلما اشتد الهواء على الدفة أعطت الحركة نفسها أثراً أكبر، فتحتاج حركات أصغر فأصغر.",
+   "explain_en": "The stronger the air on the rudder, the larger the effect of the same movement, so you need smaller and smaller movements."
+  },
+  {
+   "q_ar": "الطائرة تتمايل يميناً ويساراً حول الخط، والتمايل يكبر. ما السبب الأقرب؟",
+   "q_en": "The aircraft weaves to the right and left of the line, and the weave grows. What is the most likely cause?",
+   "choices_ar": [
+    "هواء قليل في الإطار الأيسر",
+    "الخليط غني أكثر من اللازم",
+    "الإفراط في التصحيح: ضغطات كبيرة قبل أن تجيب الطائرة",
+    "القلابات في وضع الإقلاع"
+   ],
+   "choices_en": [
+    "Too little air in the left tire",
+    "The mixture is too rich",
+    "Over-controlling: large pushes before the aircraft has answered",
+    "The flaps are in the takeoff position"
+   ],
+   "answer": 2,
+   "explain_ar": "الطائرة تجيب متأخرة قليلاً. من يزيد الضغط ثم يعكسه بقوة يصنع التمايل بنفسه. اضغط قليلاً، وانتظر، ثم قرر.",
+   "explain_en": "The aircraft answers a little late. A pilot who adds pressure and then reverses it hard makes the weave himself. Press a little, wait, then decide."
+  },
+  {
+   "q_ar": "ريح جانبية من اليسار أثناء الجري. كيف تغيّر حاجتك إلى الدواسة اليمنى؟",
+   "q_en": "A crosswind from the left during the roll. How does it change your need for the right pedal?",
+   "choices_ar": [
+    "لا تغيّرها، فالريح لا تؤثر قبل الطيران",
+    "تزيدها، لأن الأنف يميل نحو الريح أي إلى اليسار",
+    "تنقصها، لأن الريح تدفع الأنف إلى اليمين",
+    "تلغيها، وتوجّه بالفرامل"
+   ],
+   "choices_en": [
+    "It does not change it, since wind has no effect before flight",
+    "It increases it, because the nose tends to turn into the wind, that is, to the left",
+    "It reduces it, because the wind pushes the nose to the right",
+    "It removes it, and you steer with the brakes"
+   ],
+   "answer": 1,
+   "explain_ar": "الريح تدفع الذيل، فيتجه الأنف نحو الريح. وريح اليسار تضيف إلى ميل المروحة إلى اليسار، فتحتاج دواسة يمنى أكبر.",
+   "explain_en": "The wind pushes the tail, so the nose turns toward the wind. A wind from the left adds to the propeller's tendency to the left, so you need more right pedal."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Normal Takeoff, Takeoff Roll, p. 6-3; Common errors, p. 6-6; Crosswind Takeoff, pp. 6-6 to 6-7; Chapter 9, After-Landing Roll, p. 9-9 (rudder and nosewheel steering at different speeds)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Torque and P-Factor, pp. 5-30 to 5-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Takeoff, p. 4-19; Section 7, Ground Control, p. 7-20"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task A, pp. 18 to 19"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
