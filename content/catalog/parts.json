@@ -3833,20 +3833,6 @@
    "parent": "valves"
   },
   {
-   "no": 272,
-   "id": "valve_rotator_cap",
-   "group": "V",
-   "group_title_ar": "الأسطوانة وحركة الصمامات",
-   "name_en": "Valve rotator cap",
-   "name_ar": "غطاء تدوير الصمام",
-   "ata": "72",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "TEARDOWN",
-   "parent": "valves"
-  },
-  {
    "no": 273,
    "id": "rocker_arm",
    "group": "V",

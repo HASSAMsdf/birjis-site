@@ -152,7 +152,7 @@ const lit = (t) => JSON.stringify(t).replace(/[\u2028\u2029]/g, (c) => "\\u" + c
 const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player (C7MO) and its scenes, as texts that 186r starts when a lesson needs them")
   + "var C7MO_SRC=" + lit(await iife("C7MO", MO_CORE, [viewerValues(), airFromData])) + ";\nvar C7MO_SC={\n" + Object.entries(await scenePacks("C7MO")).map(([i, t]) => `"${i}":${lit(t)}`).join(",\n") + "\n};\n";
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-  + await iife("C7M", 'export { buildC172, chooseSmall, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
+  + await iife("C7M", 'export { buildC172, chooseSmall, SYS, CYL } from "./site/v2/viewer/model.js"; export { CORE, pose, GEARS } from "./site/v2/viewer/parts/engine.js";', [r128, viewerValues()]);
 
 // ---------- data: C7D (public) + C7R (render.mjs)
 // the spec tab: [fact key, label_ar, label_en]; every key must be a VERIFIED fact (else the generator fails), labels hold no number

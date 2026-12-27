@@ -10,6 +10,7 @@ import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
 import { makeShade } from "./shade.js";
 import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
+import { CORE } from "./parts/engine.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
@@ -355,7 +356,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const engHome = { s: eng.scale.clone() }, LAB_AT = new THREE.Vector3(0, 1.2, 0);   // where the engine stands in the lab
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
       if (on) eng.traverse((o) => (o.visible = true)); show(); ground();
-      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
+      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing", "cylinder_barrel", "cylinder_head"]) P[id].traverse((o) => { if (!o.isMesh || (o.userData.part && o.userData.part !== id)) return;   // see-through casing in the lab; what is inside it stays solid
         if (on) { const cur = base(o), gh = cur.clone(); o.userData.solid = cur; gh.transparent = true; gh.opacity = 0.22; gh.depthWrite = false; setBase(o, gh); }   // under a highlight, the swap goes under it
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
@@ -395,7 +396,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
       if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
       if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
-      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
+      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = (CORE.SPIN * a) / 2;   // the camshaft at half the crank's speed, the other way round (its gear is on the crank's gear); the valve gear and the idlers follow the two by themselves (parts/engine.js)
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
