@@ -1,0 +1,92 @@
+{
+ "id": "throttle_arm",
+ "no": 563,
+ "section": 1,
+ "group": "LL",
+ "ata": "76",
+ "name_ar": "ذراع الخانق على وحدة الوقود",
+ "name_en": "Throttle lever arm",
+ "function_ar": "ذراع قصير على محور الخانق في وحدة الوقود والهواء، يحوّل دفع الكابل إلى دوران يفتح الخانق أو يغلقه.",
+ "function_en": "A short arm on the throttle shaft of the fuel/air control unit; it turns the push of the cable into a rotation that opens or closes the throttle.",
+ "description_ar": "ذراع الخانق على وحدة الوقود (Throttle lever arm, ATA 76) آخر حلقة بين يد الطيار والهواء الداخل إلى المحرك. المقبض في اللوحة يتحرك حركة مستقيمة، أما صفيحة الخانق داخل الوحدة فتدور على محور. الذراع مثبت على طرف هذا المحور ويمسك الكابل طرفه الآخر، فيصير الدفع دوراناً. وحركته بين حدّين: فتح كامل، وتباطؤ يضبطه برغي يستند إليه الذراع. ويطلب كتاب FAA لمحركات الطائرات أن يبلغ الذراع حدّيه على الوحدة نفسها، وأن يبقى للمقبض في القمرة ارتداد صغير متساوٍ عند الطرفين. فالحد الحقيقي عند المحرك لا عند اللوحة. إن وصل المقبض إلى آخره قبل الذراع بقي الخانق مفتوحاً جزئياً والقدرة ناقصة. مثال من الورشة: بعد تبديل كابل نقصت دورات الإقلاع قليلاً. دفع زميل المقبض إلى آخره، ونظر الفني إلى الذراع فوجد فرجة ظاهرة بينه وبين حدّه.",
+ "description_en": "The throttle lever arm on the control unit (ATA 76) is the last link between the pilot's hand and the air that enters the engine. The knob on the panel moves in a straight line, but the throttle plate inside the unit turns on a shaft. The arm is fixed to the end of that shaft and the cable holds its other end, so the push becomes a rotation. It moves between two stops: full open, and an idle that is set by a screw the arm comes to rest on. The FAA powerplant handbook asks that the arm should reach both stops on the unit itself, and that the knob in the cockpit should keep a small and equal springback at both ends. So the true limit is at the engine, not at the panel. If the knob reaches its end before the arm, the throttle stays partly closed and the power is short. A shop example: after a cable was changed the takeoff speed of the engine fell a little. A colleague pushed the knob to its end, and the technician looked at the arm and found a clear gap between it and its stop.",
+ "location_ar": "على جانب وحدة التحكم بالوقود والهواء تحت المحرك، على طرف محور الخانق، ويمسك به طرف كابل الخانق.",
+ "location_en": "On the side of the fuel/air control unit under the engine, on the end of the throttle shaft, held by the end of the throttle cable.",
+ "mesh_nodes": [
+  "throttle_arm"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "والمحرك متوقف، حرّك المقبض مع زميل: يجب أن يلامس الذراع حدّ الفتح الكامل وحدّ التباطؤ على الوحدة نفسها.",
+  "افحص تثبيت الذراع على المحور: أي حركة بينهما تعني أن المقبض يتحرك والخانق لا يتبعه.",
+  "افحص الثقب الذي يمسك طرف الكابل والبرغي فيه بحثاً عن اتساع وتآكل، وتأكد من وسيلة التأمين.",
+  "لا تدر برغي التباطؤ لتعالج مشكلة في الكابل. الضبط بطريقة دليل الصيانة وحده."
+ ],
+ "inspection_en": [
+  "With the engine stopped, move the knob with a colleague: the arm must touch the full-open stop and the idle stop on the unit itself.",
+  "Inspect how the arm is fixed on the shaft: any movement between them means that the knob moves and the throttle does not follow.",
+  "Inspect the hole that holds the end of the cable, and the bolt in it, for widening and wear, and make sure that it is safetied.",
+  "Do not turn the idle screw to cure a trouble in the cable. The adjustment is made only by the method in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذا الذراع في الفحص الخارجي، لكنك تشعر به: مقبض يصطدم فجأة بنهاية قاسية قبل موضعه المعتاد معلومة للصيانة.",
+  "دورات أقل من المعتاد عند القدرة الكاملة قبل الإقلاع سبب كافٍ للتوقف. لا تفترض أن المقبض في آخره يعني خانقاً مفتوحاً."
+ ],
+ "pilot_notes_en": [
+  "You do not see this arm on the walk-around, but you feel it: a knob that suddenly meets a hard end before its usual place is information for maintenance.",
+  "An engine speed below normal at full power before takeoff is reason enough to stop. Do not assume that a knob at its end means an open throttle."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "throttle_cable",
+  "throttle_control",
+  "mixture_arm"
+ ],
+ "lessons": [
+  "E077",
+  "P019",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Controls, p. 7-19; Air Induction System, p. 7-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-29 – 2-31 (rigging the controls, idle stop, Figure 2-47)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الذراع واتجاهه على وحدة 172S، وشكل حد التباطؤ.",
+   "reason": "الدليل لا يذكر الذراع باسمه؛ وجوده من وصف كتاب FAA لوحدات من هذا النوع. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "ذراع الخانق وذراع الخليط على طرفين مختلفين كما رُسما.",
+   "reason": "نقطة مفتوحة في TODO-VERIFY؛ تُطابق مع صورة للوحدة على المحرك."
+  }
+ ]
+}

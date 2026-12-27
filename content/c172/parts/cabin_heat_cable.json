@@ -1,0 +1,89 @@
+{
+ "id": "cabin_heat_cable",
+ "no": 571,
+ "section": 1,
+ "group": "LL",
+ "ata": "21",
+ "name_ar": "كابل التحكم بالتدفئة",
+ "name_en": "Cabin heat control cable",
+ "function_ar": "كابل يصل مقبض التدفئة في اللوحة بصمام الهواء الساخن على الجدار الناري.",
+ "function_en": "A cable that joins the cabin heat knob on the panel to the hot-air valve on the firewall.",
+ "description_ar": "كابل التحكم بالتدفئة (Cabin heat control cable, ATA 21) سلك داخل غلاف رفيع، يخرج من خلف مقبض CABIN HT، وينزل خلف اللوحة، ويعبر الجدار الناري إلى ذراع صمام التدفئة. يرسمه دليل معلومات الطائرة خطاً متقطعاً بين المقبض والصمام، أي وصلاً ميكانيكياً لا أنبوب هواء. وهو أصغر كابلات هذه المنطقة وأكثرها إهمالاً، لأن الطائرة تطير صيفاً كاملاً ولا يلمسه أحد. لكن عمله وقت الخطر: قائمة حريق المحرك تطلب إغلاق التدفئة حتى لا يدخل الدخان، وهذا الإغلاق يمر عبر هذا السلك. مقبض دخل كاملاً لا يعني صماماً مغلقاً، إن كان السلك قد انزلق من برغي الذراع أو صدئ في غلافه بعد صيف رطب. مثال من الورشة: في فحص الخريف دفع الفني المقبض فدخل بسهولة زائدة. السلك انفلت من الذراع، والصمام بقي مفتوحاً منذ الشتاء الماضي.",
+ "description_en": "The cabin heat control cable (ATA 21) is a wire in a thin conduit that leaves the back of the CABIN HT knob, goes down behind the panel and passes the firewall to the lever of the heat valve. The aircraft's information manual draws it as a dashed line between the knob and the valve, that is, a mechanical link and not an air duct. It is the smallest cable in this region and the most neglected, because the airplane can fly a whole summer without anyone touching it. But its work comes in a moment of danger: the engine fire checklist asks for the heat to be closed so that smoke does not come in, and that closing goes through this wire. A knob pushed fully in does not mean a closed valve if the wire has slipped from the screw of the lever or has rusted in its conduit after a humid summer. A shop example: at the autumn inspection the technician pushed the knob and it went in too easily. The wire had let go of the lever, and the valve had stayed open since last winter.",
+ "location_ar": "من خلف مقبض CABIN HT في أسفل اللوحة إلى ذراع صمام التدفئة على الجدار الناري، وآخره يظهر من جهة المحرك.",
+ "location_en": "From behind the CABIN HT knob low on the panel to the lever of the heat valve on the firewall; its end shows on the engine side.",
+ "mesh_nodes": [
+  "cabin_heat_cable"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك المقبض من أوله إلى آخره وزميلك ينظر إلى ذراع الصمام: يتحرك معه من أول حركة ويبلغ حدّيه.",
+  "افحص البرغي الذي يمسك السلك على الذراع: يجب ألا ينزلق السلك فيه إذا شددته بيدك.",
+  "افحص مثبت الغلاف قرب الصمام، وثقب عبور الجدار الناري وختمه.",
+  "إن كان المقبض ثقيلاً فلا تكتفِ بالتزييت من طرف واحد؛ ابحث عن انحناء أو صدأ داخل الغلاف."
+ ],
+ "inspection_en": [
+  "Move the knob from one end to the other while a colleague watches the lever of the valve: it moves from the first movement and reaches both stops.",
+  "Inspect the screw that holds the wire on the lever: the wire must not slip in it when you pull it by hand.",
+  "Inspect the clamp of the conduit near the valve, and the hole through the firewall with its seal.",
+  "If the knob is stiff, oiling one end is not enough; look for a bend or rust inside the conduit."
+ ],
+ "pilot_notes_ar": [
+  "حرّك مقبض التدفئة على مداه في الفحص، حتى في الصيف: تريد أن تعرف أنه يغلق قبل أن تحتاج إلى إغلاقه.",
+  "أغلقته وما زال الهواء الدافئ يدخل؟ الكابل أو الصمام معطل. افتح الهواء الخارجي وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Move the heat knob through its travel on the check, even in summer: you want to know that it closes before you need it closed.",
+  "You closed it and warm air still comes in? The cable or the valve has failed. Open the outside air and tell maintenance."
+ ],
+ "related": [
+  "cabin_heat_air_controls",
+  "cabin_heat_valve",
+  "firewall",
+  "heat_shroud_inlet"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "P096",
+  "E099"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 3, Engine Fire in Flight, p. 3-7 (cabin heat and air off); Section 7, Cabin Heating, Ventilating and Defrosting System, pp. 7-39 – 7-40, Figure 7-8 (mechanical connection from the control to the heater valve)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine Fire in Flight, p. 3-10; Section 7, Cabin Heating, Ventilating and Defrosting System, pp. 7-57 – 7-58"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, p. 16-58 (cabin heat control, Figure 16-96)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصل الميكانيكي سلك داخل غلاف يمسكه برغي على ذراع الصمام.",
+   "reason": "الدليل يرسم وصلاً ميكانيكياً ولا يصفه؛ النوع والمسار اختيار في الرسم. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  }
+ ]
+}

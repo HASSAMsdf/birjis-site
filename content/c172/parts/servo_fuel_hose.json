@@ -1,0 +1,104 @@
+{
+ "id": "servo_fuel_hose",
+ "no": 573,
+ "section": 1,
+ "group": "LL",
+ "ata": "73",
+ "name_ar": "خرطوم الوقود إلى وحدة التحكم",
+ "name_en": "Fuel hose to the control unit",
+ "function_ar": "خرطوم مرن يحمل الوقود المضغوط من مضخة المحرك إلى وحدة التحكم بالوقود والهواء تحته.",
+ "function_en": "A flexible hose that carries pressurized fuel from the engine-driven pump to the fuel/air control unit below the engine.",
+ "description_ar": "خرطوم الوقود إلى وحدة التحكم (Fuel hose to the control unit, ATA 73) يبدأ من مخرج المضخة في مؤخرة المحرك، وينزل تحته، ويصل إلى مدخل الوقود في الوحدة التي تقيس الخليط. الخرطوم الذي قبله على جهة السحب، وهذا على جهة الدفع، فالوقود فيه تحت ضغط ما دام المحرك يدور. ومعنى ذلك أن شقاً صغيراً هنا لا يقطر بل يرش، والرذاذ يشتعل أسهل من القطرة. وطريقه يمر قرب العادم، فهو أكثر خراطيم هذه المنطقة حاجة إلى الحماية من الحرارة. ولهذا رُسم فوقه في المجسم غلاف مقاوم للنار. ويوصي كتاب FAA لهياكل الطائرات بإبعاد خراطيم الوقود عن الأسلاك الكهربائية، وإن تعذر ذلك فالخرطوم تحت الأسلاك لا فوقها. مثال من الورشة: خرطوم سليم من الخارج لكنه قاسٍ كالخشب عند ثنية قرب العادم. ثناه الفني بين يديه برفق فظهرت شقوق دقيقة في الغلاف، فاستبدله.",
+ "description_en": "The fuel hose to the control unit (ATA 73) starts at the outlet of the pump at the rear of the engine, goes down under it and reaches the fuel inlet of the unit that meters the mixture. The hose before it is on the suction side and this one is on the delivery side, so the fuel in it is under pressure as long as the engine turns. That means that a small crack here does not drip but sprays, and a spray catches fire more easily than a drop. Its way passes near the exhaust, so of all the hoses in this region it needs protection from heat the most. That is why a fire-resistant sleeve is drawn over it on the model. The FAA airframe handbook advises keeping fuel hoses away from electrical wiring, and where that cannot be done the hose goes below the wires, not above them. A shop example: a hose sound to the eye but hard as wood at a bend near the exhaust. The technician flexed it gently in his hands, fine cracks showed in the cover, and he replaced it.",
+ "location_ar": "في حجرة المحرك، من مخرج المضخة الميكانيكية في الخلف إلى وحدة التحكم بالوقود والهواء تحت المحرك.",
+ "location_en": "In the engine compartment, from the outlet of the engine-driven pump at the rear to the fuel/air control unit under the engine.",
+ "mesh_nodes": [
+  "servo_fuel_hose"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحصه قرب العادم أولاً: مطاط متصلب أو لامع أو متشقق يعني أن الحرارة وصلته.",
+  "شغّل المضخة الإضافية والمحرك متوقف والخليط مقطوع، وانظر إلى الوصلتين وإلى طول الخرطوم بحثاً عن رطوبة أو رذاذ.",
+  "تأكد أن الثنيات واسعة وأن الخرطوم يخرج مستقيماً من كل وصلة قبل أن ينثني.",
+  "ابحث عن أثر احتكاك بكابلي الخانق والخليط أو بحوض الزيت.",
+  "صبغة وقود جافة بلون العينة على الوصلة دليل تسرب، حتى لو كانت جافة الآن."
+ ],
+ "inspection_en": [
+  "Inspect it near the exhaust first: rubber that is hard, shiny or cracked means that heat has reached it.",
+  "Run the auxiliary pump with the engine stopped and the mixture cut off, and look at both joints and along the hose for moisture or a spray.",
+  "Make sure that the bends are wide and that the hose leaves each fitting straight before it bends.",
+  "Look for marks of rubbing against the throttle and mixture cables or the oil sump.",
+  "Dry fuel stain of the color of the sample on a joint is proof of a leak, even if it is dry now."
+ ],
+ "pilot_notes_ar": [
+  "رائحة وقود قوية والمحرك يدور ليست أمراً عادياً. أوقف المحرك حسب دليل طائرتك واخرج، ثم اطلب الفحص.",
+  "الشاشة تقيس التدفق بعد هذا الخرطوم، فلا تحسب وقوداً يضيع منه. إن نزل عداد الخزان أسرع من حسابك فاتبع دليل طائرتك واهبط."
+ ],
+ "pilot_notes_en": [
+  "A strong smell of fuel with the engine turning is not normal. Stop the engine as your airplane's manual says and get out, then ask for an inspection.",
+  "The display measures the flow after this hose, so it does not count fuel that is lost from it. If a tank gauge falls faster than your calculation, follow your airplane's manual and land."
+ ],
+ "related": [
+  "engine_fuel_pump",
+  "fuel_air_control_unit",
+  "hose_fire_sleeve",
+  "firewall_fuel_hose",
+  "divider_fuel_hose"
+ ],
+ "lessons": [
+  "E032",
+  "E077",
+  "E076",
+  "E099"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel System, p. 7-24 and Figure 7-6 (engine-driven pump to fuel/air control unit)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Injection System, pp. 7-36 – 7-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-23 (flexible hose, separation from wiring)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, pp. 9-18 – 9-22"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصل بين المضخة ووحدة التحكم في 172S خرطوم مرن بهذا المسار.",
+   "reason": "شكل 7-6 يرسم الخط ولا يذكر نوعه ولا مساره. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "وقود يضيع من هذا الخرطوم لا يظهر في قراءة التدفق.",
+   "reason": "استنتاج من موضع الحساس بعد وحدة التحكم في الطائرات ذات الشاشات (NAV3-IM)، لا جملة صريحة."
+  }
+ ]
+}

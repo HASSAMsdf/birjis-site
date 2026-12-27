@@ -1,0 +1,98 @@
+{
+ "id": "exhaust_flange",
+ "no": 567,
+ "section": 1,
+ "group": "LL",
+ "ata": "78",
+ "name_ar": "شفة أنبوب العادم",
+ "name_en": "Exhaust riser flange",
+ "function_ar": "حلقة سميكة في رأس أنبوب العادم، تشده صواميل على فتحة العادم في الأسطوانة وتضغط الحشية بينهما.",
+ "function_en": "A thick collar at the head of the exhaust pipe; nuts draw it onto the exhaust port of the cylinder and press the gasket between them.",
+ "description_ar": "شفة أنبوب العادم (Exhaust riser flange, ATA 78) هي الجزء السميك الملحوم في رأس الأنبوب الصاعد. الأنبوب رقيق ولا يتحمل أن تُشد عليه صامولة، فتأخذ الشفة قوة الشد وتوزعها على الحشية حول الفتحة كلها. وتجلس على مسامير ثابتة تخرج من رأس الأسطوانة. الاستواء هنا أهم من القوة: إن شُدت جهة قبل الأخرى مالت الشفة، فضغطت الحشية من جانب وتركتها من الجانب الآخر، ويخرج الغاز من الفرجة مهما شُدت الصواميل بعد ذلك. وأضعف مكان فيها خط اللحام مع الأنبوب، ففيه يلتقي معدن سميك بمعدن رقيق في أشد الحرارة. ويسمي تعميم FAA هذا الموضع، التقاء الأنبوب بالشفة، بين مواضع الشقوق المعتادة. مثال من الورشة: سخام أسود على زعانف الرأس تحت شفة واحدة. الصواميل مشدودة، لكن الفني وضع مسطرة على الشفة المفكوكة فوجدها مقوسة، ولهذا احترقت الحشية مرتين.",
+ "description_en": "The exhaust riser flange (ATA 78) is the thick part welded to the head of the riser. The pipe is thin and could not bear a nut drawn down on it, so the flange takes the clamping force and spreads it over the gasket all round the port. It sits on studs that stand out of the cylinder head. Here flatness matters more than force: if one side is tightened before the other the flange tilts, presses the gasket on one side and leaves it free on the other, and the gas comes out through the gap however much the nuts are tightened afterwards. Its weakest place is the weld line to the pipe, where thick metal meets thin metal in the greatest heat. The FAA circular names this place, where the stack joins the flange, among the usual places for cracks. A shop example: black soot on the fins of the head below one flange. The nuts were tight, but the technician laid a straightedge on the removed flange and found it bowed, and that was why the gasket had burned out twice.",
+ "location_ar": "عند فتحة العادم في أسفل رأس كل أسطوانة، في الطرف العلوي للأنبوب الصاعد. رُسمت هنا للأسطوانات الأربع.",
+ "location_en": "At the exhaust port on the underside of each cylinder head, at the upper end of the riser. It is drawn here for all four cylinders.",
+ "mesh_nodes": [
+  "exhaust_flange"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث حول كل شفة عن خط رمادي باهت أو سخام أسود على الرأس والزعانف: هذا أثر غاز يهرب.",
+  "افحص خط اللحام بين الشفة والأنبوب بإضاءة جيدة، دورة كاملة، بحثاً عن شق شعري.",
+  "تأكد أن الصواميل موجودة كلها ومن النوع المقاوم للحرارة الذي يحدده الصانع، وأن المسامير الثابتة غير مرتخية في الرأس.",
+  "عند الفك افحص استواء الشفة، وركّب حشية جديدة: تعميم FAA يمنع إعادة استعمال الحشية القديمة.",
+  "شد الصواميل بالتدريج والتناوب إلى القيمة التي يعطيها دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Look round each flange for a flat gray line or black soot on the head and the fins: it is the trace of escaping gas.",
+  "Inspect the weld line between the flange and the pipe in good light, all the way round, for a hairline crack.",
+  "Make sure that all the nuts are there and of the heat-resistant kind that the manufacturer specifies, and that the studs are not loose in the head.",
+  "When it is off, check that the flange is flat, and fit a new gasket: the FAA circular forbids using the old gasket again.",
+  "Tighten the nuts gradually and in turn to the value that the maintenance manual gives."
+ ],
+ "pilot_notes_ar": [
+  "صوت محرك صار أعلى أو أخشن فجأة، مع فرقعة منتظمة، قد يكون غازاً يخرج من شفة. أبلغ عنه بعد الهبوط.",
+  "لا تلمس هذا المكان بعد الرحلة ولو من فتحة الغطاء، فهو من أسخن أجزاء الطائرة ويبقى حاراً مدة."
+ ],
+ "pilot_notes_en": [
+  "An engine sound that suddenly grows louder or rougher, with a regular popping, may be gas leaving at a flange. Report it after landing.",
+  "Do not touch this place after a flight, even through the opening of the cowling; it is one of the hottest parts of the aircraft and stays hot for some time."
+ ],
+ "related": [
+  "exhaust_riser",
+  "exhaust_clamp",
+  "cylinder_assembly",
+  "muffler_heat_shroud"
+ ],
+ "lessons": [
+  "E080",
+  "E066",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-21 (down-stacks held to the cylinders by high temperature locknuts), pp. 3-22 – 3-24"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraphs 8-47 – 8-50, pp. 8-23 – 8-27 (stack-to-flange joint, gaskets, locknuts)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust System, p. 7-23"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شفة لكل أسطوانة على مسمارين ثابتين كما رُسم.",
+   "reason": "دليل المعلومات يذكر أنابيب صاعدة من كل أسطوانة ولا يصف تثبيتها؛ عدد المسامير وشكل الشفة من العادة في محركات من هذا النوع. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "شفة مقوسة تحرق الحشية مرة بعد مرة، وفحصها بمسطرة.",
+   "reason": "ممارسة ورشة عامة لم تُربط بصفحة."
+  }
+ ]
+}

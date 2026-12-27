@@ -1,0 +1,100 @@
+{
+ "id": "muffler_shell",
+ "no": 569,
+ "section": 1,
+ "group": "LL",
+ "ata": "78",
+ "name_ar": "غلاف كاتم الصوت",
+ "name_en": "Muffler shell",
+ "function_ar": "الجدار الخارجي لكاتم الصوت: وعاء رقيق يحبس العادم، ويسخن من خارجه هواء المقصورة.",
+ "function_en": "The outer wall of the muffler: a thin vessel that keeps the exhaust in while its outside warms the cabin air.",
+ "description_ar": "غلاف كاتم الصوت (Muffler shell, ATA 78) هو جسم الوعاء نفسه: صفيحة أسطوانية رقيقة، وصفيحتان تغلقان طرفيها، ومداخل ملحومة تدخل منها الأنابيب الصاعدة، ومخرج واحد. لا تخلط بينه وبين غلاف التسخين الذي يحيط به من الخارج: هذا يلامس العادم وذاك لا يلامسه. ومن هنا أهميته الكبيرة. على وجهه الداخلي غاز فيه أول أكسيد الكربون، وعلى وجهه الخارجي الهواء الذي سيتنفسه الركاب، ولا شيء بينهما غير هذه الصفيحة. ويقول كتاب FAA لمحركات الطائرات إن نحو نصف أعطال الكواتم والمبادلات سببها شقوق في هذه السطوح الساخنة. تبدأ من تعب المعدن بالحرارة والاهتزاز، وغالباً عند صفيحة الطرف وحول المداخل الملحومة. مثال من الورشة: كاتم بدا سليماً وغلافه عليه. رفع الفني غلاف التسخين فظهر شق قصير بجانب لحام أحد المداخل، والوجه الداخلي للغلاف مقابله أسود.",
+ "description_en": "The muffler shell (ATA 78) is the body of the vessel itself: a thin sheet rolled into a cylinder, two plates that close its ends, welded inlets where the risers enter, and one outlet. Do not confuse it with the heat shroud that surrounds it from outside: this one touches the exhaust and that one does not. Hence its great importance. On its inner face is gas that contains carbon monoxide, on its outer face is the air that the passengers will breathe, and between them is nothing but this sheet. The FAA powerplant handbook says that about half of all failures of mufflers and heat exchangers come from cracks in these hot surfaces. They start from fatigue of the metal under heat and vibration, often at the end plate and round the welded inlets. A shop example: a muffler looked sound with its shroud on. The technician lifted the heat shroud and a short crack showed beside the weld of one inlet, and the inner face of the shroud opposite it was black.",
+ "location_ar": "تحت المحرك، داخل غلاف التسخين، بين الأنابيب الصاعدة وأنبوب العادم الخلفي. لا يُرى منه إلا طرفاه حتى يُرفع الغلاف.",
+ "location_en": "Under the engine, inside the heat shroud, between the risers and the tailpipe. Only its ends can be seen until the shroud is lifted.",
+ "mesh_nodes": [
+  "muffler_shell"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع غلاف التسخين أولاً، فالشق المهم تحته. لا قيمة لفحص الكاتم وهو ملبوس.",
+  "افحص صفيحتي الطرفين واللحام حول كل مدخل والمخرج وخط اللحام الطويل بحثاً عن شقوق.",
+  "ابحث عن انتفاخ أو بقعة تغير لونها: تدل على نقطة ساخنة من الداخل وعلى معدن صار أرق.",
+  "إن بقي شك فافحص التسرب بضغط هواء خفيف وماء، أو بالطريقة التي يعطيها دليل الصيانة.",
+  "الكاتم المشقوق يُستبدل عادةً بجديد أو مجدد، ولا يُلحم في الورشة بلا طريقة يسمح بها الدليل."
+ ],
+ "inspection_en": [
+  "Lift the heat shroud first, because the crack that matters is under it. Inspecting the muffler while it is dressed is worth nothing.",
+  "Inspect the two end plates, the weld round each inlet and the outlet, and the long seam for cracks.",
+  "Look for a bulge or a patch that has changed color: it points to a hot spot inside and to metal that has become thinner.",
+  "If doubt remains, test for leaks with light air pressure and water, or by the method in the maintenance manual.",
+  "A cracked muffler is normally replaced by a new or reconditioned one, and is not welded in the shop without a method that the manual allows."
+ ],
+ "pilot_notes_ar": [
+  "كاشف أول أكسيد الكربون الذي يتغير لونه أو يعطي إنذاراً قد يكون إنذاراً من هذه الصفيحة. أغلق التدفئة واتبع دليل طائرتك.",
+  "صداع أو نعاس في رحلة شتوية والتدفئة مفتوحة علامة خطر، لا تعب عادي."
+ ],
+ "pilot_notes_en": [
+  "A carbon monoxide detector that changes color or gives an alarm may be warning you of this sheet. Close the heat and follow your airplane's manual.",
+  "A headache or drowsiness on a winter flight with the heat on is a sign of danger, not ordinary tiredness."
+ ],
+ "related": [
+  "muffler_heat_shroud",
+  "heat_shroud",
+  "muffler_core",
+  "exhaust_clamp",
+  "tailpipe"
+ ],
+ "lessons": [
+  "E080",
+  "P027",
+  "E081",
+  "E106"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 3, pp. 3-23 – 3-24 (muffler and heat exchanger failures, leak test, replacement)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraphs 8-45 – 8-50, pp. 8-23 – 8-27, Figures 8-13 – 8-16"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust System, p. 7-23; Section 6, p. 6-24 (muffler and tailpipe weld assembly)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-36 (exhaust leak in the shroud, turn the cabin heater off); Section 7, p. 7-35; Section 6, pp. 6-23 – 6-24"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كاتم واحد أسطواني بمداخل أربعة ومخرج واحد.",
+   "reason": "دليل المعلومات يذكر أنابيب صاعدة إلى كاتم وأنبوب خلفي ولا يصف شكله؛ وضعه تحت المحرك نقطة مفتوحة في TODO-VERIFY. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  }
+ ]
+}

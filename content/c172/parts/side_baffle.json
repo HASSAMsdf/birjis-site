@@ -1,0 +1,95 @@
+{
+ "id": "side_baffle",
+ "no": 579,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "الحاجز الجانبي لهواء التبريد",
+ "name_en": "Side engine baffle",
+ "function_ar": "صفيحة على طول صف الأسطوانات من الخارج، تمنع هواء التبريد من الهروب إلى الجانب قبل أن يمر بالزعانف.",
+ "function_en": "A sheet along the outer side of the row of cylinders; it keeps the cooling air from escaping sideways before it passes the fins.",
+ "description_ar": "الحاجز الجانبي لهواء التبريد (Side engine baffle, ATA 71) واحد على كل جهة، يمتد من الأمام إلى الخلف خارج رؤوس الأسطوانات. مع الحاجز الخلفي وشريط الإحكام يصنع صندوقاً مفتوحاً من الأمام وسقفه غطاء المحرك. ويلاحظ الطالب أن حافته السفلى ليست مستقيمة: تنزل حيث يوجد فراغ بين أسطوانتين، وترتفع فوق الرؤوس وأنابيب أذرع الدفع. فالفراغ هو المكان الذي يهرب منه الهواء، أما الرأس فزعانفه يجب أن تبقى مكشوفة. وهو صفيحة طويلة رقيقة بجانب محرك يهتز، فعدوه الاحتكاك: إن لامس رأس أسطوانة أو أنبوباً أكل أحدهما الآخر. ويطلب كتاب FAA لمحركات الطائرات فحص الحواجز كلما رُفع الغطاء بحثاً عن شقوق وانبعاج ومثبتات مرتخية. مثال من الورشة: أسطوانة أمامية واحدة أسخن من البقية. كان لسان الحاجز بجانبها مثنياً إلى الخارج من يد استندت إليه، فعدله الفني وعادت الحرارة.",
+ "description_en": "There is one side engine baffle (ATA 71) on each side, running from front to rear outside the cylinder heads. With the rear baffle and the seal it makes a box that is open at the front and has the cowling for its roof. The student notices that its lower edge is not straight: it goes down where there is a gap between two cylinders and rises above the heads and the pushrod tubes. The gap is the place where the air escapes, while the fins of a head must stay uncovered. It is a long thin sheet beside an engine that shakes, so its enemy is rubbing: if it touches a cylinder head or a tube, one eats the other. The FAA powerplant handbook asks for the baffles to be inspected whenever the cowling is off, for cracks, dents and loose fastenings. A shop example: one front cylinder ran hotter than the rest. The tongue of the baffle beside it had been bent outward by a hand that leaned on it; the technician set it straight and the temperature came back.",
+ "location_ar": "على جانبي المحرك، خارج رؤوس الأسطوانات، من الفتحتين الأماميتين إلى الحاجز الخلفي. على حافته العليا شريط الإحكام.",
+ "location_en": "On both sides of the engine, outside the cylinder heads, from the two front openings to the rear baffle. The seal is on its upper edge.",
+ "mesh_nodes": [
+  "side_baffle"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الحافة السفلى عند كل لسان بين أسطوانتين: يجب أن يكون قريباً من الأسطوانتين دون أن يحتك بهما.",
+  "ابحث عن خط لامع على رأس أسطوانة أو أنبوب ذراع دفع: هذا مكان يأكل فيه المعدن معدناً.",
+  "افحص الثقوب والزوايا الداخلية بحثاً عن شقوق، والمثبتات بحثاً عن ارتخاء.",
+  "تأكد أن أسلاك الإشعال وخطوط الوقود المارة به ممسوكة ولا تحتك بحافته.",
+  "بعد العمل بجانب المحرك انظر على طول الصفيحة: أي انثناء يُعدل قبل إعادة الغطاء."
+ ],
+ "inspection_en": [
+  "Inspect the lower edge at each tongue between two cylinders: it must be close to both without rubbing on them.",
+  "Look for a shiny line on a cylinder head or a pushrod tube: it is a place where metal is eating metal.",
+  "Inspect the holes and the inner corners for cracks, and the fastenings for looseness.",
+  "Make sure that the ignition leads and fuel lines that pass it are held and do not rub on its edge.",
+  "After work beside the engine look along the sheet: any bend is set straight before the cowling goes back."
+ ],
+ "pilot_notes_ar": [
+  "إن أظهرت شاشتك أسطوانة واحدة أسخن من أخواتها في كل رحلة، فاذكر رقمها للصيانة. قد يكون السبب صفيحة لا أسطوانة.",
+  "لا تستند بيدك داخل فتحة التبريد وأنت تفحص؛ الصفيحة رقيقة وتنثني."
+ ],
+ "pilot_notes_en": [
+  "If your display shows one cylinder hotter than the others on every flight, give maintenance its number. The cause may be a sheet and not the cylinder.",
+  "Do not lean your hand inside the cooling opening while you look; the sheet is thin and bends."
+ ],
+ "related": [
+  "cowling_baffling",
+  "rear_baffle",
+  "baffle_seal",
+  "cylinder_assembly",
+  "intercylinder_baffle"
+ ],
+ "lessons": [
+  "E070",
+  "E151",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-32 – 6-37, Figures 6-50 and 6-57 (cylinder baffles and their inspection)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Cooling System, p. 7-23 (baffling round the cylinders)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cooling System, p. 7-36"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حاجز جانبي واحد على كل جهة، بألسنة بين الأسطوانات.",
+   "reason": "دليل المعلومات يذكر توجيه الهواء بحواجز حول الأسطوانات ولا يصف أجزاءها؛ التقسيم والشكل اختيار في الرسم. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  }
+ ]
+}

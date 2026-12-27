@@ -1,0 +1,103 @@
+{
+ "id": "cowl_screw",
+ "no": 580,
+ "section": 1,
+ "group": "LL",
+ "ata": "71",
+ "name_ar": "لولب غطاء المحرك",
+ "name_en": "Cowling screw",
+ "function_ar": "لولب يشد حافة غطاء المحرك إلى نصفه الآخر، ويجلس رأسه في حلقة مقعرة تحمي الصفيحة.",
+ "function_en": "A screw that holds the edge of one half of the engine cowling to the other; its head sits in a dished washer that protects the sheet.",
+ "description_ar": "لولب غطاء المحرك (Cowling screw, ATA 71) واحد من مثبتات كثيرة على خط التقاء نصفي الغطاء. رُسم واحد منها عند الطرف الأمامي للخط. رأسه غاطس وفيه شق متصالب، ويجلس في حلقة مقعرة توزع ضغطه على الصفيحة الرقيقة. وخلف الصفيحة صامولة ثابتة على لوح صغير، لأن اليد لا تصل إلى هناك والغطاء مغلق. ويذكر كتاب FAA لهياكل الطائرات أن أغطية المحركات المتقابلة تُثبت بلوالب أو بمثبتات سريعة أو بالاثنين معاً. والمثبت السريع يُقفل ويُفتح بربع لفة، فقد ترى النوعين في طائرات مختلفة. المهم أن لولباً واحداً ناقصاً ليس شكلاً فقط: الصفيحة تبدأ بالرفرفة عنده، ويتسع الثقب، وينتقل الحمل إلى جاره. مثال من الورشة: وجد طالب لولباً يدور ولا يشد. لم يضغط أكثر، بل أبلغ الفني، فكانت الصامولة خلف الصفيحة قد انفلتت من لوحها.",
+ "description_en": "The cowling screw (ATA 71) is one of many fasteners along the line where the two halves of the cowling meet. One of them is drawn, at the front end of the line. Its head is countersunk with a cross recess, and it sits in a dished washer that spreads its pressure over the thin sheet. Behind the sheet is a nut fixed on a small plate, because no hand can reach there when the cowling is closed. The FAA airframe handbook says that the cowlings of opposed engines are attached by screws, by quick-release fasteners or by both. The quick kind locks and opens with a quarter turn, so you may see both kinds on different airplanes. What matters is that one missing screw is not only a question of looks: the sheet begins to flutter there, the hole widens, and the load moves to its neighbor. A shop example: a student found a screw that turned and did not tighten. He did not press harder but told the technician, and the nut behind the sheet had come away from its plate.",
+ "location_ar": "على خط التقاء نصفي غطاء المحرك، في الجهة اليمنى، عند الطرف الأمامي خلف حلقة المقدمة مباشرة.",
+ "location_en": "On the line where the two halves of the engine cowling meet, on the right side, at the front end just behind the nose cap.",
+ "mesh_nodes": [
+  "cowl_screw"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عدّ المثبتات بعد إغلاق الغطاء: لا ثقب فارغ، ولا رأس بارز عن إخوته.",
+  "افحص الصفيحة حول كل ثقب بحثاً عن شق أو اتساع أو حلقة سوداء حول الرأس؛ الأثر الداكن يعني حركة.",
+  "شق الرأس المتآكل يجعل المفك ينزلق ويجرح الطلاء: استبدل اللولب قبل أن يعلق، بنفس النوع والطول.",
+  "لولب يدور ولا يشد يعني صامولة منفلتة خلف الصفيحة. ارفع الغطاء وأصلح اللوح.",
+  "استعمل مفكاً يطابق الشق تماماً، ولا تشد أكثر مما يحدده الدليل."
+ ],
+ "inspection_en": [
+  "Count the fasteners after closing the cowling: no empty hole, and no head standing higher than its neighbors.",
+  "Inspect the sheet round each hole for a crack, widening or a black ring round the head; a dark trace means movement.",
+  "A worn recess lets the screwdriver slip and scratch the paint: replace the screw before it sticks, with the same type and length.",
+  "A screw that turns and does not tighten means a loose nut behind the sheet. Lift the cowling and repair the plate.",
+  "Use a screwdriver that fits the recess exactly, and do not tighten more than the manual gives."
+ ],
+ "pilot_notes_ar": [
+  "مرّر عينك على خط الغطاء كله في الفحص الخارجي. مثبت ناقص أو مرتخٍ يُصلح قبل الطيران، خصوصاً بعد صيانة المحرك.",
+  "رفرفة أو صفير جديد من المقدمة في الجو قد يكون حافة غطاء ارتخت. خفف السرعة واهبط لتنظر."
+ ],
+ "pilot_notes_en": [
+  "Run your eye along the whole cowling line on the walk-around. A missing or loose fastener is put right before flight, above all after engine maintenance.",
+  "A new flutter or whistle from the nose in flight may be a cowling edge that has loosened. Slow down and land to look."
+ ],
+ "related": [
+  "cowl_upper",
+  "cowl_lower",
+  "cowling_baffling",
+  "firewall"
+ ],
+ "lessons": [
+  "E120",
+  "E029",
+  "P069",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-19 (cowling attached by screws, quick-release fasteners or both)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-64 – 7-66 (turn-lock fasteners, quarter turn), pp. 7-68 – 7-69 (nut plates)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-36 (inspection of cowl panels)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثبتات غطاء 172S على هذا الخط لوالب برأس متصالب في حلقة مقعرة وصامولة ثابتة.",
+   "reason": "دليل المعلومات لا يذكر نوع المثبت، وقد يكون مثبتاً سريعاً بربع لفة. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "مثبت واحد ناقص يبدأ الرفرفة ويوسع الثقب.",
+   "reason": "معرفة ورشة عامة لم تُربط بصفحة."
+  },
+  {
+   "claim_ar": "عند الشك بارتخاء الغطاء في الجو: خفض السرعة والهبوط.",
+   "reason": "قاعدة عامة؛ خطوات هذه الطائرة من دليل الطيران وحده."
+  }
+ ]
+}

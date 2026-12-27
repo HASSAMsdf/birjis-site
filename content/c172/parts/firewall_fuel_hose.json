@@ -1,0 +1,108 @@
+{
+ "id": "firewall_fuel_hose",
+ "no": 572,
+ "section": 1,
+ "group": "LL",
+ "ata": "28",
+ "name_ar": "خرطوم الوقود من الحاجز الناري إلى المحرك",
+ "name_en": "Firewall to engine fuel hose",
+ "function_ar": "خرطوم مرن يحمل الوقود من المصفاة على الجدار الناري إلى مضخة المحرك التي تهتز معه.",
+ "function_en": "A flexible hose that carries fuel from the strainer on the firewall to the engine-driven pump, which shakes with the engine.",
+ "description_ar": "خرطوم الوقود من الحاجز الناري إلى المحرك (Firewall to engine fuel hose, ATA 28) يعبر الحد بين جزأين لا يتحركان معاً. المصفاة ثابتة على الجدار الناري، والمضخة على محرك يهتز فوق وسائده ويميل عند التشغيل والإيقاف. أنبوب معدني صلب بينهما يتشقق من التعب، ولهذا يذكر كتاب FAA لهياكل الطائرات أن الخراطيم المرنة تُستعمل حيث يوجد اهتزاز بين المحرك وهيكل الطائرة. داخلها أنبوب من مطاط صناعي يقاوم الوقود، وحوله ضفيرة تحمل الضغط، ثم غلاف خارجي. وهذا الخرطوم قبل المضخة، أي على جهة السحب، فعيبه قد لا يظهر قطرات: شق صغير قد يدخل الهواء بدل أن يخرج الوقود، فيتذبذب التدفق ويخشن المحرك. مثال من الورشة: محرك يخشن بعد التشغيل ولا أثر لوقود تحته. وجد الفني وصلة مرتخية قبل المضخة، وحين شغّل المضخة الإضافية ظهرت القطرات عندها.",
+ "description_en": "The firewall to engine fuel hose (ATA 28) crosses the border between two things that do not move together. The strainer is fixed on the firewall, and the pump is on an engine that shakes on its rubber mounts and tilts at start and stop. A rigid metal tube between them would crack from fatigue, and so the FAA airframe handbook says that flexible hoses are used where there is vibration between the engine and the aircraft structure. Inside is a tube of synthetic rubber that resists fuel, round it a braid that bears the pressure, and then an outer cover. This hose is ahead of the pump, that is, on the suction side, so its fault may not show as drops: a small crack may let air in instead of letting fuel out, and the flow wavers and the engine runs rough. A shop example: an engine ran rough after starting with no trace of fuel under it. The technician found a loose joint ahead of the pump, and when he switched on the auxiliary pump the drops appeared at it.",
+ "location_ar": "في حجرة المحرك، من مصفاة الوقود أسفل الجدار الناري صعوداً إلى مدخل المضخة الميكانيكية في مؤخرة المحرك.",
+ "location_en": "In the engine compartment, from the fuel strainer low on the firewall up to the inlet of the engine-driven pump at the rear of the engine.",
+ "mesh_nodes": [
+  "firewall_fuel_hose"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الخرطوم كله: تشقق، أو تصلب، أو انفصال الغلاف عن الضفيرة، أو حز عميق تحت مشبك. كل واحد منها سبب للاستبدال.",
+  "انظر إلى الخط المطبوع على طوله: إن التف حول الخرطوم فهو مبروم، ويُفك ويُركّب من جديد.",
+  "تأكد أن فيه ارتخاءً يكفي لحركة المحرك، وأنه لا يلمس العادم ولا الأسلاك ولا حافة صفيحة.",
+  "افحص الوصلتين والوقود تحت ضغط المضخة الإضافية، وابحث أيضاً عن هواء يدخل من جهة السحب.",
+  "لا يُستبدل إلا بخرطوم مخصص للوقود يسمح به الدليل لهذا المكان."
+ ],
+ "inspection_en": [
+  "Inspect the whole hose: cracking, hardening, the cover coming away from the braid, or a deep mark under a clamp. Each one is a reason to replace it.",
+  "Look at the printed line along it: if it winds round the hose, the hose is twisted and is taken off and fitted again.",
+  "Make sure that it has enough slack for the movement of the engine and touches no exhaust, no wire and no edge of a sheet.",
+  "Check both joints with fuel under the pressure of the auxiliary pump, and look also for air coming in on the suction side.",
+  "Replace it only by a hose made for fuel that the manual allows for this place."
+ ],
+ "pilot_notes_ar": [
+  "رائحة وقود حول المقدمة أو بقعة تحتها سبب لترك التشغيل وطلب الفحص، لا لتجربة ثانية.",
+  "تدفق وقود يتذبذب مع محرك خشن: اتبع خطوات دليل طائرتك، ومنها المضخة الإضافية، ثم اهبط واكتب ما رأيته."
+ ],
+ "pilot_notes_en": [
+  "A smell of fuel round the nose or a patch under it is a reason to leave the start and ask for an inspection, not to try again.",
+  "A wavering fuel flow with a rough engine: follow the steps in your airplane's manual, the auxiliary pump among them, then land and write down what you saw."
+ ],
+ "related": [
+  "fuel_strainer",
+  "engine_fuel_pump",
+  "servo_fuel_hose",
+  "hose_fire_sleeve",
+  "firewall"
+ ],
+ "lessons": [
+  "E032",
+  "E074",
+  "E076",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel System, pp. 7-23 – 7-24 and Figure 7-6 (strainer to engine-driven pump)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel System, p. 7-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-23 (flexible fuel hose between engine and structure, lay line)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, pp. 9-18 – 9-22 (inspection and installation of flexible hose)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصل بين المصفاة والمضخة في 172S خرطوم مرن.",
+   "reason": "شكل 7-6 يرسم الخط ولا يذكر نوعه؛ النوع من قاعدة كتاب FAA للوصل بين المحرك والهيكل. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "مسار الخرطوم وطوله ووصلتاه.",
+   "reason": "اختيار في الرسم بين نقطتين معروفتين؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شق على جهة السحب يدخل الهواء ويخشن المحرك.",
+   "reason": "استنتاج من موضع الخرطوم قبل المضخة، لا جملة صريحة."
+  }
+ ]
+}

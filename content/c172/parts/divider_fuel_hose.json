@@ -1,0 +1,101 @@
+{
+ "id": "divider_fuel_hose",
+ "no": 574,
+ "section": 1,
+ "group": "LL",
+ "ata": "73",
+ "name_ar": "خرطوم الوقود إلى موزع الوقود",
+ "name_en": "Fuel hose to the flow divider",
+ "function_ar": "خرطوم يصعد بالوقود المقاس من وحدة التحكم تحت المحرك إلى الموزع فوقه، ماراً بحساس التدفق.",
+ "function_en": "A hose that takes the metered fuel from the control unit under the engine up to the flow divider on top, by way of the flow sensor.",
+ "description_ar": "خرطوم الوقود إلى موزع الوقود (Fuel hose to the flow divider, ATA 73) يحمل وقوداً يختلف عما في الخرطومين اللذين قبله: هنا الكمية مقيسة، وما يمر فيه هو ما سيحترق. يخرج من وحدة التحكم في الأسفل، ويصعد بجانب المحرك إلى الموزع فوق الأسطوانات. ويذكر دليل معلومات طائرات الشاشات أن حساس التدفق مركّب بين الوحدة والموزع، فرُسم الخرطوم قطعتين والحساس بينهما. وترتيبه هذا يفسر أعطاله. تسرب بعد الحساس يظهر على الشاشة تدفقاً طبيعياً أو عالياً، والأسطوانات تشكو من الفقر، لأن الوقود قيس ثم ضاع. والمكان فوق المحرك حار بعد الإيقاف، فقد يتبخر الوقود في هذا الجزء ويصعب التشغيل التالي. مثال من الورشة: محرك خشن وتدفق على الشاشة أعلى من المعتاد. اتجه الفني إلى ما بعد الحساس مباشرة فوجد وصلة رطبة عند الموزع.",
+ "description_en": "The fuel hose to the flow divider (ATA 73) carries a fuel that differs from that in the two hoses before it: here the amount is metered, and what passes in it is what will burn. It leaves the control unit below and climbs beside the engine to the divider above the cylinders. The information manual of the airplanes with electronic displays says that the flow sensor is mounted between the unit and the divider, so the hose is drawn in two pieces with the sensor between them. This order explains its faults. A leak after the sensor shows on the display as a normal or high flow while the cylinders suffer from leanness, because the fuel was measured and then lost. The place above the engine is hot after shutdown, so fuel may turn to vapor in this part and make the next start difficult. A shop example: a rough engine with a displayed flow higher than usual. The technician went straight to what comes after the sensor and found a wet joint at the divider.",
+ "location_ar": "في حجرة المحرك، من مخرج وحدة التحكم بالوقود والهواء تحت المحرك، صعوداً عبر حساس التدفق، إلى الموزع فوق المحرك.",
+ "location_en": "In the engine compartment, from the outlet of the fuel/air control unit under the engine, up through the flow sensor, to the divider on top of the engine.",
+ "mesh_nodes": [
+  "divider_fuel_hose"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الوصلات كلها، عند الوحدة والحساس والموزع، والوقود تحت الضغط حسب طريقة الدليل.",
+  "تأكد أن الخرطوم لا يستند إلى زعنفة أسطوانة أو أنبوب عادم في صعوده؛ الاحتكاك مع الاهتزاز يقطع الغلاف.",
+  "افحص حمل الحساس: وزنه لا يجوز أن يتعلق بالخرطوم وحده إن كان الدليل يطلب له مثبتاً.",
+  "افصل بين هذا الخرطوم وأسلاك الإشعال القريبة، وابحث عن صبغة وقود تحت كل وصلة."
+ ],
+ "inspection_en": [
+  "Inspect all the joints, at the unit, the sensor and the divider, with fuel under pressure by the method in the manual.",
+  "Make sure that on its way up the hose does not rest on a cylinder fin or an exhaust pipe; rubbing with vibration cuts the cover.",
+  "Check how the sensor is carried: its weight must not hang on the hose alone if the manual asks for a support.",
+  "Keep this hose apart from the ignition leads near it, and look for fuel stain under every joint."
+ ],
+ "pilot_notes_ar": [
+  "تدفق على الشاشة أعلى من المعتاد عند القدرة نفسها، والمحرك خشن، معلومة مهمة: سجّل الأرقام وأبلغ بها.",
+  "تشغيل المحرك وهو حار أصعب لأن الوقود يتبخر في الخطوط فوقه. اتبع خطوات التشغيل الحار في دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "A displayed flow higher than usual at the same power, with a rough engine, is important information: write the figures down and report them.",
+  "Starting a hot engine is harder because the fuel turns to vapor in the lines above it. Follow the hot-start steps in your airplane's manual."
+ ],
+ "related": [
+  "fuel_distribution_valve",
+  "fuel_air_control_unit",
+  "fuel_flow_sensor",
+  "servo_fuel_hose"
+ ],
+ "lessons": [
+  "E077",
+  "E032",
+  "P072",
+  "P031"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Injection System, p. 7-36 (flow transducer between control unit and distribution unit), p. 7-37"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6 (control unit to distribution valve), p. 7-25 (fuel flow indication on airplanes with round gauges)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, pp. 9-18 – 9-22 (flexible hose)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "خرطومان مرنان بينهما الحساس، بأربع وصلات.",
+   "reason": "الدليل يعطي الترتيب ولا يصف الوصل ولا مساره؛ في الطائرات ذات العدادات الدائرية لا يذكر هذا الحساس. كتالوج قطع الطائرة عند الصانع لم نستطع فتحه من هنا؛ يُطابق معه."
+  },
+  {
+   "claim_ar": "تسرب بعد الحساس يعطي تدفقاً عالياً وخليطاً فقيراً.",
+   "reason": "استنتاج من موضع الحساس في الخط، لا جملة صريحة."
+  },
+  {
+   "claim_ar": "صعوبة التشغيل الحار من تبخر الوقود في الخطوط.",
+   "reason": "معرفة عامة عن محركات الحقن؛ خطوات التشغيل من POH."
+  }
+ ]
+}
