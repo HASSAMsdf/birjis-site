@@ -1,0 +1,102 @@
+{
+ "id": "ahrs_unit",
+ "no": 361,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "وحدة الوضعية والاتجاه",
+ "name_en": "Attitude and heading reference unit",
+ "function_ar": "تحس حركة الطائرة بمستشعرات بلا جيروسكوب دوّار، وتعطي الشاشة الميلان ووضع المقدمة والاتجاه.",
+ "function_en": "It senses the airplane's motion with sensors that have no spinning gyro, and gives the display the bank, the pitch attitude and the heading.",
+ "description_ar": "وحدة الوضعية والاتجاه (Attitude and heading reference unit, ATA 34)، ونسميها في الدروس AHRS، هي التي ترسم الأفق على شاشة نسخة 172S ذات الشاشات. كان هذا عمل جيروسكوب يدور بالفاكيوم. وهنا مستشعرات إلكترونية تقيس التسارع والميل ومعدل الدوران، ومعالج يحسب منها وضع الطائرة. والاتجاه يأتيها من مقياس المجال المغناطيسي في الجناح. وبما أن الوحدة تقيس حركتها هي، فيجب أن تكون حركتها هي حركة الطائرة تماماً. لذلك تُثبت على صفيحة صلبة، مستوية على محاور الطائرة. ارتخاء صغير في براغيها يظهر على الشاشة أفقاً مائلاً أو مرتجفاً. مثال من الورشة: بعد عمل في الذيل صار الأفق مائلاً قليلاً والطائرة مستوية على الأرض. لم يتلف شيء: أُعيدت الوحدة وتحت زاوية منها حلقة زائدة، فمالت صفيحتها.",
+ "description_en": "The attitude and heading reference unit (ATA 34), which the lessons call the AHRS, is what draws the horizon on the display of the glass-cockpit version of the 172S. This used to be the work of a gyro spun by vacuum. Here electronic sensors measure acceleration, tilt and rate of turn, and a processor works out the airplane's attitude from them. The heading comes to it from the magnetometer in the wing. Because the unit measures its own motion, its motion must be exactly the airplane's. So it is mounted on a stiff plate, level on the airplane's axes. A little looseness in its screws shows on the display as a horizon that is tilted or trembling. A workshop example: after work in the tail the horizon was slightly tilted with the airplane level on the ground. Nothing was broken: the unit had been put back with an extra washer under one corner, so its plate was tilted.",
+ "location_ar": "في مخروط الذيل إلى الخلف من رف الإلكترونيات، على صفيحة مثبتة بالهيكل؛ رُسمت من جهة اليمين.",
+ "location_en": "In the tailcone aft of the avionics rack, on a plate fixed to the structure; it is drawn on the right side.",
+ "mesh_nodes": [
+  "ahrs_unit"
+ ],
+ "camera": {
+  "pos": [
+   -1.8,
+   1.2,
+   0.72
+  ],
+  "target": [
+   -2.12,
+   0.8,
+   0.27
+  ]
+ },
+ "explode": [
+  0,
+  0.18,
+  0.05
+ ],
+ "inspection_ar": [
+  "براغي التثبيت: كلها موجودة وثابتة، بلا حلقات زائدة تحت زاوية.",
+  "الصفيحة وحاملها: بلا شقوق ولا انحناء ولا اهتزاز باليد.",
+  "الموصل: مقفل وجاف، وأسلاكه لا تشد الوحدة.",
+  "بعد نزع الوحدة أو استبدالها تُجرى المعايرة والاختبارات التي يحددها دليل صيانة النظام."
+ ],
+ "inspection_en": [
+  "The mounting screws: all present and firm, with no extra washers under a corner.",
+  "The plate and its support: no cracks, no bending and no movement by hand.",
+  "The connector: locked and dry, with its wires not pulling on the unit.",
+  "After the unit is removed or replaced, the calibration and tests set by the system's maintenance manual are carried out."
+ ],
+ "pilot_notes_ar": [
+  "علامة X حمراء على الأفق تعني أن الوحدة لا تعطي بيانات موثوقة. طِر بمؤشر الوضعية الاحتياطي وافحص قاطعَي ADC/AHRS حسب القائمة.",
+  "إذا بقي الأفق وغاب الاتجاه وحده فخذ الاتجاه من البوصلة المغناطيسية.",
+  "بعد تعطلها لا يبقى للطيار الآلي إلا نمط الميلان، فاستعد لتطير بيدك."
+ ],
+ "pilot_notes_en": [
+  "A red X on the horizon means that the unit is not giving trustworthy data. Fly by the standby attitude indicator and check the ADC/AHRS breakers as the checklist says.",
+  "If the horizon stays and only the heading is lost, take the heading from the magnetic compass.",
+  "After it fails the autopilot is left with the roll mode only, so be ready to fly by hand."
+ ],
+ "related": [
+  "fuselage",
+  "magnetometer",
+  "avionics_rack",
+  "air_data_computer",
+  "pfd_screen",
+  "standby_indicator"
+ ],
+ "lessons": [
+  "E095",
+  "P029",
+  "E096",
+  "P036",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-64; Section 3, p. 3-20; Section 6, p. 6-21; Section 9, Supplement 3, p. S3-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-53 and 10-54, Figure 10-99"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, p. 5-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "جهة الوحدة وارتفاعها وشكل صفيحتها.",
+   "reason": "الدليل يقول في مخروط الذيل فقط (ص 7-64)، والبعد عن الأمام من قائمة المعدات (ص 6-21). يُطابق مع دليل التركيب."
+  },
+  {
+   "claim_ar": "تثبيت مستوٍ على محاور الطائرة، وأثر البرغي المرتخي أو الحلقة الزائدة.",
+   "reason": "معرفة عامة عن هذه الوحدات يذكرها الدرسان E095 وE096؛ الحدود والمعايرة من دليل صيانة النظام."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  }
+ ]
+}

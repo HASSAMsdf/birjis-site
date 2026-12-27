@@ -1,0 +1,106 @@
+{
+ "id": "transponder_unit",
+ "no": 362,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "وحدة جهاز الإجابة الرادارية",
+ "name_en": "Transponder unit",
+ "function_ar": "صندوق في الذيل يجيب رادار المراقبة الجوية برمزك وارتفاعك، ولا لوحة له: تتحكم به من شاشة الطيار.",
+ "function_en": "A box in the tail that answers air traffic control radar with your code and altitude; it has no front panel, and you control it from the pilot's display.",
+ "description_ar": "وحدة جهاز الإجابة الرادارية (Transponder unit, ATA 34)، ونسميه في الدروس المرسل المجيب، جهاز ينتظر السؤال ثم يجيب. يصل سؤال الرادار إلى الهوائي تحت المقصورة، فيرد الجهاز في لحظته برمز من أربعة أرقام تختاره، ومعه ارتفاع الضغط. وفي نسخة 172S ذات الشاشات جهاز يعمل بالأنماط A وC وS، وفي النمط الأخير يخاطب الرادار طائرة بعينها. ولا أزرار عليه، فهو في رف الذيل، وأنت تكتب الرمز على شاشة الطيران الرئيسية. ولأن المراقب يفصل بين الطائرات بما يرسله هذا الجهاز، فارتفاع خاطئ منه خطر على غيرك أيضاً. لذلك يُختبر خلال {{fact:reg.transponder_months}} شرطاً لاستعماله، وكذلك بعد أي عمل قد يُدخل خطأ عليه. مثال من الساحة: المراقب يقول إنه يرى رمزك بلا ارتفاع. ينظر الطيار أولاً إلى النمط على الشاشة: ALT أم ON؟ فإن كان ALT فالعمل للصيانة.",
+ "description_en": "The transponder unit (ATA 34) is a device that waits for a question and then answers. The radar's question reaches the antenna under the cabin, and the unit replies at once with a code of four digits that you choose, together with the pressure altitude. The glass-cockpit version of the 172S has a unit that works in modes A, C and S; in the last one the radar addresses one particular airplane. It has no buttons, because it is in the rack in the tail and you enter the code on the primary flight display. Because the controller separates airplanes by what this unit sends, a wrong altitude from it is a danger to others as well. So it is tested within {{fact:reg.transponder_months}} as a condition for using it, and also after any work that could introduce an error in it. A flight line example: the controller says that he sees your code without an altitude. The pilot looks first at the mode on the display: ALT or ON? If it is ALT, the job is for maintenance.",
+ "location_ar": "في رف الإلكترونيات داخل مخروط الذيل، إلى الخلف من وحدتي الإلكترونيات المتكاملتين.",
+ "location_en": "In the avionics rack inside the tailcone, aft of the two integrated avionics units.",
+ "mesh_nodes": [
+  "transponder_unit"
+ ],
+ "camera": {
+  "pos": [
+   -1.8,
+   1.08,
+   -0.44
+  ],
+  "target": [
+   -2.12,
+   0.85,
+   -0.04
+  ]
+ },
+ "explode": [
+  0.2,
+  0.08,
+  -0.14
+ ],
+ "inspection_ar": [
+  "الوحدة داخلة إلى آخرها في مكانها ومقفلة.",
+  "الموصل ووصلة الهوائي: ثابتان وجافان، وكابل الهوائي بلا ثني حاد.",
+  "الفحص الدوري يجريه من له صلاحية وبجهاز اختبار، ويُسجل.",
+  "بعد فتح نظام الضغط الساكن أو استبدال الوحدة يُختبر تطابق الارتفاع المرسل مع مقياس الارتفاع.",
+  "عند الاختبار على الأرض لا تُرسل رموز الطوارئ."
+ ],
+ "inspection_en": [
+  "The unit fully home in its place and locked.",
+  "The connector and the antenna connection: firm and dry, with no sharp bend in the antenna cable.",
+  "The periodic check is done by someone authorized, with test equipment, and is recorded.",
+  "After the static system is opened or the unit is replaced, the altitude it sends is tested against the altimeter.",
+  "In a test on the ground the emergency codes are not transmitted."
+ ],
+ "pilot_notes_ar": [
+  "تأكد قبل الإقلاع من الرمز والنمط على الشاشة.",
+  "انتبه وأنت تغيّر الرمز ألا تمر برموز الطوارئ.",
+  "يتغذى من ناقل الإلكترونيات الثاني، فإذا أطفأته لتخفيف الحمل اختفيت من شاشة المراقب الثانوية. أخبره."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff confirm the code and the mode on the display.",
+  "Take care when changing the code not to pass through the emergency codes.",
+  "It is fed from the second avionics bus; if you turn that off to reduce the load you disappear from the controller's secondary display. Tell him."
+ ],
+ "related": [
+  "avionics_rack",
+  "transponder_antenna",
+  "integrated_avionics_unit",
+  "tailcone_cooling_fan",
+  "air_data_computer",
+  "pfd_screen"
+ ],
+ "lessons": [
+  "P032",
+  "P163",
+  "P061",
+  "E094",
+  "E096"
+ ],
+ "facts_used": [
+  "reg.transponder_months"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2), pp. 7-64 and 7-66; Section 3, p. 3-18; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-53 to 11-55"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, paragraph 12-20, p. 12-8"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, paragraph 4-1-20"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الوحدة وراء وحدتي الإلكترونيات، وشكل الصندوق.",
+   "reason": "الدليل يقول في رفوف الذيل (ص 7-64) وبعدها من قائمة المعدات (ص 6-21)؛ الارتفاع والجهة والشكل غير مذكورة."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  }
+ ]
+}

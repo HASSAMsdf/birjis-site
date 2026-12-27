@@ -1,0 +1,99 @@
+{
+ "id": "engine_airframe_unit",
+ "no": 364,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "وحدة حساسات المحرك والهيكل",
+ "name_en": "Engine and airframe unit",
+ "function_ar": "تجمع إشارات حساسات المحرك والهيكل، وتحولها إلى بيانات تظهر على شريط المحرك في الشاشة.",
+ "function_en": "It gathers the signals of the engine and airframe sensors and turns them into data that appears on the engine strip of the display.",
+ "description_ar": "وحدة حساسات المحرك والهيكل (Engine and airframe unit, ATA 34) مترجم بين الحساس والشاشة في نسخة 172S ذات الشاشات. في العدادات الدائرية كان لكل حساس عداده وسلكه. وهنا تصب الأسلاك كلها في صندوق واحد: حرارة رؤوس الأسطوانات وغازات العادم، والدورات، وضغط الزيت وحرارته، وتدفق الوقود وكميته. وكل حساس يتكلم بطريقته: جهد صغير، أو مقاومة، أو نبضات. فتقيسها الوحدة وتحولها إلى بيانات، وترسلها إلى وحدتي الإلكترونيات المتكاملتين، ومنهما إلى شريط المحرك. فائدة ذلك للفني كبيرة، لأن شكل العطل يدل على مكانه. إذا غابت قراءة واحدة فابدأ من حساسها وسلكها. وإذا غابت القراءات كلها فابدأ من الوحدة وتغذيتها. مثال من الهنجر: علامة حمراء مكان حرارة أسطوانة واحدة، والبقية سليمة. الوحدة تعمل إذن، فيذهب الفني إلى مجس تلك الأسطوانة.",
+ "description_en": "The engine and airframe unit (ATA 34) is an interpreter between the sensor and the display on the glass-cockpit version of the 172S. With round gauges each sensor had its own gauge and wire. Here all the wires run into one box: cylinder head and exhaust gas temperatures, RPM, oil pressure and temperature, and fuel flow and quantity. Each sensor speaks in its own way: a small voltage, a resistance, or pulses. The unit measures them, turns them into data and sends it to the two integrated avionics units, and from them to the engine strip. This is a great help to the technician, because the shape of the fault points to its place. If one reading is missing, start with its sensor and wire. If all the readings are missing, start with the unit and its supply. A hangar example: there is a red mark in place of the temperature of one cylinder and the rest are normal. So the unit is working, and the technician goes to that cylinder's probe.",
+ "location_ar": "خلف لوحة الأجهزة، بينها وبين الجدار الناري؛ رُسمت من جهة اليمين قرب حاسوب بيانات الهواء.",
+ "location_en": "Behind the instrument panel, between it and the firewall; it is drawn on the right side near the air data computer.",
+ "mesh_nodes": [
+  "engine_airframe_unit"
+ ],
+ "camera": {
+  "pos": [
+   1.39,
+   1.49,
+   0.48
+  ],
+  "target": [
+   1.04,
+   1.32,
+   0.22
+  ]
+ },
+ "explode": [
+  0.26,
+  0.04,
+  0.12
+ ],
+ "inspection_ar": [
+  "تثبيت الوحدة وقفلها: لا تتحرك باليد.",
+  "الموصلان الكبيران: مقفلان، ودبابيسهما نظيفة وغير منحنية.",
+  "الأسلاك القادمة من حجرة المحرك: مانعة الجدار الناري في مكانها، ولا احتكاك خلف اللوحة.",
+  "قبل استبدال الوحدة بدّل مكان حساس مشكوك فيه أو اختبره كما يحدد الدليل، فالحساس يتعطل أكثر منها.",
+  "بعد الاستبدال تُراجع إعدادات الوحدة وتُقارن قراءة الوقود بكمية معروفة."
+ ],
+ "inspection_en": [
+  "The unit's mounting and lock: it does not move by hand.",
+  "The two large connectors: locked, with pins clean and not bent.",
+  "The wires from the engine compartment: the firewall seal in place and no chafing behind the panel.",
+  "Before replacing the unit, swap or test a suspect sensor as the manual sets; a sensor fails more often than the unit.",
+  "After replacement the unit's settings are checked and the fuel reading is compared with a known quantity."
+ ],
+ "pilot_notes_ar": [
+  "علامة X حمراء على مؤشر واحد تعني أن قياسه مفقود، لا أن المحرك متعطل. قارن بالصوت والدورات وبقية المؤشرات.",
+  "قبل التشغيل تأكد أن شريط المحرك بلا علامات حمراء حسب القائمة.",
+  "إذا غابت المؤشرات كلها فانظر إلى قاطع NAV1 ENG. إن وجدته مفتوحاً فأعده مرة واحدة، وإن فتح ثانية فاتركه. واكتب للفني أيها غاب: واحد أم الكل."
+ ],
+ "pilot_notes_en": [
+  "A red X on one indicator means that its measurement is lost, not that the engine has failed. Compare with the sound, the RPM and the other indicators.",
+  "Before starting, confirm that the engine strip has no red marks, as the checklist says.",
+  "If all the indicators are lost, look at the NAV1 ENG breaker. If it is open, reset it once; if it opens again, leave it. Write down for the technician which were lost: one or all."
+ ],
+ "related": [
+  "instrument_panel",
+  "mfd_screen",
+  "cht_probe",
+  "egt_probe",
+  "fuel_flow_sensor",
+  "integrated_avionics_unit"
+ ],
+ "lessons": [
+  "E096",
+  "P031",
+  "P036",
+  "E139"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-29 to 7-31, p. 7-46 (Figure 7-7, sheet 2) and p. 7-64; Section 3, p. 3-19; Section 4, p. 4-12; Section 6, p. 6-20"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "جهة الوحدة وارتفاعها وشكلها وعدد موصلاتها.",
+   "reason": "الدليل يقول أمام لوحة الأجهزة من جهة الجدار الناري (ص 7-29) فقط. رُسمت من جهة اليمين. يُطابق مع دليل التركيب."
+  },
+  {
+   "claim_ar": "الحساس يتعطل أكثر من الوحدة.",
+   "reason": "ملاحظة ورشة عامة بلا مصدر مقروء."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  },
+  {
+   "claim_ar": "إعادة قاطع NAV1 ENG مرة واحدة فقط.",
+   "reason": "الدليل يكتب هذه القاعدة لقاطعَي ADC/AHRS (ص 3-19)، ولا يضع قائمة لغياب مؤشرات المحرك كلها؛ عُممت هنا. قائمة طائرتك هي الأصل."
+  }
+ ]
+}

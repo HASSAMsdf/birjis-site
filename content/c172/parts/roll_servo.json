@@ -1,0 +1,111 @@
+{
+ "id": "roll_servo",
+ "no": 368,
+ "section": 1,
+ "group": "BB",
+ "ata": "22",
+ "name_ar": "محرك الالتفاف للطيار الآلي",
+ "name_en": "Autopilot roll servo",
+ "function_ar": "محرك كهربائي صغير في الجناح يشد كابل الجنيحين، فيميل الطائرة حين يأمره الطيار الآلي.",
+ "function_en": "A small electric motor in the wing that pulls the aileron cable and banks the airplane when the autopilot commands it.",
+ "description_ar": "محرك الالتفاف للطيار الآلي (Autopilot roll servo, ATA 22) يد الطيار الآلي على الجنيحين. هو محرك كهربائي يدور في الاتجاهين، ويدير عبر تروس بكرة صغيرة (Capstan). وعلى البكرة يلتف كابل قصير يسمى كابل الربط (Bridle cable)، وطرفاه مثبتان بمشبكين على كابل الجنيحين. فإذا دارت البكرة سحبت الكابل إلى جهة، فمالت الطائرة. يحسب حاسوب الطيار الآلي كم يلزم من الميلان ويرسل الأمر، ثم يعيد المحرك إلى الوسط قرب الميلان المطلوب. ولأنه موصول بالكابل نفسه ترى عجلة التحكم تتحرك وحدها أمامك. وحين يكون الطيار الآلي مفصولاً يجب أن تتحرك الجنيحات بحرية، كأن المحرك غير موجود. مثال من الورشة: الطائرة تتأرجح يميناً ويساراً والطيار الآلي يعمل، وتهدأ حين يُفصل. يفحص الفني كابل الربط ومشبكيه قبل أن يشك في الحاسوب، فالارتخاء هناك يؤخر كل أمر.",
+ "description_en": "The autopilot roll servo (ATA 22) is the autopilot's hand on the ailerons. It is an electric motor that turns both ways, and through gears it drives a small drum (capstan). Around the drum goes a short cable called the bridle cable, whose two ends are clamped to the aileron cable. When the drum turns it pulls the cable one way and the airplane banks. The autopilot computer works out how much bank is needed and sends the command, then brings the motor back to the middle near the wanted bank. Because it is connected to the cable itself, you see the control wheel move by itself in front of you. When the autopilot is disconnected the ailerons must move freely, as if the motor were not there. A workshop example: the airplane rocks right and left with the autopilot on, and settles when it is disconnected. The technician inspects the bridle cable and its clamps before he suspects the computer; slack there delays every command.",
+ "location_ar": "داخل الجناح بين العارضتين، على حامل مثبت بضلع بجانب كابل الجنيحين؛ رُسم في الجناح الأيمن.",
+ "location_en": "Inside the wing between the spars, on a bracket fixed to a rib beside the aileron cable; it is drawn in the right wing.",
+ "mesh_nodes": [
+  "roll_servo"
+ ],
+ "camera": {
+  "pos": [
+   -0.36,
+   2.28,
+   3.34
+  ],
+  "target": [
+   -0.09,
+   2.01,
+   3
+  ]
+ },
+ "explode": [
+  0.02,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "كابل الربط: بلا أسلاك مقطوعة ولا التواء، وشده من دليل الصيانة.",
+  "المشبكان على كابل الجنيحين: لا ينزلقان، ولا يصلان إلى بكرة عند أقصى حركة.",
+  "الحركة بلا كهرباء: الجنيحان يصلان إلى نهايتيهما بحرية وبلا خشونة.",
+  "الحامل والموصل: البراغي مؤمنة، ولا شقوق في الضلع حولها، والموصل جاف.",
+  "بعد أي عمل على كابلات الجنيحين يُختبر الطيار الآلي على الأرض كما يحدد الدليل."
+ ],
+ "inspection_en": [
+  "The bridle cable: no broken wires and no kinks, with its tension from the maintenance manual.",
+  "The two clamps on the aileron cable: not slipping, and not reaching a pulley at full travel.",
+  "Movement without power: the ailerons reach both ends freely and without roughness.",
+  "The bracket and connector: screws secured, no cracks in the rib around them, and the connector dry.",
+  "After any work on the aileron cables the autopilot is tested on the ground as the manual sets."
+ ],
+ "pilot_notes_ar": [
+  "قبل الرحلة، والطيار الآلي مشغّل على الأرض، تأكد أنك تستطيع أن تغلبه بيدك في الميلان، ثم أن زر الفصل يحرر العجلة.",
+  "في الجو لا تقاومه: افصله أولاً ثم حرك العجلة.",
+  "إن بقيت مقاومة في العجلة بعد الفصل فافتح قاطع الطيار الآلي واهبط وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Before the flight, with the autopilot engaged on the ground, confirm that you can overpower it by hand in roll, then that the disconnect button frees the wheel.",
+  "In the air do not fight it: disconnect it first, then move the wheel.",
+  "If resistance stays in the wheel after disconnecting, pull the autopilot breaker, land and tell maintenance."
+ ],
+ "related": [
+  "wing_rib",
+  "pitch_servo",
+  "control_cable",
+  "aileron",
+  "ap_disconnect",
+  "pulley"
+ ],
+ "lessons": [
+  "P034",
+  "E048",
+  "E047",
+  "E052"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-18; Section 9, Supplement 3, pp. S3-7, S3-15 and S3-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-60 to 10-62, Figure 10-109"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, paragraph 12-18, p. 12-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في أي جناح يقع المحرك، وعلى أي ضلع، وكم يبعد عن الجذر.",
+   "reason": "قائمة المعدات (ص 6-18) تثبت وجوده وبعده عن الأمام فقط، وهو داخل الجناح لأن ذلك البعد بين العارضتين. رُسم في الأيمن. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "بناؤه: محرك وبكرة وكابل ربط بمشبكين.",
+   "reason": "الشكل من AF ص 10-60 و10-62 عن الأنظمة ذات الكابلات عموماً، والدليل لا يصف داخل المحرك."
+  },
+  {
+   "claim_ar": "ارتخاء كابل الربط يجعل الطائرة تتأرجح والطيار الآلي يعمل.",
+   "reason": "AC 43.13-1B الفقرة 12-18 تطلب الانتباه إلى شد كابل الربط وحاله؛ العَرَض نفسه ملاحظة ورشة عامة."
+  },
+  {
+   "claim_ar": "الطائرات بلا طيار آلي، والطائرات الأحدث بنظام آخر.",
+   "reason": "القائمة تذكره مع الطيار الآلي ذي المحورين؛ يُطابق مع قائمة معدات الطائرة نفسها."
+  }
+ ]
+}

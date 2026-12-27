@@ -1,0 +1,97 @@
+{
+ "id": "panel_cooling_fan",
+ "no": 367,
+ "section": 1,
+ "group": "BB",
+ "ata": "21",
+ "name_ar": "مروحة تبريد لوحة الأجهزة",
+ "name_en": "Panel avionics cooling fan",
+ "function_ar": "مروحة خلف اللوحة تسحب الهواء الساخن من وراء الأجهزة، وترفعه إلى باطن الزجاج الأمامي.",
+ "function_en": "A fan behind the panel that draws the hot air from behind the instruments and sends it up the inside of the windshield.",
+ "description_ar": "مروحة تبريد لوحة الأجهزة (Panel avionics cooling fan, ATA 21) تعمل في حيز ضيق بين الجدار الناري ولوحة الأجهزة في نسخة 172S ذات الشاشات. هنا ظهر الشاشتين وحاسوب بيانات الهواء ووحدة حساسات المحرك، وخلف الجدار محرك ساخن. فيتجمع الهواء الحار ولا يجد مخرجاً. تسحبه المروحة وتدفعه إلى أعلى، فيخرج من منفذ في حاجب الوهج عند باطن الزجاج. وهي واحدة من أربع مراوح: هذه، وواحدة في الذيل، واثنتان تنفخان على مبرّدي الشاشتين. وإذا سخنت شاشة ظهر عليها تنبيه تبريد. وقائمة الطوارئ عندها تخفف تدفئة المقصورة، ثم تطلب من الطيار أن يضع يده عند المنفذ ليحس الهواء. مثال من الساحة: طيار وضع خريطته ولوح كتابته فوق حاجب الوهج في ظهيرة صيف، فغطى المنفذ. ظهر التنبيه في الصعود، واختفى بعد أن رفع الورق.",
+ "description_en": "The panel avionics cooling fan (ATA 21) works in the narrow space between the firewall and the instrument panel on the glass-cockpit version of the 172S. Here are the backs of the two displays, the air data computer and the engine sensor unit, and behind the wall there is a hot engine. So hot air collects and finds no way out. The fan draws it and drives it upward, and it leaves by an outlet in the glareshield at the inside of the windshield. It is one of four fans: this one, one in the tail, and two that blow on the heat sinks of the two displays. If a display gets hot a cooling annunciation appears. The emergency checklist then reduces the cabin heat, and asks the pilot to put his hand at the outlet and feel the air. A flight line example: a pilot laid his chart and his kneeboard on the glareshield on a summer noon and covered the outlet. The annunciation came on in the climb, and went out after he lifted the papers.",
+ "location_ar": "بين الجدار الناري ولوحة الأجهزة، تحت حاجب الوهج قرب وسط اللوحة، ومخرجها إلى أعلى عند أسفل الزجاج الأمامي.",
+ "location_en": "Between the firewall and the instrument panel, under the glareshield near the middle of the panel, with its outlet upward at the bottom of the windshield.",
+ "mesh_nodes": [
+  "panel_cooling_fan"
+ ],
+ "camera": {
+  "pos": [
+   1.28,
+   1.72,
+   0.11
+  ],
+  "target": [
+   1.03,
+   1.41,
+   -0.03
+  ]
+ },
+ "explode": [
+  0.22,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "الدوران: تبدأ مع ناقل الإلكترونيات الأول وتدور بلا صوت احتكاك.",
+  "المنفذ في حاجب الوهج: شبكته نظيفة وغير مغطاة.",
+  "الريش: بلا غبار متراكم ولا برغي ساقط من عمل خلف اللوحة.",
+  "التثبيت والموصل: ثابتان، والأسلاك المجاورة مربوطة بعيداً عن الريش."
+ ],
+ "inspection_en": [
+  "Rotation: it starts with the first avionics bus and turns without a rubbing noise.",
+  "The outlet in the glareshield: its screen clean and not covered.",
+  "The blades: no build-up of dust and no screw dropped from work behind the panel.",
+  "The mounting and connector: firm, with the wires nearby tied clear of the blades."
+ ],
+ "pilot_notes_ar": [
+  "اسمعها في الفحص الخارجي حين تشغل ناقل الإلكترونيات الأول. وهي من المعدات المطلوبة لكل رحلة.",
+  "لا تضع ورقاً ولا جهازاً لوحياً فوق حاجب الوهج، فأنت تغطي منفذها وتعكس الضوء على الزجاج.",
+  "عند ظهور تنبيه تبريد شاشة خفف تدفئة المقصورة وأكمل قائمة الدليل."
+ ],
+ "pilot_notes_en": [
+  "Listen for it on the preflight inspection when you turn on the first avionics bus. It is on the list of equipment required for every flight.",
+  "Do not put papers or a tablet on the glareshield; you cover its outlet and throw a reflection on the windshield.",
+  "When a display cooling annunciation appears, reduce the cabin heat and complete the manual's checklist."
+ ],
+ "related": [
+  "instrument_panel",
+  "glareshield",
+  "pfd_screen",
+  "mfd_screen",
+  "tailcone_cooling_fan",
+  "air_data_computer"
+ ],
+ "lessons": [
+  "P036",
+  "E096",
+  "E012",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2) and p. 7-66; Section 3, p. 3-20; Section 4, p. 4-7; Section 2, p. 2-12; Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-71 and 11-72"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان المروحة عرضاً وارتفاعاً وشكل مجراها إلى المنفذ.",
+   "reason": "الدليل يقول أمام لوحة الأجهزة وتدفع الهواء إلى باطن الزجاج (ص 7-66). رُسمت قرب الوسط، وأقرب قليلاً إلى الجدار الناري من ذراعها في القائمة (ص 6-18)، لأن اللوحة المرسومة سميكة."
+  },
+  {
+   "claim_ar": "مثال الورق الذي غطى المنفذ.",
+   "reason": "مثال تعليمي مبني على ص 3-20، لا حادثة موثقة."
+  },
+  {
+   "claim_ar": "حامل المروحة المثبت على ظهر اللوحة.",
+   "reason": "الدليل لا يصف كيف تُثبت؛ رُسم حامل بسيط من صفيحة وذراعين. يُطابق مع كتالوج القطع."
+  }
+ ]
+}
