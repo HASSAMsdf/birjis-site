@@ -248,7 +248,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
       if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
       if (!mode.inside && !mode.lab) controls.minDistance = one ? d * 0.5 : 2.2;
-      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
+      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0]))));
+        // a low part, or one seen from below, would need the camera under the ground to stand above the card: the camera looks from a little higher instead
+        const s = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360), flat = Math.hypot(dir.x, dir.z) || 1, hx = dir.x / flat, hz = dir.z / flat;
+        for (let e = Math.asin(dir.y); e < 1.05 && c.y + s * Math.cos(e) + d * Math.sin(e) < 0.3; ) { e += 0.03; dir.set(hx * Math.cos(e), Math.sin(e), hz * Math.cos(e)); }
+        const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
         const m = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * up.y; c.addScaledVector(up, Math.max(m, Math.min(0, low)) / up.y); }   // never under the ground
       // a phone on its side: the card stands beside the part, which is framed in the width that is left
       const S = stage.getBoundingClientRect(), cr = !o && S.height < 420 && !card.hidden ? card.getBoundingClientRect() : null;
@@ -301,7 +305,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // round its trim tab, the propeller blades round the spinner) are not drawn or clicked: taken off the drawn layer, so a mode that turns them on or off
       // (the turning propeller) is not undone, and put back the next time
       for (const o of HELD) o.layers.enable(0); HELD.clear();
-      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== iso) hide(x); })(c);
+      if (iso) for (const lone of [iso, ...TWINS.filter((x) => x[0] === iso).map((x) => x[1])]) for (let h = lone.parent; h; h = h.parent) if (h.userData.part_id) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== lone) hide(x); })(c);
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }

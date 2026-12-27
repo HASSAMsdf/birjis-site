@@ -40,7 +40,7 @@ export function controls(K) {
   { const XP = panelX - 0.0435, xe = panelX + 0.15, one = (s) => at(lathe([[0.0148, XW + 0.036], [0.0148, xe], [0.0062, xe], [0.0062, XW + 0.036]], 14), 0, YS, ZW * s);
     const collar = (s) => at(lathe([[0.0149, XP - 0.03], [0.0205, XP - 0.03], [0.0215, XP - 0.0285], [0.0215, XP - 0.007], [0.0285, XP - 0.005], [0.0285, XP]], 16), 0, YS, ZW * s), drum = (s) => at(lathe([[0.0148, xe - 0.03], [0.0265, xe - 0.03], [0.0265, xe - 0.012], [0.0148, xe - 0.012]], 16), 0, YS, ZW * s);
     const hole = (s) => at(cyl(0.0034, 0.0034, 0.0012, 10), XP - 0.018, YS + 0.0215, ZW * s);
-    detail("control_column", "control_wheel", [[both(one), M.metal], [both((s) => merge([collar(s), drum(s)])), M.interior], [hole(-1), M.screen]], { system: "controls", internal: true, seen: true, explode: [0, -0.24, 0], look: [-0.5, 0.7, -0.5] }); }
+    detail("control_column", "control_wheel", [[both(one), M.metal], [both((s) => merge([collar(s), drum(s)])), M.interior], [hole(-1), M.rubber]], { system: "controls", internal: true, seen: true, explode: [0, -0.24, 0], look: [-0.5, 0.7, -0.5] }); }
 
   // ===== the electric trim switch: two halves side by side at the pilot's end of the flat top of the left horn, each a curved rocker with grip lines, moved forward or aft
   const TL = top(-ZW, -1);
