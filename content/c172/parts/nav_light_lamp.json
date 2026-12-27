@@ -1,0 +1,92 @@
+{
+ "id": "nav_light_lamp",
+ "no": 427,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "مصباح ضوء الملاحة",
+ "name_en": "Navigation light lamp",
+ "function_ar": "مصباح صغير خلف العدسة الملوّنة، سلكه الرفيع يسخن بالتيار فيعطي نور ضوء الملاحة.",
+ "function_en": "A small lamp behind the coloured lens, whose thin filament is heated by the current and gives the light.",
+ "description_ar": "مصباح ضوء الملاحة (Navigation light lamp, ATA 33) هو مصدر النور خلف العدسة. في داخل زجاجته سلك رفيع اسمه الفتيل. يمر التيار فيه فيسخن حتى يتوهج، ولهذا يضعف مع الساعات والاهتزاز ثم ينقطع في يوم ما. ويقول دليل الطائرة إن المصباح المحترق هو السبب الأرجح لأي ضوء لا يعمل، فابدأ به. وقاعدة المصباح ليست حاملاً فقط، بل طريق للتيار أيضاً: وجه نظيف ونابض قوي يعنيان ضوءاً ثابتاً، ووجه صدئ يعني ضوءاً يرمش. المرسوم هنا مصباح النوع الأقدم. أما الضوء الأحدث بثنائيات مضيئة (LED) فلا فتيل فيه، وقد تُبدَّل وحدته كاملة. مثال من الورشة: ركّب الفني مصباحاً جديداً ولم يضئ. قبل أن يشك في السلك نظر إلى القاعدة، فوجد عليها طبقة خضراء من الصدأ تمنع التيار. نظّفها بالطريقة التي يسمح بها الدليل، فعاد الضوء.",
+ "description_en": "The navigation light lamp (ATA 33) is the source of light behind the lens. Inside its glass there is a thin wire called the filament. The current passes through it and heats it until it glows, and for this reason it weakens with hours and vibration, and one day it breaks. The airplane's manual says that a burned-out bulb is the most likely cause of any light that does not work, so begin with it. The socket of the lamp is not only a holder but also a path for the current: a clean face and a strong spring mean a steady light, and a corroded face means a light that flickers. The lamp drawn here is that of the older type. A newer light with light-emitting diodes (LED) has no filament, and its unit may be replaced as a whole. A shop example: the technician fitted a new lamp and it did not light. Before he suspected the wire he looked at the socket and found a green layer of corrosion on it that stopped the current. He cleaned it in the way that the manual allows, and the light came back.",
+ "location_ar": "داخل ضوء الملاحة على كل طرف من طرفي الجناح، خلف العدسة مباشرة.",
+ "location_en": "Inside the navigation light on each wing tip, directly behind the lens.",
+ "mesh_nodes": [
+  "nav_light_lamp"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   2.16,
+   5.77
+  ],
+  "target": [
+   0.38,
+   2.07,
+   5.44
+  ]
+ },
+ "explode": [
+  0.05,
+  0,
+  0.12
+ ],
+ "inspection_ar": [
+  "والقدرة مقطوعة انظر إلى المصباح: فتيل مقطوع أو زجاجة سوداء يعنيان مصباحاً انتهى.",
+  "افحص القاعدة: وجه نظيف، ونابض يدفع المصباح، ولا صدأ ولا أثر حرارة.",
+  "حرّك السلكين برفق عند القاعدة: لا طرف مرتخٍ ولا عازل متشقق.",
+  "ركّب النوع المحدد لهذه الطائرة فقط، ثم جرّب أضواء الملاحة كلها."
+ ],
+ "inspection_en": [
+  "With the power off look at the lamp: a broken filament or a black glass means a lamp that is finished.",
+  "Inspect the socket: a clean face, a spring that pushes the lamp, no corrosion and no sign of heat.",
+  "Move the two wires gently at the socket: no loose end and no cracked insulation.",
+  "Fit only the type that is specified for this airplane, then test all the navigation lights."
+ ],
+ "pilot_notes_ar": [
+  "إن انطفأ ضوء واحد وبقيت الأضواء الأخرى تعمل فالمفتاح والقاطع سليمان غالباً. أبلغ الصيانة عن المصباح.",
+  "إن فتح قاطع الأضواء ولا دخان ولا رائحة، فالدليل يقول: أطفئ مفتاح الضوء، ثم أغلق القاطع مرة واحدة، ثم شغّل المفتاح. إن فتح ثانية فاتركه."
+ ],
+ "pilot_notes_en": [
+  "If one light is out and the others still work, the switch and the breaker are probably good. Tell maintenance about the lamp.",
+  "If the breaker of the lights opens and there is no smoke and no smell, the manual's order is: switch the light off, close the breaker once, then switch the light on. If it opens again, leave it."
+ ],
+ "related": [
+  "navigation_lights",
+  "nav_light_lens",
+  "light_switches"
+ ],
+ "lessons": [
+  "E093",
+  "E131",
+  "P004",
+  "P093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-37 and 7-38"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-54 and 7-57"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-101"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المصباح وقاعدته ذات النابض والسلكين ومقاسها.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو الفتيل، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  }
+ ]
+}

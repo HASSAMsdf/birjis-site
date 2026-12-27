@@ -1,0 +1,97 @@
+{
+ "id": "pitot_line",
+ "no": 436,
+ "section": 1,
+ "group": "FF",
+ "ata": "34",
+ "name_ar": "خط ضغط بيتو",
+ "name_en": "Pitot pressure line",
+ "function_ar": "أنبوب رفيع ينقل ضغط الاصطدام من أنبوب بيتو إلى حاسوب بيانات الهواء ومؤشر السرعة.",
+ "function_en": "A thin tube that carries the impact pressure from the pitot tube to the air data computer and the airspeed indicator.",
+ "description_ar": "خط ضغط بيتو (Pitot pressure line, ATA 34) أنبوب رفيع يبدأ في حامل أنبوب بيتو، ويدخل الجناح الأيسر، ثم يمشي إلى المقصورة وخلف لوحة الأجهزة. الهواء لا يجري فيه كما يجري الماء في الأنبوب، لأن نهايته مغلقة عند الأجهزة. الذي ينتقل هو الضغط. لذلك يجب أن يكون محكماً: تسرب صغير ينقص الضغط، فتظهر السرعة أقل من الحقيقة. وهذا الخط يخدم السرعة وحدها، أما الارتفاع ومعدل الصعود فمن الخط الساكن. فإن أخطأت السرعة وحدها فابدأ البحث به. في طراز الشاشات يصل إلى حاسوب بيانات الهواء وإلى مؤشر السرعة الاحتياطي معاً، فالعيب فيه يصيب الاثنين، واتفاقهما ليس دليلاً على الصحة. مثال من الورشة: بعد تبديل وحدة خلف اللوحة قرأ الطيار سرعة أقل من المعتاد بالقدرة نفسها، في الشاشة وفي المؤشر الاحتياطي. وجد الفني وصلة الخط غير محكمة، فأصلحها وأجرى فحص التسرب.",
+ "description_en": "The pitot pressure line (ATA 34) is a thin tube that begins in the mast of the pitot tube, enters the left wing, then runs to the cabin and behind the instrument panel. The air does not flow in it as water flows in a pipe, because its end is closed at the instruments. What travels is the pressure. So it must be tight: a small leak lowers the pressure, and the airspeed shown is lower than the true one. This line serves the airspeed alone; altitude and rate of climb come from the static line. So if only the airspeed is wrong, begin the search with it. In the model with displays it reaches both the air data computer and the standby airspeed indicator, so a fault in it affects both, and their agreement does not prove that they are right. A shop example: after a unit behind the panel was replaced, the pilot read a lower airspeed than usual at the same power, on the display and on the standby indicator. The technician found a joint of the line that was not tight, repaired it, and made the leak test.",
+ "location_ar": "من أعلى أنبوب بيتو إلى داخل الجناح الأيسر، ثم خلف بطانة المقصورة من اليسار إلى ما وراء لوحة الأجهزة.",
+ "location_en": "From the top of the pitot tube into the left wing, then behind the left lining of the cabin to the space behind the instrument panel.",
+ "mesh_nodes": [
+  "pitot_line"
+ ],
+ "camera": {
+  "pos": [
+   0.74,
+   2.14,
+   -2.09
+  ],
+  "target": [
+   0.31,
+   1.89,
+   -1.56
+  ]
+ },
+ "explode": [
+  0.1,
+  -0.18,
+  -0.04
+ ],
+ "inspection_ar": [
+  "افحص الأنبوب عند الانحناءات وعند الوصلات في الحامل وخلف اللوحة: لا شق، ولا تصلب، ولا انثناء.",
+  "تأكد أن المشابك تمسكه على مسافات، وأنه لا يحتك بضلع ولا بكبل يتحرك.",
+  "إن دخله ماء فلا تنفخ والأجهزة موصولة: تُفصل الأجهزة أولاً، ثم يُنظف الخط كما يحدد الدليل.",
+  "بعد فتح أي وصلة أجرِ فحص التسرب بجهاز معاير، ولا تسحب الهواء من هذا الخط."
+ ],
+ "inspection_en": [
+  "Inspect the tube at its bends and at the joints in the mast and behind the panel: no crack, no hardening and no kink.",
+  "Make sure that clamps hold it at intervals and that it does not rub on a rib or on a moving cable.",
+  "If water has entered it do not blow while the instruments are connected: the instruments are disconnected first, then the line is cleared as the manual says.",
+  "After any joint is opened make the leak test with calibrated equipment, and do not apply suction to this line."
+ ],
+ "pilot_notes_ar": [
+  "في الإقلاع راقب أن السرعة بدأت تتحرك وتكبر بشكل طبيعي؛ إن لم تفعل فأوقف الإقلاع وأنت على الأرض.",
+  "إن اتفقت الشاشة والمؤشر الاحتياطي على سرعة غريبة فقارنهما بالقدرة ووضع الطائرة."
+ ],
+ "pilot_notes_en": [
+  "On the takeoff roll see that the airspeed has begun to move and grows normally; if it does not, stop the takeoff while you are on the ground.",
+  "If the display and the standby indicator agree on a strange airspeed, compare them with the power and the attitude."
+ ],
+ "related": [
+  "pitot_static",
+  "static_line",
+  "air_data_computer",
+  "pitot_mast"
+ ],
+ "lessons": [
+  "E094",
+  "P028",
+  "P258",
+  "E096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-59 and 7-64"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-11 to 10-12 and 10-81; Figure 10-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-19 to 12-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الخط في الجناح وقائم الباب وخلف اللوحة، وقطره ومادته ومشابكه.",
+   "reason": "الدليلان يذكران مواسير موصلة ولا يرسمان مسارها؛ المسار من اختيار الرسم ويُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "الرسم يبيّن الخط حتى حاسوب بيانات الهواء، ولا يبيّن الفرع إلى مؤشر السرعة الاحتياطي.",
+   "reason": "الدليل يذكر الوصلتين؛ الفرع لم يُرسم لأن مساره غير معروف."
+  }
+ ]
+}

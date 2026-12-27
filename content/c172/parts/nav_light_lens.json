@@ -1,0 +1,97 @@
+{
+ "id": "nav_light_lens",
+ "no": 426,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "عدسة ضوء الملاحة",
+ "name_en": "Navigation light lens",
+ "function_ar": "غطاء ملوّن شفاف يعطي ضوء الملاحة لونه، ويحمي مصباحه من الماء وتيار الهواء.",
+ "function_en": "A coloured clear cover that gives the navigation light its colour and protects its lamp from water and the airflow.",
+ "description_ar": "عدسة ضوء الملاحة (Navigation light lens, ATA 33) هي الغطاء الملوّن الذي تراه في مقدمة طرف الجناح. في النوع ذي المصباح المتوهج يكون نور المصباح أبيض، والعدسة هي التي تجعله أحمر على اليسار وأخضر على اليمين. فلونها معلومة وليس زينة: من يراك ليلاً يعرف منه أي جانب من طائرتك أمامه. وهي تحمي المصباح أيضاً من الماء والغبار. ومكانها في أقصى طرف الجناح، لذلك هي من أول ما يصطدم بجدار أو بباب حظيرة. ومع الشمس والرمل يخشن سطحها ويبهت لونها، فيضعف الضوء والمصباح سليم. المرسوم هنا عدسة النوع الأقدم. أما في ضوء أحدث بثنائيات مضيئة (LED) فقد يأتي اللون من الضوء نفسه ويكون الغطاء بلا لون. مثال من الورشة: كان الضوء الأخضر ضعيفاً، فبدّل طالب المصباح ولم يتغير شيء. ثم نظر إلى العدسة في ضوء النهار فوجد سطحها خشناً من الرمل. كان العيب فيها لا في المصباح.",
+ "description_en": "The navigation light lens (ATA 33) is the coloured cover at the front of the wing tip. In the type with an incandescent lamp the light of the lamp is white, and the lens is what makes it red on the left and green on the right. So its colour is information, not decoration: whoever sees you at night learns from it which side of your airplane he faces. It also protects the lamp from water and dust. It sits at the end of the wing, so it is among the first things to hit a wall or a hangar door. With sun and sand its surface grows rough and its colour fades, so the light is weak although the lamp is good. The lens drawn here is that of the older type. In a newer light with light-emitting diodes (LED) the colour may come from the light itself, and the cover may be colourless. A shop example: the green light was weak, so a student changed the lamp and nothing changed. Then he looked at the lens in daylight and found its surface rough from sand. The fault was in it and not in the lamp.",
+ "location_ar": "على الزاوية الأمامية من كل طرف من طرفي الجناح: الحمراء على الأيسر والخضراء على الأيمن.",
+ "location_en": "At the front corner of each wing tip: the red one on the left and the green one on the right.",
+ "mesh_nodes": [
+  "nav_light_lens"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   2.16,
+   5.78
+  ],
+  "target": [
+   0.38,
+   2.07,
+   5.45
+  ]
+ },
+ "explode": [
+  0.05,
+  0,
+  0.09
+ ],
+ "inspection_ar": [
+  "انظر إليها في ضوء النهار: لا شرخ، ولا خشونة، ولا ماء أو ضباب من الداخل.",
+  "شغّل الضوء وانظر إلى اللون نفسه: أحمر واضح على اليسار، وأخضر واضح على اليمين.",
+  "تأكد أن العدسة والحلقة التي تمسكها ثابتتان، وأن الماء لا يدخل من حافتهما.",
+  "نظّفها بقماش ناعم وبالمادة التي يسمح بها دليل الصيانة فقط.",
+  "بعد تركيب عدسة جديدة طابق نوعها ولونها وجهتها مع وثائق الطائرة، ثم جرّب الضوء."
+ ],
+ "inspection_en": [
+  "Look at it in daylight: no crack, no roughness, and no water or mist inside.",
+  "Switch the light on and look at the colour itself: a clear red on the left and a clear green on the right.",
+  "Make sure that the lens and the ring that holds it are secure, and that water does not enter at their edge.",
+  "Clean it with a soft cloth and only with the material that the maintenance manual allows.",
+  "After a new lens is fitted, compare its type, colour and side with the airplane's documents, then test the light."
+ ],
+ "pilot_notes_ar": [
+  "قبل رحلة ليلية لا تكتفِ بأن الضوء مضاء؛ انظر إلى لونه وقوته من أمام الطرف.",
+  "عدسة مكسورة تعني لوناً ناقصاً ومصباحاً مكشوفاً: أبلغ الصيانة ولا تطر ليلاً قبل إصلاحها."
+ ],
+ "pilot_notes_en": [
+  "Before a night flight do not be content that the light is on; look at its colour and strength from in front of the tip.",
+  "A broken lens means a missing colour and an exposed lamp: tell maintenance and do not fly at night before it is repaired."
+ ],
+ "related": [
+  "navigation_lights",
+  "nav_light_lamp",
+  "wingtip"
+ ],
+ "lessons": [
+  "E093",
+  "P009",
+  "P093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-101 and Figures 9-174 and 9-175"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العدسة وحافتها وطريقة تثبيتها ومقاسها.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو المصباح المتوهج والعدسة الملوّنة، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "الشمس والرمل يخشنان سطح العدسة ويبهتان لونها.",
+   "reason": "خبرة عامة في الأغطية البلاستيكية، لم يُذكر في الدليلين؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

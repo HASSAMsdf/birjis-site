@@ -1,0 +1,107 @@
+{
+ "id": "landing_light_lamp",
+ "no": 430,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "مصباح الهبوط",
+ "name_en": "Landing light lamp",
+ "function_ar": "مصباح قوي يجمع عاكسه النور في شعاع يصل بعيداً، فيكشف المدرج للطيار عند الهبوط.",
+ "function_en": "A strong lamp whose reflector gathers the light into a far-reaching beam that shows the runway for landing.",
+ "description_ar": "مصباح الهبوط (Landing light lamp, ATA 33) ليس زجاجة صغيرة في داخل عاكس، بل قطعة واحدة مغلقة: زجاج أمامي، وعاكس على شكل طبق، وفتيل بينهما. الفتيل موضوع في المكان الذي يجمع فيه الطبق النور ويرسله إلى الأمام في شعاع واحد. لذلك حين ينقطع الفتيل يُبدَّل المصباح كله. ومعنى ذلك أيضاً أن اتجاه الشعاع يتحدد بجلسة المصباح في حامله: ميل صغير عند الجناح يصبح بعيداً جداً عند المدرج. وبعض الأنواع يسخن بقوة: في الطيران يحمل الهواء الحرارة، وعلى الأرض لا يكفي الهواء لذلك. المرسوم هنا النوع الأقدم. وتوجد أنواع أخرى، منها ما يعمل بثنائيات مضيئة (LED)، ولا يُركَّب نوع مكان نوع إلا بوثيقة تسمح به لهذه الطائرة. مثال من الورشة: ركّب فني مصباحاً جديداً ولم تدخل حافته كلها في الحامل. أضاء بقوة، لكن شعاعه ذهب إلى أعلى، فلم يرَ الطيار المدرج في اقترابه.",
+ "description_en": "The landing light lamp (ATA 33) is not a small bulb inside a reflector but one sealed piece: a front glass, a dish-shaped reflector, and a filament between them. The filament sits at the place from which the dish gathers the light and sends it forward in one beam. So when the filament breaks, the whole lamp is replaced. It also means that the direction of the beam is set by how the lamp sits in its holder: a small tilt at the wing becomes a very large one at the runway. Some types get very hot: in flight the air carries the heat away, and on the ground there is not enough air for that. The older type is drawn here. There are other types, some with light-emitting diodes (LED), and one type is not fitted in place of another without a document that allows it for this airplane. A shop example: a technician fitted a new lamp, and its rim did not go fully into the holder. It shone strongly, but its beam went upward, and the pilot did not see the runway on his approach.",
+ "location_ar": "في فتحة ضوء الهبوط والدرج في الحافة الأمامية للجناح الأيسر؛ وفي الرسم هو المصباح الأبعد عن المقصورة.",
+ "location_en": "In the opening of the landing and taxi lights in the leading edge of the left wing; in the drawing it is the lamp farther from the cabin.",
+ "mesh_nodes": [
+  "landing_light_lamp"
+ ],
+ "camera": {
+  "pos": [
+   0.92,
+   2.12,
+   -3.05
+  ],
+  "target": [
+   0.58,
+   2,
+   -2.84
+  ]
+ },
+ "explode": [
+  0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اقطع القدرة ودع المصباح يبرد قبل أن تلمسه.",
+  "انظر إلى الداخل: فتيل سليم، وعاكس لامع، ولا شرخ ولا ماء.",
+  "تأكد أن حافة المصباح جالسة في الحامل من كل الجهات وأنها لا تتحرك.",
+  "افحص الطرفين والسلكين في الخلف: لا ارتخاء، ولا لون غامق من الحرارة.",
+  "بعد التبديل افحص اتجاه الشعاع بالطريقة التي يحددها دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Cut the power and let the lamp cool before you touch it.",
+  "Look inside: a sound filament, a bright reflector, no crack and no water.",
+  "Make sure that the rim of the lamp sits in its holder all around and does not move.",
+  "Inspect the two terminals and the wires at the back: nothing loose and no dark colour from heat.",
+  "After a replacement check the direction of the beam in the way that the maintenance manual specifies."
+ ],
+ "pilot_notes_ar": [
+  "على الأرض أضئه لحظة للفحص فقط ثم أطفئه.",
+  "إن أضاء ولم يصل نوره إلى المكان المعتاد أمامك فاكتب ذلك في البلاغ: قد يكون الاتجاه هو العيب."
+ ],
+ "pilot_notes_en": [
+  "On the ground light it for a moment to check it, then switch it off.",
+  "If it lights but its light does not reach the usual place ahead of you, write that in the report: the direction may be the fault."
+ ],
+ "related": [
+  "landing_taxi_lights",
+  "taxi_light_lamp",
+  "wing",
+  "light_switches"
+ ],
+ "lessons": [
+  "E093",
+  "E130",
+  "E140",
+  "P093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-101 to 9-102"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, p. 11-8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المصباح المغلق وأطرافه الخلفية ومقاسه.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو الفتيل والعاكس في قطعة مغلقة، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "مصباح الهبوط هو الأبعد عن المقصورة، ومصباح الدرج هو الأقرب إليها.",
+   "reason": "الدليلان يذكران ضوءين في الجناح الأيسر ولا يحددان ترتيبهما؛ الترتيب من اختيار الرسم ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "ميل صغير في جلسة المصباح ينقل الشعاع بعيداً عن مكانه عند المدرج.",
+   "reason": "استنتاج هندسي من شعاع العاكس؛ طريقة ضبط الاتجاه وحدوده تؤخذ من دليل الصيانة."
+  }
+ ]
+}

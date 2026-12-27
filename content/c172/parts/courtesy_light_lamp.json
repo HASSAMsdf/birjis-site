@@ -1,0 +1,96 @@
+{
+ "id": "courtesy_light_lamp",
+ "no": 432,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "مصباح ضوء الصعود",
+ "name_en": "Courtesy light lamp",
+ "function_ar": "مصباح صغير في تجويف تحت الجناح ينير الأرض عند باب المقصورة لمن يصعد أو ينزل.",
+ "function_en": "A small lamp in a recess under the wing that lights the ground at the cabin door for people who get in or out.",
+ "description_ar": "مصباح ضوء الصعود (Courtesy light lamp, ATA 33) هو مصدر النور خلف الغطاء الصغير تحت الجناح. مكانه ضيق: الغطاء تحته والجناح فوقه. لذلك رُسم نائماً بمحاذاة القشرة لا واقفاً، وقاعدته معلقة على شريحة معدنية فوق الفتحة، وسلكاه يخرجان إلى الجانب. وهو مصباح ضعيف، فالمطلوب بقعة نور عند القدمين لا شعاع بعيد. وفي المكان الضيق تهم الحرارة: مصباح أقوى من المحدد يسخّن الغطاء القريب منه. وتهم الأسلاك أيضاً، فهي تمر في الجناح وليست بعيدة عن الوقود، فلا يُقبل فيها عازل مشقوق ولا طرف مكشوف. المرسوم هنا النوع الأقدم ذو الفتيل. مثال من الورشة: وجد الفني بقعة بنية على الغطاء من الداخل. سأل فعرف أن أحداً ركّب مصباحاً أقوى ليزيد النور. أعاد النوع المحدد وبدّل الغطاء، وفحص السلكين قبل أن يغلقه.",
+ "description_en": "The courtesy light lamp (ATA 33) is the source of light behind the small cover under the wing. Its place is tight: the cover is below it and the wing is above it. So it is drawn lying along the skin and not standing, with its socket hung on a metal strip over the opening and its two wires going out to the side. It is a weak lamp, because what is wanted is a patch of light at the feet and not a far beam. In a tight place heat matters: a lamp stronger than the specified one heats the cover close to it. The wires matter too: they run in the wing and are not far from the fuel, so no cracked insulation and no bare end is accepted. The older type with a filament is drawn here. A shop example: the technician found a brown spot on the inside of the cover. He asked, and learned that someone had fitted a stronger lamp for more light. He put back the specified type, replaced the cover, and inspected the two wires before closing it.",
+ "location_ar": "داخل السطح السفلي لكل جناح، خلف غطاء الضوء الصغير القريب من باب المقصورة.",
+ "location_en": "Inside the lower surface of each wing, behind the cover of the small light near the cabin door.",
+ "mesh_nodes": [
+  "courtesy_light_lamp"
+ ],
+ "camera": {
+  "pos": [
+   -0.12,
+   1.58,
+   1.5
+  ],
+  "target": [
+   -0.27,
+   1.9,
+   1.27
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط زر الضوء الخلفي في السقف: يجب أن يضيء المصباحان تحت الجناحين مع ضوء السقف الخلفي.",
+  "والقدرة مقطوعة افتح الغطاء وانظر: لا فتيل مقطوع، ولا سواد، ولا أثر حرارة على الغطاء.",
+  "تأكد أن القاعدة وشريحتها ثابتتان وأن الوجه الذي يمر منه التيار نظيف.",
+  "افحص عازل السلكين حتى المكان الذي يدخلان فيه الجناح، ثم أغلق الغطاء جيداً.",
+  "إن شممت رائحة وقود أو رأيت أثره قرب الضوء فاترك المفتاح كما هو وأبلغ الصيانة."
+ ],
+ "inspection_en": [
+  "Press the rear light button overhead: the two lamps under the wings must light together with the rear dome light.",
+  "With the power off open the cover and look: no broken filament, no blackening, and no sign of heat on the cover.",
+  "Make sure that the socket and its strip are secure and that the face through which the current passes is clean.",
+  "Inspect the insulation of the two wires up to the place where they enter the wing, then close the cover properly.",
+  "If you smell fuel or see a trace of it near the light, leave the switch as it is and tell maintenance."
+ ],
+ "pilot_notes_ar": [
+  "إن أضاء ضوء واحد ولم يضئ الآخر فالعيب عند المصباح غالباً؛ أبلغ عنه واستعمل كشافك.",
+  "بعد أن ينزل الركاب انظر تحت الجناحين: بقعة نور على الأرض تعني زراً منسياً."
+ ],
+ "pilot_notes_en": [
+  "If one lights and the other does not, the fault is probably at the lamp; report it and use your flashlight.",
+  "After the passengers get out look under the wings: a patch of light on the ground means a forgotten button."
+ ],
+ "related": [
+  "courtesy_light",
+  "wing_skin",
+  "nav_light_lamp"
+ ],
+ "lessons": [
+  "E093",
+  "E131"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-37 and 7-38; Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-54 to 7-57; Section 6, p. 6-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المصباح وقاعدته والشريحة التي تحمله ومقاسها، ووضعه النائم بمحاذاة القشرة.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو الفتيل، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "مصباح أقوى من المحدد يسخّن الغطاء ويترك بقعة.",
+   "reason": "خبرة عامة في المصابيح؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مسار السلكين داخل الجناح.",
+   "reason": "الدليلان لا يذكرانه؛ من اختيار الرسم ويُطابق مع دليل الصيانة."
+  }
+ ]
+}
