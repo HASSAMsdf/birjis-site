@@ -1,0 +1,334 @@
+{
+ "id": "E237",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 204,
+ "title_ar": "رؤوس البرشام الصلب وعلاماته",
+ "title_en": "Solid rivet heads and markings",
+ "ata": [
+  "51",
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميّز الرأس العام من الرأس الغاطس ويذكر مكان كل منهما",
+  "أن يقرأ علامة الرأس ويسمّي السبيكة التي تدل عليها",
+  "أن يفسّر لماذا لا يغني الشكل عن العلامة ولا اللون عنهما",
+  "أن يقرأ القطر والطول من رمز البرشامة",
+  "أن يطابق برشامة بديلة مع جارتها ثم مع الدليل"
+ ],
+ "objectives_en": [
+  "Tell the universal head from the countersunk head and say where each belongs",
+  "Read the mark on a head and name the alloy it stands for",
+  "Explain why the shape does not replace the mark, and why color replaces neither",
+  "Read the diameter and the length from a rivet code",
+  "Match a replacement rivet to its neighbor and then to the manual"
+ ],
+ "summary_ar": "ست برشامات بالطول نفسه والقطر نفسه، وواحدة فقط تصلح لقشرة الجناح. تتعلم أن تسأل كل رأس سؤالين: شكله يخبرك بالمكان، وعلامته الصغيرة تخبرك بالسبيكة، ثم تقرأ رمز العلبة وتعود إلى الدليل.",
+ "summary_en": "Six rivets of the same length and diameter, and only one is right for the wing skin. You learn to ask every head two questions: its shape tells you the place, its small mark tells you the alloy. Then you read the code on the box and go back to the manual.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ست برشامات متشابهة",
+   "heading_en": "Six rivets that look the same",
+   "text": "في قشرة جناح 172S برشامة تالفة واحدة تحتاج إلى بديل. تفتح الدرج فتجد ستاً بالطول نفسه والقطر نفسه. واحدة منها هي الصحيحة. وأخرى مقاومتها للقص نحو ثلث ذلك، ولا مكان لها في الهيكل. الفرق بينهما علامة صغيرة في وسط الرأس.\n\nذكر الدرس E029 بعض هذه العلامات. هنا تتعلم أن تسأل كل رأس سؤالين: ما شكلك؟ ومن أي سبيكة أنت؟",
+   "text_en": "In the wing skin of a 172S, one damaged rivet needs a replacement. You open the drawer and find six of the same length and the same diameter. One of them is the right one. Another has about a third of its shear strength and has no place in the structure. The difference between them is a small mark in the middle of the head.\n\nLesson E029 named some of these marks. Here you learn to ask every head two questions: what shape are you, and what alloy are you?"
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الأول: ما شكلك؟",
+   "heading_en": "First question: what shape?",
+   "text": "البرشامة المصمتة (Solid rivet) تخرج من المصنع وفي طرفها رأس جاهز، هو الرأس المصنوع (Manufactured head). شكله يخبرك أين يُستعمل، ولا يخبرك كم يتحمل.\n\nالرأس العام (Universal head) بارز فوق القشرة. قطره ضعفا قطر الساق، وفي أعلاه مساحة مستوية صغيرة. وقد صُمم ليحل محل الرؤوس البارزة الأقدم، كالمستدير والعريض، فلا تحتاج إلى نوع لكل مكان.\n\nوالرأس الغاطس (Countersunk head) مخروط مقلوب سطحه مستوٍ. يجلس في مقعد مخروطي فلا يبرز منه شيء. زاويته القياسية {{fact:csk.angle}}، لأنها أفضل توازن بين المتانة والاستواء. وكيف تصنع مقعده؟ راجع الدرس E124.",
+   "text_en": "A solid rivet leaves the factory with a finished head at one end: the manufactured head. Its shape tells you where it is used; it does not tell you how much it carries.\n\nThe universal head stands above the skin. Its diameter is twice the diameter of the shank, and it has a small flat area on top. It was designed to take the place of the older protruding heads, such as the round and the brazier, so you do not need a type for every place.\n\nThe countersunk head is a cone turned upside down with a flat top. It sits in a conical seat, so nothing stands out. Its standard angle is {{fact:csk.angle}}, because this is the best balance between strength and flushness. How is its seat made? See lesson E124."
+  },
+  {
+   "type": "text",
+   "heading": "بارز هنا وغاطس هناك",
+   "heading_en": "Protruding here, flush there",
+   "text": "الرأس البارز لا يحتاج إلى مقعد، لكنه يعكّر الهواء الذي يمر ملاصقاً للقشرة. فالغاطس يوضع حيث يهم أن يكون السطح أملس.\n\nيعطي كتاب هيكل الطائرة قاعدة عامة لطائرة برشامها غاطس. الغاطس فوق الجناح وفوق المثبتات، وتحت حافة الجناح الأمامية حتى العارضة، وعلى مقدم الجسم حتى أعلى نقطة في الجناح. والبارز في ما سوى ذلك.\n\nلا تطبّق القاعدة على 172S من ذاكرتك. انظر إلى الصف نفسه أولاً. المصمم اختار شكل الرأس لهذا المكان، وعملك أن تعيد اختياره كما كان.",
+   "text_en": "A protruding head needs no seat, but it disturbs the air that passes close along the skin. So the flush head goes where a smooth surface matters.\n\nThe airframe handbook gives a general rule for an aircraft with flush rivets. Flush on top of the wing and of the stabilizers, under the leading edge of the wing back to the spar, and on the front of the fuselage back to the high point of the wing. Protruding everywhere else.\n\nDo not apply this rule to the 172S from memory. Look at the same row first. The designer chose a head shape for this place, and your job is to repeat that choice."
+  },
+  {
+   "type": "steps",
+   "title": "السؤال الثاني: ما سبيكتك؟",
+   "title_en": "Second question: what alloy?",
+   "items": [
+    "بلا علامة، وحرفها A: ألومنيوم لين من 1100 أو 3003. للأجزاء غير الإنشائية فقط.",
+    "نقرة في الوسط، وحرفاها AD: سبيكة 2117. تُدق كما وصلت من المصنع، وهي الأكثر استعمالاً في الإصلاح.",
+    "نقطة بارزة، وحرفها D: سبيكة 2017. مقاومتها للقص أعلى من 2117.",
+    "شرطتان بارزتان، وحرفاها DD: سبيكة 2024. تُدق وهي طرية من الثلاجة، والسبب في الدرس E236.",
+    "حلقة بارزة، وحرفها E: سبيكة 7050. أعلى الست في مقاومة القص، وتُدق كما وصلت، لذلك حلّت محل 2024 في أعمال كثيرة.",
+    "صليب بارز، وحرفها B: سبيكة 5056 وفيها مغنيسيوم. تُختار حيث يلامس الألومنيوم سبائك المغنيسيوم."
+   ],
+   "items_en": [
+    "No mark, letter A: soft aluminum, 1100 or 3003. For nonstructural parts only.",
+    "A dimple in the middle, letters AD: alloy 2117. It is driven just as it came from the factory, and it is the one used most in repairs.",
+    "A raised dot, letter D: alloy 2017. Its shear strength is higher than that of 2117.",
+    "Two raised bars, letters DD: alloy 2024. It is driven while soft, from the refrigerator; lesson E236 gives the reason.",
+    "A raised ring, letter E: alloy 7050. It has the highest shear strength of the six and is driven as received, so it has replaced 2024 in much work.",
+    "A raised cross, letter B: alloy 5056, which contains magnesium. It is chosen where aluminum touches magnesium alloys."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "سؤالان لا سؤال واحد",
+   "heading_en": "Two questions, not one",
+   "text": "العلامة نفسها تظهر على أي شكل من الرؤوس. فالنقرة على رأس بارز والنقرة على رأس غاطس معناهما واحد: سبيكة 2117. لذلك لا يغنيك الشكل عن العلامة، ولا العلامة عن الشكل.\n\nواللون سؤال ثالث يخدع المبتدئ. الأصفر والرمادي على البرشامة طلاء يحميها من التآكل، وليس اسم سبيكتها.\n\nواحذر الرأس الأملس. إنه يعني في الألومنيوم سبيكة لينة، لكن برشامات النحاس الأحمر والنحاس الأصفر بلا علامة أيضاً، وهذه تُعرف من لون معدنها.",
+   "text_en": "The same mark appears on any head shape. A dimple on a protruding head and a dimple on a flush head mean the same thing: alloy 2117. So the shape does not replace the mark, and the mark does not replace the shape.\n\nColor is a third question that deceives beginners. Yellow or gray on a rivet is a coating that protects it from corrosion; it is not the name of its alloy.\n\nAnd be careful with the plain head. In aluminum it means a soft alloy, but copper and brass rivets have no mark either, and you know those by the color of their metal."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "rivet_marks",
+   "caption": "من القشرة إلى الدرج ثم إلى الثقب: كيف تقرأ رأس البرشامة قبل أن تضع البديل. الرسم للشكل لا للقياس.",
+   "caption_en": "From the skin to the drawer and back to the hole: how to read a rivet head before you put in a replacement. The drawing shows shape, not size.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "صف برشام على قشرة الجناح، وفيه مكان فارغ. من بعيد تبدو الرؤوس كلها متشابهة.",
+     "text_en": "A row of rivets on the wing skin, with one place empty. From a distance all the heads look alike."
+    },
+    {
+     "at": 0.14,
+     "show": 0.25,
+     "text": "ضع العدسة على الجارة. رأسها بارز، وفي وسطه نقرة صغيرة. هذه علامة السبيكة 2117.",
+     "text_en": "Put the lens on the neighbor. Its head protrudes and has a small dimple in the middle. This is the mark of alloy 2117."
+    },
+    {
+     "at": 0.32,
+     "show": 0.46,
+     "text": "في الدرج ستة رؤوس بالقياس نفسه والشكل نفسه. العلامة وحدها تفرّق بين سبائكها، ومعها حروف الرمز.",
+     "text_en": "In the drawer there are six heads of the same size and shape. Only the mark tells their alloys apart; the letters of the code are beside them."
+    },
+    {
+     "at": 0.52,
+     "show": 0.66,
+     "text": "لا تخلط بين علامتين متشابهتين. في المقطع ترى الفرق: النقرة تنزل في الرأس، والنقطة البارزة تعلو فوقه.",
+     "text_en": "Do not mix up two marks that look alike. The cut shows the difference: the dimple goes down into the head, and the raised dot stands up from it."
+    },
+    {
+     "at": 0.69,
+     "show": 0.8,
+     "text": "والآن نقرتان على شكلين. السبيكة واحدة، لكن الرأس الغاطس يحتاج إلى مقعد مخروطي في القشرة.",
+     "text_en": "Now two dimples on two shapes. The alloy is the same, but the flush head needs a conical seat in the skin."
+    },
+    {
+     "at": 0.84,
+     "show": 0.97,
+     "text": "البديل الصحيح يطابق جارته في الاثنين: رأس بارز وفيه نقرة. ثم يؤكد الدليل الاختيار.",
+     "text_en": "The right replacement matches its neighbor in both: a protruding head with a dimple. Then the manual confirms the choice."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الرمز على العلبة",
+   "heading_en": "The code on the box",
+   "text": "يجمع رمز البرشامة كل ما سألت عنه. أوله المواصفة، ثم رقم يدل على شكل الرأس، ثم حروف السبيكة، ثم رقمان للقياس.\n\nالرقم الأول هو القطر، ويُعد بأجزاء من اثنين وثلاثين جزءاً من البوصة. والرقم بعد الشرطة هو الطول، ويُعد بأجزاء من ستة عشر. مثال كتاب الهيكل ينتهي بالرقمين 5-8. فالقطر خمسة أجزاء من اثنين وثلاثين، والطول ثمانية أجزاء من ستة عشر، أي نصف بوصة.\n\nوالطول في الرأس العام يُقاس من تحت الرأس. أما في الغاطس فيُقاس من سطحه، لأن الرأس كله يختفي داخل الصفيحة.",
+   "text_en": "The code of a rivet gathers everything you asked about. First the specification, then a number for the head shape, then the letters of the alloy, then two numbers for the size.\n\nThe first number is the diameter, counted in thirty-seconds of an inch. The number after the dash is the length, counted in sixteenths. The airframe handbook's example ends with the numbers 5-8. So the diameter is five thirty-seconds, and the length is eight sixteenths, which is half an inch.\n\nOn a universal head the length is measured from under the head. On a flush head it is measured from the top surface, because the whole head disappears into the sheet."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجناح والأضلاع والمقويات تحتها، حيث صفوف البرشام",
+   "label_en": "Show on the aircraft: the wing skin and the ribs and stringers under it, where the rivet rows are",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تضع البديل",
+   "title_en": "Before you put in the replacement",
+   "items": [
+    "نظّف رأس برشامة سليمة في الصف نفسه، وانظر إليه بعدسة وضوء مائل. ظل النقرة يقع في داخلها، والنقطة البارزة ترمي ظلها على الرأس بجانبها.",
+    "اكتب ثلاثة أشياء: شكل الرأس، وعلامته، وقطر الساق. الساق مخفية، لكن قطرها نصف قطر الرأس العام.",
+    "قارن ما كتبت بدليل الإصلاح الهيكلي للصانع. الدليل هو الذي يحكم، وليس الجار.",
+    "خذ من العلبة المطابقة، ثم اقرأ رأس كل برشامة قبل أن تضعها. البرشام يختلط في الأدراج."
+   ],
+   "items_en": [
+    "Clean the head of a sound rivet in the same row, and look at it with a magnifier and a slanting light. The shadow of a dimple lies inside it; a raised dot throws its shadow on the head beside it.",
+    "Write down three things: the shape of the head, its mark, and the diameter of the shank. The shank is hidden, but its diameter is half that of a universal head.",
+    "Compare what you wrote with the manufacturer's structural repair manual. The manual decides, not the neighbor.",
+    "Take from the matching box, then read the head of every rivet before you place it. Rivets get mixed in drawers."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "رأس أملس في صف كله نقرات",
+   "title_en": "A plain head in a row of dimples",
+   "text": "قد تجد في إصلاح قديم رأساً بلا علامة بين رؤوس فيها نقرة. لا تعدّه اختلافاً في الصنع. ربما وضع أحدهم برشامة لينة في وصلة حاملة، وجاراتها تحمل نصيبها الآن. سجّل الملاحظة، وارجع إلى الدليل وإلى سجل الإصلاح.",
+   "text_en": "In an old repair you may find a head without a mark among heads with a dimple. Do not take it for a difference in manufacture. Somebody may have put a soft rivet in a loaded joint, and its neighbors are now carrying its share. Record it, and go to the manual and to the repair record."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت في الصف رأساً غاطساً فيه نقرة. وفي الدرج برشامة برأس بارز فيه نقرة، وأخرى برأس غاطس فيه شرطتان. أيهما تصلح؟",
+   "q_en": "In the row you find a flush head with a dimple. In the drawer there is a rivet with a protruding head and a dimple, and another with a flush head and two bars. Which one will do?",
+   "a_ar": "لا هذه ولا تلك. الأولى سبيكتها صحيحة وشكلها خطأ، والثانية شكلها صحيح وسبيكتها غير المطلوبة. ابحث عن رأس غاطس فيه نقرة بالقطر والطول المطلوبين.",
+   "a_en": "Neither. The first has the right alloy and the wrong shape; the second has the right shape and not the alloy asked for. Look for a flush head with a dimple, in the diameter and length required."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اختيار البرشامة بقطرها وحده.\n\nثانياً: قراءة لون الطلاء على أنه السبيكة.\n\nثالثاً: الظن أن السبيكة الأقوى أفضل دائماً. برشامة 2024 متأخرة عن الثلاجة قد تتشقق عند الدق.\n\nرابعاً: الخلط بين النقرة والنقطة البارزة. مرّر ظفرك فوق الرأس: النقرة تنزل والنقطة تعلو.",
+   "text_en": "First: choosing a rivet by its diameter alone.\n\nSecond: reading the color of the coating as the alloy.\n\nThird: thinking that the stronger alloy is always better. A 2024 rivet that has been too long out of the refrigerator may crack when it is driven.\n\nFourth: mixing up the dimple and the raised dot. Pass your fingernail over the head: the dimple goes down, the dot stands up."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشكل يجيب عن المكان: بارز أو غاطس. والعلامة تجيب عن السبيكة، ومنها المتانة وطريقة الدق. الأملس للأجزاء غير الإنشائية، والنقرة لسبيكة 2117 الأكثر استعمالاً. اقرأ الرأس، ثم الرمز، ثم الدليل. وأين تضع البرشامة في الصف؟ هذا موضوع الدرس E238.",
+   "text_en": "The shape answers the question of place: protruding or flush. The mark answers the question of alloy, and with it the strength and the way of driving. A plain head is for nonstructural parts; the dimple is for 2117, the one used most. Read the head, then the code, then the manual. And where in the row does the rivet go? That is lesson E238."
+  }
+ ],
+ "key_terms": [
+  "rivet",
+  "solid_rivet",
+  "manufactured_head",
+  "universal_head",
+  "countersunk_head",
+  "head_marking",
+  "icebox_rivet",
+  "countersinking",
+  "shear_stress",
+  "aluminum_alloy"
+ ],
+ "facts_used": [
+  "csk.angle"
+ ],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "stringer",
+  "fuselage"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "رأس بارز في وسطه نقرة صغيرة. ماذا تعرف عن سبيكته؟",
+   "q_en": "A protruding head has a small dimple in the middle. What do you know about its alloy?",
+   "choices_ar": [
+    "هي 2024 وتُدق من الثلاجة",
+    "هي 2117 وتُدق كما وصلت",
+    "هي 1100 للأجزاء غير الإنشائية",
+    "لا تعرف شيئاً، فالنقرة تدل على الشكل"
+   ],
+   "choices_en": [
+    "It is 2024 and is driven from the refrigerator",
+    "It is 2117 and is driven as received",
+    "It is 1100, for nonstructural parts",
+    "You know nothing; the dimple shows the shape"
+   ],
+   "answer": 1,
+   "explain_ar": "النقرة علامة سبيكة 2117 على أي شكل من الرؤوس، وهي تُدق كما وصلت من المصنع.",
+   "explain_en": "The dimple is the mark of alloy 2117 on any head shape, and it is driven as it came from the factory."
+  },
+  {
+   "q_ar": "لماذا يمنع استعمال البرشامة ذات الرأس الأملس من ألومنيوم 1100 في وصلة إنشائية؟",
+   "q_en": "Why must a plain-head rivet of 1100 aluminum not be used in a structural joint?",
+   "choices_ar": [
+    "لأن رأسها يعكّر الهواء",
+    "لأنها لا توجد إلا بقطر كبير",
+    "لأن مقاومتها للقص نحو ثلث مقاومة 2117",
+    "لأنها تتشقق إذا خرجت من الثلاجة"
+   ],
+   "choices_en": [
+    "Because its head disturbs the air",
+    "Because it exists only in large diameters",
+    "Because its shear strength is about a third of that of 2117",
+    "Because it cracks once it is out of the refrigerator"
+   ],
+   "answer": 2,
+   "explain_ar": "السبيكة 1100 لينة وضعيفة في القص، لذلك هي للأجزاء غير الإنشائية فقط.",
+   "explain_en": "Alloy 1100 is soft and weak in shear, so it is for nonstructural parts only."
+  },
+  {
+   "q_ar": "برشامتان: رأس عام فيه شرطتان بارزتان، ورأس غاطس فيه شرطتان بارزتان. ما المشترك بينهما؟",
+   "q_en": "Two rivets: a universal head with two raised bars, and a flush head with two raised bars. What do they have in common?",
+   "choices_ar": [
+    "السبيكة",
+    "مكان الاستعمال",
+    "طريقة صنع المقعد",
+    "ارتفاع الرأس فوق القشرة"
+   ],
+   "choices_en": [
+    "The alloy",
+    "The place of use",
+    "The way the seat is made",
+    "The height of the head above the skin"
+   ],
+   "answer": 0,
+   "explain_ar": "العلامة تتبع السبيكة لا الشكل. الشرطتان تعنيان 2024 في الحالتين، أما المكان والمقعد والارتفاع فتتبع الشكل.",
+   "explain_en": "The mark follows the alloy, not the shape. Two bars mean 2024 in both; the place, the seat and the height follow the shape."
+  },
+  {
+   "q_ar": "في رمز برشامة ينتهي بالرقمين 5-8، ما معنى الرقم الثاني؟",
+   "q_en": "In a rivet code that ends with the numbers 5-8, what does the second number mean?",
+   "choices_ar": [
+    "القطر بأجزاء من اثنين وثلاثين من البوصة",
+    "زاوية الرأس",
+    "درجة قساوة السبيكة",
+    "الطول بأجزاء من ستة عشر من البوصة"
+   ],
+   "choices_en": [
+    "The diameter in thirty-seconds of an inch",
+    "The angle of the head",
+    "The hardness of the alloy",
+    "The length in sixteenths of an inch"
+   ],
+   "answer": 3,
+   "explain_ar": "الرقم الأول للقطر بأجزاء من اثنين وثلاثين، والثاني بعد الشرطة للطول بأجزاء من ستة عشر.",
+   "explain_en": "The first number is the diameter in thirty-seconds; the second, after the dash, is the length in sixteenths."
+  },
+  {
+   "q_ar": "برشامة ألومنيوم سطحها أصفر. ما الذي يخبرك به اللون؟",
+   "q_en": "An aluminum rivet has a yellow surface. What does the color tell you?",
+   "choices_ar": [
+    "أن سبيكتها 2024",
+    "أن عليها طلاء يحمي من التآكل",
+    "أنها للأجزاء غير الإنشائية",
+    "أنها أقوى من الرمادية"
+   ],
+   "choices_en": [
+    "That its alloy is 2024",
+    "That it has a coating against corrosion",
+    "That it is for nonstructural parts",
+    "That it is stronger than a gray one"
+   ],
+   "answer": 1,
+   "explain_ar": "الأصفر على برشامة الألومنيوم طلاء حماية. السبيكة تُعرف من علامة الرأس، لا من لون الطلاء.",
+   "explain_en": "Yellow on an aluminum rivet is a protective coating. The alloy is known from the head mark, not from the color of the coating."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-30 to 4-33, Figures 4-74, 4-75 and 4-77"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-54 to 7-56 and 7-58, Figures 7-35 and 7-38"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-14 to 4-16"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "علامة البراشيم الموجودة فعلاً في قشرة جناح 172S",
+   "reason": "الدرس والحركة يستعملان النقرة مثالاً لأنها الأكثر استعمالاً في الإصلاح، ولا يقولان إن براشيم هذه الطائرة كلها كذلك. الجواب في دليل الإصلاح الهيكلي للصانع، ولم يُفتح."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
