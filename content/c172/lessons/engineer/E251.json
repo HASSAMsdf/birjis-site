@@ -1,0 +1,313 @@
+{
+ "id": "E251",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 217,
+ "title_ar": "نصفا العجلة وبراغيها: فرّغ الإطار أولاً",
+ "title_en": "Wheel halves and tie bolts: deflate first",
+ "ata": [
+  "32",
+  "32-40"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يدفع الهواء نصفي العجلة بعيداً أحدهما عن الآخر، وما الذي يمسكهما.",
+  "أن يذكر ترتيب الفك، ويعلل لماذا تسبق كل خطوة التي بعدها.",
+  "أن يختار مكان وقوفه عند عجلة منفوخة، ويبتعد عن مسار قلب الصمام.",
+  "أن يعرف أين يبدأ الشق في نصف العجلة وفي برغي الربط، وأي فحص يكشفه."
+ ],
+ "objectives_en": [
+  "Explain why the air pushes the two halves of a wheel apart, and what holds them together.",
+  "Give the order of the disassembly, and say why each step comes before the next.",
+  "Choose where to stand by an inflated wheel, and keep out of the path of the valve core.",
+  "Know where a crack starts in a wheel half and in a tie bolt, and which inspection finds it."
+ ],
+ "summary_ar": "العجلة المنقسمة نصفان يدفعهما الهواء بعيداً، وبراغي تمسكهما. لماذا قد تكون صامولة المحور آخر ما يمسك العجلة، ولماذا يخرج الهواء قبل أي مفتاح، وترتيب العمل من الصمام إلى فصل النصفين.",
+ "summary_en": "A split wheel is two halves that the air pushes apart, and bolts that hold them. Why the axle nut may be the last thing holding the wheel, why the air comes out before any wrench is used, and the order of the job from the valve to the parting of the halves.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "انفجرت عجلات بين أيدي فنيين. لم يفعلوا شيئاً غريباً: فكّوا صامولة المحور، والإطار منفوخ. وانفجار كهذا قد يقتل من يقف قربه.\n\nعجلة السيسنا صغيرة تحملها بين يديك، فتبدو بلا خطر. لكن في داخلها هواء مضغوط، والهواء المضغوط نابض مشدود لا تراه. هذا الدرس عن شيء واحد: كيف تُرخي ذلك النابض قبل أن تلمس ما يمسكه.\n\nالدرس E058 أراك قطع العجلة والمحمل. هنا تعرف لماذا لا يتبدل ترتيب الفك.",
+   "text_en": "Wheels have exploded in the hands of mechanics. They did nothing strange: they undid the axle nut with the tire still inflated. An explosion like that can kill whoever stands near it.\n\nThe wheel of a Cessna is small enough to carry in your arms, so it looks harmless. But there is compressed air inside, and compressed air is a loaded spring that you cannot see. This lesson is about one thing: how to relax that spring before you touch what holds it.\n\nLesson E058 showed you the pieces of the wheel and the bearing. Here you learn why the order of the disassembly never changes."
+  },
+  {
+   "type": "text",
+   "heading": "نصفان يريدان أن يفترقا",
+   "heading_en": "Two halves that want to part",
+   "text": "العجلة المنقسمة (Split wheel) نصفان من سبيكة خفيفة. الإطار محصور بينهما، وبراغي الربط (Tie bolts) تعبرهما وتشدهما.\n\nالهواء يدفع في كل اتجاه. يدفع حافة الإطار نحو الخارج، فتدفع الحافة شفة كل نصف. فكل نصف يريد أن يبتعد عن الآخر على طول المحور، والبراغي وحدها تقول لا. وهي مشدودة هكذا ليلاً ونهاراً، والطائرة واقفة.\n\nوالآن تخيل براغي مكسورة أو نصفاً متشققاً. قد لا ينفصل شيء، لأن العجلة محصورة على المحور بين كتفه وصامولة المحور (Axle nut). صارت الصامولة هي البرغي الأخير، ولا شيء من الخارج يخبرك بذلك. تديرها قليلاً، فينطلق النصف الخارجي نحوك.",
+   "text_en": "A split wheel is two halves of light alloy. The tire is held between them, and tie bolts pass through both and clamp them.\n\nAir pushes in every direction. It pushes the bead of the tire outward, and the bead pushes the flange of each half. So each half wants to move away from the other along the axle, and only the bolts say no. They are loaded like this day and night, with the airplane standing still.\n\nNow imagine broken bolts or a cracked half. Nothing may come apart, because the wheel is held on the axle between its shoulder and the axle nut. The nut has become the last bolt, and nothing on the outside tells you so. You turn it a little, and the outboard half flies at you."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "halves_apart",
+   "caption": "مقطع في العجلة الرئيسية وأنت تنظر من أمامها: من يمسك النصفين، وماذا يحدث حين يتبدل الترتيب، ثم العمل الصحيح",
+   "caption_en": "A cut through the main wheel, seen from ahead of it: who holds the halves, what happens when the order is changed, and then the job done right",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "يدفع الهواء النصفين بعيداً أحدهما عن الآخر، وبراغي الربط تمسكهما.",
+     "text_en": "The air pushes the two halves away from each other, and the tie bolts hold them."
+    },
+    {
+     "at": 0.17,
+     "show": 0.3,
+     "text": "انكسرت البراغي ولم ينفصل شيء: صارت صامولة المحور وحدها تمسك العجلة، ولا تعرف ذلك من الخارج.",
+     "text_en": "The bolts have broken and nothing has come apart: the axle nut alone now holds the wheel, and you cannot tell from outside."
+    },
+    {
+     "at": 0.335,
+     "show": 0.46,
+     "text": "أُرخيت الصامولة والإطار منفوخ: ينطلق النصف الخارجي على طول المحور. الجانبان هما مكان الخطر.",
+     "text_en": "The nut is loosened with the tire inflated: the outboard half flies along the axle. Both sides are the place of danger."
+    },
+    {
+     "at": 0.515,
+     "show": 0.655,
+     "text": "الترتيب الصحيح يبدأ بالهواء: يخرج كله أولاً، ثم يُخرَج قلب الصمام.",
+     "text_en": "The right order starts with the air: all of it comes out first, and then the valve core is removed."
+    },
+    {
+     "at": 0.68,
+     "show": 0.79,
+     "text": "تُنزع العجلة عن المحور، ثم يدفع المكبس حافة الإطار عن مقعدها والبراغي ما زالت مشدودة.",
+     "text_en": "The wheel comes off the axle, then the press pushes the bead of the tire off its seat with the bolts still tight."
+    },
+    {
+     "at": 0.82,
+     "show": 0.98,
+     "text": "يخرج المحملان ثم البراغي، فيفترق النصفان بهدوء لأن لا شيء يدفعهما.",
+     "text_en": "The bearings come out and then the bolts, and the halves part calmly because nothing pushes them."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الإطار والنصف الخارجي والصمام والمحور",
+   "label_en": "Show on the airplane: the tire, the outboard half, the valve and the axle",
+   "parts": [
+    "main_wheel_tire",
+    "wheel_half",
+    "tire_valve",
+    "main_axle"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "text",
+   "heading": "كل خطوة تحمي التي بعدها",
+   "heading_en": "Every step protects the next one",
+   "text": "الهواء أولاً، قبل صامولة المحور وقبل البراغي. ما دام في الإطار ضغط فأنت لا تعرف من يحمله.\n\nقلب الصمام (Valve core) بعد الهواء. هو قطعة صغيرة بنابض. إن فككته والضغط خلفه خرج كالرصاصة. لذلك تضغطه بأداته حتى يسكت الصفير، ثم تخرجه.\n\nحافة الإطار قبل البراغي. الحافة تلتصق بمقعدها (Bead seat) بعد الاستعمال. تُحرَّر بمكبس والبراغي مشدودة كلها، لأن نصفين مرتخيين يحتك وجهاهما ويتلفان.\n\nالبراغي آخر الأمر. عندها لا يبقى ما يدفع، ويفترق النصفان بيدك.",
+   "text_en": "The air first, before the axle nut and before the bolts. As long as there is pressure in the tire, you do not know who is carrying it.\n\nThe valve core after the air. It is a small piece with a spring. If you unscrew it with pressure behind it, it comes out like a bullet. So you press it with its tool until the hissing stops, and then you take it out.\n\nThe bead of the tire before the bolts. After use the bead sticks to its bead seat. It is freed with a press while all the bolts are tight, because the faces of two loose halves rub together and are damaged.\n\nThe bolts last. By then nothing is pushing any more, and the halves part in your hands."
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب العمل (للفهم، والإجراء من دليل الصيانة)",
+   "title_en": "The order of the job (for understanding; the procedure is in the maintenance manual)",
+   "items": [
+    "اترك العجلة تبرد تماماً، ثم اقترب من أمامها أو من خلفها.",
+    "علّم كل عيب بالطباشير والإطار ما زال منفوخاً.",
+    "البس واقي العينين، وابتعد عن خط الصمام، وأفرغ الهواء كله. ثم أخرج قلب الصمام.",
+    "انزع العجلة عن المحور كما في الدرس E058.",
+    "حرّر حافتي الإطار بمكبس مناسب، قريباً من شفة العجلة، وتقدّم حول المحيط بصبر.",
+    "أخرج المحملين وغطّهما، ثم فك صواميل البراغي بأداة يدوية.",
+    "افصل النصفين، وأخرج الإطار والأنبوب الداخلي."
+   ],
+   "items_en": [
+    "Let the wheel cool completely, then approach it from the front or from behind.",
+    "Mark every defect with chalk while the tire is still inflated.",
+    "Wear eye protection, keep out of the line of the valve, and let all the air out. Then remove the valve core.",
+    "Take the wheel off the axle as in lesson E058.",
+    "Free both beads with a suitable press, close to the flange of the wheel, and work around it patiently.",
+    "Take out both bearings and cover them, then undo the nuts of the bolts with a hand tool.",
+    "Part the halves, and take out the tire and the inner tube."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا مفك ولا مفتاح طرق ولا زيت",
+   "title_en": "No screwdriver, no impact wrench, no oil",
+   "text": "المفك بين الإطار والعجلة يخدش السبيكة، والخدش بداية شق. ومفتاح الطرق (Impact wrench) لم يُصنع لمعدن لين كمعدن العجلة، فيتلفه. والزيت يفسد مطاط الإطار؛ إن احتجت إلى ما يسهّل العمل فمحلول الصابون الذي يسمح به الدليل. وإن لم تتحرك الحافة فلا تُرخِ البراغي لتساعدها.",
+   "text_en": "A screwdriver between the tire and the wheel scratches the alloy, and a scratch is where a crack starts. An impact wrench damages the soft metal of the wheel, which was not made for it. Oil spoils the rubber of the tire; if you need something to help, use the soap solution that the manual allows. And if the bead does not move, do not loosen the bolts to help it."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تفحص والنصفان مفتوحان؟",
+   "heading_en": "What do you inspect while the halves are open?",
+   "text": "مقعد حافة الإطار من أكثر أماكن النصف تعرضاً للشقوق، فعبره تصل صدمة الهبوط من الإطار إلى العجلة. والشق فيه خادع: حين يخرج الإطار يزول الحمل فينغلق الشق، فلا يدخله السائل النافذ (الدرس E218). لذلك يُطلب هناك الفحص بالتيارات الدوامية (Eddy current).\n\nوبراغي الربط تتمدد وتتشقق تحت الرأس وعند السن. وهي من الفولاذ، فيكشفها الفحص بالجسيمات المغناطيسية (الدرس E217). وثقوبها يجب أن تبقى مستديرة؛ والثقب المستطيل علامة على أن البرغي كان يتحرك فيه.\n\nوإن وجدت برغياً ناقصاً والعجلة على الطائرة فلا تكتفِ بتركيب غيره. البراغي الباقية حملت نصيبه، فتُنزع العجلة ويُفحص نصفاها.",
+   "text_en": "The bead seat is one of the places on the half where cracks are most common, because the shock of landing passes there from the tire to the wheel. A crack there is deceptive: when the tire comes off, the load goes and the crack closes, so liquid penetrant cannot enter it (lesson E218). That is why eddy current inspection is asked for there.\n\nTie bolts stretch and crack under the head and at the threads. They are steel, so magnetic particle inspection finds this (lesson E217). Their holes must stay round; an elongated hole is a sign that the bolt has been moving in it.\n\nAnd if you find a bolt missing while the wheel is on the airplane, do not just fit another one. The remaining bolts carried its share, so the wheel comes off and both halves are inspected."
+  },
+  {
+   "type": "text",
+   "heading": "العودة: الخطر نفسه بالاتجاه الآخر",
+   "heading_en": "Going back: the same danger in the other direction",
+   "text": "ينفخ الفني الأنبوب قليلاً ليأخذ شكله، ويضعه في الإطار. يمر الصمام من ثقب النصف الخارجي، ثم يلتقي النصفان دون أن ينحشر الأنبوب بينهما. تُشد البراغي بالترتيب والعزم اللذين تحددهما وثائق صانع العجلة، بمفتاح عزم يدوي معايَر.\n\nثم أول نفخ. العجلة لم تُجرَّب بعد، فتُنفخ داخل قفص النفخ (Inflation cage)، والفني بعيد يتحكم من المقياس. وفي إطار الأنبوب يُفرغ الهواء كله بعد أول نفخ ثم يُعاد، ليستقر الأنبوب بلا طيات.",
+   "text_en": "The mechanic inflates the tube a little so that it takes its shape, and puts it in the tire. The valve goes through the hole in the outboard half, and then the halves meet without pinching the tube between them. The bolts are tightened in the order and to the torque given in the wheel maker's documents, with a calibrated hand torque wrench.\n\nThen comes the first inflation. The wheel has not been proved yet, so it is inflated inside an inflation cage, with the mechanic at a distance controlling it from the gauge. With a tube-type tire, all the air is let out after the first inflation and put back again, so that the tube settles without folds."
+  },
+  {
+   "type": "check",
+   "q_ar": "زميلك أفرغ الإطار حتى صار ليناً بيده، ويريد أن يفك صامولة المحور. ماذا تقول له؟",
+   "q_en": "Your colleague has let air out until the tire feels soft to his hand, and wants to undo the axle nut. What do you tell him?",
+   "a_ar": "ليّن لا يعني فارغاً. ضغط قليل على مساحة كبيرة ما زال قوة كبيرة. يستمر حتى ينقطع خروج الهواء، ثم يخرج قلب الصمام. الصمام المفتوح هو دليله على أن الضغط لن يعود.",
+   "a_en": "Soft does not mean empty. A little pressure over a large area is still a large force. He carries on until no more air comes out, and then removes the valve core. The open valve is his proof that the pressure cannot come back."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«سأفك العجلة عن المحور فقط، لا البراغي.» لا تعرف حال البراغي. الصامولة قد تكون هي التي تمسك.\n\n«أقف بجانب العجلة لأرى أفضل.» الجانب هو خط انطلاق النصف. قف أمامها أو خلفها.\n\n«الشق غير موجود، فالسائل النافذ لم يظهر شيئاً.» عند مقعد الحافة قد يكون مغلقاً.",
+   "text_en": "\"I am only taking the wheel off the axle, not the bolts.\" You do not know the state of the bolts. The nut may be what is holding.\n\n\"I stand beside the wheel to see better.\" The side is the line along which the half flies. Stand in front of it or behind it.\n\n\"There is no crack, the liquid penetrant showed nothing.\" At the bead seat it may be closed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهواء يدفع النصفين، والبراغي تمسكهما، وقد تكون الصامولة آخر من يمسك. لذلك: برودة، ثم هواء، ثم قلب الصمام، ثم المحور، ثم الحافة والبراغي مشدودة، ثم البراغي. وعند العودة قفص ومسافة. الترتيب ليس عادة، بل هو الذي يحميك.",
+   "text_en": "The air pushes the halves, the bolts hold them, and the nut may be the last thing that holds. So: cooling, then the air, then the valve core, then the axle, then the bead with the bolts tight, then the bolts. And on the way back, a cage and a distance. The order is not a habit, it is what protects you."
+  }
+ ],
+ "key_terms": [
+  "split_wheel",
+  "tie_bolt",
+  "valve_core",
+  "tire_bead",
+  "bead_seat",
+  "inflation_cage",
+  "inner_tube",
+  "torque_wrench",
+  "eddy_current",
+  "magnetic_particle",
+  "liquid_penetrant"
+ ],
+ "facts_used": [],
+ "parts": [
+  "main_wheel_tire",
+  "wheel_half",
+  "tire_valve",
+  "main_axle"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يُفرغ الإطار قبل فك صامولة المحور، مع أن الصامولة لا تمسك النصفين في الأصل؟",
+   "q_en": "Why is the tire deflated before the axle nut is undone, although the nut is not meant to hold the halves?",
+   "choices_ar": [
+    "حتى تصير العجلة أخف",
+    "لأن البراغي قد تكون مكسورة، فتكون الصامولة هي التي تمسك",
+    "حتى لا يتلف سن الصامولة",
+    "لأن الهواء يبرد الصامولة"
+   ],
+   "choices_en": [
+    "So that the wheel becomes lighter",
+    "Because the bolts may be broken, and then the nut is what holds",
+    "So that the thread of the nut is not damaged",
+    "Because the air cools the nut"
+   ],
+   "answer": 1,
+   "explain_ar": "العجلة محصورة على المحور بين كتفه والصامولة. إن انكسرت البراغي أو تشقق النصف صارت الصامولة آخر ما يمسك الضغط.",
+   "explain_en": "The wheel is held on the axle between its shoulder and the nut. If the bolts are broken or a half is cracked, the nut is the last thing holding the pressure."
+  },
+  {
+   "q_ar": "متى يُخرَج قلب الصمام؟",
+   "q_en": "When is the valve core taken out?",
+   "choices_ar": [
+    "أولاً، ليخرج الهواء أسرع",
+    "بعد فصل النصفين",
+    "لا يُخرَج أبداً",
+    "بعد أن يخرج الهواء كله وقبل نزع العجلة"
+   ],
+   "choices_en": [
+    "First, so that the air comes out faster",
+    "After the halves are parted",
+    "It is never taken out",
+    "After all the air has gone and before the wheel is removed"
+   ],
+   "answer": 3,
+   "explain_ar": "والضغط خلفه ينطلق القلب كالرصاصة. وبعد التفريغ يبقى الصمام مفتوحاً، فلا يعود الضغط.",
+   "explain_en": "With pressure behind it the core flies out like a bullet. After deflation the valve stays open, so the pressure cannot come back."
+  },
+  {
+   "q_ar": "حافة الإطار ملتصقة بالعجلة بعد التفريغ. ما الصحيح؟",
+   "q_en": "After deflation the bead sticks to the wheel. What is right?",
+   "choices_ar": [
+    "مكبس قريب من الشفة، والبراغي مشدودة كلها",
+    "إرخاء البراغي ليتحرك النصفان",
+    "مفك طويل بين الإطار والعجلة",
+    "زيت محرك على الحافة"
+   ],
+   "choices_en": [
+    "A press close to the flange, with all the bolts tight",
+    "Loosening the bolts so that the halves can move",
+    "A long screwdriver between the tire and the wheel",
+    "Engine oil on the bead"
+   ],
+   "answer": 0,
+   "explain_ar": "البراغي المشدودة تحمي وجهي النصفين. والمفك يخدش السبيكة، والزيت يفسد المطاط.",
+   "explain_en": "Tight bolts protect the faces of the halves. A screwdriver scratches the alloy, and oil spoils the rubber."
+  },
+  {
+   "q_ar": "لماذا لا يكفي السائل النافذ عند مقعد حافة الإطار؟",
+   "q_en": "Why is liquid penetrant not enough at the bead seat?",
+   "choices_ar": [
+    "لأن المقعد من الفولاذ",
+    "لأن السائل يذيب السبيكة",
+    "لأن الشق ينغلق حين يخرج الإطار فلا يدخله السائل",
+    "لأن المقعد لا يتشقق"
+   ],
+   "choices_en": [
+    "Because the seat is steel",
+    "Because the liquid dissolves the alloy",
+    "Because the crack closes when the tire is off, and the liquid cannot enter it",
+    "Because the seat does not crack"
+   ],
+   "answer": 2,
+   "explain_ar": "السائل النافذ يحتاج شقاً مفتوحاً على السطح. والتيارات الدوامية تكشف الشق المغلق.",
+   "explain_en": "Liquid penetrant needs a crack that is open at the surface. Eddy current finds the closed one."
+  },
+  {
+   "q_ar": "أين تقف قرب عجلة منفوخة تشك في سلامتها؟",
+   "q_en": "Where do you stand near an inflated wheel that you do not trust?",
+   "choices_ar": [
+    "بجانبها على خط المحور",
+    "أمامها أو خلفها، بعد أن تبرد",
+    "فوقها تحت الجناح",
+    "في أي مكان ما دام الإطار صغيراً"
+   ],
+   "choices_en": [
+    "Beside it, in line with the axle",
+    "In front of it or behind it, after it has cooled",
+    "Above it, under the wing",
+    "Anywhere, as long as the tire is small"
+   ],
+   "answer": 1,
+   "explain_ar": "ينطلق النصف على طول المحور، أي نحو الجانب. والبرودة أولاً لأن الحرارة ترفع الضغط.",
+   "explain_en": "A half flies along the axle, which means to the side. Cooling comes first because heat raises the pressure."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-34 and 13-36 (split wheels, wheel halves, tie bolts, missing bolt), p. 13-37 (deflating before removal, axle nut, breaking the bead, no prying, order of bearings and tie bolts), p. 13-38 to 13-41 (no impact tool, bead seat cracks and eddy current, tie bolt inspection), p. 13-84 and 13-85 (valve core, bolts tight while the bead is broken, press, soap solution), p. 13-88 to 13-90 (assembly, torque wrench, safety cage, tube-type tires)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-5 (wheel inspection, elongated bolt holes); par. 9-16 and 9-17, p. 9-11 (where to stand, explosive separation, eye protection); par. 9-18, p. 9-12 (reassembly)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عند نزع عجلة سليمة لوقت قصير تسمح بعض الأدلة ببقاء الإطار منفوخاً، والدرس يأخذ القاعدة الأسلم: التفريغ أولاً.",
+   "reason": "FAA-H-8083-31B p. 13-37 and AC 43.13-1B par. 9-17 say to deflate before removal; p. 13-84 allows an airworthy assembly to be removed inflated. The maintenance manual of the 172S decides and was not available."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
