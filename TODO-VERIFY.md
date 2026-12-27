@@ -820,7 +820,7 @@
 
 كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
 
-- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 says both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was not touched.
+- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 said that both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was corrected on 2026-12-27.
 - **P214:** The general AFH procedure has a small push before leveling the wings, and the 172S procedure for a spiral in cloud (NAV3-IM p. 3-29) does not. The older 172S manual (IM p. 3-18) uses coordinated aileron and rudder there, while the newer one takes the feet off the pedals. The lesson gives the difference and puts the airplane's own handbook first; an instructor should confirm this.
 - **P215:** The upset limits are the FAA's training definition, not limits of the 172S; they stay needs_review until a person has looked at them.
 - **P217:** A flight instructor should confirm the clock trick and the gust habit, because no printed source was found for either.
