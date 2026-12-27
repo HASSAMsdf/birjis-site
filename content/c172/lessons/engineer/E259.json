@@ -1,0 +1,336 @@
+{
+ "id": "E259",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 259,
+ "title_ar": "أسلاك كابل التحكم ونهاياته المكبوسة",
+ "title_en": "Control cable strands and swaged terminals",
+ "ata": [
+  "27",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف بناء الكابل من السلك إلى الضفيرة، ويقرأ الاسمين 7x7 و7x19.",
+  "أن يشرح لماذا يكون الكابل ذو الأسلاك الأكثر أكثر مرونة عند السُمك نفسه.",
+  "أن يشرح كيف تمسك النهاية المكبوسة الكابل، وماذا يثبت مقياس «تدخل ولا تدخل».",
+  "أن يستعمل القماش ثم النظر ثم الثني للبحث عن السلك المقطوع، ويقرأ العلامة الحمراء."
+ ],
+ "objectives_en": [
+  "Describe how a cable is built from wire to strand, and read the names 7x7 and 7x19.",
+  "Explain why, at the same thickness, the cable with more wires is more flexible.",
+  "Explain how a swaged terminal grips the cable, and what the go/no-go gauge proves.",
+  "Use the cloth, then the look, then the bend to search for a broken wire, and read the red mark."
+ ],
+ "summary_ar": "انظر داخل كابل التحكم ونهايته المكبوسة: كيف تصير الأسلاك ضفائر، وكيف يمسك أنبوب مضغوط حبلاً بلا لحام، وماذا يقول المقياس والعلامة الحمراء، ولماذا قد يفوت القماش سلكاً مقطوعاً.",
+ "summary_en": "Look inside a control cable and its swaged terminal: how wires become strands, how a pressed tube holds a rope with no weld, what the gauge and the red mark say, and why the cloth may miss a broken wire.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "حين تدير عجلة القيادة تنتقل قوة يدك إلى الجنيح عبر حبل من أسلاك دقيقة. وفي آخر الحبل أنبوب صغير من الفولاذ مكبوس عليه. لا لحام فيه ولا برغي يمسك الأسلاك. فما الذي يمنع الكابل من أن ينسل منه؟ وكيف تعرف أنه لم يبدأ بالانسلال؟\n\nالدرس E052 علّمك كيف تمر على كابل التحكم (Control cable) كله. هنا تنظر إلى داخله وإلى داخل نهايته، فتفهم ما تبحث عنه.",
+   "text_en": "When you turn the control wheel, the force of your hand travels to the aileron through a rope of fine wires. At the end of the rope a small steel tube is pressed onto it. There is no weld in it, and no screw holds the wires. So what keeps the cable from slipping out? And how do you know that it has not begun to slip?\n\nLesson E052 taught you how to go over a whole control cable. Here you look inside the cable and inside its end, so that you understand what you are looking for."
+  },
+  {
+   "type": "text",
+   "heading": "سلك، ثم ضفيرة، ثم كابل",
+   "heading_en": "Wire, then strand, then cable",
+   "text": "أصغر جزء هو السلك. تُلف أسلاك عدة لفاً حلزونياً فتصير ضفيرة (Strand). ثم تُلف ست ضفائر حول ضفيرة سابعة مستقيمة في الوسط، فيصير لديك كابل.\n\nوالاسم يحكي البناء: الرقم الأول عدد الضفائر، والثاني عدد الأسلاك في كل ضفيرة. فكابل 7x7 فيه سبع ضفائر بسبعة أسلاك، أي 49 سلكاً. وكابل 7x19 فيه سبع ضفائر بتسعة عشر سلكاً، أي 133 سلكاً.\n\nخذ كابلين بالسُمك نفسه. الذي أسلاكه أكثر تكون أسلاكه أرفع، والسلك الأرفع ينثني حول البكرة بإجهاد أقل. لذلك 7x19 أكثر مرونة، ويُستعمل عادة في كابلات أسطح التحكم الرئيسية، حيث البكرات كثيرة. أما 7x7 فمرونته متوسطة، ويناسب ألسنة الموازنة وأدوات التحكم بالمحرك. ولا يحل نوع محل آخر: البديل بالمقاس والنوع اللذين في كتالوج القطع.",
+   "text_en": "The smallest part is the wire. Several wires are laid in a spiral, and they become a strand. Then six strands are laid around a seventh, straight one in the middle, and you have a cable.\n\nThe name tells the build: the first number is the number of strands, and the second is the number of wires in each strand. So a 7x7 cable has seven strands of seven wires, which is 49 wires. A 7x19 cable has seven strands of nineteen wires, which is 133 wires.\n\nTake two cables of the same thickness. The one with more wires has thinner wires, and a thinner wire bends around a pulley with less stress. That is why 7x19 is more flexible, and it is usually used in the cables of the primary control surfaces, where pulleys are many. 7x7 is of medium flexibility, and it suits trim tabs and engine controls. One type does not stand in for the other: the replacement has the size and the type given in the parts catalog."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يُمسك الأنبوب بالكابل",
+   "heading_en": "How the tube grips the cable",
+   "text": "النهاية المكبوسة (Swaged terminal) قطعة واحدة: شوكة أو عين أو لولب في طرف، وأنبوب في الطرف الآخر. يدخل الكابل في الأنبوب وبينهما خلوص صغير. ثم تضغط قوالب آلة خاصة على الأنبوب من حوله. فيصير أرفع وأطول، وينساب فولاذه إلى الداخل حتى يعصر الضفائر ويملأ ما بينها.\n\nإذا نُفّذ الكبس كما يطلب صانع الآلة حملت النهاية القوة المقررة للكابل كلها. ولا يُلحم طرف الكابل قبل إدخاله ليبقى متماسكاً، فاللحام يزيد ميله إلى الانسلال من الأنبوب.",
+   "text_en": "A swaged terminal is one piece: a fork, an eye or a thread at one end, and a tube at the other. The cable goes into the tube with a small clearance between them. Then the dies of a special machine press on the tube from all around. It becomes thinner and longer, and its steel flows inward until it squeezes the strands and fills the spaces between them.\n\nIf the swaging is done as the maker of the machine asks, the terminal carries the full rated strength of the cable. The end of the cable is not soldered before it goes in to keep it together, because solder makes it more likely to pull out of the tube."
+  },
+  {
+   "type": "steps",
+   "title": "من القص إلى الفحص",
+   "title_en": "From the cut to the check",
+   "items": [
+    "يُقص الكابل بأداة قص لا بلهب، ويُحسب أن النهاية ستطول بالكبس.",
+    "يُقاس عمق الأنبوب، ويُعلَّم مثله على الكابل بشريط لاصق.",
+    "يُدخل طرف الكابل قليلاً ويُثنى ثم يُدفع حتى آخره. الثنية تمسك النهاية في مكانها حتى الكبس.",
+    "تُكبس النهاية حسب تعليمات صانع الآلة.",
+    "يُفحص الأنبوب: لا أثر قالب، ولا شق، ولا مقطع غير مدوّر. والشريط ما زال عند الحد.",
+    "يُقاس قطره بمقياس تدخل ولا تدخل، ثم يُختبر الكابل بحمل محدد خلف واقٍ."
+   ],
+   "items_en": [
+    "The cable is cut with a cutting tool and not with a flame, allowing for the growth of the end during swaging.",
+    "The depth of the tube is measured, and the same length is marked on the cable with masking tape.",
+    "The end of the cable goes in a little way, is bent, and is then pushed all the way. The kink holds the terminal in place until it is swaged.",
+    "The terminal is swaged as the maker of the machine instructs.",
+    "The tube is inspected: no die marks, no split, no section out of round. The tape is still at the border.",
+    "Its diameter is checked with a go/no-go gauge, then the cable is tested with a set load behind a guard."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المقياس والعلامة الحمراء",
+   "heading_en": "The gauge and the red mark",
+   "text": "مقياس «تدخل ولا تدخل» (Go/no-go gauge) صفيحة فيها فتحتان. يجب أن يدخل الأنبوب في الأولى، فهذا يعني أنه كُبس بما يكفي. ويجب ألا يدخل في الثانية، فلو دخل لكان الكبس زائداً. والأبعاد من جدول الآلة، ولا تُخمَّن.\n\nثم يُرفع الشريط، ويُطلى خط أحمر يعبر الحد بين الكابل والأنبوب. هذا الخط يعيش مع الكابل. في كل فحص لاحق تنظر إليه: إن بقي متصلاً فالكابل في مكانه. وإن ظهرت فيه فجوة فالكابل ينزلق، ولا علاج إلا استبداله.",
+   "text_en": "A go/no-go gauge is a plate with two openings. The tube must enter the first, which means that it has been pressed enough. It must not enter the second; if it did, it would have been pressed too much. The dimensions come from the machine's table, and nobody guesses them.\n\nThen the tape is taken off, and a red line is painted across the border between the cable and the tube. This line lives with the cable. At every later inspection you look at it: if it is still whole, the cable is in its place. If a gap shows in it, the cable is slipping, and the only cure is to replace it."
+  },
+  {
+   "type": "text",
+   "heading": "السلك المقطوع: ما يجده القماش وما يفوته",
+   "heading_en": "The broken wire: what the cloth finds and what it misses",
+   "text": "حين ينقطع سلك قد يبرز طرفه خارج الكابل. القماش الذي تمرره يعلق به. والقماش ينظف الكابل أيضاً، فيصبح النظر بعده أدق.\n\nلكن السلك صُنع ملتفاً، وقد يبقى طرفاه في مكانهما بعد الانقطاع. عندها يمر القماش فوقه ولا يعلق، ولا يظهر إلا شق كالشعرة. لذلك تنظر بعدسة مكبرة بعد القماش. وإن بقي الشك يُرخى الكابل أو يُنزع ويُثنى، فيخرج الطرف المقطوع.\n\nوابدأ من حيث يتعب السلك: عند البكرات والأدلة، وحيث ينثني الكابل أو يحتك، وقرب كل نهاية مكبوسة. فالكبس نفسه قد يقرص أسلاكاً دقيقة. وتقول AC 43.13-1B إن سلكاً واحداً مقطوعاً في هذه المناطق يكفي لاستبدال الكابل. والحكم في طائرتك لدليل صيانتها.",
+   "text_en": "When a wire breaks, its end may stand out of the cable. The cloth that you pass along catches on it. The cloth also cleans the cable, so your look afterwards is sharper.\n\nBut the wire was made in a spiral, and both its ends may stay in place after the break. Then the cloth passes over it and does not catch, and all that shows is a crack like a hair. That is why you look with a magnifying glass after the cloth. If doubt remains, the cable is slackened or removed and bent, and the broken end comes out.\n\nStart where a wire grows tired: at pulleys and fairleads, where the cable bends or rubs, and near every swaged terminal. The swaging itself may pinch fine wires. AC 43.13-1B says that one broken wire in these areas is enough to replace the cable. For your airplane the judge is its maintenance manual."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "swage_and_gauge",
+   "caption": "من السلك إلى النهاية المكبوسة، ثم كيف تعرف أنها ما زالت سليمة. الأنبوب مرسوم أقصر من الحقيقة.",
+   "caption_en": "From the wire to the swaged terminal, and how you know that it is still sound. The tube is drawn shorter than life.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "سبعة أسلاك ملفوفة تصنع ضفيرة. وست ضفائر حول ضفيرة وسطى تصنع الكابل: هذا 7x7.",
+     "text_en": "Seven wires laid together make a strand. Six strands around a middle one make the cable: this is 7x7."
+    },
+    {
+     "at": 0.16,
+     "show": 0.25,
+     "text": "كابل 7x19 بالسُمك نفسه: سبع ضفائر أيضاً، لكن أسلاكها أكثر وأرفع، فينثني أسهل.",
+     "text_en": "A 7x19 cable of the same thickness: seven strands too, but with more and thinner wires, so it bends more easily."
+    },
+    {
+     "at": 0.28,
+     "show": 0.4,
+     "text": "يُثنى طرف الكابل ويُدفع في أنبوب النهاية حتى آخره. الشريط يعلّم العمق.",
+     "text_en": "The end of the cable is bent and pushed all the way into the tube of the terminal. The tape marks the depth."
+    },
+    {
+     "at": 0.43,
+     "show": 0.56,
+     "text": "تمر القوالب على الأنبوب، فيصير أرفع وأطول، ويختفي الخلوص بينه وبين الكابل.",
+     "text_en": "The dies pass along the tube; it becomes thinner and longer, and the clearance around the cable disappears."
+    },
+    {
+     "at": 0.59,
+     "show": 0.7,
+     "text": "مقطع الأنبوب يدخل الفتحة الأولى من المقياس، ولا يدخل الثانية. هذا كبس صحيح.",
+     "text_en": "The section of the tube enters the first opening of the gauge, and does not enter the second. This is correct swaging."
+    },
+    {
+     "at": 0.73,
+     "show": 0.82,
+     "text": "خط أحمر يعبر الحد. إذا ظهرت فيه فجوة بعد مدة فالكابل ينزلق من النهاية.",
+     "text_en": "A red line crosses the border. If a gap shows in it after a time, the cable is slipping out of the terminal."
+    },
+    {
+     "at": 0.85,
+     "show": 0.91,
+     "text": "القماش يمر فوق سلك مقطوع بقي في مكانه، ثم يعلق بسلك برز طرفه.",
+     "text_en": "The cloth passes over a broken wire that stayed in place, then catches on one whose end stands out."
+    },
+    {
+     "at": 0.935,
+     "show": 0.985,
+     "text": "وحين يُثنى الكابل يخرج الطرف الذي لم يجده القماش.",
+     "text_en": "And when the cable is bent, the end that the cloth did not find comes out."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كابل الجنيح، ونهايته المكبوسة عند الذراع الزاوي",
+   "label_en": "Show on the airplane: the aileron cable and its swaged terminal at the bellcrank",
+   "parts": [
+    "cable_terminal",
+    "aileron_cable",
+    "bellcrank",
+    "pulley"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "اسحب القماش لا يدك",
+   "title_en": "Pull the cloth, not your hand",
+   "text": "طرف السلك المقطوع حاد كالإبرة. ولا تقطع سلكاً بارزاً «حتى لا يعلق» ثم تترك الكابل: أنت أخفيت العلامة، ولم تصلح الكابل.",
+   "text_en": "The end of a broken wire is as sharp as a needle. And do not cut off a wire that stands out \"so that it does not catch\" and then leave the cable: you have hidden the sign, and the cable is not repaired."
+  },
+  {
+   "type": "check",
+   "q_ar": "مررت القماش على كابل قرب نهايته المكبوسة فلم يعلق، لكنك ترى شقاً رفيعاً كالشعرة على سلك. هل الكابل سليم؟",
+   "q_en": "You passed the cloth along a cable near its swaged terminal and it did not catch, but you see a hairline crack on a wire. Is the cable sound?",
+   "a_ar": "لا تحكم بسلامته. قد يكون سلكاً مقطوعاً بقي طرفاه في مكانهما. انظر بعدسة مكبرة، ثم يُرخى الكابل ويُثنى في ذلك الموضع. والمكان قرب نهاية مكبوسة، أي منطقة حرجة.",
+   "a_en": "Do not judge it sound. It may be a broken wire whose two ends stayed in place. Look with a magnifying glass, then have the cable slackened and bent at that place. The spot is near a swaged terminal, which is a critical area."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن يُكتفى بالقماش بلا نظر ولا ثني. ثم أن يُركّب كابل 7x7 مكان 7x19 لأن سُمكهما واحد. ثم أن يُدخل الكابل في النهاية من دون علامة عمق، فتُكبس على جزء قصير منه. ثم أن تُنسى العلامة الحمراء.\n\nالخلاصة: الكابل أسلاك كثيرة تتقاسم الحمل، والنهاية تمسكها بالكبس وحده. المقياس يثبت أن الكبس صحيح يوم صُنع، والعلامة الحمراء تثبت أنه ما زال صحيحاً، والقماش ثم النظر ثم الثني تكشف السلك المقطوع.",
+   "text_en": "The most common mistake is to be content with the cloth, with no look and no bend. Next is to fit a 7x7 cable in place of a 7x19 because their thickness is the same. Next is to push the cable into the terminal with no depth mark, so that it is swaged on a short piece of it. Next is to forget the red mark.\n\nSummary: a cable is many wires that share the load, and the terminal holds them by pressing alone. The gauge proves that the swaging was right on the day it was made, the red mark proves that it is still right, and the cloth, then the look, then the bend find the broken wire."
+  }
+ ],
+ "key_terms": [
+  "control_cable",
+  "cable_strand",
+  "swaged_terminal",
+  "swaging",
+  "go_no_go",
+  "slippage_mark",
+  "broken_wire",
+  "pulley",
+  "fairlead"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cable_terminal",
+  "aileron_cable",
+  "bellcrank",
+  "pulley",
+  "control_cable",
+  "trim_cable"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني الاسم 7x19؟",
+   "q_en": "What does the name 7x19 mean?",
+   "choices_ar": [
+    "19 ضفيرة بسبعة أسلاك",
+    "سبع بكرات و19 كابلاً",
+    "سبع ضفائر في كل منها 19 سلكاً",
+    "السُمك والطول"
+   ],
+   "choices_en": [
+    "19 strands of seven wires",
+    "Seven pulleys and 19 cables",
+    "Seven strands with 19 wires in each",
+    "The thickness and the length"
+   ],
+   "answer": 2,
+   "explain_ar": "الرقم الأول للضفائر والثاني للأسلاك في كل ضفيرة.",
+   "explain_en": "The first number is for the strands and the second for the wires in each strand."
+  },
+  {
+   "q_ar": "كابلان بالسُمك نفسه. لماذا يكون 7x19 أكثر مرونة من 7x7؟",
+   "q_en": "Two cables have the same thickness. Why is 7x19 more flexible than 7x7?",
+   "choices_ar": [
+    "لأن أسلاكه أرفع، فينثني كل سلك بإجهاد أقل",
+    "لأنه أطول",
+    "لأنه مطلي بالزيت",
+    "لأن ضفائره أقل"
+   ],
+   "choices_en": [
+    "Because its wires are thinner, so each bends with less stress",
+    "Because it is longer",
+    "Because it is coated with oil",
+    "Because it has fewer strands"
+   ],
+   "answer": 0,
+   "explain_ar": "الأسلاك الأكثر في السُمك نفسه أسلاك أرفع.",
+   "explain_en": "More wires in the same thickness are thinner wires."
+  },
+  {
+   "q_ar": "الأنبوب المكبوس دخل في فتحتي مقياس «تدخل ولا تدخل» كلتيهما. ماذا يعني هذا؟",
+   "q_en": "The swaged tube entered both openings of the go/no-go gauge. What does this mean?",
+   "choices_ar": [
+    "الكبس صحيح تماماً",
+    "الكابل قصير",
+    "الأنبوب لم يُكبس بعد",
+    "الكبس زائد والنهاية مرفوضة"
+   ],
+   "choices_en": [
+    "The swaging is exactly right",
+    "The cable is short",
+    "The tube has not been swaged yet",
+    "It is pressed too much, and the terminal is rejected"
+   ],
+   "answer": 3,
+   "explain_ar": "الفتحة الثانية يجب ألا تُدخل الأنبوب.",
+   "explain_en": "The second opening must not let the tube in."
+  },
+  {
+   "q_ar": "ماذا تعني فجوة في الخط الأحمر عند حد الكابل والأنبوب؟",
+   "q_en": "What does a gap in the red line at the border of cable and tube mean?",
+   "choices_ar": [
+    "الطلاء قديم فقط",
+    "الكابل ينزلق من النهاية",
+    "الكابل مشدود كما يجب",
+    "البكرة غير محاذية"
+   ],
+   "choices_en": [
+    "Only that the paint is old",
+    "The cable is slipping out of the terminal",
+    "The cable tension is right",
+    "The pulley is out of line"
+   ],
+   "answer": 1,
+   "explain_ar": "كان الخط متصلاً يوم الكبس، فكل فجوة حركة حدثت بعده.",
+   "explain_en": "The line was whole on the day of swaging, so any gap is movement that came later."
+  },
+  {
+   "q_ar": "لماذا لا يكفي القماش وحده لكشف السلك المقطوع؟",
+   "q_en": "Why is the cloth alone not enough to find a broken wire?",
+   "choices_ar": [
+    "لأن القماش يقطع الأسلاك",
+    "لأن الكابل ساخن",
+    "لأن طرفي السلك قد يبقيان في مكانهما فلا يعلق بهما شيء",
+    "لأن القماش لا يصل إلى الكابل"
+   ],
+   "choices_en": [
+    "Because the cloth cuts the wires",
+    "Because the cable is hot",
+    "Because the two ends of the wire may stay in place, and nothing catches on them",
+    "Because the cloth does not reach the cable"
+   ],
+   "answer": 2,
+   "explain_ar": "بعد القماش تنظر بعدسة، ثم يُثنى الكابل فيخرج الطرف.",
+   "explain_en": "After the cloth you look with a magnifying glass, and then the cable is bent so that the end comes out."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-72 (cable construction, 7 x 7 and 7 x 19, cable fittings), p. 7-74 (Figure 7-68, cable cross-sections), p. 7-75 (Figure 7-69, terminal fittings)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39 (Figure 2-65, cable construction), p. 2-40 (swaging procedure), p. 2-41 (Figures 2-68 to 2-70, insertion, gauging and shank dimensions before and after swaging; proof load; cable inspection)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, p. 7-30 (replacement cable of the same size and quality, cutting, swage-type terminals, never solder), p. 7-31 (Table 7-5, inspection, gauging and proof load), p. 7-32 (cable slippage in the terminal, painted junction)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, paragraph 7-149, p. 7-35 (critical fatigue areas, one broken wire, cloth, hairline crack, magnifying glass, bending; wires pinched by swaging), p. 7-37 (reference marks on swaged terminals)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Flight Controls, p. 7-6, and Figure 7-1 (surfaces moved by cables)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بناء كابلات 172S ونوع نهاياتها.",
+   "reason": "لم يُذكر في مصدر عام. الدرس يقول إن المقاس والنوع من كتالوج القطع، ولا يسمي بناء كابل بعينه في الطائرة."
+  },
+  {
+   "claim_ar": "السلك الأرفع ينثني حول البكرة بإجهاد أقل.",
+   "reason": "تعليل من مقاومة المواد. كتاب GEN يذكر أن 7x19 أكثر مرونة، ولا يشرح السبب."
+  },
+  {
+   "claim_ar": "معنى الفتحة التي يجب ألا تُدخل الأنبوب: كبس زائد.",
+   "reason": "المعنى العام لهذا المقياس. الكتابان يطلبان المقياس ولا يفصّلان معنى كل فتحة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

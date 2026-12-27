@@ -1,0 +1,333 @@
+{
+ "id": "E256",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 256,
+ "title_ar": "وصلات الأنابيب المفلطحة وغير المفلطحة",
+ "title_en": "Flared and flareless tube fittings",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميّز جسم الوصلة المبوّقة من جسم غير المبوّقة بالنظر.",
+  "أن يحدد أين يلمس المعدن المعدن في كل وصلة، وما عمل الجلبة فيها.",
+  "أن يشرح لماذا يرشح بوق السيارات على مخروط الطائرات مهما زاد الشد.",
+  "أن يرتب خطوات البحث في وصلة ترشح قبل أن يفكر في الشد."
+ ],
+ "objectives_en": [
+  "Tell the body of a flared fitting from that of a flareless fitting by looking.",
+  "Point to where metal touches metal in each fitting, and give the job of the sleeve.",
+  "Explain why a car flare weeps on an aircraft cone however much it is tightened.",
+  "Put in order the steps of looking into a weeping joint before thinking of tightening."
+ ],
+ "summary_ar": "وصلتان بصامولتين متشابهتين: واحدة تعصر بوقاً على مخروط، وأخرى تعضّ جلبتها أنبوباً مستقيماً. افتحهما بالمقطع، وتعلّم لماذا لا يوقف الشد الزائد رشحاً سببه سطح التماس.",
+ "summary_en": "Two fittings with nuts that look alike: one squeezes a flare onto a cone, and in the other the sleeve bites a straight tube. Cut them open, and learn why more tightening does not stop a weep that comes from the contact face.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "وصلتان متجاورتان على طاولة الورشة، وصامولتاهما متشابهتان. رُفع الضغط فبقيت الأولى جافة، ورشحت الثانية. شدّ المتدرب صامولة الثانية أكثر، فزاد الرشح. وحين فكّها وجد طرف الأنبوب متشققاً. السبب لم يكن في الصامولة. طرف الأنبوب شُكّل بأداة سيارات.\n\nالدرس E032 عرّفك بنوعي الوصلات باختصار. هنا نفتحهما بالمقطع ونسأل سؤالاً واحداً: أين يلمس المعدن المعدن؟",
+   "text_en": "Two joints side by side on the workshop bench, with nuts that look alike. The pressure went up: the first stayed dry and the second wept. The trainee tightened the second nut more, and it wept more. When he took it apart he found the end of the tube cracked. The nut was not the cause. The end of the tube had been formed with a car tool.\n\nLesson E032 introduced the two kinds of fitting briefly. Here we cut them open and ask one question: where does metal touch metal?"
+  },
+  {
+   "type": "text",
+   "heading": "نوعان تعرفهما من طرف الجسم",
+   "heading_en": "Two kinds, told apart by the end of the body",
+   "text": "في النوعين ثلاث قطع: جسم له أسنان، وصامولة، وجلبة (Sleeve) تنزلق على الأنبوب داخل الصامولة. الفرق فيما يحدث لطرف الأنبوب.\n\nفي الوصلة المبوّقة (Flared fitting)، وتسمى المفلطحة أيضاً، يُفتح الطرف على شكل بوق (Flare). وفي الوصلة غير المبوّقة (Flareless fitting) يبقى الأنبوب مستقيماً.\n\nانظر إلى الجسم وهو مفكوك. إن انتهى بمخروط بارز فهو للمبوّقة، وإن انتهى بطرف مستقيم فهو للأخرى. ولا يحل أحدهما محل الآخر.\n\nولا تنتظر من الأسنان أن تسد. أسنان هاتين الوصلتين غير مخروطية، وعملها أن تقرّب القطع فقط.",
+   "text_en": "Both kinds have three pieces: a body with threads, a nut, and a sleeve that slides on the tube inside the nut. The difference is what happens to the end of the tube.\n\nIn a flared fitting the end is opened into the shape of a horn, called a flare. In a flareless fitting the tube stays straight.\n\nLook at the body while it is apart. If it ends in a cone that sticks out, it is for a flared tube; if it ends straight, it is for the other kind. One does not take the place of the other.\n\nAnd do not expect the threads to seal. The threads of these two fittings have no taper, and all they do is draw the pieces together."
+  },
+  {
+   "type": "text",
+   "heading": "المبوّقة: بوق معصور بين مخروطين",
+   "heading_en": "Flared: a horn squeezed between two cones",
+   "text": "تدور الصامولة فتدفع الجلبة إلى الأمام. والجلبة تضغط ظهر البوق على مخروط الجسم. فيصير البوق معصوراً: المخروط من داخله والجلبة من خارجه. هذه هي السدادة كلها، معدن على معدن، على حلقة عريضة. لذلك لا يوضع أي معجون على المخروط ولا على البوق، لأنه يفصل بين المعدنين.\n\nوللجلبة عمل ثانٍ: تسند الأنبوب خلف البوق، فلا يتجمع الاهتزاز عند حافته.\n\nوالبوق يحتاج إلى مقاس صحيح. الصغير تماسه ضعيف وقد ينسحب من الوصلة. والكبير يدخل في طريق الأسنان. والمائل سببه أنبوب لم يُقطع عمودياً. أما الأنابيب الصغيرة من الألومنيوم اللين فتُطوى حافتها على نفسها. هذا هو البوق المزدوج (Double flare)، وهو أنعم ويتحمل الشد أكثر.",
+   "text_en": "The nut turns and pushes the sleeve forward. The sleeve presses the back of the flare onto the cone of the body. So the flare is squeezed: the cone inside it and the sleeve outside it. That is the whole seal, metal on metal, over a wide ring. That is why no compound goes on the cone or the flare: it would hold the two metals apart.\n\nThe sleeve has a second job: it supports the tube behind the flare, so that vibration does not gather at its edge.\n\nA flare needs the right size. One that is too small touches weakly and may pull out of the fitting. One that is too large gets in the way of the threads. A crooked one comes from a tube that was not cut square. On small tubes of soft aluminum the edge is folded back on itself. This is a double flare; it is smoother and stands tightening better."
+  },
+  {
+   "type": "text",
+   "heading": "زاويتان تبدوان متشابهتين",
+   "heading_en": "Two angles that look alike",
+   "text": "أداة الطائرات تفتح البوق بزاوية {{fact:tube.flare_aircraft}}، تُقاس من محور الأنبوب إلى جدار البوق. ومخروط الجسم بالزاوية نفسها. أما أداة السيارات فتفتحه بزاوية {{fact:tube.flare_car}}. الفرق صغير على العين، لكن السطحين لم يعودا متطابقين.\n\nالبوق الأوسع من مخروطه يلمسه عند أصله فقط، على خط ضيق، وبعده فراغ. فإذا زدت الشد ثنيت المعدن الرقيق بدل أن تسد به. لهذا تمنع كتب FAA أداة السيارات على أنابيب الطائرات. وعيب البوق لا يصلحه عزم أكبر.",
+   "text_en": "The aircraft tool opens the flare at an angle of {{fact:tube.flare_aircraft}}, measured from the axis of the tube to the wall of the flare. The cone of the body has the same angle. The car tool opens it at {{fact:tube.flare_car}}. The difference is small to the eye, but the two faces no longer match.\n\nA flare that is wider than its cone touches it only at its root, on a narrow line, and beyond that there is a gap. If you tighten more, you bend the thin metal instead of sealing with it. That is why the FAA books forbid the car tool on aircraft tubes. And more torque does not cure a bad flare."
+  },
+  {
+   "type": "text",
+   "heading": "غير المبوّقة: جلبة تعضّ",
+   "heading_en": "Flareless: a sleeve that bites",
+   "text": "يدخل الأنبوب المستقيم في الجسم حتى يستقر في قاعه. مقدمة الجلبة لها حافة قاطعة. حين تُشد الصامولة يضيّق شكل الجسم من الداخل هذه المقدمة، فتغوص الحافة قليلاً في ظاهر الأنبوب. العضة تمسك الأنبوب وتسد حوله.\n\nوالعضة الأولى تُصنع قبل التركيب، في عملية اسمها التثبيت المسبق (Presetting). تُشد الصامولة وأنت تدير الأنبوب بيدك ذهاباً وإياباً حتى لا يعود يدور، ثم تُكمَل بالمقدار المكتوب. بعدها تُفك الوصلة وتُفحص: قد تدور الجلبة حول الأنبوب، لكنها لا تتحرك على طوله. وانخفاض خفيف في الأنبوب عند العضة مقبول.\n\nأما الشد الزائد فيغرز الحافة عميقاً، فيضعف الأنبوب، وقد يقصه بعد ذلك الاهتزاز العادي في الطيران.",
+   "text_en": "The straight tube goes into the body until it rests on the bottom. The front of the sleeve has a cutting edge. As the nut is tightened, the inside shape of the body narrows this front, so the edge sinks a little into the outside of the tube. The bite holds the tube and seals around it.\n\nThe first bite is made before installation, in an operation called presetting. The nut is tightened while you turn the tube back and forth by hand, until the tube no longer turns; then the nut is turned on by the amount that is written. After that the joint is taken apart and checked: the sleeve may turn around the tube, but it does not move along it. A slight dip in the tube at the bite is acceptable.\n\nTightening too much drives the edge in deep, and weakens the tube, and the normal vibration of flight may then shear it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "flare_and_bite",
+   "caption": "مقطع في الوصلتين، وتحته أو بجانبه موضع التماس مكبّراً.",
+   "caption_en": "The two joints cut open, with the place of contact enlarged below or beside them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الوصلة المبوّقة مقطوعة: مخروط الجسم على اليسار، وطرف الأنبوب مفتوح كالبوق، وخلفه الجلبة داخل الصامولة.",
+     "text_en": "The flared joint cut open: the cone of the body on the left, the end of the tube opened like a horn, and behind it the sleeve inside the nut."
+    },
+    {
+     "at": 0.16,
+     "show": 0.32,
+     "text": "تدور الصامولة وتتقدم، فتدفع الجلبة البوق على المخروط. التماس يغطي وجه البوق كله، فلا يخرج السائل.",
+     "text_en": "The nut turns and moves forward, and the sleeve pushes the flare onto the cone. The contact covers the whole face of the flare, so no fluid gets out."
+    },
+    {
+     "at": 0.36,
+     "show": 0.52,
+     "text": "بوق فُتح بأداة سيارات، أوسع من المخروط. لا يلمسه إلا عند أصله، والباقي فراغ، والسائل يرشح.",
+     "text_en": "A flare opened with a car tool, wider than the cone. It touches only at its root, the rest is a gap, and the fluid weeps."
+    },
+    {
+     "at": 0.56,
+     "show": 0.68,
+     "text": "الوصلة غير المبوّقة: أنبوب مستقيم يستقر في قاع الجسم، وحوله جلبة لمقدمتها حافة قاطعة.",
+     "text_en": "The flareless joint: a straight tube rests on the bottom of the body, with a sleeve around it that has a cutting edge at its front."
+    },
+    {
+     "at": 0.72,
+     "show": 0.95,
+     "text": "تتقدم الصامولة، فيضيّق الجسم مقدمة الجلبة، وتعضّ حافتها ظاهر الأنبوب. العضة تمسكه وتسد حوله.",
+     "text_en": "The nut moves forward, the body narrows the front of the sleeve, and its edge bites the outside of the tube. The bite holds it and seals around it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على سيسنا 172S",
+   "heading_en": "On the Cessna 172S",
+   "text": "في 172S أنابيب معدنية كثيرة: من خزاني الجناحين إلى منتقي الوقود، ومن صمام توزيع الوقود إلى الأسطوانات. بعضها قد ينتهي بإحدى هاتين الوصلتين، وبعضها قد يتصل بطريقة أخرى، كخرطوم قصير يمسكه مشبكان. فأي نوع على أي خط؟ الجواب في كتالوج القطع ودليل الصيانة، لا في شكل الصامولة.\n\nويطلب دليل الطائرة مع أول تغيير للزيت والمرشح فحصاً عاماً لحجرة المحرك. وفيه تُفحص الخراطيم والأنابيب والوصلات بحثاً عن تسرب الزيت والوقود. فأول ما تبحث عنه عند كل وصلة هو الرطوبة أو أثرها الجاف.",
+   "text_en": "The 172S has many metal tubes: from the two wing tanks to the fuel selector, and from the fuel distribution valve to the cylinders. Some may end in one of these two fittings, and some may be joined in another way, such as a short hose held by two clamps. So which kind is on which line? The answer is in the parts catalog and the maintenance manual, not in the look of the nut.\n\nWith the first change of oil and filter, the airplane's handbook asks for a general inspection of the engine compartment. Hoses, tubes and fittings are checked in it for oil and fuel leaks. So the first thing to look for at every fitting is wetness, or the dry stain it leaves."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أنابيب معدنية ووصلاتها في خطوط الوقود والمكابح",
+   "label_en": "Show on the airplane: metal tubes and their fittings in the fuel and brake lines",
+   "parts": [
+    "wing_fuel_line",
+    "injector_line",
+    "fuel_return_line",
+    "fuel_strainer",
+    "brake_line"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "وصلة ترشح: ابحث ولا تشد",
+   "title_en": "A weeping joint: look, do not tighten",
+   "items": [
+    "أوقف النظام، وأزل الضغط من الخط، واتبع دليل الصيانة.",
+    "قارن شد الصامولة بالعزم المكتوب، ومفتاح ثانٍ يمسك جسم الوصلة.",
+    "إن كان العزم صحيحاً والرشح باقياً فلا تزده. فك الوصلة وانظر.",
+    "في المبوّقة افحص البوق كله: شق، أو خدش في داخله، أو حافة غير مستديرة. أي شق أو تشوه يعني أن البوق مرفوض.",
+    "في غير المبوّقة حرّك الجلبة على طول الأنبوب: إن تحركت فالعضة لم تمسك.",
+    "انظر إلى المخروط والجلبة والأسنان: وسخ، أو جرح، أو شق.",
+    "قبل الإغلاق صفّ الأنبوب مع الوصلة بيدك، ثم اختبر بالضغط كما يقول الدليل."
+   ],
+   "items_en": [
+    "Shut the system down, take the pressure off the line and follow the maintenance manual.",
+    "Compare the tightness of the nut with the torque that is written, with a second wrench holding the body.",
+    "If the torque is right and the joint still weeps, do not add to it. Take the joint apart and look.",
+    "On a flared joint check the whole flare: a crack, a scratch inside it, or an edge that is not round. Any crack or deformity means that the flare is rejected.",
+    "On a flareless joint try to move the sleeve along the tube: if it moves, the bite did not hold.",
+    "Look at the cone, the sleeve and the threads: dirt, a score or a crack.",
+    "Before you close it, line the tube up with the fitting by hand, then pressure test as the manual says."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الصامولة لا تسحب الأنبوب",
+   "title_en": "The nut does not pull the tube into place",
+   "text": "إن لم يصل الأنبوب إلى وصلته وحده فشكله أو طوله خطأ. سحبه بالصامولة يترك فيه شداً يبقى طوال عمره. ولا تجمع كذلك وصلة من سبيكة مع وصلة من سبيكة أخرى بلا مرجع، فتماس معدنين مختلفين يبدأ تآكلاً (الدرس E260).",
+   "text_en": "If the tube does not reach its fitting by itself, its shape or its length is wrong. Pulling it in with the nut leaves a strain in it that stays for its whole life. And do not join a fitting of one alloy to a fitting of another without a reference, because two different metals in contact start corrosion (lesson E260)."
+  },
+  {
+   "type": "check",
+   "q_ar": "فككت وصلة مبوّقة ترشح. البوق بلا شقوق، لكن أثر التماس فيه خط لامع ضيق عند أصله، والباقي باهت. ماذا تستنتج؟",
+   "q_en": "You take apart a flared joint that weeps. The flare has no cracks, but its contact mark is a thin bright line at its root and the rest is dull. What do you conclude?",
+   "a_ar": "المخروط لمس البوق على خط واحد لا على وجهه كله. فزاوية البوق أو شكله لا يطابقان المخروط. الشد لا يصلح ذلك، والحل بوق جديد بالأداة الصحيحة أو أنبوب جديد.",
+   "a_en": "The cone touched the flare on one line, not on its whole face. So the angle or the shape of the flare does not match the cone. Tightening does not cure that; the cure is a new flare with the right tool, or a new tube."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن يُعالج كل رشح بشدة أخرى. ثم أن تُستعمل أداة سيارات لأن البوق «يبدو صحيحاً». ثم أن يُشكَّل البوق قبل إدخال الصامولة والجلبة على الأنبوب، فلا تدخلان بعده. ثم أن تُركّب جلبة جديدة بلا تثبيت مسبق.\n\nالخلاصة: في المبوّقة يُعصر البوق بين مخروط وجلبة لهما زاويته. وفي غير المبوّقة تعضّ الجلبة أنبوباً مستقيماً. وفي النوعين سطح التماس هو الذي يسد، والصامولة تضغط فقط.",
+   "text_en": "The most common mistake is to treat every weep with one more pull on the wrench. Next is to use a car tool because the flare \"looks right\". Next is to form the flare before the nut and the sleeve are on the tube: they will not go on after it. Next is to install a new sleeve without presetting it.\n\nSummary: in a flared joint, the flare is squeezed between a cone and a sleeve that have its angle. In a flareless joint, the sleeve bites a straight tube. In both, the contact face does the sealing, and the nut only presses."
+  }
+ ],
+ "key_terms": [
+  "flared_fitting",
+  "flareless_fitting",
+  "fitting_sleeve",
+  "tube_flare",
+  "double_flare",
+  "sleeve_presetting",
+  "fluid_line",
+  "nut",
+  "torque"
+ ],
+ "facts_used": [
+  "tube.flare_aircraft",
+  "tube.flare_car"
+ ],
+ "parts": [
+  "wing_fuel_line",
+  "injector_line",
+  "fuel_return_line",
+  "fuel_strainer",
+  "brake_line"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يمنع التسرب في الوصلة المبوّقة؟",
+   "q_en": "What stops the leak in a flared fitting?",
+   "choices_ar": [
+    "أسنان الصامولة",
+    "معجون يوضع على المخروط",
+    "تماس البوق مع المخروط على حلقة عريضة",
+    "لون الوصلة"
+   ],
+   "choices_en": [
+    "The threads of the nut",
+    "Compound put on the cone",
+    "The contact of the flare with the cone over a wide ring",
+    "The color of the fitting"
+   ],
+   "answer": 2,
+   "explain_ar": "الأسنان تقرّب القطع فقط، والمعجون يفصل المعدنين.",
+   "explain_en": "The threads only draw the pieces together, and compound holds the two metals apart."
+  },
+  {
+   "q_ar": "بوق شُكّل بأداة سيارات، والمخروط مخروط طائرات. أين يلمس البوق المخروط؟",
+   "q_en": "A flare was formed with a car tool, and the cone is an aircraft cone. Where does the flare touch the cone?",
+   "choices_ar": [
+    "عند أصل البوق، على خط ضيق",
+    "على وجهه كله",
+    "عند حافته الخارجية فقط",
+    "لا يلمسه أبداً"
+   ],
+   "choices_en": [
+    "At the root of the flare, on a narrow line",
+    "On its whole face",
+    "Only at its outer edge",
+    "It never touches it"
+   ],
+   "answer": 0,
+   "explain_ar": "البوق أوسع من المخروط، فيبتعد عنه كلما اتجهت إلى الحافة.",
+   "explain_en": "The flare is wider than the cone, so it moves away from it as you go toward the edge."
+  },
+  {
+   "q_ar": "كيف تمسك الوصلة غير المبوّقة الأنبوب؟",
+   "q_en": "How does a flareless fitting hold the tube?",
+   "choices_ar": [
+    "بلصقه في الجسم",
+    "ببوق صغير لا يُرى",
+    "بأسنان محفورة على الأنبوب",
+    "بحافة الجلبة التي تغوص قليلاً في ظاهره"
+   ],
+   "choices_en": [
+    "By gluing it in the body",
+    "By a small flare that cannot be seen",
+    "By threads cut on the tube",
+    "By the edge of the sleeve, which sinks a little into its outside"
+   ],
+   "answer": 3,
+   "explain_ar": "شكل الجسم من الداخل يضيّق مقدمة الجلبة، فتعض الأنبوب المستقيم.",
+   "explain_en": "The inside shape of the body narrows the front of the sleeve, so it bites the straight tube."
+  },
+  {
+   "q_ar": "وصلة مشدودة بالعزم المكتوب وما زالت ترشح. ما الخطوة الصحيحة؟",
+   "q_en": "A joint is tightened to the written torque and still weeps. What is the right step?",
+   "choices_ar": [
+    "زيادة الشد قليلاً في كل مرة",
+    "إزالة الضغط ثم فكها وفحص البوق والجلبة",
+    "لف شريط حول الصامولة",
+    "وضع مانع تسرب على البوق"
+   ],
+   "choices_en": [
+    "Tighten a little more each time",
+    "Take the pressure off, then take it apart and check the flare and the sleeve",
+    "Wrap tape around the nut",
+    "Put sealant on the flare"
+   ],
+   "answer": 1,
+   "explain_ar": "السبب في سطح التماس، والشد الزائد قد يشق البوق أو يقطعه.",
+   "explain_en": "The cause is in the contact face, and overtightening may crack the flare or cut it off."
+  },
+  {
+   "q_ar": "بعد التثبيت المسبق وجدت أن الجلبة تدور حول الأنبوب ولا تتحرك على طوله. ماذا يعني ذلك؟",
+   "q_en": "After presetting you find that the sleeve turns around the tube but does not move along it. What does that mean?",
+   "choices_ar": [
+    "العضة فاشلة ويجب رمي الأنبوب",
+    "الأنبوب أقصر من اللازم",
+    "العضة أمسكت، والدوران وحده مقبول",
+    "يجب تحويلها إلى وصلة مبوّقة"
+   ],
+   "choices_en": [
+    "The bite failed and the tube must be thrown away",
+    "The tube is too short",
+    "The bite has taken hold, and turning alone is acceptable",
+    "It must be changed to a flared joint"
+   ],
+   "answer": 2,
+   "explain_ar": "المرفوض هو الحركة على طول الأنبوب، لأنها تعني أن الحافة لم تمسك.",
+   "explain_en": "What is rejected is movement along the tube, because it means that the edge did not hold."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-4 (single and double flare, size of the flare, crooked flare, aircraft tool and automotive tool, tube cut square, nut and sleeve put on first), p. 9-5 (double flare, presetting), p. 9-6 (Figures 9-10 and 9-11; presetting steps and checks)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-8 (machine threads do not seal, flared fittings, work of the sleeve, dissimilar alloys; Figure 9-14), p. 9-9 (flareless fittings, how the sleeve cuts into the tube, the two are not interchangeable), p. 9-10 (no compound on the faces, alignment before tightening; Figure 9-18), p. 9-12 (overtightening and undertightening; Figure 9-21), p. 9-14 (Figure 9-23, overtightened flareless nut, common faults, any crack in a flare is cause for rejection)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, paragraph 9-30 a and b, p. 9-18 (37-degree aviation tool, caution on the 45-degree automotive tool, line not forced into alignment by the nuts)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-23 (fuel line fittings are flared or flareless; a leaking fitting is not overtightened but depressurized, disconnected and inspected), p. 14-24 (fittings are not drawn together by threading)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel Distribution, p. 7-24; Section 8, Oil and Oil Filter Change, p. 8-15 (general inspection of hoses, metal lines and fittings in the engine compartment)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية بوق الطائرات {{fact:tube.flare_aircraft}} وزاوية بوق السيارات {{fact:tube.flare_car}}.",
+   "reason": "AC 43.13-1B ص 9-18 يسمي أداة الطائرات بهذه الزاوية، ورسم GEN 9-11 يبينها. لكن نص GEN ص 9-4 يعطي للأداة مدى يبدأ أقل بدرجتين. زاوية السيارات في الكتابين."
+  },
+  {
+   "claim_ar": "البوق الأوسع يلمس المخروط عند أصله فقط، وخط التماس الضيق علامة على ذلك.",
+   "reason": "استنتاج هندسي من الزاويتين. الكتابان يذكران عدم التطابق والإجهاد واحتمال الفشل، ولا يرسمان مكان التماس."
+  },
+  {
+   "claim_ar": "نوع الوصلة على كل خط في 172S.",
+   "reason": "من كتالوج القطع ودليل الصيانة، ولم يُفتحا. لذلك لا يحدد الدرس نوعاً."
+  },
+  {
+   "claim_ar": "مثال الوصلتين على طاولة الورشة.",
+   "reason": "مثال تعليمي من عندنا، وليس حادثة موثقة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
