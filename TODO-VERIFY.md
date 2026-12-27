@@ -815,3 +815,19 @@
 - **P208:** AFH gives no fixed order between the horn and the buffet. The order horn then buffet, and both almost together in a sudden pull, are inferred and listed in needs_review; an instructor who knows the 172S should confirm them.
 - **P209:** The statement that bank without pull does not raise the load factor is derived from the definition of load factor (PHAK Figure 5-53 is drawn for level turns). It is listed in needs_review.
 - **كلمات تنتظر اختيار المالك:** «إلغاء الإقلاع» بالقاموس و«الإقلاع المرفوض» بعنوان P195؛ «الانتفاخ» بالنص و«الارتفاع المفاجئ» بعنوان P199؛ «الهبوط القاسي» بالدرس P201 و«الهبوط العنيف» بفحص E.
+
+## 17 درس بعدها من القائمة الثانية (P210–P226، 2026-12-27)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 says both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was not touched.
+- **P214:** The general AFH procedure has a small push before leveling the wings, and the 172S procedure for a spiral in cloud (NAV3-IM p. 3-29) does not. The older 172S manual (IM p. 3-18) uses coordinated aileron and rudder there, while the newer one takes the feet off the pedals. The lesson gives the difference and puts the airplane's own handbook first; an instructor should confirm this.
+- **P215:** The upset limits are the FAA's training definition, not limits of the 172S; they stay needs_review until a person has looked at them.
+- **P217:** A flight instructor should confirm the clock trick and the gust habit, because no printed source was found for either.
+- **P222:** phak.cr5_b_kt, phak.crmid_alt, phak.crmid_tas and phak.crmid_gph are correct calculations, not numbers printed on a page, so they are not in facts_confirmed. A human should decide whether calculated values may stay as facts.
+- **P223:** The handbook contradicts itself: it states 20% on the increased distance but adds 320 and prints 2,240 / 3,240 / 260. The lesson follows the stated rule: 2,304 / 3,304 / 196. So phak.ldgx_tail, phak.ldgx_total and phak.ldgx_left are not printed on the page and are not in facts_confirmed; a human should approve keeping them.
+- **P224:** PHAK p. 5-37 contradicts PHAK pp. 5-36 and 11-19 on the protection below VA; the lesson follows p. 11-19. The lesson has no new facts, so there is no facts.d/P224.json.
+- **P225:** The AWH example contradicts its own rules (AUTO with CB and plain-language remarks), and p. 24-14 prints volcanic ash as VC where Table 24-3 has VA. One validator warning about bare numbers remains: clock times, runway number and code digits, not technical values.
+- **P226:** AWH p. 27-18 decodes WS020 as shear 'at 2,000 ft' while p. 27-15 says from the surface up to 2,000 ft; the lesson follows p. 27-15. AWH pp. 27-18 to 27-19 decode TSRA as 'rain showers', while RA is rain. The 06Z arrival is an exercise built on the printed forecast. One validator warning about bare numbers remains: days and hours of the code.
+- **أرقام محسوبة لا مطبوعة:** `phak.cr5_b_kt` و`phak.crmid_alt` و`phak.crmid_tas` و`phak.crmid_gph` (P222) و`phak.ldgx_tail` و`phak.ldgx_total` و`phak.ldgx_left` (P223) باقية «قيد التحقق» حتى يقرر شخص إذا الرقم المحسوب من رقمين مطبوعين يصير مؤكداً. ارتفاعا إكمال الاستعادة من الدوران اللولبي (P213) أضافهما المراجع، وانقرت صفحتاهما مرة ثانية قبل ما ينحفظان.
+- **كلمات تنتظر اختيار المالك:** «الدوران المغزلي» بعنوان P213 و«الدوران اللولبي» بالقاموس؛ «الغوص الحلزوني» بعنوان P214 و«النزول الحلزوني» بالقاموس؛ «التحكم المتقاطع» بعنوان P210 و«متقاطع الأوامر» بالقاموس. الدروس تذكر الاثنين.

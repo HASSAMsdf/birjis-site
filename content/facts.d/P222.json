@@ -1,0 +1,38 @@
+[
+ {
+  "key": "phak.cr5_b_kt",
+  "value": 101,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "needs_review",
+  "note": "محسوب من الرقم المطبوع: 116 mph على 1.15 = 100.9"
+ },
+ {
+  "key": "phak.crmid_alt",
+  "value": 6250,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "needs_review",
+  "note": "محسوب: منتصف 5000 و7500 = 6250"
+ },
+ {
+  "key": "phak.crmid_tas",
+  "value": 114.5,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "needs_review",
+  "note": "محسوب: منتصف 116 و113 = 114.5"
+ },
+ {
+  "key": "phak.crmid_gph",
+  "value": 6.8,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "needs_review",
+  "note": "محسوب: منتصف 6.9 و6.7 = 6.8"
+ }
+]
