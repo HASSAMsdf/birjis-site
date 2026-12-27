@@ -1112,6 +1112,8 @@ html.nlBadge .lvSh{padding-block-end:max(24px,env(safe-area-inset-bottom),var(--
    aircraft tab's empty frame stood here for as long as the script loaded, and the page then jumped to Home. Hidden, not taken out: the
    start-up code measures these boxes */
 html.boot .uiSky,html.boot .uiShowView,html.boot .view,html.boot .tabs,html.boot .uiMain,html.boot footer{visibility:hidden}
+#glPoster{background:#dfe6ee;color:#475463}   /* the model opens on this pale backdrop: no dark-to-pale flash at its first frame */
+#glPoster .glPosterBar{background:#c3cdd8}#glPoster .glPosterBar::after{background:#b45309}
 .glPoster.bootW{display:none}
 html.boot .glPoster.bootW{display:grid;position:fixed;background:none;pointer-events:none}
 </style>
@@ -1158,7 +1160,7 @@ html.boot .glPoster.bootW{display:grid;position:fixed;background:none;pointer-ev
       <label class="uiMsel"><span>زاوية العرض</span><select id="bView" aria-label="زاوية العرض">
         <option value="three">زاوية عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="engine">تكبير المحرك</option>
       </select></label>
-      <label class="uiMsel"><span>البيئة</span><select id="bEnv" aria-label="البيئة"><option value="hangar">الهنجر</option><option value="sky">في الجو</option><option value="studio">استوديو</option></select></label>
+      <label class="uiMsel"><span>البيئة</span><select id="bEnv" aria-label="البيئة"><option value="light">خلفية فاتحة</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option><option value="studio">استوديو</option></select></label>
       <label class="uiMsel"><span>لون الطلاء</span><select id="bLivery" aria-label="لون الطلاء">
         <option value="classic">أبيض وأزرق</option><option value="gold">أبيض وذهبي</option><option value="green">أبيض وأخضر</option>
         <option value="maroon">أبيض وعنابي</option><option value="sky">أزرق سماوي</option><option value="navy">أزرق داكن وأبيض</option><option value="raw">معدن</option>

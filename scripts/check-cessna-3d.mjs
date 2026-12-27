@@ -114,10 +114,10 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const paints = []; const nPaint = await ev(() => document.querySelector('#v3d select[data-s="paint"]').options.length);
   for (let i = 0; i < nPaint; i++) { await set("paint", String(i)); await settle(150); paints.push(await paintNow()); }
   R.paints = paints; ok(nPaint === 7 && new Set(paints.map((x) => x.split("/")[0])).size === 7, `${name}: 7 paints, 7 different body colours (${paints.join(" ")})`); await set("paint", "0"); await settle(150);
-  // the 3 environments: each has its own background and its own reflection map
-  const envs = {}; for (const e of ["studio", "hangar", "sky"]) { await set("env", e); await settle(300); envs[e] = await ev(() => ({ bg: __v3d.scene.background && __v3d.scene.background.uuid, env: __v3d.scene.environment && __v3d.scene.environment.uuid, calls: __v3d.stats().calls })); }
+  // the 4 environments: each has its own background and its own reflection map; the page opens on the pale one
+  const env0 = await ev(() => document.querySelector('#v3d select[data-s="env"]').value), envs = {}; for (const e of ["studio", "hangar", "sky", "light"]) { await set("env", e); await settle(300); envs[e] = await ev(() => ({ bg: __v3d.scene.background && __v3d.scene.background.uuid, env: __v3d.scene.environment && __v3d.scene.environment.uuid, calls: __v3d.stats().calls })); }
   R.environments = Object.fromEntries(Object.entries(envs).map(([k, v]) => [k, { drawCalls: v.calls }]));
-  ok(new Set(Object.values(envs).map((v) => v.env)).size === 3 && Object.values(envs).every((v) => v.env && v.bg) && new Set(Object.values(envs).map((v) => v.bg)).size === 3, `${name}: 3 environments, each with its own background and reflection map`); await set("env", "studio"); await settle(300);
+  ok(new Set(Object.values(envs).map((v) => v.env)).size === 4 && Object.values(envs).every((v) => v.env && v.bg) && new Set(Object.values(envs).map((v) => v.bg)).size === 4 && env0 === "light", `${name}: 4 environments, each with its own background and reflection map; it opens on the pale one (${env0})`); await settle(200);
 
   // explode: the parts move out and come back
   const where = () => ev(() => { const V = __v3d.camera.position.constructor; return Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => { const w = g.getWorldPosition(new V()); return [id, [w.x, w.y, w.z]]; })); });
@@ -141,7 +141,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   ok(alone.split(",").includes("rudder") && own && (await shownIds()) === rest0, `${name}: «اعزلها» shows the rudder alone, with what is mounted on it (${alone.slice(0, 80)}) and «أظهر الكل» brings back every part that showed before`);
   await set("system", "oil"); await settle(300); const oil = await ev(() => { const all = Object.values(__v3d.parts).filter((g) => g.userData.system === "oil" && !g.userData.detail /* the small ones come with the camera, see chooseSmall */); return [all.filter((g) => { for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).length, all.length]; }); await set("system", ""); await settle(200);
   ok(oil[1] > 0 && oil[0] === oil[1], `${name}: the oil system shows its ${oil[1]} parts, all mounted in the engine (${oil[0]} show)`);
-  const litBody = () => ev(() => { let m = null; __v3d.parts.fuselage.traverse((o) => { if (!m && o.isMesh && o.material.name === "paint") m = o.material; }); return m && { opacity: m.opacity, amber: m.emissive.getHexString() === "ffb23e" }; });
+  const litBody = () => ev(() => { let m = null; __v3d.parts.fuselage.traverse((o) => { if (!m && o.isMesh && o.material.name === "paint") m = o.material; }); return m && { opacity: m.opacity, amber: m.color.r > 0.6 && m.color.g < 0.4 && m.color.b < 0.05 && m.emissive.r > 0.6 && m.emissive.b < 0.05 }; });
   await set("pick", "fuselage"); await settle(150); const l0 = await litBody(); await press("xray"); const l1 = await litBody(); await press("xray"); const l2 = await litBody(); await pg.click("#v3d .vcard .x"); await settle(150);
   ok(l0 && l0.amber && l0.opacity === 1 && l1.amber && l1.opacity < 0.5 && l2.amber && l2.opacity === 1, `${name}: the chosen fuselage keeps its light and turns see-through with the inside view, and back (${JSON.stringify([l0, l1, l2])})`);
   // an inside part that is chosen can be seen: everything round it fades, a click on it is a click on it, and all comes back when the card closes

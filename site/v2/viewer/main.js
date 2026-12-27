@@ -60,7 +60,7 @@ function boot() {
 <div class="vmore" hidden>
  <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
  <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>
- <label>البيئة<select data-s="env"><option value="studio">استوديو</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option></select></label>
+ <label>البيئة<select data-s="env"><option value="light">خلفية فاتحة</option><option value="studio">استوديو</option><option value="hangar">الهنجر</option><option value="sky">في الجو</option></select></label>
  <label>الطلاء<select data-s="paint">${PAINTS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select></label>
  <label>جولة موجّهة<select data-s="tour"><option value="">—</option>${TOURS.map((t) => `<option value="${t.id}">${t.title}</option>`).join("")}</select></label>
  <label>الجودة<select data-s="q"><option value="auto">تلقائي</option><option value="low">منخفضة</option><option value="medium">متوسطة</option><option value="high">عالية</option></select></label>
@@ -122,7 +122,7 @@ function boot() {
     const grad = (a, b) => { const N = 64, d = new Uint16Array(N * 4), top = new THREE.Color(a), bot = new THREE.Color(b), h = THREE.DataUtils.toHalfFloat;
       for (let i = 0; i < N; i++) { const c = bot.clone().lerp(top, i / (N - 1)); d.set([h(c.r), h(c.g), h(c.b), h(1)], i * 4); }
       const t = new THREE.DataTexture(d, 1, N, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.colorSpace = THREE.LinearSRGBColorSpace; t.needsUpdate = true; return t; };
-    const BG = { studio: grad("#2b2d35", "#101013"), hangar: grad("#3a3e46", "#1d1e21"), sky: grad("#4f8fdc", "#dcecfb") };
+    const pale = new THREE.Color().setRGB(0.8455, 1.1322, 1.638) /* comes out of the tone mapping as #dfe6ee, the app's own backdrop */, BG = { light: grad(pale, pale), studio: grad("#2b2d35", "#101013"), hangar: grad("#3a3e46", "#1d1e21"), sky: grad("#4f8fdc", "#dcecfb") };
     const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.95 })); floor.position.y = -0.002; scene.add(floor);
     const hangar = new THREE.Group(); { const g = new THREE.GridHelper(28, 28, 0x3a3d44, 0x26282d); g.position.y = 0.001; hangar.add(g); const wallM = new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.9, side: THREE.BackSide });
       const w = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 9, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1), wallM); w.position.y = 4.4; hangar.add(w);
@@ -145,10 +145,10 @@ function boot() {
     // parts taken apart or shown alone do not carry their neighbours' shade (a selected part wears a copy of its material, so the meshes are walked too)
     const shaded = () => { const k = mode.explode || mode.iso ? 0 : 1; skin.forEach((m) => (m.aoMapIntensity = k)); M.root.traverse((o) => { if (o.isMesh && o.material.aoMap) o.material.aoMapIntensity = k; }); };
     // the floor and the shadow on the ground follow both the environment and the engine lab (the lab shows the engine alone, in the air)
-    let envNow = "studio"; const ground = () => { floor.visible = envNow === "studio" && !anim.lab; shadow.visible = envNow !== "sky" && !anim.lab; };
-    function setEnv(e) { const E = ENVS[e]; envNow = e; scene.background = BG[e]; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; ground();
+    let envNow = "light"; const ground = () => { floor.visible = envNow === "studio" && !anim.lab; shadow.visible = envNow !== "sky" && !anim.lab; };
+    function setEnv(e) { const E = ENVS[e]; envNow = wrap.dataset.env = e; scene.background = BG[e]; shadowM.opacity = e === "light" ? 0.42 : 1; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; ground();
       scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
-    setEnv("studio"); contactShadow();
+    setEnv("light"); contactShadow();   // the pale backdrop is the owner's choice (2026-12-27): a small part stands out on it
     // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
     // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready.
     // A new sheet comes with its shade switched on (shade.js), so shaded() says again whether it shows (not while the parts are apart or one is shown alone)
@@ -183,7 +183,7 @@ function boot() {
     // highlights. A lit mesh wears a private copy of its material; `glow` keeps the material under it. Which light a mesh wears is worked out in one place
     // from everything that asks for one (the part chosen, the part under the pointer, the parts of a tour step or of a lesson link, the system picked), the
     // nearest part first: a pointer that leaves a part gives back the light that was there before it, and a parent's light never wipes its child's
-    const glow = new Map(), LIT = { sel: [0xffb23e, 0.55], hov: [0x6fe3f5, 0.25] }, linked = new Set();
+    const glow = new Map(), AMBER = new THREE.Color().setRGB(0.86, 0.27, 0.004), LIT = { sel: [AMBER.getHex(), 0.42], hov: [0x6fe3f5, 0.25] }, linked = new Set();
     const base = (o) => glow.get(o) || o.material, setBase = (o, m) => { if (glow.has(o)) glow.set(o, m); else o.material = m; };
     // the chosen, hovered and linked lights cover the parts mounted in that part; the system's colour is the mesh's own part's only (an oil filter on the
     // engine is an oil part, an aileron on the wing a control surface)
@@ -193,8 +193,11 @@ function boot() {
     // force: the materials under the lights have changed (see-through shell, cutaway, paint, environment, the lab's casing), so every copy is made again from them
     function relight(force) { M.root.traverse((o) => { if (!o.isMesh || o.userData.fx) return; const b = base(o), L = "emissive" in b ? lightOf(o) : null /* basic materials (the flowing fuel line) have no emissive */, key = L ? L[0] + ":" + L[1] : "";
         if ((!force && key === (o.userData.lit || "")) || (!L && !glow.has(o))) return;
-        if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); } o.userData.lit = key; if (!L) return;
-        const m = b.clone(); if (veiled && solid(o)) Object.assign(m, own(b)); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
+        if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); o.renderOrder = 0; } o.userData.lit = key; if (!L) return;
+        const m = b.clone(), sel = L === LIT.sel; o.renderOrder = 0;
+        if (sel) { const q = own(b), faded = b.opacity < q.opacity;   // the part asked for is solid whatever is faded round it, and wears a plain strong amber: a glow alone cannot tint white paint. The skin alone stays see-through in the inside view, or it would hide what is in it
+          m.opacity = !faded || veiled ? q.opacity : Math.min(q.opacity, 0.48); m.transparent = q.transparent || veiled || m.opacity < 1; m.depthWrite = m.opacity === q.opacity ? q.depthWrite : false; if (veiled || faded) o.renderOrder = 6; }   // drawn after the faded ones, so no grey veil lies over its colour
+        if (sel && b !== mats.glass) { m.color.copy(AMBER); m.metalness = 0; m.roughness = Math.max(m.roughness, 0.6); if (m.clearcoat) m.clearcoat = 0; } else if (sel && own(b).color) m.color.copy(own(b).color); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
         m.emissive = new THREE.Color(L[0]); m.emissiveIntensity = L[1]; glow.set(o, b); o.material = m; }); req(); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material))
@@ -295,8 +298,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // round it (veiled). The parts asked for wear private copies of their materials (relight), which keep them solid. Not in the cutaway, the lab, a system or a part shown alone
     const around = () => mode.xray && !mode.cut && !mode.lab && !mode.iso && !mode.system && (!!selected?.userData.internal || [...linked].some((g) => g.userData.internal));
     const solid = (o) => { for (let g = partOf(o); g; g = partOf(g.parent)) if (g === selected || linked.has(g)) return true; return false; };
+    const VEIL = new THREE.Color().setRGB(0.2, 0.25, 0.31);
     function ghost(k = 0.12) { veiled = around(); const see = mode.xray || !!mode.system;
-      for (const m of WORN) { const o = own(m), on = veiled || (see && SHELL.includes(m)); m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
+      for (const m of WORN) { const o = own(m), on = veiled || (see && SHELL.includes(m)); m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite;
+        const veil = on && envNow === "light" && m.color; if (veil && !o.color) { o.color = m.color.clone(); m.color.copy(VEIL); } else if (!veil && o.color) { m.color.copy(o.color); o.color = null; }   // on the pale backdrop a faded white shape would vanish: it fades to grey
+        if (veil) m.opacity = Math.min(o.opacity, 0.14); m.needsUpdate = true; } relight(true); }
     // what shows is decided here, in one place, from everything that is on (the inside view, the cutaway, a system, a part shown alone, the engine lab,
     // the view from the cabin, the part chosen), so that no mode undoes another one's work
     const CABIN_IN = new Set(["seats_rails", "control_wheel", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls",
@@ -446,7 +452,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
     more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
-      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); relight(true); } else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); relight(true); }
+      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); ghost(); } else if (s === "paint") { for (const m of [mats.paint, mats.plastic]) (own(m).color || m.color).set(PAINTS[v][1]); relight(true); }
       else if (s === "tour") { if (v) shut(); tour(v); } else if (s === "pick") { if (v) { if (stage.clientWidth < 720) shut(); select(v); } } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);

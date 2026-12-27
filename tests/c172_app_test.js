@@ -118,7 +118,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       await pg.evaluate('GL.reset()'); await pg.waitForTimeout(600); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
-    ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
+    ok(await pg.evaluate('GL.getEnv()+document.getElementById("bEnv").value') === 'lightlight' && !(await pg.evaluate('!!GL.ap()')), 'the parts page opens on the pale backdrop, and the hangar is not built before it is chosen');
+    await pg.evaluate('GL.setEnv("hangar")'); await pg.waitForTimeout(600);
+    ok(await hangarBlocks(pg) === 0, 'hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
     const pt = await pg.evaluate(() => { const p = GL.project('c7_fuselage'), r = document.getElementById('gl').getBoundingClientRect(); return p && p.ok ? { x: r.left + p.x, y: r.top + p.y } : null; });
     ok(!!pt, 'the fuselage is on screen');
     if (pt) { await pg.mouse.click(pt.x, pt.y); await pg.waitForTimeout(700); const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_'), 'a click on the model picks a Cessna part: ' + sel); }
@@ -289,7 +291,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(await pg.evaluate('!S.flow&&GLOK&&!GL.dbg().root.parent.getObjectByName("c7xFlow").visible'), 'E4: a second press turns the Cessna\'s airflow off'); }
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
       ok(await pg.evaluate('GLOK'), `dock ${id} on the Cessna: 3D still on`); }
-    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {
+    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar', 'light']], ['bLivery', ['gold', 'classic']]]) {
       for (const v of vals) { await pg.evaluate(`(()=>{ const e=document.getElementById(${JSON.stringify(sel)}); e.value=${JSON.stringify(v)}; e.dispatchEvent(new Event("change",{bubbles:true})); })()`); await pg.waitForTimeout(350);
         ok(await pg.evaluate('GLOK'), `dock ${sel}=${v} on the Cessna: 3D still on`); } }
     // E1 (186p): the engine lab, a button in «المزيد» on the Cessna only. Clicked: the engine alone and enlarged, the crankshaft turned

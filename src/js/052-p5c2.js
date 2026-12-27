@@ -40,13 +40,15 @@ const GL = !HAS3D ? null : (()=>{
     const t=new THREE.CanvasTexture(cv); t.mapping=THREE.EquirectangularReflectionMapping; return t;
   }
   function applyEnv(){
-    if(!B||lent) return; const dk=isDark(), e=dk?env.dark:env.light;
+    if(!B||lent) return; const dk=isDark()&&!lite(), e=dk?env.dark:env.light;   /* the paint mirrors a day sky on the pale backdrop */
     B.mats.forEach(m=>{ m.envMap=e; m.envMapIntensity=dk?0.6:0.42; m.needsUpdate=true; });
   }
 
 
-  /* ---------- environment: sky dome, apron and runway, clouds (hangar / in flight / studio) ---------- */
-  let envMode="hangar", sky=null, apron=null, runway=null, clouds=null, airport=null;
+  /* ---------- environment: sky dome, apron and runway, clouds (light / hangar / in flight / studio) ---------- */
+  /* "light" = a plain pale backdrop with the aircraft's shadow on the ground, what the page opens with (the owner's choice, 2026-12-27: a small part stands out on it) */
+  const LITE=new THREE.Color(0xdfe6ee), AMB=new THREE.Color(0.86,0.27,0.004), GHOST=new THREE.Color(0.2,0.25,0.31), lite=()=>envMode==="light";
+  let envMode="light", sky=null, apron=null, runway=null, clouds=null, airport=null;
   function cTex(w,h,draw,rep){ const cv=document.createElement("canvas"); cv.width=w; cv.height=h; draw(cv.getContext("2d"),w,h); const t=new THREE.CanvasTexture(cv); t.encoding=THREE.sRGBEncoding; t.wrapS=t.wrapT=THREE.RepeatWrapping; if(rep) t.repeat.set(rep[0],rep[1]); t.anisotropy=Math.min(8,ren.capabilities.getMaxAnisotropy()); return t; }
   function noise(g,w,h,n,a,b){ for(let i=0;i<n;i++){ const v=a+Math.random()*(b-a)|0; g.fillStyle="rgb("+v+","+v+","+v+")"; g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2); } }
   function makeEnv(){
@@ -71,13 +73,13 @@ const GL = !HAS3D ? null : (()=>{
     apron.material.color.set(dk?"#5a6168":"#ffffff"); runway.material.color.set(dk?"#8c9196":"#ffffff"); clouds.material.color.set(dk?"#6f7d8c":"#ffffff");
     if(scene.fog) scene.fog.color.set(dk?"#1a2636":"#dfeaf4"); if(airport) airport.setNight(dk);
     const nite=dk&&envMode==="hangar", apt=envMode==="hangar"&&!dk;   /* the day hangar is pale concrete and white steel, so it gets a little less light and exposure than the studio */
-    const stg=envMode==="stage"; hemi.intensity=stg?0.62:nite?0.3:apt?0.5:0.55; key.intensity=stg?1.9:nite?0.7:apt?1.3:1.55; key.color.set(stg?"#eaf2ff":nite?"#ffe0b0":"#fff6ea"); ren.toneMappingExposure=apt?0.86:1.0;
+    const stg=envMode==="stage", lt=lite(); hemi.intensity=stg?0.62:lt?0.5:nite?0.3:apt?0.5:0.55; key.intensity=stg?1.9:lt?1.25:nite?0.7:apt?1.3:1.55; key.color.set(stg?"#eaf2ff":nite?"#ffe0b0":"#fff6ea"); ren.toneMappingExposure=lt?0.84:apt?0.86:1.0;
     dirty=true; shDirty=true;
   }
   function applyEnvMode(){
-    if(!sky) return; const m=envMode, on=m!=="studio"&&m!=="stage";   /* "stage" = the Home screen: no sky, floor or fog, the page behind the canvas is the backdrop */
+    if(!sky) return; const m=envMode, on=m==="hangar"||m==="sky"; scene.background=m==="light"?LITE:null;   /* "stage" = the Home screen: no sky, floor or fog, the page behind the canvas is the backdrop */
     sky.visible=on; apron.visible=false; runway.visible=false; clouds.visible=m==="sky"; if(airport) airport.group.visible=m==="hangar";
-    if(ground) ground.visible=m==="studio"; if(grid) grid.visible=m==="studio";
+    if(ground) ground.visible=m==="studio"||m==="light"; if(grid) grid.visible=m==="studio";
     scene.fog=on?new THREE.Fog(isDark()?0x1a2636:0xdfeaf4,m==="hangar"?R0*4:R0*3,m==="hangar"?Math.max(R0*20,2600):R0*16):null;
     if(clouds) clouds.position.y=-R0*0.9;
     const gv=(m==="sky"||m==="stage")?1:0; ["gear_nose","gear_main","wheels"].forEach(id=>{ animV[id]=gv; animPlay[id]=false; });
@@ -333,17 +335,20 @@ const GL = !HAS3D ? null : (()=>{
       if(isInt&&!(B.c7&&lay!=="int")) col.lerp(css("--"+sys),/^ed/.test(u.mk)?0.1:0.62);   /* (ed) detailed parts keep their own colours; (c7, E5) the Cessna's inside keeps the model's colours outside the X-ray view (engine lab, cutaway, a tour's system step), as /c172/ shows it */
       else if(flt!=="all"&&sys===flt) col.lerp(css("--"+sys),0.5);
       /* (v30) an added glow cannot tint white paint (a white surface is already saturated), so the picked part takes the accent colour itself and the rest of the aircraft steps back */
-      if(!isInt&&lay!=="int"&&!/^ed/.test(u.mk)){ if(pick) col.lerp(acc,0.9).multiplyScalar(0.72); else if(s.sel) col.multiplyScalar(0.52);   /* a little darker than the accent: the light would wash a bright amber out to cream */ }
+      if(!isInt&&lay!=="int"&&!/^ed/.test(u.mk)){ if(pick) col.lerp(acc,0.9).multiplyScalar(0.72); else if(s.sel) col.multiplyScalar(lite()?0.7:0.52);   /* a little darker than the accent: the light would wash a bright amber out to cream */ }
       else if(isInt&&!/^ed/.test(u.mk)&&s.sel&&!pick) col.multiplyScalar(0.5); else if(isInt&&pick&&s.around) col.lerp(acc,0.6);   /* (v32) X-ray: a picked system (hydraulics, fuel...) was lost among the cabin interior */
+      const amb=B.c7&&pick;   /* the Cessna: the part chosen is painted a plain strong amber on every backdrop, small ones too. Its own reflections are taken down, they washed the amber out to cream */
+      if(amb) col.copy(AMB);
       m.color.copy(col);
       /* dark paints reflect the sky too strongly and turn pale; scale the reflection with the colour brightness (white paint keeps the full value) */
-      m.envMapIntensity=(isDark()?0.6:0.42)*(0.25+0.75*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
-      if(m.isMeshPhysicalMaterial) m.clearcoat=0.55*(0.3+0.7*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
+      m.envMapIntensity=amb?0.12:(isDark()&&!lite()?0.6:0.42)*(0.25+0.75*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
+      if(m.isMeshPhysicalMaterial) m.clearcoat=amb?0:0.55*(0.3+0.7*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
       let op=1;
-      if(lay==="int"&&!isInt) op=0.1;
+      if(lay==="int"&&!isInt) op=amb?0.48:0.1;
       if(flt!=="all"&&sys!==flt) op=Math.min(op,0.12);
       if(iso&&!iso.has(id)) op=Math.min(op,(s.ghost&&s.ghost[id])||(isInt?0.02:0.1));   /* (ed) around an isolated detailed part the cabin and other interiors almost vanish */   /* (ed) a structural part keeps the wing itself faintly visible */
-      m.opacity=op; const tr=op<1; if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } m.depthWrite=op>=0.5;
+      if(op<0.5&&lite()&&!pick){ m.color.copy(GHOST); m.envMapIntensity=0.05; if(m.isMeshPhysicalMaterial) m.clearcoat=0; op=Math.min(0.14,op*1.3); }   /* what is faded: a grey veil, white on a pale backdrop would vanish */
+      m.opacity=op; u.top=amb&&(lay==="int"||!!iso); const tr=op<1||u.top;   /* u.top: drawn after everything faded round it, so no grey veil lies over its colour */ if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } m.depthWrite=op>=0.5;
       if(B.c7){ const sd=s.around&&op<0.5?THREE.FrontSide:THREE.DoubleSide; if(m.side!==sd){ m.side=sd; m.needsUpdate=true; } }   /* what is faded round the chosen part is drawn with one side of each surface: half the work */
       m.emissive.setRGB(0,0,0);
       if(u.mk==="nav") m.emissive.set("#FFF4D6").multiplyScalar(0.8);
@@ -351,7 +356,7 @@ const GL = !HAS3D ? null : (()=>{
       else if(u.mk==="navR") m.emissive.set("#22FF66").multiplyScalar(0.9);
       else if(u.mk==="beacon") m.emissive.set("#FF2020").multiplyScalar(0.9);
       else if(u.em) m.emissive.copy(linCol(u.em));   /* (c7, E5) the Cessna's own glow (the displays), at the model's intensity */
-      if(pick) m.emissive.copy(acc).multiplyScalar(0.32);
+      if(pick){ if(amb) m.emissive.copy(AMB).multiplyScalar(0.42); else m.emissive.copy(acc).multiplyScalar(0.32); }
       else if(id===hoverId) m.emissive.copy(acc).multiplyScalar(0.2);
       u.em0=m.emissive.clone();
     });
@@ -371,6 +376,7 @@ const GL = !HAS3D ? null : (()=>{
     pick=[];
     B.root.traverse(m=>{
       const u=m.userData; if(!u||!u.id||!m.material) return;
+      if(B.c7) m.renderOrder=m.material.userData.top?6:0;
       if(u.layer==="int") m.visible=(lay==="int"||!!s.intOn)&&!(s.far&&s.far.has(m));   /* (c7) the Cessna's engine lab (186p) shows its internal parts without the X-ray ghosting (s.intOn) */
       if(u.edSel) m.visible=(s.sel===u.id);   /* (ed) exaggerated or coloured detail models show only while their part is selected */
       if(m.visible&&(m.material.opacity>=0.5||(s.around&&u.layer==="int"))) pick.push(m);   /* (c7) s.around: the inside parts faded round the chosen one still take a tap (hitId puts the solid one first) */
@@ -559,7 +565,7 @@ const GL = !HAS3D ? null : (()=>{
       finally{ ren.setScissorTest(false); ren.setViewport(0,0,cvs.width/q,cvs.height/q); if(on){ ren.render(scene,cam); } }
       return true; },
     envTex:()=>env?(isDark()?env.dark:env.light):null,
-    setEnv:m=>{ envMode=(m==='airport'?'hangar':m); if(envMode==='hangar') ensureHangar(); applyEnvMode(); }, getEnv:()=>envMode,
+    setEnv:m=>{ envMode=(m==='airport'?'hangar':m); if(envMode==='hangar') ensureHangar(); applyEnvMode(); if(B&&!lent){ applyEnv(); sync(); } }, getEnv:()=>envMode,
     lazyHangar:v=>{ lazyHangar=!!v; }, prepHangar:()=>{ if(!airport) ensureHangar(); return !!airport; },
     lost:()=>ctxLost, hasBuild:k=>!!builds[k], prepEd:()=>{ if(B&&typeof edEnsure==="function"&&B.ed!==2){ edEnsure(B,true); sync(); } return B?B.ed:0; },
     setAnim:(id,v,play)=>{ animV[id]=Math.max(0,Math.min(1,v)); animPlay[id]=!!play; dirty=true; shDirty=true; },
