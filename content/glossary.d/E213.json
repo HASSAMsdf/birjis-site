@@ -1,0 +1,37 @@
+[
+ {
+  "id": "constant_speed_propeller",
+  "en": "Constant-speed propeller",
+  "ar": "المروحة ثابتة السرعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "ground_adjustable_propeller",
+  "en": "Ground-adjustable propeller",
+  "ar": "المروحة المعدَّلة على الأرض",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "propeller_governor",
+  "en": "Propeller governor",
+  "ar": "منظم المروحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "propeller_control",
+  "en": "Propeller control (RPM lever)",
+  "ar": "ذراع المروحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "manifold_pressure",
+  "en": "Manifold pressure (gauge)",
+  "ar": "ضغط المجمّع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

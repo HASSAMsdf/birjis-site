@@ -1,0 +1,23 @@
+[
+ {
+  "id": "strut_orifice_hole",
+  "en": "Strut orifice",
+  "ar": "فتحة الدعامة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "wiper_ring",
+  "en": "Wiper ring",
+  "ar": "الحلقة الماسحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "snubbing",
+  "en": "Snubbing (rebound damping)",
+  "ar": "كبح الارتداد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

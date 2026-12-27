@@ -1,0 +1,34 @@
+[
+ {
+  "id": "spark_plug_reach",
+  "en": "Spark plug reach",
+  "ar": "طول سنّ الشمعة",
+  "ata": "74",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "insulator_nose",
+  "en": "Insulator nose",
+  "ar": "أنف العازل",
+  "ata": "74",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "hot_plug",
+  "en": "Hot spark plug",
+  "ar": "الشمعة الساخنة",
+  "ata": "74",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "cold_plug",
+  "en": "Cold spark plug",
+  "ar": "الشمعة الباردة",
+  "ata": "74",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]
