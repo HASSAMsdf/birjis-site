@@ -1,0 +1,307 @@
+{
+ "id": "P202",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 202,
+ "title_ar": "الدوران المفاجئ على الأرض",
+ "title_en": "The ground loop",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف الدوران المفاجئ على الأرض، ويذكر أربعة أسباب للانحراف الأول.",
+  "أن يفسر، بمكان مركز الثقل من العجلتين الرئيسيتين، لماذا تستقيم طائرة العجلة الأمامية أكثر من طائرة عجلة الذيل.",
+  "أن يشرح متى تفقد سيسنا 172S هذه الميزة.",
+  "أن يرتب جواب الطيار على الانحراف: الدفة والجنيحان معاً، والفرامل آخراً."
+ ],
+ "objectives_en": [
+  "To define a ground loop and name four causes of the first swerve.",
+  "To explain, from the place of the center of gravity relative to the main wheels, why a nosewheel airplane straightens better than a tailwheel airplane.",
+  "To explain when the Cessna 172S loses this advantage.",
+  "To put the pilot's answer to a swerve in order: rudder and ailerons together, and the brakes last."
+ ],
+ "summary_ar": "الدوران المفاجئ على الأرض انحراف صغير لم يوقفه الطيار في بدايته. مكان مركز الثقل من العجلات يقرر إن كان الانحراف يموت وحده أو يكبر. تعلّم لماذا سيسنا أقل عرضة له، ومتى تفقد هذه الميزة.",
+ "summary_en": "A ground loop is a small swerve that the pilot did not stop at its beginning. The place of the center of gravity relative to the wheels decides whether the swerve dies out by itself or grows. Learn why the Cessna is less prone to it, and when it loses this advantage.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "لمست العجلات، فارتخت قدما الطالب على الدواستين. انحرف الأنف قليلاً، ثم أكثر، وفي لحظات كانت الطائرة تنظر إلى العشب بجانب المدرج. لم يحدث هذا في الجو، بل على الأرض وبعد أن ظن أن الهبوط انتهى.\n\nهذا هو الدوران المفاجئ على الأرض (Ground loop): دوران لا يسيطر عليه الطيار أثناء حركة الطائرة على الأرض. قد يحدث في الدرج والإقلاع، وأكثر ما يحدث في الجري بعد الهبوط.",
+   "text_en": "The wheels touched, and the student's feet went slack on the pedals. The nose moved a little to one side, then more, and moments later the airplane was looking at the grass beside the runway. This did not happen in the air, but on the ground, after he thought the landing was over.\n\nThis is the ground loop: a turn that the pilot does not control while the airplane is moving on the ground. It can happen while taxiing and on takeoff, and it happens most of all in the roll after landing."
+  },
+  {
+   "type": "text",
+   "heading": "مركز الثقل والعجلات",
+   "heading_en": "The center of gravity and the wheels",
+   "text": "كل دوران كهذا يبدأ بانحراف صغير (Swerve). والسؤال: هل يموت الانحراف وحده أم يكبر؟ الجواب في مكان مركز الثقل (CG) من العجلتين الرئيسيتين.\n\nفي طائرة العجلة الأمامية، ومنها سيسنا 172S، يقع مركز الثقل أمام العجلتين الرئيسيتين. الكتلة تكمل طريقها إلى الأمام، والإطارات خلفها تشدها، فتستقيم الطائرة كعربة تجرها خلفك. وفي طائرة عجلة الذيل (Tailwheel) يقع مركز الثقل خلف العجلتين، فتحاول الكتلة أن تسبقهما، كعربة تدفعها أمامك وتنحرف عن يدك. كلما كبرت الزاوية كبرت القوة التي تزيدها.",
+   "text_en": "Every such turn begins with a small swerve. The question is: does the swerve die out by itself, or does it grow? The answer is in the place of the center of gravity (CG) relative to the main wheels.\n\nIn a nosewheel airplane, and the Cessna 172S is one, the center of gravity is ahead of the main wheels. The mass goes straight on, the tires behind it hold it back, and the airplane straightens like a cart that you pull behind you. In a tailwheel airplane the center of gravity is behind the main wheels, so the mass tries to get ahead of them, like a cart that you push in front of you and that slips off to one side. The larger the angle, the larger the force that increases it."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ground_loop_cg",
+   "caption": "انحراف صغير واحد في أربع حالات: الدائرة مركز الثقل، والعجلات المضيئة هي التي تمسك الأرض",
+   "caption_en": "One small swerve in four cases: the round mark is the center of gravity, and the lit wheels are the ones that hold the ground",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "انحراف صغير إلى اليسار. الكتلة تريد أن تكمل إلى الأمام، والإطارات المحملة تشدها إلى الخلف.",
+     "text_en": "A small swerve to the left. The mass wants to go straight on, and the loaded tires hold it back."
+    },
+    {
+     "at": 0.17,
+     "show": 0.42,
+     "text": "إطارات خلف مركز الثقل تعيد الطائرة مستقيمة. وإطارات أمامه تجعل الذيل يلتف.",
+     "text_en": "Tires behind the center of gravity bring the airplane straight again. Tires ahead of it make the tail come round."
+    },
+    {
+     "at": 0.5,
+     "show": 0.64,
+     "text": "الآن سيسنا نفسها مرتين. على اليسار دفع الطيار المقود، فصار الوزن على العجلة الأمامية.",
+     "text_en": "Now the same Cessna twice. On the left the pilot pushed the control wheel, so the weight is on the nosewheel."
+    },
+    {
+     "at": 0.66,
+     "show": 0.88,
+     "text": "العجلة التي تمسك صارت أمام مركز الثقل، فالتف الذيل. وعلى اليمين سحب خفيف ودفة أوقفا الانحراف.",
+     "text_en": "The wheel that holds is now ahead of the center of gravity, so the tail came round. On the right a light pull and rudder stopped the swerve."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الانحراف الأول؟",
+   "heading_en": "Where does the first swerve come from?",
+   "text": "• لمس الأرض مع انجراف، أو والأنف ليس على اتجاه الحركة (راجع الدرس P201).\n• ريح مستعرضة تدفع الذيل، فيلتفت الأنف نحو الريح.\n• قدم تضغط الدواسة أكثر مما يلزم، أو ترتخي عنها.\n• أرض غير مستوية، أو بقعة لينة تمسك إحدى العجلتين.\n• منعطف حاد وسريع أثناء الدرج.\n\nلاحظ أن معظمها عادي ويحدث كل يوم. الفرق بين هبوط عادي ودوران مفاجئ هو كم انتظر الطيار.",
+   "text_en": "• Touching down in a drift, or with the nose not along the motion (see lesson P201).\n• A crosswind that pushes the tail, so that the nose turns toward the wind.\n• A foot that presses the pedal more than it should, or goes slack on it.\n• Uneven ground, or a soft spot that holds one of the main wheels.\n• A sharp, fast turn while taxiing.\n\nNotice that most of these are ordinary and happen every day. The difference between an ordinary landing and a ground loop is how long the pilot waited."
+  },
+  {
+   "type": "text",
+   "heading": "متى تفقد سيسنا ميزتها؟",
+   "heading_en": "When does the Cessna lose its advantage?",
+   "text": "كلمة «أقل عرضة» لا تعني «محمية». تميل سيسنا إلى الاستقامة وحدها ما دام الوزن على العجلتين الرئيسيتين خلف مركز الثقل. فإذا دفع الطيار المقود والسرعة عالية، انتقل الوزن إلى العجلة الأمامية، وصارت العجلة التي تمسك الأرض أمام مركز الثقل. وعندها تتصرف كطائرة عجلة الذيل، ويلتف ذيلها حول أنفها.\n\nولهذا يقول كتاب AFH إن الدوران المفاجئ في طائرات العجلة الأمامية نتيجة للاتكاء على عجلة الأنف في كل الحالات تقريباً. فالمقود المسحوب بخفة يحمي الأنف، ويحمي الاتجاه أيضاً.",
+   "text_en": "“Less prone” does not mean “protected”. The Cessna tends to straighten by itself as long as the weight is on the main wheels, behind the center of gravity. If the pilot pushes the control wheel while the speed is high, the weight moves to the nosewheel, and the wheel that holds the ground is now ahead of the center of gravity. Then it behaves like a tailwheel airplane, and its tail comes round its nose.\n\nThis is why the AFH says that in nosewheel airplanes a ground loop is almost always the result of wheelbarrowing. So a control wheel held lightly back protects the nose, and it protects the direction too."
+  },
+  {
+   "type": "text",
+   "heading": "كيف ينتهي؟",
+   "heading_en": "How does it end?",
+   "text": "في الدوران تدفع القوة الطاردة (Centrifugal force) الطائرة إلى خارج المنعطف، والإطارات تمسك أسفلها. فتميل إلى الخارج: إذا دارت إلى اليسار مالت إلى اليمين. وقد يلمس طرف الجناح الخارجي الأرض، وقد ينهار جهاز الهبوط من الحمل الجانبي.",
+   "text_en": "In the turn the centrifugal force pushes the airplane toward the outside, while the tires hold it at the bottom. So it leans outward: if it turns to the left, it leans to the right. The outer wingtip may touch the ground, and the landing gear may collapse under the side load."
+  },
+  {
+   "type": "steps",
+   "title": "جواب الطيار بالترتيب",
+   "title_en": "The pilot's answer, in order",
+   "items": [
+    "دفة الاتجاه مع أول حركة للأنف: ضغطة بقدر الانحراف، ثم خففها حين يستقيم.",
+    "وفي الوقت نفسه، إذا ارتفع جناح فأدر المقود إلى جهته.",
+    "المقود إلى الخلف بهدوء والخانق مغلق، ليبقى الوزن على العجلتين الرئيسيتين.",
+    "الفرامل فقط إذا لم تكفِ الدفة: بخفة، وعلى العجلة الخارجية، جهة الجناح المنخفض.",
+    "إذا استوى الجناحان فحافظ على الاتجاه الجديد حتى تبطئ، ولا تجبر الطائرة على الرجوع إلى خط الوسط."
+   ],
+   "items_en": [
+    "Rudder with the first movement of the nose: a press as large as the swerve, eased as the nose comes straight.",
+    "At the same time, if a wing rises, turn the control wheel toward that wing.",
+    "The control wheel gently back and the throttle closed, so that the weight stays on the main wheels.",
+    "The brakes only if the rudder is not enough: lightly, and on the outer wheel, the side of the low wing.",
+    "When the wings are level, keep the new direction until you slow down, and do not force the airplane back to the centerline."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الاتجاه ودواستاها، ونابض التوجيه، والعجلة الأمامية والعجلتان الرئيسيتان",
+   "label_en": "Show on the aircraft: the rudder and its pedals, the steering bungee, the nosewheel and the main wheels",
+   "parts": [
+    "rudder",
+    "rudder_pedals",
+    "steering_bungee",
+    "nose_wheel_tire",
+    "main_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قدماك على سيسنا 172S",
+   "title_en": "Your feet in the Cessna 172S",
+   "text": "الدواستان تحركان دفة الاتجاه، وتوجهان العجلة الأمامية عبر نابض التوجيه، نحو {{fact:steer.bungee_deg}} لكل جهة. وبفرملة عجلة واحدة يزيد التوجيه حتى {{fact:steer.diff_brake_deg}}. بعد اللمس تكون الدفة قوية لأن الهواء سريع، ثم تضعف مع البطء، فيصبح التوجيه بالعجلة الأمامية أهم.",
+   "text_en": "The pedals move the rudder, and they steer the nosewheel through the steering bungee, about {{fact:steer.bungee_deg}} to each side. Braking one wheel increases the steering to as much as {{fact:steer.diff_brake_deg}}. Right after the touch the rudder is strong because the air is fast; it weakens as the airplane slows, and steering with the nosewheel becomes more important."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تعالج الانحراف بانحراف أكبر",
+   "title_en": "Do not cure a swerve with a larger one",
+   "text": "أسهل خطأ هنا هو الزيادة: ضغطة طويلة، أو فرملة قوية، فتعود الطائرة إلى الجهة الأخرى أسرع. اضغط، وخفف مع أول استجابة. هذا فهم للدراسة، والمهارة تُكتسب مع مدرب طيران.",
+   "text_en": "The easiest mistake here is too much: a long press, or a hard brake, and the airplane goes to the other side even faster. Press, and ease off at the first response. This is understanding for study; the skill is gained with a flight instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "انحرفت الطائرة إلى اليسار وبدأت تميل. إلى أي جهة تميل، وعلى أي عجلة تفرمل إذا احتجت؟",
+   "q_en": "The airplane swerves to the left and begins to lean. To which side does it lean, and which wheel do you brake if you must?",
+   "a_ar": "تميل إلى اليمين، خارج المنعطف. والفرملة إن لزمت على العجلة اليمنى: هي الخارجية، وعليها الوزن، وشدها إلى الخلف يعيد الأنف إلى اليمين.",
+   "a_en": "It leans to the right, the outside of the turn. If you must brake, brake the right wheel: it is the outer one, it carries the weight, and its pull backward brings the nose back to the right."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• إراحة القدمين بعد اللمس لأن «الهبوط انتهى».\n• النظر إلى مقدمة الطائرة بدل نهاية المدرج، فيُرى الانحراف متأخراً.\n• الظن أن الطائرة ذات العجلة الأمامية لا تلتف أبداً.\n• البدء بالفرامل قبل الدفة.\n• الدخول في منعطف الخروج من المدرج بسرعة عالية.",
+   "text_en": "• Resting the feet after the touch because “the landing is over”.\n• Looking at the nose instead of the far end of the runway, so that the swerve is seen late.\n• Thinking that a nosewheel airplane never goes round.\n• Starting with the brakes instead of the rudder.\n• Entering the turn off the runway at high speed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "انظر أين الإطارات التي تمسك الأرض: خلف مركز الثقل تستقيم الطائرة، وأمامه تلتف. سيسنا 172S بُنيت على الوضع الأول، وأنت تحافظ عليه بمقود مسحوب بخفة وقدمين مستيقظتين حتى سرعة الدرج.",
+   "text_en": "Look at where the tires that hold the ground are: behind the center of gravity the airplane straightens, ahead of it the airplane goes round. The Cessna 172S is built the first way, and you keep it so with the control wheel lightly back and your feet awake until taxi speed."
+  }
+ ],
+ "key_terms": [
+  "ground_loop",
+  "swerve",
+  "tailwheel_gear",
+  "tricycle_gear",
+  "center_of_gravity",
+  "centrifugal_force",
+  "weathervaning",
+  "steering_bungee",
+  "differential_braking",
+  "wheelbarrowing"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg"
+ ],
+ "parts": [
+  "rudder",
+  "rudder_pedals",
+  "steering_bungee",
+  "nose_wheel_tire",
+  "main_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا طائرة العجلة الأمامية أقل عرضة للدوران المفاجئ؟",
+   "q_en": "Why is a nosewheel airplane less prone to a ground loop?",
+   "choices_ar": [
+    "لأنها أخف وزناً",
+    "لأن مركز ثقلها أمام العجلتين الرئيسيتين",
+    "لأن دفتها أكبر",
+    "لأن العجلة الأمامية فيها فرامل"
+   ],
+   "choices_en": [
+    "Because it is lighter",
+    "Because its center of gravity is ahead of the main wheels",
+    "Because its rudder is larger",
+    "Because the nosewheel has brakes"
+   ],
+   "answer": 1,
+   "explain_ar": "الكتلة في الأمام والإطارات تشدها من الخلف، فيموت الانحراف.",
+   "explain_en": "The mass is in front and the tires hold it from behind, so the swerve dies out."
+  },
+  {
+   "q_ar": "ما الذي يسبب الدوران المفاجئ في طائرات العجلة الأمامية في كل الحالات تقريباً؟",
+   "q_en": "What causes a ground loop in nosewheel airplanes in almost every case?",
+   "choices_ar": [
+    "ضغط الإطار",
+    "ضعف المحرك",
+    "القلّابات الممدودة",
+    "الاتكاء على عجلة الأنف"
+   ],
+   "choices_en": [
+    "Tire pressure",
+    "A weak engine",
+    "Extended flaps",
+    "Wheelbarrowing"
+   ],
+   "answer": 3,
+   "explain_ar": "الوزن على العجلة الأمامية يضع الإطار الممسك أمام مركز الثقل.",
+   "explain_en": "Weight on the nosewheel puts the tire that holds ahead of the center of gravity."
+  },
+  {
+   "q_ar": "بدأ الأنف ينحرف بعد اللمس. بماذا تبدأ؟",
+   "q_en": "The nose begins to swerve after the touch. What do you start with?",
+   "choices_ar": [
+    "دفة الاتجاه",
+    "فرملة العجلتين معاً",
+    "دفع المقود",
+    "رفع القلّابات"
+   ],
+   "choices_en": [
+    "The rudder",
+    "Both brakes together",
+    "Pushing the control wheel",
+    "Raising the flaps"
+   ],
+   "answer": 0,
+   "explain_ar": "الدفة أولاً، والفرامل فقط إذا لم تكفِ.",
+   "explain_en": "The rudder first, and the brakes only if it is not enough."
+  },
+  {
+   "q_ar": "في دوران مفاجئ إلى اليمين، أي طرف جناح قد يلمس الأرض؟",
+   "q_en": "In a ground loop to the right, which wingtip may touch the ground?",
+   "choices_ar": [
+    "الأيمن",
+    "لا يلمس أي طرف",
+    "الأيسر",
+    "الطرفان معاً"
+   ],
+   "choices_en": [
+    "The right one",
+    "Neither",
+    "The left one",
+    "Both together"
+   ],
+   "answer": 2,
+   "explain_ar": "الطائرة تميل إلى خارج المنعطف، والخارج هنا هو اليسار.",
+   "explain_en": "The airplane leans toward the outside of the turn, and here the outside is the left."
+  },
+  {
+   "q_ar": "استوى الجناحان بعد انحراف، والطائرة تتجه قليلاً عن خط الوسط وما زالت سريعة. ماذا تفعل؟",
+   "q_en": "The wings are level after a swerve, and the airplane points a little away from the centerline and is still fast. What do you do?",
+   "choices_ar": [
+    "تفرمل عجلة واحدة بقوة",
+    "تدفع المقود",
+    "تعود فوراً إلى خط الوسط",
+    "تحافظ على الاتجاه الجديد حتى تبطئ"
+   ],
+   "choices_en": [
+    "Brake one wheel hard",
+    "Push the control wheel",
+    "Return to the centerline at once",
+    "Keep the new direction until you slow down"
+   ],
+   "answer": 3,
+   "explain_ar": "العودة السريعة انحراف جديد في الجهة الأخرى.",
+   "explain_en": "A quick return is a new swerve to the other side."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Ground Loop, pp. 9-36 to 9-37, Wheelbarrowing, p. 9-35, and After-Landing Roll, p. 9-9; Chapter 14, Ground Loop, p. 14-8; Chapter 2, Taxiing, p. 2-19"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Tricycle Landing Gear, p. 7-33, and Tailwheel Landing Gear, p. 7-34"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Ground Control, p. 7-20 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

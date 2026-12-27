@@ -1,0 +1,328 @@
+{
+ "id": "P203",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 203,
+ "title_ar": "الانزلاق على الماء",
+ "title_en": "Hydroplaning",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يعرّف الانزلاق المائي، ويقول ماذا يفقد الطيار حين يحدث.",
+  "أن يميز بين الأنواع الثلاثة بعمق الماء والسطح والسرعة وحال العجلة.",
+  "أن يستعمل قاعدة السرعة من كتاب AFH، ويذكر ما الذي لا تقوله.",
+  "أن يختار الجواب الصحيح: قبل الهبوط على مدرج مبتل، وحين لا تبطئ الطائرة بعد اللمس."
+ ],
+ "objectives_en": [
+  "To define hydroplaning and say what the pilot loses when it happens.",
+  "To tell the three kinds apart by the depth of the water, the surface, the speed and the state of the wheel.",
+  "To use the speed rule of the AFH, and to say what it does not tell.",
+  "To choose the right answer before landing on a wet runway, and when the airplane does not slow down after the touch."
+ ],
+ "summary_ar": "حين يركب الإطار على الماء لا يبقى له مدرج يمسكه، فتكاد الفرملة والتوجيه بالعجلات يضيعان. يحدث هذا بثلاث طرق مختلفة، ولكل طريقة سبب وسرعة وجواب. تعلّم كيف تميز بينها، وكيف تتجنبها قبل أن تلمس.",
+ "summary_en": "When the tire rides on water it has no runway left to hold, so braking and steering with the wheels are almost lost. This happens in three different ways, and each has its cause, its speed and its answer. Learn how to tell them apart, and how to avoid them before you touch down.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "توقف المطر قبل قليل، والمدرج يلمع. لمست بهدوء، وضغطت الفرامل، ولم يحدث شيء. الطائرة تكمل كأنها على زجاج، والنهاية تقترب.\n\nفي الدرس P042 رأيت أن المدرج المبتل يطيل مسافة الهبوط. وهنا ننظر إلى مكان واحد صغير: أسفل الإطار، حيث يلتقي المطاط بالمدرج. هذه المساحة هي كل ما تعمل به الفرامل، ومعظم ما تملكه الطائرة للتوجيه حين تبطئ. فماذا يحدث إذا دخل الماء بينهما؟",
+   "text_en": "The rain stopped a little while ago, and the runway shines. You touched down gently, you pressed the brakes, and nothing happened. The airplane goes on as if it were on glass, and the end is coming closer.\n\nIn lesson P042 you saw that a wet runway makes the landing distance longer. Here we look at one small place: the foot of the tire, where the rubber meets the runway. This patch is all that the brakes have to work with, and most of what the airplane has for steering as it slows down. So what happens when water gets in between?"
+  },
+  {
+   "type": "text",
+   "heading": "ما الانزلاق المائي؟",
+   "heading_en": "What is hydroplaning?",
+   "text": "الانزلاق المائي (Hydroplaning) أن يركب الإطار على الماء بدل أن يلمس المدرج. يحدث على ماء واقف، أو ثلج ذائب، أو ثلج رطب. وحين يحدث يضعف الاحتكاك أو يختفي، فتضعف معه الفرملة والسيطرة على الاتجاه.\n\nوالماء لا يحمل الإطار بطريقة واحدة. قد يكون عميقاً والطائرة سريعة، وقد يكون طبقة لا تكاد تُرى والسطح أملس، وقد تكون العجلة نفسها مقفلة. هذه هي الأنواع الثلاثة.",
+   "text_en": "Hydroplaning is when the tire rides on water instead of touching the runway. It happens on standing water, slush, or wet snow. When it does, the friction becomes weak or disappears, and braking and directional control go with it.\n\nThe water does not carry the tire in one way only. It may be deep while the airplane is fast, it may be a film you can hardly see while the surface is smooth, or the wheel itself may be locked. These are the three kinds."
+  },
+  {
+   "type": "text",
+   "heading": "الأنواع الثلاثة",
+   "heading_en": "The three kinds",
+   "text": "• الانزلاق الديناميكي (Dynamic hydroplaning): ماء عمقه {{fact:afh.hydro_film_dyn}} أو أكثر، وسرعة عالية نسبياً. لا يجد الماء وقتاً ليخرج من طريق الإطار، فيصنع إسفيناً يرفعه عن المدرج.\n• الانزلاق اللزج (Viscous hydroplaning): سببه لزوجة الماء، أي مقاومته للانسياب. تكفي طبقة لا تزيد على {{fact:afh.hydro_film_vis}}، بشرط أن يكون السطح أملس، مثل منطقة الملامسة المغطاة بمطاط خلّفته هبوطات سابقة. ويحدث بسرعة أقل بكثير من النوع الأول، وقد يصير السطح زلقاً مثل جليد مبتل.\n• انزلاق المطاط اللين (Reverted rubber hydroplaning): سببه فرملة قوية تقفل العجلة زمناً طويلاً. ينزلق الإطار ويسخن، فيعود المطاط ليناً كما كان قبل تصنيعه، ويحبس الماء تحته. ويسخن الماء ويصير بخاراً يحمل الإطار. وقد يستمر حتى سرعة {{fact:afh.hydro_rr_low}} أو أقل، وقد لا يعرف الطيار متى بدأ.\n\nوقد يأتي نوع بعد نوع: يبدأ الديناميكي، فيضغط الطيار الفرامل ويقفل العجلات. ثم تبطئ الطائرة ويلمس الإطار المدرج وهو لا يدور، فيبدأ الثالث.",
+   "text_en": "• Dynamic hydroplaning: water {{fact:afh.hydro_film_dyn}} deep or more, and a relatively high speed. The water has no time to get out of the tire's way, so it forms a wedge that lifts the tire off the runway.\n• Viscous hydroplaning: its cause is the viscosity of water, its resistance to flowing. A film of no more than {{fact:afh.hydro_film_vis}} is enough, on condition that the surface is smooth, such as a touchdown zone coated with rubber left by earlier landings. It happens at a much lower speed than the first kind, and the surface may become as slippery as wet ice.\n• Reverted rubber hydroplaning: its cause is heavy braking that locks the wheel for a long time. The tire skids and heats up, the rubber goes back to the soft state it had before it was cured, and it traps the water under it. The water heats up and turns to steam, which carries the tire. It may last down to a speed of {{fact:afh.hydro_rr_low}} or less, and the pilot may not know when it began.\n\nOne kind may follow another: the dynamic kind begins, and the pilot presses the brakes and locks the wheels. Then the airplane slows, the tire meets the runway without turning, and the third kind begins."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_waters",
+   "caption": "أسفل الإطار الرئيسي في الأنواع الثلاثة، وتحته المدى الذي يحدث فيه كل نوع من السرعة",
+   "caption_en": "The foot of the main tire in the three kinds, and below it the range of speed in which each kind happens",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.27,
+     "text": "ماء عميق وسرعة عالية: يتجمع إسفين من الماء أمام الإطار، يدخل تحته ويرفعه.",
+     "text_en": "Deep water and a high speed: a wedge of water builds up in front of the tire, goes under it and lifts it."
+    },
+    {
+     "at": 0.305,
+     "show": 0.395,
+     "text": "طبقة ماء لا تكاد تُرى. على السطح الخشن تثقبها الحبيبات، فيلمس الإطار المدرج.",
+     "text_en": "A film of water you can hardly see. On a rough surface the grains pierce it, and the tire touches the runway."
+    },
+    {
+     "at": 0.43,
+     "show": 0.57,
+     "text": "على السطح الأملس تبقى الطبقة كاملة، فينزلق الإطار فوقها حتى بسرعة أقل.",
+     "text_en": "On a smooth surface the film stays whole, and the tire slides on it even at a lower speed."
+    },
+    {
+     "at": 0.605,
+     "show": 0.8,
+     "text": "عجلة مقفلة تنزلق وتسخن. يلين المطاط ويحبس الماء، فيصير بخاراً يحمل الإطار حتى سرعة بطيئة.",
+     "text_en": "A locked wheel skids and heats up. The rubber goes soft and traps the water, which turns to steam and carries the tire down to a slow speed."
+    },
+    {
+     "at": 0.865,
+     "show": 0.98,
+     "text": "أرخِ الفرامل، فتدور العجلة ويعود التماسك. ثم افرمل باعتدال والمقود إلى الخلف.",
+     "text_en": "Release the brakes, and the wheel turns and grips again. Then brake moderately, with the control wheel back."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "قاعدة السرعة",
+   "heading_en": "The speed rule",
+   "text": "يعطي كتاب AFH قاعدة لأقل سرعة يبدأ عندها النوع الديناميكي: {{fact:afh.hydro_factor}} مضروبة في الجذر التربيعي لضغط الإطار الرئيسي بوحدة psi، والناتج بالعقدة. ومثاله إطار ضغطه {{fact:afh.hydro_ex_psi}}: يبدأ الانزلاق عند {{fact:afh.hydro_ex_kt}} تقريباً. أما كتاب PHAK فيقرّب الرقم إلى {{fact:phak.hydro_factor}} ليسهل الحساب.\n\nضغط الإطار الرئيسي في سيسنا 172S هو {{fact:tire.main_pressure}}. احسب بنفسك، وستجد نتيجة أقل من سرعات الاقتراب والقلّابات ممدودة، وهي {{fact:speed.approach_flaps30}}. أي أن من يلمس بسرعة الاقتراب على ماء عميق والريح ساكنة يلمس داخل منطقة الخطر.\n\nوانتبه إلى ثلاثة أشياء:\n• القاعدة لبداية النوع الديناميكي فقط. بعد أن يبدأ قد يستمر إلى سرعة أبطأ بكثير، والنوعان الآخران لا يتبعانها.\n• العجلة تعرف السرعة الأرضية (Groundspeed)، لا السرعة على الشاشة. لذلك تساعدك الريح المقابلة، وتؤذيك الريح الخلفية.\n• الضغط داخل الجذر: إطار ناقص الهواء يبدأ بالانزلاق عند سرعة أقل (راجع الدرس E059).",
+   "text_en": "The AFH gives a rule for the lowest speed at which the dynamic kind begins: {{fact:afh.hydro_factor}} multiplied by the square root of the main tire pressure in psi, with the result in knots. Its example is a tire at {{fact:afh.hydro_ex_psi}}: hydroplaning begins at about {{fact:afh.hydro_ex_kt}}. The PHAK rounds the number to {{fact:phak.hydro_factor}} to make the sum easier.\n\nThe main tire pressure of the Cessna 172S is {{fact:tire.main_pressure}}. Work it out yourself, and you will find a result lower than the approach speeds with the flaps extended, {{fact:speed.approach_flaps30}}. So whoever touches down at approach speed on deep water in calm wind touches down inside the danger zone.\n\nNote three things:\n• The rule is only for the beginning of the dynamic kind. Once it has begun it may last to a much slower speed, and the other two kinds do not follow it.\n• The wheel knows the groundspeed, not the speed on the display. So a headwind helps you, and a tailwind hurts you.\n• The pressure is inside the root: a tire short of air begins to hydroplane at a lower speed (see lesson E059)."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: العجلة الرئيسية وإطارها، وقرص المكبح والكالبر، ودواسة المكبح العلوية",
+   "label_en": "Show on the aircraft: the main wheel and its tire, the brake disc and caliper, and the toe brake pedal",
+   "parts": [
+    "main_wheel_tire",
+    "brake_disc",
+    "brake_caliper",
+    "toe_brake"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "قبل اللمس وبعده",
+   "title_en": "Before the touch and after it",
+   "items": [
+    "قبل الهبوط اسأل عن حال المدرج وعن تقارير الفرملة (Braking action)، وهي تتدرج من جيد إلى معدوم. وإذا كان الجواب سيئاً فاختر مدرجاً آخر.",
+    "فضّل مدرجاً أطول ومخدداً (Grooved runway) وريحه مقابلة: الأخاديد تصرّف الماء.",
+    "المس بأبطأ سرعة آمنة، دون طفو. السرعة الزائدة هي وقود النوع الديناميكي.",
+    "أنزل العجلة الأمامية، ثم افرمل باعتدال. وعند أول علامة على انزلاق العجلة أرخِ الفرامل ودعها تدور، ثم افرمل من جديد.",
+    "إذا لم تبطئ الطائرة فارفع الأنف ودع مقاومة الهواء تبطئها حتى تعود الفرامل إلى العمل (راجع الدرس P198).",
+    "حافظ على الاتجاه بدفة الاتجاه ما أمكن."
+   ],
+   "items_en": [
+    "Before landing ask about the state of the runway and about braking action reports, which run from good to nil. If the answer is bad, choose another runway.",
+    "Prefer a longer, grooved runway with a headwind: the grooves drain the water.",
+    "Touch down at the slowest safe speed, without floating. Extra speed is the fuel of the dynamic kind.",
+    "Lower the nosewheel, then brake moderately. At the first sign that a wheel is skidding, release the brakes and let it turn, then brake again.",
+    "If the airplane does not slow down, raise the nose and let the drag of the air slow it until the brakes work again (see lesson P198).",
+    "Keep the direction with the rudder as far as possible."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الريح المستعرضة مع الماء",
+   "title_en": "A crosswind together with water",
+   "text": "إطار لا يمسك المدرج لا يقاوم الريح. فإذا حدث الانزلاق في ريح مستعرضة، التف أنف الطائرة نحو الريح، وانزلقت الطائرة كلها في الوقت نفسه إلى الجهة الأخرى. إذا اجتمع ماء واقف وريح مستعرضة قوية ومدرج قصير، فالقرار الصحيح يؤخذ قبل الاقتراب، مع مدربك، لا بعد اللمس.",
+   "text_en": "A tire that does not hold the runway does not resist the wind. If hydroplaning happens in a crosswind, the nose turns toward the wind while the whole airplane slides the other way at the same time. When standing water, a strong crosswind and a short runway come together, the right decision is made before the approach, with your instructor, and not after the touch."
+  },
+  {
+   "type": "check",
+   "q_ar": "الفرامل مضغوطة بقوة منذ اللمس، والطائرة بطيئة الآن ولا تتوقف. أي نوع تظن؟ وما الجواب؟",
+   "q_en": "The brakes have been pressed hard since the touch, and the airplane is slow now but does not stop. Which kind do you suspect? And what is the answer?",
+   "a_ar": "انزلاق المطاط اللين على الأغلب: الفرملة القوية الطويلة تقفل العجلة، وهذا النوع يستمر حتى سرعة بطيئة. الجواب عكس الغريزة: أرخِ الفرامل حتى تدور العجلات، ثم افرمل باعتدال.",
+   "a_en": "Most likely reverted rubber hydroplaning: long, hard braking locks the wheel, and this kind lasts down to a slow speed. The answer goes against instinct: release the brakes until the wheels turn, then brake moderately."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• ضغط الفرامل أقوى لأنها «لا تعمل».\n• الظن أن سرعة القاعدة حد آمن: تحتها لا انزلاق أبداً.\n• الاطمئنان لأن الماء قليل، والسطح أملس.\n• الاقتراب بسرعة زائدة على مدرج مبتل «للأمان».\n• إهمال ضغط الإطارات في الفحص قبل الطيران.",
+   "text_en": "• Pressing the brakes harder because they “do not work”.\n• Thinking that the speed of the rule is a safe limit, and that below it there is never hydroplaning.\n• Feeling safe because there is little water, while the surface is smooth.\n• Approaching a wet runway with extra speed “to be safe”.\n• Neglecting the tire pressure in the preflight inspection."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاث طرق ونتيجة واحدة: إطار لا يلمس المدرج. الديناميكي يحتاج ماء وسرعة، واللزج يحتاج سطحاً أملس، والثالث تصنعه قدمك حين تقفل العجلة. سرعة لمس بطيئة، وفرملة معتدلة، وعجلة تدور دائماً: هذا ما تملكه أنت.",
+   "text_en": "Three ways and one result: a tire that does not touch the runway. The dynamic kind needs water and speed, the viscous kind needs a smooth surface, and your own foot makes the third when it locks the wheel. A slow touchdown, moderate braking, and a wheel that is always turning: these are in your hands."
+  }
+ ],
+ "key_terms": [
+  "hydroplaning",
+  "dynamic_hydroplaning",
+  "viscous_hydroplaning",
+  "reverted_rubber_hydroplaning",
+  "viscosity",
+  "friction",
+  "groundspeed",
+  "landing_roll"
+ ],
+ "facts_used": [
+  "afh.hydro_film_dyn",
+  "afh.hydro_film_vis",
+  "afh.hydro_rr_low",
+  "afh.hydro_factor",
+  "afh.hydro_ex_psi",
+  "afh.hydro_ex_kt",
+  "phak.hydro_factor",
+  "tire.main_pressure",
+  "speed.approach_flaps30"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "brake_disc",
+  "brake_caliper",
+  "toe_brake"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يرفع الإطار في الانزلاق الديناميكي؟",
+   "q_en": "What lifts the tire in dynamic hydroplaning?",
+   "choices_ar": [
+    "بخار تحت مطاط ساخن",
+    "هواء محبوس في الأخاديد",
+    "إسفين ماء لم يجد وقتاً ليخرج",
+    "رفع الجناح وحده"
+   ],
+   "choices_en": [
+    "Steam under hot rubber",
+    "Air trapped in the grooves",
+    "A wedge of water that had no time to get out",
+    "The lift of the wing alone"
+   ],
+   "answer": 2,
+   "explain_ar": "كلما زادت السرعة وعمق الماء زادت مقاومة الماء لإزاحته.",
+   "explain_en": "The faster the airplane and the deeper the water, the more the water resists being pushed away."
+  },
+  {
+   "q_ar": "طبقة ماء رقيقة جداً على منطقة ملامسة مغطاة بالمطاط. أي نوع هو الأرجح؟",
+   "q_en": "A very thin film of water on a touchdown zone coated with rubber. Which kind is most likely?",
+   "choices_ar": [
+    "اللزج",
+    "الديناميكي",
+    "لا يحدث انزلاق أبداً",
+    "انزلاق المطاط اللين والعجلة تدور"
+   ],
+   "choices_en": [
+    "Viscous",
+    "Dynamic",
+    "No hydroplaning at all",
+    "Reverted rubber, with the wheel turning"
+   ],
+   "answer": 0,
+   "explain_ar": "السطح الأملس لا يثقب الطبقة، فيبقى الإطار فوقها.",
+   "explain_en": "A smooth surface does not pierce the film, so the tire stays on top of it."
+  },
+  {
+   "q_ar": "ماذا تخبرك قاعدة السرعة في كتاب AFH؟",
+   "q_en": "What does the speed rule of the AFH tell you?",
+   "choices_ar": [
+    "السرعة التي يتوقف عندها كل انزلاق",
+    "سرعة اللمس المطلوبة",
+    "سرعة بداية الأنواع الثلاثة كلها",
+    "أقل سرعة يبدأ عندها النوع الديناميكي"
+   ],
+   "choices_en": [
+    "The speed at which all hydroplaning stops",
+    "The required touchdown speed",
+    "The speed at which all three kinds begin",
+    "The lowest speed at which the dynamic kind begins"
+   ],
+   "answer": 3,
+   "explain_ar": "بعد أن يبدأ قد يستمر إلى سرعة أبطأ بكثير، والنوعان الآخران لهما أسباب أخرى.",
+   "explain_en": "Once begun it may last to a much slower speed, and the other two kinds have other causes."
+  },
+  {
+   "q_ar": "شعرت أن العجلة بدأت تنزلق تحت الفرامل. ماذا تفعل؟",
+   "q_en": "You feel a wheel beginning to skid under braking. What do you do?",
+   "choices_ar": [
+    "تضغط أقوى",
+    "ترخي الفرامل حتى تدور العجلة، ثم تفرمل من جديد",
+    "تدفع المقود إلى الأمام",
+    "ترفع القلّابات وتزيد القدرة"
+   ],
+   "choices_en": [
+    "Press harder",
+    "Release the brakes until the wheel turns, then brake again",
+    "Push the control wheel forward",
+    "Raise the flaps and add power"
+   ],
+   "answer": 1,
+   "explain_ar": "العجلة التي تدور تمسك، والمقفلة تسخن وتنزلق.",
+   "explain_en": "A turning wheel grips; a locked one heats up and slides."
+  },
+  {
+   "q_ar": "ضغط الإطارين الرئيسيين أقل من المطلوب. ماذا يحدث لسرعة بداية الانزلاق الديناميكي حسب القاعدة؟",
+   "q_en": "The main tires are below the required pressure. By the rule, what happens to the speed at which dynamic hydroplaning begins?",
+   "choices_ar": [
+    "ترتفع",
+    "لا تتغير",
+    "تنخفض",
+    "تصير صفراً"
+   ],
+   "choices_en": [
+    "It rises",
+    "It does not change",
+    "It falls",
+    "It becomes zero"
+   ],
+   "answer": 2,
+   "explain_ar": "السرعة تتبع الجذر التربيعي للضغط، فإذا نقص الضغط نقصت.",
+   "explain_en": "The speed follows the square root of the pressure, so less pressure means a lower speed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Hydroplaning, pp. 9-37 to 9-38"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Water on the Runway and Dynamic Hydroplaning, pp. 11-13 to 11-14"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, Hydroplaning, p. 13-92"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 4-3-8, Braking Action Reports and Advisories, p. 4-3-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, tire pressure, p. 8-23, and Section 7, Brake System, p. 7-43 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قاعدة بداية الانزلاق الديناميكي {{fact:afh.hydro_factor}} في كتاب AFH و{{fact:phak.hydro_factor}} في كتاب PHAK",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال الكتاب: إطار ضغطه {{fact:afh.hydro_ex_psi}} يبدأ انزلاقه عند {{fact:afh.hydro_ex_kt}} تقريباً",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "عمق الماء {{fact:afh.hydro_film_dyn}} للديناميكي و{{fact:afh.hydro_film_vis}} للزج",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "انزلاق المطاط اللين قد يستمر حتى {{fact:afh.hydro_rr_low}} أو أقل",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

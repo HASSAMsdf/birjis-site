@@ -1,0 +1,306 @@
+{
+ "id": "P198",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 198,
+ "title_ar": "اللمس والجري بعد الهبوط",
+ "title_en": "Touchdown and the after-landing roll",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف كيف ينتقل وزن الطائرة من الجناح إلى العجلات بعد الملامسة.",
+  "أن يفسر لماذا يبقى المقود إلى الخلف بعد أن تلمس العجلتان الرئيسيتان.",
+  "أن يرتب وسائل حفظ الاتجاه مع نقص السرعة: دفة الاتجاه، ثم العجلة الأمامية، ثم فرملة العجلة الواحدة.",
+  "أن يشرح لماذا تكون الفرامل ضعيفة في أول الجري، ومتى يحين وقتها."
+ ],
+ "objectives_en": [
+  "To describe how the weight of the airplane moves from the wing to the wheels after touchdown.",
+  "To explain why the control wheel stays back after the main wheels touch.",
+  "To put in order what keeps the airplane straight as the speed falls: the rudder, then the nosewheel, then the brake of one wheel.",
+  "To explain why the brakes are weak at the start of the roll, and when their time comes."
+ ],
+ "summary_ar": "العجلات لمست المدرج، لكن الجناح ما زال يحمل معظم الوزن. تعلّم كيف ينتقل الحمل إلى العجلات، ولماذا تنزل العجلة الأمامية بهدوء، ومتى تعمل الفرامل حقاً.",
+ "summary_en": "The wheels have touched the runway, but the wing still carries most of the weight. Learn how the load moves to the wheels, why the nosewheel comes down gently, and when the brakes really work.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تسمع صوت الإطارات على المدرج فتتنفس الصعداء، وترخي يديك وقدميك. وفي هذه اللحظة قد يقع الحادث: الطائرة ما زالت سريعة، نصفها طائر ونصفها على الأرض. ولا ينتهي الهبوط حتى تصل إلى سرعة الدرج العادية، أو تقف خارج المدرج.\n\nالدرس P077 شرح الهبوط العادي كله، والدرس P197 شرح التسوية (Round out). وهنا نقف عند ما يأتي بعدهما: لحظة الملامسة (Touchdown)، ثم الجري بعدها، ويسمى أيضاً الدرج بعد الهبوط (Landing roll). هذا فهم للدراسة على الأرض، أما اليد فتتعلم مع مدرب طيران.",
+   "text_en": "You hear the tires on the runway, you breathe out, and your hands and feet relax. This is a moment when an accident can happen: the airplane is still fast, half flying and half on the ground. The landing is not over until you reach a normal taxi speed, or stop clear of the runway.\n\nLesson P077 explained the whole normal landing, and lesson P197 explained the round out. Here we stop at what comes after them: the moment of touchdown, and then the landing roll. This is understanding for study on the ground; the hands learn with a flight instructor."
+  },
+  {
+   "type": "text",
+   "heading": "اللمسة الجيدة",
+   "heading_en": "A good touch",
+   "text": "الملامسة الجيدة نزول هادئ، والخانق على الخمول (Idle)، والسرعة عند سرعة الانهيار (Stall speed) أو فوقها بقليل. أبقِ العجلات فوق المدرج بقليل أطول وقت ممكن بسحب متواصل، فتلمس العجلتان الرئيسيتان أولاً والأنف مرفوع. لا تدفع الطائرة إلى المدرج وفيها سرعة زائدة.\n\nوقبل اللمسة تأكد من أمرين. المقدمة على اتجاه الحركة نفسه، وإلا وقع على العجلات حمل جانبي (راجع الدرس P201). وقدماك على دفة الاتجاه لا على الفرامل، لأن العجلة المفرملة تنزلق على المدرج بدل أن تدور.",
+   "text_en": "A good touchdown is a gentle settling, with the throttle at idle and the speed at the stalling speed or just above it. Hold the wheels just above the runway for as long as you can with a steady pull, so that the main wheels touch first with the nose raised. Do not push the airplane onto the runway while it has extra speed.\n\nBefore the touch, make sure of two things. The nose points exactly where the airplane is moving; otherwise the wheels take a side load (see lesson P201). And your feet are on the rudder, not on the brakes, because a braked wheel slides along the runway instead of turning."
+  },
+  {
+   "type": "text",
+   "heading": "الوزن ينتقل على مهل",
+   "heading_en": "The weight moves slowly",
+   "text": "لا يختفي الرفع لحظة اللمس. الجناح ما زال يتحرك في الهواء، وما زال يحمل معظم الوزن. والرفع يتبع مربع السرعة: إذا نزلت السرعة إلى النصف وبقيت زاوية الهجوم كما هي، بقي من الرفع ربعه. وكل ما يتركه الجناح تأخذه العجلات.\n\nلذلك يبقى المقود إلى الخلف بعد اللمس. الأنف المرفوع يعرّض الجناح للهواء، فتزيد المقاومة (Drag) وتبطؤ الطائرة بلا فرامل. هذا هو الكبح الهوائي (Aerodynamic braking). ثم تنزل العجلة الأمامية، فتصغر زاوية الهجوم، ويترك الجناح للعجلات جزءاً كبيراً من الوزن في وقت قصير.",
+   "text_en": "The lift does not vanish at the moment of touchdown. The wing is still moving through the air and still carries most of the weight. Lift follows the square of the speed: if the speed falls to half and the angle of attack stays the same, a quarter of the lift remains. Whatever the wing lets go, the wheels take.\n\nThis is why the control wheel stays back after the touch. The raised nose holds the wing up to the air, the drag grows, and the airplane slows down without brakes. This is aerodynamic braking. Then the nosewheel comes down, the angle of attack becomes small, and within a short time the wing hands a large part of the weight to the wheels."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "rollout_weight",
+   "caption": "وزن الطائرة ينتقل من الجناح إلى العجلات على طول المدرج",
+   "caption_en": "The weight of the airplane moves from the wing to the wheels along the runway",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "العجلتان الرئيسيتان تلمسان المدرج. معظم الوزن ما زال على الجناح.",
+     "text_en": "The main wheels touch the runway. Most of the weight still hangs on the wing."
+    },
+    {
+     "at": 0.14,
+     "show": 0.29,
+     "text": "تسحب المقود فيبقى الأنف مرفوعاً. السرعة تنقص، والجزء البرتقالي على العجلات يكبر.",
+     "text_en": "You hold the control wheel back and the nose stays up. The speed falls, and the amber part on the wheels grows."
+    },
+    {
+     "at": 0.32,
+     "show": 0.44,
+     "text": "ترخي السحب على مهل. تنزل العجلة الأمامية بهدوء، ويسلّم الجناح جزءاً كبيراً من الوزن.",
+     "text_en": "You relax the pull slowly. The nosewheel comes down gently, and the wing hands over a large part of the weight."
+    },
+    {
+     "at": 0.47,
+     "show": 0.66,
+     "text": "الآن تفرمل. العجلات تحمل الوزن فتمسك بالمدرج، والمقود ما زال إلى الخلف.",
+     "text_en": "Now you brake. The wheels carry the weight, so they grip the runway, and the control wheel is still back."
+    },
+    {
+     "at": 0.71,
+     "show": 0.96,
+     "text": "الحالة الخاطئة: فرامل فور اللمس. يسقط الأنف، والعجلتان خفيفتان فتتوقفان عن الدوران وتنزلقان على المدرج.",
+     "text_en": "The wrong case: brakes right after the touch. The nose drops, and the light main wheels stop turning and slide along the runway."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "العجلة الأمامية تُنزل ولا تسقط",
+   "heading_en": "The nosewheel is lowered, it does not fall",
+   "text": "كلما نقصت السرعة ضعفت دفة الارتفاع (Elevator)، ومهما سحبت سيأتي وقت ينزل فيه الأنف وحده. لا تنتظر أن يسقط. أرخِ السحب على مهل، فتستقر العجلة الأمامية بهدوء وما زال في يدك تحكم.\n\nدعامة العجلة الأمامية مثبتة قرب الجدار الناري (Firewall)، وإذا أخذت هي صدمة الهبوط فقد تتضرر أو تنكسر. لذلك يطلب دليل الطائرة أمرين: أن تلمس العجلتان الرئيسيتان قبلها، وأن تُنزل هي بعناية بعد أن تنقص السرعة. واجعل الدواستين متساويتين لحظة تلمس، لأنها مربوطة بهما (راجع الدرس P026).",
+   "text_en": "As the speed falls the elevator grows weak, and however hard you pull, a time comes when the nose goes down by itself. Do not wait for it to fall. Relax the pull slowly, and the nosewheel settles gently while you still have some control in your hand.\n\nThe nosewheel strut is attached near the firewall, and if it takes the shock of landing it may be damaged or break. So the airplane's handbook asks for two things: the main wheels touch before it, and it is lowered carefully after the speed has diminished. Have the pedals even at the moment it touches, because it is linked to them (see lesson P026)."
+  },
+  {
+   "type": "steps",
+   "title": "ما الذي يحفظ الاتجاه؟",
+   "title_en": "What keeps you straight?",
+   "items": [
+    "في أول الجري: دفة الاتجاه (Rudder). الهواء سريع عليها فهي قوية، والعجلة الأمامية ما زالت مرفوعة.",
+    "في وسطه: دفة الاتجاه تضعف مع السرعة، والعجلة الأمامية على المدرج. الدواستان تديرانها عبر نابض التوجيه نحو {{fact:steer.bungee_deg}} في كل جهة.",
+    "في آخره: التوجيه بالعجلة الأمامية يكفي غالباً. وإذا لم يكفِ فالفرملة التفاضلية (Differential braking): ضغطة خفيفة على فرامل عجلة واحدة، في الجهة التي تريد أن يدور إليها الأنف.",
+    "طوال الجري: الجنيحان (Ailerons) يبقيان الجناحين مستويين. إذا ارتفع جناح فأدر المقود نحوه."
+   ],
+   "items_en": [
+    "At the start of the roll: the rudder. The air over it is fast, so it is strong, and the nosewheel is still raised.",
+    "In the middle: the rudder weakens with the speed, and the nosewheel is on the runway. The pedals turn it through the steering bungee by about {{fact:steer.bungee_deg}} each way.",
+    "At the end: steering with the nosewheel is usually enough. If it is not, use differential braking: a light press on the brake of one wheel, on the side to which you want the nose to turn.",
+    "All through the roll: the ailerons keep the wings level. If a wing rises, turn the control wheel toward it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى تعمل الفرامل؟",
+   "heading_en": "When do the brakes work?",
+   "text": "الفرملة احتكاك بين الإطار والمدرج، والاحتكاك يكبر مع الوزن على العجلة. في أول الجري العجلتان خفيفتان، فضغط قليل يكفي ليوقف دورانهما. عندها ينزلق الإطار، ويبلى في بقعة واحدة، وتضعف الفرملة (راجع الدرس E059).\n\nوهناك سبب ثانٍ. الفرملة تُنزل الأنف وتنقل جزءاً من الوزن إلى العجلة الأمامية. وفي سيسنا 172S لا فرامل إلا على العجلتين الرئيسيتين، فالوزن الذي يذهب إلى الأمام يضيع من الفرملة. لذلك أبقِ المقود إلى الخلف وأنت تفرمل، بقدر لا يرفع العجلة الأمامية.\n\nالترتيب إذن: العجلة الأمامية على المدرج، والاتجاه مضبوط، ثم فرملة متساوية بأقل ما يكفي. وإذا أحسست بانزلاق فأرخِ الضغط حتى تدور العجلة من جديد.",
+   "text_en": "Braking is friction between the tire and the runway, and the friction grows with the weight on the wheel. At the start of the roll the main wheels are light, so a small pressure is enough to stop them turning. Then the tire slides, it wears in one spot, and the braking becomes weaker (see lesson E059).\n\nThere is a second reason. Braking puts the nose down and moves part of the weight onto the nosewheel. The Cessna 172S has brakes only on the two main wheels, so weight that goes forward is lost to the brakes. So keep the control wheel back while you brake, but not so far that the nosewheel lifts.\n\nThe order is therefore: the nosewheel on the runway, the direction under control, then even braking, no more than is enough. And if you feel a slide, ease the pressure until the wheel turns again."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع ودفة الاتجاه، ثم العجلتان الرئيسيتان ومكابحهما، والعجلة الأمامية",
+   "label_en": "Show on the aircraft: the elevator and the rudder, then the main wheels and their brakes, and the nosewheel",
+   "parts": [
+    "elevator",
+    "rudder",
+    "main_wheel_tire",
+    "disc_brake",
+    "nose_wheel_tire",
+    "nose_gear_strut"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تلمس المقابض وأنت تجري",
+   "title_en": "Leave the levers alone while you roll",
+   "text": "لا ترفع القلّابات ولا تبدأ قائمة ما بعد الهبوط وأنت على المدرج. من ينظر إلى المقابض لا ينظر إلى المدرج، وقد يمسك المقبض الخطأ. أخلِ المدرج، وقف، ثم اقرأ القائمة (راجع الدرس P075). أما الهبوط على مدرج قصير فله إجراء خاص في الدرس P082.",
+   "text_en": "Do not raise the flaps or start the after-landing checklist on the runway. A pilot who looks at the levers is not looking at the runway, and may take hold of the wrong one. Leave the runway, stop, then read the checklist (see lesson P075). Landing on a short runway has its own procedure, in lesson P082."
+  },
+  {
+   "type": "check",
+   "q_ar": "لمست العجلتان الرئيسيتان والسرعة ما زالت عالية، فضغط الطالب الفرامل بقوة. اذكر أمرين يخسرهما.",
+   "q_en": "The main wheels have touched, the speed is still high, and the student presses the brakes hard. Name two things he loses.",
+   "a_ar": "يخسر الكبح الهوائي، لأن الفرملة تُنزل الأنف فتقل المقاومة. ويخسر دوران العجلات، لأن الوزن عليها قليل فتتوقف وتنزلق، فتقل الفرملة ويضعف حفظ الاتجاه.",
+   "a_en": "He loses the aerodynamic braking, because the brakes put the nose down and the drag falls. And he loses the turning of the wheels, because there is little weight on them: they stop and slide, so the braking falls and the direction is harder to hold."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• إرخاء المقود فور اللمس، فتضرب العجلة الأمامية المدرج.\n• الفرملة قبل أن تنزل العجلة الأمامية ويستقر الاتجاه.\n• النظر إلى داخل القمرة أثناء الجري، فتبتعد الطائرة عن خط الوسط بلا أن يلاحظ الطيار.\n• ضغط الفرامل وإرخاؤها مرة بعد مرة بدل ضغط ثابت.\n• الاسترخاء قبل سرعة الدرج، والريح ما زالت تدفع الذيل والجناح.",
+   "text_en": "• Letting the control wheel go right after the touch, so that the nosewheel strikes the runway.\n• Braking before the nosewheel is down and the direction is steady.\n• Looking inside the cockpit during the roll, so that the airplane leaves the centerline without the pilot noticing.\n• Pressing and releasing the brakes again and again instead of a steady pressure.\n• Relaxing before taxi speed, while the wind still pushes on the tail and the wing."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الملامسة بداية مرحلة، لا نهاية الرحلة. الجناح يسلّم الوزن إلى العجلات شيئاً فشيئاً. أبقِ المقود إلى الخلف، ثم أنزل العجلة الأمامية بهدوء، ثم افرمل بقدر الحاجة. والاتجاه بدفة الاتجاه أولاً، ثم بالعجلة الأمامية. ولا ينتهي الهبوط إلا بسرعة الدرج أو بالوقوف خارج المدرج.",
+   "text_en": "Touchdown is the start of a phase, not the end of the flight. The wing hands the weight to the wheels little by little. Keep the control wheel back, then lower the nosewheel gently, then brake as much as you need. Direction comes from the rudder first, then from the nosewheel. And the landing ends only at taxi speed, or when you have stopped clear of the runway."
+  }
+ ],
+ "key_terms": [
+  "touchdown",
+  "landing_roll",
+  "aerodynamic_braking",
+  "angle_of_attack",
+  "elevator",
+  "differential_braking",
+  "steering_bungee",
+  "friction"
+ ],
+ "facts_used": [
+  "steer.bungee_deg"
+ ],
+ "parts": [
+  "elevator",
+  "rudder",
+  "main_wheel_tire",
+  "disc_brake",
+  "nose_wheel_tire",
+  "nose_gear_strut"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يحمل معظم وزن الطائرة في أول لحظة بعد ملامسة هادئة؟",
+   "q_en": "What carries most of the airplane's weight in the first moment after a gentle touchdown?",
+   "choices_ar": [
+    "العجلة الأمامية",
+    "العجلتان الرئيسيتان",
+    "الجناح",
+    "المروحة"
+   ],
+   "choices_en": [
+    "The nosewheel",
+    "The main wheels",
+    "The wing",
+    "The propeller"
+   ],
+   "answer": 2,
+   "explain_ar": "السرعة ما زالت قريبة من سرعة الطيران، فالرفع ما زال كبيراً، والعجلات تأخذ الوزن مع نقص السرعة.",
+   "explain_en": "The speed is still close to flying speed, so the lift is still large, and the wheels take the weight as the speed falls."
+  },
+  {
+   "q_ar": "لماذا يبقى المقود إلى الخلف بعد أن تلمس العجلتان الرئيسيتان؟",
+   "q_en": "Why does the control wheel stay back after the main wheels touch?",
+   "choices_ar": [
+    "ليبقى الأنف مرفوعاً، فتزيد المقاومة وتبطؤ الطائرة",
+    "لترتفع الطائرة من جديد",
+    "لتعمل الفرامل وحدها",
+    "لتقل مقاومة الجناح للهواء"
+   ],
+   "choices_en": [
+    "To keep the nose raised, so the drag grows and the airplane slows down",
+    "To make the airplane rise again",
+    "To make the brakes work by themselves",
+    "To reduce the drag on the wing"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا هو الكبح الهوائي، وهو أيضاً يبقي العجلة الأمامية بعيدة عن الصدمة.",
+   "explain_en": "This is aerodynamic braking, and it also keeps the nosewheel away from the shock."
+  },
+  {
+   "q_ar": "نزلت السرعة إلى نصفها وزاوية الهجوم لم تتغير. كم بقي من الرفع؟",
+   "q_en": "The speed has fallen to half and the angle of attack has not changed. How much of the lift remains?",
+   "choices_ar": [
+    "كله",
+    "نصفه",
+    "لا شيء",
+    "ربعه"
+   ],
+   "choices_en": [
+    "All of it",
+    "Half of it",
+    "None of it",
+    "A quarter of it"
+   ],
+   "answer": 3,
+   "explain_ar": "الرفع يتبع مربع السرعة، ومربع النصف ربع.",
+   "explain_en": "Lift follows the square of the speed, and the square of a half is a quarter."
+  },
+  {
+   "q_ar": "متى تبدأ الفرملة في هبوط عادي؟",
+   "q_en": "When does the braking begin in a normal landing?",
+   "choices_ar": [
+    "قبل الملامسة بقليل",
+    "بعد نزول العجلة الأمامية وضبط الاتجاه",
+    "لحظة تلمس العجلتان الرئيسيتان",
+    "بعد الخروج من المدرج فقط"
+   ],
+   "choices_en": [
+    "Just before touchdown",
+    "After the nosewheel is down and the direction is under control",
+    "At the moment the main wheels touch",
+    "Only after leaving the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "عندها يكون على العجلات وزن يكفي للاحتكاك، ولا تُنزل الفرملة الأنف بقوة.",
+   "explain_en": "By then there is enough weight on the wheels for friction, and the brakes do not throw the nose down."
+  },
+  {
+   "q_ar": "في أول الجري، والعجلة الأمامية ما زالت مرفوعة، بماذا تحفظ الاتجاه؟",
+   "q_en": "At the start of the roll, with the nosewheel still raised, what do you hold the direction with?",
+   "choices_ar": [
+    "بالعجلة الأمامية",
+    "بالخانق",
+    "بدفة الاتجاه",
+    "بالقلّابات"
+   ],
+   "choices_en": [
+    "The nosewheel",
+    "The throttle",
+    "The rudder",
+    "The flaps"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء ما زال سريعاً على دفة الاتجاه فهي فعالة، والعجلة الأمامية لا تلمس المدرج بعد.",
+   "explain_en": "The air over the rudder is still fast, so it works, and the nosewheel is not yet on the runway."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Touchdown and After-Landing Roll, pp. 9-9 to 9-10; Common Errors, p. 9-10; Crosswind Touchdown (pedals as the nosewheel touches), p. 9-18; High Round Out (nose gear damage), p. 9-31"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Lift, p. 5-4 (lift and the square of the velocity); Chapter 7, Landing Gear, p. 7-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Landing, pp. 4-22 and 4-46; Section 7, Ground Control, p. 7-20, and Brake System, p. 7-43 (facts only)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task B, PA.IV.B.S8 to S10, p. 20"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

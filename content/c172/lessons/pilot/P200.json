@@ -1,0 +1,297 @@
+{
+ "id": "P200",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 200,
+ "title_ar": "الارتداد والتأرجح عند الهبوط",
+ "title_en": "Bounced landing and porpoising",
+ "acs": [
+  "IV.B",
+  "IV.N"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفسر لماذا تقفز الطائرة بعد لمسة سيئة، ولماذا لا يكفي النابض وحده للتفسير.",
+  "أن يصف كيف يتحول ارتداد واحد إلى تأرجح طولي يكبر مع كل ضربة.",
+  "أن يشرح لماذا تزيد يد الطيار التأرجح سوءاً حين تأتي متأخرة.",
+  "أن يختار بين تصحيح ارتداد خفيف وإعادة المحاولة فوراً."
+ ],
+ "objectives_en": [
+  "To explain why the airplane jumps after a bad touch, and why a spring alone does not explain it.",
+  "To describe how one bounce becomes a porpoise that grows with every strike.",
+  "To explain why the pilot's hand makes the porpoise worse when it comes late.",
+  "To choose between correcting a slight bounce and going around at once."
+ ],
+ "summary_ar": "ضربة على المدرج، ثم قفزة، ثم ضربة أقسى. تعلّم من أين تأتي القفزة، ولماذا تكبر حين تحاربها بالمقود، ولماذا يكون الحل قراراً واحداً: قدرة كاملة ووضع ثابت.",
+ "summary_en": "A strike on the runway, then a jump, then a harder strike. Learn where the jump comes from, why it grows when you fight it with the control wheel, and why the answer is one decision: full power and a steady attitude.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تلمس الطائرة المدرج بقوة، ثم تجد نفسك في الهواء من جديد. الأنف مرتفع، والسرعة تنقص، والمدرج تحتك بأمتار قليلة. أول ما يخطر لك أن تدفع المقود لتعود إلى الأرض. وهذه الدفعة قد تكسر الطائرة.\n\nذكر الدرس P077 الارتداد والتأرجح في سطرين، وهنا ننظر إليهما عن قرب. الغاية أن تفهم ما يحدث في هذه الثواني، حتى يكون قرارك جاهزاً قبلها. أما التصحيح نفسه فتتعلمه مع مدرب طيران.",
+   "text_en": "The airplane hits the runway hard, and then you find yourself in the air again. The nose is high, the speed is falling, and the runway is a few meters below. The first thing that comes to mind is to push the control wheel and get back to the ground. That push may break the airplane.\n\nLesson P077 mentioned the bounce and the porpoise in two lines, and here we look at them closely. The aim is to understand what happens in these seconds, so that your decision is ready before them. The correction itself you learn with a flight instructor."
+  },
+  {
+   "type": "text",
+   "heading": "من أين تأتي القفزة؟",
+   "heading_en": "Where does the jump come from?",
+   "text": "الارتداد (Bounced landing) يشبه كرة المطاط، لكنه ليس مثلها. صحيح أن الإطارات والدعامة الفولاذية النابضية تعيد جزءاً من الطاقة (راجع الدرس E055). لكن السبب الأكبر هو الجناح.\n\nيحدث ذلك بطريقتين. الأولى أن يكتشف الطيار متأخراً أن الأرض قريبة، فيسحب بقوة لحظة اللمس. والثانية أن تلمس العجلة الأمامية أولاً، فترمي الأنف إلى الأعلى. في الحالتين تكبر زاوية الهجوم فجأة، والسرعة ما زالت تكفي للطيران، فيعود الرفع وتترك الطائرة الأرض. وكلما زادت السرعة وكبر تغير الوضع زادت القفزة.",
+   "text_en": "A bounced landing looks like a rubber ball, but it is not one. It is true that the tires and the spring steel gear legs give back part of the energy (see lesson E055). But the larger cause is the wing.\n\nIt happens in two ways. In the first, the pilot discovers too late that the ground is close, and pulls hard at the moment of touch. In the second, the nosewheel touches first and throws the nose up. Either way the angle of attack grows suddenly while the speed is still enough to fly, so the lift returns and the airplane leaves the ground. The higher the speed and the larger the change of attitude, the larger the jump."
+  },
+  {
+   "type": "text",
+   "heading": "ارتداد خفيف أم كبير؟",
+   "heading_en": "A slight bounce or a large one?",
+   "text": "الخفيف: قفزة صغيرة، والأنف لم يتغير كثيراً. تعامله كانتفاخ صغير (راجع الدرس P199): أضف قدرة قليلة تخفف النزول، وعُد بسلاسة إلى وضع الملامسة الصحيح. وفي ريح مستعرضة أبقِ التصحيح، وزده قليلاً لأن الطائرة صارت أبطأ. من يرخيه يلمس المرة الثانية وهو ينجرف (راجع الدرس P201).\n\nالكبير: قفزة واضحة، أو أنف مرتفع كثيراً. هنا لا تحاول إنقاذ الهبوط. السرعة تنزل بسرعة والأنف مرفوع، وقد ينهار الجناح قبل اللمسة الثانية. قدرة كاملة، واتجاه مضبوط، والأنف ينزل من ارتفاعه الزائد إلى وضع صعود آمن فقط، لا نحو المدرج. وأكمل إعادة المحاولة حتى لو لمست الطائرة المدرج مرة أخرى في أثنائها.",
+   "text_en": "A slight one: a small jump, with the nose not much changed. Treat it as a small balloon (see lesson P199): add a little power to soften the descent, and return smoothly to the correct touchdown attitude. In a crosswind keep the correction, and increase it a little because the airplane is now slower. A pilot who lets it go touches the second time while drifting (see lesson P201).\n\nA large one: a clear jump, or a nose that is very high. Here do not try to save the landing. The speed falls quickly with the nose raised, and the wing may stall before the second touch. Full power, direction under control, and the nose comes down from too high only as far as a safe climb attitude, not toward the runway. And carry on with the go-around even if the airplane touches the runway once more during it."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يبدأ التأرجح الطولي؟",
+   "heading_en": "How does a porpoise begin?",
+   "text": "يبدأ غالباً من ارتداد أسيء تصحيحه. يدفع الطيار المقود، فينزل الأنف، وتضرب العجلة الأمامية المدرج قبل العجلتين الرئيسيتين. فتُرمى المقدمة إلى الأعلى، وتقفز الطائرة. ثم يدفع من جديد. هذا هو التأرجح الطولي (Porpoising)، واسمه الإنجليزي من قفزات خنزير البحر فوق الماء.\n\nلماذا يكبر؟ لأن يد الطيار تأتي متأخرة. يرى الأنف مرتفعاً فيدفع، لكن أثر الدفع يصل حين يكون الأنف نازلاً أصلاً، فيزيد نزوله. ثم يسحب بعد الضربة، فيزيد ارتفاعه. كل تصحيح يدفع التأرجح في اتجاهه، كمن يدفع أرجوحة.",
+   "text_en": "It usually begins from a bounce that was badly corrected. The pilot pushes the control wheel, the nose goes down, and the nosewheel strikes the runway before the main wheels. The front of the airplane is thrown up, and the airplane jumps. Then he pushes again. This is porpoising, named after the way a porpoise leaps out of the water.\n\nWhy does it grow? Because the pilot's hand comes late. He sees the nose high and pushes, but the effect of the push arrives when the nose is already going down, so it goes down more. Then he pulls after the strike, and it goes up more. Every correction pushes the motion the way it is already going, like someone pushing a swing."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "porpoise_lag",
+   "caption": "المسار فوق، وتحته الأنف ويد الطيار: فوق الخط المتقطع أنف مرتفع وسحب، وتحته أنف منخفض ودفع",
+   "caption_en": "The path, then the nose and the hand: above the dashed line is nose up and pull, below it nose down and push",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الأنف منخفض، فتضرب العجلة الأمامية المدرج قبل العجلتين الرئيسيتين.",
+     "text_en": "The nose is low, so the nosewheel strikes the runway before the main wheels."
+    },
+    {
+     "at": 0.12,
+     "show": 0.215,
+     "text": "الضربة ترمي الأنف إلى الأعلى. زاوية الهجوم تكبر فجأة، فيعود الرفع وتقفز الطائرة.",
+     "text_en": "The strike throws the nose up. The angle of attack grows suddenly, the lift comes back and the airplane jumps."
+    },
+    {
+     "at": 0.24,
+     "show": 0.41,
+     "text": "يدفع الطيار متأخراً. يصل أثر الدفع والأنف نازل أصلاً، فتضرب العجلة الأمامية من جديد.",
+     "text_en": "The pilot pushes late. The push takes effect when the nose is already falling, so the nosewheel strikes again."
+    },
+    {
+     "at": 0.43,
+     "show": 0.67,
+     "text": "القفزة الثانية أعلى، والضربة الثالثة أقسى. اليد تدفع والأنف نازل، وتسحب والأنف صاعد.",
+     "text_en": "The second jump is higher and the third strike is harder. The hand pushes while the nose is falling, and pulls while it is rising."
+    },
+    {
+     "at": 0.7,
+     "show": 0.95,
+     "text": "المخرج من القفزة الأولى: قدرة كاملة، وأنف ثابت على وضع الصعود. لا ضربة ثانية.",
+     "text_en": "The way out is at the first jump: full power, and the nose held steady at the climb attitude. There is no second strike."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دعامة العجلة الأمامية وشوكتها، والجدار الناري الذي تُثبت قربه، والمروحة فوقها",
+   "label_en": "Show on the aircraft: the nose gear strut and its fork, the firewall it is attached near, and the propeller above it",
+   "parts": [
+    "nose_gear_strut",
+    "nose_gear_fork",
+    "nose_wheel_tire",
+    "firewall",
+    "propeller"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الأنف هو الضحية؟",
+   "heading_en": "Why is the nose the victim?",
+   "text": "العجلتان الرئيسيتان تقفان على دعامتين نابضيتين قويتين صُنعتا لصدمة الهبوط. أما العجلة الأمامية فعملها حمل خفيف وتوجيه. وفي التأرجح تأخذ هي الضربة، مرة بعد مرة. فقد تنكسر دعامتها، وتضرب المروحة المدرج، ويتضرر الجدار الناري خلفها.\n\nلذلك لا ينتهي الأمر بالوقوف. بعد أي هبوط قاسٍ أو تأرجح لا تطر من جديد قبل أن يفحص الطائرة فني صيانة (راجع الدرس E055).",
+   "text_en": "The main wheels stand on two strong spring legs made for the shock of landing. The nosewheel's work is a light load and steering. In a porpoise it takes the strike, again and again. Its strut may break, the propeller may hit the runway, and the firewall behind it may be damaged.\n\nSo the matter does not end when you stop. After any hard landing or porpoise, do not fly again until a maintenance technician has inspected the airplane (see lesson E055)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قرار واحد لا سلسلة تصحيحات",
+   "title_en": "One decision, not a chain of corrections",
+   "text": "إذا كان التأرجح قوياً أو بدأ يكبر فلا تلاحقه بالمقود. ادفع الخانق إلى القدرة الكاملة، وضع الأنف على وضع الصعود وثبّته، واحفظ الاتجاه بدفة الاتجاه. القلّابات بعد ذلك إلى {{fact:flaps.setting_20}} (راجع الدرس P084). الوضع الثابت هو الذي يوقف التأرجح، لا سرعة اليد.",
+   "text_en": "If the porpoise is strong or has begun to grow, do not chase it with the control wheel. Push the throttle to full power, put the nose at the climb attitude and hold it, and keep straight with the rudder. After that the flaps go to {{fact:flaps.setting_20}} (see lesson P084). A steady attitude is what stops a porpoise, not a quick hand."
+  },
+  {
+   "type": "check",
+   "q_ar": "كيف يصنع الاقتراب السريع تأرجحاً، والطائرة لم تلمس بعد؟",
+   "q_en": "How does a fast approach make a porpoise when the airplane has not even touched yet?",
+   "a_ar": "السرعة الزائدة تجعل الطائرة تطفو، فيملّ الطيار ويدفعها إلى المدرج. الدفع يخفض الأنف، فتلمس العجلة الأمامية أولاً، والسرعة ما زالت تكفي لقفزة. لذلك يبدأ العلاج من سرعة الاقتراب: مدى {{fact:speed.approach_flaps30}} والقلّابات كاملة في دليل 172S.",
+   "a_en": "Extra speed makes the airplane float, the pilot loses patience and pushes it onto the runway. The push lowers the nose, so the nosewheel touches first, and the speed is still enough for a jump. So the cure begins with the approach speed: a range of {{fact:speed.approach_flaps30}} with full flaps in the 172S handbook."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• دفع المقود إلى الأمام بعد القفزة.\n• موازنة سيئة في الاقتراب، فيحتاج رفع الأنف قرب الأرض إلى قوة لا يتوقعها الطيار. والتأثير الأرضي يضعف دفة الارتفاع فيزيد ذلك.\n• محاولة «إنقاذ» ارتداد كبير بهبوط ثانٍ.\n• إرخاء تصحيح الريح في الهواء بين اللمستين.\n• التأخر في القرار حتى تنتهي السرعة والمدرج معاً.",
+   "text_en": "• Pushing the control wheel forward after the jump.\n• Poor trim on the approach, so that raising the nose near the ground needs a force the pilot does not expect. Ground effect weakens the elevator and adds to this.\n• Trying to “save” a large bounce with a second landing.\n• Letting the wind correction go in the air between the two touches.\n• Deciding so late that the speed and the runway run out together."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القفزة رفع عاد فجأة، لأن الأنف ارتفع والسرعة ما زالت كافية. الارتداد الخفيف تصححه بقدرة قليلة وعودة سلسة إلى وضع الملامسة. والكبير، وكل تأرجح يكبر، جوابه واحد: قدرة كاملة، ووضع صعود ثابت، وإعادة المحاولة. اليد التي تطارد الأنف تصل دائماً متأخرة.",
+   "text_en": "The jump is lift that has come back suddenly, because the nose rose while the speed was still enough. You correct a slight bounce with a little power and a smooth return to the touchdown attitude. A large one, and every porpoise that grows, has one answer: full power, a steady climb attitude, and a go-around. A hand that chases the nose always arrives late."
+  }
+ ],
+ "key_terms": [
+  "bounced_landing",
+  "porpoising",
+  "pilot_induced_oscillation",
+  "angle_of_attack",
+  "go_around",
+  "ground_effect",
+  "touchdown",
+  "hard_landing_inspection"
+ ],
+ "facts_used": [
+  "flaps.setting_20",
+  "speed.approach_flaps30"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_gear_fork",
+  "nose_wheel_tire",
+  "firewall",
+  "propeller"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما السبب الأكبر لقفزة الطائرة في الارتداد؟",
+   "q_en": "What is the larger cause of the airplane's jump in a bounce?",
+   "choices_ar": [
+    "زيادة مفاجئة في زاوية الهجوم والسرعة ما زالت كافية",
+    "مطاط الإطارات وحده",
+    "ريح صاعدة من المدرج",
+    "دوران المروحة"
+   ],
+   "choices_en": [
+    "A sudden increase of the angle of attack while the speed is still enough",
+    "The rubber of the tires alone",
+    "A rising wind from the runway",
+    "The turning of the propeller"
+   ],
+   "answer": 0,
+   "explain_ar": "النوابض تعيد جزءاً من الطاقة، لكن الرفع العائد هو الذي يحمل الطائرة إلى الأعلى.",
+   "explain_en": "The springs give back part of the energy, but it is the returning lift that carries the airplane up."
+  },
+  {
+   "q_ar": "أي عجلة تلمس أولاً في التأرجح الطولي؟",
+   "q_en": "Which wheel touches first in a porpoise?",
+   "choices_ar": [
+    "العجلة الرئيسية اليمنى",
+    "العجلتان الرئيسيتان معاً",
+    "العجلة الأمامية",
+    "لا تلمس أي عجلة"
+   ],
+   "choices_en": [
+    "The right main wheel",
+    "Both main wheels together",
+    "The nosewheel",
+    "No wheel touches"
+   ],
+   "answer": 2,
+   "explain_ar": "الأنف منخفض، فتضرب العجلة الأمامية المدرج وترمي المقدمة إلى الأعلى.",
+   "explain_en": "The nose is low, so the nosewheel strikes the runway and throws the front up."
+  },
+  {
+   "q_ar": "لماذا يكبر التأرجح حين يصححه الطيار بالمقود؟",
+   "q_en": "Why does the porpoise grow when the pilot corrects it with the control wheel?",
+   "choices_ar": [
+    "لأن دفة الارتفاع لا تعمل على الأرض",
+    "لأن أثر حركته يصل متأخراً، فيدفع الأنف في اتجاهه",
+    "لأن القلّابات ترتفع وحدها",
+    "لأن المدرج يميل"
+   ],
+   "choices_en": [
+    "Because the elevator does not work on the ground",
+    "Because the effect of his movement arrives late, and pushes the nose the way it is already going",
+    "Because the flaps rise by themselves",
+    "Because the runway slopes"
+   ],
+   "answer": 1,
+   "explain_ar": "يدفع حين يرى الأنف مرتفعاً، ويصل الأثر والأنف نازل أصلاً.",
+   "explain_en": "He pushes when he sees the nose high, and the effect arrives when the nose is already falling."
+  },
+  {
+   "q_ar": "ارتداد كبير، والأنف مرتفع والسرعة تنقص. ما الصحيح؟",
+   "q_en": "A large bounce, the nose is high and the speed is falling. What is right?",
+   "choices_ar": [
+    "دفع المقود للعودة إلى المدرج",
+    "رفع القلّابات كلها فوراً",
+    "انتظار اللمسة الثانية",
+    "قدرة كاملة، ووضع صعود آمن، وإعادة المحاولة"
+   ],
+   "choices_en": [
+    "Push the control wheel to get back to the runway",
+    "Raise all the flaps at once",
+    "Wait for the second touch",
+    "Full power, a safe climb attitude, and go around"
+   ],
+   "answer": 3,
+   "explain_ar": "السرعة تنزل بسرعة، وقد ينهار الجناح قبل اللمسة الثانية.",
+   "explain_en": "The speed falls quickly, and the wing may stall before the second touch."
+  },
+  {
+   "q_ar": "بدأت إعادة المحاولة بعد ارتداد، فلمست الطائرة المدرج مرة أخرى. ماذا تفعل؟",
+   "q_en": "You have begun a go-around after a bounce, and the airplane touches the runway once more. What do you do?",
+   "choices_ar": [
+    "تغلق الخانق وتفرمل",
+    "تكمل إعادة المحاولة بالوضع نفسه",
+    "تدفع المقود إلى الأمام",
+    "ترفع يدك عن الخانق"
+   ],
+   "choices_en": [
+    "Close the throttle and brake",
+    "Continue the go-around in the same attitude",
+    "Push the control wheel forward",
+    "Take your hand off the throttle"
+   ],
+   "answer": 1,
+   "explain_ar": "القدرة الكاملة تعيد السرعة. أما الهبوط من ارتداد كبير فقد ينهار فيه الجناح قبل اللمسة التالية.",
+   "explain_en": "Full power brings the speed back. In a landing from a large bounce the wing may stall before the next touch."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Bouncing During Touchdown, pp. 9-33 to 9-34; Porpoising, p. 9-34; Late or Rapid Round Out, pp. 9-31 to 9-32; Go-Arounds, Ground Effect, p. 9-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, Leaf-Type Spring Gear, p. 13-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, Hard or Overweight Landing Inspection, p. 10-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-2, Special Inspection (sudden stoppage after a propeller strike: firewall and engine mount), pp. 8-1 to 8-2"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Balked Landing, pp. 4-23 and 4-47; Section 7, Landing Gear System, p. 7-22 (facts only)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task B, PA.IV.B.S11, p. 20; Task N, p. 35"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
