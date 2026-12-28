@@ -1,0 +1,349 @@
+{
+ "id": "P289",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 289,
+ "title_ar": "أول أكسيد الكربون: العلامات والتصرف",
+ "title_en": "Carbon monoxide: signs and actions",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 15,
+ "objectives_ar": [
+  "أن يعدد الطرق التي يدخل منها أول أكسيد الكربون إلى مقصورة 172S، ويحدد ما يغلقه الطيار منها بيده.",
+  "أن يتعرف على العلامات الثلاث: الرائحة والأعراض والكاشف، ويتحرك عند ظهور واحدة منها.",
+  "أن ينفذ التصرف بترتيبه: إغلاق التدفئة، ثم الهواء النقي، ثم الهبوط، ويشرح سبب الترتيب.",
+  "أن يفسر لماذا لا ينتهي الخطر على الطيار حين ينطفئ التنبيه."
+ ],
+ "objectives_en": [
+  "List the ways carbon monoxide enters the cabin of a 172S, and identify the one that the pilot can close by hand.",
+  "Recognize the three signs, the smell, the symptoms and the detector, and act when one of them appears.",
+  "Carry out the actions in order, heater off, then fresh air, then landing, and explain why in that order.",
+  "Explain why the danger to the pilot does not end when the annunciation goes out."
+ ],
+ "summary_ar": "رائحة أو صداع أو تنبيه على الشاشة: واحد منها يكفي لتتحرك. هنا ترتيب التصرف في 172S عند الشك بأول أكسيد الكربون، ولماذا يُغلق المصدر قبل فتح الهواء، ولماذا تهبط حتى لو انطفأ التنبيه.",
+ "summary_en": "A smell, a headache or an annunciation on the screen: one of them is enough to make you act. Here is the order of actions in the 172S when you suspect carbon monoxide, why the source is closed before the air is opened, and why you land even if the annunciation goes out.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "مضى نصف ساعة على رحلة شتوية، والتدفئة تعمل. راكبك صامت على غير عادته، وأنت قرأت الارتفاع مرتين ولم تحفظه. تقول في نفسك: قلة نوم.\n\nالدرس P027 شرح كيف يعمل نظام التدفئة، وماذا يفعل أول أكسيد الكربون (Carbon monoxide) بالدم. وهذا الدرس للحظة نفسها: ما العلامات التي تكفي لتتحرك، وبأي ترتيب تتحرك، ولماذا هذا الترتيب. فالغاز يضعف العقل الذي سيقرر، ولذلك تحفظ القرار قبل أن تحتاج إليه.",
+   "text_en": "Half an hour into a winter flight, the heater is on. Your passenger is quiet, which is not like him, and you have read the altitude twice without keeping it. You tell yourself: too little sleep.\n\nLesson P027 explained how the heating system works, and what carbon monoxide does to the blood. This lesson is about the moment itself: which signs are enough to make you act, in what order you act, and why in that order. The gas weakens the very mind that has to decide, so you learn the decision before you need it."
+  },
+  {
+   "type": "text",
+   "heading": "من أين يدخل في هذه الطائرة؟",
+   "heading_en": "Where does it come in on this airplane?",
+   "text": "الطريق الأقصر في 172S هو هواء التدفئة: شق في كاتم الصوت (Muffler) تحت غلاف التسخين (Heat shroud)، ثم المجرى، ثم الصمام عند الجدار الناري (Firewall)، ثم أقدام الجالسين والزجاج الأمامي. وهذا طريق له باب، ومقبض CABIN HT هو الذي يغلقه.\n\nلكنه ليس الطريق الوحيد. يذكر كتاب محركات الطائرات أن العادم المتسرب قد يدخل أيضاً من موانع تسرب تالفة: عند فتحات الجدار الناري، ووصلات دعامة الجناح، والأبواب، وجذر الجناح. وهذه الطرق لا مقبض لها. لذلك لا تقل: التدفئة مغلقة، فلا خطر.",
+   "text_en": "The shortest way in on the 172S is the heating air: a crack in the muffler under the heat shroud, then the duct, then the valve at the firewall, then the feet of the people in front and the windshield. This way has a door, and the CABIN HT knob closes it.\n\nBut it is not the only way. The aircraft powerplant handbook says that leaking exhaust can also enter through damaged seals: at the firewall openings, the wing strut fittings, the doors and the wing root. These ways have no knob. So do not say: the heater is off, so there is no danger."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: من الكاتم إلى المقصورة، والهواء النقي من فوق",
+   "label_en": "Show on the airplane: from the muffler to the cabin, and the fresh air from above",
+   "parts": [
+    "muffler_heat_shroud",
+    "cabin_heat_duct",
+    "cabin_heat_valve",
+    "cabin_heat_outlet",
+    "overhead_vent"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث علامات، وواحدة تكفي",
+   "heading_en": "Three signs, and one is enough",
+   "text": "الأولى رائحة عادم. الغاز نفسه بلا رائحة، لكنه يأتي مع عادم له رائحة. فإذا شممتها فافترض أنه موجود، وإذا لم تشمها فلا تفترض أنه غائب.\n\nالثانية الجسم: صداع، أو دوار، أو نعاس، أو نظر مشوش، أو قلق بلا سبب، أو ضعف في العضلات. ومن الصعب أن يلاحظها صاحبها، فاسأل راكبك كيف يشعر، وانظر إلى أخطائك الصغيرة. وإذا شكا شخصان معاً بعد تشغيل التدفئة فهذا سبب قوي للشك.\n\nالثالثة الكاشف (Carbon monoxide detector). في بعض طائرات 172S ذات الشاشات كاشف مركّب خلف لوحة العدادات. إذا بلغ الغاز حد الإنذار ومض تحذير CO LVL HIGH على شاشة الطيران مع نغمة مستمرة، حتى تضغط الزر تحت كلمة WARNING، ثم يبقى ثابتاً. وإذا نزل الغاز تحت الحد انطفأ. فانطفاؤه يعني «تحت الحد»، لا «صفر». وفي الطائرات ذات العدادات لا يوجد هذا التنبيه، وقد تجد بطاقة يتغير لونها، ولا صوت لها.",
+   "text_en": "The first is the smell of exhaust. The gas itself has no odor, but it comes with exhaust that has one. If you smell it, assume the gas is there; if you do not, do not assume it is absent.\n\nThe second is the body: a headache, dizziness, drowsiness, blurred vision, unease without a reason, or weak muscles. The person affected finds it hard to notice them, so ask your passenger how he feels, and look at your own small mistakes. If two people complain together after the heater was turned on, that is a strong reason to suspect the gas.\n\nThe third is the carbon monoxide detector. Some 172S airplanes with screens have a detector installed behind the instrument panel. When the gas reaches the alarm limit, a CO LVL HIGH warning flashes on the flight display with a continuous tone until you press the softkey under the word WARNING; then it stays steady. When the gas falls below the limit, it goes out. So when it is out it means \"below the limit\", not \"zero\". Airplanes with round gauges do not have this annunciation; you may find a card that changes color, and it makes no sound."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: أين التحذير، وأين المقبضان",
+   "label_en": "Show in the cockpit: where the warning is, and where the two knobs are",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd",
+    "cabin_heat",
+    "cabin_air"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الترتيب: المصدر، ثم الهواء، ثم الأرض",
+   "title_en": "The order: the source, then the air, then the ground",
+   "items": [
+    "المصدر: ادفع CABIN HT إلى الداخل كاملاً. يُغلق الصمام عند الجدار الناري، وينقطع الطريق الأقصر.",
+    "الهواء: اسحب CABIN AIR إلى الخارج كاملاً.",
+    "افتح فتحات الهواء في السقف، ووجّهها إلى الوجوه.",
+    "افتح الشبابيك إذا كانت السرعة لا تزيد على {{fact:speed.windows_open_max}}.",
+    "استعمل الأكسجين الإضافي إن كان في الطائرة.",
+    "الأرض: اهبط في أقرب مطار مناسب، وأخبر المراقب بالسبب."
+   ],
+   "items_en": [
+    "The source: push CABIN HT fully in. The valve at the firewall closes, and the shortest way in is cut.",
+    "The air: pull CABIN AIR fully out.",
+    "Open the overhead air vents, and point them at the faces.",
+    "Open the windows if the speed is not above {{fact:speed.windows_open_max}}.",
+    "Use supplemental oxygen if there is any in the airplane.",
+    "The ground: land at the nearest suitable airport, and tell the controller why."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا المصدر أولاً؟",
+   "heading_en": "Why the source first?",
+   "text": "الهواء النقي يخفف الغاز، ولا يوقف دخوله. إذا فتحت فتحات السقف والتدفئة تعمل، دخل نقي ودخل ملوث معاً، فيستقر الغاز على مقدار أقل ولا يختفي. وإذا أغلقت المصدر أولاً، صار كل هواء جديد يكنس ما بقي. دفعة واحدة لمقبض واحد، ثم الباقي.",
+   "text_en": "Fresh air thins the gas; it does not stop it from coming in. If you open the overhead vents while the heater is on, clean air and dirty air come in together, so the gas settles at a smaller amount and does not go away. If you close the source first, every bit of new air sweeps out what is left. One push on one knob, and then the rest."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "source_then_air",
+   "caption": "البرتقالي هواء التدفئة، والأزرق هواء نقي، والأحمر أول أكسيد الكربون. الرسم للفكرة لا للمقدار.",
+   "caption_en": "Orange is heating air, blue is fresh air, red is carbon monoxide. The idea, not the amounts.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "مقبض CABIN HT مسحوب. الهواء يسخن حول الكاتم، ويمر من الصمام إلى المقصورة نظيفاً.",
+     "text_en": "The CABIN HT knob is out. The air warms around the muffler and passes through the valve to the cabin, clean."
+    },
+    {
+     "at": 0.17,
+     "show": 0.32,
+     "text": "شق في الكاتم. يدخل الغاز مع الدفء ويمتلئ به الهواء، فيضيء التنبيه إن كان في الطائرة كاشف.",
+     "text_en": "A crack in the muffler. The gas comes in with the warmth and fills the air, and the annunciation comes on if the airplane has a detector."
+    },
+    {
+     "at": 0.34,
+     "show": 0.5,
+     "text": "ترتيب خاطئ: فتحت فتحات السقف وحدها. الغاز قل، ثم وقف عند مقدار ولم يختفِ، لأنه ما زال يدخل من أسفل.",
+     "text_en": "The wrong order: you opened only the overhead vents. The gas fell, then stopped at some amount and did not go away, because it is still coming in below."
+    },
+    {
+     "at": 0.52,
+     "show": 0.62,
+     "text": "الآن المصدر: ادفع CABIN HT كاملاً. يُغلق الصمام عند الجدار الناري، ولا يدخل غاز جديد من هذا الطريق.",
+     "text_en": "Now the source: push CABIN HT fully in. The valve at the firewall closes, and no new gas comes in this way."
+    },
+    {
+     "at": 0.64,
+     "show": 0.83,
+     "text": "اسحب CABIN AIR، والفتحات مفتوحة. الهواء النقي يكنس ما بقي، وينطفئ التنبيه.",
+     "text_en": "Pull CABIN AIR, with the vents open. The fresh air sweeps out what is left, and the annunciation goes out."
+    },
+    {
+     "at": 0.86,
+     "show": 0.98,
+     "text": "اهبط مع ذلك. الشق ما زال في الكاتم، والدم أبطأ من هواء المقصورة.",
+     "text_en": "Land all the same. The crack is still in the muffler, and the blood is slower than the cabin air."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "انطفأ التنبيه؟ اهبط مع ذلك",
+   "title_en": "The annunciation is out? Land all the same",
+   "text": "تطلب قائمة 172S الهبوط بأسرع ما يكون عملياً إذا بقي التنبيه مضيئاً. ونصيحة هذا الدرس أوسع منها: اهبط حتى لو انطفأ. هواء المقصورة يصفو في وقت قصير، والدم لا يصفو معه. قد يحتاج الجسم إلى مدة تصل إلى {{fact:co.body_clear_max}} ليتخلص من الغاز. فالطيار الذي كان يخطئ قبل فتح الشباك يبقى ضعيفاً بعده. والشق ما زال في مكانه، فلا تُعد تشغيل التدفئة لتجرّب.",
+   "text_en": "The 172S checklist asks for a landing as soon as practical if the annunciation stays on. The advice of this lesson goes further: land even if it goes out. The cabin air clears in a short time, and the blood does not clear with it. The body may need up to {{fact:co.body_clear_max}} to get rid of the gas. The pilot who was making mistakes before the window was opened is still weakened after it. And the crack is still there, so do not turn the heater on again to try it."
+  },
+  {
+   "type": "text",
+   "heading": "بعد الهبوط",
+   "heading_en": "After landing",
+   "text": "أخرج الجميع إلى الهواء. إذا كانت الأعراض شديدة أو استمرت، فاطلب علاجاً طبياً، واذكر الغاز بالاسم، لأن الصداع وحده لا يدل الطبيب عليه. ثم اكتب ما حدث في سجل الطائرة: متى بدأت الرائحة، وهل كانت التدفئة تعمل، وهل أضاء التنبيه. ولا تطر الطائرة قبل أن تفحص الصيانة العادم، والفحص موضوع الدرس E080.",
+   "text_en": "Take everyone out into the air. If the symptoms are severe or continue, get medical treatment, and name the gas, because a headache alone does not point the doctor to it. Then write in the aircraft's records what happened: when the smell began, whether the heater was on, and whether the annunciation came on. The airplane does not fly before maintenance has inspected the exhaust; that inspection is the subject of lesson E080."
+  },
+  {
+   "type": "check",
+   "q_ar": "التدفئة مغلقة منذ الإقلاع، وشممت رائحة عادم وبدأ صداع خفيف. هل تطمئن لأن المقبض مدفوع؟",
+   "a_ar": "لا. قد يدخل العادم من موانع تسرب تالفة، والرائحة وحدها تكفي. تأكد أن CABIN HT مدفوع كاملاً، وافتح CABIN AIR والفتحات والشباك ضمن حد السرعة، واهبط في أقرب مطار مناسب.",
+   "q_en": "The heater has been off since takeoff, and you smell exhaust and a slight headache begins. Are you reassured because the knob is in?",
+   "a_en": "No. Exhaust can come in through damaged seals, and the smell alone is enough. Check that CABIN HT is fully in, open CABIN AIR, the vents and the window within the speed limit, and land at the nearest suitable airport."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تفتح الشباك وتترك التدفئة تعمل. وأن تنتظر علامة ثانية لتتأكد من الأولى. وأن تعد انطفاء التنبيه نهاية المشكلة. وأن تفسر الصداع بالتعب وراكبك يشكو مثله. وأن تكمل إلى الوجهة لأنك تشعر بتحسن. وأن تنسى المدخن: في دمه شيء من الغاز قبل أن يصعد، فيتأثر أسرع.",
+   "text_en": "Opening the window and leaving the heater on. Waiting for a second sign to be sure of the first. Taking the end of the annunciation as the end of the problem. Blaming a headache on tiredness while your passenger has one too. Going on to the destination because you feel better. Forgetting the smoker: he has some of the gas in his blood before he boards, so he is affected sooner."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رائحة أو عرض أو تنبيه: واحد يكفي. أغلق المصدر، ثم أدخل الهواء النقي، ثم اهبط. الهواء يصفو سريعاً والدم ببطء، والشق يبقى حتى تصلحه الصيانة. قائمة طائرتك هي المرجع، وهذا الدرس يشرح منطقها.",
+   "text_en": "A smell, a symptom or an annunciation: one is enough. Close the source, then let in the fresh air, then land. The air clears quickly and the blood slowly, and the crack stays until maintenance repairs it. Your airplane's checklist is the reference, and this lesson explains its logic."
+  }
+ ],
+ "key_terms": [
+  "carbon_monoxide",
+  "co_detector",
+  "co_lvl_high",
+  "heat_shroud",
+  "muffler",
+  "cabin_heat_valve",
+  "firewall",
+  "fresh_air_vent",
+  "hypemic_hypoxia",
+  "supplemental_oxygen"
+ ],
+ "facts_used": [
+  "co.body_clear_max",
+  "speed.windows_open_max"
+ ],
+ "parts": [
+  "muffler_heat_shroud",
+  "cabin_heat_duct",
+  "cabin_heat_valve",
+  "cabin_heat_outlet",
+  "overhead_vent"
+ ],
+ "cockpit": [
+  "pfd",
+  "cabin_heat",
+  "cabin_air"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أضاء CO LVL HIGH والتدفئة تعمل. ما أول ما تفعله؟",
+   "q_en": "CO LVL HIGH comes on with the heater running. What do you do first?",
+   "choices_ar": [
+    "تفتح الشباك",
+    "تدفع مقبض CABIN HT إلى الداخل كاملاً",
+    "تصعد إلى هواء أنقى",
+    "تنتظر حتى تشعر بصداع"
+   ],
+   "choices_en": [
+    "Open the window",
+    "Push the CABIN HT knob fully in",
+    "Climb to cleaner air",
+    "Wait until you have a headache"
+   ],
+   "answer": 1,
+   "explain_ar": "المصدر أولاً. بعده يأتي CABIN AIR، ثم الفتحات، ثم الشبابيك ضمن حد السرعة.",
+   "explain_en": "The source first. After it come CABIN AIR, then the vents, then the windows within the speed limit."
+  },
+  {
+   "q_ar": "فتحت فتحات السقف وبقيت التدفئة تعمل، والكاتم مشقوق. ماذا يحدث للغاز في المقصورة؟",
+   "q_en": "You opened the overhead vents and left the heater on, with a cracked muffler. What happens to the gas in the cabin?",
+   "choices_ar": [
+    "يختفي تماماً",
+    "يزيد لأن الهواء يحمله",
+    "يقل ولا ينقطع، لأن المصدر ما زال مفتوحاً",
+    "لا يتغير شيء"
+   ],
+   "choices_en": [
+    "It disappears completely",
+    "It increases because the air carries it",
+    "It falls but does not end, because the source is still open",
+    "Nothing changes"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء النقي يخفف. والذي يقطع الدخول هو إغلاق الصمام.",
+   "explain_en": "Fresh air thins the gas. What cuts it off is closing the valve."
+  },
+  {
+   "q_ar": "انطفأ التنبيه بعد دقائق، لكن رأسك ما زال ثقيلاً. ما القرار؟",
+   "q_en": "The annunciation went out after some minutes, but your head is still heavy. What do you decide?",
+   "choices_ar": [
+    "تهبط في أقرب مطار مناسب، فالدم أبطأ من الهواء",
+    "تكمل الرحلة، فالغاز صار صفراً",
+    "تعيد تشغيل التدفئة لتتأكد",
+    "تعطي القيادة للراكب وتنام"
+   ],
+   "choices_en": [
+    "Land at the nearest suitable airport, because the blood is slower than the air",
+    "Continue the flight, since the gas is now zero",
+    "Turn the heater on again to be sure",
+    "Give the controls to the passenger and sleep"
+   ],
+   "answer": 0,
+   "explain_ar": "الانطفاء يعني «تحت حد الإنذار». والجسم قد يحتاج إلى مدة تصل إلى {{fact:co.body_clear_max}} ليتخلص من الغاز.",
+   "explain_en": "Out means \"below the alarm limit\". The body may need up to {{fact:co.body_clear_max}} to get rid of the gas."
+  },
+  {
+   "q_ar": "لماذا لا يكفي أن تكون التدفئة مغلقة لتستبعد الغاز؟",
+   "q_en": "Why is a closed heater not enough to rule the gas out?",
+   "choices_ar": [
+    "لأن الغاز يتكون من تنفس الركاب",
+    "لأن مقبض CABIN AIR يصنعه",
+    "لأن الوقود يتبخر في المقصورة",
+    "لأن العادم قد يدخل من موانع تسرب تالفة عند الجدار الناري أو الأبواب"
+   ],
+   "choices_en": [
+    "Because the gas forms from the passengers' breath",
+    "Because the CABIN AIR knob makes it",
+    "Because fuel evaporates in the cabin",
+    "Because exhaust can come in through damaged seals at the firewall or the doors"
+   ],
+   "answer": 3,
+   "explain_ar": "التدفئة هي الطريق الأقصر، لا الوحيد. ولهذا تُعامل الرائحة والأعراض بجد ولو كان المقبض مدفوعاً.",
+   "explain_en": "The heater is the shortest way in, not the only one. So take a smell or symptoms seriously even with the knob in."
+  },
+  {
+   "q_ar": "أي ملاحظة هي أقوى دليل على الغاز؟",
+   "q_en": "Which observation is the strongest evidence of the gas?",
+   "choices_ar": [
+    "راكب واحد يشعر بالجوع",
+    "الزجاج الأمامي عليه ضباب",
+    "أنت وراكبك تشكوان صداعاً ونعاساً بعد تشغيل التدفئة",
+    "صوت المحرك أعلى من المعتاد"
+   ],
+   "choices_en": [
+    "One passenger feels hungry",
+    "There is mist on the windshield",
+    "You and your passenger both have a headache and feel sleepy after the heater was turned on",
+    "The engine is louder than usual"
+   ],
+   "answer": 2,
+   "explain_ar": "العلامة المشتركة بين شخصين، ومعها توقيت التدفئة، تشير إلى هواء المقصورة نفسه.",
+   "explain_en": "A sign shared by two people, together with the timing of the heater, points to the cabin air itself."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "8-1-4, Carbon Monoxide Poisoning in Flight, p. 8-1-6"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Carbon Monoxide (CO) Poisoning, p. 17-12; Chapter 7, Exhaust Systems, p. 7-18"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, Muffler & Heat Exchanger Failures, pp. 3-23 to 3-24; Exhaust Manifold and Stack Failures, p. 3-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, Carbon Monoxide Poisoning, p. 16-2; Exhaust Shroud Heaters, pp. 16-58 to 16-59"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, High Carbon Monoxide (CO) Level Annunciator, pp. 3-21 and 3-36; Section 7, pp. 7-57 to 7-59 and 7-72; facts only"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors, K1f"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قد يحتاج الجسم إلى مدة تصل إلى {{fact:co.body_clear_max}} ليتخلص من أول أكسيد الكربون.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "شكل التنبيه CO LVL HIGH وزره وصوته.",
+   "reason": "مقروء من دليل النسخة الأولى ذات الشاشات (صفحتا 3-36 و7-72)، والكاشف تجهيز اختياري. يُراجع دليل كل طائرة بعينها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

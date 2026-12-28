@@ -1,0 +1,365 @@
+{
+ "id": "P288",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 288,
+ "title_ar": "الطيران بعد الغوص أو التبرع بالدم",
+ "title_en": "Flying after scuba diving or giving blood",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 15,
+ "objectives_ar": [
+  "أن يشرح كيف يذيب الغوص نيتروجيناً زائداً في الجسم، ولماذا يخرجه الصعود فقاعات.",
+  "أن يختار مدة الانتظار الصحيحة بعد الغوص حسب ارتفاع الرحلة ونوع الغوص.",
+  "أن يتعرف على أعراض مرض تخفيف الضغط، ويرتب التصرف في الجو وبعد الهبوط.",
+  "أن يشرح لماذا يضعف التبرع بالدم الطيار على الارتفاع، ومن يسأل قبل أن يعود."
+ ],
+ "objectives_en": [
+  "Explain how diving dissolves excess nitrogen in the body, and why the climb brings it out as bubbles.",
+  "Choose the right wait after diving from the altitude of the flight and the kind of dive.",
+  "Recognize the symptoms of decompression sickness, and order the actions in flight and after landing.",
+  "Explain why donating blood weakens a pilot at altitude, and whom to ask before returning."
+ ],
+ "summary_ar": "تخرج من البحر وأنت بخير، وفي جسمك نيتروجين زائد ينتظر أن ينقص الضغط. هنا ترى لماذا تصير الرحلة القريبة خطراً، وكم تنتظر حسب ارتفاعها ونوع الغوص، وماذا يفعل التبرع بالدم بطيار على ارتفاع.",
+ "summary_en": "You come out of the sea feeling fine, with excess nitrogen in your body waiting for the pressure to fall. Here you see why an early flight becomes dangerous, how long to wait according to its altitude and the kind of dive, and what donating blood does to a pilot at altitude.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "غصت صباحاً في رحلة بحرية، والجو صحو، والعودة عصراً بطائرة سيسنا 172S على ارتفاع قليل. تشعر أنك بخير تماماً. وصديقك تبرع بالدم أمس، ويريد أن يطير معك، وهو بخير أيضاً.\n\nكلاكما تغيّر جسمه ولم يخبره بذلك. الأول يحمل غازاً زائداً ذائباً في جسمه، والثاني يحمل دماً أقل. وعلى الأرض لا يظهر شيء، لأن الاختبار الحقيقي يبدأ مع الصعود. الدرس P100 ذكر الغوص في جملة واحدة. وهنا نعرف السبب، وكم ننتظر.",
+   "text_en": "You went diving this morning on a sea trip, the weather is clear, and the flight home is this afternoon in a Cessna 172S at a low altitude. You feel perfectly fine. Your friend donated blood yesterday and wants to fly with you, and he feels fine too.\n\nThe body of each of you has changed without telling you. The first carries extra gas dissolved in his body, and the second carries less blood. On the ground nothing shows, because the real test begins with the climb. Lesson P100 mentioned diving in one sentence. Here we learn the reason, and how long to wait."
+  },
+  {
+   "type": "text",
+   "heading": "تحت الماء: غاز يذوب فيك",
+   "heading_en": "Under water: a gas dissolves in you",
+   "text": "أكثر الهواء نيتروجين. وهو غاز خامل لا يستعمله الجسم، لكن جزءاً منه يبقى ذائباً في سوائل الجسم وأنسجته، وهو النيتروجين الذائب (Dissolved nitrogen). ومقداره يتبع الضغط: إذا زاد الضغط ذاب أكثر، وإذا نقص خرج من الذوبان.\n\nالماء ثقيل، فيزيد الضغط على الغواص كلما نزل. لذلك يذوب في جسمه نيتروجين أكثر من المعتاد. ثم يصعد إلى السطح، والزيادة ما زالت فيه، ولا تخرج إلا ببطء.",
+   "text_en": "Most of the air is nitrogen. It is an inert gas that the body does not use, but part of it stays dissolved in the body's fluids and tissues: this is dissolved nitrogen. Its amount follows the pressure: when the pressure rises more of it dissolves, and when the pressure falls it comes out of solution.\n\nWater is heavy, so the pressure on a diver rises as he goes down. More nitrogen than usual therefore dissolves in his body. Then he comes up to the surface with the excess still in him, and it leaves only slowly."
+  },
+  {
+   "type": "text",
+   "heading": "في الجو: الزجاجة تُفتح",
+   "heading_en": "In the air: the bottle is opened",
+   "text": "افتح زجاجة مشروب غازي: ينقص الضغط فجأة، فيخرج الغاز الذائب فقاعات. وإذا صعدت بالطائرة والنيتروجين الزائد فيك، حدث في جسمك شيء يشبهه. ينقص الضغط، ويخرج النيتروجين أسرع مما يحتمل الجسم، فتتكون فقاعات. واسم هذا مرض تخفيف الضغط (Decompression sickness).\n\nوبعد الغوص لا تحتاج الفقاعات إلى ارتفاع عالٍ. يحذر PHAK من أنها قد تظهر على ارتفاع قليل. ويقول هو وAIM إنها قد تصير حالة طارئة خطيرة في الجو. ومقصورة 172S غير مضغوطة، فكل قدم تصعدها الطائرة يصعدها جسمك معها.",
+   "text_en": "Open a bottle of a fizzy drink: the pressure falls suddenly, and the dissolved gas comes out as bubbles. If you climb in an airplane with the excess nitrogen in you, something similar happens in your body. The pressure falls, the nitrogen comes out faster than the body can bear, and bubbles form. This is called decompression sickness.\n\nAfter diving, the bubbles do not need a high altitude. The PHAK warns that they can appear at a low altitude. Both it and the AIM say that they can become a serious emergency in flight. The cabin of the 172S is not pressurized, so every foot that the airplane climbs, your body climbs with it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "nitrogen_leaves",
+   "caption": "غواص واحد وطريقان. الدائرة تكبّر مفصلاً في جسمه، والعمود هو الضغط عليه. الرسم للفكرة لا للمقدار.",
+   "caption_en": "One diver, two ways. The circle magnifies a joint of his body, and the column is the pressure on it. The picture shows the idea, not the amounts.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "على السطح ضغط عادي، وفي جسمك قليل من النيتروجين الذائب. هذا طبيعي.",
+     "text_en": "At the surface the pressure is normal, and there is a little dissolved nitrogen in your body. This is natural."
+    },
+    {
+     "at": 0.06,
+     "show": 0.24,
+     "text": "تنزل فيزيد الضغط، فيذوب نيتروجين أكثر. وكلما بقيت دخل المزيد.",
+     "text_en": "You go down and the pressure rises, so more nitrogen dissolves. The longer you stay, the more enters."
+    },
+    {
+     "at": 0.27,
+     "show": 0.41,
+     "text": "عدت إلى السطح وتشعر أنك بخير. لكن النيتروجين الزائد ما زال فيك.",
+     "text_en": "You are back at the surface and feel fine. But the excess nitrogen is still in you."
+    },
+    {
+     "at": 0.43,
+     "show": 0.61,
+     "text": "تطير بعد قليل، فينقص الضغط تحت ضغط السطح. يخرج النيتروجين بسرعة ويصير فقاعات، والمفصل يؤلمك.",
+     "text_en": "You fly soon afterwards, and the pressure falls below that of the surface. The nitrogen comes out quickly as bubbles, and the joint hurts."
+    },
+    {
+     "at": 0.65,
+     "show": 0.8,
+     "text": "الطريق الآخر: تبقى على الأرض. تغيب الشمس وتشرق، والزائد يخرج ببطء بلا فقاعات.",
+     "text_en": "The other way: you stay on the ground. The sun sets and rises, and the excess leaves slowly without bubbles."
+    },
+    {
+     "at": 0.84,
+     "show": 0.985,
+     "text": "الآن الصعود نفسه ونقص الضغط نفسه، ولا زيادة تخرج. الوقت هو الذي حماك.",
+     "text_en": "Now it is the same climb and the same fall in pressure, with no excess to come out. Time is what protected you."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم تنتظر بعد الغوص؟",
+   "heading_en": "How long do you wait after diving?",
+   "text": "يعتمد الانتظار على أمرين: ارتفاع الرحلة، ونوع الغوص. بعض الغوص يسمح بصعود مباشر إلى السطح. وبعضه أعمق أو أطول، فيحتاج صعوداً منظّماً فيه وقفات تخفيف الضغط (Decompression stops).",
+   "text_en": "The wait depends on two things: the altitude of the flight, and the kind of dive. Some dives allow a direct ascent to the surface. Others are deeper or longer, so they need a controlled ascent with decompression stops."
+  },
+  {
+   "type": "steps",
+   "title": "أقل انتظار يوصي به AIM",
+   "title_en": "The shortest wait that the AIM recommends",
+   "items": [
+    "رحلة حتى {{fact:aeromed.scuba_wait_alt}}، والغوص بلا وقفات: {{fact:aeromed.scuba_wait_nostop}} على الأقل.",
+    "رحلة حتى {{fact:aeromed.scuba_wait_alt}}، والغوص احتاج إلى وقفات: {{fact:aeromed.scuba_wait_stop}} على الأقل.",
+    "رحلة فوق {{fact:aeromed.scuba_wait_alt}} بعد أي غوص: {{fact:aeromed.scuba_wait_stop}} على الأقل."
+   ],
+   "items_en": [
+    "A flight up to {{fact:aeromed.scuba_wait_alt}}, and a dive without stops: at least {{fact:aeromed.scuba_wait_nostop}}.",
+    "A flight up to {{fact:aeromed.scuba_wait_alt}}, and a dive that needed stops: at least {{fact:aeromed.scuba_wait_stop}}.",
+    "A flight above {{fact:aeromed.scuba_wait_alt}} after any dive: at least {{fact:aeromed.scuba_wait_stop}}."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "كيف تقرأ هذه الأرقام؟",
+   "title_en": "How do you read these numbers?",
+   "text": "الارتفاع هنا هو ارتفاع الطيران فوق متوسط مستوى سطح البحر (MSL)، لا ارتفاع المقصورة، حتى في طائرة مضغوطة، لأن المقصورة قد تفقد ضغطها. وسقف الخدمة في 172S هو {{fact:perf.service_ceiling}}، فهي تبلغ الحالة الثالثة حقاً. والمدد «على الأقل»، وهي للطيار وللراكب معاً. وهي توصية من كتب FAA نأخذها مثالاً. راجع ما تنشره جهة بلدك، وإن أعطاك طبيب أو مدرب غوص مدة أطول فخذ الأطول.",
+   "text_en": "The altitude here is the flight altitude above mean sea level (MSL), not the cabin altitude, even in a pressurized airplane, because the cabin may lose its pressure. The service ceiling of the 172S is {{fact:perf.service_ceiling}}, so it really can reach the third case. The times are \"at least\", and they are for the pilot and the passenger alike. They are a recommendation of the FAA books that we use as an example. Check what your country's authority publishes, and if a doctor or a diving instructor gives you a longer time, take the longer one."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تشعر، ومتى؟",
+   "heading_en": "What do you feel, and when?",
+   "text": "أكثر الأعراض شيوعاً ألم عميق في مفصل كبير: الكتف أو المرفق أو الركبة. هذا هو ألم المفاصل من تخفيف الضغط (The bends). وقد يظهر صداع، أو تشوش في التفكير أو النظر، أو ألم في الصدر مع سعال جاف، أو حكة في الجلد. وقد تتأخر الأعراض ساعات، فتظهر بعد الهبوط.\n\nوالخطأ السهل أن تقول: تعبت من السباحة. إذا غصت ثم طرت ثم ظهر واحد منها، فاحسبه مرض تخفيف الضغط حتى يقول الطبيب غير ذلك.",
+   "text_en": "The most common symptom is a deep pain in a large joint: the shoulder, the elbow or the knee. This is called the bends. There may be a headache, confused thinking or blurred vision, chest pain with a dry cough, or itching of the skin. The symptoms may be delayed for hours, and appear after landing.\n\nThe easy mistake is to say: I am tired from swimming. If you dived, then flew, and then one of these appears, count it as decompression sickness until a doctor says otherwise."
+  },
+  {
+   "type": "steps",
+   "title": "إذا ظهرت الأعراض في الجو",
+   "title_en": "If the symptoms appear in flight",
+   "items": [
+    "ضع قناع الأكسجين الإضافي (Supplemental oxygen) فوراً إن كان في الطائرة، على أكسجين نقي، وأبقه حتى يفحصك الطبيب.",
+    "انزل نزول طوارئ، واطلب المساعدة من المراقب، واهبط بأسرع ما يمكن.",
+    "أبقِ المفصل المؤلم ساكناً. لا تحاول أن تزيل الألم بتحريكه.",
+    "بعد الهبوط اطلب طبيباً يعرف طب الطيران أو الضغط، ولو زالت الأعراض في النزول، وقل له إنك غصت."
+   ],
+   "items_en": [
+    "Put on the supplemental oxygen mask at once if there is one in the airplane, set to pure oxygen, and keep it on until the doctor examines you.",
+    "Make an emergency descent, ask the controller for help, and land as soon as possible.",
+    "Keep the painful joint still. Do not try to work the pain out by moving it.",
+    "After landing ask for a doctor who knows aviation or pressure medicine, even if the symptoms went away in the descent, and tell him that you dived."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "التبرع بالدم: قصة أخرى",
+   "heading_en": "Donating blood: another story",
+   "text": "هنا لا يذوب شيء ولا تتكون فقاعات. نقص الدم نفسه، ومعه نقص ما يحمله من أكسجين. على الأرض الأثر خفيف، لأن الهواء كثيف. ومع الصعود يقل الأكسجين الذي يدخل الجسم، ويحمله دم أقل، فيجتمع نقصان. وهذا نقص الأكسجين الدموي (Hypemic hypoxia) الذي شرحه الدرس P180. والنتيجة أن الأعراض تبدأ على ارتفاع أقل مما تعرفه عن نفسك.\n\nكم تنتظر؟ يقول PHAK إن حجم الدم قد يحتاج إلى عدة أسابيع ليعود كما كان، وإن في الطيران خلالها مخاطر. لكنه لا يحدد مدة بالساعات أو الأيام، ولن نخترع لك واحدة. خطط للتبرع في فترة لا تطير فيها، واسأل الطبيب الفاحص الجوي (Aviation Medical Examiner) متى تعود، واتبع ما تنشره جهة بلدك.",
+   "text_en": "Here nothing dissolves and no bubbles form. The blood itself is less, and with it the oxygen it carries. On the ground the effect is slight, because the air is dense. As you climb, less oxygen enters the body, and less blood carries it, so two shortages come together. This is the hypemic hypoxia that lesson P180 explained. The result is that the symptoms begin at a lower altitude than the one you know for yourself.\n\nHow long do you wait? The PHAK says that blood volume may need several weeks to return to normal, and that there are risks when flying during this time. But it does not set a time in hours or days, and we will not invent one for you. Plan your donation for a period when you are not flying, ask the aviation medical examiner when you may return, and follow what your country's authority publishes."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "اسأل ركابك أيضاً",
+   "title_en": "Ask your passengers too",
+   "text": "الراكب لا يعرف هذه القواعد. قبل رحلة من مدينة ساحلية اسأل: هل غاص أحد أمس أو اليوم؟ وهل تبرع أحد بالدم قريباً؟ سؤال قصير على الأرض أسهل من ألم في الجو.",
+   "text_en": "The passenger does not know these rules. Before a flight from a coastal town ask: did anyone dive yesterday or today? Did anyone donate blood recently? A short question on the ground is easier than a pain in the air."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هواء الخارج يدخل المقصورة، فضغطها ضغط الخارج",
+   "label_en": "Show on the airplane: outside air enters the cabin, so its pressure is the outside pressure",
+   "parts": [
+    "cabin_air_inlet",
+    "overhead_vent",
+    "pilot_seat"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الارتفاع الذي يعيشه جسمك",
+   "label_en": "Show in the cockpit: the altitude that your body lives at",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "غصت مرة واحدة بلا وقفات، وانتهيت ظهراً. تريد أن تطير غداً ظهراً فوق جبال على {{fact:aeromed.o2_recommend_day_alt}}. هل يكفي {{fact:aeromed.scuba_wait_nostop}}؟",
+   "a_ar": "لا. الرحلة فوق {{fact:aeromed.scuba_wait_alt}}، فالمدة {{fact:aeromed.scuba_wait_stop}} على الأقل بعد أي غوص. وظهر الغد هو أول وقت ممكن، لا وقت مضمون.",
+   "q_en": "You dived once without stops and finished at noon. You want to fly tomorrow at noon over mountains at {{fact:aeromed.o2_recommend_day_alt}}. Is {{fact:aeromed.scuba_wait_nostop}} enough?",
+   "a_en": "No. The flight is above {{fact:aeromed.scuba_wait_alt}}, so the time is at least {{fact:aeromed.scuba_wait_stop}} after any dive. Tomorrow at noon is the earliest possible time, not a guaranteed one."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول: الرحلة منخفضة، فلا خطر بعد الغوص. وأن تحسب الانتظار من أول غوصة لا من آخرها. وأن تعد المدة ضماناً. وأن تنسى أن الراكب يشمله ذلك. وأن تنام على ألم مفصل بعد رحلة ولا تخبر طبيباً. وأن تظن أن التبرع بالدم أمره ينتهي بكأس عصير.",
+   "text_en": "Saying: the flight is low, so there is no danger after diving. Counting the wait from the first dive instead of the last. Taking the time as a guarantee. Forgetting that it covers the passenger too. Sleeping on a joint pain after a flight without telling a doctor. Thinking that a glass of juice settles the matter of a blood donation."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الغوص يذيب فيك نيتروجيناً، والصعود بعده بوقت قصير قد يخرجه فقاعات. الوقت على الأرض هو الوقاية: احفظ المدتين والارتفاع الذي يفصل بينهما، وخذ الأطول عند الشك. والتبرع بالدم يقلل ما يحمله دمك من أكسجين، وقد يحتاج إلى أسابيع ليعود، فاسأل الطبيب قبل أن تطير.",
+   "text_en": "Diving dissolves nitrogen in you, and climbing soon afterwards may bring it out as bubbles. Time on the ground is the protection: remember the two times and the altitude that separates them, and take the longer one when in doubt. Donating blood reduces the oxygen your blood carries, and it may take weeks to return, so ask the doctor before you fly."
+  }
+ ],
+ "key_terms": [
+  "dissolved_nitrogen",
+  "decompression_sickness",
+  "decompression_stop",
+  "bends_pain",
+  "hypemic_hypoxia",
+  "supplemental_oxygen",
+  "aviation_medical_examiner",
+  "msl",
+  "service_ceiling"
+ ],
+ "facts_used": [
+  "aeromed.o2_recommend_day_alt",
+  "aeromed.scuba_wait_alt",
+  "aeromed.scuba_wait_nostop",
+  "aeromed.scuba_wait_stop",
+  "perf.service_ceiling"
+ ],
+ "parts": [
+  "cabin_air_inlet",
+  "overhead_vent",
+  "pilot_seat"
+ ],
+ "cockpit": [
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا قد يظهر مرض تخفيف الضغط بعد الغوص حتى على ارتفاع قليل؟",
+   "q_en": "Why may decompression sickness appear after diving even at a low altitude?",
+   "choices_ar": [
+    "لأن الهواء القليل يبرد المفاصل",
+    "لأن الجسم خرج من الماء بأكسجين زائد",
+    "لأن الطائرة الصغيرة تهتز أكثر",
+    "لأن الغوص أذاب في الجسم نيتروجيناً زائداً ينتظر نقص الضغط"
+   ],
+   "choices_en": [
+    "Because thin air cools the joints",
+    "Because the body left the water with excess oxygen",
+    "Because a small airplane shakes more",
+    "Because diving dissolved excess nitrogen in the body, and it waits for the pressure to fall"
+   ],
+   "answer": 3,
+   "explain_ar": "النيتروجين الزائد لم يخرج بعد. ونقص قليل في الضغط يكفي ليخرج فقاعات.",
+   "explain_en": "The excess nitrogen has not left yet. A small fall in pressure is enough to bring it out as bubbles."
+  },
+  {
+   "q_ar": "غوص احتاج إلى وقفات تخفيف الضغط، ورحلة على ارتفاع قليل. كم تنتظر على الأقل حسب AIM؟",
+   "q_en": "A dive that needed decompression stops, and a flight at a low altitude. How long do you wait at least, according to the AIM?",
+   "choices_ar": [
+    "لا انتظار، فالرحلة منخفضة",
+    "{{fact:aeromed.scuba_wait_stop}}",
+    "{{fact:aeromed.scuba_wait_nostop}}",
+    "حتى يزول التعب"
+   ],
+   "choices_en": [
+    "No wait, since the flight is low",
+    "{{fact:aeromed.scuba_wait_stop}}",
+    "{{fact:aeromed.scuba_wait_nostop}}",
+    "Until the tiredness goes away"
+   ],
+   "answer": 1,
+   "explain_ar": "الغوص بوقفات يعني نيتروجيناً أكثر، فالمدة أطول ولو كانت الرحلة تحت {{fact:aeromed.scuba_wait_alt}}.",
+   "explain_en": "A dive with stops means more nitrogen, so the time is longer even if the flight is below {{fact:aeromed.scuba_wait_alt}}."
+  },
+  {
+   "q_ar": "بعد غوص ورحلة ظهر ألم في الكتف، ثم خف أثناء النزول. ماذا تفعل بعد الهبوط؟",
+   "q_en": "After a dive and a flight a pain appeared in the shoulder, then eased during the descent. What do you do after landing?",
+   "choices_ar": [
+    "تطلب طبيباً مختصاً، ولو زال الألم",
+    "تحرك الكتف بقوة حتى يلين",
+    "تنام، وتنتظر إلى الغد",
+    "تطير مرة أخرى لتختبره"
+   ],
+   "choices_en": [
+    "Ask for a specialist doctor, even if the pain has gone",
+    "Move the shoulder hard until it loosens",
+    "Sleep, and wait until tomorrow",
+    "Fly again to test it"
+   ],
+   "answer": 0,
+   "explain_ar": "زوال الألم في النزول لا يعني أنك شفيت، وقد تظهر أعراض أخرى بعد الهبوط بساعات. التقييم الطبي لازم، والمفصل يبقى ساكناً.",
+   "explain_en": "Pain that goes away in the descent does not mean that you have recovered, and other symptoms may appear hours after landing. A medical evaluation is needed, and the joint stays still."
+  },
+  {
+   "q_ar": "لماذا يؤثر التبرع بالدم في الجو أكثر مما يؤثر على الأرض؟",
+   "q_en": "Why does donating blood affect you in the air more than on the ground?",
+   "choices_ar": [
+    "لأن الدم يتجمد على الارتفاع",
+    "لأن فقاعات تتكون في مكان الإبرة",
+    "لأن الأكسجين يقل مع الصعود، والدم الذي يحمله أقل",
+    "لأن المقصورة تسحب الماء من الجسم"
+   ],
+   "choices_en": [
+    "Because blood freezes at altitude",
+    "Because bubbles form where the needle went in",
+    "Because oxygen decreases with the climb, and there is less blood to carry it",
+    "Because the cabin draws water out of the body"
+   ],
+   "answer": 2,
+   "explain_ar": "يجتمع نقصان: أكسجين أقل في الهواء، ودم أقل يحمله. فتبدأ الأعراض على ارتفاع أقل.",
+   "explain_en": "Two shortages come together: less oxygen in the air and less blood to carry it. So the symptoms begin at a lower altitude."
+  },
+  {
+   "q_ar": "صديقك تبرع بالدم، ويسأل: كم يوماً أنتظر بالضبط؟ ما الجواب الأمين؟",
+   "q_en": "Your friend donated blood and asks: how many days exactly do I wait? What is the honest answer?",
+   "choices_ar": [
+    "يوم واحد يكفي دائماً",
+    "PHAK يتحدث عن أسابيع لعودة حجم الدم ولا يحدد مدة، فاسأل الطبيب الفاحص الجوي",
+    "لا انتظار إن شربت عصيراً",
+    "{{fact:aeromed.scuba_wait_nostop}}، مثل الغوص"
+   ],
+   "choices_en": [
+    "One day is always enough",
+    "The PHAK speaks of weeks for blood volume to return and sets no time, so ask the aviation medical examiner",
+    "No wait if you drank juice",
+    "{{fact:aeromed.scuba_wait_nostop}}, as for diving"
+   ],
+   "answer": 1,
+   "explain_ar": "مدد الغوص لا تنطبق على الدم. وما لا يذكره المصدر نسأل عنه، ولا نخمنه.",
+   "explain_en": "The diving times do not apply to blood. What the source does not state, we ask about; we do not guess it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "8-1-2d, Decompression Sickness After Scuba Diving, pp. 8-1-5 to 8-1-6; 8-1-2a4, Effects of Altitude, p. 8-1-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Altitude-Induced Decompression Sickness and DCS After Scuba Diving, pp. 17-18 to 17-19, Figures 17-10 and 17-11; Hypemic Hypoxia, p. 17-3"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors, K1a and K1l"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, pp. 7-57 to 7-59; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أقل انتظار بعد غوص بلا وقفات: {{fact:aeromed.scuba_wait_nostop}}، وبعد غوص بوقفات أو قبل رحلة أعلى: {{fact:aeromed.scuba_wait_stop}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الارتفاع الذي يفصل بين المدتين: {{fact:aeromed.scuba_wait_alt}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "لا مدة محددة للانتظار بعد التبرع بالدم.",
+   "reason": "PHAK ص 17-3 يذكر عدة أسابيع لعودة حجم الدم ولا يحدد مدة قبل الطيران. ينتظر رأي طبيب طيران ومراجعة منشورات الجهة المحلية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

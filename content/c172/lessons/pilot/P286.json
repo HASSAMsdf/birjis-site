@@ -1,0 +1,378 @@
+{
+ "id": "P286",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 286,
+ "title_ar": "مراقبة الطيار الآلي: إدارة الأتمتة",
+ "title_en": "Watching the autopilot: automation management",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يشرح لماذا تضعف مراقبة الإنسان لنظام موثوق.",
+  "أن يفرق بين النمط النشط والنمط المسلّح، ويتأكد من لحظة الالتقاط.",
+  "أن يطبق ترتيب «توقع، اضغط، تحقق» مع كل تغيير.",
+  "أن يتعرف على عودة الطيار الآلي إلى نمط الجناحين المستويين، ويرتب العودة إلى الخط.",
+  "أن يقرر متى ينزل إلى نمط أبسط، ومتى يفصل الطيار الآلي فوراً."
+ ],
+ "objectives_en": [
+  "Explain why human monitoring of a reliable system weakens.",
+  "Tell the active mode from the armed mode, and make sure of the moment of capture.",
+  "Apply the order \"anticipate, act, verify\" with every change.",
+  "Recognize an autopilot that has gone back to holding the wings level, and order the return to the line.",
+  "Decide when to go down to a simpler mode, and when to disconnect the autopilot at once."
+ ],
+ "summary_ar": "الطيار الآلي ينفذ ما طُلب منه، وقد يعود إلى نمط أبسط بلا نغمة. هنا تتعلم أن تتوقع وتضغط وتتحقق، وأن تعرف ما النشط وما المسلّح، ومتى تنزل إلى نمط أبسط أو تفصل وتطير بيدك.",
+ "summary_en": "The autopilot does what it was asked to do, and it may go back to a simpler mode without a tone. Here you learn to anticipate, act and verify, to know what is active and what is armed, and when to go down to a simpler mode or disconnect and fly by hand.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تتبع خط الرحلة، والطيار الآلي (Autopilot) يعمل بنمط NAV. تغيّر مصدر الملاحة (Navigation source) لتنظر إلى محطة أخرى. لا يرن شيء، والجناحان مستويان، فتطمئن. وبعد دقائق تكتشف أن الطائرة تركت الخط.\n\nلم يتعطل شيء. عاد الطيار الآلي إلى نمط أبسط، ولم تقرأ أنت ذلك. شرح الدرس P034 المفاتيح والأنماط وطريقة الفصل. وهنا نتعلم ما يأتي بعد الضغطة: كيف تراقب نظاماً لا يشتكي، ومتى تأخذ القيادة منه.",
+   "text_en": "You are following the route with the autopilot in NAV mode. You change the navigation source to look at another station. Nothing sounds and the wings are level, so you feel reassured. Some minutes later you discover that the airplane has left the line.\n\nNothing failed. The autopilot went back to a simpler mode, and you did not read it. Lesson P034 explained the keys, the modes and how to disconnect. Here we learn what comes after the key press: how to watch a system that does not complain, and when to take the airplane from it."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تفوتك الأخطاء؟",
+   "heading_en": "Why do you miss the errors?",
+   "text": "يقول كتاب PHAK إن الإنسان مراقب ضعيف للأنظمة الآلية. حين يكون عمله أن ينتظر خطأً نادراً، يفوته الخطأ إذا جاء. والنظام الموثوق أصعب من هذه الجهة: كلما قل خطؤه، ضعفت مراقبتك له. هذا هو التراخي (Complacency).\n\nلذلك لا تعتمد على أنك «ستلاحظ». اجعل المراقبة عملاً له خطوات ومواعيد. وهذا جزء من إدارة الأتمتة (Automation management): أن تعرف في كل لحظة ماذا يفعل النظام، وماذا سيفعل بعد ذلك.",
+   "text_en": "The PHAK says that humans are poor monitors of automated systems. When a person's job is to wait for a rare error, he misses it when it comes. A reliable system is harder in this respect: the less it errs, the weaker your monitoring of it. This is complacency.\n\nSo do not count on the idea that you \"will notice\". Make monitoring a task with steps and set moments. This is part of automation management: knowing at every moment what the system is doing, and what it will do next."
+  },
+  {
+   "type": "text",
+   "heading": "النشط يعمل، والمسلّح وعد",
+   "heading_en": "The active mode works, the armed one is a promise",
+   "text": "اسأل نفسك سؤالين: ما النشط؟ وما المسلّح؟ النمط النشط (Active mode) يقود الطائرة الآن. والنمط المسلّح (Armed mode) لا يقود شيئاً بعد. هو ينتظر شرطاً، مثل الوصول إلى خط الملاحة أو إلى الارتفاع المختار، ثم يأخذ القيادة. واسم هذه اللحظة الالتقاط (Capture).\n\nفالمسلّح وعد، والوعد قد لا يتحقق. إذا كان HDG نشطاً وNAV مسلّحاً ولم يحدث الالتقاط، فستعبر الطائرة الخط وتمضي على اتجاهها. لذلك ارجع بعينك إلى شريط أنماط الطيار الآلي (AFCS mode annunciation) في اللحظة التي تنتظر فيها الالتقاط، لا بعدها بدقائق.",
+   "text_en": "Ask yourself two questions: what is active? What is armed? The active mode is flying the airplane now. The armed mode is not flying anything yet. It waits for a condition, such as reaching the course line or the selected altitude, and then takes over. This moment is called capture.\n\nSo an armed mode is a promise, and a promise may not come true. If HDG is active and NAV is armed and the capture does not happen, the airplane crosses the line and goes on along its heading. Therefore bring your eyes back to the AFCS mode annunciation at the moment when you expect the capture, not minutes later."
+  },
+  {
+   "type": "steps",
+   "title": "مع كل تغيير: توقع، اضغط، تحقق",
+   "title_en": "With every change: anticipate, act, verify",
+   "items": [
+    "توقع: قل قبل أن تضغط ما يجب أن يظهر. مثلاً: «HDG نشط، وNAV مسلّح».",
+    "اضغط مفتاحاً واحداً، ثم ارفع يدك.",
+    "اقرأ الشريط بصوت مسموع. ضغطتك ليست دليلاً، والشريط هو الدليل.",
+    "انظر إلى الطائرة: هل يتفق الميلان والاتجاه والارتفاع مع ما قرأت؟",
+    "عند الالتقاط اقرأ مرة ثانية: هل صار المسلّح نشطاً؟"
+   ],
+   "items_en": [
+    "Anticipate: before you press, say what should appear. For example: \"HDG active, NAV armed\".",
+    "Press one key, then lift your hand.",
+    "Read the annunciation out loud. Your key press is not proof; the annunciation is.",
+    "Look at the airplane: do the bank, the heading and the altitude agree with what you read?",
+    "At the capture read again: has the armed mode become active?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين يتغير النمط من غير أمرك",
+   "heading_en": "When the mode changes without your command",
+   "text": "في طائرات 172S الأولى ذات الشاشات قد تجد طياراً آلياً منفصلاً عنها، له لوحة صغيرة في وسط لوحة القيادة. افترض أنه يتبع خط GPS بنمط NAV. إذا تغيّر مصدر الملاحة على مؤشر الوضع الأفقي (HSI) انقطعت الإشارة عنه، فعاد إلى نمط الجناحين المستويين (ROL). قد تغيّر المصدر أنت بيدك. وقد تغيّره الشاشات وحدها من GPS إلى إشارة الهبوط اللاسلكية عند المدرج (ILS)، حين تلتقط مسار الاقتراب النهائي.\n\nهذا النمط يحفظ استواء الجناحين فقط. لا يصحح اتجاهاً ولا مساراً، وقد يغيّر الهواء المضطرب اتجاه الطائرة فلا يعيدها. ولا تسمع نغمة، ولا يظهر تنبيه على شاشة الطيران. العلامة الوحيدة وميض رمز النمط السابق على لوحة الطيار الآلي نفسها.\n\nوللعودة ترتيب: اضبط علامة الاتجاه (Heading bug)، واختر المصدر الصحيح على المؤشر، ثم شغّل النمط الذي تريده واقرأه.",
+   "text_en": "In the first 172S airplanes with screens you may find an autopilot that is separate from them, with a small panel of its own in the middle of the instrument panel. Suppose it is following a GPS line in NAV mode. If the navigation source on the horizontal situation indicator (HSI) changes, the signal to it is interrupted, and it goes back to roll mode (ROL), which holds the wings level. You may change the source by hand. The screens may also change it by themselves, from GPS to the runway's radio landing signal (ILS), as they lock on to the final approach course.\n\nThis mode only keeps the wings level. It corrects neither heading nor course, and rough air may change the airplane's heading without being corrected. You hear no tone, and no alert appears on the flight display. The only sign is the symbol of the previous mode flashing on the autopilot's own panel.\n\nThere is an order for getting back: set the heading bug, select the correct source on the indicator, then engage the mode you want and read it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "nav_drops_to_roll",
+   "caption": "رسم مبسط من فوق: مسار الطائرة، وبجانبه ما يستطيع الطيار أن يقرأه.",
+   "caption_en": "A simplified picture from above: the airplane's path, and beside it what the pilot can read.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "HDG نشط، فالطائرة تتبع علامة الاتجاه. وNAV مسلّح ينتظر الوصول إلى خط الرحلة.",
+     "text_en": "HDG is active, so the airplane follows the heading bug. NAV is armed and waits to reach the route."
+    },
+    {
+     "at": 0.17,
+     "show": 0.32,
+     "text": "تصل إلى الخط، فيصير NAV نشطاً. هذا هو الالتقاط، وأنت تتحقق منه في الشريط وفي الإبرة.",
+     "text_en": "The airplane reaches the line, and NAV becomes active. This is the capture, and you verify it in the annunciation and on the needle."
+    },
+    {
+     "at": 0.4,
+     "show": 0.45,
+     "text": "تغيّر مصدر الملاحة، فيعود الطيار الآلي إلى ROL. لا نغمة، والجناحان مستويان، وكل شيء يبدو طبيعياً.",
+     "text_en": "You change the navigation source, and the autopilot goes back to ROL. No tone, the wings are level, and everything seems normal."
+    },
+    {
+     "at": 0.48,
+     "show": 0.64,
+     "text": "ينعطف الخط والطائرة تمضي مستقيمة، لأن ROL لا يتبع مساراً. لا يكشف ذلك إلا القراءة.",
+     "text_en": "The line turns and the airplane goes straight on, because ROL does not follow a course. Only reading reveals it."
+    },
+    {
+     "at": 0.66,
+     "show": 0.74,
+     "text": "قرأت ROL. تضبط علامة الاتجاه نحو الخط، وتعيد المصدر الصحيح.",
+     "text_en": "You have read ROL. You set the heading bug toward the line, and select the correct source again."
+    },
+    {
+     "at": 0.76,
+     "show": 0.97,
+     "text": "تشغّل HDG وتسلّح NAV، فتعود الطائرة وتلتقط الخط. وتقرأ الشريط مرة ثانية لتتأكد.",
+     "text_en": "You engage HDG and arm NAV, and the airplane comes back and captures the line. You read the annunciation again to make sure."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "ضبطان لا صلة بينهما",
+   "title_en": "Two settings with no link",
+   "text": "في ذلك الطيار الآلي المنفصل لا صلة بين الارتفاع المختار على الشاشة وارتفاع الطيار الآلي. تضبط كلاً منهما بيدك. ومن يضبط الشاشة وحدها ينتظر التقاطاً لن يأتي. طائرتك قد تكون مختلفة، فاقرأ ملحق الطيار الآلي في دليلها.",
+   "text_en": "In that separate autopilot there is no link between the altitude selected on the screen and the autopilot's altitude. You set each of them by hand. Anyone who sets only the screen waits for a capture that will not come. Your airplane may be different, so read the autopilot supplement in its handbook."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشريط ومصدر الملاحة وعلامة الاتجاه وزر الفصل",
+   "label_en": "Show in the cockpit: the annunciation, the navigation source, the heading bug and the disconnect button",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd",
+    "hsi",
+    "afcs_keys",
+    "hdg_knob",
+    "ap_trim_disconnect"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى تتدخل؟",
+   "heading_en": "When do you take over?",
+   "text": "التدخل درجات. الأولى أن تنزل إلى نمط أبسط: من NAV إلى HDG مع ALT. تبقى الطائرة حيث تريد، ويصير عندك وقت لتفهم أو لتعيد البرمجة. يذكر كتيب إدارة المخاطر أن ترك هذه الخطوة من أكثر الأخطاء شيوعاً: يبقى الطيار يضغط المفاتيح والطائرة تمضي إلى مكان لا يريده.\n\nوالثانية أن تفصل وتطير بيدك. وفي الحالات الآتية تبدأ بها فوراً.",
+   "text_en": "Taking over has degrees. The first is to go down to a simpler mode: from NAV to HDG with ALT. The airplane stays where you want it, and you gain time to understand or to reprogram. The Risk Management Handbook says that failing to take this step is one of the most common errors: the pilot keeps pressing keys while the airplane goes to a place he does not want.\n\nThe second is to disconnect and fly by hand. In the following cases you start with it at once."
+  },
+  {
+   "type": "steps",
+   "title": "افصل فوراً حين",
+   "title_en": "Disconnect at once when",
+   "items": [
+    "تترك الطائرة مسارها أو ارتفاعها ولا تعرف السبب.",
+    "تتحرك عجلة التحكم أو عجلة الموازنة حركة غير طبيعية.",
+    "تنقص السرعة والطيار الآلي مستمر في الصعود، فهو لا يزيد القدرة.",
+    "يعمل منبه الانهيار: الفصل هو الخطوة الأولى، وبعده خفض المقدمة.",
+    "نظرت إلى الشريط ولم تفهم ما يفعله النظام."
+   ],
+   "items_en": [
+    "The airplane leaves its course or altitude and you do not know why.",
+    "The control wheel or the trim wheel moves in an abnormal way.",
+    "The airspeed falls and the autopilot goes on climbing, since it does not add power.",
+    "The stall warning sounds: disconnecting is the first step, and lowering the nose comes after it.",
+    "You looked at the annunciation and did not understand what the system is doing."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الفصل وما بعده",
+   "title_en": "Disconnecting, and after it",
+   "text": "أمسك عجلة التحكم بثبات قبل الفصل، فقد تكون الطائرة غير موزونة. اضبط الجناحين والمقدمة والسرعة أولاً، ثم الاتجاه. وإن كان السبب عطلاً في الطيار الآلي أو الموازنة الكهربائية، فلا تشغّله مرة أخرى حتى يُصلَح السبب.",
+   "text_en": "Hold the control wheel firmly before you disconnect, because the airplane may be out of trim. Set the wings, the nose and the airspeed first, then the heading. If the cause is a malfunction of the autopilot or the electric trim, do not engage it again until the cause has been corrected."
+  },
+  {
+   "type": "text",
+   "heading": "أبقِ يدك حاضرة",
+   "heading_en": "Keep your hands in practice",
+   "text": "من يترك القيادة للطيار الآلي دائماً تضعف يده، ثم يحتاج إليها في أصعب لحظة. افصله أحياناً في يوم صحو وطِر بيدك. وتدرّب على الأنماط مع مدربك في الطيران البصري قبل أن تعتمد عليها. واقرأ حدوده في ملحق الدليل (POH supplement) لطائرتك: الطيار الآلي المنفصل مثلاً يبقى مفصولاً في الإقلاع والهبوط. وراجع الدرس E279 لتعرف كيف تحرك المؤازرات أسطح التحكم.",
+   "text_en": "Whoever always leaves the flying to the autopilot loses the skill of his hands, and then needs it at the hardest moment. Disconnect it now and then on a clear day and fly by hand. Practise the modes with your instructor in visual flight before you depend on them. And read its limits in the supplement of your airplane's handbook: the separate autopilot, for example, stays off during takeoff and landing. See lesson E279 to learn how the servos move the control surfaces."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ما يحركه الطيار الآلي، والزر الذي يفصله",
+   "label_en": "Show on the airplane: what the autopilot moves, and the button that disconnects it",
+   "parts": [
+    "roll_servo",
+    "pitch_servo",
+    "aileron",
+    "elevator",
+    "ap_disconnect"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "HDG نشط، وNAV مسلّح، والإبرة عبرت وسط المؤشر قبل قليل، لكن الشريط لم يتغير. ماذا تفعل؟",
+   "a_ar": "لم يحدث الالتقاط، والطائرة تعبر الخط. وجّهها بعلامة الاتجاه كي لا تبتعد، ثم افحص مصدر الملاحة، وسلّح NAV من جديد واقرأ الشريط.",
+   "q_en": "HDG is active, NAV is armed, and the needle passed the centre a moment ago, but the annunciation has not changed. What do you do?",
+   "a_en": "The capture did not happen, and the airplane is crossing the line. Steer it with the heading bug so that it does not go far, then check the navigation source, arm NAV again and read the annunciation."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تعد ضغطة المفتاح دليلاً على النمط. وأن تنسى نمطاً مسلّحاً فلا تنتظر التقاطه. وأن تغيّر مصدر الملاحة ولا تعود إلى الشريط. وأن تطمئن لأن الجناحين مستويان. وأن تعيد البرمجة مرة بعد مرة بدل أن تنزل إلى نمط أبسط. وأن تدفع عجلة التحكم ضد الطيار الآلي بدل أن تفصله.",
+   "text_en": "Taking the key press as proof of the mode. Forgetting an armed mode, so that you do not wait for its capture. Changing the navigation source without going back to the annunciation. Feeling reassured because the wings are level. Reprogramming again and again instead of going down to a simpler mode. Pushing the control wheel against the autopilot instead of disconnecting it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "توقع، ثم اضغط، ثم تحقق. اعرف دائماً ما النشط وما المسلّح، وكن حاضراً عند الالتقاط. وإذا فاجأك النظام فانزل إلى نمط أبسط أو افصل وطِر بيدك. الطيار الآلي يعمل، وانتباهك يعمل معه.",
+   "text_en": "Anticipate, then act, then verify. Always know what is active and what is armed, and be present at the capture. If the system surprises you, go down to a simpler mode, or disconnect and fly by hand. The autopilot is working, and your attention works with it."
+  }
+ ],
+ "key_terms": [
+  "autopilot",
+  "automation_management",
+  "complacency",
+  "active_mode",
+  "armed_mode",
+  "mode_capture",
+  "roll_mode",
+  "nav_source",
+  "flight_mode_annunciation",
+  "heading_bug",
+  "hsi",
+  "poh_supplement"
+ ],
+ "facts_used": [],
+ "parts": [
+  "roll_servo",
+  "pitch_servo",
+  "aileron",
+  "elevator",
+  "ap_disconnect"
+ ],
+ "cockpit": [
+  "pfd",
+  "hsi",
+  "afcs_keys",
+  "hdg_knob",
+  "ap_trim_disconnect"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في الشريط HDG نشط وNAV مسلّح. ما الذي يقود اتجاه الطائرة الآن؟",
+   "q_en": "The annunciation shows HDG active and NAV armed. What is steering the airplane now?",
+   "choices_ar": [
+    "خط الملاحة، لأن NAV ظهر في الشريط",
+    "النمطان معاً، كل منهما بنصف الأمر",
+    "علامة الاتجاه، وNAV ينتظر الوصول إلى الخط",
+    "لا شيء، حتى يصير النمطان نشطين"
+   ],
+   "choices_en": [
+    "The course line, because NAV appears in the annunciation",
+    "Both modes together, each giving half of the command",
+    "The heading bug, while NAV waits to reach the line",
+    "Nothing, until both modes are active"
+   ],
+   "answer": 2,
+   "explain_ar": "النشط وحده يقود. وNAV المسلّح ينتظر شرطه، فتتابع الشريط عند الوصول إلى الخط لتتأكد من الالتقاط.",
+   "explain_en": "Only the active mode steers. The armed NAV waits for its condition, so you watch the annunciation as you reach the line to make sure of the capture."
+  },
+  {
+   "q_ar": "طيار آلي منفصل يتبع خط GPS بنمط NAV. غيّرت مصدر الملاحة على المؤشر، فلم تسمع شيئاً وبقي الجناحان مستويين. ما الأرجح؟",
+   "q_en": "A separate autopilot is following a GPS line in NAV mode. You changed the navigation source on the indicator, heard nothing, and the wings stayed level. What is most likely?",
+   "choices_ar": [
+    "عاد إلى ROL، فهو يحفظ الجناحين ولا يتبع الخط",
+    "ما زال يتبع خط GPS، لأنه لم يعطِ نغمة",
+    "انفصل تماماً، والطائرة تطير وحدها",
+    "بدأ يتبع المصدر الجديد وحده"
+   ],
+   "choices_en": [
+    "It went back to ROL, so it holds the wings and does not follow the line",
+    "It still follows the GPS line, because it gave no tone",
+    "It disconnected completely, and the airplane is flying by itself",
+    "It started to follow the new source by itself"
+   ],
+   "answer": 0,
+   "explain_ar": "تغيير المصدر يقطع الإشارة عنه فيعود إلى ROL بلا نغمة. استواء الجناحين ليس دليلاً على اتباع الخط.",
+   "explain_en": "Changing the source interrupts its signal, so it goes back to ROL without a tone. Level wings are no proof that it is following the line."
+  },
+  {
+   "q_ar": "لماذا يحتاج النظام الموثوق إلى مراقبة منظمة؟",
+   "q_en": "Why does a reliable system need organized monitoring?",
+   "choices_ar": [
+    "لأن الثقة به تزيد عدد أعطاله",
+    "لأن انتباه الإنسان يضعف حين يندر الخطأ",
+    "لأن القوانين تمنع تشغيله وقتاً طويلاً",
+    "لأنه يعطي نغمات كثيرة تتعب الطيار"
+   ],
+   "choices_en": [
+    "Because trusting it increases the number of its failures",
+    "Because human attention weakens when errors are rare",
+    "Because the rules forbid using it for a long time",
+    "Because it gives many tones that tire the pilot"
+   ],
+   "answer": 1,
+   "explain_ar": "الإنسان مراقب ضعيف لما نادراً ما يخطئ. لذلك تراقب بخطوات ومواعيد، ولا تنتظر أن تلاحظ.",
+   "explain_en": "A human is a poor monitor of something that rarely errs. So you monitor with steps and at set moments, and do not wait to notice."
+  },
+  {
+   "q_ar": "غيّر المراقب مسارك فجأة قرب المطار، وأنت تعمل بنمط NAV. ما أفضل بداية؟",
+   "q_en": "The controller suddenly changes your route near the airport while you are in NAV mode. What is the best way to start?",
+   "choices_ar": [
+    "تعيد برمجة المسار كله والطائرة تتابع على الخط القديم",
+    "تدفع عجلة التحكم نحو الاتجاه الجديد والطيار الآلي يعمل",
+    "تطفئ الشاشات وتشغّلها من جديد",
+    "تنتقل إلى HDG وALT لتتبع التعليمات، ثم تعيد البرمجة"
+   ],
+   "choices_en": [
+    "Reprogram the whole route while the airplane continues on the old line",
+    "Push the control wheel toward the new heading while the autopilot is engaged",
+    "Switch the screens off and on again",
+    "Go to HDG and ALT to follow the instructions, then reprogram"
+   ],
+   "answer": 3,
+   "explain_ar": "نمط أبسط يضع الطائرة على الاتجاه المطلوب فوراً، ثم يصير عندك وقت للبرمجة. ولا تقاوم الطيار الآلي بيدك.",
+   "explain_en": "A simpler mode puts the airplane on the required heading at once, and then you have time to program. And you do not fight the autopilot with your hand."
+  },
+  {
+   "q_ar": "الطيار الآلي يصعد بمعدل ثابت، والسرعة تنقص، ومنبه الانهيار يعمل. ما أول ما تفعله؟",
+   "q_en": "The autopilot is climbing at a constant rate, the airspeed is falling and the stall warning sounds. What do you do first?",
+   "choices_ar": [
+    "تفصل الطيار الآلي وتخفض المقدمة",
+    "تنتظر حتى يخفض المقدمة وحده",
+    "تختار ارتفاعاً أقل على الشاشة",
+    "تغيّر مصدر الملاحة"
+   ],
+   "choices_en": [
+    "Disconnect the autopilot and lower the nose",
+    "Wait until it lowers the nose by itself",
+    "Select a lower altitude on the screen",
+    "Change the navigation source"
+   ],
+   "answer": 0,
+   "explain_ar": "الطيار الآلي لا يزيد القدرة، فيحفظ معدل الصعود على حساب السرعة. الفصل أول خطوة، ثم خفض المقدمة لتقليل زاوية الهجوم.",
+   "explain_en": "The autopilot does not add power, so it keeps the climb rate at the cost of airspeed. Disconnecting is the first step, then lowering the nose to reduce the angle of attack."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Automation, pp. 2-26 to 2-29; Automation Management and Risk Management, p. 2-31"
+  },
+  {
+   "id": "RMH",
+   "loc": "Chapter 7, Balancing Automated and Manual Flight, Interacting with Automation, p. 7-2; Figures 7-2 and 7-3, p. 7-3; pp. 7-3 to 7-4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5, Mechanical Factors, p. 5-2; Fundamentals of Stall Recovery, step 1, p. 5-16; Chapter 13, p. 13-8"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 3 (autopilot): limitations and malfunctions, pp. S3-14 to S3-17; modes, pp. S3-27 to S3-29; change of navigation source, p. S3-33; automatic change from GPS to ILS, p. S3-38; NAV arming, pp. S3-34 to S3-35; Section 4, p. 4-18; Section 7, p. 7-65; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عودة الطيار الآلي إلى ROL عند تغيير مصدر الملاحة، بلا نغمة ولا تنبيه على شاشة الطيران.",
+   "reason": "مقروء من ملحق الطيار الآلي المنفصل في طائرات 172S الأولى ذات الشاشات. سلوك الطيار الآلي المدمج مع الشاشات الأحدث لم يُطابَق مع ملحقه."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
