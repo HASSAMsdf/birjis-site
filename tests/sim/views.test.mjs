@@ -37,6 +37,16 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
   }
 });
 
+// The keys on the grips lean back to the pilot's face; the view of the wheels does not lean with them, else a tall narrow stage puts
+// its camera above the cabin (a picture of the roof from outside).
+test("the view of the wheels is taken from inside the cabin at every size", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" }), roof = L.cabin.wsTop[1];
+  for (const [w, h] of [SMALL, PORTRAIT, LANDSCAPE, DESKTOP, BIG, [390, 785], [820, 1120]]) {
+    const rig = rigAt(L, w, h); rig.setPreset("yoke", { instant: true });
+    assert.ok(rig.pose(true).pos[1] < roof, `${w}x${h}: the camera stands at ${rig.pose(true).pos[1].toFixed(2)} m, the roof is at ${roof.toFixed(2)} m`);
+  }
+});
+
 // IM 172S NAV III, Supplement 3 p.S3-6 and Figure 7-2 item 6: the A/P DISC / TRIM INT switch is on the pilot's (left) wheel, and only there
 test("the autopilot's disconnect switch is on the pilot's wheel with the trim halves and CWS, on none of them and not over the hub", () => {
   const L = createLayout(P, CONTROLS, { variant: "2023+" }), byId = new Map(CONTROLS.controls.map((c) => [c.id, c])), d = byId.get("ap_disc"), f = L.frame(d), hub = P.v("ck.yoke_hub"), at = L.yoke(0).hub;
