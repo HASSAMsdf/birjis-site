@@ -14,6 +14,7 @@
 //   FLY_ONLY=m6_efato,m8_trip some flights only · FLIGHT_SHOTS=<dir> the debriefs' pictures (SHOT_DSF=2 for owner pictures) ·
 //   FLY_JSON=<file> the numbers
 const http = require('http'), fs = require('fs'), path = require('path');
+const { SOLO } = require('./lib/ck_page.cjs');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const PP = require('./lib/page_pilot.cjs');
 const PLANS = require('./lib/mission_plans.cjs');
@@ -60,7 +61,7 @@ const report = () => { oks.forEach((x) => console.log('ok  ', x)); fails.forEach
   await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PAID_ME) }));
   await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
   await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: MODES, facts: {} }) }));
-  await pg.goto(U + '/c172/flight/');
+  await pg.goto(U + SOLO);
   await pg.waitForFunction('window.__flight && window.__sim && window.__flight.paid', null, { timeout: 60000 });
   await pg.addScriptTag({ content: lib });
   const ev = (f, a) => pg.evaluate(f, a);

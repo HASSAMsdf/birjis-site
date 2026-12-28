@@ -20,6 +20,7 @@
 //   FLIGHT_SHOTS=<dir> keeps the pictures full-*.png (SHOT_DSF=2 for owner pictures), FLIGHT_FULL_JSON=<file> writes the numbers,
 //   FULL_VIEW=844x390 flies it on a phone on its side (touch), FULL_TIME=night|dusk the time of day (birjis-flight-settings)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+const { SOLO, reveal } = require('./lib/ck_page.cjs');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const PP = require('./lib/page_pilot.cjs');
 const { placeholderModes, PAID_ME } = require('./lib/flight_stubs.cjs');
@@ -77,7 +78,7 @@ let LAST_ERRS = [];
   await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PAID_ME) }));
   await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
   await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: MODES, facts: {} }) }));
-  await pg.goto(U + '/c172/flight/');
+  await pg.goto(U + SOLO);
   await pg.waitForFunction('window.__flight && window.__sim && window.__flight.paid', null, { timeout: 30000 });
   const ev = (f, a) => pg.evaluate(f, a);
   const frame = () => ev(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))));
@@ -131,7 +132,7 @@ let LAST_ERRS = [];
     if (SHOTS) {
       if (r.phase === 'start' && r.rpm > 300 && !pic.start) {
         pic.start = true;
-        await ev(() => document.querySelector('.fl-mpanel') && document.querySelector('.fl-mpanel').scrollIntoView({ block: 'start' }));
+        await reveal(pg, '.fl-mpanel');   // the mission's checklist is in the drawer
         await shot('02-cold-start-checklist');
       }
       if (r.phase === 'taxi_out' && r.gs_kt > 5 && !pic.taxi) {
@@ -153,11 +154,11 @@ let LAST_ERRS = [];
     if (r.phase === 'install') {
       // the securing from the mission panel: the chocks and the pitot cover back on
       await pg.waitForSelector('.fl-mpanel [data-install="chocks"]', { timeout: 15000 });
-      await ev(() => document.querySelector('.fl-mpanel [data-install="chocks"]').scrollIntoView({ block: 'center' }));
+      await reveal(pg, '.fl-mpanel [data-install="chocks"]');
       if (SHOTS) await shot('09-secure');
       for (const it of ['chocks', 'pitot_cover']) {
         await pg.waitForSelector(`.fl-mpanel [data-install="${it}"]`, { timeout: 15000 });
-        await ev((i) => document.querySelector(`.fl-mpanel [data-install="${i}"]`).scrollIntoView({ block: 'center' }), it);
+        await reveal(pg, `.fl-mpanel [data-install="${it}"]`);
         await pg.click(`.fl-mpanel [data-install="${it}"]`);
       }
       await drain();

@@ -226,6 +226,10 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 .fl-shint li[data-ok]{color:var(--muted)}
 .fl-shint-ok{color:var(--ok)}
 .fl-shint .btn{min-block-size:44px;padding-block:6px;padding-inline:16px;font-size:14px}
+/* the hint of the parking brake says what the state chip says, with its button; at a panel brought near in flight the words and the way
+   back to the seat share a row, clear of the switches */
+.fl-mstack:has(.fl-shint[data-kind="park"]:not([hidden])) .fl-chip{display:none}
+.fl-app[data-view="fly"] .fl-mstack:has(.fl-seat:not([hidden])){flex-flow:row wrap;justify-content:center}
 /* in the held views the way back to the seat stands at the scene's foot, clear of what was enlarged; in flight the rudder is there */
 .fl-app:not([data-view="fly"]) .fl-mstack{inset-block-end:8px}
 .fl-app:not([data-view="fly"]) .fl-seat{margin-block-start:auto}

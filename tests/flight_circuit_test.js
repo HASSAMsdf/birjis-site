@@ -18,6 +18,7 @@
 // usage: node tests/flight_circuit_test.js  (under flock with the other browser tests; FLIGHT_SHOTS=<dir> keeps the pictures
 // circuit-*.png, FLIGHT_CIRCUIT_JSON=<file> writes the samples)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+const { SOLO } = require('./lib/ck_page.cjs');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
 const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
@@ -224,7 +225,7 @@ function circuitScript(C) {
   await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PAID_ME) }));
   await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
   await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"modes":null,"facts":{}}' }));
-  await pg.goto(U + '/c172/flight/');
+  await pg.goto(U + SOLO);
   await pg.waitForFunction('window.__flight && window.__sim && window.__flight.paid', null, { timeout: 30000 });
   const ev = (f, a) => pg.evaluate(f, a);
   const frame = () => ev(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))));
