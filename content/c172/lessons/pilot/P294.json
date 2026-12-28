@@ -1,0 +1,343 @@
+{
+ "id": "P294",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 294,
+ "title_ar": "الطيران على الأجهزة الاحتياطية",
+ "title_en": "Flying on the standby instruments",
+ "acs": [
+  "VIII.A",
+  "IX.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يسمّي الأجهزة الاحتياطية في 172S، ويذكر ما الذي يشغّل كل واحد منها.",
+  "أن يأخذ من المجموعة الاحتياطية ما فقدته الشاشة وحده، ويبقى على الشاشة في الباقي.",
+  "أن يعود إلى ارتفاعه بلا مؤشر للسرعة العمودية: يوقف الإبرة أولاً، ثم يقيس العودة بالساعة.",
+  "أن يعرف متى لا يصدّق مؤشر الموقف الاحتياطي نفسه."
+ ],
+ "objectives_en": [
+  "Name the standby instruments of the 172S, and say what makes each one work.",
+  "Take from the standby group only what the display has lost, and stay on the display for the rest.",
+  "Return to the altitude without a vertical speed indicator: stop the needle first, then time the return with the clock.",
+  "Know when the standby attitude indicator itself is not to be believed."
+ ],
+ "summary_ar": "اختفى أفق الشاشة وبقي قرص صغير في وسط اللوحة. هنا الأجهزة الاحتياطية في 172S ومن يشغّل كل واحد منها، وماذا تأخذ منها حين يضيع جزء من الشاشة، وكيف تعود إلى ارتفاعك بلا مؤشر للسرعة العمودية.",
+ "summary_en": "The horizon on the display is gone, and a small dial in the middle of the panel remains. Here are the standby instruments of the 172S, what makes each one work, what you take from them when part of the display is lost, and how you return to your altitude without a vertical speed indicator.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أفق الشاشة عريض أمام عينيك، ثم تغطيه علامة X الحمراء. أقرب أفق إليك الآن قرص صغير إلى يمينك، في وسط اللوحة تحت لوحة الصوت. الطائرة لم تتغير، لكن نافذتك إليها صغرت.\n\nالدرس P029 عرّفك بهذه الأجهزة، والدرس P036 بمعنى العلامة. وهنا سؤال واحد: كيف تطير بها؟ وهذا ليس تدريباً على الطيران داخل الغيوم، فذلك له تأهيل خاص به، هو التأهيل الآلي (Instrument rating)، ومدرب.",
+   "text_en": "The horizon on the display is wide in front of your eyes, and then a red X covers it. The nearest horizon is now a small dial to your right, in the middle of the panel below the audio panel. The airplane has not changed, but your window on it has become small.\n\nLesson P029 introduced these instruments, and lesson P036 the meaning of the X. Here there is one question: how do you fly by them? This is not training for flight in cloud; that has a rating of its own, the instrument rating, and an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا عندك، وما الذي يشغّله؟",
+   "heading_en": "What do you have, and what makes it work?",
+   "text": "في 172S ذات الشاشات ثلاثة أقراص متجاورة هي الأجهزة الاحتياطية (Standby instruments):\n\n• مؤشر السرعة ومقياس الارتفاع، على الجانبين: يعملان بضغط الهواء وحده، من أنبوب بيتو والفتحة الساكنة نفسيهما اللذين يخدمان الشاشة.\n• مؤشر الموقف (Attitude indicator)، في الوسط: جيروسكوب يديره الفاكيوم، أي الشفط الذي تصنعه مضخة على المحرك.\n\nوفوق الجميع البوصلة المغناطيسية، ولا تحتاج إلى كهرباء ولا إلى شفط. وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حل جهاز إلكتروني واحد محل الثلاثة، وله بطاريته الخاصة التي تكفيه {{fact:elec.gi275_batt_min}} على الأقل.\n\nوانتبه إلى أمرين. الأول: إذا انسد أنبوب بيتو أخطأ القرص والشاشة معاً، فاتفاقهما هنا ليس دليلاً (راجع الدرس P258). والثاني: البطارية الاحتياطية (Standby battery) لا تدير هذه الأقراص. عملها أن تُبقي شاشة الطيران حية {{fact:elec.stby_batt_min}} على الأقل إذا ضاعت الطاقة الرئيسية. فهما خطا دفاع، لا خط واحد.",
+   "text_en": "The 172S with displays has three dials side by side, the standby instruments:\n\n• The airspeed indicator and the altimeter, on the two sides: they work by air pressure alone, from the same pitot tube and static port that serve the display.\n• The attitude indicator, in the middle: a gyroscope driven by vacuum, the suction made by a pump on the engine.\n\nAbove them all is the magnetic compass, which needs neither electricity nor suction. On airplanes delivered after {{fact:cockpit.gi275_after}}, one electronic instrument replaced the three; it has its own battery, good for at least {{fact:elec.gi275_batt_min}}.\n\nWatch out for two things. First: if the pitot tube is blocked, the dial and the display are wrong together, so their agreement proves nothing here (see lesson P258). Second: the standby battery does not run these dials. Its job is to keep the flight display alive for at least {{fact:elec.stby_batt_min}} if main power is lost. They are two lines of defense, not one."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأفق الاحتياطي والبوصلة، والبطارية الاحتياطية خلف اللوحة، وأنبوب بيتو والفتحة الساكنة",
+   "label_en": "Show on the airplane: the standby horizon and the compass, the standby battery behind the panel, the pitot tube and the static port",
+   "parts": [
+    "standby_indicator",
+    "magnetic_compass",
+    "standby_battery",
+    "pitot_static",
+    "static_port"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "خذ ما فقدته فقط",
+   "heading_en": "Take only what you lost",
+   "text": "لا تترك الشاشة كلها لأن جزءاً منها انطفأ. هذا هو الطيران بأجهزة ناقصة (Partial-panel flight): تأخذ البديل لما ضاع، وتبقى على الباقي.\n\n• غطت العلامة الموقف وقرص الاتجاه: خذ الموقف من القرص الأوسط والاتجاه من البوصلة، وابقَ على شريطي السرعة والارتفاع.\n• غطت السرعة والارتفاع: خذهما من القرصين الجانبيين، وابقَ على أفق الشاشة.\n• انطفأت الشاشتان: المجموعة الصغيرة كلها لك.",
+   "text_en": "Do not leave the whole display because one part of it is gone. This is partial-panel flight: you take the substitute for what is lost, and you stay on the rest.\n\n• The X covers the attitude and the heading card: take the attitude from the middle dial and the heading from the compass, and stay on the airspeed and altitude tapes.\n• It covers airspeed and altitude: take them from the two side dials, and stay on the display's horizon.\n• Both displays go dark: the whole small group is yours."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "take_what_you_lost",
+   "caption": "أربع حالات على لوحة 172S ذات الشاشات. الكهرماني: من أين تأخذ ما ضاع. والأخضر: ما بقي سليماً، فابقَ عليه.",
+   "caption_en": "Four cases on the panel of a 172S with displays. Amber: where you take what is lost. Green: what is still good, so stay on it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "كل شيء سليم. تطير بالشاشة، والأقراص الثلاثة تحتها والبوصلة فوقها تحكي الرحلة نفسها.",
+     "text_en": "Everything is good. You fly by the display, and the three dials under it and the compass above it tell the same flight."
+    },
+    {
+     "at": 0.18,
+     "show": 0.33,
+     "text": "غطت العلامة الموقف وقرص الاتجاه. الموقف من القرص الأوسط، والاتجاه من البوصلة. وشريطا السرعة والارتفاع باقيان.",
+     "text_en": "The X covers the attitude and the heading card. The attitude comes from the middle dial, the heading from the compass. The airspeed and altitude tapes remain."
+    },
+    {
+     "at": 0.375,
+     "show": 0.53,
+     "text": "غطت العلامة السرعة والارتفاع وحدهما. تأخذهما من القرصين الجانبيين، وتبقى على أفق الشاشة.",
+     "text_en": "The X covers only airspeed and altitude. You take them from the two side dials, and stay on the display's horizon."
+    },
+    {
+     "at": 0.575,
+     "show": 0.73,
+     "text": "انطفأت الشاشتان. الأقراص الثلاثة والبوصلة كلها لك، فضغط الهواء وشفط المضخة لا يمران بالشاشة.",
+     "text_en": "Both displays are dark. The three dials and the compass are all yours: air pressure and the pump's suction do not pass through the display."
+    },
+    {
+     "at": 0.775,
+     "show": 0.97,
+     "text": "العطل الآن في الفاكيوم. ظهرت راية GYRO، ومال أفق القرص ببطء والطائرة مستوية. لا تتبعه: ابقَ على الشاشة.",
+     "text_en": "Now the fault is in the vacuum. The GYRO flag appears, and the dial's horizon leans slowly while the airplane is level. Do not follow it: stay on the display."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: أفق الشاشة، والأجهزة الاحتياطية بنوعيها، والبوصلة، ومفتاح البطارية الاحتياطية",
+   "label_en": "Show in the cockpit: the display's horizon, both kinds of standby instruments, the compass, and the standby battery switch",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "standby_2017_2022",
+    "standby_gi275",
+    "magnetic_compass",
+    "stby_batt_switch"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "نظرات قصيرة، والموقف بينها (المسح الشعاعي من الدرس P290)",
+   "title_en": "Short looks, with the attitude in between (the radial scan of lesson P290)",
+   "items": [
+    "الموقف: الجناحان مستويان، والمقدمة على الأفق. ابدأ منه دائماً.",
+    "الارتفاع: هل تتحرك الإبرة؟ وبأي سرعة؟ ثم عد إلى الموقف.",
+    "السرعة: هل توافق القدرة التي وضعتها؟ ثم عد إلى الموقف.",
+    "البوصلة: اقرأها والجناحان مستويان والسرعة ثابتة فقط، فهي تخطئ في الانعطاف."
+   ],
+   "items_en": [
+    "Attitude: wings level, nose on the horizon. Always start from it.",
+    "Altitude: is the needle moving? How fast? Then back to the attitude.",
+    "Airspeed: does it agree with the power you set? Then back to the attitude.",
+    "Compass: read it only with the wings level and the speed steady, because it errs in a turn."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "بلا سرعة عمودية: اقرأ الإبرة والساعة",
+   "heading_en": "No vertical speed: read the needle and the clock",
+   "text": "ثلاثة أشياء لا تجدها في المجموعة الصغيرة: مؤشر السرعة العمودية، وسهم الاتجاه (Trend vector) الذي يسبق الرقم، ومؤشر معدل الانعطاف. لذلك تقرأ شيئاً آخر: سرعة إبرة الارتفاع. إبرة تركض تعني أن المقدمة بعيدة عن وضعها، وإبرة تزحف تعني أنها قريبة منه.\n\nوالتصحيح حركتان كما في الدرس P292: تغيير صغير في الموقف حتى تقف الإبرة، ثم تغيير صغير ثانٍ يعيدك. فكم تكون سرعة العودة؟ القاعدة في الدرس P130 معدل يساوي ضعف الخطأ في الدقيقة، ولا جهاز هنا يقرأ لك المعدل. لكن احسبها بالزمن: ضعف الخطأ في الدقيقة يعني أن العودة تأخذ نحو نصف دقيقة، مهما صغر الخطأ.\n\nفانظر إلى الساعة. إذا عادت الإبرة في ثوانٍ قليلة، فأنت تسحب كثيراً، وستتجاوز ارتفاعك. والبطء هنا هو الصواب.",
+   "text_en": "Three things are not in the small group: a vertical speed indicator, the trend vector that runs ahead of the number, and a rate-of-turn indicator. So you read something else: how fast the altimeter needle moves. A needle that runs means the nose is far from its place; a needle that creeps means it is close to it.\n\nThe correction is two movements, as in lesson P292: a small change of attitude until the needle stops, then a second small change that brings you back. How fast should the return be? The rule in lesson P130 is a rate of double the error per minute, and no instrument here reads the rate for you. But work it out as time: double the error per minute means that the return takes about half a minute, however small the error is.\n\nSo look at the clock. If the needle is back within a few seconds, you are pulling too much, and you will pass your altitude. Slow is right here."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الاحتياط أيضاً قد يتعطل",
+   "title_en": "The standby can fail too",
+   "text": "إذا ضعف الفاكيوم ظهر تنبيه LOW VACUUM على الشاشة، وراية GYRO على القرص الأوسط. عندها لا تأخذ الموقف منه، فالشاشة هي مرجعك. والجيروسكوب لا يقف فجأة: يبطئ، فيميل أفقه ببطء، ومن يتبعه يميل معه. فإذا اختلف الأفقان، فاسأل شهوداً آخرين: هل الارتفاع ثابت؟ وهل السرعة ثابتة؟ وهل تبقى البوصلة على رقمها؟",
+   "text_en": "If the vacuum becomes weak, a LOW VACUUM annunciation appears on the display, and a GYRO flag on the middle dial. Then you do not take the attitude from it; the display is your reference. The gyroscope does not stop suddenly: it slows down, so its horizon leans slowly, and whoever follows it leans with it. If the two horizons disagree, ask other witnesses: is the altitude steady? Is the airspeed steady? Does the compass stay on its number?"
+  },
+  {
+   "type": "text",
+   "heading": "قبل الإقلاع",
+   "heading_en": "Before takeoff",
+   "text": "الاحتياط الذي لم تفحصه أمنية لا احتياط. في 172S أربعة أشياء: اختبر البطارية الاحتياطية قبل تشغيل المحرك، واترك مفتاحها على ARM. اضبط مقياس الارتفاع الاحتياطي على الضغط نفسه الذي في الشاشة. وقارن رقمه بارتفاع الشاشة: يجب أن يتقاربا. ثم تأكد أن الأفق الأوسط استوى وثبت بلا راية.",
+   "text_en": "A standby that you have not checked is a wish, not a standby. On the 172S there are four things: test the standby battery before the engine start, and leave its switch in ARM. Set the standby altimeter to the same pressure as the display. Compare its number with the altitude on the display: the two should be close. Then make sure the middle horizon has come level and steady with no flag."
+  },
+  {
+   "type": "check",
+   "q_ar": "غطت علامة X السرعة والارتفاع، والأفق على الشاشة سليم. ماذا تأخذ من الأجهزة الاحتياطية؟",
+   "a_ar": "السرعة والارتفاع فقط، من القرصين الجانبيين. والموقف والاتجاه يبقيان على الشاشة. ثم اتبع قائمة طائرتك.",
+   "q_en": "The X covers airspeed and altitude, and the horizon on the display is good. What do you take from the standby instruments?",
+   "a_en": "Only airspeed and altitude, from the two side dials. The attitude and the heading stay on the display. Then follow your airplane's checklist."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "تدرب عليها وأنت ترى",
+   "title_en": "Practice while you can see",
+   "text": "لا تجعل أول مرة تطير فيها بهذه الأقراص يوم العطل. اطلب من مدربك أن يحجب جزءاً من الشاشة في جو صحو. وإذا حدث العطل حقاً، فأخبر المراقب مبكراً، وابقَ حيث ترى الأفق، وقائمة طائرتك هي المرجع.",
+   "text_en": "Do not let the day of the failure be the first time you fly by these dials. Ask your instructor to cover part of the display in clear weather. If the failure really happens, tell the controller early, stay where you can see the horizon, and your airplane's checklist is the reference."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "التحديق في إبرة الارتفاع حتى يضيع الاتجاه. ومطاردة المؤشرات (Chasing the instruments) بحركات كبيرة. وقراءة البوصلة في أثناء الانعطاف. وترك الشاشة كلها لعطل في جزء منها. واتباع أفق القرص الأوسط وعليه راية. ونسيان ضبط الضغط في المقياس الاحتياطي.\n\nالخلاصة: ثلاثة أقراص وبوصلة، ولكل واحد مصدره. خذ ما فقدته فقط، وارجع إلى الموقف بين كل نظرتين. أوقف الإبرة أولاً، ثم عد في نحو نصف دقيقة.",
+   "text_en": "Staring at the altimeter needle until the heading is lost. Chasing the instruments with large movements. Reading the compass during a turn. Leaving the whole display for a fault in one part of it. Following the horizon of the middle dial while it shows a flag. Forgetting to set the pressure on the standby altimeter.\n\nSummary: three dials and a compass, each with its own source. Take only what you lost, and return to the attitude between any two looks. Stop the needle first, then return in about half a minute."
+  }
+ ],
+ "key_terms": [
+  "standby_instruments",
+  "attitude_indicator",
+  "partial_panel",
+  "red_x",
+  "standby_battery",
+  "vacuum_system",
+  "magnetic_compass",
+  "trend_vector",
+  "instrument_cross_check",
+  "chasing_instruments",
+  "instrument_rating"
+ ],
+ "facts_used": [
+  "cockpit.gi275_after",
+  "elec.gi275_batt_min",
+  "elec.stby_batt_min"
+ ],
+ "parts": [
+  "standby_indicator",
+  "magnetic_compass",
+  "standby_battery",
+  "pitot_static",
+  "static_port"
+ ],
+ "cockpit": [
+  "attitude",
+  "standby_2017_2022",
+  "standby_gi275",
+  "magnetic_compass",
+  "stby_batt_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يدير مؤشر الموقف الاحتياطي ذا القرص في 172S ذات الشاشات؟",
+   "q_en": "What drives the dial-type standby attitude indicator of the 172S with displays?",
+   "choices_ar": [
+    "البطارية الاحتياطية",
+    "ضغط أنبوب بيتو",
+    "الفاكيوم الذي تصنعه مضخة على المحرك",
+    "الشاشة متعددة الوظائف"
+   ],
+   "choices_en": [
+    "The standby battery",
+    "Pitot tube pressure",
+    "The vacuum made by a pump on the engine",
+    "The multi-function display"
+   ],
+   "answer": 2,
+   "explain_ar": "قرص الموقف جيروسكوب يديره الشفط من مضخة على المحرك. البطارية الاحتياطية تخدم شاشة الطيران، وأنبوب بيتو يخدم السرعة.",
+   "explain_en": "The attitude dial is a gyroscope driven by the suction of a pump on the engine. The standby battery serves the flight display, and the pitot tube serves the airspeed."
+  },
+  {
+   "q_ar": "نزل الارتفاع قليلاً والإبرة ما زالت تنزل. ما أول هدف لتصحيحك؟",
+   "q_en": "The altitude is a little low and the needle is still going down. What is the first aim of your correction?",
+   "choices_ar": [
+    "أن تقف الإبرة",
+    "أن تعود إلى الارتفاع بأسرع ما يمكن",
+    "أن تزيد السرعة",
+    "أن تقرأ البوصلة"
+   ],
+   "choices_en": [
+    "To stop the needle",
+    "To get back to the altitude as fast as possible",
+    "To gain speed",
+    "To read the compass"
+   ],
+   "answer": 0,
+   "explain_ar": "توقف الإبرة أولاً بتغيير صغير، ثم تعود بتغيير صغير ثانٍ في نحو نصف دقيقة. من يقفز إلى العودة يتجاوز ارتفاعه ويبدأ التأرجح.",
+   "explain_en": "You stop the needle first with a small change, then return with a second small change in about half a minute. Whoever jumps to the return passes the altitude and starts to swing."
+  },
+  {
+   "q_ar": "غطت علامة X الموقف وقرص الاتجاه، وشريطا السرعة والارتفاع سليمان. ماذا تفعل؟",
+   "q_en": "The X covers the attitude and the heading card; the airspeed and altitude tapes are good. What do you do?",
+   "choices_ar": [
+    "تترك الشاشة كلها",
+    "تأخذ الموقف من القرص الأوسط والاتجاه من البوصلة، وتبقى على الشريطين",
+    "تثق بإحساسك حتى الهبوط",
+    "تأخذ السرعة والارتفاع من القرصين الجانبيين وتنسى الموقف"
+   ],
+   "choices_en": [
+    "Leave the whole display",
+    "Take the attitude from the middle dial and the heading from the compass, and stay on the tapes",
+    "Trust your feeling until landing",
+    "Take airspeed and altitude from the side dials and forget the attitude"
+   ],
+   "answer": 1,
+   "explain_ar": "خذ ما فقدته فقط. الشريطان سليمان وأمام عينيك، والموقف والاتجاه لهما بديل.",
+   "explain_en": "Take only what you lost. The tapes are good and in front of your eyes, and the attitude and the heading each have a substitute."
+  },
+  {
+   "q_ar": "ظهرت راية GYRO على الأفق الاحتياطي وتنبيه LOW VACUUM على الشاشة، وأفق الشاشة سليم. بأي أفق تطير؟",
+   "q_en": "A GYRO flag appears on the standby horizon and LOW VACUUM on the display, and the display's horizon is good. By which horizon do you fly?",
+   "choices_ar": [
+    "بالاحتياطي، لأنه لا يحتاج كهرباء",
+    "بمتوسط الاثنين",
+    "بالبوصلة وحدها",
+    "بأفق الشاشة"
+   ],
+   "choices_en": [
+    "By the standby one, because it needs no electricity",
+    "By the average of the two",
+    "By the compass alone",
+    "By the display's horizon"
+   ],
+   "answer": 3,
+   "explain_ar": "الراية تقول إن الشفط لا يكفي الجيروسكوب. أفق الشاشة لا يعتمد على الفاكيوم، فهو المرجع.",
+   "explain_en": "The flag says that the suction is not enough for the gyroscope. The display's horizon does not depend on vacuum, so it is the reference."
+  },
+  {
+   "q_ar": "المجموعة الاحتياطية بلا مؤشر للسرعة العمودية. ما الذي يخبرك أن خطأ المقدمة كبير؟",
+   "q_en": "The standby group has no vertical speed indicator. What tells you that the nose is far from its place?",
+   "choices_ar": [
+    "لون شريط السرعة",
+    "رقم البوصلة",
+    "حركة سريعة لإبرة الارتفاع",
+    "صوت المحرك وحده"
+   ],
+   "choices_en": [
+    "The color of the airspeed scale",
+    "The compass number",
+    "A fast movement of the altimeter needle",
+    "The sound of the engine alone"
+   ],
+   "answer": 2,
+   "explain_ar": "سرعة الإبرة تدل على مقدار الخطأ: السريعة خطأ كبير، والبطيئة خطأ صغير.",
+   "explain_en": "The speed of the needle shows the size of the error: a fast one is a large error, a slow one a small error."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Altimeter (two changes of attitude, rate of needle movement), p. 7-4; Vertical Speed Indicator (rate about double the error), p. 7-5"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Straight-and-Level Flight on an electronic display (small precise inputs, partial panel by the altimeter), p. 7-36; Attitude Heading Reference System failure and standby instruments, pp. 7-56 and 7-58"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 11, Alternator/generator failure and standby battery, p. 11-6; Pneumatic system failure (gyros slow down gradually), p. 11-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Standby instruments and their pitot-static source, p. 7-11; Vacuum system and standby attitude indicator, p. 7-60; Standby battery, pp. 7-44, 7-48 and 7-49"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Red X items, pp. 3-19 and 3-20; LOW VACUUM and the GYRO flag, p. 3-21; Vacuum pump and AHRS failures, p. 3-26; Section 4, Standby battery test, p. 4-12; Before takeoff, p. 4-16"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "GI 275 standby"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "جهاز إلكتروني واحد (GI 275) محل الأقراص الثلاثة في الطائرات الأحدث",
+   "reason": "السنة ومدة البطارية من حقيقتين مؤكدتين في السجل (CAP172S)؛ أما كتاب 172S المتاح لنا فهو أقدم ويصف الأقراص الثلاثة فقط"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

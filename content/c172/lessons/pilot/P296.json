@@ -1,0 +1,335 @@
+{
+ "id": "P296",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 296,
+ "title_ar": "نمط الانتظار: شكله",
+ "title_en": "The holding pattern: its shape",
+ "acs": [],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يرسم نمط الانتظار القياسي ويسمي أجزاءه الأربعة.",
+  "أن يشرح لماذا تأخذ الأجزاء الأربعة الزمن نفسه حين لا توجد ريح.",
+  "أن يشرح كيف تصحح لريح جانبية بالاتجاه، ولريح على طول الضلع بالزمن.",
+  "أن يقول ما تعطيه شاشة 172S من هذا المسار، وما يبقى على الطيار."
+ ],
+ "objectives_en": [
+  "Draw the standard holding pattern and name its four parts.",
+  "Explain why the four parts take the same time when there is no wind.",
+  "Explain how you correct for a wind from the side with the heading, and for a wind along the leg with the time.",
+  "Say what the 172S display gives you of this track, and what is left to the pilot."
+ ],
+ "summary_ar": "المراقب يقول «انتظر»، والطائرة لا تقف في الهواء. هنا شكل نمط الانتظار: نقطة وضلعان وانعطافان إلى اليمين، ولماذا يُحسب بالدقيقة، وكيف تغيّره الريح، وماذا تعطيك شاشة 172S منه.",
+ "summary_en": "The controller says \"hold\", and an airplane cannot stop in the air. Here is the shape of the holding pattern: a fix, two legs and two right turns; why it is counted in minutes, how the wind changes it, and what the 172S display gives you of it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كيف تنتظر وأنت تطير؟",
+   "heading_en": "How do you wait while you fly?",
+   "text": "السيارة تقف عند الإشارة. الطائرة لا تقف. فإذا كان الطريق أمامك مزدحماً أو المطار غير جاهز، قال المراقب: انتظر عند هذه النقطة. عندها تطير مساراً مغلقاً صغيراً يبقيك في مكان معروف، يعرفه المراقب ويبعد الآخرين عنه. هذا المسار هو نمط الانتظار (Holding pattern).\n\nالدرس يشرح الشكل فقط. الطيران في الغيم له التأهيل الآلي ومدرب. والقواعد والكلمات هنا أمريكية من كتب FAA مثالاً، وبلدك ينشر قواعده في دليل معلومات الطيران الخاص به (AIP).",
+   "text_en": "A car stops at the light. An airplane does not stop. So if the way ahead is busy or the airport is not ready, the controller says: hold at this point. Then you fly a small closed track that keeps you in a known place, one the controller knows and keeps others away from. This track is the holding pattern.\n\nThis lesson explains the shape only. Flight in cloud needs its instrument rating and an instructor. The rules and words here are the United States ones from the FAA books, as an example; your own country publishes its rules in its own aeronautical information publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "الشكل: نقطة وضلعان وانعطافان",
+   "heading_en": "The shape: a fix, two legs and two turns",
+   "text": "في الدرس P063 تعلمت دائرة المطار، وهي مبنية حول مدرج. نمط الانتظار مبني حول نقطة في السماء، ولا مدرج فيه ولا نزول.\n\nالنقطة اسمها نقطة الانتظار (Holding fix): محطة VOR، أو تقاطع شعاعين، أو نقطة طريق من GPS. تأتي إليها على خط محدد، وهذا هو الضلع المقترب (Inbound leg). فوقها تنعطف نصف دائرة إلى اليمين، ثم تطير موازياً للخط في الجهة المعاكسة، وهذا هو الضلع المبتعد (Outbound leg). ثم نصف دائرة أخرى إلى اليمين، فتعود إلى الخط.\n\nاليمين هو القياسي. إذا أراد المراقب اليسار قاله صراحة.",
+   "text_en": "In lesson P063 you learned the traffic pattern, which is built around a runway. The holding pattern is built around a point in the sky, with no runway and no descent to one.\n\nThe point is called the holding fix: a VOR station, the crossing of two radials, or a GPS waypoint. You come to it on a set line, and this is the inbound leg. Over it you turn half a circle to the right, then fly parallel to the line in the opposite direction, and this is the outbound leg. Then another half circle to the right, and you are back on the line.\n\nRight is the standard. If the controller wants left turns, he says so."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الدقيقة؟",
+   "heading_en": "Why the minute?",
+   "text": "الانعطاف هنا بالمعدل القياسي (Standard-rate turn)، أي {{fact:phak.standard_rate}} (راجع الدرس P293). فنصف الدائرة يأخذ دقيقة كاملة. وزمن الضلع المقترب في الارتفاعات التي تطيرها 172S هو {{fact:hold.leg_time}} أيضاً.\n\nفإذا لم تكن هناك ريح، صارت الأجزاء أربعة متساوية في الزمن. لذلك لا تحتاج إلى مسطرة في السماء: يكفيك مؤشر الاتجاه وساعة. تشغّل المؤقت على الضلع المبتعد حين تصير نقطة الانتظار إلى جانبك تماماً.",
+   "text_en": "The turn here is a standard-rate turn, that is, {{fact:phak.standard_rate}} (see lesson P293). So half a circle takes a full minute. The time of the inbound leg, at the altitudes a 172S flies, is also {{fact:hold.leg_time}}.\n\nSo with no wind there are four parts, equal in time. That is why you need no ruler in the sky: a heading and a clock are enough. You start the timer on the outbound leg when the holding fix is exactly beside you."
+  },
+  {
+   "type": "text",
+   "heading": "الريح تفسد الشكل",
+   "heading_en": "The wind spoils the shape",
+   "text": "الريح تحمل الطائرة طوال الدورة، حتى في الانعطافين حيث لا تصحح لها. والمهم ليس أن يبقى الشكل جميلاً، بل شيئان: أن تكون على الخط في الضلع المقترب، وأن يأخذ هذا الضلع زمنه الصحيح.\n\nالريح من الجانب تصححها بالاتجاه. تجد على الضلع المقترب زاوية تصحيح الريح (Wind correction angle) التي تبقيك على الخط، ثم تستعمل نحو ثلاثة أضعافها على الضلع المبتعد. لماذا ثلاثة؟ لأن هذا الضلع يصحح عن نفسه وعن الانعطافين معاً.\n\nوالريح على طول الضلع تصححها بالزمن. إذا دفعتك من الخلف وأنت مقترب، قصر زمن الضلع المقترب، فأطل الضلع المبتعد في الدورة التالية. وإذا واجهتك وأنت مقترب، فقصّره.",
+   "text_en": "The wind carries the airplane through the whole lap, even in the two turns, where you do not correct for it. What matters is not that the shape stays pretty but two things: that you are on the line on the inbound leg, and that this leg takes its right time.\n\nA wind from the side you correct with the heading. On the inbound leg you find the wind correction angle that keeps you on the line, then you use about three times as much on the outbound leg. Why three? Because this leg corrects for itself and for the two turns together.\n\nA wind along the leg you correct with the time. If it pushes you from behind while you are inbound, the inbound leg takes too little time, so make the outbound leg longer on the next lap. If it is against you while you are inbound, make it shorter."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "hold_four_minutes",
+   "caption": "دورات انتظار من فوق مع زمن كل جزء. الطائرة مكبّرة، وسرعتها في الهواء ثابتة في كل الدورات.",
+   "caption_en": "Holding laps from above, with the time of each part. The airplane is drawn large, and its airspeed is the same on every lap.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1105,
+     "text": "بلا ريح. تعبر نقطة الانتظار على الخط، وتنعطف إلى اليمين نصف دائرة. مرت دقيقة.",
+     "text_en": "No wind. You cross the holding fix on the line and turn half a circle to the right. A minute has passed."
+    },
+    {
+     "at": 0.12,
+     "show": 0.204,
+     "text": "النقطة إلى جانبك. تشغّل المؤقت وتطير الضلع المبتعد موازياً للخط.",
+     "text_en": "The fix is beside you. You start the timer and fly the outbound leg parallel to the line."
+    },
+    {
+     "at": 0.21,
+     "show": 0.39,
+     "text": "نصف دائرة أخرى إلى اليمين، ثم الضلع المقترب على الخط. أربعة أجزاء، والأربعة متساوية زمناً.",
+     "text_en": "Another half circle to the right, then the inbound leg on the line. Four parts, and the four are equal in time."
+    },
+    {
+     "at": 0.41,
+     "show": 0.535,
+     "text": "ريح من الجانب والاتجاهات نفسها. تحملك طوال الدورة، فتخرج من الانعطاف بعيداً عن الخط.",
+     "text_en": "A wind from the side, and the same headings. It carries you through the whole lap, and you come out of the turn far from the line."
+    },
+    {
+     "at": 0.55,
+     "show": 0.7,
+     "text": "الآن تصحح نحو الريح: زاوية صغيرة مقترباً، ونحو ثلاثة أضعافها مبتعداً. تعود إلى الخط.",
+     "text_en": "Now you correct into the wind: a small angle inbound, and about three times as much outbound. You are back on the line."
+    },
+    {
+     "at": 0.715,
+     "show": 0.832,
+     "text": "ريح تدفعك نحو النقطة. تعد دقيقة من محاذاتها، ومع ذلك تعود إليها مبكراً: الضلع المقترب أقصر من زمنه.",
+     "text_en": "A wind that pushes you toward the fix. You count a minute from beside it, yet you are back at it early: the inbound leg is shorter than its time."
+    },
+    {
+     "at": 0.84,
+     "show": 0.99,
+     "text": "في الدورة التالية تعد أكثر من دقيقة على الضلع المبتعد، فيأخذ الضلع المقترب دقيقته كاملة.",
+     "text_en": "On the next lap you count more than a minute on the outbound leg, and the inbound leg takes its full minute."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "بطء 172S يكبّر الريح",
+   "title_en": "A slow 172S makes the wind bigger",
+   "text": "الريح نفسها تفسد نمط طائرة بطيئة أكثر من نمط طائرة سريعة، لأنها جزء أكبر من سرعتها. لذلك توصي كتب FAA ألا تقل السرعة في الانتظار عن {{fact:hold.min_ias}}. و172S تستطيع ذلك، لكنها تبقى من البطيئات، فتوقع تصحيحاً واضحاً حتى في ريح تبدو عادية.",
+   "text_en": "The same wind spoils the pattern of a slow airplane more than that of a fast one, because it is a larger share of its speed. That is why the FAA books recommend not holding at less than {{fact:hold.min_ias}}. A 172S can do that, but it is still among the slow ones, so expect a clear correction even in a wind that looks ordinary."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تعطيك شاشة 172S؟",
+   "heading_en": "What does the 172S display give you?",
+   "text": "في كتاب 172S ذات الشاشتين الذي بُني عليه هذا الدرس، يدلك الجهاز على الضلع المقترب وحده. وقد تفعل الإصدارات الأحدث من البرنامج أكثر من ذلك، فاقرأ كتاب طائرتك. وإذا كان جهازك من النوع الأول، فالانعطافان والضلع المبتعد عليك أنت، بيدك أو بعلامة الاتجاه (Heading bug) إذا كان الطيار الآلي يتبعها. وعند نقطة عادية على الطريق توقف الانتقال إلى النقطة التالية بمفتاح OBS، وتضع سهم المسار على اتجاه الضلع المقترب، وإلا أكمل الجهاز الرحلة وأنت ما زلت تنتظر.\n\nوالمؤقت في مفتاح TMR/REF. وفي طائرات العدادات الدائرية ساعة رقمية في أعلى يسار اللوحة.",
+   "text_en": "In the book of the 172S with two displays on which this lesson is built, the unit guides you on the inbound leg only. Newer software versions may do more than that, so read the book of your own airplane. If your unit is of the first kind, the two turns and the outbound leg are yours, by hand or with the heading bug if the autopilot is following it. At an ordinary waypoint of the route you stop the move to the next waypoint with the OBS softkey and set the course pointer to the inbound course; otherwise the unit goes on with the trip while you are still waiting.\n\nThe timer is under the TMR/REF softkey. Airplanes with round gauges have a digital clock at the upper left of the panel."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي، ومقبض علامة الاتجاه، ومقبض المسار، والمفاتيح التي فيها OBS والمؤقت",
+   "label_en": "Show in the cockpit: the horizontal situation indicator, the heading bug knob, the course knob, and the softkeys with OBS and the timer",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "hdg_knob",
+    "crs_baro",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ما يقوله المراقب لك",
+   "title_en": "What the controller tells you",
+   "items": [
+    "جهة الانتظار من النقطة: شمالاً مثلاً أو جنوباً شرقياً.",
+    "اسم نقطة الانتظار.",
+    "الخط الذي تأتي عليه: شعاع أو مسار أو طريق جوي.",
+    "طول الضلع بالأميال، إذا كان القياس بالمسافة لا بالزمن.",
+    "الانعطاف إلى اليسار، إذا أراده.",
+    "متى تتوقع التصريح التالي. اكتب هذا الوقت، واسأل: هل يكفي وقودي إليه؟"
+   ],
+   "items_en": [
+    "The direction of holding from the fix: north, for example, or southeast.",
+    "The name of the holding fix.",
+    "The line you come in on: a radial, a course or an airway.",
+    "The length of the leg in miles, if it is measured by distance and not by time.",
+    "Left turns, if he wants them.",
+    "When to expect the next clearance. Write this time down and ask: is my fuel enough until then?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تدخل إليه؟",
+   "heading_en": "How do you enter it?",
+   "text": "قد تصل إلى النقطة من أي جهة، لا من جهة الضلع المقترب وحده. لذلك توصي كتب FAA بثلاث طرق للدخول، تختارها بحسب الجهة التي جئت منها: الدخول المباشر (Direct entry)، والدخول الموازي (Parallel entry)، ودخول الدمعة (Teardrop entry). يكفيك الآن أن تعرف أسماءها، وأن نهايتها واحدة: أنت على الضلع المقترب متجهاً إلى النقطة.",
+   "text_en": "You may arrive at the fix from any side, not only from the side of the inbound leg. So the FAA books recommend three ways in, chosen by the side you come from: the direct entry, the parallel entry and the teardrop entry. For now it is enough to know their names, and that they end the same way: you are on the inbound leg, heading for the fix."
+  },
+  {
+   "type": "check",
+   "q_ar": "في نمط قياسي بلا ريح، عبرت نقطة الانتظار متجهاً شمالاً. أين تكون بعد أن تنهي الانعطاف الأول؟",
+   "a_ar": "شرق خط الضلع المقترب، متجهاً جنوباً، والنقطة إلى يمينك تماماً. انعطفت إلى اليمين نصف دائرة، وهنا تشغّل المؤقت.",
+   "q_en": "In a standard pattern with no wind, you crossed the holding fix heading north. Where are you when you finish the first turn?",
+   "a_en": "East of the inbound line, heading south, with the fix exactly to your right. You turned half a circle to the right, and here you start the timer."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أن تحسب الدقيقة من نهاية الانعطاف دائماً، والصحيح من محاذاة النقطة إذا عرفتها. وأن تطير الضلعين بالتصحيح نفسه في ريح جانبية. وأن تصحح شكل الضلع المبتعد وتنسى أن الضلع المقترب هو المقياس. وأن تنشغل بالشكل وتنسى الارتفاع والوقود.\n\nالخلاصة: نقطة، وضلع مقترب عليه خط محدد، وضلع مبتعد موازٍ له، وانعطافان إلى اليمين إلا إذا قيل لك اليسار. بلا ريح: أربعة أجزاء متساوية زمناً. ومع الريح: الجانبية بالاتجاه، والتي على طول الضلع بالزمن.",
+   "text_en": "Always counting the minute from the end of the turn; it is right to count from beside the fix, if you can tell. Flying both legs with the same correction in a wind from the side. Correcting the look of the outbound leg and forgetting that the inbound leg is the measure. Being busy with the shape and forgetting altitude and fuel.\n\nSummary: a fix, an inbound leg on a set line, an outbound leg parallel to it, and two right turns unless you are told left. With no wind: four parts equal in time. With wind: from the side, use the heading; along the leg, use the time."
+  }
+ ],
+ "key_terms": [
+  "holding_pattern",
+  "holding_fix",
+  "inbound_leg",
+  "outbound_leg",
+  "standard_rate_turn",
+  "wind_correction_angle",
+  "direct_entry",
+  "parallel_entry",
+  "teardrop_entry",
+  "heading_bug",
+  "traffic_pattern",
+  "clearance"
+ ],
+ "facts_used": [
+  "hold.leg_time",
+  "phak.standard_rate",
+  "hold.min_ias"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "hdg_knob",
+  "crs_baro",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "إلى أي جهة تنعطف في نمط الانتظار القياسي؟",
+   "q_en": "Which way do you turn in a standard holding pattern?",
+   "choices_ar": [
+    "إلى اليسار",
+    "حسب الريح",
+    "إلى الجهة الأقرب",
+    "إلى اليمين"
+   ],
+   "choices_en": [
+    "To the left",
+    "It depends on the wind",
+    "To the nearer side",
+    "To the right"
+   ],
+   "answer": 3,
+   "explain_ar": "القياسي بانعطافات إلى اليمين. وإذا كان النمط إلى اليسار ذكر المراقب ذلك في التصريح.",
+   "explain_en": "The standard is right turns. If the pattern is to the left, the controller says so in the clearance."
+  },
+  {
+   "q_ar": "ما الضلع المقترب؟",
+   "q_en": "What is the inbound leg?",
+   "choices_ar": [
+    "الضلع الموازي في الجهة المعاكسة",
+    "الضلع الذي تطيره على خط محدد متجهاً إلى نقطة الانتظار",
+    "ضلع النزول إلى المدرج",
+    "نصف الدائرة بعد النقطة"
+   ],
+   "choices_en": [
+    "The parallel leg in the opposite direction",
+    "The leg flown on a set line toward the holding fix",
+    "The leg that descends to the runway",
+    "The half circle after the fix"
+   ],
+   "answer": 1,
+   "explain_ar": "هو الجزء الذي تتبع فيه خطاً مرسوماً إلى النقطة، وبه تُقاس صحة النمط كله.",
+   "explain_en": "It is the part where you follow a drawn line to the fix, and the whole pattern is judged by it."
+  },
+  {
+   "q_ar": "احتجت على الضلع المقترب إلى تصحيح صغير نحو ريح من يسارك. ماذا تفعل على الضلع المبتعد؟",
+   "q_en": "On the inbound leg you needed a small correction into a wind from your left. What do you do on the outbound leg?",
+   "choices_ar": [
+    "تصحح إلى اليمين بنحو ثلاثة أضعاف الزاوية",
+    "تصحح إلى اليسار بالزاوية نفسها",
+    "لا تصحح شيئاً",
+    "تصحح إلى اليمين بنصف الزاوية"
+   ],
+   "choices_en": [
+    "Correct to the right by about three times the angle",
+    "Correct to the left by the same angle",
+    "Make no correction",
+    "Correct to the right by half the angle"
+   ],
+   "answer": 0,
+   "explain_ar": "انقلب اتجاهك فصارت الريح من يمينك. والتصحيح الأكبر يعوض الانعطافين اللذين لم تصحح فيهما.",
+   "explain_en": "Your direction reversed, so the wind now comes from your right. The larger correction makes up for the two turns in which you did not correct."
+  },
+  {
+   "q_ar": "في الدورة الأولى أخذ الضلع المقترب نصف زمنه الصحيح. ماذا تغيّر؟",
+   "q_en": "On the first lap the inbound leg took half its right time. What do you change?",
+   "choices_ar": [
+    "تبطئ على الضلع المقترب",
+    "تنعطف إلى اليسار",
+    "تطيل زمن الضلع المبتعد",
+    "تقصّر زمن الضلع المبتعد"
+   ],
+   "choices_en": [
+    "Slow down on the inbound leg",
+    "Turn to the left",
+    "Make the outbound leg longer in time",
+    "Make the outbound leg shorter in time"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح تدفعك نحو النقطة، فتصلها مبكراً. ابتعد أكثر قبل أن تعود، فيأخذ الضلع المقترب زمنه.",
+   "explain_en": "The wind pushes you toward the fix, so you reach it early. Go farther out before you come back, and the inbound leg takes its time."
+  },
+  {
+   "q_ar": "في كتاب 172S ذات الشاشتين الذي بُني عليه هذا الدرس، على أي جزء من النمط يوجهك الجهاز؟",
+   "q_en": "In the book of the 172S with two displays on which this lesson is built, on which part of the pattern does the unit guide you?",
+   "choices_ar": [
+    "على الدورة كلها",
+    "على الانعطافين فقط",
+    "على الضلع المبتعد فقط",
+    "على الضلع المقترب فقط"
+   ],
+   "choices_en": [
+    "Around the whole lap",
+    "In the two turns only",
+    "On the outbound leg only",
+    "On the inbound leg only"
+   ],
+   "answer": 3,
+   "explain_ar": "الانعطافان والضلع المبتعد عليك: اتجاه وساعة، أو علامة الاتجاه التي يتبعها الطيار الآلي. وقد يفعل برنامج أحدث أكثر، فاقرأ كتاب طائرتك.",
+   "explain_en": "The two turns and the outbound leg are yours: a heading and a clock, or the heading bug that the autopilot follows. Newer software may do more, so read the book of your own airplane."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 10, Holding Procedures: standard pattern without and with wind, Figure 10-4, p. 10-10; Holding Instructions, Figure 10-5, pp. 10-10 and 10-11; Standard Entry Procedures and Time Factors, pp. 10-11 and 10-12"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-3-8, Holding: contents of a clearance, pp. 5-3-28 to 5-3-30; descriptive terms, p. 5-3-31; entries, pp. 5-3-32 and 5-3-33; timing, p. 5-3-33; bank angle and wind correction, pp. 5-3-38 and 5-3-39"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Holding, Procedure Turns and Missed Approaches, pp. 4-42 and 4-43"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زمن الضلع المقترب",
+   "reason": "المفتاح hold.leg_time جديد (AIM 5-3-8 j 4, p. 5-3-33) وينتظر مراجعة المالك"
+  },
+  {
+   "claim_ar": "أقل سرعة موصى بها في الانتظار",
+   "reason": "المفتاح hold.min_ias جديد (AIM 5-3-8 j 8 (a) (1) [a], p. 5-3-38) وينتظر مراجعة المالك"
+  },
+  {
+   "claim_ar": "الجهاز يوجه على الضلع المقترب وحده",
+   "reason": "هذا قول كتاب 172S ذات الشاشتين المتاح لنا (NAV3-IM, pp. 4-42 and 4-43)، وهو كتاب طراز قديم. ولا يوجد عندنا كتاب لإصدار أحدث نتأكد منه"
+  },
+  {
+   "claim_ar": "أسماء أجزاء نمط الانتظار وطرق الدخول",
+   "reason": "ترجمات مقترحة حتى تُطابَق مع المعجم الموحد"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
