@@ -1,7 +1,7 @@
 // The flight screen's frame budget in Chromium (Phase 5, W10; docs/flight-model-plan.md §4 «Performance»; perf.js; decisions
 // ق143/ق144 «إضافة C2»). Two devices, each with Chrome's CPU slowed 4x (DevTools Protocol Emulation.setCPUThrottlingRate), lined
 // up on runway 27 and then in the cruise start:
-//   - «phone»: a 390x844 phone held landscape (viewport 844x390, touch, 3x screen; quality "auto" = low, pixel ratio 1)
+//   - «phone»: a 390x844 phone held landscape (viewport 844x390, touch, 3x screen; quality "auto" = low, the same pixel ratio cap and adaptive ratio, ق246)
 //   - «desktop»: 1280x800, mouse, a 2x screen (quality "auto" = high: pixel ratio cap 1.5, the adaptive pixel ratio at work)
 // For each: the cockpit eye view, the chase camera and the tower camera, a few seconds each, read from __flight.perf() (the
 // page's own stage clock: perf.js createStageClock around each stage of flyFrame):
@@ -157,7 +157,7 @@ let LAST_ERRS = [];
         const none = await ev(pg, () => ({ hud: !!document.querySelector('.fl-perf'), measures: performance.getEntriesByType('measure').filter((m) => m.name.startsWith('fl:')).length, on: window.__flight.perf().on }));
         ok(!none.on && !none.hud && none.measures === 0, `${dev.tag} ${start} without ?perf=1: no HUD, no User Timing measure`);
       }
-      if (dev.quality === 'high') {
+      {
         const g = await ev(pg, () => window.__flight.perf());
         ok(g.cap === 1.5 && g.dprNow === 1 && g.gov.drops >= 1, `${dev.tag} ${start}: the adaptive pixel ratio ${g.cap} → ${g.dprNow} after frames over 22 ms (${g.gov.drops} drop(s), interval p50 ${r1(g.interval.p50)} ms)`);
       }

@@ -2355,7 +2355,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
 - Phone upright (ق149): `(orientation: portrait) and (max-width: 600px)` → the rotate message, the rest `inert`, controls
   off, loop and sound paused, nothing drawn; turned back, the loop resumes only if the message paused it.
 - Settings sheet: `settingsForm` in `.fl-dock` (`role="dialog"`) plus the panel version; Escape closes it; the sound
-  button toggles the settings' `muted`; a quality change rebuilds the world (`low` = pixel ratio 1; `auto` = low on a
+  button toggles the settings' `muted`; a quality change rebuilds the world (`low` chosen in the settings = pixel ratio 1; `auto` keeps the screen's up to 1.5 with the adaptive ratio, ق246; `auto` = low on a
   coarse pointer).
 - Routing: `#cockpit` (the cockpit screen), `#fly-<id>` (a start; waits for the gate). Leaving disposes the controls,
   settings form, audio, hits, ui, modes, rig, cockpit, displays, exterior and world; `lastLeave` compares the renderer's

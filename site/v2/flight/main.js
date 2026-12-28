@@ -143,10 +143,11 @@ const PTT_KEYS = ROWS.filter((c) => /^radio\.ptt/.test(c.state_key || "")).map((
 // the walk-around (ق166): offered on the ground below this ground speed with the engine below this RPM (UI: «standing, engine
 // off»), the failures its items may hold, and the free flight's seed step per walk-around (a free flight's own draws)
 const WALK_GS_KT = 1, WALK_RPM = 50, WALK_FAILS = ["pitot_blocked"], WALK_SEED_K = 7919;
-// the pixel ratio of quality "high": the screen's, at most DPR_CAP (1.5); "low" draws at 1 (ق143); the adaptive pixel ratio
-// drops "high" to 1 on a slow device and puts it back (perf.js createDprGovernor)
+// the pixel ratio: the screen's, at most DPR_CAP (1.5), on a touch screen too (ق246: a phone drew one pixel per point and looked
+// soft); the adaptive pixel ratio drops it to 1 on a slow device and puts it back (perf.js createDprGovernor). Who chooses "low" in
+// the settings gets 1, always
 const dprCap = () => Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, DPR_CAP);
-const dprOf = (q) => (q === "low" ? 1 : dprCap());
+const dprOf = (setting) => (setting === "low" ? 1 : dprCap());
 // ---- the missions (Phase 6, core 1: docs/flight-contract.md «Phase 6, core (mission screens)», decisions ق170–ق176)
 const MIS = MISSIONS.missions.filter((m) => m.graded !== false);   // the ladder, in the file's order
 const misById = new Map(MISSIONS.missions.map((m) => [m.id, m]));
@@ -556,10 +557,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     app.remove(); document.documentElement.classList.remove("fl-lock"); for (const e of inerted) e.inert = false; noGL("webgl"); return;
   }
   BUILD.renderer = renderer;
-  // the flight's settings (settings.js, local only) and the world's quality: "auto" = low on a touch screen (ق143); low draws at one
-  // device pixel per CSS pixel
+  // the flight's settings (settings.js, local only) and the world's quality: "auto" = low on a touch screen (ق143); the pixel
+  // ratio goes by the setting itself (dprOf)
   const store2 = createSettings(), quality = qualityOf(store2.get().quality);
-  renderer.setPixelRatio(dprOf(quality));
+  renderer.setPixelRatio(dprOf(store2.get().quality));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const canvas = renderer.domElement;
   canvas.className = "fl-canvas";
@@ -1262,9 +1263,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // a quality change rebuilds the world (and the outside model, at its next use) at that quality
   function setQuality(q) {
     S.quality = q;
-    S.gov.reset(dprOf(q)); nose.setQuality(q);
-    renderer.setPixelRatio(dprOf(q));
-    renderer.setSize(w, h, false);
+    nose.setQuality(q);
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
     S.world.dispose();
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer, time: S.time });
@@ -1682,7 +1681,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // the frame budget (W10): the stage clock, the last frames' statistics, the adaptive pixel ratio, the ?perf=1 HUD
     S.clock = createStageClock(() => performance.now());
     S.stats = createFrameStats();
-    S.gov = createDprGovernor({ cap: dprOf(quality) });
+    S.gov = createDprGovernor({ cap: dprOf(S.settings.get().quality) });
     S.drewLast = false; S.hudAt = 0;
     // the «slower than real time» notice (ق161): the flight's pace over the last frames, from the game rows game.slow_*
     S.slow = createSlowWatch({ ratio: P.v("game.slow_ratio"), holdS: P.v("game.slow_s") });
@@ -1749,6 +1748,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       const box = S.setForm && S.setForm.el.elements.namedItem("muted");   // the sound button changed it: the open form follows
       if (box && box.checked !== !!st.muted) box.checked = !!st.muted;
       const q = qualityOf(st.quality);
+      const cap = dprOf(st.quality);
+      if (cap !== S.gov.state().cap) { S.gov.reset(cap); setDpr(S.gov.dpr); }
       if (q !== S.quality) setQuality(q);
       if (st.time !== S.time) setTimeOfDay(st.time);
     }));
@@ -2114,7 +2115,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.drewLast = drew;
     if (S.hud && now - S.hudAt >= PERF_HUD_MS) {
       S.hudAt = now;
-      S.hud.textContent = hudLines(S.stats.summary(), { dpr: renderer.getPixelRatio(), cap: dprOf(S.quality), cam: S.extcam.mode }).join("\n");
+      S.hud.textContent = hudLines(S.stats.summary(), { dpr: renderer.getPixelRatio(), cap: dprOf(S.settings.get().quality), cam: S.extcam.mode }).join("\n");
       try { for (const st of STAGES) performance.clearMeasures("fl:" + st); } catch {}
     }
   }
@@ -2318,7 +2319,7 @@ window.__flight = {
     if (!S) return null;
     if (reset) { S.stats.reset(); try { S.displays.resetStats(); } catch {} }
     const ws = S.world.stats();
-    return { on: PERF_ON, ...S.stats.summary(), dprNow: S.renderer.getPixelRatio(), cap: dprOf(S.quality), gov: S.gov.state(), quality: S.quality, cam: S.extcam.mode,
+    return { on: PERF_ON, ...S.stats.summary(), dprNow: S.renderer.getPixelRatio(), cap: dprOf(S.settings.get().quality), gov: S.gov.state(), quality: S.quality, cam: S.extcam.mode,
       world: { frameBuilds: ws.frameBuilds, maxFrameBuilds: ws.maxFrameBuilds, frameMerges: ws.frameMerges, mergeMs: ws.mergeMs, buildMs: ws.buildMs, updateMs: ws.updateMs, builds: ws.builds, pending: ws.pending, triangles: ws.triangles },
       paint: S.displays.stats(), hud: S.hud ? S.hud.textContent : null };
   },
