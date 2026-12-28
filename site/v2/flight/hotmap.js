@@ -57,8 +57,8 @@ const MAP = {
   ammeter_vacuum: { mfd: ["amps", "vacuum"], note: DIAL, note23: [
     "طائرات 2023 وما بعدها بلا نظام فاكيوم، فهنا تيار البطارية فقط.", "Aircraft from 2023 on have no vacuum system, so only the battery current shows here."] },
   clock_oat_voltmeter: { pfd: ["oat"], mfd: ["volts"], ids: ["softkey_10"], note: [
-    "الحرارة والفولت هنا. لا تظهر الساعة على شاشتي هذه القمرة، والمؤقت يفتحه مفتاح TMR/REF.",
-    "Temperature and volts are here. The displays of this cockpit show no clock; the TMR/REF key opens the timer."] },
+    "الحرارة والفولت هنا. بالطائرة يظهر الوقت أسفل شاشة PFD، وهذه القمرة لا ترسمه بعد. المؤقت يفتحه مفتاح TMR/REF.",
+    "Temperature and volts are here. In the aircraft the time shows on the lower edge of the PFD; this cockpit does not draw it yet. The TMR/REF key opens the timer."] },
   annunciators: { pfd: ["annun"], note: [
     "باللوحة الكلاسيكية هذه أضواء صغيرة، وبهذه القمرة تُكتب التنبيهات هنا عند حدوثها.", "On the classic panel these are small lights; this cockpit writes the alerts here when they occur."] },
   tach: { mfd: ["rpm"], note: DIAL }, oil_temp_press: { mfd: ["oil"], note: DIAL }, fuel_qty_l_r: { mfd: ["fuel"], note: DIAL }, egt: { mfd: ["egt"], note: DIAL },

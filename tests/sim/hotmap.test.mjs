@@ -60,6 +60,9 @@ test("the standby set of the other variant leads to this one's, and says so; the
   assert.equal(hot("ammeter_vacuum", "2023+").regions.length, 1);
   assert.notEqual(hot("ammeter_vacuum", "2023+").note_ar, hot("ammeter_vacuum", "2017-2022").note_ar);
   assert.equal(AV.softkeys.pfd.top[9].label, "TMR/REF", "clock: softkey_10 is the timer's key");
+  // the aircraft shows the time on the PFD's lower edge (IM 172S NAV III p.7-62); what is missing is this cockpit's, not the aircraft's
+  const clock = hot("clock_oat_voltmeter");
+  assert.match(clock.note_ar, /بالطائرة[^.]*الوقت[^.]*PFD[^.]*لا ترسمه بعد/); assert.match(clock.note_en, /In the aircraft the time[^.]*PFD[^.]*does not draw it yet/);
 });
 
 // ---------------------------------------------------------------------------------------------------- what the displays draw
