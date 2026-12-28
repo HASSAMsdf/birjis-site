@@ -1,0 +1,319 @@
+{
+ "id": "P282",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 282,
+ "title_ar": "أدرك، حلّل، نفّذ",
+ "title_en": "Perceive, process, perform",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "تربط كل كلمة من نموذج 3P بقائمتها: PAVE وCARE وTEAM.",
+  "تحلل خطراً كامناً بأسئلة CARE الأربعة، وتنتبه لكلمة «غالباً».",
+  "تختار لكل خطر فعلاً من أفعال TEAM الأربعة، وتبحث عن فعل يزيل أكثر من خطر.",
+  "تعيد الدورة في الجو بعد كل تغيير."
+ ],
+ "objectives_en": [
+  "Match each word of the 3P model with its list: PAVE, CARE and TEAM.",
+  "Process a hazard with the four CARE questions, and notice the word \"probably\".",
+  "Choose one of the four TEAM actions for each hazard, and look for one action that removes more than one hazard.",
+  "Repeat the circle in the air after every change."
+ ],
+ "summary_ar": "معرفة الخطر لا تكفي. ترى هنا على رحلة مساء واحدة كيف تجد PAVE الأخطار، وكيف تسأل CARE لماذا تهمك، وكيف تعطيك TEAM فعلاً لكل خطر: انقل أو أزل أو اقبل أو خفّف، ثم تبدأ الدورة من جديد.",
+ "summary_en": "Knowing the hazard is not enough. On one evening flight you see how PAVE finds the hazards, how CARE asks why they matter to you, and how TEAM gives an action for each: transfer, eliminate, accept or mitigate. Then the circle starts again.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "قد تكتب قائمة بكل خطر في رحلتك، ثم تطير كأنك لم تكتبها. الإدراك وحده لا يحميك. ينقصك سؤالان بعده: كم يهمني هذا الخطر؟ وماذا أفعل به الآن؟\n\nعرّفك الدرس P099 بنموذج 3P (3P model)، وفصّل الدرس P190 قائمة PAVE. هنا تكمل الطريق: قائمتان قصيرتان، CARE للتحليل وTEAM للتنفيذ، على رحلة واحدة من أولها إلى آخرها. وكلمة «حلّل» هنا هي «عالج» في الدرس P099.",
+   "text_en": "You may write a list of every hazard on your flight and then fly as if you had never written it. Perceiving alone does not protect you. Two questions are missing after it: how much does this hazard matter to me? And what do I do about it now?\n\nLesson P099 introduced the 3P model, and lesson P190 went through the PAVE checklist. Here you go the rest of the way: two short lists, CARE for processing and TEAM for performing, on one flight from beginning to end. The word \"process\" here is the same step as in lesson P099."
+  },
+  {
+   "type": "steps",
+   "title": "ثلاث كلمات وثلاث قوائم",
+   "title_en": "Three words and three lists",
+   "items": [
+    "أدرك (Perceive) بقائمة PAVE: الطيار، والطائرة، والبيئة، والضغوط الخارجية. السؤال: ما الذي قد يؤذيني أو يؤذي ركابي أو طائرتي؟",
+    "حلّل (Process) بقائمة CARE: العواقب، والبدائل، والواقع، والعوامل الخارجية. السؤال: لماذا يهمني هذا الخطر؟",
+    "نفّذ (Perform) بقائمة TEAM: انقل، أو أزل، أو اقبل، أو خفّف. السؤال: ماذا أفعل به؟"
+   ],
+   "items_en": [
+    "Perceive with PAVE: Pilot, Aircraft, enVironment, External pressures. The question: what could hurt me, my passengers or my aircraft?",
+    "Process with CARE: Consequences, Alternatives, Reality, External factors. The question: why must I care about this hazard?",
+    "Perform with TEAM: Transfer, Eliminate, Accept or Mitigate. The question: what do I do about it?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أدرك: رحلة المساء",
+   "heading_en": "Perceive: the evening flight",
+   "text": "طيار رخصته حديثة ينوي السفر مساءً بسيسنا 172S إلى صديق ينتظره. يمر على PAVE فيجد أربعة أخطار كامنة (Hazards): يوم عمل طويل في ركن الطيار، وضوء هبوط لا يعمل في ركن الطائرة، وتلال مظلمة تحت المسار في ركن البيئة، والصديق المنتظر في ركن الضغوط. ويجد شيئاً خامساً صغيراً: نسيم خفيف عند الوصول.",
+   "text_en": "A pilot with a new license plans to fly a Cessna 172S in the evening to a friend who is waiting for him. He goes through PAVE and finds four hazards: a long working day under the pilot, a landing light that does not work under the aircraft, dark hills below the route under the environment, and the waiting friend under external pressures. He also finds a fifth, small thing: a light breeze on arrival."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أضواء الهبوط والدرج في الجناح الأيسر",
+   "label_en": "Show on the airplane: the landing and taxi lights in the left wing",
+   "parts": [
+    "landing_taxi_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "حلّل: لماذا يهمني؟",
+   "heading_en": "Process: why must I care?",
+   "text": "العواقب (Consequences): ماذا قد يحدث؟ التعب يبطئ الرد، والتلال المظلمة لا تُرى، والهبوط بلا ضوء أصعب. والمهم أن الثلاثة يجتمعون في الوقت نفسه، أي في الليل.\n\nالبدائل (Alternatives): ما الذي يمكن بدلاً من ذلك؟ يؤجل إلى الصباح، أو يغيّر المسار، أو يسافر بالسيارة.\n\nالواقع (Reality): إن سمعت نفسك تقول «غالباً ستمر بخير»، فهذه الكلمة نفسها هي الإنذار. اسأل عما هو موجود، لا عما تتمناه.\n\nالعوامل الخارجية (External factors): من يدفعك؟ هنا صديق ينتظر على العشاء. الضغط لا يغيّر الطقس ولا الضوء، لكنه يغيّر حكمك عليهما. وانتبه لأثره في الجو أيضاً، لا عند الإقلاع وحده.",
+   "text_en": "Consequences: what could happen? Fatigue slows your response, dark hills cannot be seen, and landing without a light is harder. What matters is that all three come together at the same time: at night.\n\nAlternatives: what is possible instead? He can delay until morning, change the route, or go by car.\n\nReality: if you hear yourself say \"it will probably be okay\", that very word is the warning. Ask about what is there, not about what you wish for.\n\nExternal factors: who is pushing you? Here it is a friend waiting with dinner. The pressure does not change the weather or the light, but it changes how you judge them. Watch for its effect in the air too, not only before takeoff."
+  },
+  {
+   "type": "text",
+   "heading": "نفّذ: أربعة أفعال",
+   "heading_en": "Perform: four actions",
+   "text": "انقل (Transfer): أعطِ القرار أو القيادة لمن هو أقدر، كأن تستشير كبير المدربين أو يطير معك طيار أكثر خبرة قائداً للطائرة.\n\nأزل (Eliminate): احذف الخطر نفسه. التأجيل إلى الصباح يزيل الظلام، ويعطي الطيار نوماً، ويجعل الهبوط بلا ذلك الضوء عادياً. قرار واحد أسقط ثلاثة أخطار. ويبقى الضوء عطلاً تتعامل معه قبل الإقلاع (راجع الدرس P004).\n\nخفّف (Mitigate): صغّر ما لا يزول. يرسم مساراً أعلى فوق التلال، ويقول لصديقه: «سأتصل بك حين أصل»، ولا يعطيه ساعة محددة.\n\nاقبل (Accept): كلفة النسيم الخفيف صغيرة، وفائدة الرحلة أكبر منها. يقبله وهو يعرف أنه موجود. القبول قرار، والتجاهل ليس قراراً.",
+   "text_en": "Transfer: give the decision or the command to someone better placed, such as asking the chief instructor, or flying with a more experienced pilot as pilot in command.\n\nEliminate: remove the hazard itself. Waiting until morning removes the darkness, gives the pilot sleep, and makes a landing without that light an ordinary one. One decision dropped three hazards. The light is still a defect that you deal with before takeoff (see lesson P004).\n\nMitigate: make smaller what cannot be removed. He plans a higher route over the hills and tells his friend \"I'll call you when I arrive\", without giving a fixed hour.\n\nAccept: the cost of the light breeze is small, and the benefit of the flight is greater. He accepts it, knowing that it is there. Accepting is a decision; ignoring is not."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "night_to_morning",
+   "caption": "رحلة مساء واحدة: كيف يسقط قرار واحد ثلاثة أخطار؟",
+   "caption_en": "One evening flight: how does one decision drop three hazards?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "أدرك: تجد PAVE يوماً طويلاً، وضوء هبوط معطلاً، وتلالاً مظلمة، وصديقاً ينتظر.",
+     "text_en": "Perceive: PAVE finds a long day, a landing light that is out, dark hills and a friend who waits."
+    },
+    {
+     "at": 0.16,
+     "show": 0.31,
+     "text": "حلّل: تسأل عن العواقب، فترى أن الليل يجمع ثلاثة أخطار في وقت واحد، فتكبر المخاطرة.",
+     "text_en": "Process: you ask about the consequences and see that the night ties three hazards together at one time, so the risk grows."
+    },
+    {
+     "at": 0.32,
+     "show": 0.46,
+     "text": "تسمع نفسك تقول «غالباً بخير»، والصديق هو من يدفعك. وهناك بديل: الصباح.",
+     "text_en": "You hear yourself say \"probably okay\", and it is the friend who is pushing you. There is an alternative: the morning."
+    },
+    {
+     "at": 0.47,
+     "show": 0.62,
+     "text": "نفّذ، أزل: تؤجل إلى الصباح، فيزول الظلام وتنام، وتسقط ثلاثة أخطار بقرار واحد.",
+     "text_en": "Perform, eliminate: you wait until morning, the darkness goes, you sleep, and three hazards fall with one decision."
+    },
+    {
+     "at": 0.63,
+     "show": 0.765,
+     "text": "نفّذ، خفّف ثم اقبل: ترفع المسار فوق التلال، وتعد صديقك باتصال، وتقبل النسيم الخفيف.",
+     "text_en": "Perform, mitigate then accept: you lift the route over the hills, promise your friend a call, and accept the light breeze."
+    },
+    {
+     "at": 0.79,
+     "text": "في الجو تبدأ الدورة من جديد: تدرك سحباً تنمو فوق التلال، وتحلل البدائل، ثم تعود وتهبط.",
+     "text_en": "In the air the circle starts again: you perceive clouds building over the hills, process the alternatives, then turn back and land."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الدورة لا تنتهي بالإقلاع",
+   "title_en": "The circle does not end at takeoff",
+   "text": "كل فعل يصنع وضعاً جديداً يحتاج نظرة جديدة. تنمو سحب رعدية أمامك فتدركها، وتحلل: هبوط في مطار قريب، أو عودة، أو التفاف بعيد عنها. أما الصعود فوقها فتحذفه: سقف الخدمة (Service ceiling) للسيسنا 172S {{fact:perf.service_ceiling}}، والسحابة الرعدية أعلى من ذلك عادة. وتحذف كل طريق لا يكفيه وقودك، ثم تنفّذ وتراقب. ولا تضع الموعد ولا انزعاج الركاب ولا الوجهة الأصلية فوق السلامة. وإذا تغيّر شيء فجأة، فالدرس P281 يعطيك ترتيب الرد.",
+   "text_en": "Every action makes a new situation that needs a new look. Thunderstorms grow ahead of you, so you perceive them, and you process: land at a nearby airport, turn back, or go around them at a good distance. Climbing above them you cross out: the service ceiling of the Cessna 172S is {{fact:perf.service_ceiling}}, and a thunderstorm is usually taller than that. You also cross out any way your fuel does not cover, then perform and keep watching. Do not put the schedule, the passengers' inconvenience or the original destination above safety. If something changes suddenly, lesson P281 gives you the order of the response."
+  },
+  {
+   "type": "check",
+   "q_ar": "تجد في الفحص الخارجي بقعة زيت صغيرة تحت المحرك، وتقول: «غالباً لا شيء». أي حرف من CARE تحتاج الآن، وأي فعل من TEAM يناسب؟",
+   "q_en": "On the walk-around you find a small spot of oil under the engine and say: \"It's probably nothing.\" Which letter of CARE do you need now, and which action of TEAM fits?",
+   "a_ar": "أحتاج حرف R، أي الواقع: لا أعرف من أين جاء الزيت. ثم أعود إلى العواقب: ماذا لو كان تسرباً يزيد في الجو؟ فأنقل القرار إلى فني يفحص المصدر، ولا أقلع قبل جوابه.",
+   "a_en": "I need the R, reality: I do not know where the oil came from. Then I go back to the consequences: what if it is a leak that grows in the air? So I transfer the decision to a mechanic who checks the source, and I do not take off before the answer."
+  },
+  {
+   "type": "steps",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "items": [
+    "تتوقف عند الإدراك: قائمة أخطار طويلة بلا فعل واحد.",
+    "تحلل كل خطر وحده، فلا ترى أن ثلاثة منها تجتمع في وقت واحد.",
+    "تقول «قبلت المخاطرة» وأنت لم تحللها أصلاً.",
+    "تنفّذ مرة واحدة على الأرض، ثم لا تعيد الدورة في الجو."
+   ],
+   "items_en": [
+    "Stopping at perceiving: a long list of hazards and not one action.",
+    "Processing each hazard on its own, so you miss that three of them meet at one time.",
+    "Saying \"I accept the risk\" when you never processed it.",
+    "Performing once on the ground, then never repeating the circle in the air."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "PAVE تجد الخطر، وCARE تخبرك لماذا يهمك، وTEAM تعطيك فعلاً من أربعة: انقل أو أزل أو اقبل أو خفّف. ابحث أولاً عن فعل واحد يزيل أكثر من خطر، ثم أعد الدورة بعد كل تغيير.",
+   "text_en": "PAVE finds the hazard, CARE tells you why it matters, and TEAM gives you one of four actions: transfer, eliminate, accept or mitigate. Look first for one action that removes more than one hazard, then repeat the circle after every change."
+  }
+ ],
+ "key_terms": [
+  "three_p_model",
+  "pave_checklist",
+  "care_checklist",
+  "team_checklist",
+  "hazard",
+  "external_pressure",
+  "risk_management",
+  "service_ceiling"
+ ],
+ "facts_used": [
+  "perf.service_ceiling"
+ ],
+ "parts": [
+  "landing_taxi_lights"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "وجدت الأخطار الكامنة بقائمة PAVE. ما الخطوة التالية، وبأي قائمة؟",
+   "q_en": "You have found the hazards with PAVE. What is the next step, and with which list?",
+   "choices_ar": [
+    "نفّذ بقائمة TEAM",
+    "أدرك مرة ثانية بقائمة IMSAFE",
+    "حلّل بقائمة CARE",
+    "أقلع ثم راقب"
+   ],
+   "choices_en": [
+    "Perform with TEAM",
+    "Perceive again with IMSAFE",
+    "Process with CARE",
+    "Take off and watch"
+   ],
+   "answer": 2,
+   "explain_ar": "بين معرفة الخطر والتصرف سؤال: لماذا يهمني؟ وهذا عمل CARE.",
+   "explain_en": "Between knowing the hazard and acting there is a question: why must I care? That is the work of CARE."
+  },
+  {
+   "q_ar": "أجّل الطيار رحلة المساء إلى الصباح. أي فعل من TEAM هذا؟",
+   "q_en": "The pilot moved the evening flight to the morning. Which TEAM action is this?",
+   "choices_ar": [
+    "أزل: ذهب الظلام نفسه",
+    "انقل: صار القرار لغيره",
+    "اقبل: طار كما خطط",
+    "خفّف: بقي الظلام أقل"
+   ],
+   "choices_en": [
+    "Eliminate: the darkness itself is gone",
+    "Transfer: the decision is now someone else's",
+    "Accept: he flew as planned",
+    "Mitigate: less darkness remains"
+   ],
+   "answer": 0,
+   "explain_ar": "الخطر نفسه اختفى، ومعه خطران كانا يعتمدان على الليل.",
+   "explain_en": "The hazard itself is gone, and with it two others that depended on the night."
+  },
+  {
+   "q_ar": "سمعت نفسك تقول: «غالباً ستمر بخير». ماذا تفعل؟",
+   "q_en": "You hear yourself say: \"It will probably be okay.\" What do you do?",
+   "choices_ar": [
+    "لا شيء، فالمخاطرة صغيرة",
+    "تنهي التحليل وتقلع",
+    "تعتمد على خبرتك",
+    "تعود إلى سؤال الواقع"
+   ],
+   "choices_en": [
+    "Nothing, the risk is small",
+    "Finish processing and take off",
+    "Rely on your experience",
+    "Go back to the reality question"
+   ],
+   "answer": 3,
+   "explain_ar": "كلمة «غالباً» تخفي شيئاً لم تفحصه. اسأل عن الواقع قبل أن تقرر.",
+   "explain_en": "The word \"probably\" hides something you have not checked. Ask about reality before you decide."
+  },
+  {
+   "q_ar": "ما الفرق بين قبول المخاطرة وتجاهلها؟",
+   "q_en": "What is the difference between accepting a risk and ignoring it?",
+   "choices_ar": [
+    "لا فرق ما دامت الرحلة قصيرة",
+    "القبول يأتي بعد التحليل حين تفوق الفائدة الكلفة",
+    "التجاهل للطيار الخبير والقبول للطالب",
+    "القبول يعني أن الخطر زال"
+   ],
+   "choices_en": [
+    "None, as long as the flight is short",
+    "Accepting comes after processing, when the benefit outweighs the cost",
+    "Ignoring is for experts, accepting is for students",
+    "Accepting means the hazard is gone"
+   ],
+   "answer": 1,
+   "explain_ar": "من يقبل يعرف الخطر ووزنه وقرر. ومن يتجاهل لم يقرر شيئاً.",
+   "explain_en": "Someone who accepts knows the hazard, has weighed it and has decided. Someone who ignores has decided nothing."
+  },
+  {
+   "q_ar": "نفّذت تغييراً في المسار أثناء الطيران. ماذا بعده؟",
+   "q_en": "You carried out a change of route in flight. What comes next?",
+   "choices_ar": [
+    "تعود إلى الإدراك وتراقب هل نجح",
+    "تغلق القوائم حتى الهبوط",
+    "تبلغ الركاب أن المخاطرة انتهت",
+    "ترجع إلى المسار الأول"
+   ],
+   "choices_en": [
+    "Go back to perceiving and watch whether it worked",
+    "Put the lists away until landing",
+    "Tell the passengers that the risk is over",
+    "Return to the first route"
+   ],
+   "answer": 0,
+   "explain_ar": "فعلك صنع وضعاً جديداً، فتبدأ الدورة من أولها.",
+   "explain_en": "Your action made a new situation, so the circle starts again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, The 3P Model, pp. 2-15 to 2-18 with Figures 2-11, 2-12 and 2-13 (PAVE, CARE and TEAM)"
+  },
+  {
+   "id": "RMH",
+   "loc": "Chapter 8, Analytical Decision-Making, pp. 8-1 to 8-3; Appendix B, p. B-1 (oil found on preflight) and Figures B-4 to B-7, pp. B-2 to B-3"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Introduction, p. 22-1 (thunderstorms are usually too tall to fly over)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, p. 8 (human factors and risk management)"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii (service ceiling)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قصة رحلة المساء: اليوم الطويل، وضوء الهبوط، والتلال، والصديق.",
+   "reason": "مثال تعليمي منا على طريقة مثال الكتاب في PHAK ص 2-16 إلى 2-18، ولم يؤخذ من رحلة حقيقية."
+  },
+  {
+   "claim_ar": "قائمة CARE لخطوة التحليل.",
+   "reason": "متن PHAK ص 2-15 و2-16 وRMH ص B-3 يقولان ذلك، أما عنوان الشكل 2-12 في PHAK ص 2-17 فيكتب «إدراك» مع CARE. أخذنا بالمتن."
+  },
+  {
+   "claim_ar": "كلمة «حلّل» مقابل Process.",
+   "reason": "عنوان الدرس من الكتالوج، والدرس P099 يكتب «عالج». يلزم توحيدهما."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

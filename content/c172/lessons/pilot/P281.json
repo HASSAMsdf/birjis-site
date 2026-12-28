@@ -1,0 +1,339 @@
+{
+ "id": "P281",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 281,
+ "title_ar": "نموذج القرار من ست خطوات",
+ "title_en": "The DECIDE model",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "تذكر الكلمات الست لنموذج DECIDE والسؤال الذي تجيب عنه كل كلمة.",
+  "تفرّق بين النتيجة التي تريدها والطريق الذي يوصلك إليها.",
+  "تطبق النموذج على وصول تغيّرت فيه الريح، وتبدأ دورة ثانية حين لا تتحقق النتيجة.",
+  "تعرف متى لا يناسب النموذج الموقف، فتبدأ بما حفظته."
+ ],
+ "objectives_en": [
+  "Recall the six words of the DECIDE model and the question each one answers.",
+  "Tell the outcome you want from the way that leads to it.",
+  "Apply the model to an arrival on which the wind has changed, and start a second round when the outcome is not reached.",
+  "Recognize when the model does not suit the situation and you start with what you memorized."
+ ],
+ "summary_ar": "ست كلمات تمنع يدك من أن تسبق تفكيرك: اكتشف، قدّر، اختر، حدد، نفّذ، قيّم. تطبقها هنا على وصول بالسيسنا دارت فيه الريح، وترى لماذا تختار النتيجة قبل الحل، وكيف يفتح التقييم دورة جديدة.",
+ "summary_en": "Six words keep your hand from running ahead of your thinking: detect, estimate, choose, identify, do, evaluate. Here you apply them to an arrival in the Cessna on which the wind has swung round, and see why the outcome comes before the solution and how evaluating opens a new round.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "بين أن ترى المشكلة وأن تتحرك يدك لحظة قصيرة، وفيها يقفز الذهن إلى أول حل يعرفه. قد يكون الحل جيداً، وقد يكون حلاً لمشكلة أخرى. نموذج DECIDE (DECIDE model) يضع ترتيباً بين الرؤية والفعل، ثم يضيف بعد الفعل سؤالاً ينساه كثيرون: هل نجح؟\n\nعرّفك الدرس P099 بالنموذج في سطر واحد. هنا تمشي فيه خطوة خطوة على رحلة واحدة، وترى لماذا هو دائرة لا خط.",
+   "text_en": "Between seeing a problem and moving your hand there is a short moment, and in it the mind jumps to the first solution it knows. That solution may be good, or it may solve a different problem. The DECIDE model puts an order between seeing and acting, and then adds a question many forget after acting: did it work?\n\nLesson P099 introduced the model in one line. Here you walk through it step by step on a single flight, and see why it is a circle and not a line."
+  },
+  {
+   "type": "steps",
+   "title": "الكلمات الست وأسئلتها",
+   "title_en": "The six words and their questions",
+   "items": [
+    "اكتشف (Detect): ما الذي تغيّر؟ أو ما الذي توقعته ولم يحدث؟",
+    "قدّر (Estimate): هل يهدد هذا التغيّر رحلتي؟ وهل يحتاج رداً؟",
+    "اختر (Choose): ما النتيجة التي أريدها في النهاية؟",
+    "حدد (Identify): ما الطرق التي توصلني إلى هذه النتيجة؟",
+    "نفّذ (Do): أسير في أنسب طريق منها.",
+    "قيّم (Evaluate): هل تحققت النتيجة؟ إن لم تتحقق بدأت من جديد."
+   ],
+   "items_en": [
+    "Detect: what has changed? Or what did I expect that did not happen?",
+    "Estimate: does this change threaten my flight? Does it need a response?",
+    "Choose: what outcome do I want in the end?",
+    "Identify: which ways lead to that outcome?",
+    "Do: I take the most suitable of them.",
+    "Evaluate: was the outcome reached? If not, I start again."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "رحلة واحدة: الريح عند الوصول",
+   "heading_en": "One flight: the wind on arrival",
+   "text": "تصل بطائرة سيسنا 172S إلى مطار فيه مدرجان متقاطعان. خططت للهبوط والريح على طول المدرج الأول، ثم تسمع في نشرة المطار أن الريح دارت وصارت تعبره. هذا اكتشاف.\n\nتقدّر: أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind velocity) لهذه الطائرة {{fact:wind.max_demo_xwind}}. هذا الرقم ليس حداً تشغيلياً، ودليلها يقول إن الحد يتوقف على قدرة الطيار أيضاً. وحدّك الشخصي وأنت طالب أقل منه، والريح الآن فوق حدّك. إذن يحتاج الأمر رداً (راجع الدرسين P044 وP052).\n\nثم تختار النتيجة قبل الحل: هبوط والريح على طول المدرج، واحتياطي الوقود باقٍ كما هو. لاحظ أنك لم تقل بعد «سأهبط على المدرج الثاني». فالهبوط الآمن هدف، والمدرج الثاني طريق من طرقه.\n\nوتحدد الطرق: المدرج الثاني في المطار نفسه، أو مطار قريب مدرجه على خط الريح. تنفّذ الأول لأنه أقرب. وعلى الاقتراب النهائي تقيّم: دخلت المدرج طائرة وتعطلت عليه فسدّته، فالنتيجة لم تتحقق. تصعد وتبدأ الدورة الثانية: تغيّر جديد، والهدف نفسه، وطريق آخر.",
+   "text_en": "You arrive in a Cessna 172S at an airport with two crossing runways. You planned to land with the wind along the first one, then you hear in the airport broadcast that the wind has swung round and now blows across it. That is a detection.\n\nYou estimate: the maximum demonstrated crosswind velocity of this airplane is {{fact:wind.max_demo_xwind}}. That figure is not an operating limitation, and its handbook says the limit also depends on the pilot's ability. Your personal limit as a student is lower than that, and the wind is now above your limit. So a response is needed (see lessons P044 and P052).\n\nThen you choose the outcome before the solution: a landing with the wind along the runway and the fuel reserve still untouched. Notice that you have not yet said \"I will land on the second runway\". The safe landing is a goal, and the second runway is one of the ways to it.\n\nYou identify the ways: the second runway at the same airport, or a nearby airport whose runway lies along the wind. You do the first because it is closer. On final approach you evaluate: an airplane has entered the runway, broken down on it and blocked it, so the outcome is not reached. You climb away and start the second round: a new change, the same goal, another way."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "second_round",
+   "caption": "وصول واحد ودورتان: كيف تمر الكلمات الست على ريح تدور؟",
+   "caption_en": "One arrival, two rounds: how do the six words handle a wind that swings?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "اكتشف: كانت الريح على طول المدرج، ثم دارت وصارت تعبره من جانب إلى جانب.",
+     "text_en": "Detect: the wind was along the runway, then it swung round and now blows across it from side to side."
+    },
+    {
+     "at": 0.15,
+     "show": 0.265,
+     "text": "قدّر: الريح المستعرضة ترتفع فوق حدّك الشخصي، إذن يحتاج هذا التغيّر رداً.",
+     "text_en": "Estimate: the crosswind rises above your personal limit, so this change needs a response."
+    },
+    {
+     "at": 0.28,
+     "show": 0.395,
+     "text": "اختر: تضع الهدف قبل الحل، وهو هبوط تجري فيه الريح على طول المدرج.",
+     "text_en": "Choose: you set the goal before the solution, a landing with the wind running along the runway."
+    },
+    {
+     "at": 0.41,
+     "show": 0.52,
+     "text": "حدد: طريقان إلى الهدف، المدرج الثاني هنا، أو مطار قريب مدرجه على خط الريح.",
+     "text_en": "Identify: two ways to the goal, the second runway here, or a nearby airport whose runway lies along the wind."
+    },
+    {
+     "at": 0.53,
+     "show": 0.6,
+     "text": "نفّذ: تسلك الطريق الأقرب، وتدور نحو المدرج الثاني.",
+     "text_en": "Do: you take the closer way and turn toward the second runway."
+    },
+    {
+     "at": 0.66,
+     "show": 0.77,
+     "text": "قيّم: دخلت المدرج طائرة وتعطلت عليه. لم يتحقق الهدف، فما رأيته الآن اكتشاف جديد.",
+     "text_en": "Evaluate: an airplane has entered the runway and broken down on it. The goal is not reached, so what you see now is a new detection."
+    },
+    {
+     "at": 0.79,
+     "text": "تبدأ الدورة الثانية بالهدف نفسه: تصعد، وتسلك الطريق الآخر، وتقيّم مرة أخرى وقد تحقق الهدف.",
+     "text_en": "The second round starts with the same goal: you climb away, take the other way, and evaluate again, with the goal reached."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "التغيّر الذي لم يحدث",
+   "heading_en": "The change that did not happen",
+   "text": "أصعب ما تكتشفه شيء لا يلمع ولا يصدر صوتاً: كان يجب أن يتغير ولم يتغير. في 172S مثال واضح. قد يظهر تنبيه انخفاض الجهد (LOW VOLTS) والمحرك على دورات منخفضة والأحمال الكهربائية كثيرة، والمعتاد أن ينطفئ حين ترفع الدورات. فإن رفعتها وبقي التنبيه، فقد غاب تغيّر كنت تنتظره. هذا اكتشاف كامل، وبعده تفتح قائمة العطل في دليل الطائرة (راجع الدرس P097). ومثله معلم على الأرض حان وقته ولم يظهر تحتك.",
+   "text_en": "The hardest thing to detect neither flashes nor makes a sound: it should have changed and did not. The 172S gives a clear example. The LOW VOLTS annunciation may appear with the engine at low RPM and a heavy electrical load, and it usually goes off when you raise the RPM. If you raise the RPM and it stays on, a change you were waiting for is missing. That is a full detection, and after it you open the malfunction checklist in the airplane's handbook (see lesson P097). So is a landmark on the ground that is due and does not appear below you."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: أين تقرأ التنبيه ومؤشرات المحرك",
+   "label_en": "Show in the cockpit: where you read the annunciation and the engine indications",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مشكلة واحدة، ومخاطرتان",
+   "heading_en": "One problem, two risks",
+   "text": "في التقدير خطآن: أن تبالغ في الرد، أو أن يثبت انتباهك على شيء واحد فلا ترى المخارج الأخرى. ومثال كتاب إدارة الطيران الفيدرالية (FAA) باب مقصورة ينفتح في الجو. في يوم صافٍ هو مشكلة صغيرة: تواصل قيادة الطائرة وتهبط هبوطاً عادياً (راجع الدرس P257). والباب نفسه داخل السحب وفي هواء مضطرب مخاطرة أكبر، لأن الطيران هناك يحتاج انتباهك كله. المشكلة لم تتغير، بل تغيّر ما حولها، فتغيّر التقدير.",
+   "text_en": "There are two mistakes in estimating: overreacting, or letting your attention fix on one thing so that you miss the other ways out. The example in the book of the Federal Aviation Administration (FAA) is a cabin door that opens in flight. On a clear day it is a small problem: you keep flying the airplane and make a normal landing (see lesson P257). The same door in cloud and in turbulence is a greater risk, because flying there needs all your attention. The problem has not changed; what surrounds it has, and so the estimate changes."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: باب المقصورة",
+   "label_en": "Show on the airplane: the cabin door",
+   "parts": [
+    "cabin_door"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "حين لا وقت للدائرة",
+   "title_en": "When there is no time for the circle",
+   "text": "إذا توقف المحرك في الجو فلا تعدّ ست خطوات. ابدأ فوراً بما حفظته، وأوله سرعة أفضل انزلاق {{fact:speed.best_glide}}، ثم اتبع قائمة الطوارئ في دليل الطائرة (POH). وإذا توقف بعد الإقلاع مباشرة فسرعته في الدرس P094. نموذج DECIDE للمواقف التي فيها وقت للتفكير. أما الرد السريع فيصنعه التدريب قبل الرحلة (راجع الدرس P095).",
+   "text_en": "If the engine stops in flight, do not count six steps. Start at once with what you have memorized, beginning with the best glide speed of {{fact:speed.best_glide}}, then follow the emergency checklist in the airplane's handbook (POH). If it stops right after takeoff, the airspeed is the one in lesson P094. The DECIDE model is for situations that leave time to think. A quick response is built by training before the flight (see lesson P095)."
+  },
+  {
+   "type": "check",
+   "q_ar": "طيار سمع صوتاً غريباً فقال فوراً: «سأعود إلى المطار». أي الخطوات قفز فوقها؟",
+   "q_en": "A pilot hears a strange noise and says at once: \"I'm going back to the airport.\" Which steps did he jump over?",
+   "a_ar": "قفز من الاكتشاف إلى التنفيذ. لم يقدّر هل الصوت خطر، ولم يختر النتيجة التي يريدها، ولم يحدد طرقها. قد تكون العودة هي الصواب، لكنه لا يعرف ذلك بعد.",
+   "a_en": "He jumped from detecting to doing. He did not estimate whether the noise is a danger, did not choose the outcome he wants, and did not identify the ways to it. Going back may be right, but he does not know that yet."
+  },
+  {
+   "type": "steps",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "items": [
+    "تبدأ بالحل قبل النتيجة، فتدافع عن الحل حتى بعد أن يفشل.",
+    "تنفّذ ولا تقيّم، فيمضي الوقت والمشكلة باقية.",
+    "تغرق في ترتيب الخطوات فلا تقرر شيئاً. النموذج طريق إلى القرار، وليس بديلاً عنه.",
+    "تخطئ في الاكتشاف نفسه، فتعالج مشكلة غير موجودة وتترك الموجودة."
+   ],
+   "items_en": [
+    "Starting with the solution before the outcome, so you defend the solution even after it fails.",
+    "Doing without evaluating, so time passes and the problem stays.",
+    "Getting lost in the order of the steps and deciding nothing. The model is a way to a decision, not a substitute for one.",
+    "Getting the detection itself wrong, so you treat a problem that is not there and leave the one that is."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "DECIDE دائرة من ستة أسئلة: ما الذي تغيّر؟ هل يهم؟ ماذا أريد؟ ما طرقي؟ أيها أسلك؟ هل وصلت؟ النتيجة قبل الحل، والتقييم بعد الفعل، ومن التقييم تبدأ دورة جديدة كلما احتجت.",
+   "text_en": "DECIDE is a circle of six questions: what has changed? Does it matter? What do I want? What are my ways? Which one do I take? Did I get there? The outcome comes before the solution, the evaluation comes after the action, and from the evaluation a new round starts whenever you need one."
+  }
+ ],
+ "key_terms": [
+  "decide_model",
+  "aeronautical_decision_making",
+  "personal_minimums",
+  "max_demonstrated_crosswind",
+  "fuel_reserve",
+  "checklist"
+ ],
+ "facts_used": [
+  "wind.max_demo_xwind",
+  "speed.best_glide"
+ ],
+ "parts": [
+  "cabin_door"
+ ],
+ "cockpit": [
+  "pfd",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في أي خطوة تقول: «أريد هبوطاً والريح على طول المدرج»؟",
+   "q_en": "In which step do you say: \"I want a landing with the wind along the runway\"?",
+   "choices_ar": [
+    "قدّر",
+    "اختر",
+    "حدد",
+    "نفّذ"
+   ],
+   "choices_en": [
+    "Estimate",
+    "Choose",
+    "Identify",
+    "Do"
+   ],
+   "answer": 1,
+   "explain_ar": "هذه نتيجة تريدها، لا طريق إليها. الطرق، مثل المدرج الثاني أو المطار القريب، تأتي في الخطوة التالية.",
+   "explain_en": "This is an outcome you want, not a way to it. The ways, such as the second runway or the nearby airport, come in the next step."
+  },
+  {
+   "q_ar": "رفعت دورات المحرك وبقي تنبيه LOW VOLTS ظاهراً. ما هذا في لغة النموذج؟",
+   "q_en": "You raised the engine RPM and the LOW VOLTS annunciation stayed on. What is this in the language of the model?",
+   "choices_ar": [
+    "تقييم ناجح",
+    "نتيجة اخترتها",
+    "حل يحتاج تنفيذاً",
+    "اكتشاف: تغيّر متوقع لم يحدث"
+   ],
+   "choices_en": [
+    "A successful evaluation",
+    "An outcome you chose",
+    "A solution waiting to be done",
+    "A detection: an expected change did not happen"
+   ],
+   "answer": 3,
+   "explain_ar": "المعتاد أن ينطفئ التنبيه حين ترتفع الدورات. غياب التغيّر المنتظر اكتشاف مثل ظهور تغيّر مفاجئ.",
+   "explain_en": "The annunciation usually goes off when the RPM rises. A missing expected change is a detection, just like a sudden one."
+  },
+  {
+   "q_ar": "انفتح باب المقصورة في يوم صافٍ، ثم انفتح في رحلة أخرى داخل سحب مضطربة. لماذا يختلف التقدير؟",
+   "q_en": "The cabin door opened on a clear day, and on another flight it opened in turbulent cloud. Why does the estimate differ?",
+   "choices_ar": [
+    "لأن ما يحيط بالمشكلة تغيّر",
+    "لأن الباب أثقل داخل السحب",
+    "لأن النموذج لا يصلح ليوم صافٍ",
+    "لأن الباب لا يُغلق إلا في السحب"
+   ],
+   "choices_en": [
+    "Because what surrounds the problem has changed",
+    "Because the door is heavier in cloud",
+    "Because the model does not suit a clear day",
+    "Because the door can only be closed in cloud"
+   ],
+   "answer": 0,
+   "explain_ar": "المشكلة واحدة، والمخاطرة تتبع الظروف: داخل السحب المضطربة تحتاج قيادة الطائرة انتباهك كله.",
+   "explain_en": "The problem is the same; the risk follows the conditions. In turbulent cloud, flying the airplane needs all your attention."
+  },
+  {
+   "q_ar": "نفّذت حلاً ثم قيّمت، فوجدت أن النتيجة لم تتحقق. ماذا تفعل؟",
+   "q_en": "You carried out a solution, evaluated it, and found that the outcome was not reached. What do you do?",
+   "choices_ar": [
+    "أعيد الحل نفسه بقوة أكبر",
+    "أغيّر الهدف حتى يناسب الحل",
+    "أبدأ الدورة من جديد بما أراه الآن",
+    "أنتظر حتى تنتهي الرحلة"
+   ],
+   "choices_en": [
+    "Repeat the same solution harder",
+    "Change the goal to suit the solution",
+    "Start the circle again with what I see now",
+    "Wait until the flight ends"
+   ],
+   "answer": 2,
+   "explain_ar": "النموذج دائرة: ما وجدته في التقييم هو الاكتشاف الأول في الدورة التالية.",
+   "explain_en": "The model is a circle: what you find when evaluating is the first detection of the next round."
+  },
+  {
+   "q_ar": "توقف المحرك على ارتفاع منخفض. كيف تبدأ؟",
+   "q_en": "The engine stops at low altitude. How do you start?",
+   "choices_ar": [
+    "أكتب الخطوات الست بالترتيب",
+    "أبدأ فوراً بما حفظته، ثم القائمة",
+    "أختار النتيجة ثم أناقشها مع الراكب",
+    "أبحث في الدليل عن سبب التوقف"
+   ],
+   "choices_en": [
+    "I write the six steps in order",
+    "I start at once with what I memorized, then the checklist",
+    "I choose the outcome and discuss it with the passenger",
+    "I look in the handbook for the cause of the failure"
+   ],
+   "answer": 1,
+   "explain_ar": "لا وقت لتحليل من ست خطوات. الرد المحفوظ يأتي أولاً، ثم قائمة الطوارئ.",
+   "explain_en": "There is no time for a six-step analysis. The memorized response comes first, then the emergency checklist."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, The DECIDE Model, pp. 2-18 to 2-20 and Figure 2-14, p. 2-19; Automatic Decision-Making, p. 2-21"
+  },
+  {
+   "id": "RMH",
+   "loc": "Chapter 8, p. 8-3 (quick decisions do not replace memory items and checklists); Appendix B, Figure B-8, p. B-4 (the six steps)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Door Opening In-Flight, p. 18-17"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, p. 8 (human factors, task prioritization)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Insufficient Rate-of-Charge, note on LOW VOLTS, p. 3-35; Section 4, Crosswind Landing, p. 4-47 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب قصة الوصول: ريح دارت، ثم مدرج ثانٍ تسدّه طائرة معطلة، ثم مطار قريب.",
+   "reason": "مثال تعليمي منا بُني على خطوات الكتاب. أمثلة الكتاب نفسها في PHAK ص 2-18 إلى 2-20."
+  },
+  {
+   "claim_ar": "أسئلة الكلمات الست بصيغتها العربية.",
+   "reason": "صياغتنا لأسطر الشكل 2-14 في PHAK، ص 2-19، وتطابقها أسطر الشكل B-8 في RMH، ص B-4."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

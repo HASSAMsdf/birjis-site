@@ -1,0 +1,358 @@
+{
+ "id": "P283",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 283,
+ "title_ar": "استمارة تقييم مخاطر الرحلة",
+ "title_en": "The flight risk assessment form",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "تملأ استمارة رقمية وتجمع نقاطها وتقرأ المدى الذي تقع فيه.",
+  "تنزل بالمجموع بتغيير الرحلة، لا بتغيير الأجوبة.",
+  "تذكر أخطاراً لا يسأل عنها النموذج، وتبحث عن خطر واحد يكفي لإيقاف الرحلة.",
+  "تفرق بين الاستمارة الرقمية والاستمارة المكتوبة."
+ ],
+ "objectives_en": [
+  "Fill in a numerical form, add its points and read the range that they fall in.",
+  "Bring the total down by changing the flight, not the answers.",
+  "Name hazards that the form does not ask about, and look for a single hazard that is enough to stop the flight.",
+  "Tell the numerical form from the narrative form."
+ ],
+ "summary_ar": "استمارة تقييم مخاطر الرحلة تجمع الأشياء الصغيرة التي تقبلها واحداً واحداً. تملأ هنا نموذجاً مطبوعاً في كتاب، وتجمع نقاطه، وتنزل بمجموعه بتغيير الرحلة، ثم ترى لماذا لا يكفي المجموع المنخفض وحده.",
+ "summary_en": "The flight risk assessment form adds up the small things that you accept one by one. Here you fill in a form printed in a handbook, add its points, bring the total down by changing the flight, and then see why a low total alone is not enough.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "نادراً ما تأتي الرحلة الخطرة بخطر واحد كبير. تأتي بأشياء صغيرة: نوم قليل، وتأخر، ومساء، وطقس متوسط. كل واحد منها تقبله وحده، ولا أحد يجمعها لك.\n\nشرح الدرس P052 أن المخاطر تتراكم. وهنا أداة تجعلك ترى هذا التراكم على ورقة: استمارة تقييم مخاطر الرحلة (Flight risk assessment tool, FRAT). تتعلم كيف تملؤها، وكيف تقرأ مجموعها، ومتى لا تصدقها.",
+   "text_en": "A risky flight seldom comes with one big hazard. It comes with small things: little sleep, a delay, the evening, middling weather. You accept each of them alone, and nobody adds them up for you.\n\nLesson P052 explained that risks pile up. Here is a tool that lets you see the pile on paper: the flight risk assessment tool, or FRAT. You learn how to fill it in, how to read its total, and when not to believe it."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تعمل الاستمارة الرقمية؟",
+   "heading_en": "How does the numerical form work?",
+   "text": "الاستمارة أسئلة قصيرة عن الطيار والطقس والرحلة والتخطيط. لكل جواب نقاط، والجواب الأصعب نقاطه أكثر. تجمع النقاط، ثم تنظر أين يقع المجموع على مقياس من ثلاثة مدايات: مخاطرة منخفضة، ثم «انتبه»، ثم «منطقة قلق».\n\nالنموذج المستعمل هنا هو المطبوع في دليل إدارة المخاطر الأمريكي (RMH). يبدأ مداه الأوسط عند {{fact:frat.band_mid}}، ومداه الأعلى عند {{fact:frat.band_high}}، وينتهي المقياس عند {{fact:frat.scale_top}}. قد تعطيك مدرستك استمارة بأسئلة ونقاط أخرى، فاستعمل استمارتها ومداياتها، ولا تخلط بين اثنتين.",
+   "text_en": "The form is a set of short questions about the pilot, the weather, the flight and the planning. Every answer has points, and the harder answer has more. You add the points, then look where the total falls on a scale with three ranges: low risk, then \"exercise caution\", then \"area of concern\".\n\nThe example used here is the one printed in the American Risk Management Handbook (RMH). Its middle range begins at {{fact:frat.band_mid}}, its highest at {{fact:frat.band_high}}, and the scale ends at {{fact:frat.scale_top}}. Your school may give you a form with other questions and other points, so use its form and its ranges, and do not mix the two."
+  },
+  {
+   "type": "steps",
+   "title": "رحلة مساء على الاستمارة",
+   "title_en": "An evening flight on the form",
+   "items": [
+    "النوم كان قصيراً: {{fact:frat.sleep_poor}}.",
+    "تشعر أنك لست على ما يرام: {{fact:frat.feel_off}}.",
+    "الطقس عند الوصول متوسط: {{fact:frat.wx_middle}}.",
+    "اليوم يسير من مشكلة إلى مشكلة: {{fact:frat.day_bad}}.",
+    "الرحلة ليلاً: {{fact:frat.night}}.",
+    "أنت مستعجل للإقلاع: {{fact:frat.rush}}.",
+    "لم تُعطِ إحاطة الركاب: {{fact:frat.no_brief}}.",
+    "راجعت الخرائط، وحسبت الوزن والأداء: لا نقاط. المجموع {{fact:frat.ex_evening}}، أي قرب نهاية المدى الأوسط."
+   ],
+   "items_en": [
+    "Your sleep was short: {{fact:frat.sleep_poor}}.",
+    "You feel a bit off: {{fact:frat.feel_off}}.",
+    "The weather on arrival is middling: {{fact:frat.wx_middle}}.",
+    "The day goes from one problem to the next: {{fact:frat.day_bad}}.",
+    "The flight is at night: {{fact:frat.night}}.",
+    "You are in a rush to get off the ground: {{fact:frat.rush}}.",
+    "You have not briefed the passengers: {{fact:frat.no_brief}}.",
+    "You used the charts, and worked out the weight and the performance: no points. The total is {{fact:frat.ex_evening}}, near the end of the middle range."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تنزل بالمجموع؟",
+   "heading_en": "How do you bring the total down?",
+   "text": "هناك طريقتان. الأولى خطأ: أن تغيّر الأجوبة. تكتب «نمت جيداً» لأنك تريد أن تطير، فينزل المجموع على الورقة، والتعب باقٍ في رأسك. رغبتك في الرحلة تدفع كل جواب نحو الأسهل دون أن تنتبه. فإن احترت بين جوابين فخذ الأصعب.\n\nوالثانية صحيحة: أن تغيّر الرحلة نفسها. أجّلها إلى الصباح: تنام جيداً وتصحو بخير، ويبدأ يوم جديد بلا مشكلات، ويتسع الوقت لإحاطة الركاب. يبقى الطقس متوسطاً كما هو {{fact:frat.wx_middle}}، والطيران نهاراً {{fact:frat.daylight}}، ولا استعجال {{fact:frat.no_hurry}}، فينزل المجموع إلى {{fact:frat.ex_morning}}. قرار واحد، وست كتل سقطت من الميزان أو صغرت.",
+   "text_en": "There are two ways. The first is wrong: changing the answers. You write \"slept well\" because you want to fly, and the total falls on paper while the fatigue stays in your head. Your wish to go pushes every answer toward the easier one without your noticing. When you hesitate between two answers, take the harder one.\n\nThe second is right: changing the flight itself. Move it to the morning: you sleep well and wake up feeling fine, a new day starts without problems, and there is time to brief the passengers. The weather stays just as middling, {{fact:frat.wx_middle}}, the flight is in daylight, {{fact:frat.daylight}}, and there is no hurry, {{fact:frat.no_hurry}}, so the total falls to {{fact:frat.ex_morning}}. One decision, and six blocks fell off the scale or became smaller."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي لا تراه الاستمارة؟",
+   "heading_en": "What does the form not see?",
+   "text": "المجموع المنخفض لا يعني رحلة آمنة. اقرأ أسئلة هذا النموذج مرة أخرى: لا سؤال فيه عن كمية الوقود، ولا عن الريح على المدرج، ولا عن التضاريس، ولا عن عطل في الطائرة. طيار مرتاح في صباح هادئ يأخذ مجموعاً صغيراً، وخزاناه شبه فارغين.\n\nوحتى السؤال الموجود قد يخدعك. ترك حساب الأداء يأخذ {{fact:frat.no_perf}} فقط، فيبقى المجموع منخفضاً. لكن المدرج القصير لا يهتم بالمجموع.\n\nلذلك بعد الجمع اسأل سؤالاً آخر: هل يوجد خطر واحد يكفي وحده لإيقاف الرحلة؟ إن وجد، فلا قيمة للمجموع حتى تعالجه. ومرّ على قائمة PAVE (راجع الدرس P190) لتجد ما لم تسأل عنه الورقة. وقائمة الفحص قبل الطيران في دليل السيسنا 172S تسد جزءاً من النقص: فيها التأكد من الوزن والتوازن، ومن كمية الوقود بالمؤشرين ثم بالعين.",
+   "text_en": "A low total does not mean a safe flight. Read the questions of this form again: none of them asks about the amount of fuel, the wind on the runway, the terrain, or a defect in the airplane. A rested pilot on a calm morning gets a small total with both tanks nearly empty.\n\nEven a question that is there can fool you. Leaving out the performance calculation gets only {{fact:frat.no_perf}}, so the total stays low. But a short runway does not care about the total.\n\nSo after adding up, ask one more question: is there a single hazard that is enough on its own to stop the flight? If there is, the total is worth nothing until you have dealt with it. Go through PAVE too (see lesson P190) to find what the paper did not ask. The preflight checklist in the Cessna 172S handbook fills part of the gap: it has you check the weight and balance, and the fuel quantity on the indicators and then by eye."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "points_on_the_scale",
+   "caption": "الاستمارة ميزان: ما الذي يحرك الإبرة، وما الذي لا تراه؟",
+   "caption_en": "The form is a scale: what moves the needle, and what does it not see?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "كل جواب في الاستمارة كتلة على الميزان: نوم قصير، ثم ليل. والإبرة ما زالت في المدى المنخفض.",
+     "text_en": "Every answer on the form is a block on the scale: short sleep, then night. The needle is still in the low range."
+    },
+    {
+     "at": 0.17,
+     "show": 0.37,
+     "text": "وتأتي الأجوبة الأخرى واحداً بعد الآخر، وكل منها مقبول وحده، لكن الإبرة تدخل المدى الأوسط وتقترب من نهايته.",
+     "text_en": "The other answers come one after another, each acceptable alone, but the needle enters the middle range and nears its end."
+    },
+    {
+     "at": 0.39,
+     "show": 0.465,
+     "text": "تكتب أجوبة أسهل لأنك تريد أن تطير، فتنزل الإبرة على الورقة، والتعب والاستعجال باقيان مكانهما.",
+     "text_en": "You write easier answers because you want to go, so the needle falls on paper, while the fatigue and the rush stay where they are."
+    },
+    {
+     "at": 0.49,
+     "show": 0.645,
+     "text": "ثم تغيّر الرحلة نفسها: تؤجل إلى الصباح، فتسقط كتل وتصغر كتل، وتنزل الإبرة حقاً.",
+     "text_en": "Then you change the flight itself: you wait until morning, some blocks fall and some shrink, and the needle really comes down."
+    },
+    {
+     "at": 0.655,
+     "show": 0.86,
+     "text": "طائرة أخرى مجموعها منخفض، لكن خزانها شبه فارغ، والاستمارة لا تسأل عن الوقود.",
+     "text_en": "Another airplane has a low total, but its tank is nearly empty, and the form does not ask about fuel."
+    },
+    {
+     "at": 0.875,
+     "text": "خطر واحد يكفي لإيقافك مهما كان المجموع: تملأ الخزان أولاً، ثم تتحرك.",
+     "text_en": "One hazard is enough to stop you, whatever the total: you fill the tank first, then you move."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: خزانا الوقود في الجناحين، ولا سؤال عنهما في هذا النموذج",
+   "label_en": "Show on the airplane: the fuel tanks in the wings, which this form does not ask about",
+   "parts": [
+    "fuel_tank"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "النوع الثاني: الاستمارة المكتوبة",
+   "title_en": "The second kind: the narrative form",
+   "text": "فيها جدول بدل النقاط. تكتب لكل ركن من PAVE الخطر الكامن (Hazard)، ومخاطرته، واحتمالها، وشدتها، ثم تقرأ المستوى من مصفوفة تقييم المخاطر (Risk assessment matrix) في الدرس P099، وتكتب كيف ستخففه. تأخذ وقتاً أطول، لكنها تجبرك على التفكير في كل خطر وحده. استعملها للرحلات المعقدة.",
+   "text_en": "It has a table instead of points. For each PAVE area you write the hazard, its risk, how likely and how severe it is, then you read the level from the risk assessment matrix in lesson P099, and write how you will mitigate it. It takes longer, but it makes you think about every hazard by itself. Use it for complex flights."
+  },
+  {
+   "type": "steps",
+   "title": "استعملها هكذا",
+   "title_en": "Use it like this",
+   "items": [
+    "قرر مع مدربك مسبقاً ماذا تفعل في كل مدى: تطير، أو تخفف وتتصل به، أو تغيّر الرحلة أو تلغيها.",
+    "املأها في البيت، وأنت هادئ، قبل أن تعد أحداً بشيء.",
+    "ابدأ بأكبر النقاط: أيها يزول إذا غيّرت الوقت أو الطريق؟",
+    "أعدها قبل الإقلاع إن تغيّر الطقس أو تغيّرت حالك."
+   ],
+   "items_en": [
+    "Decide with your instructor in advance what you do in each range: go, or mitigate and call him, or change or cancel the flight.",
+    "Fill it in at home, while you are calm, before you promise anyone anything.",
+    "Start with the largest points: which of them go away if you change the time or the route?",
+    "Do it again before takeoff if the weather or your own condition has changed."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مجموعك في المدى المنخفض، لكن الريح المستعرضة على مدرج الوصول أقوى مما تدربت عليه. هل تطير؟",
+   "q_en": "Your total is in the low range, but the crosswind on the arrival runway is stronger than you have trained for. Do you go?",
+   "a_ar": "لا، ليس بهذه الخطة. الاستمارة لم تسأل عن الريح، وهذا الخطر وحده يكفي لإيقاف الرحلة. أغيّر المطار أو الوقت أو آخذ مدرباً، ثم أنظر إلى المجموع.",
+   "a_en": "No, not with this plan. The form did not ask about the wind, and this hazard alone is enough to stop the flight. I change the airport or the time, or take an instructor, and only then look at the total."
+  },
+  {
+   "type": "steps",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "items": [
+    "تملأ الاستمارة بعد أن قررت الطيران، فتصبح ورقة تبرير.",
+    "تعدّل الأجوبة حتى ينزل المجموع، والرحلة لم تتغير.",
+    "تعدّ المدى المنخفض إذناً بالإقلاع.",
+    "تستعملها في التدريب فقط، ثم تنساها حين تطير وحدك."
+   ],
+   "items_en": [
+    "Filling in the form after you have decided to go, so that it becomes a paper of excuses.",
+    "Adjusting the answers until the total falls while the flight has not changed.",
+    "Treating the low range as permission to take off.",
+    "Using it only in training, then forgetting it when you fly alone."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الاستمارة الرقمية تجمع الأشياء الصغيرة التي تقبلها واحداً واحداً. أنزل المجموع بتغيير الرحلة لا بتغيير الأجوبة. وبعد الجمع ابحث عن خطر واحد يكفي لإيقافك، فقد لا يكون له سطر في الورقة.",
+   "text_en": "The numerical form adds up the small things that you accept one by one. Bring the total down by changing the flight, not the answers. After adding up, look for a single hazard that is enough to stop you, for the paper may have no line for it."
+  }
+ ],
+ "key_terms": [
+  "flight_risk_assessment_tool",
+  "risk_management",
+  "hazard",
+  "risk_matrix",
+  "pave_checklist",
+  "passenger_briefing"
+ ],
+ "facts_used": [
+  "frat.band_mid",
+  "frat.band_high",
+  "frat.scale_top",
+  "frat.sleep_poor",
+  "frat.feel_off",
+  "frat.wx_middle",
+  "frat.day_bad",
+  "frat.night",
+  "frat.daylight",
+  "frat.rush",
+  "frat.no_hurry",
+  "frat.no_brief",
+  "frat.ex_evening",
+  "frat.ex_morning",
+  "frat.no_perf"
+ ],
+ "parts": [
+  "fuel_tank"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تعطيك إياه الاستمارة الرقمية ولا تعطيك إياه نظرة سريعة؟",
+   "q_en": "What does the numerical form give you that a quick look does not?",
+   "choices_ar": [
+    "إذناً رسمياً بالطيران",
+    "مجموع أشياء صغيرة تقبل كلاً منها وحده",
+    "قائمة بأعطال الطائرة",
+    "توقعاً أدق للطقس"
+   ],
+   "choices_en": [
+    "Official permission to fly",
+    "The sum of small things, each of which you accept alone",
+    "A list of the airplane's defects",
+    "A better weather forecast"
+   ],
+   "answer": 1,
+   "explain_ar": "فائدتها أنها تجمع. كل بند وحده مقبول، والمجموع قد يكون في المدى الأوسط أو الأعلى.",
+   "explain_en": "Its use is that it adds. Each item alone is acceptable, and the total may be in the middle or highest range."
+  },
+  {
+   "q_ar": "مجموعك قرب نهاية المدى الأوسط. أي فعل ينزل بالمخاطرة حقاً؟",
+   "q_en": "Your total is near the end of the middle range. Which action really lowers the risk?",
+   "choices_ar": [
+    "تكتب «أشعر جيداً» بدل «لست على ما يرام»",
+    "تأخذ استمارة أخرى نقاطها أقل",
+    "تؤجل الرحلة إلى الصباح بعد نوم جيد",
+    "تطير أسرع لتصل قبل الليل"
+   ],
+   "choices_en": [
+    "Write \"feel great\" instead of \"a bit off\"",
+    "Take another form with fewer points",
+    "Move the flight to the morning after a good sleep",
+    "Fly faster to arrive before night"
+   ],
+   "answer": 2,
+   "explain_ar": "الورقة تنزل بأي تعديل، أما المخاطرة فتنزل حين تتغير الرحلة نفسها.",
+   "explain_en": "The paper goes down with any edit, but the risk goes down only when the flight itself changes."
+  },
+  {
+   "q_ar": "احترت بين جوابين في الاستمارة. ماذا تختار؟",
+   "q_en": "You hesitate between two answers on the form. Which do you choose?",
+   "choices_ar": [
+    "الجواب ذا النقاط الأكثر",
+    "الجواب ذا النقاط الأقل",
+    "لا تكتب شيئاً",
+    "متوسط الاثنين"
+   ],
+   "choices_en": [
+    "The answer with more points",
+    "The answer with fewer points",
+    "You leave it blank",
+    "The average of the two"
+   ],
+   "answer": 0,
+   "explain_ar": "رغبتك في الطيران تدفعك نحو الجواب الأسهل. الاختيار الأصعب يعوّض ذلك.",
+   "explain_en": "Your wish to fly pushes you toward the easier answer. Taking the harder one makes up for that."
+  },
+  {
+   "q_ar": "المجموع منخفض، والخزانان شبه فارغين. لماذا لم تنبهك الاستمارة؟",
+   "q_en": "The total is low and both tanks are nearly empty. Why did the form not warn you?",
+   "choices_ar": [
+    "لأن الوقود لا يهم في رحلة قصيرة",
+    "لأن نقاط الوقود سالبة",
+    "لأنك جمعت النقاط خطأ",
+    "لأن هذا النموذج لا يسأل عن الوقود"
+   ],
+   "choices_en": [
+    "Because fuel does not matter on a short flight",
+    "Because fuel has negative points",
+    "Because you added the points wrongly",
+    "Because this form does not ask about fuel"
+   ],
+   "answer": 3,
+   "explain_ar": "الاستمارة لا ترى إلا ما تسأل عنه. لذلك تبحث بعدها عن خطر واحد يكفي لإيقافك.",
+   "explain_en": "The form sees only what it asks about. That is why you look afterwards for a single hazard that is enough to stop you."
+  },
+  {
+   "q_ar": "متى تقرر ما الذي ستفعله في كل مدى من المقياس؟",
+   "q_en": "When do you decide what you will do in each range of the scale?",
+   "choices_ar": [
+    "بعد أن ترى المجموع",
+    "قبل الرحلة، ومع مدربك",
+    "عند بداية المدرج",
+    "حين يسألك الركاب"
+   ],
+   "choices_en": [
+    "After you see the total",
+    "Before the flight, with your instructor",
+    "At the start of the runway",
+    "When the passengers ask you"
+   ],
+   "answer": 1,
+   "explain_ar": "من يقرر بعد رؤية المجموع يفاوض نفسه. القرار المكتوب مسبقاً لا يفاوض.",
+   "explain_en": "Someone who decides after seeing the total bargains with himself. A decision written beforehand does not bargain."
+  }
+ ],
+ "sources": [
+  {
+   "id": "RMH",
+   "loc": "Chapter 3, Using a Flight Risk Assessment Tool, pp. 3-10 to 3-11 with Figures 3-6 and 3-7; Chapter 4, Matrix Errors, p. 4-2; Chapter 5, p. 5-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Figure 2-6, p. 2-7, and pp. 2-8, 2-13 and 2-17 (scores, ranges and what they are used for)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Preflight Inspection, pp. 4-7, 4-9 and 4-10 (weight and balance, fuel quantity)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, p. 8 (human factors and risk management)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نقاط الأجوبة وحدود المدايات الثلاثة.",
+   "reason": "منقولة من الشكل 3-6 في RMH ص 3-10، وهو نموذج مثال. يطبع المقياس الرقم نفسه نهايةً لمدى وبدايةً للذي بعده."
+  },
+  {
+   "claim_ar": "مجموعا رحلة المساء ورحلة الصباح.",
+   "reason": "حسابنا من نقاط الشكل نفسه، والرحلة مثال تعليمي منا."
+  },
+  {
+   "claim_ar": "ما الذي لا يسأل عنه هذا النموذج: الوقود، والريح على المدرج، والتضاريس، وأعطال الطائرة.",
+   "reason": "قراءتنا لأسطر الشكل 3-6 كلها. يقول الكتاب ص 3-11 عموماً إن الاستمارة قد لا تغطي كل الأخطار."
+  },
+  {
+   "claim_ar": "ما يفعله الطيار في كل مدى.",
+   "reason": "يقول PHAK ص 2-8 إن المدايات أفعال يفرضها الطيار على نفسه، والأمثلة المكتوبة هنا منا."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
