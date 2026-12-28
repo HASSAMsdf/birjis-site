@@ -15,13 +15,13 @@
 //   d.compass      256×200, the magnetic compass card seen through its window (the card reads reversed, as in the aircraft)
 //   d.aoa          128×196, the AoA chevrons
 //   d.tick(nowMs, view) → { pfd, mfd, gi275, standby, compass, aoa }: true for each canvas redrawn in this call, so the
-//                  caller sets texture.needsUpdate only for those. PFD at most 30 times a second, MFD at most 10, never
-//                  both in one call; the GI 275 and the mechanical dials at most 30, compass and AoA at most 15; a display
+//                  caller sets texture.needsUpdate only for those. PFD at most 15 times a second, MFD at most 10, never
+//                  both in one call; the GI 275, the mechanical dials, the compass and the AoA at most 15; a display
 //                  whose inputs did not change is not redrawn. The GI 275 is drawn only for "2023+", the mechanical
 //                  dials only for "2017-2022" (view.variant wins over the option).
-//                  When both screens are due in one call, the one furthest behind its own period goes first (decision
-//                  ق160), so on a slow frame rate the PFD gets three turns for each of the MFD's (attitude and heading move
-//                  as smoothly as the frame rate allows; the map and the engine page follow at a third of it).
+//                  When both screens are due in one call, the one furthest behind goes first, a late PFD counting three
+//                  times as much as a late MFD (SHARE; decision ق160), so on a slow frame rate the PFD still gets about two
+//                  turns for each of the MFD's (attitude and heading move as smoothly as the frame rate allows).
 //   d.poke(first?)  an input on a screen's bezel ("pfd" or "mfd" first, the other after): the next tick redraws a poked
 //                  screen whose drawing changed whatever its period (still one of the two in a call), so a key or a knob
 //                  is answered on the next frame; a poked screen whose drawing did not change is left to its period. A
@@ -74,8 +74,10 @@ export const STANDBY_ATLAS = Object.freeze({
   alt: Object.freeze({ x: 512, y: 0, w: 256, h: 256, uv: [2 / 3, 0, 1, 1] }),
 });
 const NAMES = ["pfd", "mfd", "gi275", "standby", "compass", "aoa"];
-const PERIOD = { pfd: 1000 / 30, mfd: 100, gi275: 1000 / 30, standby: 1000 / 30, compass: 1000 / 15, aoa: 1000 / 15 };
-const SLACK = 8;   // ms of frame jitter tolerated; the long-run rate never exceeds 1000 / PERIOD
+const PERIOD = { pfd: 1000 / 15, mfd: 100, gi275: 1000 / 15, standby: 1000 / 15, compass: 1000 / 15, aoa: 1000 / 15 };
+const SHARE = { pfd: 1, mfd: 3 };   // how long each of the two big screens may be late, when both are due: the attitude first
+const CATCH = 0.5;   // a paint late by up to half a period is made up for by the next one, so frames that do not divide the period
+// (25, 30, 50 a second) still give the full rate; the long-run rate never exceeds 1000 / PERIOD
 const TOP_H = 58, SOFT_Y = 736, EIS_W = 235, EIS_H = SOFT_Y - TOP_H;
 const BX = 14, BW = 207;   // EIS bar gauges: left edge and width
 // Display class of the annunciations (annun.list in the data file holds only the names): warnings red, the rest amber.
@@ -836,7 +838,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     PAINT[n](cx2[n], V, now);
     const dt = nowMs() - t0, st = stat[n];
     st.count++; st.sum += dt; if (dt > st.max) st.max = dt;
-    sig[n] = s; next[n] = Math.max(num(next[n]) + PERIOD[n], now + PERIOD[n] - SLACK);
+    sig[n] = s; next[n] = Math.max(num(next[n]) + PERIOD[n], now + PERIOD[n] * CATCH);
     return dt;
   }
 
@@ -852,10 +854,10 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
       if (s !== sig[n]) want[n] = s;
       else if (p) poked = poked.filter((x) => x !== n);   // the input did not change this screen: back to its period
     }
-    // one of the two big screens a call: a poked one first, else the one furthest behind its own period (ق160). A screen
+    // one of the two big screens a call: a poked one first, else the one furthest behind for its share (ق160). A screen
     // that won the last call by a poke does not win the next one while the other wants a paint (due, or poked, with a
     // change): an input every frame on one bezel then alternates the two screens instead of freezing the other (review B-1)
-    const late = (n) => (now - num(next[n])) / PERIOD[n];
+    const late = (n) => (now - num(next[n])) / SHARE[n];
     const other = (n) => (n === "pfd" ? "mfd" : "pfd");
     let first = poked.find((n) => want[n] !== undefined);
     if (first && first === pokeWon && want[other(first)] !== undefined) first = other(first);

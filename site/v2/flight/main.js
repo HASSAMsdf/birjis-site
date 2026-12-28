@@ -2011,7 +2011,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     pb.setAttribute("aria-pressed", String(loop.paused)); pb.innerHTML = loop.paused ? ICON.play : ICON.pause; pb.title = name;
   }
   // the frame, in the design's order: (1) the controls, (2) the fixed steps, (3) the systems' and the flight model's
-  // news, (4) the modes, (5) the cameras and the world, (6) the displays (displays.tick: the PFD at most 30 times a second, the MFD at
+  // news, (4) the modes, (5) the cameras and the world, (6) the displays (displays.tick: the PFD at most 15 times a second, the MFD at
   // most 10, never both in one frame) and the 3D cockpit, (7) the sound, (8) the render between the two last states, (9) the HTML
   // when it changed
   // the frame's stages are timed (perf.js STAGES; with ?perf=1 also as User Timing measures «fl:<stage>»)

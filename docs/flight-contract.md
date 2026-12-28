@@ -160,7 +160,7 @@ view and the simulation mode. On the ramp `env.alt_ft` is the pressure altitude 
 with its `qnh_inhg` when the world gives one, else the standard setting `av.std_baro_inhg`) and `rho`/`oat_c` are ISA there, so the
 altimeters set to that setting read the field elevation.
 `createDisplays({ P, variant, airport, world, canvas })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
-`tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
+`tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 15 times a second, the MFD at most
 10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
 An unpowered display is black. Airspeed tape colours from `arc.white/green/yellow/red_low` and the red line `spd.vne`.
 `power.adc` / `power.ahrs` are `sys.out.pwr.adc/ahrs` (false only when both ADC AHRS breakers are out, ق25). Without the air data
@@ -473,7 +473,7 @@ tapes, attitude, MFD map and engine strip, signatures; it calls the two), test `
 - `sim/avionics.js` adds for the drawing: each `fpl.legs[i].pos` (`[x_m, z_m]` or null) and `nav.gps.active_pos`, `from_pos`,
   `from_label`.
 - Redraws: the signature of each screen holds the phase, the avionics state that is drawn (`unitSig`) and the blink phase only when
-  something blinks, so a still screen is not redrawn; the PFD at most 30 times a second, as before.
+  something blinks, so a still screen is not redrawn; the PFD at most 15 times a second (30 before the cockpit's phase 2).
 
 ## Step B4: the MFD draws the avionics (track cessna-flight, decisions ق42–ق46)
 Files: `site/v2/flight/mfd_av.js` (new: everything the MFD page area draws of `view.av`), `displays.js` (the MFD canvas:
@@ -2288,7 +2288,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
 - The frame (ق144): `controls.tick` → `loop.advance` → one `loop.events()` (system events to the toasts, flight-model
   events to the toasts and to `__sim.events()`, the crash check) → `modes.tick` → `rig.update` and the world camera
   (`cameraPose` of the blended kin, `extcam.update`, `world.update`, `exterior.update` when shown) → `displays.tick` (PFD
-  ≤ 30 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
+  ≤ 15 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
   while the cockpit is drawn → `soundParams` / `audio.update` (paused with the loop) → render (`renderLayered` in the
   seat, the world alone outside; skipped while paused with nothing changed) → `ui.update` when steps ran, the chip.
 - Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright. Paused,
@@ -2701,7 +2701,12 @@ Decisions ق160–ق164 (ق150–ق159 belong to lane A). Files: `site/v2/flight
 night), `tests/flight_perf_test.js` (the PFD/MFD share, a poked MFD paint). No new browser test file; `check.sh` unchanged.
 
 ### Display redraw rate (ق160)
-- `displays.tick(nowMs, view)` still paints the PFD at most 30 times a second and the MFD at most 10, never both in one call.
+- `displays.tick(nowMs, view)` paints the PFD at most 15 times a second and the MFD at most 10, never both in one call. The PFD's
+  rate was 30 until phase 2 of the real cockpit: the owner asked for the display textures to be uploaded 10 to 15 times a second. The
+  GI 275 and the mechanical dials went from 30 to 15 with it (the compass and the AoA were at 15). At 60 frames a second the PFD's picture is 33 ms old on
+  average and 83 ms at worst (17 and 50 before), so in a roll of 20 degrees a second the horizon is under a degree behind on
+  average. A late PFD counts three times a late MFD, so on 10 frames a second it still gets two turns of three.
+  The numbers of the paragraph below are of the old rates.
   New: when both are due, the one furthest behind its own period goes first, so at 4–10 frames a second the PFD paints
   about 2.4–2.6 times as often as the MFD (final run of `flight_perf_test.js`: 2.42–2.63 : 1, the cockpit eye at 5–10
   frames a second; before: 1:1, they took turns).
