@@ -93,6 +93,8 @@ function screensOf() {
     await press(F.locator('[data-panel]')); await F.waitForFunction(() => !document.querySelector('.fl-panel').hidden); await still(); await pg.waitForTimeout(300);
     const dr = await F.evaluate(() => { const p = document.querySelector('.fl-panel').getBoundingClientRect(); return { w: p.width / innerWidth, h: p.height / innerHeight, W: innerWidth, H: innerHeight }; }), land = dr.W > dr.H;
     ok(land ? dr.w <= DRAWER_PART + 0.002 : dr.h <= SHEET_PART + 0.01, `${size}: the open drawer takes ${r1((land ? dr.w : dr.h) * 100)} % of the cockpit's ${land ? 'width' : 'height'}`);
+    const edu = await F.evaluate(() => { const e = document.querySelector('.fl-panel [data-edu]'); if (!e) return ''; e.scrollIntoView({ block: 'end' }); const t = e.getClientRects().length ? e.textContent : ''; e.closest('.fl-panel').scrollTop = 0; return t; });
+    ok(edu.includes('للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة'), `${size}: the education-only notice is in the drawer`);
     await clean('explore, drawer open'); await shot('6-explore-drawer');
     await press(F.locator('[data-panel]')); await F.waitForFunction(() => document.querySelector('.fl-panel').hidden);
     // ---- 3: a few things set by hand, then through the three views and another section

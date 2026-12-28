@@ -20,6 +20,7 @@ const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
   first:["أول فتح يأخذ وقتاً أطول. بعده تبقى القمرة جاهزة وأنت تنتقل بين الأقسام.","The first opening takes longer. After it the cockpit stays ready while you move between the sections."],
+  edu:["للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.","For educational use only, not for operation or maintenance."],
   slow:["ما زالت القمرة تُحمّل. انتظر قليلاً أو أعد المحاولة.","The cockpit is still loading. Wait a little or try again."],
   fail:["تعذّر فتح القمرة. تأكد من الاتصال ثم أعد المحاولة.","The cockpit could not be opened. Check your connection, then try again."],
   again:["أعد المحاولة","Try again"], back:["رجوع","Back"], solo:["افتحها بصفحة مستقلة","Open it as a page of its own"],
@@ -98,7 +99,7 @@ const ck3Gate=()=>{ try{ return !!document.getElementById("acGate")||acGateNeede
 function ck3Sign(k,btns){   /* what stands in the host while the page inside is not there; k "": nothing */
   let s=CK3.el.querySelector(".ck3Sign"); if(!k){ if(s) s.remove(); return; }
   if(!s){ s=document.createElement("div"); s.className="ck3Sign"; CK3.el.appendChild(s); }
-  s.innerHTML=`<p role="${k==="fail"?"alert":"status"}"><b>${CK3_TXT[k][0]}</b>${k==="wait"?`<span>${CK3_TXT.first[0]}</span>`:""}</p>${k==="wait"?'<i class="glPosterBar" aria-hidden="true"></i>':""}${btns?`<div class="ck3Btns"><button type="button" class="btn pri" data-ck3do="again">${CK3_TXT.again[0]}</button>${
+  s.innerHTML=`<p role="${k==="fail"?"alert":"status"}"><b>${CK3_TXT[k][0]}</b>${k==="wait"?`<span>${CK3_TXT.first[0]}</span><span>${CK3_TXT.edu[0]}</span>`:""}</p>${k==="wait"?'<i class="glPosterBar" aria-hidden="true"></i>':""}${btns?`<div class="ck3Btns"><button type="button" class="btn pri" data-ck3do="again">${CK3_TXT.again[0]}</button>${
     window.BJ_FLIGHT?"":`<a class="btn ghost" href="${esc(ck3Src())}?solo=1">${CK3_TXT.solo[0]}</a>`}<button type="button" class="btn ghost" data-ck3do="back">${CK3_TXT.back[0]}</button></div>`:""}`;
 }
 /* opened from the disk, or in a viewer whose page has no origin, the app cannot reach into the frame: the same calls then go as messages, and
