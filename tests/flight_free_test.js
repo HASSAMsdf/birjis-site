@@ -56,7 +56,7 @@ let LAST_ERRS = [];
   async function open(o) {
     const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: !!o.touch, hasTouch: !!o.touch, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const pg = await ctx.newPage();
-    pg._errs = []; pg._far = []; pg._ck = 0; LAST_ERRS = pg._errs;
+    pg._errs = []; pg._far = []; pg._ck = 0; pg._tap = !!o.touch; LAST_ERRS = pg._errs;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
     pg.on('request', (q) => { const u = q.url(); if (!u.startsWith(U) && !/^(data|blob|about):/.test(u)) pg._far.push(u.slice(0, 120)); });
@@ -94,6 +94,14 @@ let LAST_ERRS = [];
     for (const e of bs) { const r = e.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(h && h.closest('.fl-hitlayer'))) hidden.push(`${e.dataset.ids}<${h ? (h.className || h.tagName) : 'none'}`); }
     return { n: bs.length, hidden };
   });
+  // the touch controls lie on the lower part of the panel, on no display and not on the windshield (measured by flight_overlay_test.js):
+  // what is under them comes back whole when the bar's button puts them away, and they return with it
+  const reachOff = async (pg) => {
+    const key = () => (pg._tap ? pg.tap('[data-ctl]') : pg.click('[data-ctl]')), shown = (on) => pg.waitForFunction((v) => [...document.querySelectorAll('.fl-ctl [data-zone]')].some((z) => z.getClientRects().length) === v, on, { timeout: 10000 }).then(() => true, () => false);
+    const on = await reach(pg); await key(); const gone = await shown(false); await pg.waitForTimeout(300);
+    const off = await reach(pg); await key(); const back = await shown(true);
+    return { ok: gone && back && off.n > 5 && off.hidden.length === 0, text: `${on.n - on.hidden.length} of ${on.n} hit buttons answer beside them, ${off.n - off.hidden.length} of ${off.n} with them put away${off.hidden.length ? ` (${off.hidden.join(', ')})` : ''}; gone ${gone}, back ${back}` };
+  };
 
   // ================================================================ desktop, a subscriber
   {
@@ -154,12 +162,8 @@ let LAST_ERRS = [];
     await pg.screenshot({ path: path.join(SHOTS, `free-lineup-eye-${tag}.png`) });
     // the overlay, and the hit layer under it
     const ov = await ev(pg, () => { const c = document.querySelector('.fl-ctl'); return { shown: !!c && !c.hidden, zones: c ? c.querySelectorAll('[data-zone]').length : 0 }; });
-    const ra = await reach(pg);
-    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length === 0, `${tag} the overlay (${ov.zones} drag zones) over the edges (ق163: the pad over the windshield): ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
-    await pg.click('[data-ctl]');
-    const rb = await reach(pg);
-    ok(rb.hidden.length === 0 && rb.n >= ra.n, `${tag} the overlay hidden (the bar's button): ${rb.n - rb.hidden.length} of ${rb.n} hit buttons answer ${rb.hidden.join(', ')}`);
-    await pg.click('[data-ctl]');
+    const ra = await reachOff(pg);
+    ok(ov.shown && ov.zones >= 3 && ra.ok, `${tag} the touch controls (${ov.zones} drag zones): ${ra.text}`);
     // a cockpit switch tapped in flight: the switch panel's view (a preset works in flight as on the cockpit screen), then the first
     // single two-position switch in sight
     await ev(pg, () => window.__flight.camera('switches', 0)); await pg.waitForTimeout(400);
@@ -387,12 +391,10 @@ let LAST_ERRS = [];
     ok(!a.fly.paused && t2 > a.t && a.t > r1b.t && same && a.ctl && a.zones >= 3 && a.fly.quality === 'low',
       `844x390 turned: the same flight goes on (t ${r1(a.t, 1000)} → ${r1(t2, 1000)}, the same renderer ${same}), the overlay with ${a.zones} drag zones, quality ${a.fly.quality}`);
     await settle(pg, 45000);
-    const ra = await reach(pg);
-    // ق163: the pad over the windshield, the rudder strip over the glareshield: no hit button under the overlay
-    // (6 of 14 before), and every overlay control at least 44 px
+    const ra = await reachOff(pg);   // and every one of them at least 44 px
     const small = () => ev(pg, () => [...document.querySelectorAll('.fl-ctl button, .fl-ctl [data-zone]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44); }).map((e) => e.dataset.act || e.dataset.hold || e.dataset.zone));
     const sm = await small();
-    ok(ra.n > 5 && ra.hidden.length === 0 && !sm.length, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'}); controls under 44 px: ${sm.join(', ') || 'none'}`);
+    ok(ra.ok && !sm.length, `844x390: the touch controls: ${ra.text}; controls under 44 px: ${sm.join(', ') || 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
     // ---- the «slower than real time» badge (ق161, ق200), twice: with the test holding the frame clock (each frame comes when the test
     // asks for it and says how long after the last one: what the badge does is then the page's own arithmetic, on any host), then on
@@ -445,10 +447,10 @@ let LAST_ERRS = [];
       const must = hi < RATIO - D ? true : last > RATIO + D || hi15 > RATIO + D ? false : null;
       ok(pace.length > 5 && (must === null || end[2] === must),
         `844x390 on the real clock: the pace over half a second went ${r1(Math.min(...lately(2500)), 100)}–${r1(hi, 100)} of real time in the last 2.5 s (${r1((n * 1000) / (end[0] - live[0][0]))} frames a second on this host), the badge ${end[2] ? 'shown' : 'hidden'} (${must === null ? 'either is right' : must ? 'it must show' : 'it must not'})`); }
-    // a larger phone on its side (915x412): the same, nothing under the overlay
+    // a larger phone on its side (915x412): the same
     await pg.setViewportSize({ width: 915, height: 412 }); await pg.waitForTimeout(800);
-    const rc = await reach(pg), sm2 = await small();
-    ok(rc.n > 5 && rc.hidden.length === 0 && !sm2.length, `915x412: ${rc.n - rc.hidden.length} of ${rc.n} hit buttons answer at their centre (under the overlay: ${rc.hidden.join(', ') || 'none'}); controls under 44 px: ${sm2.join(', ') || 'none'}`);
+    const rc = await reachOff(pg), sm2 = await small();
+    ok(rc.ok && !sm2.length, `915x412: the touch controls: ${rc.text}; controls under 44 px: ${sm2.join(', ') || 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-915x412.png`) });
     await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(500);
     // a toast on show (the camera's, 1.5 s) when the phone is turned upright: the flight and its words go on
