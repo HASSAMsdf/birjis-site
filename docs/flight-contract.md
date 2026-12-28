@@ -3450,7 +3450,8 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
   list (`compass.arm_in`), put into the cockpit frame with the nose wheel's arm and place; its foot is on `glareSurface()` whatever that file says.
   The angle of attack indicator stands left of it at the same distance.
 - `layout.js` `frame()` returns these places for `magnetic_compass` and `aoa` (region `glare`); `corners()` gives the 8 corners of such a housing. So
-  the hit button, the highlight, `rig.focus` and the preset `panel` follow by themselves; `L.onGlare` is the same object. Nothing of them is painted
+  the hit button, the highlight, `rig.focus` and the preset `panel` follow by themselves; `L.onGlare` is the same object. Where the preset
+  `panel` must be split (camera.js `partsOf`), the first cut is between what stands on the glareshield and the panel's face. Nothing of them is painted
   on the panel any more: its top middle is free.
 - The compass's canvas is `COMPASS_ATLAS` (glaretop.js): the card unrolled, `half` degrees each way of the heading, and under it the deviation card's
   paper. `compassFace()` rolls the first round a drum behind the window. It is lit like the cabin and by its own lamp (`compass-light`, the standby

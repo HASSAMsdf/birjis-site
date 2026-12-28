@@ -1606,9 +1606,9 @@ async function mfdChk(pg) {
     if (!o.touch) {   // 2017-2022: the highlight of a round standby dial is a ring just outside its rim, centred on it (it was a square on the
       // panel plane, its sides at the dial's radius: tilted beside the dial in a slanted view and cut across the rim)
       await pu.evaluate(() => window.__flight.variant('2017-2022')); await pu.waitForTimeout(200);
-      await pu.evaluate(() => window.__flight.camera('panel', 1)); await pu.waitForTimeout(900);
       const res = {};
-      for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {
+      for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {   // the part of the view «panel» that holds the dial (the compass on the glareshield is a part of its own)
+        await pu.evaluate((id) => window.__flight.camera('panel', window.__flight.views().find((v) => v.name === 'panel' && (!v.ids || v.ids.includes(id))).part), id); await pu.waitForTimeout(900);
         const h = (await pu.evaluate(() => window.__flight.hits())).find((x) => x.ids.length === 1 && x.ids[0] === id);
         if (!h) { res[id] = 'no own button'; continue; }
         await pu.mouse.move(h.left + h.width / 2, h.top + h.height / 2); await pu.waitForTimeout(200);

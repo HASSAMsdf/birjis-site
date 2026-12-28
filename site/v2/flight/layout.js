@@ -224,7 +224,7 @@ export function createLayout(P, controls, opts = {}) {
     return d[Math.min(d.length - 1, Math.floor(SPACING_Q * d.length))];
   }
   function fitPreset(name, els, extra = {}) {
-    const list = els.map((c) => ({ id: c.id, pts: Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat() })).filter((e) => e.pts.length);
+    const list = els.map((c) => ({ id: c.id, stands: frame(c)?.region === "glare", pts: Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat() })).filter((e) => e.pts.length);
     const pts = list.flatMap((e) => e.pts);
     if (!pts.length) return null;
     const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);

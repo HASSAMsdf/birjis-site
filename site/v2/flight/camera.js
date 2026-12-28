@@ -43,7 +43,7 @@
 // fitted whole, would put its controls closer than a 44 px tap target (the preset's `spacing`, layout.js) is split into parts
 // (any aspect, up to MAX_PARTS): the part with the fewest px per metre is cut in two along the axis that limits its fit, at the
 // cut that gives the halves the most px per metre, until every part brings the spacing to 44 px, or MAX_PARTS, or a cut no
-// longer helps (it gains under 5 %). Tween time, margins and MAX_PARTS are UI constants.
+// longer helps (it gains under 5 %); the first cut of a preset with elements on the glareshield is between them and the panel. Tween time, margins and MAX_PARTS are UI constants.
 
 import * as THREE from "three";
 import { flyFrame, flyGeom, FLY_TOP } from "./flyframe.js";
@@ -146,7 +146,9 @@ export function createCameraRig(camera, layout, opts = {}) {
         const P = els.map((e) => ({ e, v: e.pts.map((p) => new THREE.Vector3(...p)) }));
         for (const q of P) { const c = q.v.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / q.v.length); q.x = c.dot(B.r); q.y = -c.dot(B.u); }
         const fitOf = (list) => fitTo(list.flatMap((q) => q.v), pr, B, L);
-        const parts = [{ list: P, fit: whole, path: [] }];
+        // what stands on the glareshield is nearer and higher than the panel's face: the first cut is between the two, never through a row of keys
+        const top = P.filter((q) => q.e.stands), face = P.filter((q) => !q.e.stands);
+        const parts = top.length && face.length ? [{ list: top, fit: fitOf(top), path: [["y", 0]] }, { list: face, fit: fitOf(face), path: [["y", 1]] }] : [{ list: P, fit: whole, path: [] }];
         while (parts.length < MAX_PARTS) {
           const need = parts.filter((p) => p.fit.pxm * sp < MIN_PX && p.list.length > 1);
           if (!need.length) break;
