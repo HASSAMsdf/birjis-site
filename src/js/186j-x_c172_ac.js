@@ -148,9 +148,6 @@ function c7BuildAircraft(opt){
   const kids={};
   Object.keys(M.parts).forEach(id=>{ for(let q=M.parts[id].parent;q;q=q.parent){ const p=q.userData&&q.userData.part_id; if(p) (kids[p]=kids[p]||[]).push("c7_"+id); } });
   Object.keys(kids).forEach(id=>{ if(PARTS["c7_"+id]) PARTS["c7_"+id].kids=kids[id]; });
-  /* the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length (the pull's ways out) */
-  const exOf=(g,s)=>{ const e=new T.Vector3(); for(let q=g;q;q=q.parent){ const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(offOf(q,x,s)); }
-    return e.applyMatrix4(ROT).divideScalar(c.L); };
   /* one offset of one part node, for a piece of it on side s (1 right, -1 left, 0 the centre). A copy (twin) moves as the viewer moves it (main.js: the first one's
      movement, in its holder's own frame, with z turned over), so the left one of a pair goes out to the left, and the other cylinder of the same side, whose holder
      is turned half round, goes the first one's way. A part one node draws on both sides, in the wing or on a strut or a door: each half to its own side. Any other
@@ -190,10 +187,11 @@ function c7BuildAircraft(opt){
     const list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?mid?[[g,0]]:cut(g,side):[[g,null]];
     return list.map(([pg,s])=>{ if(s===null) s=sideOf(pg);
       return [pg,exC(o,pid,s,reg||(sd&&!wing&&any(k=>C7_EXW.has(k)))),s]; }); };
-  /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
-     the airliners' default pull length, 052 PULLD [0,0.35,0]), so pulling the wing or the engine moves every mesh in it the same way */
+  /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out: its own explode offset without those of the groups it is on
+     (as /c172/ takes a part out: a plate under the wing comes down, not up through the wing), as a unit vector of the airliners' default pull length
+     (052 PULLD [0,0.35,0], the way of a part with no offset); so pulling the wing or the engine moves every mesh in it the same way */
   const PL=0.35, pgC={};
-  const pgDir=(q,s)=>{ const k=q.uuid+"|"+s; if(!pgC[k]){ const e=exOf(q,s); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
+  const pgDir=(q,s)=>{ const k=q.uuid+"|"+s; if(!pgC[k]){ const x=q.userData.explode, e=x?offOf(q,x,s).applyMatrix4(ROT):new T.Vector3(); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
   const pgOf=(o,pid,s)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q,s); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
   const W=new T.Matrix4(), riders=[], small=[], decal=[];
   M.root.traverse(o=>{
@@ -230,6 +228,7 @@ function c7BuildAircraft(opt){
   B.c7Near={}; Object.keys(M.parts).forEach(id=>{ const f=M.parts[id].userData.detail&&M.parts[id].userData.focus; if(f) B.c7Near["c7_"+id]=[new T.Vector3(f[0],f[1],f[2]).applyMatrix4(A),f[3]]; });
   /* c7At(id): that point now, on the piece it lies on: it goes with it when the part is taken out, spread apart or turned in the engine lab. null: the piece is not shown
      (with any: also of a hidden one, as an inside part is chosen before the sync that draws it) */
+  B.root.children.forEach(m=>{ const p=m.userData.P; if(p) m.position.set(p[0],p[1],p[2]); });   /* a hinged mesh (a control surface, the propeller) stands at its hinge: moveParts puts it there only at the first picture */
   B.root.updateMatrixWorld(true); Object.keys(B.c7Near).forEach(id=>{ const n=B.c7Near[id], bx=new T.Box3(), c=new T.Vector3(); let d0=Infinity; (B.byId[id]||[]).forEach(m=>{
     if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bx.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); const d=bx.distanceToPoint(n[0])+0.01*bx.getCenter(c).distanceTo(n[0]); if(d<d0){ d0=d; n[2]=m; } }); if(n[2]) n[3]=n[2].worldToLocal(n[0].clone()); });
   const av=new T.Vector3(); B.c7At=(id,any)=>{ const n=B.c7Near[id]; if(!n) return null; if(!n[2]) return n[0]; return any||n[2].visible?av.copy(n[3]).applyMatrix4(n[2].matrixWorld):null; };
@@ -538,8 +537,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
 })();
 /* the Cessna's parts on the model, from anywhere (a lesson's «اعرض على الطائرة», 186l): the Cessna picked (its model built first when
    it is not yet), the Parts tab, the first part selected with its card open, and all of them framed together. mode as on the /c172/
-   viewer: xray and system turn the X-ray view on (so does cutaway, which this viewer does not have), explode spreads the parts, focus
-   only frames them. ids: catalog ids or c7_ ids, "a,b" or an array; anything that is not a Cessna part is dropped. Returns false when
+   viewer: xray and system turn the X-ray view on (so does cutaway, which this viewer does not have, and any link that names an inside
+   part), explode spreads the parts, focus only frames them. ids: catalog ids or c7_ ids, "a,b" or an array; anything that is not a Cessna part is dropped. Returns false when
    none is left (the caller then follows the link's own address). */
 function c7ShowParts(ids,mode){
   const want=[];
@@ -551,9 +550,9 @@ function c7ShowParts(ids,mode){
     if(S.tab!=="parts") setTab("parts");
     S.c7With=want.length>1?want:null;   /* the other parts of the link stay solid beside the first (186p c7xAround) */
     select(want[0]);
-    if(md==="xray"||md==="system"||md==="cutaway"){ S.xray=true; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }
+    if(md==="xray"||md==="system"||md==="cutaway"||(!S.xray&&want.some(k=>PARTS[k].int))){ S.xrayAuto=!/^(xray|system|cutaway)$/.test(md); S.xray=true; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }   /* an inside part anywhere in the link opens the X-ray view, as choosing it alone does (it goes with the next outer part) */
     if(md==="explode"&&S.exT<0.5){ const b=document.getElementById("bExplode"); if(b) b.click(); }
-    if(GLOK&&want.length>1){ let all=[]; want.forEach(k=>{ all=all.concat(partGrp(k)||[k]); }); GL.focus(all,null); GL.kick(); }
+    if(want.length>1) exFrame();
     const v=document.getElementById("view"); if(v&&v.scrollIntoView) try{ v.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
   };
   if(S.tab!=="parts") setTab("parts");   /* the Parts tab first: the aircraft switch then draws it once, for the Cessna */

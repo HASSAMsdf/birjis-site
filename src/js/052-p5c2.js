@@ -139,8 +139,8 @@ const GL = !HAS3D ? null : (()=>{
     scene.add(key); scene.add(key.target);
     applyQ(true);   /* (R031) the pixel ratio, the shadow filter and the map size of the level */
     const fill=new THREE.DirectionalLight(0xDFEAFF,0.55); fill.position.set(-80,40,-60); scene.add(fill);
-    ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:0.22}));
-    ground.receiveShadow=true; scene.add(ground);
+    ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:0.22,depthWrite:false}));
+    ground.receiveShadow=true; ground.renderOrder=-1;   /* first of what is see-through, and it hides nothing: taken apart, the wheels come down through it */ scene.add(ground);
     /* sub-part marker: a glowing point drawn over everything (also through the skin) at the computed location of a small component */
     { const mm=(o,c)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false,depthWrite:false,toneMapped:false}), sg=new THREE.SphereGeometry(1,18,12);
       const core=new THREE.Mesh(sg,mm(1,0xE8330A)), halo=new THREE.Mesh(sg,mm(0.3,0xFF6A1F)); core.renderOrder=999; halo.renderOrder=998; core.frustumCulled=halo.frustumCulled=false;
@@ -369,12 +369,12 @@ const GL = !HAS3D ? null : (()=>{
       /* dark paints reflect the sky too strongly and turn pale; scale the reflection with the colour brightness (white paint keeps the full value) */
       m.envMapIntensity=amb?0.12:(isDark()&&!lite()?0.6:0.42)*(0.25+0.75*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
       if(m.isMeshPhysicalMaterial) m.clearcoat=amb?0:0.55*(0.3+0.7*Math.min(1,Math.max(col.r,col.g,col.b)*2.5));
-      let op=1;
-      if(lay==="int"&&!isInt) op=amb?0.48:0.1;
+      let op=1; const named=!!s.around&&!isInt&&!amb&&!!iso&&iso.has(id);   /* (c7) an outer part the lesson's link names beside the one chosen: seen, with the inside parts through it */
+      if(lay==="int"&&!isInt) op=amb?0.48:named?0.28:0.1;
       if(flt!=="all"&&sys!==flt) op=Math.min(op,0.12);
       if(iso&&!iso.has(id)) op=Math.min(op,(s.ghost&&s.ghost[id])||(isInt?0.02:0.1));   /* (ed) around an isolated detailed part the cabin and other interiors almost vanish */   /* (ed) a structural part keeps the wing itself faintly visible */
-      if(op<0.5&&lite()&&!pick){ m.color.copy(GHOST); m.envMapIntensity=0.05; if(m.isMeshPhysicalMaterial) m.clearcoat=0; op=Math.min(0.14,op*1.3); }   /* what is faded: a grey veil, white on a pale backdrop would vanish */
-      m.opacity=op; u.top=amb&&(lay==="int"||!!iso); const tr=op<1||u.top;   /* u.top: drawn after everything faded round it, so no grey veil lies over its colour */ if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } m.depthWrite=op>=0.5;
+      if(op<0.5&&lite()&&!pick&&!named){ m.color.copy(GHOST); m.envMapIntensity=0.05; if(m.isMeshPhysicalMaterial) m.clearcoat=0; op=Math.min(0.14,op*1.3); }   /* what is faded: a grey veil, white on a pale backdrop would vanish */
+      m.opacity=op; u.top=(amb||named)&&(lay==="int"||!!iso); const tr=op<1||u.top;   /* u.top: drawn after everything faded round it, so no grey veil lies over its colour */ if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } m.depthWrite=op>=0.5;
       if(B.c7){ const sd=s.around&&op<0.5?THREE.FrontSide:THREE.DoubleSide; if(m.side!==sd){ m.side=sd; m.needsUpdate=true; } }   /* what is faded round the chosen part is drawn with one side of each surface: half the work */
       m.emissive.setRGB(0,0,0);
       if(u.mk==="nav") m.emissive.set("#FFF4D6").multiplyScalar(0.8);

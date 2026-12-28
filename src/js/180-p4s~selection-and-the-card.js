@@ -30,7 +30,7 @@ function select(id){
   { const wantX=INT_ONLY.has(pm)||!!PARTS[id].int;   /* internal parts switch the X-ray view on by themselves, and off again when an outer part is chosen */
     if(wantX && !S.xray){ S.xray=true; S.xrayAuto=true; } else if(!wantX && S.xray && S.xrayAuto){ S.xray=false; S.xrayAuto=false; } }
   syncDock();
-  if(GLOK){ focusSel(id,true); GL.sync(); GL.kick(); }
+  if(GLOK){ exAt(()=>focusSel(id,true)); GL.sync(); GL.kick(); }
   applyFlat();
   showCard(id);
   markList();

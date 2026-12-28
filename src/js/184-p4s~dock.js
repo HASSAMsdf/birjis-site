@@ -15,8 +15,19 @@ function exLoop(){
   if(GLOK) GL.kick();
   if(S.ex !== S.exT){ requestAnimationFrame(exLoop); } else exRunning=false;
 }
+/* (c7) fn with the parts where the explode is taking them: the camera is aimed at once at the place a part is going to, not at the one it is leaving */
+function exAt(fn){
+  const B=GLOK&&GL.dbg(), e=S.ex, lay=v=>{ S.ex=v; GL.pose(); B.root.updateMatrixWorld(true); };
+  if(!B||!B.c7Near||e===S.exT){ fn(); return; }
+  lay(S.exT); try{ fn(); } finally{ lay(e); }
+}
+/* the chosen part, or all the parts of the lesson link it came from, in the picture */
+function exFrame(){
+  if(!GLOK||!S.sel) return; const w=S.c7With&&S.sel===S.c7With[0]?S.c7With:null;
+  exAt(()=>{ if(w){ let all=[]; w.forEach(k=>{ all=all.concat(partGrp(k)||[k]); }); GL.focus(all,null); } else focusSel(S.sel,true); }); GL.kick();
+}
 $("#bExplode").addEventListener("click",()=>{
-  S.exT = S.exT>0.5 ? 0 : 1; syncDock();
+  S.exT = S.exT>0.5 ? 0 : 1; syncDock(); if(S.ac==="c172"&&!(typeof C7X!=="undefined"&&(C7X.tour||C7X.lab))) exFrame();
   if(!exRunning){ exRunning=true; if(reduced()) S.ex=S.exT; requestAnimationFrame(exLoop); }
 });
 $("#bXray").addEventListener("click",()=>{ S.xray=!S.xray; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); });
