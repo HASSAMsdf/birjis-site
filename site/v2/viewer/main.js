@@ -359,6 +359,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // (the turning propeller) is not undone, and put back the next time
       for (const o of HELD) o.layers.enable(0); HELD.clear();
       if (iso) for (const lone of [iso, ...TWINS.filter((x) => x[0] === iso).map((x) => x[1])]) for (let h = lone.parent; h; h = h.parent) if (h.userData.part_id) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== lone) hide(x); })(c);
+      // the other one of the pair it sits in (the left air outlet, when the hose behind the right one is shown alone) is no place of it
+      if (iso) for (const [g, t] of TWINS) if (g !== iso && under(iso, g)) (function hide(q) { if (q.userData.twin && P[q.userData.part_id] === iso) return; if (q.isMesh && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } q.children.forEach(hide); })(t);
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(); show(); }
