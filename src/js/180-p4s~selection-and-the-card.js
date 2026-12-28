@@ -55,7 +55,7 @@ function cardClearDock(){
 function clearSel(){
   if(typeof edSel==="function") edSel(null);
   if(GLOK && S.sel){ GL.setPlay(meshOf(S.sel),false); GL.setMarker(null); }
-  S.sel=null; $card.hidden=true; uiCardClosed(); $tag.hidden=true; $view.classList.remove("has-card"); layoutShift();
+  S.sel=null; S.c7With=null; $card.hidden=true; uiCardClosed(); $tag.hidden=true; $view.classList.remove("has-card"); layoutShift();
   if(GLOK){ GL.sync(); GL.kick(); }
   applyFlat(); markList();
 }

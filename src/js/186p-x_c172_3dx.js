@@ -109,12 +109,10 @@ function c7xLab(on){
     if(GLOK&&GL.dbg()===B){ GL.sync(); GL.reset(); GL.kick(); } }
   c7xUI();
 }
-/* a part outside the engine closes the lab, as on /c172/: the lab does not draw it */
-(function(){
-  const o=select; select=function(id){ const L=C7X.lab&&C7X.B&&C7X.B.c7Lab;
-    if(L&&PARTS[id]&&!(partGrp(id)||[id]).some(k=>L.set.has(k))){ if(C7X.tour) c7xTourEnd(); c7xLab(false); }
-    o.apply(this,arguments); };
-})();
+/* a part outside the engine closes the lab, as on /c172/: the lab does not draw it. So does a lesson link that names one (186j) */
+function c7xLabFor(ids){ const L=C7X.lab&&C7X.B&&C7X.B.c7Lab;
+  if(L&&ids.some(id=>PARTS[id]&&!(partGrp(id)||[id]).some(k=>L.set.has(k)))){ if(C7X.tour) c7xTourEnd(); c7xLab(false); } }
+(function(){ const o=select; select=function(id){ c7xLabFor([id]); o.apply(this,arguments); }; })();
 /* an inside part stands behind other parts from nearly every side (the oil pump behind the crankcase, the units behind the baggage wall):
    while one is chosen in the X-ray view, or a tour's step lights one, everything else fades round it. The chosen part, the parts inside it and
    the other parts of the same lesson link (S.c7With, 186j) stay solid; the faded inside parts still take a tap. Not in the cutaway or the lab */

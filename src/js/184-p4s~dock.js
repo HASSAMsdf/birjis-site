@@ -15,11 +15,12 @@ function exLoop(){
   if(GLOK) GL.kick();
   if(S.ex !== S.exT){ requestAnimationFrame(exLoop); } else exRunning=false;
 }
-/* (c7) fn with the parts where the explode is taking them: the camera is aimed at once at the place a part is going to, not at the one it is leaving */
+/* (c7) fn with the parts where the explode is taking them: the camera is aimed at once at the place a part is going to, not at the one it is leaving.
+   Laid out every time: with reduced motion the explode is at its end before a frame has moved anything, and the engine lab leaves its pieces large until one does */
 function exAt(fn){
   const B=GLOK&&GL.dbg(), e=S.ex, lay=v=>{ S.ex=v; GL.pose(); B.root.updateMatrixWorld(true); };
-  if(!B||!B.c7Near||e===S.exT){ fn(); return; }
-  lay(S.exT); try{ fn(); } finally{ lay(e); }
+  if(!B||!B.c7Near){ fn(); return; }
+  try{ lay(S.exT); fn(); } finally{ if(S.ex!==e) lay(e); }
 }
 /* the chosen part, or all the parts of the lesson link it came from, in the picture */
 function exFrame(){

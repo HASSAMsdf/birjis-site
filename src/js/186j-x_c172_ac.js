@@ -548,9 +548,9 @@ function c7ShowParts(ids,mode){
   const md=String(mode||"");
   const go=()=>{
     if(S.tab!=="parts") setTab("parts");
-    S.c7With=want.length>1?want:null;   /* the other parts of the link stay solid beside the first (186p c7xAround) */
+    c7xLabFor(want); S.c7With=want.length>1?want:null;   /* the other parts of the link stay solid beside the first (186p c7xAround) */
     select(want[0]);
-    if(md==="xray"||md==="system"||md==="cutaway"||(!S.xray&&want.some(k=>PARTS[k].int))){ S.xrayAuto=!/^(xray|system|cutaway)$/.test(md); S.xray=true; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }   /* an inside part anywhere in the link opens the X-ray view, as choosing it alone does (it goes with the next outer part) */
+    if(md==="xray"||md==="system"||md==="cutaway"||(!S.xray&&!C7X.cut&&want.some(k=>PARTS[k].int))){ S.xrayAuto=!/^(xray|system|cutaway)$/.test(md); S.xray=true; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); }   /* an inside part anywhere in the link opens the X-ray view, as choosing it alone does (it goes with the next outer part); not over the cutaway, which shows them already */
     if(md==="explode"&&S.exT<0.5){ const b=document.getElementById("bExplode"); if(b) b.click(); }
     if(want.length>1) exFrame();
     const v=document.getElementById("view"); if(v&&v.scrollIntoView) try{ v.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
