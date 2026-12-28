@@ -948,10 +948,11 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const st = dockEl.style;
     if (S.drawer || !dockBusy()) { if (dockAt) { dockAt = null; for (const k of ["--dx", "--dy", "--dw", "--dh"]) st.removeProperty(k); delete dockEl.dataset.at; } return; }
     const ids = S.ui.sheetIds || (S.ui.cardId != null ? [S.ui.cardId] : []);
+    const spot = S.spotter && S.spotter.on ? S.spotter.rect : null;   // a lesson's lit elements and their line, where the camera leaves them
     const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false) : [];
     const x0 = Math.max(0, Math.min(...rs.map((r) => r.x))), y0 = Math.max(0, Math.min(...rs.map((r) => r.y)));
-    const rect = rs.length ? { x: x0, y: y0, w: Math.min(w, Math.max(...rs.map((r) => r.x + r.w))) - x0, h: Math.min(h, Math.max(...rs.map((r) => r.y + r.h))) - y0 } : null;
-    const key = ids.join(" "), over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
+    const rect = spot || (rs.length ? { x: x0, y: y0, w: Math.min(w, Math.max(...rs.map((r) => r.x + r.w))) - x0, h: Math.min(h, Math.max(...rs.map((r) => r.y + r.h))) - y0 } : null);
+    const key = `${ids.join(" ")}${spot ? ` spot ${S.spotter.at}` : ""}`, over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
     if (dockAt && dockAt.key === key && dockAt.vw === w && dockAt.vh === h && !over(dockAt)) return;
     const b = floatBox({ w, h, rect });
     dockAt = { ...b, key, vw: w, vh: h };
@@ -1067,7 +1068,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     let r = null;
     try { r = S.spotter.show(ids, panel); } catch (e) { console.error("flight: the lesson's elements could not be shown", e); }
     if (r && r.ids && r.ids.length && S.ui.cardId == null) { S.selected = byId.has(r.ids[0]) ? r.ids[0] : null; if (S.selected) S.ui.card(S.selected, sys); S.lit = r.ids; litNow(); }
-    if (r && r.note_ar) S.ui.toast([r.note_ar], TOAST_MS * 2);
+    if (r && r.note_ar && !S.spotter.on) S.ui.toast([r.note_ar], TOAST_MS * 2);
     placeDock(); S.dirty = true; S.relayout = true;
     return r;
   };
@@ -1909,12 +1910,19 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.lastView = v;
     return v;
   }
+  // the words over the scene never lie on the runway (ق201): in the pilot's eye they take the taller of its two empty rooms,
+  // the sky over the horizon (an upright phone) or the glareshield under the windshield (a stage lying down); elsewhere the top
+  function placeWords() {
+    const f = S.view === "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye" && rig.fly;
+    const y = f && f.pfd && f.pfd.y - f.glare > f.horizon ? Math.round(f.glare) + 6 : null;
+    if (y !== S.wordsY) { S.wordsY = y; const st = app.querySelector(".fl-mstack").style; if (y == null) st.removeProperty("--words"); else st.setProperty("--words", `${y}px`); }
+  }
   // the small HTML over the scene, written only when it changes: the walk-around's button, the hint, the state chip, the pause button
   function flyChrome() {
     if (S.walkUI) { if (S.walkUI.isOpen && !walkAllowed()) walkClose(); applyWalk(); syncWalkBtn(); }
     const slow = S.view === "fly" && !!S.slow.slow && !S.crash;
     if (slow !== S.slowShown) { S.slowShown = slow; app.querySelector("[data-slow]").hidden = !slow; }
-    paintHint();
+    paintHint(); placeWords();
     const seat = S.extcam.mode === "cockpit" && rig.preset !== "eye" && !S.drawer && !S.over;
     if (seatBtn.hidden === seat) seatBtn.hidden = !seat;
     const E = loop.env || {};
