@@ -32,7 +32,7 @@
 //                                      the cockpit's (flyframe.js), so the outside stays where the windshield shows it; on = false
 //                                      while an outside camera draws (extcam's view.drawCockpit). Until the first call the flight
 //                                      view turns the head instead
-//   rig.view, rig.fly                  → the view; the frame of the flight view at this viewport (flyFrame())
+//   rig.view, rig.top, rig.fly         → the view; the px the bar covers; the frame of the flight view at this viewport (flyFrame())
 //   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
 //
 // The camera lives in the cockpit frame (layout.js): add it to cockpit.group, or keep the group at the scene origin.
@@ -127,14 +127,15 @@ export function createCameraRig(camera, layout, opts = {}) {
     return { target, D, pxm: vh / 2 / (D * L.tanV), wide: (b - a) / L.tanH >= (d - c) / L.tanV };
   }
   // the parts of a fit preset at this viewport: [{ ids, pts, axis, path, pxm }] (one = not split); cached per preset, variant and
-  // viewport, and for "focus" per set of elements too (each zoom frames other ones). pxm = px per metre of the part's fit.
+  // viewport. pxm = px per metre of the part's fit. A preset without `els` is never split ("focus": each zoom has its own points).
   const partCache = new Map();
   function partsOf(pr) {
     if (!pr || pr.type !== "fit") return [{ ids: null, pts: null, axis: null, path: null }];
-    const key = `${pr.name}|${pr.name === "focus" ? (pr.ids || []).join(",") : ""}|${layout.variant}|${vw}x${vh}`;
+    if (!Array.isArray(pr.els)) return [{ ids: pr.ids || null, pts: pr.points, axis: null, path: null }];
+    const key = `${pr.name}|${layout.variant}|${vw}x${vh}`;
     if (partCache.has(key)) return partCache.get(key);
     let out = [{ ids: pr.ids || null, pts: pr.points, axis: null, path: null }];
-    const els = Array.isArray(pr.els) ? pr.els : [];
+    const els = pr.els;
     const sp = pr.spacing;
     if (els.length > 1 && sp > 0) {
       const B = basisOf(pr), L = lens(pr), whole = fitTo(pr.points, pr, B, L);
@@ -318,7 +319,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get presets() { return Object.keys(presets).filter((k) => k !== "focus"); },
     views,
     get moving() { return !!tw; },
-    get view() { return view; },
+    get view() { return view; }, get top() { return top; },
     get fly() { return fly(); },
     setPreset, setView, lens: worldLens, look, resetLook, update, setViewport, focus,
     pose: () => ({ pos: cur.pos.toArray(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, shift: cur.shift, look: [lookY, lookP] }),

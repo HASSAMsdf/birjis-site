@@ -9,9 +9,10 @@
 //     panel     the panel the lesson names; an id says by itself which one it belongs to, so it changes nothing here
 //     regions   [{ display: "pfd" | "mfd", x, y, w, h }], parts of the display's picture (0..1 from its top left corner)
 //   spotItems(ids, layout) → [{ hot, id | region, wheel, pts, frame }]: what to show of them, with its corners in the cockpit frame
-//   spotFrames(items, { w, h }) → [{ hots, items, outlines, ids, points, span }]: the views that show them one after the other, as few as the
-//     stage can show with every one of them big enough to see. ids = the controls whose cards tell about it, points = what the camera
-//     fits, span = how many metres of the panel to show at least, so that a small key is seen in its place
+//   spotFrames(items, { w, h }) → [{ hots, items, outlines, ids, points, span }]: the views that show them one after the other, as few
+//     as a room of w × h px can show with every one of them big enough to see. ids = the controls whose cards tell about it, points = what the
+//     camera fits, span = how many metres of the panel to show at least, so that a small key is seen in its place
+//   aimPoints(frame, { w, h, x0, x1, y0, y1 }, layout) → the points for camera.js focus() that put the frame in that room of the stage
 //
 // A region is where site/v2/flight/displays.js and pfd_av.js draw it (px of the 1024 × 768 picture, the PFD without the engine strip,
 // the MFD's strip on its ENGINE page); tests/sim/hotmap.test.mjs draws the displays and finds each reading inside its region.
@@ -103,9 +104,10 @@ export function resolveHot(id, { variant = "2017-2022", controls } = {}) {
 // ---------------------------------------------------------------------------------------------------- what to show of them
 const NEAR_M = 0.08;      // UI: one frame holds the parts of a hotspot that lie this near each other
 const TOUCH_M = 0.025;    // UI: one outline goes round the parts that lie this near each other
-const SEEN_PX = 24;       // UI: a lit thing is at least this big on the stage when a frame takes in a second hotspot
+const SEEN_PX = 24;       // UI: a lit thing is at least this big when a frame takes in a second hotspot
 const READ_PX_M = 1000;   // UI: and a display's reading at this many px per metre (a display 240 px wide)
 const FILL = 0.75;        // the part of the stage a frame fills (camera.js focus, its margin)
+const SPAN_M = [0.12, 0.34], STRIP_SPAN_M = 0.14;   // UI: how much of the panel shows around a control; around a gauge of the engine strip
 
 // the corner points [bottom left, bottom right, top right, top left] of a part of a display, on the display in the cockpit
 function regionCorners(layout, r) {
@@ -113,14 +115,13 @@ function regionCorners(layout, r) {
   const at = (x, y) => tl.map((v, i) => v + x * (tr[i] - v) + y * (bl[i] - v));
   return [at(r.x, r.y + r.h), at(r.x + r.w, r.y + r.h), at(r.x + r.w, r.y), at(r.x, r.y)];
 }
-/** hot = the id asked for; pts = the corners of the thing; frame = what the camera shows with it (a display whole, the engine strip
- *  for a reading of it); card = the control whose card tells about it; wheel = the control wheel it is on (0, 1) or null. */
+/** hot = the id asked for; pts = the corners of the thing; frame = what the camera shows with it (the PFD whole for a part of it); card = the control whose card tells about it; wheel = the control wheel it is on (0, 1) or null. */
 export function spotItems(ids, layout) {
   const out = [], taken = new Set(), four = (id, copy = 0) => layout.corners(layout.byId.get(id), copy).slice(0, 4);
   const strip = layout.byId.has("eis") ? "eis" : "mfd";
   for (const hot of new Set(ids || [])) {
     const r = resolveHot(hot, { variant: layout.variant, controls: [...layout.byId.values()] });
-    for (const q of r.regions) { const card = q.display === "mfd" ? strip : "pfd"; out.push({ hot, region: q, card, wheel: null, pts: regionCorners(layout, q), frame: four(card) }); }
+    for (const q of r.regions) { const mfd = q.display === "mfd", pts = regionCorners(layout, q); out.push({ hot, region: q, card: mfd ? strip : "pfd", wheel: null, pts, frame: mfd ? pts : four("pfd") }); }
     const wheel = r.ids.includes("yoke");   // the wheel itself: its keys need no outline of their own
     for (const id of r.ids) {
       const c = layout.byId.get(id), on = layout.mountOf(c);
@@ -149,7 +150,7 @@ function near(items, m, pts) {
   return groups;
 }
 export function spotFrames(items, { w, h }) {
-  const scale = (list) => { const b = boxOf(list.map((i) => i.frame)); return FILL * Math.min(w / Math.max(1e-3, wide(b)), h / Math.max(1e-3, high(b))); };
+  const scale = (list) => { const b = boxOf(list.map((i) => i.frame)); return Math.min(w / Math.max(1e-3, wide(b)), h / Math.max(1e-3, high(b))); };
   const size = (i) => { const b = boxOf([i.pts]); return Math.max(wide(b), high(b)); };
   // is it seen at k px per metre
   const seen = (i, k) => size(i) * k >= SEEN_PX && (!i.region || k >= READ_PX_M);
@@ -165,8 +166,21 @@ export function spotFrames(items, { w, h }) {
     // a part of a display has its own outline, controls that touch share one
     const outlines = hots.flatMap((hot) => { const own = f.items.filter((i) => i.hot === hot); return [...own.filter((i) => i.region).map((i) => [i]), ...near(own.filter((i) => !i.region), TOUCH_M, (i) => i.pts).map((g) => g.items)]; })
       .map((list) => ({ hot: list[0].hot, region: !!list[0].region, pts: list.flatMap((i) => i.pts) }));
-    // the smallest thing lit says how much of the panel may show around it
-    const least = Math.min(...f.items.map(size));
-    return { hots, items: f.items, outlines, ids: [...new Set(f.items.map((i) => i.card))], points: f.items.flatMap((i) => i.frame), span: Math.min(0.34, Math.max(0.12, (FILL * Math.min(w, h) * least) / (SEEN_PX + 6))) };
+    // the smallest control lit says how much of the panel may show around it
+    const least = Math.min(...f.items.filter((i) => !i.region).map(size));
+    const span = Number.isFinite(least) ? Math.min(SPAN_M[1], Math.max(SPAN_M[0], (Math.min(w, h) * least) / (SEEN_PX + 6))) : STRIP_SPAN_M;
+    return { hots, items: f.items, outlines, ids: [...new Set(f.items.map((i) => i.card))], points: f.items.flatMap((i) => i.frame), span };
   });
+}
+
+// camera.js focus() fits its points into the middle 75 % of the stage. The frame should lie in the room { x0, x1, y0, y1 } instead (px of
+// the stage: under the page's bar and the spot's own line, beside or above a card): a box of FILL × the stage is laid so that the
+// frame falls there. The room itself lies within that middle.
+export function aimPoints(frame, { w, h, x0, x1, y0, y1 }, layout) {
+  const up = layout.frame(layout.byId.get(frame.ids[0])).up, b = boxOf([frame.points]), c = b.lo.map((v, i) => (v + b.hi[i]) / 2);
+  const W = Math.max(wide(b), frame.span), H = Math.max(high(b), Math.min(frame.span, (frame.span * (y1 - y0)) / (x1 - x0)));
+  const s = 0.96 * Math.min((x1 - x0) / W, (y1 - y0) / H);   // px per metre, a little less: what stands off the panel is nearer
+  const down = (h / 2 - (y0 + y1) / 2) / s, back = (w / 2 - (x0 + x1) / 2) / s, hh = (FILL * h) / 2 / s, hw = (FILL * w) / 2 / s;
+  const at = (dx, du) => [c[0] + dx, c[1] + du * up[1], c[2] + du * up[2]];
+  return [...frame.points, at(back, hh - down), at(back, -hh - down), at(back - hw, -down), at(back + hw, -down)];
 }

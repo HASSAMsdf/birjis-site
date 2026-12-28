@@ -6,10 +6,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import * as THREE from "three";
 import { makeParams } from "../../sim/params.js";
 import { createDisplays } from "../../site/v2/flight/displays.js";
 import { createLayout } from "../../site/v2/flight/layout.js";
-import { resolveHot, spotItems, spotFrames, SCREEN_W, SCREEN_H } from "../../site/v2/flight/hotmap.js";
+import { createCameraRig } from "../../site/v2/flight/camera.js";
+import { project } from "../../site/v2/flight/flyframe.js";
+import { resolveHot, spotItems, spotFrames, aimPoints, SCREEN_W, SCREEN_H } from "../../site/v2/flight/hotmap.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -113,10 +116,10 @@ test("each region holds the words of its reading, and no other gauge's label", (
 // ---------------------------------------------------------------------------------------------------- the views
 const LAY = Object.fromEntries(VARIANTS.map((variant) => [variant, createLayout(P, CT, { variant })]));
 const STAGES = [[390, 640], [360, 600], [844, 390], [1180, 700], [1440, 800]];
-const frames = (ids, [w, h], variant = "2023+") => spotFrames(spotItems(ids, LAY[variant]), { w, h });
+const frames = (ids, [w, h], variant = "2023+") => spotFrames(spotItems(ids, LAY[variant]), { w: 0.75 * w, h: 0.75 * h });
 test("every hotspot has its views: each thing is in one view, with an outline, on every stage", () => {
   for (const variant of VARIANTS) for (const st of STAGES) for (const h of HOTS) {
-    const items = spotItems([h.id], LAY[variant]), fr = spotFrames(items, { w: st[0], h: st[1] }), n = `${h.id} ${variant} ${st}`;
+    const items = spotItems([h.id], LAY[variant]), fr = spotFrames(items, { w: 0.75 * st[0], h: 0.75 * st[1] }), n = `${h.id} ${variant} ${st}`;
     assert.ok(fr.length >= 1 && fr.length <= 4, `${n}: ${fr.length} views`);
     assert.equal(fr.reduce((a, f) => a + f.items.length, 0), items.length, n);
     for (const f of fr) {
@@ -141,4 +144,21 @@ test("near things share a view, far ones on a small stage do not; the order is t
   // the wheel: the wheel alone, not its keys one by one
   const wheel = frames(["control_wheel"], [390, 640]);
   assert.deepEqual([wheel.length, wheel[0].ids, wheel[0].outlines.length], [1, ["yoke"], 1]);
+});
+test("the camera shows them: every outline in its room under the line and beside the card, and big enough to see", () => {
+  for (const variant of VARIANTS) for (const [w, h] of STAGES) {
+    const cam = new THREE.PerspectiveCamera(50, w / h, 0.01, 100), rig = createCameraRig(cam, LAY[variant], { viewport: { w, h }, reducedMotion: true });
+    const x0 = h > w ? 0.125 * w : Math.min(356, 0.42 * w), x1 = 0.875 * w, y0 = 130, y1 = (h > w ? 0.62 : 0.875) * h;
+    for (const h0 of HOTS) for (const f of spotFrames(spotItems([h0.id], LAY[variant]), { w: x1 - x0, h: y1 - y0 })) {
+      const n = `${h0.id} ${variant} ${w}x${h}`;
+      assert.ok(rig.focus(f.ids, { points: aimPoints(f, { w, h, x0, x1, y0, y1 }, LAY[variant]), open: true }), n);
+      assert.equal(rig.focusIds, null, "its neighbours keep their buttons");
+      for (const o of f.outlines) {
+        const p = o.pts.map((v) => project(rig.pose(), w, h, v)), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+        const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round);
+        assert.ok(b[0] >= x0 - 12 && b[2] <= x1 + 12 && b[1] >= y0 - 12 && b[3] <= y1 + 12, `${n}: ${o.hot} at ${b}, wanted in ${[x0, y0, x1, y1].map(Math.round)}`);
+        assert.ok(Math.max(b[2] - b[0], b[3] - b[1]) >= 14, `${n}: ${o.hot} is ${b[2] - b[0]}x${b[3] - b[1]} px`);
+      }
+    }
+  }
 });
