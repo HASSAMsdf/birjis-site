@@ -18,7 +18,7 @@ import { createGround } from "../../sim/ground.js";
 import { createNav } from "../../sim/nav.js";
 import { qToMat } from "../../sim/vec.js";
 import {
-  freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, CRASH_CAUSES,
+  freeStarts, startById, applyStart, nightLights, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, CRASH_CAUSES,
   blendKin, homeEnd, FPM_PER_FPS,
 } from "../../site/v2/flight/freeflight.js";
 import { esc } from "../../site/v2/flight/ui.js";
@@ -120,6 +120,23 @@ test("the running starts on the ground (ق162): hold and ramp_run at the IM's gr
       assert.ok(!sys.out.annun.includes("LOW VOLTS"), `${id}: at the ground RPM LOW VOLTS goes out (${sys.out.eng.rpm.toFixed(0)} RPM, ${sys.out.elec.mainV.toFixed(2)} V)`);
     }
   }
+});
+
+test("a start at dusk or at night has the panel's lights up (ق245): on a live bus only, never over a dimmer that was moved, and LOW VOLTS stays out", () => {
+  const D = ["dim.panel", "dim.pedestal", "dim.flood"], lvl = P.v("ck.night_dim");
+  for (const st of freeStarts(W, P)) for (const time of ["day", "dusk", "night"]) {
+    const R = rig(); applyStart(ctxOf(R), st);
+    const lit = time !== "day" && st.id !== "ramp_cold";
+    assert.equal(nightLights(R.loop.sys, time, lvl), lit, `${st.id} ${time}`);
+    assert.deepEqual(D.map((k) => R.loop.sys.sw[k]), D.map(() => (lit ? lvl : 0)), `${st.id} ${time}`);
+    assert.equal(R.loop.sys.sw["dim.displays"], 0, "the displays keep their automatic end");
+    assert.equal(nightLights(R.loop.sys, time, lvl), false, "a second call changes nothing");
+    if (!lit || st.thr === "idle") continue;   // at idle LOW VOLTS is lit by day too (the test above)
+    R.hook.pause(); R.hook.step(120 * 20); R.hook.resume();
+    assert.ok(!R.loop.sys.out.annun.includes("LOW VOLTS"), `${st.id} ${time}: the panel's lights do not light LOW VOLTS`);
+  }
+  const R = rig(); applyStart(ctxOf(R), startById(freeStarts(W, P), "cruise")); R.loop.sys.set("dim.panel", 0.2);
+  assert.equal(nightLights(R.loop.sys, "night", lvl), false); assert.equal(R.loop.sys.sw["dim.flood"], 0);
 });
 
 test("«أعد» after a crash: the same start again, the crash gone, on the same loop (no new page)", () => {

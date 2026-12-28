@@ -14,6 +14,7 @@
 //        null in the air and on a cold start; title / note = text parts (below)
 //   startById(starts, id), hashOf(id) → "#fly-<id>", idOfHash(hash) → id | null
 //   applyStart({ hook, loop, makeSys, onSys }, start) → hook.state()   a start (and «أعد»): below
+//   nightLights(sys, time, level) → bool   dusk or night with the buses alive and every panel dimmer still at zero: turned up to level
 //   parts: an array of Arabic strings and { ltr: text } (a Latin run, a number: one <bdi dir="ltr">); partsHTML(parts, esc)
 //        → escaped HTML; partsText(parts) → plain text
 //   stateParts({ crashed, held, paused, onGround, park }) → the state chip's parts ([] = no chip: held on the ground, where nothing needs saying)
@@ -81,6 +82,17 @@ export function applyStart(ctx, st) {
   if (st.thr === "ground" && st.sys === "running" && !st.air && Number.isFinite(thrRun)) loop.sys.set("eng.throttle", thrRun);
   loop.events();
   return hook.state();
+}
+// a flight that begins at dusk or at night has its panel lit, as a pilot would leave it (ق245): the three dimmers of the panel's own
+// lights, only while all of them are at zero (a dimmer that was moved stays as it is) and only on a live bus (a cold aircraft stays
+// dark: its lights are the pilot's to turn on). The AVIONICS dimmer keeps its automatic end.
+const PANEL_DIMS = ["dim.panel", "dim.pedestal", "dim.flood"];
+export function nightLights(sys, time, level) {
+  if (!sys || (time !== "dusk" && time !== "night") || !(level > 0)) return false;
+  const E = sys.out && sys.out.elec;
+  if (!E || !(E.mainV > 0) || PANEL_DIMS.some((k) => Number(sys.sw[k]) > 0)) return false;
+  for (const k of PANEL_DIMS) sys.set(k, level);
+  return true;
 }
 export const hashOf = (id) => `#fly-${id}`;
 export function idOfHash(hash) {

@@ -58,7 +58,7 @@ import { createControls } from "./controls.js";
 import { createGrab } from "./drag3d.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
-import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
+import { freeStarts, startById, applyStart, nightLights, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
 import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch, hudLines, STAGES, DPR_CAP } from "./perf.js";
 import { createWalkaround, pickItems, ITEMS, ITEM_IDS, POINTS as WALK_POINTS } from "../../../sim/walkaround.js";
 import { createRng } from "../../../sim/rng.js";
@@ -1277,6 +1277,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.time = t;
     S.world.setTime(t); nose.setTime(t);
     cockpit.setTime(t);
+    nightLights(loop.sys, t, P.v("ck.night_dim"));   // the flight's start does it too (S.start)
     S.dirty = true;
   }
   // the adaptive pixel ratio (perf.js): quality "high" drops to 1 on frames that stay slow, and comes back
@@ -1780,6 +1781,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
         S.ftimer = BOOK.timer({ t: loop.t, onGround: E.onGround !== false, hobbs_h: hobbsNow() });
         S.fdep = aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0);
       }
+      nightLights(loop.sys, S.time, P.v("ck.night_dim"));   // the panel's own lights, at dusk and at night (ق245)
       S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the scene, or the gamepad)
       S.fdmBuf.length = 0;
       if (S.slow) S.slow.reset();
