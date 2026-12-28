@@ -478,15 +478,15 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     await gesture(pg, yoke, { g: 'pad', v: null }); await live(pg, 0.2);
     const ya = await swv(pg, 'ctl.yoke');
     ok(yh[1] > 0.45 && y1.roll > 5 && Math.abs(ya[0] - rest.y[0]) < 1e-6 && Math.abs(ya[1] - rest.y[1]) < 1e-6, `live yoke sheet: held right ${J1(yh)} the aircraft rolls to ${r1(y1.roll)} deg, let go it is back where the trim had it (${rest.y.map((v) => v.toFixed(4))} → ${ya.map((v) => v.toFixed(4))})`);
-    // the page moves the sheet under a held pad (the badge of a slow page comes up in the bar above it): the yoke stays where the
-    // hand is
+    // the page moves the sheet under a held pad (pushed here by hand: the badge of a slow page is over the scene now and moves no
+    // sheet, which the next check holds): the yoke stays where the hand is
     await restore(pg); await gesture(pg, yoke, { g: 'pad', v: [0, 0.5] });
     const b0 = await swv(pg, 'ctl.yoke'), top = () => ev(pg, () => document.querySelector('.fl-sec[data-id="yoke"] .fl-pad').getBoundingClientRect().top);
-    const badge = () => ev(pg, () => { const e = document.querySelector('[data-slow]'), on = e.getBoundingClientRect().height > 0; e.style.setProperty('display', on ? 'none' : 'block', 'important'); });
-    const t0 = await top(); await badge(); const t1 = await top();
+    const shove = (px) => ev(pg, (px) => { document.querySelector('.fl-dock').style.translate = px ? `0 ${px}px` : ''; }, px);
+    const t0 = await top(); await shove(30); const t1 = await top();
     await move(pg, { x: pg._padAt.x + 1, y: pg._padAt.y + 0.25 * pg._padAt.h }); await pg.waitForTimeout(40);
     const b1 = await swv(pg, 'ctl.yoke');
-    await ev(pg, () => { document.querySelector('[data-slow]').style.removeProperty('display'); }); await gesture(pg, yoke, { g: 'pad', v: null });
+    await shove(0); await gesture(pg, yoke, { g: 'pad', v: null }); await closeAll(pg);   // the sheet lies over the drawer, where the views are
     ok(Math.abs(t1 - t0) > 10 && Math.abs(b1[0] - b0[0]) < 0.03, `live yoke sheet: the sheet moved ${r1(t1 - t0, 1)} px under the held pad and the yoke stayed (${b0[0].toFixed(2)} → ${b1[0].toFixed(2)})`);
     // the badge of a slow page comes and goes with the frames: once it has come, its row stays, so the buttons under a finger do not move
     await restore(pg); await ev(pg, () => { window.__gap = 300; window.__sim.resume(); });
