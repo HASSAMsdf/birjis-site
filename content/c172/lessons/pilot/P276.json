@@ -1,0 +1,341 @@
+{
+  "id": "P276",
+  "track": "pilot",
+  "section": 1,
+  "module": "P29",
+  "order": 276,
+  "title_ar": "إفقار الخليط مع تغير الارتفاع",
+  "title_en": "Leaning the mixture as altitude changes",
+  "acs": [
+    "I.F",
+    "I.G"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح لماذا يتغير وضع مقبض الخليط مع الارتفاع في الصعود والنزول.",
+    "أن يختار المؤشر الصحيح لكل مرحلة: الدورات أو حرارة غازات العادم.",
+    "أن يرتب خطوات ضبط الخليط في رحلة كاملة كما يحددها دليل 172S.",
+    "أن يعرف خطر نسيان الخليط الفقير في النزول، وكيف يمنعه."
+  ],
+  "objectives_en": [
+    "Explain why the position of the mixture knob changes with altitude in the climb and in the descent.",
+    "Choose the right indication for each phase: RPM or exhaust gas temperature.",
+    "Put in order the steps of setting the mixture in a whole flight as the 172S handbook gives them.",
+    "Know the danger of forgetting a lean mixture in the descent, and how to prevent it."
+  ],
+  "summary_ar": "المقبض الأحمر لا يبقى في مكانه رحلة كاملة. تتعلم هنا متى تفقر الخليط ومتى تغنيه من التشغيل حتى الهبوط، وأي مؤشر تراقب في كل مرحلة، ولماذا يكون النسيان في النزول أخطر.",
+  "summary_en": "The red knob does not stay in one place for a whole flight. Here you learn when to lean and when to enrich from engine start to landing, which indication to watch in each phase, and why forgetting it in the descent is worse.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "طيار يصعد فوق سلسلة تلال، والمحرك يخشن والدورات تنزل قليلاً. يظن أن عطلاً بدأ. المقبض الأحمر ما زال إلى الأمام كاملاً كما كان عند الإقلاع، والهواء حوله صار أقل. لا عطل: الخليط صار أغنى من اللازم.\n\nالفكرة شرحها الدرس P019: ترتفع فيقل الهواء ويبقى الوقود. ومنحنى الغني والفقير في الدرس E147. هذا الدرس يجيب عن سؤال الرحلة نفسها: متى تلمس المقبض، وماذا تراقب وأنت تديره؟",
+      "text_en": "A pilot climbs over a line of hills, and the engine gets rough and the RPM drops a little. He thinks a failure has begun. The red knob is still fully forward, as it was at takeoff, and the air around him has become thinner. There is no failure: the mixture has become too rich.\n\nThe idea is in lesson P019: you climb, the air gets less and the fuel stays. The curve from rich to lean is in lesson E147. This lesson answers the question of the flight itself: when do you touch the knob, and what do you watch while you turn it?"
+    },
+    {
+      "type": "text",
+      "heading": "المقبض يتبع الارتفاع",
+      "heading_en": "The knob follows the altitude",
+      "text": "تخيل خطين أحدهما تحت الآخر: الأول ارتفاع الطائرة، والثاني مقدار ما أدرت المقبض الأحمر إلى الخارج. في رحلة صحيحة يتشابه الخطان. تصعد فتُفقر الخليط (Leaning)، أي تنقص الوقود. وتنزل فتُغنيه، أي تعيد الوقود.\n\nوفي 172S حد واضح لبداية العمل في الصعود. بالخانق الكامل يبقى الخليط غنياً كاملاً حتى ارتفاع ضغطي (Pressure altitude) قدره {{fact:altex.lean_above}}. وفوقه تفقره بقدر ما يزيد القدرة أو ينعّم المحرك. وليس معنى ذلك أن الإفقار ممنوع تحت هذا الارتفاع: ففي الطيران بقدرة لا تزيد على {{fact:lean.power_limit}} يجيزه دليل الطائرة عند أي ارتفاع.",
+      "text_en": "Picture two lines, one under the other: the first is the airplane's altitude, the second is how far you have turned the red knob out. In a correct flight the two lines look alike. You climb, so you lean the mixture, which means less fuel. You descend, so you enrich it, which means giving the fuel back.\n\nThe 172S has a clear limit for starting this in the climb. At full throttle the mixture stays full rich up to a pressure altitude of {{fact:altex.lean_above}}. Above it you lean as much as adds power or smooths the engine. This does not mean that leaning is forbidden below that altitude: when flying at no more than {{fact:lean.power_limit}} power, the airplane's handbook allows it at any altitude."
+    },
+    {
+      "type": "text",
+      "heading": "مؤشران، ولكل واحد وقته",
+      "heading_en": "Two indications, each with its time",
+      "text": "الدورات (RPM): مروحة 172S ثابتة الخطوة، فإذا ثبّتّ الخانق والسرعة صارت الدورات مقياس القدرة. تدير المقبض إلى الخارج ببطء فترتفع الدورات، ثم تقف، ثم تبدأ بالنزول. أعلى دورات هي أعلى قدرة. هذا مؤشرك على الأرض وفي الصعود بالخانق الكامل.\n\nحرارة غازات العادم (Exhaust gas temperature)، واختصارها EGT: هذا مؤشرك في الطيران المستوي حين لا تزيد القدرة على {{fact:lean.power_limit}}. ترتفع حتى تبلغ ذروتها، ثم تغني الخليط قليلاً حتى تنزل عنها.\n\nلماذا لا تبحث عن ذروة الحرارة في الصعود؟ لأن أعلى دورات تأتي قبل ذروة الحرارة، والخليط عندها ما زال فيه وقود زائد يبرد الأسطوانات. وعند القدرة العالية تحتاج إلى هذا التبريد. لذلك يطلب الدليل خليطاً غنياً كاملاً فوق {{fact:lean.power_limit}} من القدرة، ولا يسمح في الصعود بالخانق الكامل فوق حد الارتفاع إلا بالإفقار حتى أعلى دورات، لا أبعد منها.",
+      "text_en": "RPM: the propeller of a 172S has a fixed pitch, so with the throttle and the airspeed held steady the RPM is a measure of power. You turn the knob out slowly, and the RPM rises, then stops, then begins to fall. The highest RPM is the highest power. This is your indication on the ground and in a full-throttle climb.\n\nExhaust gas temperature, EGT for short: this is your indication in level flight when the power is no more than {{fact:lean.power_limit}}. It rises to its peak, and then you enrich the mixture a little until it comes down from there.\n\nWhy not look for the temperature peak in the climb? Because the highest RPM comes before the temperature peak, and the mixture there still has extra fuel that cools the cylinders. At high power you need that cooling. So the handbook asks for full rich above {{fact:lean.power_limit}} power, and in a full-throttle climb above the altitude limit it allows leaning only to the highest RPM, no further."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "knob_trace",
+      "caption": "رحلة واحدة: ارتفاع الطائرة وتحته وضع مقبض الخليط، والمؤشر الذي تراقبه في كل مرحلة. المنحنيات رسم للفهم.",
+      "caption_en": "One flight: the airplane's altitude and under it the position of the mixture knob, with the indication you watch in each phase. The curves are drawn to explain.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.15,
+          "text": "تقلع من مطار منخفض: الهواء كثيف، والمقبض الأحمر إلى الداخل كاملاً، أي خليط غني.",
+          "text_en": "You take off from a low airport: the air is dense and the red knob is all the way in, a rich mixture."
+        },
+        {
+          "at": 0.18,
+          "show": 0.265,
+          "text": "تجاوزت حد الدليل والمقبض لم يتحرك. الهواء حول الطائرة أقل، فزاد الخليط غنى، ونزلت الدورات.",
+          "text_en": "You have passed the handbook's limit and the knob has not moved. There is less air around the airplane, so the mixture is richer and the RPM has fallen."
+        },
+        {
+          "at": 0.27,
+          "show": 0.41,
+          "text": "تدير المقبض ببطء إلى الخارج فترتفع الدورات. تقف عند أعلى دورات: هذا ضبط الصعود.",
+          "text_en": "You turn the knob slowly out and the RPM rises. You stop at the highest RPM: this is the climb setting."
+        },
+        {
+          "at": 0.45,
+          "show": 0.6,
+          "text": "في الطيران المستوي تنتقل عينك إلى حرارة العادم. تدير إلى الخارج حتى تبلغ أسخن أسطوانة ذروتها.",
+          "text_en": "In level flight your eye moves to the exhaust temperature. You turn out until the hottest cylinder reaches its peak."
+        },
+        {
+          "at": 0.61,
+          "show": 0.71,
+          "text": "ثم ترجع المقبض قليلاً إلى الداخل، نحو الغني، حتى تنزل الحرارة عن الذروة بقدر ما يوصي الدليل.",
+          "text_en": "Then you turn the knob a little back in, toward rich, until the temperature is below the peak by what the handbook recommends."
+        },
+        {
+          "at": 0.75,
+          "show": 1,
+          "text": "في النزول يزيد الهواء، فتعيد المقبض إلى الداخل قليلاً قليلاً. وقبل الهبوط يصير الخليط غنياً كاملاً.",
+          "text_en": "In the descent the air increases, so you turn the knob back in little by little. Before landing the mixture is full rich."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "رحلة كاملة، مرحلة بعد مرحلة",
+      "title_en": "A whole flight, phase by phase",
+      "items": [
+        "على الأرض بعد التشغيل: اضبط {{fact:lean.ground_rpm}}، وأفقر حتى أعلى دورات، ثم ارجع إلى {{fact:lean.taxi_rpm}} للدرج. هذا يقلل الرواسب على شمعات الإشعال.",
+        "الإقلاع من مطار منخفض: الخليط غني كاملاً. فإن كان الارتفاع الضغطي للمطار فوق {{fact:altex.lean_above}} فأفقر حتى أعلى دورات بالخانق الكامل والطائرة واقفة، قبل أن تبدأ الجري.",
+        "الصعود فوق هذا الارتفاع: ثبّت السرعة، وأدر المقبض ببطء إلى الخارج حتى أعلى دورات. وكلما صعدت أكثر أعد المحاولة.",
+        "الطيران المستوي: اضبط القدرة أولاً، ثم أفقر حتى ذروة حرارة العادم، ثم أغنِ حتى تنزل {{fact:lean.rec_rich}} عنها. تأنَّ، فالمؤشر يتأخر عدة ثوانٍ عن يدك.",
+        "النزول: أغنِ الخليط قليلاً قليلاً كلما نزلت، بحيث يبقى المحرك منتظماً.",
+        "قبل الهبوط: الخليط غني. وإن رجعت إلى الصعود من مطار ارتفاعه الضغطي فوق {{fact:altex.lean_above}} فأفقر حتى أعلى دورات."
+      ],
+      "items_en": [
+        "On the ground after starting: set {{fact:lean.ground_rpm}}, lean to the highest RPM, then go back to {{fact:lean.taxi_rpm}} for taxiing. This reduces the deposits on the spark plugs.",
+        "Takeoff from a low airport: full rich. If the airport's pressure altitude is above {{fact:altex.lean_above}}, lean to the highest RPM at full throttle with the airplane standing still, before you start the roll.",
+        "Climbing above this altitude: hold the airspeed and turn the knob slowly out until the highest RPM. As you climb further, do it again.",
+        "Level flight: set the power first, then lean to the exhaust temperature peak, then enrich until it is {{fact:lean.rec_rich}} below it. Take your time, because the indication lags your hand by several seconds.",
+        "Descent: enrich the mixture little by little as you come down, so that the engine keeps running evenly.",
+        "Before landing: mixture rich. If you go around at an airport whose pressure altitude is above {{fact:altex.lean_above}}, lean to the highest RPM."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "على اللوحة: مقبض الخليط والخانق وشريط المحرك وصفحة LEAN",
+      "label_en": "On the panel: the mixture knob, the throttle, the engine strip and the LEAN page",
+      "panel": "nxi",
+      "hotspots": [
+        "mixture",
+        "throttle",
+        "eis_strip",
+        "mfd"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "متى تعيد الضبط؟",
+      "heading_en": "When do you set it again?",
+      "text": "الضبط صحيح لارتفاع واحد وقدرة واحدة. غيّرت أحدهما؟ الضبط القديم انتهى. دليل 172S يقول هذا صراحة: كل تغيير في الارتفاع أو القدرة يحتاج إلى ضبط جديد وفحص جديد لحرارة العادم.\n\nوللشاشة عون: صفحة LEAN، ثم المفتاح ASSIST، يعرض لك كم أنت بعيد عن الذروة. لكنه يكتب العدد سالباً على الجهتين، الغنية والفقيرة. فلا تعرف الجهة من العدد، بل من يدك: هل كنت تدير نحو الغني أم نحو الفقير؟\n\nوإن خشن المحرك عند الذروة فارجع إلى الضبط الأغنى. النعومة أهم من الوقود الذي توفره.",
+      "text_en": "A setting is right for one altitude and one power. Did you change either? The old setting is finished. The 172S handbook says so plainly: any change of altitude or power needs a new setting and a new check of the exhaust temperature.\n\nThe display helps: the LEAN page, then the ASSIST softkey, shows how far you are from the peak. But it writes the number as negative on both sides, rich and lean. So you do not know the side from the number, but from your hand: were you turning toward rich or toward lean?\n\nAnd if the engine runs rough at the peak, go back to the richer setting. Smoothness matters more than the fuel you save."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "النزول: الخطأ الذي لا تشعر به",
+      "title_en": "The descent: the mistake you do not feel",
+      "text": "نسيت الخليط فقيراً كما كان في الأعلى. الخانق قليل والمحرك يعمل، فلا شيء ينبهك. ثم تحتاج إلى القدرة الكاملة قرب الأرض، والهواء كثيف والوقود ناقص. قد يخشن المحرك أو يضعف، وقد يحدث احتراق انفجاري (Detonation).\n\nلذلك اجعل الخليط من فحص ما قبل الهبوط، ولا تدفع الخانق كاملاً والخليط فقير: الأحمر أولاً، ثم الأسود.",
+      "text_en": "You forgot the mixture as lean as it was up high. The throttle is low and the engine runs, so nothing warns you. Then you need full power near the ground, where the air is dense and the fuel is short. The engine may run rough or lose power, and detonation may occur.\n\nSo make the mixture part of the before-landing check, and do not push the throttle fully in with a lean mixture: the red one first, then the black one."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على المجسم: مقبض الخليط ووحدة الوقود والهواء ومجسات حرارة العادم",
+      "label_en": "Show on the model: the mixture control, the fuel-air unit and the exhaust temperature probes",
+      "parts": [
+        "mixture_control",
+        "fuel_air_control_unit",
+        "egt_probe",
+        "fuel_injection_nozzle"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "check",
+      "q_ar": "ضبطت الخليط على ارتفاع عالٍ وفق الدليل، ثم نزلت نصف المسافة وطرت مستوياً، ولم تلمس المقبض. هل خليطك الآن أغنى من الصحيح أم أفقر؟ وماذا تفعل؟",
+      "q_en": "You set the mixture at a high altitude as the handbook says, then came down half the way and flew level without touching the knob. Is your mixture now richer than correct, or leaner? What do you do?",
+      "a_ar": "أفقر: زاد الهواء وبقي الوقود. أغنِ الخليط أولاً، ثم اضبط القدرة، ثم ابحث عن الذروة من جديد من الجهة الغنية.",
+      "a_en": "Leaner: the air has increased and the fuel has stayed. Enrich the mixture first, then set the power, then look for the peak again from the rich side."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تظن أن الإفقار ممنوع دائماً في الارتفاع المنخفض. وأن تدير المقبض بسرعة ثم تحكم قبل أن يلحق المؤشر. وأن تبحث عن أعلى دورات والسرعة تتغير، فلا تعرف سبب التغير. وأن تضغط زر القفل في وسط المقبض وتسحب، فتنقطع عن المحرك كمية كبيرة من الوقود، بدل أن تدير. وأن تنسى الخليط في النزول.",
+      "text_en": "Thinking that leaning is always forbidden at low altitude. Turning the knob fast and judging before the indication has caught up. Looking for the highest RPM while the airspeed changes, so that you do not know what caused the change. Pressing the lock button in the middle of the knob and pulling, which takes a lot of fuel from the engine, instead of turning. Forgetting the mixture in the descent."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "المقبض الأحمر يتبع الارتفاع: إلى الخارج في الصعود، وإلى الداخل في النزول. على الأرض وفي الصعود راقب الدورات، وفي الطيران المستوي راقب حرارة العادم. أدر ببطء، وأعد الضبط بعد كل تغيير، وعد إلى الغني قبل الهبوط.",
+      "text_en": "The red knob follows the altitude: out in the climb, in during the descent. On the ground and in the climb watch the RPM, in level flight watch the exhaust temperature. Turn slowly, set it again after every change, and go back to rich before landing."
+    }
+  ],
+  "key_terms": [
+    "mixture",
+    "leaning",
+    "pressure_altitude",
+    "exhaust_gas_temperature",
+    "peak_value",
+    "tachometer",
+    "detonation",
+    "carbon_fouling",
+    "air_density"
+  ],
+  "facts_used": [
+    "altex.lean_above",
+    "lean.power_limit",
+    "lean.ground_rpm",
+    "lean.taxi_rpm",
+    "lean.rec_rich"
+  ],
+  "parts": [
+    "mixture_control",
+    "fuel_air_control_unit",
+    "egt_probe",
+    "fuel_injection_nozzle"
+  ],
+  "cockpit": [
+    "mixture",
+    "throttle",
+    "eis_strip",
+    "mfd"
+  ],
+  "quiz": [
+    {
+      "q_ar": "تصعد 172S بالخانق الكامل، والارتفاع الضغطي تجاوز الحد الذي يذكره الدليل. ماذا تراقب وأنت تدير مقبض الخليط؟",
+      "q_en": "A 172S is climbing at full throttle and has passed the pressure altitude that the handbook gives. What do you watch while you turn the mixture knob?",
+      "choices_ar": [
+        "حرارة الزيت، حتى تنخفض",
+        "الدورات، حتى تبلغ أعلاها",
+        "مؤشر كمية الوقود",
+        "سرعة الصعود العمودية، حتى تصير صفراً"
+      ],
+      "choices_en": [
+        "The oil temperature, until it falls",
+        "The RPM, until it is at its highest",
+        "The fuel quantity indication",
+        "The vertical speed, until it is zero"
+      ],
+      "answer": 1,
+      "explain_ar": "أعلى دورات بخانق وسرعة ثابتين تعني أعلى قدرة.",
+      "explain_en": "The highest RPM with throttle and airspeed steady means the highest power."
+    },
+    {
+      "q_ar": "لماذا لا تفقر حتى ذروة حرارة العادم والقدرة فوق حد الدليل؟",
+      "q_en": "Why do you not lean to the exhaust temperature peak when the power is above the handbook's limit?",
+      "choices_ar": [
+        "لأن المؤشر لا يعمل في الصعود",
+        "لأن المروحة تتوقف",
+        "لأن الأسطوانات تحتاج إلى تبريد الوقود الزائد",
+        "لأن الهواء يصير أكثف"
+      ],
+      "choices_en": [
+        "Because the indication does not work in the climb",
+        "Because the propeller stops",
+        "Because the cylinders need the cooling of the extra fuel",
+        "Because the air becomes denser"
+      ],
+      "answer": 2,
+      "explain_ar": "عند القدرة العالية يحمي الوقود الزائد الأسطوانات من الحرارة والاحتراق الانفجاري.",
+      "explain_en": "At high power the extra fuel protects the cylinders from heat and from detonation."
+    },
+    {
+      "q_ar": "أنت في طيران مستوٍ والخليط مضبوط. زدت القدرة ثم أعدت النظر إلى الضبط القديم. ما الصحيح؟",
+      "q_en": "You are in level flight with the mixture set. You increased the power and look at the old setting again. What is right?",
+      "choices_ar": [
+        "يحتاج إلى ضبط جديد",
+        "يبقى صحيحاً ما دام الارتفاع نفسه",
+        "يبقى صحيحاً ما دام الوقود كافياً",
+        "يصحح نفسه وحده"
+      ],
+      "choices_en": [
+        "It needs a new setting",
+        "It stays right as long as the altitude is the same",
+        "It stays right as long as there is enough fuel",
+        "It corrects itself"
+      ],
+      "answer": 0,
+      "explain_ar": "كل تغيير في الارتفاع أو القدرة يحتاج إلى ضبط جديد.",
+      "explain_en": "Any change of altitude or power needs a new setting."
+    },
+    {
+      "q_ar": "نزلت من ارتفاع عالٍ ولم تلمس الخليط، ثم احتجت إلى القدرة الكاملة قرب الأرض. ما الخطر، وما الترتيب الصحيح؟",
+      "q_en": "You came down from high up without touching the mixture, and then you need full power near the ground. What is the danger, and what is the right order?",
+      "choices_ar": [
+        "خليط غني جداً: الخانق أولاً",
+        "لا خطر ما دام المحرك يعمل",
+        "برودة المحرك: أبقِ الخليط فقيراً",
+        "خليط فقير جداً: الخليط أولاً ثم الخانق"
+      ],
+      "choices_en": [
+        "A mixture that is too rich: throttle first",
+        "No danger as long as the engine runs",
+        "A cold engine: keep the mixture lean",
+        "A mixture that is too lean: mixture first, then throttle"
+      ],
+      "answer": 3,
+      "explain_ar": "زاد الهواء وبقي الوقود، فأعد الوقود قبل أن تطلب القدرة.",
+      "explain_en": "The air increased and the fuel stayed, so give the fuel back before you ask for power."
+    },
+    {
+      "q_ar": "تدير المقبض في الطيران المستوي ببطء، والشاشة ASSIST تعرض عدداً سالباً صغيراً. كيف تعرف أنك في الجهة الغنية؟",
+      "q_en": "In level flight you turn the knob slowly and ASSIST shows a small negative number. How do you know that you are on the rich side?",
+      "choices_ar": [
+        "لأن العدد السالب يعني الغني دائماً",
+        "لأن الشاشة تصير حمراء",
+        "لأنك بلغت الذروة ثم أدرت نحو الغني",
+        "لا فرق بين الجهتين"
+      ],
+      "choices_en": [
+        "Because a negative number always means rich",
+        "Because the display turns red",
+        "Because you reached the peak and then turned toward rich",
+        "There is no difference between the sides"
+      ],
+      "answer": 2,
+      "explain_ar": "العدد سالب على الجهتين، فاتجاه يدك هو الدليل.",
+      "explain_en": "The number is negative on both sides, so the direction of your hand tells you."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 7, Mixture Control, p. 7-9"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 7, Fixed-Pitch Propeller, p. 7-5 (the tachometer as the indicator of engine power)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Normal Takeoff and Enroute Climb checklists, p. 4-19; Cruise and Descent, p. 4-20; Before Landing, p. 4-22"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Leaning for Ground Operations, p. 4-27; Power Check, p. 4-30; Enroute Climb, p. 4-32"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Leaning Using Exhaust Gas Temperature, pp. 4-34 to 4-36; Fuel Savings Procedures, p. 4-37; Balked Landing, p. 4-47"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "دورات الإفقار على الأرض ودورات الدرج الموصى بها",
+      "reason": "أرقام جديدة من دليل 172S، ص 4-27."
+    },
+    {
+      "claim_ar": "الترتيب «الخليط أولاً ثم الخانق» قبل القدرة الكاملة قرب الأرض",
+      "reason": "استنتاج من طلب الدليل خليطاً غنياً كاملاً فوق حد القدرة الذي يذكره (ص 4-35) وقائمة ما قبل الهبوط (ص 4-22)، وليس نصاً حرفياً. يحتاج إلى مراجعة مدرب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}
