@@ -2,6 +2,8 @@
 // It FAILS on any console error or uncaught page error, on a section that does not open or stays empty, and when the 3D view does not start.
 // The airliners are hidden (src/js/000-visible.js), so their three tabs are not among the sections; a last pass shows them, as the kept
 // content must stay sound: those tabs on the 737 and one A380 flight.
+// The Cessna's Cockpit and Flight sections are one 3D cockpit in a frame (186t; here tests/lib/ck_stub.html stands in it, the page itself has its
+// own tests); then the same page with ?flat=1 opens the old two sections and the old flights, which are kept.
 // It only WARNS (listed at the end) about horizontal overflow: fixing those is the mobile step of the plan.
 // usage: node tests/smoke.js [--quick]     (after ./build.sh && python3 tools/mksite.py; three.js and the fonts are served locally, no network)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -11,8 +13,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml'
 const quick = process.argv.includes('--quick');
 const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 3: three.js and the fonts are files of the site
 (async () => {
-  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const f = path.join(SITE, p);
-    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html'; const STUB = p === '/c172/flight/', f = STUB ? __dirname + '/lib/ck_stub.html' : path.join(SITE, p);
+    if ((!STUB && !f.startsWith(SITE)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -34,18 +36,23 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
       flush('load');
       const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))].filter(t=>typeof TAB_HIDE==="undefined"||!TAB_HIDE.includes(t))');
       if (tabs.length < 16) fails.push(`${tag}: only ${tabs.length} sections to open (${tabs})`);
-      for (const t of tabs) {
+      const sections = async (list) => { for (const t of list) {
         try { await pg.evaluate(`setTab(${JSON.stringify(t)})`); } catch (e) { fails.push(`${tag}: section "${t}" threw: ${String(e).slice(0, 160)}`); continue; }   // go on with the other sections
         await pg.waitForTimeout(quick ? 350 : 700);
-        const r = await pg.evaluate('({tab:S.tab,text:(document.getElementById("tp")||document.body).innerText.trim().length,over:document.documentElement.scrollWidth>innerWidth+1})');
-        if (r.tab !== t) fails.push(`${tag}: section "${t}" did not open (still "${r.tab}")`); else if (r.text < 20) fails.push(`${tag}: section "${t}" is empty`); else opened++;
+        if (await pg.evaluate('CK3.on')) await pg.waitForFunction('CK3.api&&CK3.api.state().on', null, { timeout: 10000 }).catch(() => {});
+        const r = await pg.evaluate('({tab:S.tab,text:(CK3.on?CK3.api&&CK3.fr.contentDocument.body:document.getElementById("tp")||document.body).innerText.trim().length,frame:CK3.on,over:document.documentElement.scrollWidth>innerWidth+1})');
+        if (r.tab !== t) fails.push(`${tag}: section "${t}" did not open (still "${r.tab}")`); else if (r.text < 20) fails.push(`${tag}: section "${t}" is empty`); else if (r.frame !== (list === tabs && (t === 'ckpt' || t === 'fly'))) fails.push(`${tag}: section "${t}": the 3D cockpit is ${r.frame ? '' : 'not '}in its place`); else opened++;
         if (r.over) warns.push(`${tag}: section "${t}" scrolls sideways`); flush(t);
         if (lang === 'en' && t === 'learn') {   // the book list: a sub-line that only repeats the translated name is hidden
           const dup = await pg.evaluate(`[...document.querySelectorAll('.lbk')].filter(k=>{ const n=k.querySelector('b'), s=k.querySelector('small'); return n&&s&&s.offsetParent&&n.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase(); }).map(k=>k.querySelector('b').textContent.trim()).slice(0,4)`);
           if (dup.length) fails.push(`${tag}: book names repeated under themselves: ${dup.join(' | ')}`); }
-      }
+      } };
+      await sections(tabs);
       await pg.evaluate('setTab("parts"); select(Object.keys(PARTS).filter(id=>partVisible(id))[3])'); await pg.waitForTimeout(700);
       if (!(await pg.evaluate('!document.getElementById("card").hidden'))) fails.push(`${tag}: the part card did not open`); flush('part card');
+      // the old flat cockpit and the old flight, kept behind the flag
+      await pg.goto(URL + '?flat=1', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+      if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900); } flush('load ?flat=1'); await sections(['ckpt', 'fly']);
       if (!quick && ((lang === 'ar' && w === 360) || (lang === 'en' && w === 1280))) {   // one flight per language: start on the runway, look, stop
         await pg.evaluate('setTab("fly"); FLY.opts.scn="takeoff"; FLY.opts.hints=false; document.querySelector("#flyGo").click()'); await pg.waitForTimeout(3000);
         if (!(await pg.evaluate('FLY.on===true&&!!FLY.s'))) fails.push(`${tag}: the flight did not start`);
