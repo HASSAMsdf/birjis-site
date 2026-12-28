@@ -28,7 +28,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext, seen = new WeakSet(); window.__glN = 0;
       HTMLCanvasElement.prototype.getContext = function (k, o) { const c = g.call(this, k, o); if (c && /webgl/i.test(k) && !seen.has(this)) { seen.add(this); window.__glN++; } return c; }; });
     if (setup) await setup(pg);
-    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+    await pg.goto(URL + '?flat=1', { waitUntil: 'load' });   // the drawn cockpit and the app's old flight: behind this flag (C7_FLAT, src/js/000-visible.js) since the 3D cockpit took their tabs
+    await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
     await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(400);
     return { pg, ctx, errs };
   }
@@ -587,7 +588,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
   // 2c. the cockpit deep link at 1280×800 (tests/regression.js covers 390 and 1440): the fuel selector, the panel's lowest device, is
   // lit, its card open, and the page scrolls it into view
   { const { pg, ctx, errs } = await page();
-    await pg.goto(URL + '?ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+    await pg.goto(URL + '?flat=1&ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
     const dl = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="fuel_selector"]'); if (!k) return null; const q = k.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;
       return { lit: k.classList.contains('hl'), card: !sr.querySelector('#ckCard').hidden, seen: y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h, y: Math.round(y), sy: Math.round(scrollY) }; });
     ok(!!dl && dl.lit && dl.card && dl.seen, 'cockpit deep link at 1280×800: the fuel selector is lit, its card open, and it is in view: ' + JSON.stringify(dl));

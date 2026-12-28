@@ -30,7 +30,8 @@ const AR = /[؀-ۿ]/, BAD = /flight level|three five zero|thousand|ILS|flare|aut
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"student","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));   // a signed-in student (the sign-in screen stays away; no address needed)
     if (init) await pg.addInitScript(init);
-    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof c7Fly==="function"', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
+    await pg.goto(URL + '?flat=1', { waitUntil: 'load' });   // the app's own flight of the Cessna: behind this flag since the 3D cockpit took its tab
+    await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof c7Fly==="function"', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
     if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900); }
     return { pg, errs, close: () => ctx.close() };
   }
