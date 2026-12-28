@@ -580,7 +580,9 @@ export function createSystems(P, opts = {}) {
       S.eng.thrust_n = E.propThrust(0, env.tas_ms, env.rho > 0 ? env.rho : RHO0);
     }
     for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
-    if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
+    // the hour meter is fed through WARN; the still aircraft of the cockpit's «explore» view (env.held, sim/loop.js hold) flies
+    // no hour and burns no fuel: its engine runs as it stood
+    if (!loadCbIn("hobbs") || env.held) S.eng.hobbs_h = hobbs0;
 
     // --- ELT impact switch (header: decision ق68) ---
     // the switch closes once per impact (ق97): only its closing starts the ELT, and the closing is used up in any mode
@@ -597,7 +599,7 @@ export function createSystems(P, opts = {}) {
       S.cabinC += (cabinTarget() - S.cabinC) * (1 - Math.exp(-dt / cabinTau));
     }
 
-    const gal = (S.eng.ff_gph * dt) / 3600;
+    const gal = env.held ? 0 : (S.eng.ff_gph * dt) / 3600;
     if (S.eng.fuelPressure) {
       S.lineGal = lineFull;
       if (gal > 0) {
@@ -900,7 +902,7 @@ export function createSystems(P, opts = {}) {
       eltTransmitting: eltTx(),
     };
     for (const k of ["ap_elev", "ap_ail"]) if (has(k)) o[k] = g[k];
-    for (const k of ["ahrsValid", "adcValid", "interrogated"]) if (typeof g[k] === "boolean") o[k] = g[k];
+    for (const k of ["ahrsValid", "adcValid", "interrogated", "held"]) if (typeof g[k] === "boolean") o[k] = g[k];
     if (Array.isArray(envArrays.radioMessages)) o.radioMessages = envArrays.radioMessages;
     if (Array.isArray(envArrays.messages)) o.messages = envArrays.messages;
     // the checklist file (sim/checklists.js buildChecklists: the page hands it over once the subscriber's texts are loaded)

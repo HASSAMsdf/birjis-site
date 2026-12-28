@@ -26,6 +26,19 @@
 //                                   the frame shows prevKin → kin at alpha. prevKin is null after a step() called alone (the
 //                                   hook's step(n)), a setState, a restore or a pause (then the page draws kin as it is)
 // loop.pause() / resume() / paused  the frame loop stops stepping; step() still steps (the hook's step(n))
+// loop.hold(on) / loop.held         the still aircraft of the cockpit's «explore» and «checklist» views (docs/cockpit-unify-contract.md
+//                                   §4): while held a step steps the systems alone (engine, electrics, avionics, displays live)
+//                                   with the env of the aircraft as it stands: nothing of the flight model, the air data's lags,
+//                                   the servos or the wind moves, loop.t stands, and no fuel is burnt, no hour metered and no
+//                                   flight time or distance counted (env.held, sim/systems.js and sim/avionics.js). The servos'
+//                                   efforts read 0 there (no load to alert about, no autotrim) and stay as they were inside, so
+//                                   on release the flight goes on from the same attitude, speed, altitude and vertical speed with
+//                                   the same elevator; what the user moved meanwhile (throttle, flaps, trim, modes) acts from then.
+//                                   It is the page's view, not the aircraft's state: serialize() does not say it, and restore()
+//                                   and setState() leave it (a teleport while held: the air data settles at the new place once).
+//                                   A held loop advances its frames as another one (paused stops it) and has no prevKin
+// loop.setOverlay(o)                values laid over the held env (the «simulation» sliders on the ground); release drops them
+// loop.clock                        loop.t plus the time held: the clock of what blinks on the displays
 // loop.events(src?) → [...]         drain the queue (only the events of one src when given: "fdm" or "sys"); the oldest
 //                                   go first when nobody drains (MAX_EVENTS)
 // loop.setArrays(a)                 replace the page's arrays (the same four keys)
@@ -66,6 +79,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   let env = null, servo = null, ad = null;
   let prevKin = null;   // the render blend: fdm.kin() before the last step of the last advance() that stepped
   let Q = [];
+  let held = false, heldS = 0, over = null;   // the still aircraft: held now, the seconds held so far, the sliders' env
 
   function setArrays(a) {
     A = {};
@@ -83,8 +97,23 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
     push(sys.drainEvents(), "sys");
   }
 
+  // the systems alone, the aircraft as it stands (hold): the instruments' air data is the last step's; after a teleport there
+  // is none yet, and the air data's first step after its reset settles at the place without a lag
+  function stepHeld(h) {
+    if (!ad) ad = airdata.step(h, fdm.sens(), sys.out);
+    env = {
+      ...gpsTrack(fdm.env(), TRK_MIN), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft,
+      ap_elev: 0, ap_ail: 0, ap_trim: 0, ...over, ...A, held: true,
+    };
+    sys.step(h, env);
+    steps++; heldS += h;
+    collect();
+    return { env, servo, ad };
+  }
+
   function step(h = STEP) {
     prevKin = null;   // a step alone (the hook's step(n)) leaves nothing to blend from; advance() sets it after
+    if (held) return stepHeld(h);
     const out = sys.out;
     // (1) the pilot's controls as the systems give them (the yoke, the pedals with the nose-wheel steering, the toe and
     //     parking brakes), the flap motor's real angle and the trim wheel
@@ -121,12 +150,20 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
     while (acc >= STEP && n < MAX_STEPS) {
       // the last step of this frame (what is left after it is less than a step, or the cap): the state before it is kept
       const last = acc - STEP < STEP || n === MAX_STEPS - 1;
-      const pk = last && typeof fdm.kin === "function" ? fdm.kin() : null;
+      const pk = last && !held && typeof fdm.kin === "function" ? fdm.kin() : null;
       step(STEP); acc -= STEP; n++;
       if (pk) prevKin = pk;
     }
     if (n === MAX_STEPS) acc = Math.min(acc, STEP);
     return n;
+  }
+
+  function hold(on) {
+    if (!!on === held) return held;
+    held = !!on;
+    acc = 0; prevKin = null; over = null;   // no blend across the change, and no part of a step kept from the other side
+    if (!held) env = null;                  // until the next step, loop.env is the fdm's again (nothing of the held env)
+    return held;
   }
 
   function events(src) {
@@ -159,7 +196,10 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   }
 
   return {
-    step, advance, events, setArrays, setState, serialize, restore,
+    step, advance, events, setArrays, setState, serialize, restore, hold,
+    get held() { return held; },
+    setOverlay(o) { over = held && o && typeof o === "object" ? { ...o } : null; },
+    get clock() { return fdm.t + heldS; },
     pause() { paused = true; acc = 0; prevKin = null; },
     resume() { paused = false; acc = 0; },
     get paused() { return paused; },

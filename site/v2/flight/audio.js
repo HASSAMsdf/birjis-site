@@ -128,17 +128,20 @@ export function soundParams(out = {}, env = {}, events = [], prev = null, K) {
   const starter = { gain: starterOn ? M.starter : 0, f: K.starterHz[0] + (K.starterHz[1] - K.starterHz[0]) * clamp(rpm / K.starterFree, 0, 1) };
   // wind: grows with TAS² up to its ceiling; brighter with speed
   const tas = Math.max(0, num(env.tas_ms, num(env.tas_kt) * KT)), [wRef, wMax, wLp] = K.wind;
-  const wind = { gain: aud(M.wind * wMax * Math.min(1, (tas / wRef) ** 2)), lp: Math.max(WIND_LP_MIN_HZ, wLp * Math.min(WIND_LP_MAX_K, tas / wRef)) };
+  // the still aircraft of the cockpit's «explore» view (env.held, sim/loop.js hold): the engine and the cockpit's own sounds go
+  // on, but no air moves and no wheel turns: no wind, no rumble, no stall horn and no marker heard
+  const still = !!env.held;
+  const wind = { gain: still ? 0 : aud(M.wind * wMax * Math.min(1, (tas / wRef) ** 2)), lp: Math.max(WIND_LP_MIN_HZ, wLp * Math.min(WIND_LP_MAX_K, tas / wRef)) };
   // rumble: the wheels on the ground, with the ground speed
   const gs = Math.max(0, num(env.gs_kt)), [rRef, rMax] = K.rumble, onGround = !!env.onGround && !env.crashed;
-  const rumble = { gain: onGround ? aud(M.rumble * rMax * Math.min(1, gs / rRef)) : 0, lp: RUMBLE_LP_HZ[0] + RUMBLE_LP_HZ[1] * Math.min(gs, 2 * rRef) };
+  const rumble = { gain: onGround && !still ? aud(M.rumble * rMax * Math.min(1, gs / rRef)) : 0, lp: RUMBLE_LP_HZ[0] + RUMBLE_LP_HZ[1] * Math.min(gs, 2 * rRef) };
   // flap motor while the flaps move
   const flapOn = !!(out.flapsMoving || pw.flapsMotor);
   const flap = { gain: flapOn ? M.flap : 0, f: K.flapHz };
   // the stall horn (pneumatic: no power needed)
-  const horn = { gain: env.horn ? M.horn : 0, f: K.hornHz };
+  const horn = { gain: env.horn && !still ? M.horn : 0, f: K.hornHz };
   // avionics: the marker tone (the audio panel's MKR selection and mute are in markerTone already)
-  const mk = av.powered === false ? null : av.markerTone;
+  const mk = av.powered === false || still ? null : av.markerTone;
   const mi = mk != null && mk in MARKERS ? MARKERS[mk] : -1;
   const marker = { gain: mi >= 0 ? M.avionics : 0, f: mi >= 0 ? K.markerHz[mi] : 0, code: mi >= 0 ? K.markerCodes[mi] : null, key: mi >= 0 ? K.markerKeys[mi] : null };
   // the ELT heard on a COM tuned to it: a downward sweep, at that COM's volume

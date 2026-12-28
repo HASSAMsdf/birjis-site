@@ -1907,7 +1907,7 @@ export function createGdu(P, opts = {}) {
     D.chtRed = !!(D.chtCyl && D.chtCyl.some((v) => v >= CHT_RED));
     E.snap = { egt: D.egtCyl, hot: D.hotEgt, chtRed: D.chtRed, ff: D.ff };
     const eisOn = alive("pfd") || alive("mfd");
-    if (eisOn && ff > 0 && dt > 0) { const g = (ff * dt) / 3600; E.used += g; E.rem = Math.max(0, E.rem - g); }
+    if (eisOn && ff > 0 && dt > 0 && !env.held) { const g = (ff * dt) / 3600; E.used += g; E.rem = Math.max(0, E.rem - g); }
     if (E.cylSel != null) { E.cylT += dt; if (E.cylT >= CYL_AUTO_S || D.chtRed) { E.cylSel = null; E.cylT = 0; } }
     const A = E.assist;
     if (A.on && D.egtCyl) {
@@ -2038,10 +2038,11 @@ export function createGdu(P, opts = {}) {
       else if (!woke && L.onGround && S.prev.onGround === false && X.mode === "ALT") X.mode = "GND";
     }
     S.prev.xpdrPw = xpOn;
-    // ---- flight statistics (utility page) ----
+    // ---- flight statistics (utility page): the still aircraft of sim/loop.js hold (env.held) flies no time and no distance ----
     const F = S.flight;
-    if (S.prev.onGround === true && L.onGround === false) { F.air = true; if (F.dep_t == null) F.dep_t = L.t; }
-    if (L.onGround === false) { F.flight_s += h; const nm = ((L.gs || 0) * h) / 3600; F.odo_nm += nm; F.trip_nm += nm; }
+    if (e.held) { /* nothing counted */ }
+    else if (S.prev.onGround === true && L.onGround === false) { F.air = true; if (F.dep_t == null) F.dep_t = L.t; }
+    if (L.onGround === false && !e.held) { F.flight_s += h; const nm = ((L.gs || 0) * h) / 3600; F.odo_nm += nm; F.trip_nm += nm; }
     // ---- traffic availability voice (TNA) ----
     const tisAvail = S.mfd.tis === "operate" && pw("xpdr") && (X.mode === "ON" || X.mode === "ALT") && !L.onGround;
     // the voice comes from a running display (a unit without power says nothing)

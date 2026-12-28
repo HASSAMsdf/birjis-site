@@ -15,7 +15,7 @@
 //   vs_fpm (true), pitch, roll, hdg (0..360), trk (the GPS's, as loop.env: the heading when still), alpha_deg, beta_deg,
 //   p_dps, q_dps, r_dps, nz, slip, turn_dps, aoa (dark when still: airdata.aoa_min_kt), onGround,
 //   wheels: [{ id, load_n, comp_m }], flaps_deg, rpm, thrust_n, fuel_gal, mass_kg, cg_in, wind: { dir, kt }, horn, crashed,
-//   chocks, paused, steps, seed }
+//   chocks, paused, held (loop.held), steps, seed }
 // hook.setState(partial) → state()      x_m, z_m; msl_ft | agl_ft | alt_ft (pressure, the fdm's weather); hdg, pitch, roll;
 //   (agl_ft as state() gives it: the airframe's ground datum, 0 standing on the wheels)
 //   kias | kcas | ktas (the airspeed in the mean wind at the new place, along the level line of the body's x–z plane: no
@@ -54,6 +54,8 @@
 // hook.mission.coachShown(on?) → on   the page tells whether the coach's line can be seen (false while the walk-around's or
 //   the radio's card covers it): hidden, the coach says nothing, counts no hint and the item's waiting clock holds (P6C-2)
 // hook.mission.walk(point) / fix(item) / board() / install(item) / tick(item) / skip(item) / abort() / end()
+//   While the loop is held (loop.hold, the still aircraft of the page's other views) the mission stands: drive() and these
+//   steps do nothing and give no event, its clock (the loop's t) does not move; abort() and end() still end it
 // hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state, assist }: with hook.serialize() of the loop,
 //   a mission and its coach continue bit for bit
 // hook.mission.active / runner / coach   a mission running (not over) / the sim/mission.js object / the sim/assist.js one
@@ -98,7 +100,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
       flaps_deg: num(o.flaps_deg) ?? 0, rpm: num(eng.rpm) ?? 0, thrust_n: num(eng.thrust_n) ?? 0,
       fuel_gal: (num(fuel.l_gal) ?? 0) + (num(fuel.r_gal) ?? 0), mass_kg: d.mass.m, cg_in: d.mass.cg_in,
       wind: { dir: e.wind_dir, kt: e.wind_kt }, horn: !!s.horn, crashed: fdm.crashed, chocks: fdm.chocks,
-      paused: loop.paused, steps: loop.steps, seed: fdm.wind.seed,
+      paused: loop.paused, held: !!loop.held, steps: loop.steps, seed: fdm.wind.seed,
     };
   }
 
@@ -378,7 +380,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     return m.state();
   }
   function drive(events) {
-    if (!MS || MS.over) return [];
+    if (!MS || MS.over || loop.held) return [];   // the held aircraft (sim/loop.js hold): the mission's time stands with it
     let evs = events;
     if (!Array.isArray(evs)) { evs = loop.events("fdm"); for (const e of evs) fBuf.push(e); }
     const snap = missionSnap(loop, evs), mev = MS.update(snap);
@@ -387,6 +389,8 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     for (const l of lines) if (l.aid) MS.aid("hint");
     return mKeep(mev.concat(lines));
   }
+  // the steps of a mission count only while it goes on: held (the «explore» and «checklist» views), nothing is done, ticked or graded
+  const moving = (f) => (loop.held ? (need(), []) : mKeep(f()));
   const need = () => { if (!MS) throw new Error("hook: no mission (mission.start first)"); return MS; };
   const mission = {
     start: mStart, drive,
@@ -398,12 +402,12 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     current: () => need().current(),
     takeMe: () => need().takeMe(),
     aid: (k) => need().aid(k),
-    walk: (p) => mKeep(need().walk(p)),
-    fix: (i) => mKeep(need().fix(i)),
-    board: () => mKeep(need().board()),
-    install: (i) => mKeep(need().install(i)),
-    tick: (i, by) => mKeep(need().tick(i, by)),
-    skip: (i) => mKeep(need().skip(i)),
+    walk: (p) => moving(() => need().walk(p)),
+    fix: (i) => moving(() => need().fix(i)),
+    board: () => moving(() => need().board()),
+    install: (i) => moving(() => need().install(i)),
+    tick: (i, by) => moving(() => need().tick(i, by)),
+    skip: (i) => moving(() => need().skip(i)),
     abort: () => mKeep(need().abort()),
     end: () => mKeep(need().end()),
     serialize: () => (MS ? { ...mArgs, n: mN, state: MS.serialize(), assist: AS.serialize() } : null),
@@ -431,7 +435,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
       if (!(k >= 1 && k <= MAX_STEPS)) throw new Error(`hook: step(n) takes 1..${MAX_STEPS}`);
       for (let i = 0; i < k; i++) {
         loop.step();
-        if (MS && !MS.over && ++mN % MISSION_EVERY === 0) drive();
+        if (MS && !MS.over && !loop.held && ++mN % MISSION_EVERY === 0) drive();
       }
       return state();
     },
