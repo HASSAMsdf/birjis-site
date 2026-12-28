@@ -22,6 +22,7 @@
 
 import { createPanelPaint, YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, TRIM_IND } from "./panelpaint.js";
 export { YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, TRIM_IND };
+import { cabinRows } from "./glare.js";
 
 // the frames of the displays and the audio panel (measured on the photograph): [u, v, w, h] top-left, corner radius. Not controls.
 export const BEZELS = [
@@ -138,7 +139,7 @@ export function createLayout(P, controls, opts = {}) {
     pedSide: [[zB, yB], [zS, yS], [zF, yF], [zF, 0], [-v("ck.footwell_m"), 0], [-v("ck.footwell_m"), yB]],
     // the edge of the panel's face, [half width, y] in metres from the top down (its rounded shoulders come first)
     outline: v("ck.panel_outline").map(([d, vv]) => [d * s, (vv <= vb ? upperP : bandP).at(vv)[0]]),
-    glareLip: v("ck.glare_lip"), bezelDepth,
+    glareLip: v("ck.glare_lip"), bezelDepth, ...cabinRows(v),
     wsBase: [X(wbX), H(wbH)], wsTop: [X(wtX), H(wtH)], wsBaseHalf: v("windshield.base_half_y"), wsSideCornerY: H(v("windshield.side_corner_h")),
     doorZ: [X(dX0), X(dX1)], sillY: H(v("door.window_sill_h")),
     seat: { x: v("seat.front_y"), z: X(v("seat.front_x")), w: v("seat.width"), depth: v("ck.seat_depth"), cushionT: v("ck.seat_cushion_t"), cushionY: H(v("seat.cushion_top_h")), backY: H(v("seat.back_top_h")), headY: H(v("seat.headrest_top_h")) },
