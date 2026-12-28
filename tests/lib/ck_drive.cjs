@@ -2,6 +2,7 @@
 // tests/flight_controls_air_test.js): the views of the bar, an element's hit button at the views of its camera, a real tap on
 // it, the chooser and the tiles of a group's sheet. Every function takes the Playwright page first; nothing here calls a
 // control of the page by code (window.__flight is only read: hits(), rects(), views(), state(), sys.sw).
+const { reveal } = require('./ck_page.cjs');
 const kindOf = (c) => {   // the rule of ui.js sheetKind
   const p = c.positions;
   if (c.type === 'momentary') return 'press';
@@ -26,6 +27,7 @@ const viewName = (v) => v.preset + (v.parts > 1 ? `-${v.part}` : '');
 // over 5 s and the wait ended the whole run. What is waited for stays the same; speed is judged by flight_perf_test alone
 const BUSY = 30000;
 async function view(pg, v) {
+  await reveal(pg, '.fl-presets');   // the views are in the drawer: opened as a student does it
   await pg.click(`.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`);
   await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: BUSY });
   await pg.waitForTimeout(80);   // one frame: the hit buttons follow the camera

@@ -22,6 +22,7 @@ const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.bin': 'application/octet-stream' };
 const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
 const SIZES = [{ w: 1280, h: 800, touch: false }, { w: 844, h: 390, touch: true }];
+const { SOLO, go, reveal } = require('./lib/ck_page.cjs');
 const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
 
@@ -64,14 +65,17 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     const ev = (f, a) => pg.evaluate(f, a);
     // a real press at an element's centre: the mouse, or a finger on the phone
     const press = async (x, y) => { if (sz.touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
-    const pressSel = async (sel) => { const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
+    const pressSel = async (sel) => { if (sel !== '[data-panel]') await reveal(pg, sel, pressSel); const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
     const frames = async (n = 3) => { const f0 = await ev(() => window.__flight.state().frames); await pg.waitForFunction((f) => window.__flight.state().frames >= f, f0 + n, { timeout: 30000 }).catch(() => {}); };
     try {
-      await pg.goto(U + '/c172/flight/#fly-ramp_cold');
-      await pg.waitForFunction('window.__flight && window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 90000 });
+      await pg.goto(U + SOLO);
+      await pg.waitForFunction('window.__ck && window.__flight', null, { timeout: 90000 });
+      await go(pg, { view: 'fly', start: 'ramp_cold' });   // its frames go on: a held scene draws only what changed
+      await pg.waitForFunction('window.__flight && window.__flight.ready && window.__ck.state().start === "ramp_cold"', null, { timeout: 90000 });
       await pg.waitForFunction('window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 }).catch(() => {});
       await frames(3);
       // ---- the walk button: on the ground, engine stopped
+      await reveal(pg, '[data-walk]', pressSel);
       const btn = await ev(() => { const e = document.querySelector('[data-walk]'); const r = e.getBoundingClientRect(); return { hidden: e.hidden, w: r.width, h: r.height, rpm: window.__flight.sys.out.eng.rpm, chocks: window.__sim.state().chocks }; });
       ok(!btn.hidden && btn.w >= 44 && btn.h >= 44, `${tag} the walk button at a cold ramp start (${Math.round(btn.rpm)} RPM): shown, ${btn.w}x${btn.h} px`);
       await pressSel('[data-walk]');
@@ -88,13 +92,12 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       // aircraft and the walk button keeps the count; then the walk-around opens again for the rest of the test
       await pressSel('[data-wend]'); await frames(4);
       const lf = await ev(() => { const t = document.querySelector('.fl-toast'), b = document.querySelector('[data-walk]');
-        return { open: window.__flight.walk.isOpen, toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '', label: b.getAttribute('aria-label'), hidden: b.hidden, chocks: window.__sim.state().chocks,
-          badge: getComputedStyle(b, '::after').content }; });
+        return { open: window.__flight.walk.isOpen, toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '', label: b.textContent.trim(), hidden: b.hidden, chocks: window.__sim.state().chocks }; });
       const LEFT_NAMES = ['غطاء أنبوب البيتوت', 'حواجز العجلة', ...POINTS.filter((p) => /tiedown/.test(p.id)).map((p) => p.name_ar)];
       ok(!lf.open && lf.chocks && /ما زال على الطائرة/.test(lf.toast) && LEFT_NAMES.every((n) => lf.toast.includes(n)),
         `${tag} the walk closed with the covers on (the wheels held ${lf.chocks}): the toast «${lf.toast}»`);
-      ok(!lf.hidden && lf.left === String(COVERS.length) && lf.label.includes(String(COVERS.length)) && lf.badge.includes(String(COVERS.length)),
-        `${tag} the walk button keeps the count: data-left ${lf.left}, badge ${lf.badge}, «${lf.label}»`);
+      ok(!lf.hidden && lf.left === String(COVERS.length) && lf.label.includes(String(COVERS.length)),
+        `${tag} the walk button keeps the count: data-left ${lf.left}, «${lf.label}»`);
       if (!sz.touch) await pg.screenshot({ path: path.join(SHOTS, `walk-${tag}-0-left.png`) });
       await pressSel('[data-walk]');
       await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 10000 }).catch(() => {});
@@ -159,7 +162,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
             return { n: all.length, behind: all.filter((a) => a.id !== id && under(a)).map((a) => a.id), own: all.find((a) => a.id === id) || null, ownUnder: all.some((a) => a.id === id && under(a)), side: document.querySelector('.fl-walk-card').dataset.side };
           }, p.id);
           ok(mk.own && !mk.behind.length && !mk.ownUnder, `${tag} ${p.id}: the card at the ${mk.side} side, its part in sight ${!mk.ownUnder}, ${mk.n} markers shown, none for a part behind the card (${mk.behind.join(', ') || 'none'})`);
-          if (p.id === POINTS[0].id) ok(await ev(() => { const c = document.querySelector('.fl-stage > .fl-chip'); return !!c && !c.getBoundingClientRect().width; }), `${tag} the state's chip steps aside while the walk-around is open (half of it showed beside the card)`);
+          if (p.id === POINTS[0].id) ok(await ev(() => { const c = document.querySelector('.fl-stage .fl-chip'); return !!c && !c.getBoundingClientRect().width; }), `${tag} the state's chip steps aside while the walk-around is open (half of it showed beside the card)`);
           if (p.show) ok(c.svg, `${tag} ${p.id}: the ${p.show} drawing in the card`);
           if (p.show === 'dipstick') {   // its marks beside the stick and inside the drawing (in RTL they lay over the stick)
             const dp = await ev(() => { const s = document.querySelector('[data-wseen] svg'), r = s.getBoundingClientRect(), k = s.querySelector('rect').getBoundingClientRect(); return [...s.querySelectorAll('text')].map((t) => { const q = t.getBoundingClientRect(); return { t: t.textContent, off: q.left >= k.right || q.right <= k.left, inside: q.left >= r.left && q.right <= r.right }; }); });
@@ -210,7 +213,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(!e.open && e.cam === 'cockpit' && e.pressed === 'false' && !e.shown && e.walkHidden && e.ctl, `${tag} «إنهاء الجولة»: closed, camera ${e.cam}, no marker left (${e.shown}), the controls overlay back ${e.ctl}`);
       const e2 = await ev(() => { const t = document.querySelector('.fl-toast'), b = document.querySelector('[data-walk]'); return { toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '' }; });
       ok(!/ما زال على الطائرة/.test(e2.toast) && !e2.left, `${tag} everything off: no «still on» toast (${e2.toast || 'none'}), no count on the walk button (${e2.left || 'none'})`);
-      const ch = await ev(() => { const c = document.querySelector('.fl-stage > .fl-chip'), p = document.querySelector('.fl-ctl-pad'), v = document.querySelector('.fl-ctl-levers'), R = (e) => e && e.getBoundingClientRect(), a = R(c), hit = (b) => !!(b && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top); return c && a.width ? { w: Math.round(a.width), pad: hit(R(p)), lev: hit(R(v)) } : null; });
+      const ch = await ev(() => { const c = document.querySelector('.fl-stage .fl-chip'), p = document.querySelector('.fl-ctl-pad'), v = document.querySelector('.fl-ctl-levers'), R = (e) => e && e.getBoundingClientRect(), a = R(c), hit = (b) => !!(b && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top); return c && a.width ? { w: Math.round(a.width), pad: hit(R(p)), lev: hit(R(v)) } : null; });
       ok(ch && !ch.pad && !ch.lev, `${tag} back in the seat the state's chip (${ch && ch.w} px) is clear of the yoke pad and the levers`);
       await pg.screenshot({ path: path.join(SHOTS, `walk-${tag}-9-seat.png`) });
     } catch (x) { ok(false, `${tag} threw: ${String(x && x.stack || x).slice(0, 400)}`); }
@@ -227,9 +230,11 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: STUB, facts: {} }) }));
     try {
-      await pg.goto(U + '/c172/flight/#fly-ramp_cold');
-      await pg.waitForFunction('window.__flight && window.__flight.ready && window.__flight.screen === "flight" && window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 });
-      await pg.tap('[data-walk]'); await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 10000 });
+      await pg.goto(U + SOLO);
+      await pg.waitForFunction('window.__ck && window.__flight', null, { timeout: 90000 });
+      await go(pg, { view: 'fly', start: 'ramp_cold' });   // its frames go on: a held scene draws only what changed
+      await pg.waitForFunction('window.__flight && window.__flight.ready && window.__ck.state().start === "ramp_cold" && window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 });
+      await reveal(pg, '[data-walk]', (q) => pg.tap(q)); await pg.tap('[data-walk]'); await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 10000 });
       await pg.evaluate((i) => window.__flight.walk.setArea(i), AREAS.findIndex((A) => POINTS.some((q) => q.id === 'right_sump' && q.area === A.id))); await pg.waitForTimeout(800);
       const q = await pg.evaluate(() => {
         window.__flight.walk.openCard('right_sump'); const c = document.querySelector('.fl-walk-card'), b = document.querySelector('.fl-walk-bar');

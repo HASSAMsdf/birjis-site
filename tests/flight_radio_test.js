@@ -20,6 +20,7 @@ const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.bin': 'application/octet-stream' };
 const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
 const SIZES = [{ w: 1280, h: 800, touch: false }, { w: 844, h: 390, touch: true }];
+const { SOLO, reveal } = require('./lib/ck_page.cjs');
 const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
 
@@ -59,7 +60,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     await pg.route('**/api/cockpit/1', (r) => { ck++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: STUB, facts: {} }) }); });
     const ev = (f, a) => pg.evaluate(f, a);
     const press = async (x, y) => { if (sz.touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
-    const pressSel = async (sel) => { await ev((q) => { const e = document.querySelector(q); if (e && e.closest('.fl-radio')) e.scrollIntoView({ block: 'center' }); }, sel); const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
+    const pressSel = async (sel) => { if (sel !== '[data-panel]') await reveal(pg, sel, pressSel); await ev((q) => { const e = document.querySelector(q); if (e && e.closest('.fl-radio')) e.scrollIntoView({ block: 'center' }); }, sel); const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
     const frames = async (n = 3) => { const f0 = await ev(() => window.__flight.state().frames); await pg.waitForFunction((f) => window.__flight.state().frames >= f, f0 + n, { timeout: 30000 }).catch(() => {}); };
     const simT = () => ev(() => window.__sim.state().t);
     const shot = async (name) => { shotN++; await pg.screenshot({ path: path.join(SHOTS, `radio-${tag}-${shotN}-${name}.png`) }); };
@@ -92,13 +93,14 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       return ev(() => { const c = window.__flight.sys.out.av.radio.com1; return { act: c.act, stby: c.stby }; });
     }
     try {
-      await pg.goto(U + '/c172/flight/#fly-ramp_run');
+      await pg.goto(U + SOLO + '#fly-ramp_run');
       await pg.waitForFunction('window.__flight && window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 90000 });
       await pg.waitForFunction('window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 }).catch(() => {});
       await frames(3);
       // ---- the radio button and the card
+      await reveal(pg, '[data-radio]', pressSel);
       const b0 = await ev(() => { const F = window.__flight, e = document.querySelector('[data-radio]'), r = e.getBoundingClientRect(); return { has: !!F.radio, hidden: e.hidden, w: r.width, h: r.height, info: F.radio && F.radio.info(), com1: { ...F.sys.out.av.radio.com1 }, mic: F.sys.out.av.audio.mic }; });
-      ok(b0.has && !b0.hidden && b0.w >= 44 && b0.h >= 44, `${tag} the radio button in the flight bar: shown, ${b0.w}x${b0.h} px`);
+      ok(b0.has && !b0.hidden && b0.w >= 44 && b0.h >= 44, `${tag} the radio button in the drawer: shown, ${b0.w}x${b0.h} px`);
       ok(b0.info && b0.info.apt === 'XSDR' && b0.info.kind === 'towered' && b0.info.place === 'ramp' && b0.com1.powered && b0.mic === 'COM1',
         `${tag} at the ramp: field ${b0.info && b0.info.apt}, ${b0.info && b0.info.kind}, at the ${b0.info && b0.info.place}; COM1 ${b0.com1.act} powered ${b0.com1.powered}, MIC ${b0.mic}`);
       await pressSel('[data-radio]');
@@ -177,7 +179,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       await pressSel('[data-rtower]'); await frames(2);
       // ---- closing: the close key, then Escape
       await pressSel('[data-rclose]'); await frames(2);
-      const x1 = await ev(() => ({ open: window.__flight.radio.isOpen, hidden: document.querySelector('.fl-radio').hidden, pressed: document.querySelector('[data-radio]').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.hasAttribute('data-radio') }));
+      const x1 = await ev(() => ({ open: window.__flight.radio.isOpen, hidden: document.querySelector('.fl-radio').hidden, pressed: document.querySelector('[data-radio]').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.hasAttribute(document.querySelector('.fl-panel').hidden ? 'data-panel' : 'data-radio') }));
       ok(!x1.open && x1.hidden && x1.pressed === 'false' && x1.focus, `${tag} the close key: closed, the bar button not pressed, focus back on it ${x1.focus}`);
       if (!sz.touch) {
         await pressSel('[data-radio]'); await frames(3);

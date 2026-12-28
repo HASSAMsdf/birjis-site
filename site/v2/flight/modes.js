@@ -29,7 +29,7 @@
 //   sliders and its line (turn rate, the standard-rate chip, the VSI against the true vertical speed) reads the aircraft, the
 //   failures act on the flying aircraft's systems as on the cockpit screen, and the hints leave out the line that says the
 //   displays draw a representative flight. null (the cockpit screen) = the sliders, as before.
-import { esc, bidi, factHTML, controlsList, hotspotList } from "./ui.js";
+import { esc, bidi, factHTML, controlsList, hotspotList, LOCK_SVG } from "./ui.js";
 import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
 
@@ -40,7 +40,7 @@ export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
 // display. [x0, y0, x1, y1] in panel units (1600 x 900): the PFD and MFD bezels and the audio panel as embed.js draws them.
 export const FRAME_RECTS = { pfd: [30, 80, 640, 535], mfd: [760, 80, 1370, 535], audio_panel: [650, 80, 750, 535] };
-const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع يحتاج كود تفعيل</h3><p class="muted">الاستكشاف مفتوح للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال تنفتح بكود قسم سيسنا 172.</p><a class="btn" href="/account/?next=%2Fc172%2Fflight%2F#code">عندي كود</a></div>`;
+const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">${LOCK_SVG}</div><h3>هذا الوضع يحتاج كود تفعيل</h3><p class="muted">الاستكشاف مفتوح للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال تنفتح بكود قسم سيسنا 172.</p><a class="btn" href="/account/?next=%2Fc172%2Fflight%2F#code">عندي كود</a></div>`;
 const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
 // ---- pure helpers (tests/sim/modes.test.mjs)
@@ -329,7 +329,7 @@ export function createModes(o = {}) {
   const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, rate: 0 };
   let live = null;   // free flight: () => the flying aircraft's readings (setLive); the sliders and simView are not used then
   const LV = { rate: 0, vsShown: 0, vs: 0, lag: false };   // the last readings of the aircraft (live), for the mode's line
-  const LIVE_NOTE = "في الطيران الحر تعرض الشاشات طائرتك كما تطير، لذلك لا منزلقات هنا (هي في شاشة القمرة). هذا السطر من طيرانك الآن:";
+  const LIVE_NOTE = "في الطيران الحر تعرض الشاشات طائرتك كما تطير، لذلك لا منزلقات هنا (تظهر في «استكشاف» والطائرة على الأرض). هذا السطر من طيرانك الآن:";
   let failLast = "", outAcc = 0, outHtml = "", hintHtml = "";
   const failOn = (f) => failIsOn(sys, f);
   const FAILS = () => failList(variant).map((f) => [f, FAIL_AR[f]]);

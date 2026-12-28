@@ -2,8 +2,8 @@
 // Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
 // units sit inside <bdi dir="ltr">.
 //
-// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot?, sheetRoot? }) ->
-//   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
+// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot?, sheetRoot?, toastRoot? }) ->
+//   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool), suspend(bool) (the page out of sight),
 //     cardId, sheetIds, el, destroy() }
 //   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
 //   hotspots  content/c172/cockpit.json (or its hotspots array): the «اقرأ عنه» text of each element's "hotspot"
@@ -16,6 +16,7 @@
 //             its mode panel, decision ق57)
 //   sheetRoot when given, the bottom sheet is put there too (in a host of its own; the flight screen docks it over its mode panel,
 //             decision ق140, so that it never covers the flight controls on the stage's edges); the toast then stays where it is
+//   toastRoot when given, the toast is put there, in the page's flow (main.js: the column of words over the scene)
 // card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
@@ -45,6 +46,10 @@
 
 import { LABELS } from "./layout.js";
 
+// the page's small icons inside text (one set, drawn in the text's colour)
+export const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg>';
+export const WARN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 2.8 20h18.4L12 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.6M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+export const HINT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18.5h6M10 21.5h4M8.5 15.5a6.5 6.5 0 1 1 7 0c-.6.4-1 .9-1 1.6h-5c0-.7-.4-1.2-1-1.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // An Arabic text as HTML, escaped, with each Latin run (a name such as «A/P TRIM DISC», «AVN BUS 2», «MFD») inside its own <bdi>
 // (the rule of site/v2/render.mjs): a neutral beside it (a bracket, «؟», «:») then keeps its place in the Arabic sentence. A run
@@ -610,6 +615,8 @@ export function createUI(opts = {}) {
   if (dock) { dock.append(cardEl); opts.cardRoot.append(dock); }
   const sheetDock = opts.sheetRoot ? mk("div", "fl-ui fl-ui-dock fl-sheet-dock", { dir: "rtl", lang: "ar" }) : null;
   if (sheetDock) { sheetDock.append(sheetEl); opts.sheetRoot.append(sheetDock); }
+  // opts.toastRoot: the toast stands in the page's own column of words over the scene, so that it never lies over another one
+  if (opts.toastRoot) opts.toastRoot.append(toastEl);
   let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
   // opts.extra(c, sys) -> HTML added under an element's card and refreshed with it (the MFD checklists' Arabic panel, chk_panel.js)
   let extraSig = "";
@@ -1040,6 +1047,7 @@ export function createUI(opts = {}) {
   // transform: 100% down when the sheet opens with motion on), which put the toast over the sheet (review of B5). The observer
   // follows a sheet whose height changes while it is open (a section refreshed, the screen turned).
   function placeToast() {
+    if (opts.toastRoot) return;
     let h = S && !sheetEl.hidden && !sheetDock ? sheetEl.offsetHeight : 0;   // a docked sheet is not under the toast
     // an open card docked at the foot of an upright screen: above it too (a card in the side column does not reach under the toast's middle)
     const r = cardEl.hidden ? null : cardEl.getBoundingClientRect();
@@ -1071,6 +1079,7 @@ export function createUI(opts = {}) {
   return {
     card, closeCard, sheet, closeSheet: () => closeSheet(false), update, toast, feedback,
     setMuted(m) { muted = !!m; },
+    suspend(off) { try { if (ac && off && ac.state === "running") ac.suspend(); else if (ac && !off && ac.state === "suspended") ac.resume(); } catch {} },
     get cardId() { return cardId; },
     get sheetIds() { return S ? S.ids.slice() : null; },
     el: host,
@@ -1084,7 +1093,7 @@ export function createUI(opts = {}) {
       document.removeEventListener("keydown", onGesture, true);
       try { ac?.close(); } catch {}
       try { sheetRO?.disconnect(); } catch {}
-      host.remove(); dock?.remove(); sheetDock?.remove();
+      host.remove(); toastEl.remove(); dock?.remove(); sheetDock?.remove();
     },
   };
 }
