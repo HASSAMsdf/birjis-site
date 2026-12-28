@@ -1911,11 +1911,18 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     return v;
   }
   // the words over the scene never lie on the runway (ق201): in the pilot's eye they take the taller of its two empty rooms,
-  // the sky over the horizon (an upright phone) or the glareshield under the windshield (a stage lying down); elsewhere the top
+  // the sky over the horizon (an upright phone) or the glareshield under the windshield (a stage lying down), there between the touch
+  // controls beside it; elsewhere the top
   function placeWords() {
     const f = S.view === "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye" && rig.fly;
-    const y = f && f.pfd && f.pfd.y - f.glare > f.horizon ? Math.round(f.glare) + 6 : null;
-    if (y !== S.wordsY) { S.wordsY = y; const st = app.querySelector(".fl-mstack").style; if (y == null) st.removeProperty("--words"); else st.setProperty("--words", `${y}px`); }
+    const y = f && f.pfd && f.pfd.y - f.glare > f.horizon ? Math.round(f.glare) + (h > 480 ? 6 : 2) : null;
+    let half = w / 2;
+    if (y != null) for (const z of Object.values(f.zones || {})) if (z.y < f.pfd.y && z.y + z.h > y) half = Math.min(half, z.x + z.w / 2 < w / 2 ? w / 2 - z.x - z.w : z.x - w / 2);
+    const sig = y == null ? "" : `${y}px ${Math.round(2 * half) - 16}px`;
+    if (sig === S.wordsAt) return;
+    S.wordsAt = sig;
+    const st = app.querySelector(".fl-mstack").style, [top, wide] = sig.split(" ");
+    for (const [k, v] of [["--words", top], ["--words-w", wide]]) if (v) st.setProperty(k, v); else st.removeProperty(k);
   }
   // the small HTML over the scene, written only when it changes: the walk-around's button, the hint, the state chip, the pause button
   function flyChrome() {

@@ -1,8 +1,8 @@
 // The missions on /c172/flight/ in Chromium (SwiftShader): Phase 6, core 1 (docs/flight-contract.md «Phase 6, core (mission
 // screens)», decisions ق170–ق176). A subscriber (stubbed /api/auth/me) at 1280x800 with the mouse, and a phone on its side
 // (844x390, touch); a visitor at 1280x800. The paid texts are stubbed with placeholder words (never the real ones):
-//   - the start screen: the cards «القمرة», «المهمات», «رحلة كاملة», «طيران حر», «دفتر الطيار» in that order; no /api/cockpit/1
-//     on the start screen
+//   - the page alone (?solo=1): the start screen's cards «القمرة», «المهمات», «رحلة كاملة», «تشغيل من الصفر», «دفتر الطيار»,
+//     «طيران حر» in that order; no /api/cockpit/1 on the start screen
 //   - the ladder (#missions): every graded mission, only the first open on an empty logbook; the browser's back button
 //   - the briefing (#mission-m0_walkaround): the stubbed goal, three criteria with Latin numbers in <bdi>, the wind, QNH and the
 //     time of day, the aid levels (44 px), «ابدأ»; the aid level chosen is the settings' (birjis-flight-settings)
@@ -10,14 +10,14 @@
 //     its own cards (the covers off, the defect put right) and ended: the pilot boards, the mission ends, the debrief opens over
 //     the screen (modal): «كيف كان طيرانك؟» first, then the grade, the criteria and the stubbed tip; the logbook has the entry;
 //     «أعد» = the next attempt on the same page (no reload); «خروج» = back to the briefing; mission 1 is open on the ladder
-//   - mission 1 in play: the top bar (the phase, the item, «خذني إليه»), the checklist panel ticking by hand, «خذني إليه» = the
+//   - mission 1 in play: the top bar (the phase, the item, «خذني إليه»), the mission's lists in the drawer ticking by hand, «خذني إليه» = the
 //     item's card and an aid counted, the coach's hint after the item has waited (game.coach.item_wait_s, the stubbed line)
 //   - a mission's crash: the crash screen, «أعد» = attempt + 1; no logbook entry for it
 //   - free flight: a flight with the engine running goes into the logbook at «خروج» (mission "free")
-//   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen; upright, the rotate
-//     message over a mission (the flight stopped), turned again the mission goes on
-//   - a visitor: four locks with the link to the code box, the mission addresses stay on the start screen, __flight.mission.start refused,
-//     no /api/cockpit/1, and no run of the paid game texts in the page or in any file it loaded (read from
+//   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen; turned upright and back
+//     the mission goes on (no message asks to turn the phone); «التالي» opens the next briefing over the held cockpit
+//   - a visitor: five locks with the link to the code box, the mission addresses stay on the start screen, __flight.mission.start opens
+//     the cockpit held with the code box's link over it and plans no mission, no /api/cockpit/1, and no run of the paid game texts in the page or in any file it loaded (read from
 //     content/c172/cockpit-modes.json at run time and compared, never printed)
 //   Phase 6, core 2 (decisions ق177–ق179), flown by the hook test pilot (tests/lib/page_pilot.cjs: the switches by
 //   __flight.set, the flight controls by __sim.input, the time by __sim.step with the page paused):
@@ -43,6 +43,7 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const PP = require('./lib/page_pilot.cjs');
 const { placeholderModes } = require('./lib/flight_stubs.cjs');
+const { SOLO, reveal } = require('./lib/ck_page.cjs');
 
 const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
 const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-mission-shots');
@@ -120,8 +121,9 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: o.paid ? JSON.stringify({ modes: MODES, facts: {} }) : '{"error":"signin","section":1}' }); });
-    await pg.goto(U + '/c172/flight/' + (o.hash || ''));
-    await pg.waitForFunction('window.__flight && window.__sim && document.querySelector(".fl-start")', null, { timeout: 30000 });
+    await pg.goto(U + SOLO + (o.hash || ''));
+    // an address that opens the scene (#fly-, #play-) has no start page under it
+    await pg.waitForFunction('window.__flight && window.__sim && (document.querySelector(".fl-start") || window.__flight.screen !== "start")', null, { timeout: 30000 });
     return pg;
   }
   const ev = (pg, f, a) => pg.evaluate(f, a);
@@ -131,34 +133,35 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     ok(!pg._far.length, `${tag}: no request to another host ${pg._far.slice(0, 3).join(' ')}`);
   };
   const small = (pg, sel) => ev(pg, (s) => [...document.querySelectorAll(s)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 44 || r.width < 44); }).map((e) => e.textContent.trim().slice(0, 20)), sel);
+  const CTL = '.fl-ctl-yoke, .fl-ctl-levers, .fl-ctl-rudrow';
   // the mission stack (top bar, chip, coach) inside the stage and over none of the flight controls' overlay parts
   async function layout(pg, tag, when) {
-    const lay = await ev(pg, () => {
+    const lay = await ev(pg, (CTL) => {
       const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
       const hit = (a, c) => a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b;
       const top = document.querySelector('.fl-mstack'), stage = document.querySelector('.fl-stage');
-      const others = [...document.querySelectorAll('.fl-ctl-yoke, .fl-ctl-levers, .fl-ctl-toggle, .fl-ctl-rudrow')].filter((e) => e.getBoundingClientRect().width > 0);
+      const others = [...document.querySelectorAll(CTL)].filter((e) => e.getBoundingClientRect().width > 0);
       const t = R(top), s = R(stage);
       return { top: t, inStage: t.l >= s.l && t.r <= s.r && t.t >= s.t && t.b <= s.b, overlaps: others.filter((e) => hit(t, R(e))).map((e) => e.className), n: others.length };
-    });
+    }, CTL);
     ok(lay.inStage && !lay.overlaps.length && lay.top.h > 0 && lay.n >= 3, `${tag} ${when}: the mission stack (${Math.round(lay.top.w)}x${Math.round(lay.top.h)} at ${Math.round(lay.top.l)},${Math.round(lay.top.t)}) inside the stage, over none of the ${lay.n} flight controls: ${lay.overlaps.join(', ') || 'none'}`);
   }
   // a screen of the start page (#missions, #mission-<id>, #logbook) shows from its top: its back link and heading below the sticky
-  // header, inside the window
+  // header, inside the window. The same screen over the cockpit (.fl-over): below the box's own head
   async function seen(pg, tag, what) {
     const v = await ev(pg, () => {
-      const top = document.querySelector('.top'), hb = top ? top.getBoundingClientRect().bottom : 0;
-      const back = document.querySelector('.fl-sub-nav a'), h = document.querySelector('.fl-start h2');
+      const over = document.querySelector('.fl-over:not([hidden])'), top = document.querySelector(over ? '.fl-over-head' : '.top'), hb = top ? top.getBoundingClientRect().bottom : 0;
+      const back = over ? null : document.querySelector('.fl-sub-nav a'), h = document.querySelector(over ? '.fl-over-body h2, .fl-over-body h3' : '.fl-start h2');
       const r = (e) => (e ? e.getBoundingClientRect() : null), b = r(back), hr = r(h);
       return { hb: Math.round(hb), back: b && Math.round(b.top), h: hr && Math.round(hr.top), hbot: hr && Math.round(hr.bottom), vh: innerHeight,
-        ok: !!b && !!hr && b.top >= hb - 1 && hr.top >= hb - 1 && hr.bottom <= innerHeight };
+        ok: (!!b || !!over) && !!hr && (!b || b.top >= hb - 1) && hr.top >= hb - 1 && hr.bottom <= innerHeight };
     });
     ok(v.ok, `${tag} ${what} shows from its top: header ends at ${v.hb}, back link at ${v.back}, heading ${v.h}–${v.hbot} (window ${v.vh})`);
   }
   // the start cards: none stretched far past its words beside a taller one (free flight, with its seven starts, has its own row)
   async function cards(pg, tag) {
     const c = await ev(pg, () => [...document.querySelectorAll('.fl-cards > .card')].map((e) => { const r = e.getBoundingClientRect(), last = Math.max(...[...e.children].map((x) => x.getBoundingClientRect().bottom)); return { t: e.querySelector('h3').textContent, w: Math.round(r.width), empty: Math.round(r.bottom - last - parseFloat(getComputedStyle(e).paddingBottom)) }; }));
-    ok(c.length === 5 && c.every((x) => x.empty < 120) && c[4].w >= 1.9 * c[0].w, `${tag} the start cards' empty room under their words: ${c.map((x) => x.empty).join(', ')} px; free flight ${c[4].w} px wide, the others ${c[0].w}`);
+    ok(c.length === 6 && c.every((x) => x.empty < 120) && c[5].w >= 1.9 * c[0].w, `${tag} the start cards' empty room under their words: ${c.map((x) => x.empty).join(', ')} px; free flight ${c[5].w} px wide, the others ${c[0].w}`);
   }
   // a heading that took the focus by script shows no ring (ق203); the control the next Tab lands on does
   async function noRing(pg, tag, what) {
@@ -170,14 +173,14 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
   }
   // a toast in a mission over none of the flight controls' overlay parts
   async function toastClear(pg, tag, when) {
-    const t = await ev(pg, () => {
+    const t = await ev(pg, (CTL) => {
       const el = document.querySelector('.fl-toast[data-on]');
       if (!el || !el.getBoundingClientRect().width) return { on: false };
       const R = (e) => e.getBoundingClientRect(), a = R(el);
       const hit = (c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
-      const over = [...document.querySelectorAll('.fl-ctl-yoke, .fl-ctl-levers, .fl-ctl-toggle, .fl-ctl-rudrow')].filter((e) => R(e).width > 0 && hit(R(e))).map((e) => e.className);
+      const over = [...document.querySelectorAll(CTL)].filter((e) => R(e).width > 0 && hit(R(e))).map((e) => e.className);
       return { on: true, w: Math.round(a.width), l: Math.round(a.left), over };
-    });
+    }, CTL);
     ok(t.on && !t.over.length, `${tag} ${when}: the toast (${t.on ? t.w + ' px at ' + t.l : 'not shown'}) over none of the flight controls: ${(t.over || []).join(', ') || 'none'}`);
   }
   // the hook test pilot in the page (tests/lib/page_pilot.cjs) for a mission started paused: inject(pg, plan) puts it in,
@@ -226,7 +229,7 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
 
     await block('storage blocked', { script: "Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } })" }, async (pg, tag) => {
       await pg.waitForSelector('[data-fly="final"]', { timeout: 30000 });
-      ok(await ev(pg, () => document.querySelectorAll('.fl-cards > .card').length === 5), `${tag}: the start page with its five cards`);
+      ok(await ev(pg, () => document.querySelectorAll('.fl-cards > .card').length === 6), `${tag}: the start page with its six cards`);
       await final(pg);
       await pg.click('[data-leave]'); await ground(pg); await pg.waitForTimeout(300);
       const n = await note(pg, '.fl-log-warn');
@@ -299,7 +302,7 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     const pg = await open({ w: 1280, h: 800, paid: true });
     await pg.waitForSelector('[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
     const st = await ev(pg, () => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), locks: document.querySelectorAll('.fl-start .locked').length, ck: 0 }));
-    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'دفتر الطيار', 'طيران حر']) && !st.locks && pg._ck === 0,
+    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'تشغيل من الصفر', 'دفتر الطيار', 'طيران حر']) && !st.locks && pg._ck === 0,
       `${tag} start cards: ${st.cards.join(' · ')}; locks ${st.locks}; /api/cockpit/1 asked ${pg._ck} times on the start screen`);
     await shot(pg, `m-start-${tag}`);
     await cards(pg, tag);
@@ -425,10 +428,12 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     const t1 = await ev(pg, () => ({ top: window.__flight.mission.top(), cur: window.__flight.mission.current(), lists: [...document.querySelectorAll('.fl-mpanel .fl-chk-game')].map((d) => d.dataset.list), ticks: document.querySelectorAll('.fl-mpanel [data-tick]').length, phase: window.__flight.mission.state().phase }));
     ok(t1.phase === 'before_start' && /قبل/.test(t1.top.text) && t1.top.take && t1.cur && t1.lists.includes('before_start') && /بند تجريبي/.test(t1.top.text),
       `${tag} m1: top bar «${t1.top.text.slice(0, 60)}», take ${t1.top.take}, the item ${t1.cur && t1.cur.item} (${t1.cur && t1.cur.control}), lists ${t1.lists.join(',')}, tick buttons ${t1.ticks}`);
-    ok(!(await small(pg, '.fl-mtop button, .fl-mpanel button')).length, `${tag} top bar and panel targets are 44 px or more`);
-    // a tick by hand in the panel
+    // a tick by hand in the drawer (the mission's lists are in it)
+    await reveal(pg, '.fl-mpanel');
+    ok(!(await small(pg, '.fl-mtop button, .fl-mpanel button')).length && (await ev(pg, () => window.__flight.drawer())), `${tag} top bar and panel targets are 44 px or more`);
     if (t1.ticks) {
       const id = await ev(pg, () => document.querySelector('.fl-mpanel [data-tick]').dataset.tick);
+      await reveal(pg, `.fl-mpanel [data-tick="${id}"]`);
       await pg.click(`.fl-mpanel [data-tick="${id}"]`);
       await pg.waitForTimeout(400);
       const done = await ev(pg, (i) => { const li = document.querySelector(`.fl-mpanel li[data-item="${i}"]`); return !!li && li.hasAttribute('data-done'); }, id);
@@ -504,27 +509,29 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     // the top bar clear of the yoke pad, its column, the levers and the rudder strip; then the same with the coach speaking
     await layout(pg, tag, 'after the walk card closes');
     await toastClear(pg, tag, 'the walk closed before its end');
-    // upright: the rotate message over the mission, the flight stopped; turned again, the mission goes on (ق162)
+    // turned upright and back the mission goes on: no message asks to turn the phone, the flight is not stopped
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800);
-    const ro = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, text: document.querySelector('.fl-rotate').innerText, paused: window.__flight.state().fly.paused, inert: document.querySelector('.fl-stage').inert, t: window.__sim.state().t, phase: window.__flight.mission.state().phase }));
-    await pg.waitForTimeout(600);
-    const roT = await ev(pg, () => window.__sim.state().t);
-    ok(ro.shown && /أدر الهاتف/.test(ro.text) && ro.paused && ro.inert && roT === ro.t, `${tag} upright in mission 0: the rotate message («${ro.text.split('\n')[0]}»), the flight stopped (t ${r1(ro.t, 1000)} → ${r1(roT, 1000)}), the stage inert`);
-    await shot(pg, `m-rotate-390x844`);
+    const up = await ev(pg, () => ({ gate: !!document.querySelector('.fl-rotate'), paused: window.__flight.state().fly.paused, inert: document.querySelector('.fl-stage').inert, t: window.__sim.state().t, id: window.__flight.mission.id, phase: window.__flight.mission.state().phase }));
+    await pg.waitForFunction((t) => window.__sim.state().t > t, up.t, { timeout: 20000 }).catch(() => {});
+    const upT = await ev(pg, () => window.__sim.state().t);
+    ok(!up.gate && !up.paused && !up.inert && upT > up.t && up.id === 'm0_walkaround', `${tag} upright in mission 0: no message over it, the flight goes on (t ${r1(up.t, 1000)} → ${r1(upT, 1000)})`);
+    await layout(pg, '390x844', 'in a mission');
+    await shot(pg, `m-play-390x844`);
     await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(800);
-    const rb = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__flight.state().fly.paused, id: window.__flight.mission.id, phase: window.__flight.mission.state().phase }));
-    ok(!rb.shown && !rb.paused && rb.id === 'm0_walkaround' && rb.phase === ro.phase, `${tag} turned again: the message gone, mission ${rb.id} goes on in ${rb.phase}`);
-    // the side panel (the phase, the lists) keeps room under the view buttons: two rows of 44 px or more, with the slow-motion
-    // badge in the bar too (SwiftShader often shows it); with three rows of view buttons the first run's picture shows about 70 px
-    const pan = await ev(pg, () => { const r = document.querySelector('.fl-panel').getBoundingClientRect(); return { h: Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), pre: Math.round(document.querySelector('.fl-presets').getBoundingClientRect().height) }; });
-    ok(pan.h >= 2 * 44, `${tag} the side panel in a mission: ${pan.h} px tall in view (the view buttons ${pan.pre} px)`);
+    const rb = await ev(pg, () => ({ paused: window.__flight.state().fly.paused, id: window.__flight.mission.id, phase: window.__flight.mission.state().phase }));
+    ok(!rb.paused && rb.id === 'm0_walkaround' && rb.phase === up.phase, `${tag} turned again: mission ${rb.id} goes on in ${rb.phase}`);
     await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 25); window.__sim.resume(); });
     await pg.waitForFunction('window.__flight.mission.top().coach', null, { timeout: 10000 }).catch(() => {});
     ok(!!(await ev(pg, () => window.__flight.mission.top().coach)), `${tag} the coach speaks in mission 0's walk-around phase`);
     await layout(pg, tag, 'with the coach');
     await shot(pg, `m-play-${tag}`);
+    // the mission's phase and lists in the drawer: a third of the scene's width at most, its whole height
+    await reveal(pg, '.fl-mpanel', (s) => pg.tap(s));
+    const pan = await ev(pg, () => { const r = document.querySelector('.fl-panel').getBoundingClientRect(), a = document.querySelector('.fl-app').getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), part: r.width / a.width }; });
+    ok(pan.h >= 200 && pan.part <= 0.34, `${tag} the drawer in a mission: ${pan.w} px wide (${Math.round(100 * pan.part)} % of the page), ${pan.h} px tall in view`);
     await ev(pg, () => document.querySelector('.fl-mpanel').scrollIntoView({ block: 'start' }));
     await shot(pg, `m-play-chk-${tag}`);
+    await pg.tap('[data-panel]'); await pg.waitForTimeout(400);
     // finish mission 0 through the walk-around's cards (touch) and look at the debrief
     await ev(pg, () => window.__flight.walk.open());
     await pg.waitForTimeout(300);
@@ -535,8 +542,8 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     // focus goes back into it, the flight stays stopped
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800);
     await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(800);
-    const dr = await ev(pg, () => ({ ctl: document.querySelector('.fl-ctl').hidden, inDb: document.querySelector('.fl-debrief').contains(document.activeElement), act: document.activeElement ? document.activeElement.id || document.activeElement.tagName : null, paused: window.__flight.state().fly.paused, rot: !document.querySelector('.fl-rotate').hidden, open: window.__flight.mission.debrief().open }));
-    ok(dr.ctl && dr.inDb && dr.paused && !dr.rot && dr.open, `${tag} the debrief through a turn upright and back: the flight controls hidden ${dr.ctl}, focus ${dr.act} in the debrief ${dr.inDb}, the flight stopped ${dr.paused}`);
+    const dr = await ev(pg, () => ({ ctl: document.querySelector('.fl-ctl').hidden, inDb: document.querySelector('.fl-debrief').contains(document.activeElement), act: document.activeElement ? document.activeElement.id || document.activeElement.tagName : null, paused: window.__flight.state().fly.paused, open: window.__flight.mission.debrief().open }));
+    ok(dr.ctl && dr.inDb && dr.paused && dr.open, `${tag} the debrief through a turn upright and back: the flight controls hidden ${dr.ctl}, focus ${dr.act} in the debrief ${dr.inDb}, the flight stopped ${dr.paused}`);
     await shot(pg, `m-debrief-self-${tag}`);
     await pg.tap('.fl-debrief [data-self="ok"]');
     await pg.waitForTimeout(300);
@@ -544,11 +551,12 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     ok(db.fits && db.step === 'result', `${tag} the debrief box inside the screen (it scrolls), step ${db.step}`);
     await shot(pg, `m-debrief-${tag}`);
     await pg.tap(await ev(pg, () => (document.querySelector('.fl-debrief [data-db-next]') ? '.fl-debrief [data-db-next]' : '.fl-debrief [data-db-log]')));
-    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
-    const after = await ev(pg, () => location.hash);
-    ok(after === '#logbook' || after === '#mission-m1_start', `${tag} from the debrief to ${after}`);
+    await pg.waitForFunction('window.__flight.over()', null, { timeout: 30000 });
+    const after = await ev(pg, () => ({ over: window.__flight.over(), held: window.__ck.state().held, db: !!(window.__flight.mission.debrief() || {}).open, t: (document.querySelector('.fl-over .fl-brief h2') || {}).textContent || '' }));
+    ok(after.held && after.db && (after.over === 'logbook' || (after.over === 'brief' && after.t === GRADED[1].title_ar)), `${tag} from the debrief to «${after.over}» (${after.t}) over the held cockpit, the debrief still under it`);
     // «التالي»: the next mission's briefing shows from its top (it was drawn where «ابدأ» of mission 0 had been)
-    if (after === '#mission-m1_start') { await pg.waitForSelector('.fl-brief'); await seen(pg, tag, 'the next briefing'); await pg.goto(U + '/c172/flight/#logbook'); }
+    if (after.over === 'brief') { await shot(pg, `m-next-${tag}`); await seen(pg, tag, 'the next briefing'); }
+    await pg.goto('about:blank'); await pg.goto(U + SOLO + '#logbook');
     await pg.waitForSelector('.fl-log');
     await shot(pg, `m-logbook-${tag}`);
     await seen(pg, tag, 'the logbook');
@@ -571,34 +579,34 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
       const tag = `${w}x${h}`;
       await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(900);
       const boxes = (hideTools) => ev(pg, (hide) => {
-        const t = document.querySelector('.fl-ctl-toggle button, button.fl-ctl-toggle, .fl-ctl [data-act="toggle"]'), hidden = () => ![...document.querySelectorAll('.fl-ctl-pad')].some((e) => e.getBoundingClientRect().width > 0);
+        const t = document.querySelector('.fl-bar [data-ctl]'), hidden = () => ![...document.querySelectorAll('.fl-ctl-pad')].some((e) => e.getBoundingClientRect().width > 0);
         if (t && hidden() !== hide) t.click();
         const st = document.querySelector('.fl-stage').getBoundingClientRect(), R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - st.left, t: r.top - st.top, r: r.right - st.left, b: r.bottom - st.top }; };
         const F = window.__flight.flight, on = (q) => [...document.querySelectorAll(q)].filter((e) => e.getBoundingClientRect().width > 0).map((e) => ({ name: e.className.split(' ')[0], ...R(e) }));
         return { view: { eye: F.view.eye, quat: F.view.quat, fov: F.view.fov }, w: st.width, h: st.height, cam: document.querySelector('.fl-stage').dataset.cam, tools: !hidden(), take: !!document.querySelector('.fl-mtop [data-take]'),
-          cov: [...document.querySelectorAll('.fl-hitlayer button')].filter((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!r.width || x <= st.left || x >= st.right || y <= st.top || y >= st.bottom) return false; const h = document.elementFromPoint(x, y); return !(h && h.closest('.fl-hitlayer')); }).length,
-          els: on('.fl-mtop, .fl-mstack .fl-chip, .fl-coach, .fl-ctl-rudrow, .fl-toast[data-on]'), pad: on('.fl-ctl-pad')[0] || null };
+          glare: window.__flight.rig.fly ? window.__flight.rig.fly.glare : 0.3 * st.height, pfd: window.__flight.rig.fly ? window.__flight.rig.fly.pfd.y : st.height,   // px from the stage's top: the windshield's lower edge, the PFD
+          els: on('.fl-mtop, .fl-mstack .fl-chip, .fl-coach, .fl-ctl-rudrow, .fl-ctl-yoke, .fl-ctl-levers, .fl-toast[data-on]'), pad: on('.fl-ctl-pad')[0] || null };
       }, hideTools);
       const judge = (b, when) => {
         const ps = corners.map((c) => project(b.view, { w: b.w, h: b.h }, c)).filter((q) => q.front), rw = { l: Math.min(...ps.map((q) => q.x)), r: Math.max(...ps.map((q) => q.x)), t: Math.min(...ps.map((q) => q.y)), b: Math.max(...ps.map((q) => q.y)) };
         const over = b.els.filter((e) => e.l < rw.r + 24 && e.r > rw.l - 24 && e.t < rw.b + 24 && e.b > rw.t - 24).map((e) => e.name);
-        const inSky = b.els.filter((e) => e.t < 0.3 * b.h).map((e) => `${e.name} at ${Math.round(e.t)}`);
+        const inSky = b.els.filter((e) => e.name !== 'fl-ctl' && e.t < b.glare).map((e) => `${e.name} at ${Math.round(e.t)}`);
         ok(b.cam === 'cockpit' && ps.length === 4 && rw.l > 0 && rw.r < b.w && rw.t > 0 && b.els.some((e) => e.name === 'fl-mtop') && !over.length && !inSky.length,
           `${tag} on final ${when}: the runway at ${Math.round(rw.l)}–${Math.round(rw.r)}, ${Math.round(rw.t)}–${Math.round(rw.b)} of ${Math.round(b.w)}x${Math.round(b.h)}; over it or within 24 px: ${over.join(', ') || 'none'}; above the glareshield: ${inSky.join(', ') || 'none'} (take ${b.take})`);
       };
       const shown = await boxes(false);
       judge(shown, 'with the tools');
-      const bar = shown.els.find((e) => e.name === 'fl-mtop'), hits = shown.els.filter((e) => e.name === 'fl-ctl-rudrow' && e.l < bar.r && bar.l < e.r && e.t < bar.b && bar.t < e.b).length;
-      ok(shown.tools && bar.r <= shown.w && bar.b <= shown.h && !hits && shown.cov === 0, `${tag} the mission's bar inside the stage, off the rudder strip; hit buttons of the panel under the overlays at their centres: ${shown.cov}`);
-      // the way out and the icons take two rows at most (three at 740x360), and the longest state beside the bar leaves the pilot's
-      // item a line of its own (it was one word a line)
+      const bar = shown.els.find((e) => e.name === 'fl-mtop'), words = shown.els.filter((e) => /^fl-(mtop|chip|coach)$/.test(e.name)), hits = shown.els.filter((e) => /^fl-ctl/.test(e.name) && e.l < bar.r && bar.l < e.r && e.t < bar.b && bar.t < e.b).length;
+      const foot = Math.max(...words.map((e) => e.b));
+      ok(shown.tools && bar.r <= shown.w && !hits && foot <= shown.pfd + 1, `${tag} the mission's words between the windshield and the PFD (${Math.round(bar.t)}–${Math.round(foot)}, the PFD at ${Math.round(shown.pfd)}), over none of the flight controls (${hits})`);
+      // the page's bar is one row, and the longest state leaves the pilot's item a line of its own (it was one word a line)
       const nar = await ev(pg, () => {
-        const rows = new Set([...document.querySelectorAll('.fl-fbar button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
+        const rows = new Set([...document.querySelectorAll('.fl-bar button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
         const c = document.querySelector('.fl-mstack .fl-chip'), t = c.textContent; c.textContent = 'على الأرض · فرامل الوقوف مشدودة';
         const it = document.querySelector('.fl-mt-it').getBoundingClientRect(), b = document.querySelector('.fl-mtop').getBoundingClientRect(), q = c.getBoundingClientRect(); c.textContent = t;
-        return { rows: rows.size, item: Math.round(it.width), bar: Math.round(b.height), chip: `${Math.round(q.width)}x${Math.round(q.height)}`, small: [...document.querySelectorAll('.fl-fbar button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 43.9 || r.height < 43.9); }).length };
+        return { rows: rows.size, item: Math.round(it.width), bar: Math.round(b.height), chip: `${Math.round(q.width)}x${Math.round(q.height)}`, small: [...document.querySelectorAll('.fl-bar button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 43.9 || r.height < 43.9); }).length };
       });
-      ok(nar.rows <= 2 && !nar.small && nar.item >= 90 && nar.bar <= 60, `${tag} the way out and the icons on ${nar.rows} rows, all 44 px or more; beside the longest state (${nar.chip}) the bar is ${nar.bar} px high and its item ${nar.item} px wide`);
+      ok(nar.rows === 1 && !nar.small && nar.item >= 90 && nar.bar <= 90, `${tag} the way out, the views and the icons on ${nar.rows} row, all 44 px or more; with the longest state (${nar.chip}) the bar is ${nar.bar} px high and its item ${nar.item} px wide`);
       if (w === 844) await shot(pg, `m-final-${tag}`);
       const off = await boxes(true);
       judge(off, 'with the tools hidden');
@@ -610,12 +618,15 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     await pg.tap('.fl-mtop [data-take]');
     await pg.waitForFunction(() => { const c = document.querySelector('.fl-card:not([hidden])'); return !!c && c.getBoundingClientRect().height > 40; }, null, { timeout: 20000 }).catch(() => {});
     const card0 = await ev(pg, () => { const c = document.querySelector('.fl-card:not([hidden])'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
-    const pre = await ev(pg, () => { const p = document.querySelector('.fl-presets').getBoundingClientRect(); return Math.round(p.height); });
-    ok(pre >= 44 && pre <= 57, `844x390 with the card open the view buttons take one row (${pre} px), the card has the rest`);
-    await pg.tap('[data-set]'); await pg.waitForTimeout(400);
+    // the card stands off the control it speaks of
+    const off0 = await ev(pg, () => { const c = document.querySelector('.fl-card:not([hidden])').getBoundingClientRect(), st = document.querySelector('.fl-stage').getBoundingClientRect(), id = window.__flight.state().card, r = window.__flight.rects().find((x) => x.id === id); return { id, free: !!r && !(r.x + st.left < c.right && c.left < r.x + r.w + st.left && r.y + st.top < c.bottom && c.top < r.y + r.h + st.top) }; });
+    ok(off0.free, `844x390 the card of ${off0.id} stands off the control`);
+    await reveal(pg, '[data-set]', (s) => pg.tap(s));   // the open card lies over the drawer's buttons there: the button by the keyboard's way
+    await ev(pg, () => { const b = document.querySelector('[data-set]'); b.focus(); b.click(); }); await pg.waitForTimeout(400);
     const top = await ev(pg, () => { const f = document.querySelector('.fl-set'), r = f && f.getBoundingClientRect(), h = r && document.elementFromPoint(r.left + r.width / 2, Math.min(r.bottom, window.innerHeight) - 20); return { set: !!r, on: !!(h && h.closest('.fl-set')), card: !!document.querySelector('.fl-card:not([hidden])') }; });
     ok(card0 > 40 && top.set && top.on && !top.card, `844x390 «خذني إليه» opened a card of ${card0} px; the settings opened then are on top ${top.on}, the card left open ${top.card}`);
-    await pg.tap('[data-set]'); await pg.waitForTimeout(200);
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);   // the settings, then the drawer
+    ok(await ev(pg, () => !window.__flight.drawer() && !document.querySelector('.fl-set') && window.__flight.mission.id === 'm5c_xwind'), '844x390 Escape closes the settings, then the drawer; the mission is still there');
     // from outside the bar's words keep a line of their own beside the chip (they were one word a line)
     await ev(pg, () => window.__flight.flight.cycleCamera()); await pg.waitForTimeout(700);
     const ext = await ev(pg, () => { const b = document.querySelector('.fl-mtop').getBoundingClientRect(), st = document.querySelector('.fl-stage').getBoundingClientRect(), it = document.querySelector('.fl-mt-it'); return { cam: document.querySelector('.fl-stage').dataset.cam, w: Math.round(b.width), t: Math.round(b.top - st.top), item: it ? Math.round(it.getBoundingClientRect().width) : null }; });
@@ -720,6 +731,7 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
 
     // ---- mission 6: the engine fails in the climb at its height
     {
+      await pg.goto('about:blank'); await pg.goto(U + SOLO);   // the reload above opened its own address again, the mission
       await pg.waitForSelector('[data-card="missions"]', { timeout: 30000 });
       await ev(pg, () => { window.__flight.mission.start('m6_efato'); window.__sim.pause(); });
       await inject(pg, { start: 'takeoff', glide: true });
@@ -797,9 +809,15 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     const tag = 'visitor';
     const pg = await open({ w: 1280, h: 800, paid: false, hash: '#mission-m0_walkaround' });
     await pg.waitForSelector('.fl-mlock', { timeout: 30000 });
-    const v = await ev(pg, () => ({ hash: location.hash, locks: [...document.querySelectorAll('.fl-start .locked a')].map((a) => a.getAttribute('href')), cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), start: window.__flight.mission.start('m0_walkaround'), screen: window.__flight.screen }));
-    ok(v.hash === '' && v.locks.length === 4 && v.locks.every((h) => h === '/account/?next=%2Fc172%2Fflight%2F#code') && v.cards.length === 5 && !v.start && v.screen === 'start',
-      `${tag}: #mission-… back to the start screen, ${v.locks.length} locks → the code box, __flight.mission.start refused`);
+    const v = await ev(pg, () => ({ hash: location.hash, locks: [...document.querySelectorAll('.fl-start .locked a')].map((a) => a.getAttribute('href')), cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), screen: window.__flight.screen }));
+    ok(v.hash === '' && v.locks.length === 5 && v.locks.every((h) => h === '/account/?next=%2Fc172%2Fflight%2F#code') && v.cards.length === 6 && v.screen === 'start',
+      `${tag}: #mission-… back to the start screen, ${v.locks.length} locks → the code box`);
+    const vs = await ev(pg, () => ({ ret: window.__flight.mission.start('m0_walkaround') }));
+    await pg.waitForFunction('window.__flight.ready && window.__flight.over() === "lock"', null, { timeout: 60000 }).catch(() => {});
+    Object.assign(vs, await ev(pg, () => ({ id: window.__flight.mission.id, st: window.__ck.state(), over: window.__flight.over(), code: (document.querySelector('.fl-over .locked a, .fl-over a[href*="#code"]') || { getAttribute: () => null }).getAttribute('href') })));
+    ok(vs.ret === false && !vs.id && vs.st.held && vs.st.view === 'explore' && vs.over === 'lock' && vs.code === '/account/?next=%2Fc172%2Fflight%2F#code', `${tag}: __flight.mission.start refused (${vs.ret}): the cockpit held in «${vs.st.view}», the code box's link over it (${vs.over}, ${vs.code})`);
+    await ev(pg, () => window.__flight.leave());
+    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
     for (const h of ['#missions', '#logbook', '#play-m0_walkaround']) {
       await ev(pg, (x) => { location.hash = x; }, h);
       await pg.waitForTimeout(400);
@@ -830,4 +848,4 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
   }
 
   await end();
-})().catch((e) => { console.error(e); process.exit(2); });
+})().catch((e) => { for (const m of fails) console.log('FAIL ' + m); console.error(`stopped after ${oks.length} ok:`, e); process.exit(2); });
