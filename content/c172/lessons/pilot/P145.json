@@ -328,7 +328,7 @@
   },
   {
    "claim_ar": "الهواء الصاعد غير المشبع يبرد بنحو {{fact:awh.dry_rate}} ونقطة نداه بنحو {{fact:awh.dew_rate}}، فيقترب الرقمان بنحو {{fact:awh.close_rate}}.",
-   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+   "reason": "المعدلان مطبوعان في الصفحة المذكورة في content/facts، والفرق بينهما حسابنا. ينتظر مراجعاً بشرياً."
   },
   {
    "claim_ar": "مثال القاعدة: {{fact:awh.lcl_t}} و{{fact:awh.lcl_td}}، الفرق {{fact:awh.lcl_spread}}، والقاعدة {{fact:awh.lcl_h}}.",

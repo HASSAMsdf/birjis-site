@@ -53,11 +53,13 @@ const FK = new Map(FACTS.map((f) => [f.key, f])), SID = new Map(SOURCES.map((s) 
 for (const f of FACTS) if (!SID.has(f.source_id)) err("facts", `${f.key}: unknown source ${f.source_id}`);
 // a value we work out (calc: a sum over the keys of other facts) is verified only as long as the sum, done again here, gives it to its last printed
 // decimal, and every number that goes into it is itself verified; a quantity chosen for an example (example: true) is no printed number, and its note says so
-for (const f of FACTS) { if (f.example && !/للمثال/.test(f.note)) err("facts", `${f.key}: the note of a chosen example must say «للمثال»`); if (!f.calc) continue;
+for (const f of FACTS) { if (f.example && !/للمثال/.test(f.note)) err("facts", `${f.key}: the note of a chosen example must say «للمثال»`);
+  if (!f.calc) { if (f.status === "verified" && /^(محسوب|حساب)/.test(f.note)) err("facts", `${f.key}: a calculated fact carries its sum (calc)`); continue; }
   if (f.status !== "verified" || !f.note.startsWith("محسوب")) err("facts", `${f.key}: a calculated fact is verified and its note starts with «محسوب»`);
-  const bad = [], sum = f.calc.replace(/[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+/g, (k) => { const g = FK.get(k), v = g && g.status === "verified" && k !== f.key ? Number(g.value) : NaN; if (!Number.isFinite(v)) bad.push(k); return `(${v})`; });
-  if (bad.length || !/^[\d.+*/() -]+$/.test(sum)) { err("facts", `${f.key}: its sum uses ${bad.join(", ") || "something else than numbers and facts"}: only verified numbers go into a calculated fact`); continue; }
-  const r = Function(`"use strict";return (${sum});`)(), dec = (String(f.value).split(".")[1] || "").length; if (!(Math.abs(r - Number(f.value)) <= 0.5 * 10 ** -dec + 1e-9)) err("facts", `${f.key}: ${f.calc} = ${r}, not ${f.value}`); }
+  const bad = []; let keys = 0, r = NaN; const sum = f.calc.replace(/[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+/g, (k) => { keys++; const g = FK.get(k), v = g && g.status === "verified" && k !== f.key && String(g.value).trim() ? Number(g.value) : NaN; if (!Number.isFinite(v)) bad.push(k); return `(${v})`; });
+  if (bad.length || !keys || !/^[\d.+*/() -]+$/.test(sum)) { err("facts", `${f.key}: its sum uses ${bad.join(", ") || (keys ? "something else than numbers and facts" : "no fact")}: only verified numbers go into a calculated fact`); continue; }
+  try { r = Function(`"use strict";return (${sum});`)(); } catch (e) { err("facts", `${f.key}: its sum cannot be read: ${f.calc}`); continue; }
+  const dec = (String(f.value).split(".")[1] || "").length; if (!(Math.abs(r - Number(f.value)) <= 0.5 * 10 ** -dec + 1e-9)) err("facts", `${f.key}: ${f.calc} = ${r}, not ${f.value}`); }   // a value that ends in .0 is written as text ("44.0"), or its last decimal is lost
 const pricing = rd("config/pricing.json");
 for (const s of SECTIONS) { const p = pricing.sections?.[String(s.id)]; if (!p || ![10, 15, 20].includes(p.price_usd)) err("config/pricing.json", `section ${s.id}: price missing`); }
 if (pricing.sections?.["1"]?.price_usd !== 10 || pricing.sections?.["2"]?.price_usd !== 15 || pricing.sections?.["3"]?.price_usd !== 20) err("config/pricing.json", "USD prices must be 10 / 15 / 20");

@@ -6262,7 +6262,8 @@
   "source_id": "IFH",
   "loc": "Chapter 9, Function of GPS, p. 9-26",
   "note": "محسوب من السرعة المطبوعة في الصفحة: مقسومة على ألف، أي المسافة التي تقطعها الإشارة في جزء من ألف من الثانية",
-  "status": "verified"
+  "status": "verified",
+  "calc": "ifh.signal_speed / 1000"
  },
  {
   "key": "chart.ex_tower_msl",
@@ -6289,7 +6290,8 @@
   "source_id": "PHAK",
   "loc": "Chapter 16, Figure 16-25, p. 16-19",
   "note": "محسوب من رقمي البرج: 2749 ناقص 1645",
-  "status": "verified"
+  "status": "verified",
+  "calc": "chart.ex_tower_msl - chart.ex_tower_agl"
  },
  {
   "key": "chart.ex_mef",
@@ -6307,7 +6309,8 @@
   "source_id": "PHAK",
   "loc": "Chapter 16, Charting the Course, p. 16-20",
   "note": "محسوب: 2900 ناقص 2749",
-  "status": "verified"
+  "status": "verified",
+  "calc": "chart.ex_mef - chart.ex_tower_msl"
  },
  {
   "key": "chart.ex_cruise",
@@ -7143,8 +7146,9 @@
   "unit": "lb",
   "source_id": "NAV3-IM",
   "loc": "Section 2, Weight Limits, maximum takeoff weight, p. 2-8; method: PHAK Chapter 5, p. 5-24",
-  "note": "حساب: 2550 × 0.03 = 76.5. جزء الوزن على طول المسار = الوزن × جيب الزاوية، وهو في الميول الصغيرة يساوي نسبة الميل",
-  "status": "verified"
+  "note": "محسوب: 2550 × 0.03 = 76.5. جزء الوزن على طول المسار = الوزن × جيب الزاوية، وهو في الميول الصغيرة يساوي نسبة الميل",
+  "status": "verified",
+  "calc": "weight.max_takeoff_landing * phak.grad_ex_pct / 100"
  },
  {
   "key": "aim.half_way_pct",
@@ -7215,8 +7219,9 @@
   "unit": "ft",
   "source_id": "PHAK",
   "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
-  "note": "حساب: 1500 × 3000 / 6000، بمسار مستقيم",
-  "status": "verified"
+  "note": "محسوب: 1500 × 3000 / 6000، بمسار مستقيم",
+  "status": "verified",
+  "calc": "phak.climb_ex_rate_up * phak.climb_ex_ang_fwd / phak.climb_ex_rate_fwd"
  },
  {
   "key": "phak.wt_ex_big",
@@ -7540,7 +7545,7 @@
   "source_id": "PHAK",
   "loc": "Chapter 11, Landing Performance, p. 11-18",
   "status": "verified",
-  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ النسبة التي يضيفها الكتاب للسرعة الزائدة، ثم للريح الخلفية"
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ النسبة التي يضيفها الكتاب للسرعة الزائدة، ثم للريح الخلفية. الكتاب يذكر نسبة الريح لكل عشرة أميال في الساعة، ويطبقها كما هي على عشر عقد"
  },
  {
   "key": "phak.ldgx_speed",
@@ -7829,6 +7834,24 @@
   "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
   "status": "verified",
   "note": "أقل من هذه السرعة تُكتب 9900"
+ },
+ {
+  "key": "awh.fb_lvl6",
+  "value": 6000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "مستوى من مستويات نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_lvl9",
+  "value": 9000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "مستوى من مستويات نشرة المثال المطبوعة في الصفحة"
  },
  {
   "key": "awh.fb_dir6",
@@ -8603,7 +8626,8 @@
   "source_id": "AIM",
   "loc": "3-2-6e3(a), p. 3-2-11; PHAK Chapter 16, Figure 16-25, p. 16-19",
   "status": "verified",
-  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 1200"
+  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 1200",
+  "calc": "chart.ex_ground + aim.e_blue"
  },
  {
   "key": "aim.e_ex_magenta",
@@ -8612,7 +8636,8 @@
   "source_id": "AIM",
   "loc": "3-2-6e3(a), p. 3-2-11; PHAK Chapter 16, Figure 16-25, p. 16-19",
   "status": "verified",
-  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 700"
+  "note": "محسوب: ارتفاع الأرض في مثال PHAK (1104) زائد 700",
+  "calc": "chart.ex_ground + aim.e_magenta"
  },
  {
   "key": "afh.civil_twilight_sun",
@@ -10288,7 +10313,7 @@
   "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
   "status": "verified",
   "note": "محسوب: منتصف المستويين 6000 و9000 المطبوعين في المثال",
-  "calc": "(6000 + 9000) / 2"
+  "calc": "(awh.fb_lvl6 + awh.fb_lvl9) / 2"
  },
  {
   "key": "awh.fb_mid_dir",
@@ -10328,7 +10353,7 @@
   "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
   "status": "verified",
   "note": "محسوب: ثلثا الطريق بين المستويين 6000 و9000 المطبوعين في المثال",
-  "calc": "6000 + (9000 - 6000) * 2 / 3"
+  "calc": "awh.fb_lvl6 + (awh.fb_lvl9 - awh.fb_lvl6) * 2 / 3"
  },
  {
   "key": "awh.fb_8k_dir",
@@ -10432,7 +10457,7 @@
  },
  {
   "key": "wb.sample_end_cg",
-  "value": 44.0,
+  "value": "44.0",
   "unit": "in aft of datum",
   "source_id": "NAV3-IM",
   "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",

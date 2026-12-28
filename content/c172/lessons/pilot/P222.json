@@ -330,7 +330,7 @@
  "needs_review": [
   {
    "claim_ar": "صف {{fact:phak.cr5_b_rpm}} على {{fact:phak.cr5_alt}} في مثال PHAK: {{fact:phak.cr5_b_pct}}، {{fact:phak.cr5_b_tas}}، {{fact:phak.cr5_b_gph}}، وتحويل السرعة إلى {{fact:phak.cr5_b_kt}}",
-   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+   "reason": "أرقام الصف مطبوعة في الصفحة المذكورة في content/facts، والتحويل إلى العقدة حسابنا. ينتظر مراجعاً بشرياً."
   },
   {
    "claim_ar": "صف الدورات نفسه على {{fact:phak.cr75_alt}}: {{fact:phak.cr75_b_tas}} و{{fact:phak.cr75_b_gph}}",
@@ -338,7 +338,7 @@
   },
   {
    "claim_ar": "الاستيفاء عند {{fact:phak.crmid_alt}}: {{fact:phak.crmid_tas}} و{{fact:phak.crmid_gph}}، محسوب من الصفين المطبوعين",
-   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+   "reason": "حساب من قيم مطبوعة في الصفحة المذكورة، وينتظر تأكيد مراجع بشري."
   }
  ],
  "reviewed_by": null,

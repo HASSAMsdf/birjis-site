@@ -102,14 +102,14 @@
     "المدرج {{fact:phak.ldgx_runway}}. والمسافة المخططة من ارتفاع العبور إلى الوقوف {{fact:phak.ldgx_plan}}، بسرعة {{fact:phak.ldgx_v_plan}}. الخطة تأخذ أقل من نصف المدرج.",
     "عبر الطيار الارتفاع نفسه بعد أن مرّ من تحته {{fact:phak.ldgx_late}} من المدرج. هذه القطعة ضاعت قبل أن يبدأ الحساب.",
     "كانت سرعته {{fact:phak.ldgx_v_real}}. يضيف الكتاب {{fact:phak.ldgx_pct}} إلى المسافة المخططة: صارت {{fact:phak.ldgx_speed}}.",
-    "ومن خلفه ريح {{fact:phak.ldgx_wind}}. يضيف الكتاب {{fact:phak.ldgx_pct}} أخرى، وهذه المرة على المسافة الجديدة: صارت {{fact:phak.ldgx_tail}}. ستجد المطبوع في الكتاب {{fact:phak.ldgx_tail_book}}، لأنه أخذ الزيادة من المسافة الأولى. نحن تبعنا قاعدته المكتوبة، وهي تعطي مسافة أطول.",
+    "ومن خلفه ريح {{fact:phak.ldgx_wind}}. يقول الكتاب: أضف {{fact:phak.ldgx_pct}} أخرى، وهذه المرة على المسافة الجديدة. بهذه القاعدة تصير {{fact:phak.ldgx_tail}}. لكنه يطبع {{fact:phak.ldgx_tail_book}}، لأنه حسب الزيادة من المسافة الأولى. نحن تبعنا قاعدته المكتوبة، وهي تعطي مسافة أطول.",
     "أضف القطعة الضائعة: المجموع {{fact:phak.ldgx_total}}. بقي من المدرج {{fact:phak.ldgx_left}} فقط، والمدرج مبتل."
    ],
    "items_en": [
     "The runway is {{fact:phak.ldgx_runway}}. The planned distance from the crossing height to the stop is {{fact:phak.ldgx_plan}}, at {{fact:phak.ldgx_v_plan}}. The plan takes less than half the runway.",
     "The pilot passed that height after {{fact:phak.ldgx_late}} of runway had gone by below. This piece was lost before the sum began.",
     "His speed was {{fact:phak.ldgx_v_real}}. The book adds {{fact:phak.ldgx_pct}} to the planned distance: it became {{fact:phak.ldgx_speed}}.",
-    "Behind him was a wind of {{fact:phak.ldgx_wind}}. The book adds another {{fact:phak.ldgx_pct}}, this time to the new distance: it became {{fact:phak.ldgx_tail}}. The book prints {{fact:phak.ldgx_tail_book}}, because it took the increase from the first distance. We follow its written rule, which gives a longer distance.",
+    "Behind him was a wind of {{fact:phak.ldgx_wind}}. The book says to add another {{fact:phak.ldgx_pct}}, this time to the new distance. By that rule it becomes {{fact:phak.ldgx_tail}}. But the book prints {{fact:phak.ldgx_tail_book}}, because it worked out the increase from the first distance. We follow its written rule, which gives a longer distance.",
     "Add the lost piece: the total is {{fact:phak.ldgx_total}}. Only {{fact:phak.ldgx_left}} of runway is left, and the runway is wet."
    ]
   },
@@ -118,8 +118,8 @@
    "tone": "info",
    "title": "لماذا يختلف رقمنا عن رقم الكتاب؟",
    "title_en": "Why does our number differ from the book's?",
-   "text": "يقول الكتاب إن زيادة الريح تُحسب على المسافة بعد زيادة السرعة، ثم يأخذها في الطباعة من المسافة الأولى، فيخرج مجموعه أصغر قليلاً. حسبنا هنا كما تقول جملته. ومع ذلك فالحساب متفائل: السرعة زادت سُبعاً، لا عُشراً، والمربع يعطي أكثر.",
-   "text_en": "The book says that the wind's increase is worked out on the distance after the increase for speed, but in print it takes it from the first distance, so its total comes out a little smaller. Here we calculated as its sentence says. Even so the sum is optimistic: the speed was higher by a seventh, not by a tenth, and the square gives more."
+   "text": "يقول الكتاب إن زيادة الريح تُحسب على المسافة بعد زيادة السرعة، ثم يأخذها في الطباعة من المسافة الأولى، فيخرج مجموعه أصغر قليلاً. حسبنا هنا كما تقول جملته. ومع ذلك فالحساب متفائل: السرعة زادت سُبعاً، لا عُشراً، والمربع يعطي أكثر. والكتاب يذكر نسبة الريح بالميل في الساعة، والريح هنا بالعقدة، والعقدة أكبر من الميل في الساعة.",
+   "text_en": "The book says that the wind's increase is worked out on the distance after the increase for speed, but in print it takes it from the first distance, so its total comes out a little smaller. Here we calculated as its sentence says. Even so the sum is optimistic: the speed was higher by a seventh, not by a tenth, and the square gives more. And the book states the share for wind in miles per hour, while the wind here is in knots, and a knot is more than a mile per hour."
   },
   {
    "type": "text",
@@ -344,11 +344,11 @@
   },
   {
    "claim_ar": "زيادة {{fact:phak.ldgx_pct}} للسرعة ثم للريح: {{fact:phak.ldgx_speed}} ثم {{fact:phak.ldgx_tail}}",
-   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+   "reason": "رقم السرعة مطبوع في PHAK p. 11-18. أما رقم الريح فحسابنا بقاعدة الكتاب المكتوبة، والمطبوع 2,240. ينتظر مراجعاً بشرياً."
   },
   {
    "claim_ar": "المجموع {{fact:phak.ldgx_total}} والباقي {{fact:phak.ldgx_left}}: محسوبان كما تقول جملة الكتاب، والمطبوع فيه أصغر قليلاً",
-   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+   "reason": "حسابنا من الأرقام المطبوعة بقاعدة الكتاب المكتوبة، والمطبوع في الصفحة 3,240 و260. ينتظر مراجعاً بشرياً."
   }
  ],
  "reviewed_by": null,
