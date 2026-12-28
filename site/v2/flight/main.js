@@ -1014,12 +1014,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.dirty = true; flyChrome();
   }
   on(overEl.querySelector("[data-over-x]"), "click", () => closeOver());
-  // Escape closes what lies on top, one thing at a time: a list, a sheet or a card (ui.js), the settings, the radio, the drawer
+  // Escape closes what lies on top, one thing at a time: a list, a sheet or a card (ui.js), the mixture's sheet, the settings, the radio, the drawer
   on(document, "keydown", (e) => {
     if (e.key !== "Escape" || e.defaultPrevented) return;
     if (S.over) { e.preventDefault(); e.stopPropagation(); closeOver(); return; }
     if (S.crash || S.db || S.ui.sheetIds || S.ui.cardId != null) return;
-    if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.drawer) setDrawer(false); else return;
+    if (dockEl.querySelector(".fl-ctl-sheet:not([hidden])")) S.ctl.closeSheet(); else if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.drawer) setDrawer(false); else return;
     e.preventDefault();
   }, true);
   // ---- the place: which start, which mission; its name in the drawer, the panel for a mission's lists or the modes

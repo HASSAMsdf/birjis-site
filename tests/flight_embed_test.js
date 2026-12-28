@@ -12,9 +12,10 @@
 //   - no WebGL, and WebGL lost while the cockpit is open: a plain message, «أعد المحاولة» and the lessons' link; the app hears lost
 //   - the logbook: a free flight is in it as soon as the app hides the cockpit, the page goes away or the list opens, once, and it is the
 //     same entry when it goes on after; a cockpit that never flew writes nothing; hidden before the sign-in answer, no flight starts
-//   - what stands in the way of a route: the crash box and the debrief go when a view, an element or a place is asked for (and stay for the cockpit as it was left), with «رجوع» in them on a short frame;
-//     the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»;
-//     the dark screens' words in «طيران» too
+//   - what stands in the way of a route: the crash box and the debrief go when a view, an element or a place is asked for (and stay for the
+//     cockpit as it was left), with «رجوع» in them on a short frame; the walk-around's camera comes back to the seat for a lesson's element,
+//     the checklist and its steps, and a mission's walk-around opens again in «طيران»; the dark screens' words in «طيران» too; one Escape
+//     closes one thing
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
 // usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
@@ -349,6 +350,12 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     await press(pg, '.fl-modebox [data-ck-next]'); await pg.waitForTimeout(400); const e2 = await now();
     ok(!e2.walk && e2.cam === 'cockpit', `${t}: the checklist's next step during the walk-around: from the seat ${JSON.stringify(e2)}`);
 
+    // ---- one Escape, one thing
+    await show(pg, { view: 'fly', start: 'cruise' }); if (!(await now()).drawer) { await press(pg, '[data-panel]'); await until(pg, () => window.__flight.drawer(), null, 5000); }
+    const sheet = () => E(pg, () => [...document.querySelectorAll('.fl-ctl-sheet')].some((x) => !x.hidden));
+    await E(pg, () => { window.__flight.flight.controls.openSheet(); document.activeElement.blur(); }); const m0 = await sheet();
+    await pg.keyboard.press('Escape'); const m1 = { sheet: await sheet(), drawer: (await now()).drawer }; await pg.keyboard.press('Escape'); const m2 = (await now()).drawer;
+    ok(m0 && !m1.sheet && m1.drawer && !m2, `${t}: Escape closes the mixture's sheet, then the drawer under it (${JSON.stringify([m0, m1, m2])})`);
     ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
   }
