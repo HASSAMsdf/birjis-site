@@ -66,7 +66,7 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
 - A control's card with the drawer closed: a floating card on the half of the scene away from the control, never over it; in `fly` a simple
   switch shows only a short line (its name and new position), no card.
 - A short frame (height ≤ 480 px: a phone on its side): the app hides its own bars, so the bar has the way out («رجوع»). The crash screen and
-  the debrief, which make the bar inert, have the same button (`.fl-out[data-out]`) wherever the bar has it.
+  the debrief, which make the bar inert, have the same button (`.fl-out[data-wayout]`) wherever the bar has it.
 - Every button ≥ 44 px, no button over another, no cut text at 390×844, 1180×820, 1440×900 (frame = the space between the app's bars).
 - Styles use the tokens of `base.css`; no new colour, radius or font size outside them.
 

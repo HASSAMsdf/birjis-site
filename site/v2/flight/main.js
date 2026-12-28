@@ -534,7 +534,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
 <label class="fl-var"><span>نسخة اللوحة</span> <select data-var dir="ltr">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label>
 <p class="fl-small"><strong data-edu>للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.</strong> ${esc(P.notice)}</p></aside><div class="fl-dock"></div>
 <div class="fl-debrief" role="dialog" aria-modal="true" aria-labelledby="flDbT" hidden><div class="fl-db-box"></div></div>
-<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>السيناريوهات</button><button type="button" class="btn ghost fl-out" data-out data-en="Back">رجوع</button></div></div></div>
+<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>السيناريوهات</button><button type="button" class="btn ghost fl-out" data-wayout data-en="Back">رجوع</button></div></div></div>
 <div class="fl-over" role="dialog" aria-modal="true" hidden><div class="fl-over-box"><div class="fl-over-head"><span data-over-up></span><h2 data-over-t tabindex="-1"></h2><button type="button" class="btn ghost" data-over-x>رجوع للقمرة</button></div><div class="fl-start fl-over-body" data-over-body></div></div></div>`;
   document.body.append(app);
   document.documentElement.classList.add("fl-lock");
@@ -822,7 +822,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const wayOut = () => { if (post("exit")) return; if (pushed && NAV.hash === S.hash) NAV.back(); else if (!EMBED) leave(); };
   on(app.querySelector("[data-leave]"), "click", wayOut);
   // the crash screen and the debrief make the bar inert, so they have its «رجوع» themselves, where the bar has one (flight.css .fl-out)
-  on(app, "click", (e) => { if (e.target.closest("[data-out]")) wayOut(); });
+  on(app, "click", (e) => { if (e.target.closest("[data-wayout]")) wayOut(); });
   on(app.querySelector(".fl-views"), "click", (e) => { const b = e.target.closest("[data-view]"); if (b) pickView(b.dataset.view); });
   on(app.querySelector("[data-panel]"), "click", () => setDrawer(!S.drawer));
   on(app.querySelector("[data-scn]"), "click", () => openOver("scenarios"));

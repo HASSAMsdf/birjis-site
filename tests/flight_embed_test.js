@@ -301,8 +301,8 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
       return { view: s.view, start: s.start, mission: s.mission, held: s.held, paused: s.paused, crash: on('.fl-crash'), db: on('.fl-debrief'), bar: !document.querySelector('.fl-bar').inert, card: F.state().card, cam: F.state().fly.cam, walk: !!(F.walk && F.walk.isOpen), over: F.over(), drawer: F.drawer(), preset: F.state().preset, rpm: Math.round(F.sys.out.eng.rpm), hint: on('.fl-shint') ? document.querySelector('.fl-shint').textContent : '' }; });
     const clear = (x) => !x.crash && !x.db && x.bar && !x.paused;
     const out = async (box) => {   // «رجوع» of the box, whole, 44 px at least, and it says exit
-      const n = (await msgs(pg, 'exit')).length, b = await E(pg, (q) => { const e = document.querySelector(q + ' [data-out]'); if (!e || !e.offsetParent) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), in: r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }, box);
-      if (b) { await press(pg, box + ' [data-out]'); await pg.waitForTimeout(150); }
+      const n = (await msgs(pg, 'exit')).length, b = await E(pg, (q) => { const e = document.querySelector(q + ' [data-wayout]'); if (!e || !e.offsetParent) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), in: r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }, box);
+      if (b) { await press(pg, box + ' [data-wayout]'); await pg.waitForTimeout(150); }
       ok(b && b.t === 'رجوع' && b.w >= 44 && b.h >= 44 && b.in && (await msgs(pg, 'exit')).length === n + 1, `${t}: «رجوع» in ${box}, over a bar that is not to be touched: the app hears exit ${JSON.stringify(b)}`);
     };
     // ---- a crash
@@ -319,6 +319,12 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(clear(k2) && k2.view === 'explore' && k2.held && k2.card === 'flaps' && k2.rpm > 500, `${t}: a lesson's element after the crash: the held cockpit with its card, no box over it ${JSON.stringify(k2)}`);
     await crash(); await show(pg, { view: 'check' }); const k3 = await now();
     ok(clear(k3) && k3.view === 'check' && k3.drawer, `${t}: the checklist after a crash: no box over it ${JSON.stringify(k3)}`);
+
+    // a pulled breaker has a mark of its own on its tile: neither pulling it nor pushing it in there is the box's way out
+    const cb = await own(pg, 'switches', ['cb_ess_pfd'], true), tile = '.fl-sheet .fl-tile[data-id="cb_ess_pfd"]', cbs = [], x0 = (await msgs(pg, 'exit')).length;
+    if (cb) { await pg.touchscreen.tap(cb.x, cb.y); await until(pg, (q) => document.querySelector(q), tile, 5000); for (let i = 0; i < 2; i++) { await press(pg, tile); await pg.waitForTimeout(300); cbs.push(await E(pg, () => window.__flight.sys.sw['cb.ess_pfd'])); } }
+    const x1 = (await msgs(pg, 'exit')).length;
+    ok(cbs.join() === 'OUT,IN' && x1 === x0, `${t}: a breaker pulled and pushed in on its tile (${cbs.join(', ')}): no exit said (${x1 - x0})`);
 
     // ---- a mission's walk-around: a look at «استكشاف» and back; then its debrief
     const walk = (on) => until(pg, (o) => !!(window.__flight.walk && window.__flight.walk.isOpen) === o, on, 15000);
