@@ -35,7 +35,7 @@ export const BEZELS = [
 ];
 // the flap lever's slot: the first detent below the slot's top, and the step between detents (panel units)
 const FLAP_TOP = 14, FLAP_STEP = 26;
-const TOGGLE_WORDS = [26, -20, 67];   // UI (panel units): the words painted over a toggle switch that stands alone (STBY BATT, its bracket and the lamp beside it: panelpaint.js) reach this far above it, to its left and to its right
+const TOGGLE_WORDS = [28, -36, 67];   // UI (panel units): the words painted round a toggle switch that stands alone (STBY BATT, its bracket, OFF and the lamp beside it: panelpaint.js) reach this far above it, to its left and to its right
 
 const D2R = Math.PI / 180;
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];

@@ -48,7 +48,7 @@ const BEZEL_WORDS = [   // beside the PFD's knobs, u from the bezel's left edge;
 const PFD_WORDS = [["NAV", 36, 128.5, 9], ["PUSH 1-2", 36, 181, 5], ["VOL/ID", 51, 90, 5.4, "l"]];   // the NAV knobs are controls of this trainer on the PFD only
 const WORDS = [
   // the pilot's switch panel (IM 7-10; Figure 7-2 items 1-5, 8)
-  ["STBY BATT", -41, 264, 8.6], ["ARM", -65, 283, 7.6], ["OFF", -84, 306, 7.6, "r"], ["TEST", -65, 330, 7.6], ["TEST", -18, 306, 7.6, "l"],
+  ["STBY BATT", -41, 263, 8.6], ["ARM", -65, 283, 7.6], ["OFF", -84, 306, 7.6, "r"], ["TEST", -65, 330, 7.6], ["TEST", -18, 306, 7.6, "l"],
   ["MASTER", -83, 350, 8.6], ["ALT", -93, 361.5, 7.6], ["BAT", -73, 361.5, 7.6], ["ON", -120, 392, 7.6], ["OFF", -121, 434, 7],
   ["AVIONICS", -1, 350, 8.6], ["BUS 1", -12, 361.5, 7.2, "c"], ["BUS 2", 13, 361.5, 7.2, "c"], ["ON", -43, 392, 7.6], ["OFF", -43, 434, 7], 
   ["DIMMING", -49, 480, 8.6], ["SW/CB", -77, 491.5, 6.8], ["PANELS", -77, 498.5, 6.8], ["STDBY", -14, 491.5, 6.8], ["IND", -14, 498.5, 6.8], ["PEDESTAL", -71, 573.5, 6.8], ["AVIONICS", -9, 573.5, 6.8],
