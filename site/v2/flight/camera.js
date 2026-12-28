@@ -41,9 +41,9 @@
 // Presets come from layout.presets(): "eye" = the left seat looking at the PFD; a fit preset frames ALL its elements' corners seen
 // from the eye's side, at the viewport's aspect (a phone held upright backs off until the whole width fits). A fit preset that,
 // fitted whole, would put its controls closer than a 44 px tap target (the preset's `spacing`, layout.js) is split into parts
-// (any aspect, up to MAX_PARTS): the part with the fewest px per metre is cut in two along the axis that limits its fit, at the
-// cut that gives the halves the most px per metre, until every part brings the spacing to 44 px, or MAX_PARTS, or a cut no
-// longer helps (it gains under 5 %). Tween time, margins and MAX_PARTS are UI constants.
+// (any aspect, up to MAX_PARTS): the part with the fewest px per metre is cut in two between its designated groups, along the axis that
+// limits its fit (else the other one), at the cut that gives the halves the most px per metre, until every part brings the spacing
+// to 44 px, or MAX_PARTS, or a cut no longer helps (it gains under 5 %). Tween time, margins and MAX_PARTS are UI constants.
 
 import * as THREE from "three";
 import { flyFrame, flyGeom, FLY_TOP } from "./flyframe.js";
@@ -83,7 +83,9 @@ export function partWords(path, axis, part) {
 export function zoomSets(ids, layout) {
   const rows = [...new Set(ids || [])].map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c));
   const hasYoke = rows.some((c) => c.art === "yoke");
-  const keys = hasYoke ? [...layout.byId.values()].filter((c) => layout.inVariant(c) && layout.mountOf(c)) : [];
+  // a wheel brings the keys of its groups; a part of it with no group (the chart light's knob under the hub) comes only when it is asked for,
+  // else the frame grows and the small keys fall under a tap target's size on a phone
+  const keys = hasYoke ? [...layout.byId.values()].filter((c) => layout.inVariant(c) && layout.mountOf(c) && c.group) : [];
   for (const c of rows) if (layout.mountOf(c) && !keys.includes(c)) keys.push(c);
   const rest = rows.filter((c) => c.art !== "yoke" && !layout.mountOf(c));
   const wheels = new Map();
@@ -146,23 +148,41 @@ export function createCameraRig(camera, layout, opts = {}) {
         const P = els.map((e) => ({ e, v: e.pts.map((p) => new THREE.Vector3(...p)) }));
         for (const q of P) { const c = q.v.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / q.v.length); q.x = c.dot(B.r); q.y = -c.dot(B.u); }
         const fitOf = (list) => fitTo(list.flatMap((q) => q.v), pr, B, L);
+        // the cuts of a part along an axis: between two elements that do not stand at the same place, and never through a designated
+        // group (its members read as one: a frame on the panel, one sheet) or the two halves of one switch (one card), unless the part
+        // is that group alone
+        const groupOf = (q) => { const c = layout.byId.get(q.e.id) || {}; return c.group || c.hotspot || null; };
+        function cutsOf(list, axis) {
+          const s = list.slice().sort((a, b) => a[axis] - b[axis]), one = list.every((q) => groupOf(q) && groupOf(q) === groupOf(list[0])), out = [];
+          for (let i = 1; i < s.length; i++) {
+            if (s[i][axis] - s[i - 1][axis] < 1e-6) continue;
+            if (!one) { const left = new Set(s.slice(0, i).map(groupOf)); left.delete(null); if (s.slice(i).some((q) => left.has(groupOf(q)))) continue; }
+            const A = fitOf(s.slice(0, i)), Z = fitOf(s.slice(i)); out.push({ axis, s, i, A, Z, m: Math.min(A.pxm, Z.pxm) });
+          }
+          return out;
+        }
+        const top1 = (list) => list.reduce((a, b) => (!a || b.m > a.m ? b : a), null);
+        // the cut that helps most, along the axis that limits the fit or else the other one; a part that is as tall as it is wide gains
+        // nothing from one cut, so with room for two (deep) the first may be the one whose halves gain when they are cut across
+        function cutOf(part, deep) {
+          const axes = part.fit.wide ? ["x", "y"] : ["y", "x"], enough = (c) => c && c.m >= part.fit.pxm * GAIN;
+          for (const ax of axes) { const c = top1(cutsOf(part.list, ax)); if (enough(c)) return c; }
+          if (!deep) return null;
+          return top1(axes.flatMap((ax) => cutsOf(part.list, ax)).map((c) => {
+            const half = (list, fit) => Math.max(fit.pxm, (top1(cutsOf(list, c.axis === "x" ? "y" : "x")) || { m: 0 }).m);
+            return { ...c, m: Math.min(half(c.s.slice(0, c.i), c.A), half(c.s.slice(c.i), c.Z)) };
+          }).filter(enough));
+        }
         const parts = [{ list: P, fit: whole, path: [] }];
         while (parts.length < MAX_PARTS) {
           const need = parts.filter((p) => p.fit.pxm * sp < MIN_PX && p.list.length > 1);
           if (!need.length) break;
           const worst = need.reduce((a, b) => (b.fit.pxm < a.fit.pxm ? b : a));
-          const axis = worst.fit.wide ? "x" : "y";
-          const s = worst.list.slice().sort((a, b) => a[axis] - b[axis]);
-          let best = null;
-          for (let i = 1; i < s.length; i++) {
-            if (s[i][axis] - s[i - 1][axis] < 1e-6) continue;   // never between two elements at the same place
-            const A = fitOf(s.slice(0, i)), Z = fitOf(s.slice(i)), m = Math.min(A.pxm, Z.pxm);
-            if (!best || m > best.m) best = { i, m, A, Z };
-          }
-          if (!best || best.m < worst.fit.pxm * GAIN) break;
+          const best = cutOf(worst, parts.length + 1 < MAX_PARTS);
+          if (!best) break;
           parts.splice(parts.indexOf(worst), 1,
-            { list: s.slice(0, best.i), fit: best.A, path: [...worst.path, [axis, 0]] },
-            { list: s.slice(best.i), fit: best.Z, path: [...worst.path, [axis, 1]] });
+            { list: best.s.slice(0, best.i), fit: best.A, path: [...worst.path, [best.axis, 0]] },
+            { list: best.s.slice(best.i), fit: best.Z, path: [...worst.path, [best.axis, 1]] });
         }
         if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => q.e.pts), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm }));
       }

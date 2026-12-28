@@ -33,7 +33,7 @@ export function buildCabin({ L, group, G, MT, matPlain }) {
     gb.beam([x - sx * 0.012, C.sillY, 0.06], [x - sx * 0.012, C.sillY, C.doorZ[1]], 0.024, k(CAB.post));        // sill
     // pedestal sides and seats
     const px = sx < 0 ? C.pedX[0] : C.pedX[1], Q = (z, y) => [px, y, z];
-    gb.poly([Q(0, C.yb), Q(C.zf, C.tunnelH), Q(C.pedEndZ, C.tunnelH), Q(C.pedEndZ, 0), Q(fw, 0), Q(fw, C.yb)], k(CAB.pedSide));
+    gb.poly(C.pedSide.map((q) => Q(...q)), k(CAB.pedSide));   // layout.js: the pedestal's slope and foot
     const st = C.seat, cx = sx * st.x, cy = st.cushionY, ct = st.cushionT;
     gb.box([cx, cy - ct / 2, st.z + st.depth / 2], [st.w, ct, st.depth], k(CAB.seat));
     gb.box([cx, (cy - ct) / 2, st.z + st.depth / 2 + 0.03], [st.w * 0.7, cy - ct, st.depth * 0.7], k(CAB.seatBack));

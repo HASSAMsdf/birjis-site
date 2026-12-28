@@ -41,14 +41,16 @@ import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
 import { evalExpect } from "../../../sim/checklists.js";
 import { aimAt } from "./hotmap.js";
+import { BEZELS } from "./layout.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
 export const MODE_AR = { explore: "شرح الأجهزة", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
 export const QUIZ_N = 10;
 export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
-// display. [x0, y0, x1, y1] in panel units (1600 x 900): the PFD and MFD bezels and the audio panel as embed.js draws them.
-export const FRAME_RECTS = { pfd: [30, 80, 640, 535], mfd: [760, 80, 1370, 535], audio_panel: [650, 80, 750, 535] };
+// display. [x0, y0, x1, y1] in panel units: the PFD and MFD bezels and the audio panel (layout.js BEZELS).
+const bezel = (id) => { const [x, y, w, h] = BEZELS.find((b) => b.id === id).r; return [x, y, x + w, y + h]; };
+export const FRAME_RECTS = { pfd: bezel("pfd"), mfd: bezel("mfd"), audio_panel: bezel("audio") };
 const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">${LOCK_SVG}</div><h3>هذا الوضع يحتاج كود تفعيل</h3><p class="muted">الاستكشاف مفتوح للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال تنفتح بكود قسم سيسنا 172.</p><a class="btn" href="/account/?next=%2Fc172%2Fflight%2F#code">عندي كود</a></div>`;
 const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 

@@ -553,7 +553,7 @@ async function mfdChk(pg) {
       await closeAll(pg);
       await pg.evaluate((snap) => window.__flight.sys.restore(snap), coldSys);
       let tb = null;
-      for (const v of (await views(pg)).filter((v) => v.preset === 'switches')) {
+      for (const v of (await views(pg)).filter((v) => v.preset === 'breakers')) {
         await view(pg, v);
         tb = await pg.evaluate(() => { window.__flight.hits(); for (const e of document.querySelectorAll('.fl-hit')) { if (e.dataset.kind === 'one' || e.dataset.ids.split(' ').filter((i) => i.startsWith('cb_')).length < 4) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) return { x, y, n: e.dataset.ids.split(' ').length }; } return null; });
         if (tb) break;
@@ -569,7 +569,7 @@ async function mfdChk(pg) {
         smallsB5.push(...(await smallInSheet(pg)).map((x) => `breakers' sheet: ${x.c} ${x.w}x${x.h}`));
         ok(cbs.length >= 4 && cbs.every((i) => s.tiles.includes(i)) && !s.secs && s.heads.length >= 1 && before === 'IN' && mid === 'OUT' && mark === '' && back === 'IN',
           `${tag} breakers: a group button of ${tb.n} opens ${s.tiles.length} tiles under ${s.heads.length} bus rows (${s.heads.join(' / ')}), no section per breaker; a tap on ${id}'s tile pulls it (${before} -> ${mid}, data-out), a second pushes it in (${back})`);
-      } else console.log(`note ${tag}: no group button of breakers at the switches views here (each breaker has its own)`);
+      } else console.log(`note ${tag}: no group button of breakers at the breakers' views here (each breaker has its own)`);
       await closeAll(pg);
     }
     {   // every ad hoc cluster: at most NEAR_CAP elements in its sheet (beside a wheel's keys); past that a note and a zoom that frames them
@@ -1124,7 +1124,7 @@ async function mfdChk(pg) {
       ok(pool.length >= 50 && !noTap.length, `${v} quiz: each of the ${pool.length} hotspots of the pool has a right answer with a hit button in the 3D cockpit ${noTap.join(' ')}`);
       // a sheet left open in explore (here the breakers' tiles) closes when the quiz starts: answers come from the cockpit only
       let tiles = 0;
-      for (const w of (await views(pm)).filter((w) => w.preset === 'switches')) {
+      for (const w of (await views(pm)).filter((w) => w.preset === 'breakers')) {
         await view(pm, w);
         const g = (await pm.evaluate(() => window.__flight.hits())).find((h) => h.kind !== 'one' && h.ids.filter((id) => /^cb_/.test(id)).length >= 4);
         if (!g) continue;
@@ -1169,7 +1169,7 @@ async function mfdChk(pg) {
       {
         await pm.click('.fl-modebox [data-qz-again]'); await pm.waitForTimeout(100);
         let r = null;
-        for (const w of (await views(pm)).filter((w) => w.preset === 'switches')) {
+        for (const w of (await views(pm)).filter((w) => w.preset === 'switches' || w.preset === 'breakers')) {
           await view(pm, w);
           const g = (await pm.evaluate(() => window.__flight.hits())).find((h) => h.kind !== 'one' && h.ids.length >= 4);
           if (!g) continue;
@@ -1606,7 +1606,11 @@ async function mfdChk(pg) {
     if (!o.touch) {   // 2017-2022: the highlight of a round standby dial is a ring just outside its rim, centred on it (it was a square on the
       // panel plane, its sides at the dial's radius: tilted beside the dial in a slanted view and cut across the rim)
       await pu.evaluate(() => window.__flight.variant('2017-2022')); await pu.waitForTimeout(200);
-      await pu.evaluate(() => window.__flight.camera('panel', 1)); await pu.waitForTimeout(900);
+      // the view that holds the three in the middle of the panel (IM 172S NAV III Figure 7-2 items 39 to 41)
+      for (const w of (await views(pu)).filter((w) => w.preset === 'panel')) {
+        await view(pu, w); await pu.waitForTimeout(700);
+        if (await pu.evaluate(() => ['sb_asi', 'sb_ai', 'sb_alt'].every((id) => window.__flight.hits().some((x) => x.ids.length === 1 && x.ids[0] === id)))) break;
+      }
       const res = {};
       for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {
         const h = (await pu.evaluate(() => window.__flight.hits())).find((x) => x.ids.length === 1 && x.ids[0] === id);

@@ -21,12 +21,14 @@ const MAX_PARTS = 4;
 // where a part lies: the mean of its path's cuts on each axis (0 = left/top, 1 = right/bottom), for the order checks
 const posOf = (path, ax) => { let lo = 0, hi = 1; for (const [a, k] of path) if (a === ax) { const m = (lo + hi) / 2; if (k) lo = m; else hi = m; } return (lo + hi) / 2; };
 
-test("the yoke view: derived from the eye's own elements (the wheels, the keys on them, the hand mic), it shows the yokes", () => {
+test("the yoke view: derived from the eye's own elements (the wheels, the keys on them, the chart light under the pilot's), it shows the yokes", () => {
   for (const variant of ["2023+", "2017-2022"]) {
     const pr = createLayout(P, CONTROLS, { variant }).presets();
     assert.ok(pr.yoke, variant);
     assert.equal(pr.yoke.of, "eye");
-    for (const id of ["yoke", "ap_disc", "ptt", "hand_mic", "met_trim_a", "met_trim_b", "ptt_left", "cws"]) assert.ok(pr.yoke.ids.includes(id), `${variant}: ${id}`);
+    for (const id of ["yoke", "ap_disc", "ptt", "chart_light", "met_trim_a", "met_trim_b", "ptt_left", "cws"]) assert.ok(pr.yoke.ids.includes(id), `${variant}: ${id}`);
+    // the hand microphone hangs on the pedestal (IM 172S NAV III Figure 7-2 item 18): it is in the pedestal's view
+    assert.ok(!pr.yoke.ids.includes("hand_mic") && pr.fuel.ids.includes("hand_mic"), `${variant}: hand_mic`);
     assert.ok(!pr.yoke.ids.includes("pedals"), "the pedals stay out (they are on the floor)");
     assert.equal(pr.yoke.hideYokes, false);
     for (const k of Object.keys(CONTROLS.cameras).filter((k) => k !== "eye")) {
@@ -58,7 +60,11 @@ test("every row of this variant is in the preset of its camera (the 173 rows of 
     for (const id of ["mfd", "mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "mfd_joystick", "alt_sel_outer", "afcs_bc", "hdg"]) assert.ok(pr.mfd.ids.includes(id), `${variant}: ${id} at the MFD`);
     for (const id of ["aud_play", "aud_com1_rx", "aud_coplt", "display_backup"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
     for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer"]) assert.ok(pr.pfd.ids.includes(id), `${variant}: ${id} at the PFD`);
-    assert.equal(CONTROLS.controls.filter((c) => c.art === "breaker" && pr.switches.ids.includes(c.id)).length, 30, `${variant}: the 30 breakers`);
+    assert.equal(CONTROLS.controls.filter((c) => c.art === "breaker" && pr.breakers.ids.includes(c.id)).length, 30, `${variant}: the 30 breakers`);
+    // the breakers have a view of their own since they stand in rows under the switch panel (Figure 7-2 items 31-38), with the magneto
+    // switch beside them and the parking brake under them; the bar offers the views in the data's order
+    for (const id of ["ignition", "parking_brake"]) assert.ok(pr.breakers.ids.includes(id) && !pr.switches.ids.includes(id), `${variant}: ${id}`);
+    assert.deepEqual(Object.keys(pr), [...Object.keys(CONTROLS.cameras), "yoke"], `${variant}: the order of the views`);
   }
 });
 
@@ -68,7 +74,9 @@ test("a preset is split only where it must be, into at most four parts that shar
     assert.ok(rigAt(L, ...BIG).views().every((v) => v.parts === 1), `${variant}: a big screen splits nothing`);
     for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL]) {
       const rig = rigAt(L, w, h), vs = rig.views();
-      assert.ok(vs.filter((v) => v.name === "eye" || v.name === "fuel").every((v) => v.parts === 1), `${w}x${h}: the eye and the fuel view stay whole`);
+      assert.ok(vs.filter((v) => v.name === "eye").every((v) => v.parts === 1), `${w}x${h}: the eye's view stays whole`);
+      // the view "fuel" is the whole pedestal now (trim wheel to fuel selector, Figure 7-2 items 15-20), so a small stage may cut it once
+      assert.ok(vs.filter((v) => v.name === "fuel").every((v) => v.parts <= 2 && (v.parts === 1 || v.axis === "y")), `${w}x${h}: the pedestal is whole or cut once, across`);
       for (const name of [...new Set(vs.filter((v) => v.parts > 1).map((v) => v.name))]) {
         const parts = vs.filter((v) => v.name === name), tag = `${variant} ${w}x${h} ${name}`;
         assert.ok(parts.length >= 2 && parts.length <= MAX_PARTS, `${tag}: ${parts.length} parts`);
@@ -80,18 +88,24 @@ test("a preset is split only where it must be, into at most four parts that shar
         assert.equal(new Set(keys).size, parts.length, tag);
         assert.ok(parts.every((v) => v.axis === v.path[0][0]), tag);
         const sorted = parts.slice().sort((a, b) => posOf(a.path, "x") - posOf(b.path, "x"));
+        // no cut goes through a group of controls or between the two halves of one switch (camera.js cutsOf)
+        const partOf = new Map(parts.flatMap((v) => v.ids.map((id) => [id, v.part]))), holds = new Map(parts.map((v) => [v.part, v.ids.length]));
+        for (const g of new Set(CONTROLS.controls.map((c) => c.group || c.hotspot).filter(Boolean))) {
+          const at = [...new Set(CONTROLS.controls.filter((c) => (c.group || c.hotspot) === g && partOf.has(c.id)).map((c) => partOf.get(c.id)))];
+          assert.ok(at.length < 2, `${tag}: ${g} is cut between the parts ${at} (${at.map((k) => holds.get(k))})`);
+        }
         const xs = sorted.map((v) => { rig.setPreset(name, { part: v.part, instant: true }); return rig.pose().pos; });
         if (parts.every((v) => v.path.every((c) => c[0] === "x"))) for (let i = 1; i < xs.length; i++) assert.ok(xs[i - 1][0] < xs[i][0] + 1e-9, `${tag}: the parts go left to right`);
       }
     }
   }
   // the review of the near groups: the switch panel on a 360x800 phone is split (in more than two: two halves cannot bring
-  // MASTER ALT and BAT, 19 mm apart, to 44 px)
+  // MASTER ALT and BAT, the halves of one rocker 18 mm apart, near enough to 44 px)
   const L = createLayout(P, CONTROLS, { variant: "2023+" });
   const sw = rigAt(L, ...SMALL).views().filter((v) => v.name === "switches");
   assert.ok(sw.length > 2, `the switch panel at 360x413: ${sw.length} parts`);
   const at = (id) => sw.findIndex((v) => v.ids.includes(id));
-  assert.ok(at("master_bat") >= 0 && at("pitot_heat") > at("master_bat"), "MASTER BAT is left of PITOT HEAT");
+  assert.ok(at("master_bat") >= 0 && at("pitot_heat") > at("master_bat"), "MASTER BAT is above PITOT HEAT");
 });
 
 test("which part: an explicit one, else the one holding the ids asked for (or lit), else the one shown", () => {
@@ -104,11 +118,11 @@ test("which part: an explicit one, else the one holding the ids asked for (or li
   assert.equal(rig.part, partOf("pitot_heat"));
   rig.setPreset("switches", { show: ["master_bat"], instant: true });
   assert.equal(rig.part, partOf("master_bat"));
-  lit.step = ["elt"];
+  lit.step = ["dim_panel"];
   rig.setPreset("switches", { instant: true });
-  assert.equal(rig.part, partOf("elt"), "the checklist's lit element chooses");
+  assert.equal(rig.part, partOf("dim_panel"), "the checklist's lit element chooses");
   lit.step = [];
-  const other = partOf("elt") === 0 ? 1 : 0;
+  const other = partOf("dim_panel") === 0 ? 1 : 0;
   rig.setPreset("eye", { instant: true });
   rig.setPreset("switches", { instant: true, part: other });
   rig.setPreset("switches", { instant: true });
@@ -172,7 +186,11 @@ test("a zoom never mixes a wheel with the panel behind it (decision ق56): one z
   const { zoomSets } = await import("../../site/v2/flight/camera.js");
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant });
-    const keysOn = (k) => CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && L.mountOf(c).yoke === k).map((c) => c.id);
+    // a wheel brings the keys of its groups; the chart light's knob under the pilot's hub has none and comes when it is asked for (below)
+    const keysOn = (k) => CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && L.mountOf(c).yoke === k && c.group).map((c) => c.id);
+    assert.deepEqual(CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && !c.group).map((c) => c.id), ["chart_light"]);
+    assert.deepEqual(zoomSets(["chart_light"], L), [{ ids: ["chart_light"], frame: ["chart_light"], wheel: 0 }]);
+    assert.ok(zoomSets(["yoke", "chart_light"], L)[0].frame.includes("chart_light"), "asked for with the wheel, it is in the frame");
     assert.ok(keysOn(0).length >= 5 && keysOn(1).length >= 1, `${variant}: the wheel keys ${keysOn(0)} / ${keysOn(1)}`);
     // the cluster a tap on the wheel gave at 360x800 in the review: the wheel, panel elements behind it and the keys
     const panel = ["hour_meter", "cb_avn1_pfd", "outlet_12v", "cb_ess_stby_batt", "aux_jack", "avn_bus2", "avn_bus1"].filter((id) => L.byId.get(id) && L.inVariant(L.byId.get(id)));
