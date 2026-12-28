@@ -192,7 +192,8 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
   const Lit = high ? THREE.MeshStandardMaterial : THREE.MeshLambertMaterial, pbr = (roughness, metalness) => (high ? { roughness, metalness } : {});
   const cabin = wire(MT(new Lit({ vertexColors: true, ...pbr(1, 0) })), { surf: true });
   // roughness and metalness of the controls' kinds (cockpit3d.js kindDefs); a kind not named here is plastic
-  const KIND = { shaft: [0.28, 0.85], yoke: [0.5, 0], pedal: [0.42, 0.6], wheel: [0.7, 0], breaker: [0.5, 0], knob: [0.48, 0], capUp: [0.62, 0], capLo: [0.62, 0], mark: [0.55, 0], hardware: [0.55, 0] };
+  const KIND = { shaft: [0.28, 0.85], yoke: [0.48, 0], cord: [0.8, 0], pedal: [0.42, 0.35], wheel: [0.7, 0], paddle: [0.45, 0], breaker: [0.5, 0], knob: [0.48, 0], throttle: [0.38, 0], mixture: [0.42, 0], toggle: [0.32, 0.3], fsel: [0.45, 0], key: [0.32, 0.6], mic: [0.5, 0], fixed: [0.42, 0.25],
+    capUp: [0.62, 0], capLo: [0.62, 0], rock: [0.5, 0], mark: [0.55, 0], hardware: [0.55, 0] };
   const COPY = ["map", "emissiveMap", "vertexColors", "side", "transparent", "opacity", "onBeforeCompile", "customProgramCacheKey"];
   function part(name, src) {
     if (!src.isMeshLambertMaterial) return src;

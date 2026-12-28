@@ -476,14 +476,15 @@ async function mfdChk(pg) {
       const card = (await st(pg)).card;
       ok(held === spring && rel === back && card === id && !jw, `${tag} long press ${id}: ${held} while held, ${rel} when let go (want ${spring} then ${back}), card shown; judged from the running state ${jw}`);
     }
-    // ---- a knob turned by a vertical drag (up = more)
+    // ---- the trim wheel turned by a drag: its near side goes with the finger, and forward (up on the screen) is nose down (IM 7-24;
+    // cockpit-real: until then every knob's drag up meant more, so the wheel turned against the hand)
     {
       await closeAll(pg);
       const c = byId.get('trim'), t = await findTarget(pg, c, { one: true }), before = await sw(pg, 'ctl.trim');
       if (t) {
         await pg.mouse.move(t.x, t.y); await pg.mouse.down(); for (let i = 1; i <= 6; i++) { await pg.mouse.move(t.x, t.y - i * 10); await pg.waitForTimeout(16); } await pg.mouse.up(); await pg.waitForTimeout(100);
         const after = await sw(pg, 'ctl.trim'), s = await st(pg);
-        ok(after > before && !s.sheet, `${tag} trim wheel: a drag up turns it (${before} -> ${after}) and opens no sheet`);
+        ok(after < before && !s.sheet, `${tag} trim wheel: a drag up turns it forward, nose down (${before} -> ${after}), and opens no sheet`);
       } else {
         const open = await openSheetOf(pg, c), b0 = await sw(pg, 'ctl.trim');
         if (open) await sheetClick(pg, 'trim', '.fl-step', 1);

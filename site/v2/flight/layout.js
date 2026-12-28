@@ -24,6 +24,7 @@ import { createPanelPaint, YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, T
 export { YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, TRIM_IND };
 import { cabinRows } from "./glare.js";
 import { glareTop } from "./glaretop.js";
+import { wheelOf } from "./yokegeo.js";
 
 // the frames of the displays and the audio panel (measured on the photograph): [u, v, w, h] top-left, corner radius. Not controls.
 export const BEZELS = [
@@ -93,7 +94,7 @@ export function createLayout(P, controls, opts = {}) {
 
   // yoke geometry: the shaft leaves the panel at (at.u, ck.yoke_v); the wheel sits ck.yoke_z towards the pilot
   const yokeV = v("ck.yoke_v"), yokeZ = v("ck.yoke_z"), [yokeW, yokeHorn, yokeGrip] = v("ck.yoke_size");
-  const yokeKeyZ = v("ck.yoke_hub")[2] / 2 + 0.001;   // the yoke-mounted keys stand on the hub's front face
+  const wheel = wheelOf(P), yokeKeyZ = wheel.housing.front + 0.004;   // the switches on the grips (yokegeo.js); any other key on a wheel stands on its pad
   function yoke(copy = 0) {
     const r = yokeRects[copy]; if (!r) return null;
     const root = toCockpit(r[0], yokeV, "upper").p;
@@ -110,14 +111,15 @@ export function createLayout(P, controls, opts = {}) {
   let onGlare = null; const glare = () => (onGlare ||= glareTop(P, cabin, (id) => { const c = byId.get(id), r = c ? rect(c) : [0, 0, 0, 0]; return [r[2] * s, r[3] * s]; }));
   // an element's frame: where its face centre is, its basis and its size in metres (copy 1 = its also_at drawing)
   function frame(c, copy = 0) {
-    if (c.art === "yoke") { const y = yoke(copy); return y && { p: y.hub, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: y.horn + 2 * y.grip, region: "yoke", base: 0 }; }
+    if (c.art === "yoke") { const y = yoke(copy), b = wheel.box; return y && { p: add(y.hub, [0, (b[2] + b[3]) / 2, 0]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: b[3] - b[2], region: "yoke", base: 0 }; }
     if (c.art === "pedals") { const q = pedals(copy); return q && { p: q.centre, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: 2 * pedHalf + pedW, h: pedH, region: "floor", base: 0 }; }
     const r = rect(c, copy); if (!r) return null;
     const g = c.id === "magnetic_compass" ? glare().compass : c.id === "aoa" ? glare().aoa : null;   // these two stand on the glareshield (glaretop.js)
     if (g) return { p: [g.x, g.y - g.low / 2, g.z - g.d], n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: g.w, h: g.h + g.low, region: "glare", base: g.d };
     const m = mountOf(c);
     if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), YOKE_KEY_SCALE x the panel keys
-      const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE;
+      const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE, g = wheel.key(c.id);
+      if (g) return { p: add(y.hub, g.p), n: g.n, up: g.up, right: g.right, k: g.w / r[2], w: g.w, h: g.h, region: "yoke", yoke: m.yoke, base: 0 };
       return { p: add(y.hub, [m.du * y.k, -m.dv * y.k, yokeKeyZ]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k, w: r[2] * k, h: r[3] * k, region: "yoke", yoke: m.yoke, base: 0 };
     }
     const t = toCockpit(r[0], r[1]), bz = t.region === "upper" && bezelOf(r[0], r[1]) ? bezelDepth : painter.liftAt(t.region, r[0], r[1]);

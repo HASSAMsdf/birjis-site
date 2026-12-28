@@ -55,6 +55,7 @@ import { createExterior } from "./exterior.js";
 import { extInputs } from "./world_ext.js";
 import { createExtCam } from "./extcam.js";
 import { createControls } from "./controls.js";
+import { createGrab } from "./drag3d.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
@@ -83,7 +84,6 @@ const VIEW_AR = { yoke: "المقودان" };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const SEED = 1;           // the systems' and the turbulence's seed on this page (window.__sim.seed(n) changes the turbulence's)
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
-const KNOB_PX = 12;       // UI: vertical drag per knob click
 const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a head look
 // keys that act while held down (transmit on either wheel's PTT or the hand mic; A/P TRIM DISC held = trim interrupt; CWS held = steer by hand)
 const HELD_KEYS = new Set(["ptt", "ptt_left", "hand_mic", "ap_disc", "cws"]);
@@ -592,7 +592,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });
 
   const S = { app, stage, renderer, scene, camera, cockpit, nose, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
-    yokeSig: "", inerted, selected: null, lit: [], hover: null, longT: 0, holding: null, swallow: null, drag: null, knobAcc: new Map(), sheetSel: false, memStart, mem, off: [],
+    yokeSig: "", inerted, selected: null, lit: [], hover: null, longT: 0, holding: null, swallow: null, drag: null, sheetSel: false, memStart, mem, off: [],
     view: "", fly: null, mis: null, hash: "#cockpit", back: "", hidden: false, drawer: false, over: null, crash: null, db: null, playerPause: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
   C = S;
   Object.defineProperty(S, "sys", { get: () => sys });
@@ -771,13 +771,21 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     litNow();
     S.dirty = true;
   }
-  function onDrag(id, d) {
-    if (d.phase === "start") { clearTimeout(S.longT); S.longT = 0; S.swallow = null; }
-    if (d.phase === "end") { S.knobAcc.delete(id); return; }
-    let a = (S.knobAcc.get(id) || 0) - d.dy;   // up = turn forward
-    while (Math.abs(a) >= KNOB_PX) { const n = a > 0 ? 1 : -1; input("turn", id, n); S.ui.feedback(); a -= n * KNOB_PX; }
-    S.knobAcc.set(id, a);
-  }
+  // the hand on a control of the scene (drag3d.js): its values go where the touch controls' go (S.ctl), a knob's clicks where a sheet's go
+  const lcl = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const set3 = (id, v) => { S.quiet = false; try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; };
+  S.grab = createGrab({ byId, local: lcl, tau: P.v("input.spring_tau_s"),
+    can: () => C === S && !quizOn() && !S.over && !S.crash && (!S.lastView || S.lastView.drawCockpit),
+    pick: (x, y) => cockpit.pick((x / w) * 2 - 1, 1 - (y / h) * 2, camera),
+    grip: (id, x, y) => cockpit.grip(id, camera, w, h, x, y),
+    carrier: (id) => (cockpit.layout.mountOf(byId.get(id)) ? "yoke" : null),
+    get: (id) => sys.sw[byId.get(id).state_key], set: (id, v) => { set3(id, v); if (Array.isArray(byId.get(id).positions)) S.ui.feedback(); },
+    hand: (id, v) => { S.quiet = false; if (!S.ctl || !S.ctl.hand(id, v)) set3(id, v); },
+    turn: (id, n) => { for (let i = Math.abs(n); i > 0; i--) input("turn", id, Math.sign(n)); S.ui.feedback(); },
+    onStart: (id) => { clearTimeout(S.longT); S.longT = 0; S.swallow = null; if (byId.get(id).art !== "yoke") endHold(); },   // a switch held on the grip (CWS, the microphone) stays held while the wheel moves
+    capture: (e) => { try { stage.setPointerCapture(e.pointerId); } catch {} },
+    cursor: (n) => { if (n) stage.dataset.grab = n; else delete stage.dataset.grab; } });
+  const onGrab = (ids, e) => S.grab.down(ids, e);
 
   // the card over the mode panel, never over the scene (decision ق57): the next element is one tap away whatever card is open
   const dockEl = app.querySelector(".fl-dock"), panelEl = app.querySelector(".fl-panel"), modesEl = app.querySelector(".fl-modesroot");
@@ -806,16 +814,18 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const liveNow = () => { const ad = loop.ad, E = loop.env || {}; return { turn_dps: ad ? ad.turn_dps : 0, vsi_fpm: ad ? ad.adc.vs_fpm : Number(E.vs_fpm) || 0, vs_fpm: Number(E.vs_fpm) || 0, lag: VSI_LAG }; };
   const syncLive = () => S.modes.setLive(S.view !== "fly" && !S.mis && (loop.env || {}).onGround !== false ? null : liveNow);
   feedChecklists();
-  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide });
+  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onGrab, onSlide });
 
   // ---- head look: a drag on empty space (or one that leaves a hit button)
   const on = (el, type, fn, o) => { el.addEventListener(type, fn, o); S.off.push(() => el.removeEventListener(type, fn, o)); };
   let told = null;   // the system toast on show, { msgs, names, until } (toasts() below); declared here: a list or a dialog that opens hushes it at once
   on(stage, "pointerdown", (e) => {
     if ((e.pointerType === "mouse" && e.button > 0) || e.target.closest(".fl-ui, .fl-mstack button")) return;
+    if (!e.target.closest(".fl-hit") && S.grab.down(null, e)) return;   // a control without a button of its own here
     S.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, on: false };
   });
   on(stage, "pointermove", (e) => {
+    if (e.pointerType === "mouse" && !e.buttons) { const b = e.target.closest(".fl-hit"); if (e.target.closest(".fl-ui, .fl-mstack")) S.grab.leave(); else S.grab.hover(b ? b.dataset.ids.split(" ") : null, ...lcl(e)); }
     const d = S.drag;
     if (!d || d.id !== e.pointerId) return;
     if (!d.on) {
@@ -1064,7 +1074,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.crash) { S.crash = null; crashEl.hidden = true; }
     if (S.db) { S.db = null; dbEl.hidden = true; }
     if (S.walkUI && S.walkUI.isOpen) walkClose(false, false);   // the walk-around of the mission that is left: nothing said over the new flight (review SC-4)
-    toSeat(); radioClose(false); closeSettings(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
+    toSeat(); radioClose(false); closeSettings(); S.grab.cancel(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
     syncInert();
     if (S.mis && S.hook.mission.runner) try { S.hook.mission.end(); } catch {}
     const def = mission ? misById.get(mission) : null;
@@ -1804,6 +1814,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // ---- variant: the systems keep their state (serialize → a new sys of the other variant → restore)
   function setVariant(v) {
     if (!VARIANTS.includes(v) || v === variant || C !== S) return;
+    S.grab.cancel();
     variant = v; store.set(VAR_KEY, v);
     const sel = app.querySelector("[data-var]"); if (sel.value !== v) sel.value = v;
     endHold();
@@ -2040,6 +2051,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // paused, the controls' own clocks stop with the flight (review F2): the auto-rudder would wind up on the frozen slip and a held
     // key would run the throttle or the trim; with dt 0 the springs, the key ramps and the integrator hold, while a drag (a
     // position, not a rate) and a gamepad's pause press still act
+    S.grab.tick(S.view === "fly" && loop.paused ? 0 : dt);
     if (S.view === "fly") S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0, flightDt: loop.paused ? 0 : Math.min(dt, MAX_STEPS * STEP) });
     lap("input");
     const n = loop.advance(dt), still = loop.paused || loop.held;
@@ -2070,7 +2082,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (v.mode === "cockpit") {
       const flags = displays.tick(now, snap());
       cockpit.markDirty(flags);
-      changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held });
+      changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held, servo: loop.servo });
       if (Object.values(flags).some(Boolean)) changed = true;
     }
     lap("displays");
@@ -2116,7 +2128,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   S.snap = snap;
   S.render = () => {
-    cockpit.update(sys.sw, sys.out, { dt: 0, held: sys.held });
+    cockpit.update(sys.sw, sys.out, { dt: 0, held: sys.held, servo: loop.servo });
     flyView(0);
     render();
     return { ...S.draw };
@@ -2152,6 +2164,7 @@ function leave({ fromHistory = false, lost = false } = {}) {
   clearTimeout(S.longT);
   for (const f of S.off) try { f(); } catch {}
   try { if (S.holding) S.sys.release(S.holding); } catch {}
+  try { S.grab?.cancel(); } catch {}
   try { S.ctl?.destroy(); } catch {}
   try { S.setForm?.destroy(); } catch {}
   try { S.audio?.dispose(); } catch {}
@@ -2327,6 +2340,14 @@ window.__flight = {
   // the env handed to sys.step at the last step (the loop's: the flight model's, the air data's, the servos', the page's arrays);
   // the parked environment on the start screen
   get env() { return C ? C.loop.env : { ...PARKED_ENV }; },
+  // where a point of a drawn part is on the page (role and point as cockpit.parts(id); copy = the other pilot's), what a press there is on,
+  // and whether nothing of the page lies over it; hand() = the controls a hand holds now (drag3d.js)
+  spot(id, role, v = [0, 0, 0], copy = 0) {
+    const S = need(), r = S.stage.getBoundingClientRect(), p = S.cockpit.parts(id).find((q) => q.role === role && q.copy === copy), m = p.m;
+    const q = new THREE.Vector3(...[0, 1, 2].map((i) => m[i] * v[0] + m[4 + i] * v[1] + m[8 + i] * v[2] + m[12 + i])).project(S.camera), x = r.left + ((q.x + 1) / 2) * r.width, y = r.top + ((1 - q.y) / 2) * r.height, e = document.elementFromPoint(x, y);
+    return { x, y, on: S.cockpit.pick(q.x, q.y, S.camera), free: !!e && !!e.closest(".fl-hit, .fl-canvas") };
+  },
+  hand() { return need().grab.held(); },
   hits() {
     if (!C) return [];
     C.relayoutHits();
