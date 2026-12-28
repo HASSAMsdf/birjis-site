@@ -44,6 +44,8 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const pg = await ctx.newPage(); pg._errs = []; pg._touch = touch; pg._tag = `${w}x${h}`;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
+    // every page of this test: a request to another host is an error like the others (counted with the page's errors)
+    pg.on('request', (q) => { const u = q.url(); if (!u.startsWith(U) && !/^(data|blob|about):/.test(u)) pg._errs.push('another host: ' + u.slice(0, 120)); });
     const json = (body, status = 200) => (r) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     await pg.route('**/api/auth/me', json(paid ? PAID_ME : { user: null, config: {} }));
     await pg.route('**/api/progress', json({ lessons: {}, parts: [], badges: [], days: [] }));
@@ -160,7 +162,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(th.join() === 'light,dark,ar,ar', `${t}: theme() marks the page, lang("en") changes nothing yet (${th.join()})`);
     const h1 = await HOME(pg), a1 = await E(pg, () => ({ at: location.href, n: history.length }));
     ok(JSON.stringify(h0) === JSON.stringify(h1) && JSON.stringify(a0) === JSON.stringify(a1), `${t}: neither the host's history nor the frame's address moved (${h1.n} entries)`);
-    ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._errs.length, `${t}: no console or page error, no request to another host ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
   }
 
@@ -215,7 +217,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
       await press(pg, '[data-leave]'); await pg.waitForTimeout(150);
       ok((await msgs(pg, 'exit')).length === 1 && (await state(pg)).ready, `${t}: it says exit to the app and leaves the scene as it is`);
     } else console.log(`note ${t}: the bar's way out: ${lv ? `«${lv}»` : 'not shown'}`);
-    ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._errs.length, `${t}: no console or page error, no request to another host ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
   }
 
@@ -231,7 +233,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const g = await msgs(pg, 'go');
     ok(g.length === 1 && g[0].to === v.href && /\/c172\/flight\//.test(pg._f.url()), `${t}: its link is the app's to follow (${JSON.stringify(g)}), the frame stays`);
     ok(!(await msgs(pg, 'view')).length, `${t}: the app's tab is not marked «طيران»`);
-    ok(!pg._errs.filter((x) => !/401/.test(x)).length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._errs.filter((x) => !/401/.test(x)).length, `${t}: no console or page error, no request to another host ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
   }
 
@@ -245,7 +247,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     await shot(no, 'nogl');
     await press(no, '.fl-nogl [data-lessons]'); await no.waitForTimeout(150);
     ok((await msgs(no, 'go')).some((x) => x.to === '/c172/lessons/'), 'no WebGL: the lessons\' link is the app\'s to follow');
-    ok(!no._errs.length, `no WebGL: no console or page error ${no._errs.slice(0, 3).join(' | ')}`);
+    ok(!no._errs.length, `no WebGL: no console or page error, no request to another host ${no._errs.slice(0, 3).join(' | ')}`);
     await no.context().close();
 
     const pg = await open(1180, 820, true); await show(pg, { view: 'fly', start: 'cruise' });
@@ -255,7 +257,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(w && w.retry && !w.app && (await msgs(pg, 'lost')).length === 1, `WebGL lost: «أعد المحاولة» in its place, the app hears lost once ${JSON.stringify(w)}`);
     await press(pg, '.fl-nogl [data-retry]');
     ok(await until(pg, () => { const s = window.__ck.state(); return s.ready && s.view === 'fly' && s.start === 'cruise'; }, null, 60000), 'WebGL lost: «أعد المحاولة» opens the same flight again');
-    ok(!pg._errs.filter((x) => !/context lost|CONTEXT_LOST/i.test(x)).length, `WebGL lost: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._errs.filter((x) => !/context lost|CONTEXT_LOST/i.test(x)).length, `WebGL lost: no console or page error, no request to another host ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
   }
 
