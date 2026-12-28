@@ -15,8 +15,8 @@
    - The place asked for stays in CK3.route (its start, mission or list): the address, and a page inside that starts again, go by it.
    - Put away, the host keeps its size and is only not visible: the page inside is not resized to nothing and back.
    - While it shows, the app's own 3D view is paused and gives its drawing buffer back (GL.rest, 052); on leaving the frame is told to stop
-     drawing and the app's view goes on. */
-const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false};
+     drawing and the app's view goes on. It is told so too behind the sign-in screen and under a part opened from the search (ck3Front). */
+const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false,gate:false};
 const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
@@ -145,6 +145,10 @@ function ck3Place(){
   const badge=wide&&parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nl-badge-h"))||0, right=nav&&nav.left>W/2;
   el.style.inset=`${Math.round((top?top.bottom:0)+(wide?12:8))}px ${wide&&nav&&right?Math.round(W-nav.left+g):g}px ${wide?g+badge:nav?Math.round(nav.height):0}px ${wide&&nav&&!right?Math.round(nav.right+g):g}px`;
 }
+/* the page inside draws only while it is in front: not behind the sign-in screen, nor under a part the header's search opened. What was
+   asked of it meanwhile waits in CK3.want */
+const ck3Front=()=>CK3.on&&!CK3.away&&!ck3Gate();
+function ck3Wake(){ if(!CK3.api||!ck3Front()) return; const w=CK3.want||{}; CK3.want=null; ck3Call("show",w); }
 function ck3Show(){
   /* the same tab drawn again (renderTab after a language change), nobody asked for a place: the one inside and its address stay */
   if(CK3.on&&!CK3.next&&!CK3.tap&&(S.tab==="fly")===(CK3.view==="fly")){ ck3NavMark(); ck3Place(); ck3Load(); return; }
@@ -152,7 +156,7 @@ function ck3Show(){
   ck3Host();
   if(first){ CK3.on=true; CK3.n++; CK3.from=document.activeElement; document.documentElement.classList.add("ckOn"); try{ window.scrollTo(0,0); }catch(e){} CK3.el.classList.add("on"); ck3Gl(); }
   ck3NavMark(); ck3Place(); ck3Push(r);
-  if(CK3.api) ck3Call("show",r); else CK3.want=Object.assign(CK3.want||{},r);
+  if(CK3.api&&ck3Front()) ck3Call("show",r); else CK3.want=Object.assign(CK3.want||{},r);
   ck3Load(); if(CK3.api) ck3Focus();
 }
 function ck3Hide(){
@@ -165,7 +169,7 @@ function ck3Hide(){
   ck3Pop();
 }
 /* something of the app's own is over the whole screen (the 3D view over a section): the cockpit stops drawing until it goes */
-function ck3Away(on){ if(CK3.away===on||(on&&!CK3.on)) return; CK3.away=on; if(on) ck3Call("hide"); else if(CK3.on) ck3Call("show",{}); ck3Gl(); }
+function ck3Away(on){ if(CK3.away===on||(on&&!CK3.on)) return; CK3.away=on; if(on) ck3Call("hide"); else ck3Wake(); ck3Gl(); }
 /* the app's own renderer: paused while the cockpit is on screen, whoever else pauses it or lets it go (the welcome layer, the sign-in
    screen and the one-file copy call GL.setPaused too: their last word is kept for later) */
 function ck3Gl(){ try{ const p=CK3.on&&!CK3.away; CK3.glSet(p||CK3.glWant); if(p) GL.rest(); else if(!$view.clientWidth) GL.hide(); }catch(e){} }   /* hide: the section the reader goes to has no 3D view */
@@ -220,7 +224,7 @@ addEventListener("message",e=>{
   const f=CK3.fr, d=e.data; if(!f||e.source!==f.contentWindow||!d||d.bj!=="ck") return;
   if(d.ev==="ready"){ try{ CK3.api=f.contentWindow.__ck||null; }catch(x){ CK3.api=ck3Far(f); } if(!CK3.api){ ck3Sign("fail",true); return; }
     ck3Sign(""); ck3Call("theme",uiThemeNow()); ck3Call("lang",IL.lang==="en"?"en":"ar");
-    const w=CK3.want; CK3.want=null; if(CK3.on&&!CK3.away){ ck3Call("show",w||{view:CK3.view}); ck3Focus(); } else ck3Call("hide"); }
+    if(ck3Front()){ const w=CK3.want; CK3.want=null; ck3Call("show",w||{view:CK3.view}); ck3Focus(); } else ck3Call("hide"); }
   else if(d.ev==="view"&&CK3.on&&CK3_V.indexOf(d.view)>=0){   /* the switch inside, or the lock card closed: the app marks its tab, nothing is drawn again */
     const same=CK3.view===d.view&&!(CK3.route&&CK3.route.screen); CK3.view=d.view; const t=d.view==="fly"?"fly":"ckpt"; if(S.tab!==t){ S.tab=t; (S.gtab=S.gtab||{}).train=t; $tp.setAttribute("aria-labelledby",TAB_ID[t]);
       document.querySelectorAll(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===t; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; }); }
@@ -231,7 +235,10 @@ addEventListener("message",e=>{
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar"); ck3Place(); });
-document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key; if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want=Object.assign({view:CK3.view},CK3.route); ck3Load(); } },0));   /* a code entered, signed in or out */
+/* a code entered, signed in or out: the page inside stops behind the sign-in screen, and starts again where it was asked to be when what is
+   open to the student changed */
+document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key, g=ck3Gate(); if(g!==CK3.gate){ CK3.gate=g; if(g&&CK3.on) ck3Call("hide"); else ck3Wake(); }
+  if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want=Object.assign({view:CK3.view},CK3.route); ck3Load(); } },0));
 
 /* ---- the card on Home: a picture and the two ways in ---- */
 function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-pic");

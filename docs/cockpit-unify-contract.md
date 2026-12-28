@@ -45,6 +45,8 @@ What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
   (a language change) calls nothing and leaves the address. When what is open to the student changes (a code, sign-out), the page inside
   starts again at that place.
 - **Leaving** reads `state().view`: «القمرة» opens the view the scene was in, not a place that was only asked for and is locked.
+- **Behind the sign-in screen**, and under a part opened from the search, the page inside gets `hide()`; what is asked meanwhile waits and
+  goes with the next `show()`.
 
 ## 4. The one scene (lane A)
 - `openCockpit()` builds the scene once, always with the world, the outside cameras, the controls, the sounds, the radio, the walk-around and
