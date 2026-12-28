@@ -19,7 +19,7 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 | call | what |
 |---|---|
 | `show(route)` | shows the cockpit there and starts drawing. The scene, the switches, the levers and the aircraft are kept: a route changes only what it names |
-| `hide()` | stops drawing and the sounds, pauses a flight (as a hidden browser tab does); nothing is freed |
+| `hide()` | stops drawing and the sounds, pauses a flight (as a hidden browser tab does) and writes a free flight into the logbook; nothing is freed. A route still waiting for the sign-in answer is dropped: nothing starts out of sight |
 | `theme("dark"\|"light")`, `lang("ar"\|"en")` | the app's theme and language |
 | `state()` | `{ view, start, mission, held, paused, ready }` |
 
@@ -29,6 +29,10 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 - `hl`: hotspot ids of `content/c172/cockpit.json` (or control ids): lit, the camera frames them, the first one's card opens.
 - `panel`: `"classic"`: `hl` names round dials; `site/v2/flight/hotmap.js` gives where the G1000 cockpit shows the same reading, and one line says so.
 - `screen`: `"scenarios"` | `"missions"` | `"logbook"`: that list over the held scene.
+
+A crash screen or a debrief left open stays for the cockpit as it was left (`show({})`, `show({ view: "fly" })`); a `screen` list opens over
+it. A held view, or `hl` / `panel`, without a place of its own takes the aircraft to the first start, so what is asked for is seen.
+`hl` / `panel` are seen from the seat: an open walk-around, settings or mixture sheet closes for them.
 
 Frame → app: `parent.postMessage({ bj: "ck", ev, ... }, "*")`; the app checks `event.source`.
 `ready` · `view` `{ view }` (the switch was pressed inside: the app marks its tab) · `exit` (the way out was pressed) · `go` `{ to }` (a link to
@@ -47,7 +51,10 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   jump of attitude, speed, altitude or autopilot command. Switching views changes no switch, lever or knob.
 - First opening: start `lineup` (on the runway, engine running, battery and avionics on, both screens on), view as asked.
 - `ramp_cold` is the scenario «تشغيل من الصفر»: not among the free flights; opens in `check`. While both screens are dark in a scene without a
-  mission, one short hint says which switches to turn on, in order, with «أرني» that frames them.
+  mission, one short hint says which switches to turn on, in order, with «أرني» that frames them: in the three views, from the seat, not
+  while a flight is paused (no switch lights anything then).
+- The bar's views and the checklist's steps are seen from the seat: they close the walk-around. A mission's walk-around not done yet opens
+  again with «طيران».
 - `quiz`, `sim`, `fail` stay in the drawer's tabs. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
 
 ## 5. The screen (lane A: bar, drawer, cards; lane C: `.fl-ctl*`, camera)
@@ -58,7 +65,8 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   side, `min(25%, 340px)` wide, it pushes the scene (nothing under it). Portrait phone: a sheet from below, at most 45 % of the height.
 - A control's card with the drawer closed: a floating card on the half of the scene away from the control, never over it; in `fly` a simple
   switch shows only a short line (its name and new position), no card.
-- A short frame (height ≤ 480 px: a phone on its side): the app hides its own bars, so the bar has the way out («رجوع»).
+- A short frame (height ≤ 480 px: a phone on its side): the app hides its own bars, so the bar has the way out («رجوع»). The crash screen and
+  the debrief, which make the bar inert, have the same button (`.fl-wayout[data-wayout]`) wherever the bar has it.
 - Every button ≥ 44 px, no button over another, no cut text at 390×844, 1180×820, 1440×900 (frame = the space between the app's bars).
 - Styles use the tokens of `base.css`; no new colour, radius or font size outside them.
 

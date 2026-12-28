@@ -2819,7 +2819,8 @@ by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder w
 
 ### Logbook (M6, ق165)
 - `sim/logbook.js` (pure):
-  - `createFlightTimer({ minAirS, t, onGround, hobbs_h })` → `{ update({ t, hobbs_h, events }), finish(t), times(), serialize(), restore(o) }`.
+  - `createFlightTimer({ minAirS, t, onGround, hobbs_h })` → `{ update({ t, hobbs_h, events }), finish(t), asOf(t), times(), serialize(), restore(o) }`.
+    `asOf(t)` = what `finish(t)` would give, the clock left running (a flight written while it may still go on).
     Engine hours = the forward movement of `sys.out.eng.hobbs_h` (a meter that goes back, after «أعد» or an air start, starts a
     new base). Air time runs from a `liftoff` event of the loop to the next `touchdown`. An air stretch shorter than
     `game.log_min_air_s` adds air time but no landing; a landing counts once the flight goes on after it or ends without a
@@ -2829,15 +2830,16 @@ by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder w
     airport not `^[A-Z0-9]{2,6}$` is null; `result` = lane A's `sim/score.js` result `{ points, grade, criteria }` or null for a
     free flight; criteria kept short: `{ id, pass?, ded?, val?, lim?, rule? }`, at most `CRIT_MAX` 40; a crashed flight never
     earns its stamp).
-  - `addFlight(summary, entry)` → a new summary `{ v: 1, missions: { id: { best, points, n, hobbs_h, air_h, landings, stamp? } },
+  - `addFlight(summary, entry, prev?)` → a new summary `{ v: 1, missions: { id: { best, points, n, hobbs_h, air_h, landings, stamp? } },
     total: { n, hobbs_h, air_h, landings }, last: [LAST_N 10 newest], student? }`; best grade by `GRADES` S > A > B > C, then
     points; at most `MISSIONS_MAX` 32 mission rows (a 33rd still counts in the totals); the JSON stays under `SUMMARY_MAX`
-    8192 characters (it rides in every progress PUT, ق21). `setStudent(summary, { name, call })`, `addEntry(log, entry)`
+    8192 characters (it rides in every progress PUT, ق21). `setStudent(summary, { name, call })`, `addEntry(log, entry, prev?)`
     (at most `LOG_MAX` 200, the oldest go first), `checkSummary`, `checkLog`, `parseStored`, `parseProgress`, `legacyRows`.
 - `site/v2/flight/logbook.js`: `createLogbook({ storage = localStorage, P })` →
   - `read()` → `{ summary, entries, legacy, state: { progress, flight, log }, caps }` (each state `"empty" | "ok" | "corrupt"`);
-  - `record({ date, mission, dep, arr, times, result, stamp })` → `{ entry, summary: { ok, why? }, log: { ok, why? } }`
-    (`why`: `progress_corrupt`, `flight_corrupt`, `log_corrupt`, `storage`);
+  - `record({ date, mission, dep, arr, times, result, stamp }, prev?)` → `{ entry, summary: { ok, why? }, log: { ok, why? } }`
+    (`why`: `progress_corrupt`, `flight_corrupt`, `log_corrupt`, `storage`); `prev` = `record()`'s answer for the same flight before it
+    went on: its entry is replaced where it was taken, and the flight is not counted again (a `prev` no longer there = a new flight);
   - `setStudent({ name, call })` → bool; `timer(o)` = `createFlightTimer` with the values file's `minAirS`; `keys`.
   - Stores: the summary is the field `flight` of `birjis-v2-progress` (the other fields are `common.js`'s and are written back
     as read, from a fresh read right before the write); the detailed log is `birjis-flight-log` `{ v: 1, entries }`, local
@@ -3004,6 +3006,7 @@ pattern altitude of its airport and its cruise altitude.
 - Each frame with steps: `hook.mission.drive(fdmEvents)`; `missionFrame(now)` drains the events (`S.mlog`, at most 500),
   repaints the bar and panel at most every 250 ms when changed, opens the walk-around in the preflight phase.
 - «خذني إليه» = `hook.mission.takeMe()` (counts one aid) + cockpit camera + zoom on its control + its card.
+  While the loop is held («استكشاف», «قائمة الفحص») the hook's `takeMe()` is null and counts nothing: the page says the mission stands still.
 - Walk-around bridge: `walk_mark` of an area not yet seen → `mission.walk(area)`; `walk_act` → `mission.fix(item)`; closing
   the walk-around complete in preflight → `mission.board()`. The mission plants its items (`walk.setItems(covers +
   defect)`) and applies their effects itself (`walkOwn = false`).
@@ -3027,8 +3030,10 @@ value → default). The sheet has a fieldset `name="aids"`. A mission takes `opt
 ### Logbook (ق176)
 A graded mission is recorded at `mission_done` (`{ date, mission, dep, arr, times: lb, result, stamp: lb.secured }`); a crash or
 abort is not. Free flight: `S.ftimer = BOOK.timer({...})` from the start, `update` each frame with the loop's events;
-`freeLogEnd()` records mission `"free"` (dep/arr = the airport within 5 NM) at «خروج» or «أعد» when `hobbs_h > 0` or
-`air_s > 0`.
+`freeLogEnd()` records mission `"free"` (dep/arr = the airport within 5 NM) at «خروج», «أعد» or another start when `hobbs_h > 0` or
+`air_s > 0`. `freeLogSave()` writes the same flight earlier, while it may still go on: at `__ck.hide()`, `pagehide`, a hidden browser tab
+and before a list opens over the scene. One flight is one entry: written again after it went on, `record(flight, prev)` changes the entry
+of `prev` (the earlier answer) and adds only the difference to the sums; nothing flown since = nothing written.
 
 ### Test hook `window.__flight.mission`
 `list()` → `[{ id, n, title, open, unlock }]`; `start(id, { attempt, aids })` (a subscriber's; ignores the ladder's lock)

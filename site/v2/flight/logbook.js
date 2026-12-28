@@ -48,13 +48,14 @@ export function createLogbook({ storage = localStore(), P = null } = {}) {
     const next = change(pr.value || emptySummary());
     return put(PROGRESS_KEY, JSON.stringify({ ...obj, flight: next })) ? { ok: true, summary: next } : { ok: false, why: "storage" };
   }
-  // record({ date, mission, dep, arr, times, result, stamp }) → { entry, summary: { ok, why? }, log: { ok, why? } }
-  function record(flight) {
-    const entry = buildEntry(flight);
-    const s = writeSummary((sum) => addFlight(sum, entry));
+  // record({ date, mission, dep, arr, times, result, stamp }, prev) → { entry, summary: { ok, why? }, log: { ok, why? } }
+  //   prev: record()'s answer for the same flight before it went on: its entry is changed in the places that took it, not written twice
+  function record(flight, prev = null) {
+    const entry = buildEntry(flight), had = (k) => (prev && prev[k] && prev[k].ok ? prev.entry : null);
+    const s = writeSummary((sum) => addFlight(sum, entry, had("summary")));
     const lg = parseStored(get(LOG_KEY), checkLog);
     const l = lg.state === "corrupt" ? { ok: false, why: "log_corrupt" }
-      : put(LOG_KEY, JSON.stringify(addEntry(lg.value || emptyLog(), entry))) ? { ok: true } : { ok: false, why: "storage" };
+      : put(LOG_KEY, JSON.stringify(addEntry(lg.value || emptyLog(), entry, had("log")))) ? { ok: true } : { ok: false, why: "storage" };
     return { entry, summary: s.ok ? { ok: true } : { ok: false, why: s.why }, log: l };
   }
   // the student card (docs/flight-design.md «الشاشات» 1): name and call sign, in the summary
