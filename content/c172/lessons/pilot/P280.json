@@ -1,0 +1,382 @@
+{
+ "id": "P280",
+ "track": "pilot",
+ "section": 1,
+ "module": "P29",
+ "order": 280,
+ "title_ar": "كيف يحرك حرق الوقود مركز الثقل",
+ "title_en": "How fuel burn moves the center of gravity",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يحدد جهة حركة مركز الثقل من موقع الوقود.",
+  "أن يشرح لماذا يتقدم مركز الثقل دائماً مع حرق الوقود في 172S.",
+  "أن يحسب مركز الثقل عند الهبوط من رقم الإقلاع.",
+  "أن يعرف متى يكون الإقلاع أسوأ لحظة، ومتى يكون الهبوط."
+ ],
+ "objectives_en": [
+  "Tell which way the center of gravity moves from the place of the fuel.",
+  "Explain why the center of gravity always goes forward as fuel burns in the 172S.",
+  "Calculate the center of gravity at landing from the takeoff numbers.",
+  "Know when the takeoff is the worst moment, and when the landing is."
+ ],
+ "summary_ar": "الطائرة التي تهبط أخف من التي أقلعت، ومركز ثقلها انتقل. ترى لماذا يبتعد المركز عن خط الوقود دائماً، ولماذا يتقدم في 172S مهما كان التحميل، وكيف قد يرجع في طائرة أخرى حتى يتجاوز حده الخلفي.",
+ "summary_en": "The airplane that lands is lighter than the one that took off, and its center of gravity has moved. You see why the center always moves away from the fuel line, why it goes forward in the 172S whatever the loading, and how in another airplane it may go aft beyond the limit.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تحسب مركز الثقل (Center of gravity) قبل الإقلاع فتجده ضمن الحدود. ثم تطير ساعات، ويحترق الوقود. الطائرة التي تهبط أخف من التي أقلعت، ومركز ثقلها ليس في المكان نفسه. فهل ما زال ضمن الحدود؟\n\nالدرس P038 علّمك أن تجد مركز الثقل، والدرس P039 شرح ماذا يفعل حين يكون أمامياً أو خلفياً. هنا نسأل سؤالاً واحداً: إلى أي جهة يتحرك أثناء الرحلة، وكم؟",
+   "text_en": "You calculate the center of gravity before takeoff and find it within limits. Then you fly for hours, and fuel burns. The airplane that lands is lighter than the one that took off, and its center of gravity is not in the same place. Is it still within limits?\n\nLesson P038 taught you to find the center of gravity, and lesson P039 explained what it does when it is forward or aft. Here we ask one question: which way does it move during the flight, and how much?"
+  },
+  {
+   "type": "text",
+   "heading": "ما ينقص، ومن أين ينقص",
+   "heading_en": "What goes away, and where it goes from",
+   "text": "في الرحلة العادية لا ينقص من الطائرة إلا الوقود. وله وزن محسوس: كل غالون من بنزين الطائرات يزن نحو {{fact:fuel.avgas_lb_per_gal}}، والخزانان في 172S يعطيانك {{fact:fuel.usable}} قابلة للاستعمال. هذا أثقل من راكب.\n\nلكن السؤال الأهم هو المكان. وقود 172S كله، مهما كانت كميته، يُحسب من ذراع (Arm) واحد. والقاعدة: حين يذهب وزن من مكان، يبتعد مركز الثقل عن ذلك المكان. إن كان الوقود خلف مركز الثقل تقدّم المركز نحو الأنف، وإن كان أمامه رجع نحو الذيل.",
+   "text_en": "In a normal flight nothing goes away from the airplane except fuel. It has a real weight: every gallon of aviation gasoline weighs about {{fact:fuel.avgas_lb_per_gal}}, and the two tanks of the 172S give you {{fact:fuel.usable}} of usable fuel. That is heavier than a passenger.\n\nBut the more important question is the place. All the fuel of the 172S, whatever its quantity, is calculated from one arm. And the rule is: when weight leaves a place, the center of gravity moves away from that place. If the fuel is aft of the center of gravity, the center goes forward toward the nose, and if the fuel is ahead of it, the center goes aft toward the tail."
+  },
+  {
+   "type": "text",
+   "heading": "أين الوقود في السيسنا 172S؟",
+   "heading_en": "Where is the fuel in the Cessna 172S?",
+   "text": "ذراع الوقود القابل للاستعمال هو {{fact:cg.fuel_arm}}، أي خلف نقطة الإسناد (Datum) عند الجدار الناري. والحد الخلفي لمركز الثقل {{fact:cg.range_aft}}. قارن الرقمين: الوقود خلف الحد الخلفي بقليل.\n\nفمن هذا نستنتج قاعدة تصح لكل تحميل مسموح في هذه الطائرة: مركز الثقل أمام الوقود دائماً، فحرق الوقود يحركه إلى الأمام دائماً. وإضافة الوقود تحركه إلى الخلف.\n\nوكم يتحرك؟ كلما كان مركز الثقل أبعد عن ذراع الوقود كبرت الحركة. طائرة محمّلة إلى الخلف، قريبة من ذراع الوقود، يكاد مركز ثقلها لا يتحرك. وطائرة فيها اثنان في الأمام يتحرك مركز ثقلها أكثر.\n\nويعطيك كتاب PHAK العلاقة: اضرب وزن الوقود المحروق في المسافة بين مركز الثقل وذراع الوقود، ثم اقسم على الوزن الباقي. الناتج هو مقدار الحركة.",
+   "text_en": "The arm of the usable fuel is {{fact:cg.fuel_arm}}, which means aft of the datum at the firewall. The aft limit of the center of gravity is {{fact:cg.range_aft}}. Compare the two numbers: the fuel is a little aft of the aft limit.\n\nFrom this we conclude a rule that is true for every allowed loading of this airplane: the center of gravity is always ahead of the fuel, so burning fuel always moves it forward. And adding fuel moves it aft.\n\nHow much does it move? The farther the center of gravity is from the fuel arm, the greater the movement. In an airplane loaded aft, near the fuel arm, the center of gravity hardly moves. In an airplane with two people in front it moves more.\n\nThe PHAK gives you the relation: multiply the weight of the burned fuel by the distance between the center of gravity and the fuel arm, then divide by the remaining weight. The result is the size of the movement."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "burn_lean",
+   "caption": "كل ما يحترق يدفع النقطة بعيداً عن خط الوقود",
+   "caption_en": "Whatever burns pushes the point away from the fuel line",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "نكبّر الجزء الصغير من الطائرة الذي يقع فيه مركز الثقل. المساحة الخضراء هي الغلاف المسموح، والخط الأزرق ذراع الوقود، خلف الحد الخلفي بقليل.",
+     "text_en": "We enlarge the small stretch of the airplane where the center of gravity lies. The green area is the allowed envelope, and the blue line is the fuel arm, a little aft of the aft limit."
+    },
+    {
+     "at": 0.16,
+     "show": 0.345,
+     "text": "اثنان في الأمام وخزانان ممتلئان. يحترق الوقود، فتنزل النقطة وتميل نحو الأنف. لكن الحد الأمامي يبتعد نحو الأنف أسرع منها، فيكبر الهامش.",
+     "text_en": "Two in front and full tanks. The fuel burns, and the point goes down and leans toward the nose. But the forward limit moves toward the nose faster than it does, so the margin grows."
+    },
+    {
+     "at": 0.36,
+     "show": 0.515,
+     "text": "محمّلة إلى الخلف، قرب خط الوقود: تنزل النقطة شبه عمودية. أقرب لحظة إلى الحد الخلفي هي الإقلاع.",
+     "text_en": "Loaded aft, near the fuel line: the point goes down almost straight. The moment closest to the aft limit is the takeoff."
+    },
+    {
+     "at": 0.53,
+     "show": 0.685,
+     "text": "ابدأ من أي مكان في الغلاف: كل المسارات تميل نحو الأنف، بعيداً عن الوقود. والأبعد عنه يميل أكثر.",
+     "text_en": "Start anywhere in the envelope: all the paths lean toward the nose, away from the fuel. The farther from it, the greater the lean."
+    },
+    {
+     "at": 0.7,
+     "show": 0.86,
+     "text": "طائرة أخرى، خزانها أمام مركز ثقلها: الآن الميل نحو الذيل. إقلاعها ضمن الحدود، وهبوطها خلف الحد الخلفي.",
+     "text_en": "Another airplane, with its tank ahead of its center of gravity: now the lean is toward the tail. Its takeoff is within limits, and its landing is beyond the aft limit."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "انقل الحمولة إلى الأمام قبل الإقلاع، واحسب النقطتين: الإقلاع والهبوط كلاهما داخل الغلاف.",
+     "text_en": "Move the load forward before takeoff, and calculate both points: the takeoff and the landing are both inside the envelope."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "مثال محسوب: طائرة الدليل النموذجية",
+   "title_en": "A worked example: the manual's sample airplane",
+   "items": [
+    "عند الإقلاع: الوزن {{fact:weight.max_takeoff_landing}} والعزم المختصر (Moment index) {{fact:wb.sample_to_moment}}، أي العزم مقسوماً على ألف. اضربه في ألف، ثم اقسمه على الوزن: مركز الثقل عند {{fact:wb.sample_to_cg}}.",
+    "الوقود الباقي في الخزانين عند الإقلاع: {{fact:wb.sample_fuel_left}}، وعزمه {{fact:wb.sample_fuel_moment}}.",
+    "افترض أنه احترق كله. هذه حالة قصوى للحساب فقط، فأنت تهبط ومعك الاحتياطي.",
+    "اطرح الوزن من الوزن: {{fact:wb.sample_end_weight}}. واطرح العزم من العزم: {{fact:wb.sample_end_moment}}.",
+    "اضرب في ألف واقسم من جديد: مركز الثقل عند {{fact:wb.sample_end_cg}}. تقدّم قليلاً جداً، وبقي ضمن الحدود."
+   ],
+   "items_en": [
+    "At takeoff: the weight is {{fact:weight.max_takeoff_landing}} and the moment index is {{fact:wb.sample_to_moment}}, which is the moment divided by a thousand. Multiply it by a thousand, then divide it by the weight: the center of gravity is at {{fact:wb.sample_to_cg}}.",
+    "The fuel left in the two tanks at takeoff: {{fact:wb.sample_fuel_left}}, and its moment is {{fact:wb.sample_fuel_moment}}.",
+    "Suppose that all of it has burned. This is an extreme case for the calculation only, because you land with your reserve.",
+    "Subtract weight from weight: {{fact:wb.sample_end_weight}}. And subtract moment from moment: {{fact:wb.sample_end_moment}}.",
+    "Multiply by a thousand and divide again: the center of gravity is at {{fact:wb.sample_end_cg}}. It has gone forward very little, and it is still within limits."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اثنان في الأمام وخزانان ممتلئان",
+   "heading_en": "Two in front and full tanks",
+   "text": "هذه رحلة التدريب المعتادة. خذ الطائرة نفسها، بالشخصين الأماميين أنفسهما، واملأ الخزانين. يبدأ مركز الثقل عند {{fact:wb.two_cg_to}}. وبعد حرق {{fact:wb.two_burn}} يصير عند {{fact:wb.two_cg_ldg}}. هذه حركة أكبر، لأن المركز بدأ بعيداً عن ذراع الوقود.\n\nهل نقترب من الحد الأمامي؟ لا، وهنا مفاجأة لطيفة. الحد الأمامي نفسه ليس ثابتاً: عند الوزن الأقصى هو {{fact:cg.range_fwd_mtow}}، ويتقدم نحو الأنف كلما خف الوزن حتى {{fact:cg.range_fwd_1950}} عند {{fact:cg.fwd_break_weight}}. فهو يتقدم أسرع من مركز الثقل، ويكبر الهامش بينهما.\n\nلكن تحت ذلك الوزن يقف الحد مكانه، ومركز الثقل يواصل التقدم. فالطائرة الخفيفة القريبة من الحد الأمامي تحتاج إلى حساب الهبوط قبل غيرها.",
+   "text_en": "This is the usual training flight. Take the same airplane with the same two people in front, and fill the tanks. The center of gravity starts at {{fact:wb.two_cg_to}}. After burning {{fact:wb.two_burn}} it is at {{fact:wb.two_cg_ldg}}. This is a greater movement, because the center started far from the fuel arm.\n\nAre we getting closer to the forward limit? No, and here is a pleasant surprise. The forward limit itself is not fixed: at the maximum weight it is {{fact:cg.range_fwd_mtow}}, and it moves toward the nose as the airplane gets lighter, down to {{fact:cg.range_fwd_1950}} at {{fact:cg.fwd_break_weight}}. So it goes forward faster than the center of gravity, and the margin between them grows.\n\nBelow that weight, however, the limit stops, and the center of gravity keeps going forward. So a light airplane near the forward limit needs the landing calculation before any other."
+  },
+  {
+   "type": "text",
+   "heading": "والمحمّلة إلى الخلف؟",
+   "heading_en": "And the one loaded aft?",
+   "text": "طيار وحده في الأمام، وراكبان في المقعد الخلفي، وأمتعة خلفهما: المركز قرب الحد الخلفي. حرق الوقود يحركه إلى الأمام، أي بعيداً عن هذا الحد. فأسوأ لحظة في 172S لهذا التحميل هي الإقلاع، لا الهبوط.\n\nلا تقل إذن: «نقلع خارج الحد الخلفي قليلاً، والوقود سيحترق ويصلحه». الحركة هنا صغيرة جداً، والإقلاع نفسه هو الخطر. وإن وقع المركز خلف ذراع الوقود نفسه انقلبت الجهة: كل غالون يحترق يرجعه أكثر. أصلح التحميل على الأرض: انقل وزناً إلى الأمام أو اترك بعضه (راجع الدرس P279).",
+   "text_en": "A pilot alone in front, two passengers in the rear seat and baggage behind them: the center is near the aft limit. Burning fuel moves it forward, which is away from this limit. So the worst moment in the 172S for this loading is the takeoff, not the landing.\n\nSo do not say: \"We take off a little beyond the aft limit, and the fuel will burn and put it right.\" The movement here is very small, and the takeoff itself is the danger. And if the center lies aft of the fuel arm itself, the direction turns around: every gallon that burns moves it farther aft. Correct the loading on the ground: move weight forward or leave some of it behind (see lesson P279)."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "في طائرة أخرى قد تنقلب القاعدة",
+   "title_en": "In another airplane the rule may turn around",
+   "text": "في كتاب PHAK مثال لطائرة خزاناتها أمام مركز ثقلها. هي عند الإقلاع ضمن الحدود. لكن لو طرحت وقودها كله لرجع المركز خلف الحد الخلفي. فالإقلاع سليم، والهبوط بخزانات شبه فارغة ليس كذلك. لا تحمل قاعدة 172S معك: في كل طائرة قارن ذراع الوقود بمركز الثقل أولاً.",
+   "text_en": "The PHAK has an example of an airplane whose tanks are ahead of its center of gravity. At takeoff it is within limits. But if you subtract all its fuel, the center goes aft of the aft limit. So the takeoff is sound, and a landing with nearly empty tanks is not. Do not carry the rule of the 172S with you: in every airplane compare the fuel arm with the center of gravity first."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: خزان الوقود داخل الجناح، والجدار الناري الذي نقيس منه الذراع",
+   "label_en": "Show on the airplane: the fuel tank inside the wing, and the firewall from which we measure the arm",
+   "parts": [
+    "fuel_tank",
+    "firewall",
+    "wing"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "احسب مرتين قبل الرحلة",
+   "title_en": "Calculate twice before the flight",
+   "items": [
+    "احسب الوزن ومركز الثقل عند الإقلاع، وضع النقطة على الغلاف في دليل طائرتك (راجع الدرس P038).",
+    "قدّر الوقود الذي ستحرقه حتى الهبوط (راجع الدرس P174)، وحوّله إلى وزن وعزم.",
+    "اطرحهما، واقسم من جديد، وضع نقطة الهبوط على الغلاف نفسه.",
+    "صل بين النقطتين. يجب أن يبقى الخط كله داخل الغلاف.",
+    "إن خرجت إحدى النقطتين فغيّر التحميل قبل أن تشغّل المحرك."
+   ],
+   "items_en": [
+    "Calculate the weight and the center of gravity at takeoff, and put the point on the envelope in your airplane's manual (see lesson P038).",
+    "Estimate the fuel that you will burn until landing (see lesson P174), and turn it into a weight and a moment.",
+    "Subtract them, divide again, and put the landing point on the same envelope.",
+    "Join the two points. The whole line must stay inside the envelope.",
+    "If one of the points is outside, change the loading before you start the engine."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: مؤشرا كمية الوقود يخبرانك كم وزناً ذهب",
+   "label_en": "In the cockpit: the fuel quantity indicators tell you how much weight has gone",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "الوقود في 172S قريب من الحد الخلفي. زميلك يقول: إذن نأخذ وقوداً أقل، فيرجع مركز الثقل إلى الخلف. هل هو محق؟",
+   "q_en": "The fuel in the 172S is near the aft limit. Your friend says: so if we take less fuel, the center of gravity goes aft. Is he right?",
+   "a_ar": "لا، بالعكس. الوقود خلف مركز الثقل، فإنقاصه يحرك المركز إلى الأمام، سواء احترق في الجو أو لم يُملأ على الأرض. وتذكّر أن وقوداً أقل يعني مدى أقصر.",
+   "a_en": "No, it is the opposite. The fuel is aft of the center of gravity, so taking some away moves the center forward, whether it burns in flight or was never filled on the ground. And remember that less fuel means a shorter range."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحسب الإقلاع وحده، وتنسى الطائرة التي ستهبط.\n\nأن تطرح وزن الوقود وتنسى أن تطرح عزمه.\n\nأن تطرح الغالونات كأنها أرطال. اضربها أولاً في وزن الغالون.\n\nأن تحفظ «الوقود يحرك المركز إلى الأمام» وتطبقها على كل طائرة.\n\nأن تخلط هذا بالاتزان الجانبي: خزان أفرغ من الآخر يُثقل جناحاً (راجع الدرس P039).",
+   "text_en": "Calculating the takeoff alone, and forgetting the airplane that will land.\n\nSubtracting the weight of the fuel and forgetting to subtract its moment.\n\nSubtracting gallons as if they were pounds. Multiply them first by the weight of a gallon.\n\nLearning \"fuel moves the center forward\" by heart and applying it to every airplane.\n\nMixing this up with lateral balance: one tank emptier than the other makes one wing heavy (see lesson P039)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مركز الثقل يبتعد عن المكان الذي ذهب منه الوزن. في 172S يقع الوقود خلف الحد الخلفي بقليل، فكل غالون يحترق يقدّم المركز نحو الأنف، قليلاً. والقاعدة لكل طائرة: قارن ذراع الوقود بمركز الثقل، ثم احسب الإقلاع والهبوط معاً.",
+   "text_en": "The center of gravity moves away from the place that the weight left. In the 172S the fuel lies a little aft of the aft limit, so every gallon that burns moves the center toward the nose, a little. And the rule for every airplane: compare the fuel arm with the center of gravity, then calculate both the takeoff and the landing."
+  }
+ ],
+ "key_terms": [
+  "center_of_gravity",
+  "arm",
+  "moment",
+  "moment_index",
+  "datum",
+  "cg_limits",
+  "cg_moment_envelope",
+  "usable_fuel",
+  "fuel_reserve",
+  "weight_and_balance"
+ ],
+ "facts_used": [
+  "fuel.avgas_lb_per_gal",
+  "fuel.usable",
+  "cg.fuel_arm",
+  "cg.range_aft",
+  "cg.range_fwd_mtow",
+  "cg.range_fwd_1950",
+  "cg.fwd_break_weight",
+  "weight.max_takeoff_landing",
+  "wb.sample_to_moment",
+  "wb.sample_to_cg",
+  "wb.sample_fuel_left",
+  "wb.sample_fuel_moment",
+  "wb.sample_end_weight",
+  "wb.sample_end_moment",
+  "wb.sample_end_cg",
+  "wb.two_cg_to",
+  "wb.two_burn",
+  "wb.two_cg_ldg"
+ ],
+ "parts": [
+  "fuel_tank",
+  "firewall",
+  "wing"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يحرك حرق الوقود مركز ثقل 172S إلى الأمام في كل تحميل مسموح؟",
+   "q_en": "Why does burning fuel move the center of gravity of the 172S forward in every allowed loading?",
+   "choices_ar": [
+    "لأن المحرك في الأمام",
+    "لأن ذراع الوقود خلف الحد الخلفي لمركز الثقل",
+    "لأن الوقود ينساب نحو الأنف",
+    "لأن الجناح يصير أخف فيرتفع"
+   ],
+   "choices_en": [
+    "Because the engine is in front",
+    "Because the fuel arm is aft of the aft limit of the center of gravity",
+    "Because the fuel flows toward the nose",
+    "Because the wing gets lighter and rises"
+   ],
+   "answer": 1,
+   "explain_ar": "كل مركز ثقل مسموح يقع أمام الوقود، ومركز الثقل يبتعد عن المكان الذي نقص منه الوزن.",
+   "explain_en": "Every allowed center of gravity is ahead of the fuel, and the center of gravity moves away from the place that lost weight."
+  },
+  {
+   "q_ar": "في أي تحميل يتحرك مركز ثقل 172S أكثر عند حرق الكمية نفسها؟",
+   "q_en": "In which loading does the center of gravity of the 172S move more when the same quantity burns?",
+   "choices_ar": [
+    "راكبان في الخلف وأمتعة، والمركز قرب الحد الخلفي",
+    "الحركة متساوية دائماً",
+    "لا يتحرك في أي منهما",
+    "شخصان في الأمام وحدهما، والمركز بعيد عن ذراع الوقود"
+   ],
+   "choices_en": [
+    "Two passengers in the rear and baggage, with the center near the aft limit",
+    "The movement is always the same",
+    "It does not move in either",
+    "Only two people in front, with the center far from the fuel arm"
+   ],
+   "answer": 3,
+   "explain_ar": "المسافة بين مركز الثقل وذراع الوقود هي ما يكبّر الحركة.",
+   "explain_en": "The distance between the center of gravity and the fuel arm is what makes the movement greater."
+  },
+  {
+   "q_ar": "طائرة خزاناتها أمام مركز ثقلها، ومركز ثقلها عند الإقلاع قرب الحد الخلفي. ما الذي يقلقك؟",
+   "q_en": "An airplane has its tanks ahead of its center of gravity, and at takeoff its center of gravity is near the aft limit. What worries you?",
+   "choices_ar": [
+    "قد يخرج المركز خلف الحد أثناء الرحلة",
+    "قد يخرج المركز أمام الحد الأمامي",
+    "لا شيء، فالإقلاع هو أسوأ لحظة دائماً",
+    "يزيد الوزن مع الوقت"
+   ],
+   "choices_en": [
+    "The center may go aft of the limit during the flight",
+    "The center may go ahead of the forward limit",
+    "Nothing, the takeoff is always the worst moment",
+    "The weight grows with time"
+   ],
+   "answer": 0,
+   "explain_ar": "ينقص الوزن من الأمام فيرجع المركز نحو الذيل. لذلك يُحسب الهبوط أيضاً.",
+   "explain_en": "Weight goes away in front, so the center goes aft toward the tail. That is why the landing is calculated too."
+  },
+  {
+   "q_ar": "كيف تجد مركز الثقل عند الهبوط؟",
+   "q_en": "How do you find the center of gravity at landing?",
+   "choices_ar": [
+    "تطرح وزن الوقود المحروق من الوزن فقط",
+    "تقسم وزن الوقود على ذراعه",
+    "تطرح وزن الوقود المحروق وعزمه، ثم تقسم العزم الباقي على الوزن الباقي",
+    "تأخذ رقم الإقلاع نفسه"
+   ],
+   "choices_en": [
+    "Subtract only the weight of the burned fuel from the weight",
+    "Divide the weight of the fuel by its arm",
+    "Subtract the weight of the burned fuel and its moment, then divide the remaining moment by the remaining weight",
+    "Take the same number as at takeoff"
+   ],
+   "answer": 2,
+   "explain_ar": "الوقود يأخذ معه وزنه وعزمه، فيُطرح الاثنان قبل القسمة.",
+   "explain_en": "The fuel takes its weight and its moment with it, so both are subtracted before dividing."
+  },
+  {
+   "q_ar": "172S محمّلة خلف الحد الخلفي بقليل. يقترح أحدهم أن تقلع، لأن حرق الوقود يقدّم المركز. ما الصواب؟",
+   "q_en": "A 172S is loaded a little beyond the aft limit. Someone suggests taking off, because burning fuel moves the center forward. What is right?",
+   "choices_ar": [
+    "تقلع، فالمشكلة تنتهي بعد دقائق",
+    "لا تقلع، وتعيد توزيع الحمولة على الأرض أولاً",
+    "تقلع بخزانين ممتلئين حتى تحرق أكثر",
+    "تقلع وتطير ببطء"
+   ],
+   "choices_en": [
+    "Take off, the problem ends after a few minutes",
+    "Do not take off, and rearrange the load on the ground first",
+    "Take off with full tanks so that you burn more",
+    "Take off and fly slowly"
+   ],
+   "answer": 1,
+   "explain_ar": "قرب ذراع الوقود الحركة صغيرة جداً، والإقلاع خارج الحدود خطر من لحظته الأولى.",
+   "explain_en": "Near the fuel arm the movement is very small, and a takeoff beyond the limits is dangerous from its first moment."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 10, Weight and Balance Control, pp. 10-2 to 10-3 (fuel burn is normally the only weight change in flight; effect of the tanks' location)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 10, Figure 10-5, p. 10-7 (example with fuel ahead of the center of gravity); Weight Addition or Removal, p. 10-11 (the relation for removed weight)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation I, Task F, S1 (weight and balance within limits during all phases of flight), p. 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Center of Gravity Limits, p. 2-7; Section 6, Figure 6-3, Loading Arrangements, note 1, p. 6-9 (usable fuel arm); facts only"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10; Figure 6-5, p. 6-13; Figure 6-8, p. 6-16; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ذراع الوقود القابل للاستعمال {{fact:cg.fuel_arm}}، وهو خلف الحد الخلفي لمركز الثقل.",
+   "reason": "مطبوع في IM (Figure 6-3 p. 6-9) وNAV3-IM p. 6-13، وينتظر مراجعة بشرية ومطابقة مع دليل الطائرة نفسها."
+  },
+  {
+   "claim_ar": "الحد الأمامي لمركز الثقل يتقدم مع خفة الوزن حتى {{fact:cg.fwd_break_weight}}، ثم يثبت.",
+   "reason": "الوزن مطبوع في IM p. 2-7 مع الحدين، وينتظر مراجعة بشرية. والمقارنة بسرعة حركة مركز الثقل حسابنا من الحدود المطبوعة وذراع الوقود."
+  },
+  {
+   "claim_ar": "أرقام طائرة الدليل النموذجية عند الإقلاع وبعد حرق الوقود كله.",
+   "reason": "الوزن والعزم عند الإقلاع مطبوعان في NAV3-IM Figure 6-3 p. 6-10. ونتائج الطرح والقسمة حسابنا، ومركز الثقل مقرّب إلى منزلة واحدة."
+  },
+  {
+   "claim_ar": "شخصان في الأمام وخزانان ممتلئان: من {{fact:wb.two_cg_to}} إلى {{fact:wb.two_cg_ldg}}.",
+   "reason": "حسابنا من صفوف الطائرة النموذجية نفسها (الفارغة والمقعدان الأماميان) مع الوقود الكامل عند ذراعه، بلا طرح وقود التدرج، وليس مثالاً مطبوعاً."
+  },
+  {
+   "claim_ar": "في مثال PHAK يخرج مركز الثقل خلف الحد الخلفي إذا طُرح الوقود كله.",
+   "reason": "حسابنا من أرقام Figure 10-5 p. 10-7: يصير مركز الثقل خلف الحد الخلفي بقليل. الكتاب نفسه يحسب الإقلاع فقط ولا يذكر هذه النتيجة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

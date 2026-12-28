@@ -1,0 +1,377 @@
+{
+ "id": "P279",
+ "track": "pilot",
+ "section": 1,
+ "module": "P29",
+ "order": 279,
+ "title_ar": "الأمتعة: الوزن والتثبيت والانزلاق",
+ "title_en": "Baggage: weight, tie-down and shifting",
+ "acs": [
+  "I.F",
+  "II.B"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يوزّع الأمتعة على المنطقتين ضمن حد كل منهما وحد المجموع.",
+  "أن يشرح لماذا قد يكون الوزن مسموحاً والضغط على الأرضية غير مسموح.",
+  "أن يصف ما تفعله حقيبة سائبة بمركز الثقل وبالجالسين.",
+  "أن يختار حلقات التثبيت المناسبة لكل حمولة.",
+  "أن يفحص التثبيت بيده قبل أن يغلق الباب."
+ ],
+ "objectives_en": [
+  "Spread the baggage over the two areas within the limit of each and the limit of the total.",
+  "Explain why a weight may be allowed while its pressure on the floor is not.",
+  "Describe what a loose bag does to the center of gravity and to the people on board.",
+  "Choose the right tie-down rings for each load.",
+  "Check the tie-down by hand before closing the door."
+ ],
+ "summary_ar": "حقيبة خلف المقعد الخلفي لها حد للوزن، وحد للمجموع، وحد لمساحة الأرضية تحتها. ترى أين المنطقتان، وماذا يحدث حين تقفز حقيبة سائبة في هزة، وأي الحلقات الست تمسك الشبكة لكل حمولة.",
+ "summary_en": "A bag behind the rear seat has a limit for its weight, a limit for the total, and a limit for the floor area under it. You see where the two areas are, what happens when a loose bag jumps in a bump, and which of the six rings hold the net for each load.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "حقيبة خلف المقعد الخلفي، والباب مغلق. هل انتهى الأمر؟ لا. للأمتعة ثلاثة أسئلة: كم وزنها؟ وأين مكانها بالضبط؟ وهل تبقى فيه حتى الهبوط؟\n\nالدرس P037 ذكر حدود المنطقتين، والدرس P038 علّمك أن تجد مركز الثقل. هنا نفتح باب الأمتعة ونعمل بأيدينا: نوزّع، ونربط، ونسأل ماذا يحدث لو تحركت حقيبة في الجو.",
+   "text_en": "A bag behind the rear seat, and the door is closed. Is the matter finished? No. Baggage asks three questions: how much does it weigh? Where exactly is it? And will it stay there until landing?\n\nLesson P037 gave the limits of the two areas, and lesson P038 taught you to find the center of gravity. Here we open the baggage door and work with our hands: we distribute, we tie down, and we ask what happens if a bag moves in flight."
+  },
+  {
+   "type": "text",
+   "heading": "منطقتان خلف المقعد",
+   "heading_en": "Two areas behind the seat",
+   "text": "المنطقة 1 هي الأرضية خلف المقعد الخلفي مباشرة، وحدها {{fact:bag.area1_max}}. والمنطقة 2 بعدها إلى الخلف: فراغ ضيق مرتفع كالرف، وحدها {{fact:bag.area2_max}} فقط. في بعض الأدلة تجد اسميهما A وB.\n\nكيف تعرف الحد بينهما وأنت واقف في الخارج؟ اللوحة الإرشادية (Placard) في الحجرة تأخذ مزلاج باب الأمتعة علامة: ما أمامه له الحد الأول، وما خلفه له الحد الثاني. ثم سطر ثالث يُنسى: الاثنتان معاً {{fact:bag.total_max}}.",
+   "text_en": "Area 1 is the floor directly behind the rear seat, and its limit is {{fact:bag.area1_max}}. Area 2 comes after it, farther aft: a narrow raised space like a shelf, and its limit is only {{fact:bag.area2_max}}. In some manuals you find them named A and B.\n\nHow do you know the border between them when you stand outside? The placard in the compartment takes the baggage door latch as its mark: what is forward of it has the first limit, and what is aft of it has the second. Then comes a third line that is forgotten: both together {{fact:bag.total_max}}."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تجمع الحدين",
+   "title_en": "Do not add the two limits",
+   "text": "المجموع المسموح أقل من حاصل جمع الحدين. فمن ملأ المنطقة 2 إلى حدها أخذ من نصيب المنطقة 1. ولا يفيدك أن الطائرة كلها ما زالت خفيفة: يشرح كتاب PHAK أن لكل حجرة قوة صُممت لها، فقد تتجاوزها والوزن الكلي ومركز الثقل كلاهما ضمن الحدود.",
+   "text_en": "The total allowed is less than the sum of the two limits. So whoever fills area 2 to its limit has taken from the share of area 1. And it does not help that the whole airplane is still light: the PHAK explains that every compartment has a strength it was designed for, so you may exceed it while the total weight and the center of gravity are both within limits."
+  },
+  {
+   "type": "text",
+   "heading": "الأرضية تسأل عن المساحة أيضاً",
+   "heading_en": "The floor also asks about the area",
+   "text": "للأرضية حد آخر، هو حد حمل الأرضية (Floor loading): {{fact:bag.floor_load}}. المعنى بسيط: الوزن نفسه على قاعدة أصغر يضغط أكثر. خذ صندوقاً وزنه حد المنطقة 1 كله، وقاعدته نصف قدم مربعة. يضغط كأن ضعف وزنه يقف على قدم مربعة كاملة، فيتجاوز حد الأرضية مع أن وزنه مسموح. فالصندوق الصغير الثقيل يحتاج تحته إلى لوح يوزع حمله.\n\nوفي الجو يزيد الضغط. إذا بلغ معامل الحمل (Load factor) اثنين، دفعت الحقيبة الأرضية بضعف وزنها. وحين تصعد الأرضية ثم تهبط فجأة، تشد الحقيبة أشرطتها.",
+   "text_en": "The floor has another limit, the floor loading: {{fact:bag.floor_load}}. The meaning is simple: the same weight on a smaller base presses harder. Take a box that weighs the whole limit of area 1, on a base of half a square foot. It presses as if twice its weight stood on a full square foot, so it exceeds the floor's limit even though its weight is allowed. So a small heavy box needs a board under it that spreads its load.\n\nIn flight the pressure grows. If the load factor reaches two, the bag pushes the floor with twice its weight. And when the floor rises and then suddenly drops, the bag pulls on its straps."
+  },
+  {
+   "type": "text",
+   "heading": "أين تضعها داخل المنطقة؟",
+   "heading_en": "Where do you put it inside the area?",
+   "text": "في حساب الوزن والاتزان يفترض الدليل أن الأمتعة في وسط منطقتها. فالذراع (Arm) للمنطقة 1 هو {{fact:bag.area1_arm}}، وللمنطقة 2 هو {{fact:bag.area2_arm}}. إن كانت حقيبتك الثقيلة عند الطرف الخلفي، فاحسبها بمكانها الحقيقي.\n\nمثال: تنقل حمولة وزنها {{fact:bag.area2_max}} من وسط المنطقة 1 إلى وسط المنطقة 2، والطائرة عند {{fact:weight.max_takeoff_landing}}. المسافة {{fact:bag.arm_gap}}، فيرجع مركز الثقل (Center of gravity) نحو {{fact:bag.shift_cg}}. الرقم صغير، لكنه إلى الخلف، ويُضاف إلى أثر راكبين في المقعد الخلفي. والدرس P039 شرح ماذا يفعل مركز ثقل خلفي.\n\nالقاعدة العملية: الثقيل في الأسفل وإلى الأمام، والخفيف إلى الخلف. ثم الحساب هو الحكم.",
+   "text_en": "In the weight and balance calculation the manual assumes that the baggage lies at the center of its area. So the arm for area 1 is {{fact:bag.area1_arm}}, and for area 2 it is {{fact:bag.area2_arm}}. If your heavy bag is at the aft end, calculate it with its real place.\n\nAn example: you move a load of {{fact:bag.area2_max}} from the center of area 1 to the center of area 2, with the airplane at {{fact:weight.max_takeoff_landing}}. The distance is {{fact:bag.arm_gap}}, so the center of gravity goes aft by about {{fact:bag.shift_cg}}. The number is small, but it is aft, and it adds to the effect of two passengers in the rear seat. Lesson P039 explained what an aft center of gravity does.\n\nThe practical rule: heavy things low and forward, light things aft. Then the calculation decides."
+  },
+  {
+   "type": "text",
+   "heading": "حين تتحرك في الجو",
+   "heading_en": "When it moves in flight",
+   "text": "تهتز الطائرة إلى الأعلى والأسفل، والحقيبة السائبة لا تتبعها إلا حين تصطدم بها الأرضية. يصف دليل AIM ما يحدث في الاضطراب (Turbulence): في الخفيف تتحرك الأشياء غير المثبتة قليلاً، وفي المتوسط تخرج من مكانها، وفي الشديد تتطاير (راجع الدرس P236).\n\nفهنا خطران. الأول أن تستقر الحقيبة أبعد إلى الخلف، فيصير حسابك قبل الإقلاع حساب طائرة أخرى. والثاني أن تندفع إلى الأمام عند توقف مفاجئ، نحو الجالسين أمامها.",
+   "text_en": "The airplane shakes up and down, and a loose bag follows it only when the floor hits it. The AIM describes what happens in turbulence: in light turbulence unsecured things move a little, in moderate they leave their place, and in severe they are tossed about (see lesson P236).\n\nSo there are two dangers. The first is that the bag comes to rest farther aft, and your calculation before takeoff becomes that of another airplane. The second is that it rushes forward in a sudden stop, toward the people sitting ahead of it."
+  },
+  {
+   "type": "text",
+   "heading": "شبكة وست حلقات",
+   "heading_en": "A net and six rings",
+   "text": "مع السيسنا 172S شبكة أمتعة (Baggage net) من النايلون بأربعة أشرطة. تربطها بحلقات التثبيت (Tie-down ring)، وعددها ست: اثنتان في الأرضية أمام باب الأمتعة بقليل، واثنتان في الأرضية أبعد إلى الخلف، واثنتان تحت النافذة الخلفية. ولكل حمولة حلقاتها:\n\n• المنطقة 1 وحدها: الأماميتان والخلفيتان في الأرضية. وإن كانت الأمتعة عالية، فاستعمل اللتين تحت النافذة بدل الخلفيتين.\n• المنطقة 2 وحدها: الخلفيتان في الأرضية واللتان تحت النافذة.\n• المنطقتان معاً: الست كلها.\n\nانظر إلى أماكنها يسهل عليك الحفظ. الخلفيتان واللتان تحت النافذة تقع كلها قرب مدخل المنطقة 2. فالشبكة بينها تصير باباً يغلقه.",
+   "text_en": "The Cessna 172S has a nylon baggage net with four straps. You tie it to the tie-down rings, and there are six of them: two in the floor a little forward of the baggage door, two in the floor farther aft, and two under the aft window. Every load has its own rings:\n\n• Area 1 alone: the two forward and the two aft rings in the floor. If the baggage is tall, use the two under the window in place of the aft ones.\n• Area 2 alone: the two aft rings in the floor and the two under the window.\n• Both areas: all six.\n\nLook at where they are and it becomes easy to remember. The aft ones and the ones under the window all lie near the mouth of area 2. So the net between them becomes a door that closes it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "net_rings",
+   "caption": "أي الحلقات الست تمسك الشبكة؟ المكان يقرر",
+   "caption_en": "Which of the six rings hold the net? The place decides",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "المنطقة 1 أرضية خلف المقعد، والمنطقة 2 رف مرتفع خلفها. لكل واحدة حدها. والدوائر الصغيرة هي الحلقات، وتراها ستاً من الأعلى.",
+     "text_en": "Area 1 is the floor behind the seat, and area 2 is a raised shelf behind it. Each has its own limit. The small circles are the rings, and from above you see all six."
+    },
+    {
+     "at": 0.16,
+     "show": 0.35,
+     "text": "حقيبة سائبة وهزة واحدة: ترتفع عن الأرضية وتستقر أبعد إلى الخلف، فيرجع مركز الثقل معها.",
+     "text_en": "A loose bag and one bump: it leaves the floor and comes to rest farther aft, and the center of gravity goes aft with it."
+    },
+    {
+     "at": 0.37,
+     "show": 0.525,
+     "text": "المنطقة 1 وحدها: شدّ الشبكة إلى الحلقتين الأماميتين والخلفيتين. الهزة نفسها، والحقيبة مكانها.",
+     "text_en": "Area 1 alone: tie the net to the two forward and the two aft rings. The same bump, and the bag stays in its place."
+    },
+    {
+     "at": 0.54,
+     "show": 0.675,
+     "text": "أمتعة عالية في المنطقة 1: اترك الخلفيتين، وشدّ الطرف الخلفي إلى الحلقتين تحت النافذة.",
+     "text_en": "Tall baggage in area 1: leave the aft rings, and tie the aft end to the two rings under the window."
+    },
+    {
+     "at": 0.69,
+     "show": 0.805,
+     "text": "المنطقة 2 وحدها: الشبكة بين الخلفيتين واللتين تحت النافذة باب يغلق الرف. توقف مفاجئ يدفع الحقيبة إليها فتمسكها.",
+     "text_en": "Area 2 alone: the net between the aft rings and those under the window is a door that closes the shelf. A sudden stop pushes the bag into it, and it holds."
+    },
+    {
+     "at": 0.85,
+     "show": 1,
+     "text": "المنطقتان معاً: الحلقات الست كلها، والمجموع لا يتجاوز {{fact:bag.total_max}}.",
+     "text_en": "Both areas: all six rings, and the total does not exceed {{fact:bag.total_max}}."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: باب الأمتعة والأرضية، والشبكة، وحلقات التثبيت الست. ابحث عن كل زوج من الحلقات",
+   "label_en": "Show on the airplane: the baggage door and the floor, the net, and the six tie-down rings. Look for each pair of rings",
+   "parts": [
+    "baggage_door",
+    "baggage_floor",
+    "baggage_net",
+    "baggage_tiedown_ring",
+    "baggage_compartment"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تغلق باب الأمتعة",
+   "title_en": "Before you close the baggage door",
+   "items": [
+    "زِن كل حقيبة بميزان. التخمين باليد كثيراً ما يخطئ.",
+    "اقرأ اللوحة ووزّع الأوزان على ثلاثة حدود: المنطقة 1، والمنطقة 2، والمجموع.",
+    "ضع الثقيل على الأرضية قرب المقعد الخلفي، ووسّع قاعدته بلوح إن كان صغيراً.",
+    "اختر الحلقات حسب المكان والارتفاع، وشد الأشرطة حتى لا يبقى فيها ارتخاء.",
+    "هز كل حقيبة بيدك إلى الأمام والخلف وإلى الأعلى. ما يتحرك الآن يطير لاحقاً.",
+    "ابحث في المقصورة عن الأشياء السائبة: قارورة، أو حاسوب، أو قلم.",
+    "أدخل الأوزان وأماكنها الحقيقية في حساب الوزن والاتزان، ثم أغلق الباب وتأكد من مزلاجه."
+   ],
+   "items_en": [
+    "Weigh every bag on a scale. Guessing by hand is often wrong.",
+    "Read the placard and spread the weights over three limits: area 1, area 2, and the total.",
+    "Put the heavy things on the floor near the rear seat, and widen the base with a board if it is small.",
+    "Choose the rings by the place and the height, and tighten the straps until there is no slack in them.",
+    "Shake every bag by hand, forward, aft and up. What moves now will fly later.",
+    "Look for loose things in the cabin: a bottle, a laptop or a pen.",
+    "Enter the weights and their real places in the weight and balance calculation, then close the door and check its latch."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ما لا تستطيع تثبيته لا تحمله",
+   "title_en": "What you cannot secure, you do not carry",
+   "text": "لا تخترع رباطاً لحمولة طويلة أو حادة أو أثقل من الحد. اتركها على الأرض، أو اسأل مدربك وفنياً مؤهلاً. وقائمة الهبوط على الماء في 172S تطلب أن تُثبَّت الأشياء الثقيلة في الأمتعة أو تُرمى (راجع الدرس P255). ذلك أسوأ وقت لتكتشف أنها سائبة.",
+   "text_en": "Do not invent a tie for a load that is long, sharp or heavier than the limit. Leave it on the ground, or ask your instructor and a qualified mechanic. The ditching checklist of the 172S asks for heavy things in the baggage area to be secured or thrown out (see lesson P255). That is the worst time to discover that they are loose."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "فئة المنفعة: الحجرة فارغة",
+   "title_en": "Utility category: the compartment is empty",
+   "text": "إن طرت في فئة المنفعة (Utility category)، فحجرة الأمتعة فارغة تماماً والمقعد الخلفي خالٍ. لا يكفي أن يكون الوزن قليلاً (راجع الدرس P037).",
+   "text_en": "If you fly in the utility category, the baggage compartment is completely empty and nobody sits in the rear seat. It is not enough that the weight is small (see lesson P037)."
+  },
+  {
+   "type": "check",
+   "q_ar": "حقيبة في المنطقة 2 وزنها حد المنطقة تماماً، ومعك صندوق آخر تريده في المنطقة 1. كم يجوز أن يزن؟ وأي حلقات تستعمل؟",
+   "q_en": "A bag in area 2 weighs exactly the limit of that area, and you have another box for area 1. How much may it weigh? And which rings do you use?",
+   "a_ar": "لا أسأل عن حد المنطقة 1 وحده. الصندوق والحقيبة معاً لا يتجاوزان {{fact:bag.total_max}}، فللصندوق ما بقي بعد الحقيبة. والمنطقتان محمّلتان، فأستعمل الحلقات الست. ثم أنظر إلى قاعدة الصندوق: إن كانت صغيرة وضعت تحته لوحاً.",
+   "a_en": "I do not ask about the limit of area 1 alone. The box and the bag together must not exceed {{fact:bag.total_max}}, so the box gets what is left after the bag. Both areas are loaded, so I use all six rings. Then I look at the base of the box: if it is small I put a board under it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تجمع الحدين وتحمل حاصل جمعهما.\n\nأن تلقي الشبكة فوق الحقائب ولا تربطها، أو تربطها وفي الأشرطة ارتخاء.\n\nأن تستعمل الحلقات الأربع في الأرضية لحقيبة في المنطقة 2، فيبقى مدخلها مفتوحاً.\n\nأن تحسب الحقيبة في وسط المنطقة وهي عند آخرها.\n\nأن تعيد ترتيب الأمتعة في محطة على الطريق، ولا تعيد الحساب.",
+   "text_en": "Adding the two limits and carrying their sum.\n\nThrowing the net over the bags without tying it, or tying it with slack in the straps.\n\nUsing the four floor rings for a bag in area 2, so that its mouth stays open.\n\nCalculating the bag at the center of the area while it is at its end.\n\nRearranging the baggage at a stop on the way without calculating again."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "للأمتعة حد لكل منطقة، وحد للاثنتين معاً، وحد لكل مساحة من الأرضية. ضع الثقيل في الأسفل وإلى الأمام، واحسبه بمكانه الحقيقي. ثم اربط الشبكة بحلقات ذلك المكان وهز الحقيبة بيدك. ما هو سائب ينقل مركز الثقل، أو يندفع نحو الجالسين أمامه.",
+   "text_en": "Baggage has a limit for each area, a limit for both together, and a limit for every bit of floor. Put the heavy things low and forward, and calculate them with their real place. Then tie the net to the rings of that place and shake the bag by hand. What is loose moves the center of gravity, or rushes toward the people in front of it."
+  }
+ ],
+ "key_terms": [
+  "center_of_gravity",
+  "arm",
+  "moment",
+  "weight_and_balance",
+  "load_factor",
+  "turbulence",
+  "utility_category",
+  "baggage_net",
+  "baggage_ring",
+  "floor_loading"
+ ],
+ "facts_used": [
+  "bag.area1_max",
+  "bag.area2_max",
+  "bag.total_max",
+  "bag.floor_load",
+  "bag.area1_arm",
+  "bag.area2_arm",
+  "bag.arm_gap",
+  "bag.shift_cg",
+  "weight.max_takeoff_landing"
+ ],
+ "parts": [
+  "baggage_door",
+  "baggage_floor",
+  "baggage_net",
+  "baggage_tiedown_ring",
+  "baggage_compartment"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "المنطقة 2 محمّلة إلى حدها. كم يجوز أن تضع في المنطقة 1؟",
+   "q_en": "Area 2 is loaded to its limit. How much may you put in area 1?",
+   "choices_ar": [
+    "حد المنطقة 1 كاملاً",
+    "لا شيء أبداً",
+    "ما يبقى حتى يصير المجموع {{fact:bag.total_max}}",
+    "ما تريد، ما دام مركز الثقل ضمن حدوده"
+   ],
+   "choices_en": [
+    "The full limit of area 1",
+    "Nothing at all",
+    "What is left until the total is {{fact:bag.total_max}}",
+    "Whatever you like, as long as the center of gravity is within limits"
+   ],
+   "answer": 2,
+   "explain_ar": "للاثنتين معاً حد أقل من حاصل جمع الحدين.",
+   "explain_en": "Both together have a limit that is less than the sum of the two limits."
+  },
+  {
+   "q_ar": "أمتعتك كلها في المنطقة 2. بأي حلقات تربط الشبكة؟",
+   "q_en": "All your baggage is in area 2. To which rings do you tie the net?",
+   "choices_ar": [
+    "الأماميتان والخلفيتان في الأرضية",
+    "الخلفيتان في الأرضية واللتان تحت النافذة الخلفية",
+    "الأماميتان في الأرضية واللتان تحت النافذة الخلفية",
+    "لا تحتاج شبكة، فالرف يمسكها"
+   ],
+   "choices_en": [
+    "The two forward and the two aft rings in the floor",
+    "The two aft rings in the floor and the two under the aft window",
+    "The two forward rings in the floor and the two under the aft window",
+    "No net is needed, the shelf holds it"
+   ],
+   "answer": 1,
+   "explain_ar": "هذه الأربع قرب مدخل المنطقة 2، فتغلقه الشبكة.",
+   "explain_en": "These four are near the mouth of area 2, so the net closes it."
+  },
+  {
+   "q_ar": "صندوق صغير وزنه أقل من حد المنطقة 1. لماذا قد لا يجوز وضعه على الأرضية مباشرة؟",
+   "q_en": "A small box weighs less than the limit of area 1. Why may you still not set it directly on the floor?",
+   "choices_ar": [
+    "لأن وزنه يتركز على مساحة صغيرة وللأرضية حد لكل مساحة",
+    "لأن الصناديق ممنوعة في الأمتعة",
+    "لأن المنطقة 1 للحقائب فقط",
+    "لأن وزنه يزيد كلما صعدت"
+   ],
+   "choices_en": [
+    "Because its weight is concentrated on a small area, and the floor has a limit for each area",
+    "Because boxes are forbidden in the baggage area",
+    "Because area 1 is for bags only",
+    "Because its weight grows as you climb"
+   ],
+   "answer": 0,
+   "explain_ar": "لوح تحت الصندوق يوزع الوزن نفسه على مساحة أكبر.",
+   "explain_en": "A board under the box spreads the same weight over a larger area."
+  },
+  {
+   "q_ar": "بعد هزة قوية استقرت حقيبة غير مربوطة عند الطرف الخلفي للحجرة. ماذا تغيّر؟",
+   "q_en": "After a strong bump an untied bag came to rest at the aft end of the compartment. What has changed?",
+   "choices_ar": [
+    "الوزن الكلي زاد",
+    "لا شيء، فالوزن هو نفسه",
+    "مركز الثقل تقدم إلى الأمام",
+    "مركز الثقل رجع إلى الخلف"
+   ],
+   "choices_en": [
+    "The total weight has grown",
+    "Nothing, the weight is the same",
+    "The center of gravity has moved forward",
+    "The center of gravity has moved aft"
+   ],
+   "answer": 3,
+   "explain_ar": "الوزن هو نفسه، لكن ذراعه أطول، فيزيد العزم ويرجع مركز الثقل.",
+   "explain_en": "The weight is the same, but its arm is longer, so the moment grows and the center of gravity goes aft."
+  },
+  {
+   "q_ar": "متى تستعمل الحلقتين تحت النافذة لأمتعة في المنطقة 1 وحدها؟",
+   "q_en": "When do you use the two rings under the window for baggage in area 1 alone?",
+   "choices_ar": [
+    "حين تكون الأمتعة خفيفة",
+    "حين يكون المقعد الخلفي خالياً",
+    "حين تكون الأمتعة عالية",
+    "لا تُستعملان للمنطقة 1 أبداً"
+   ],
+   "choices_en": [
+    "When the baggage is light",
+    "When the rear seat is empty",
+    "When the baggage is tall",
+    "They are never used for area 1"
+   ],
+   "answer": 2,
+   "explain_ar": "ارتفاع الأمتعة يقرر: أرضيتان خلفيتان للمنخفضة، أو اللتان تحت النافذة للعالية.",
+   "explain_en": "The height of the baggage decides: the two aft floor rings for a low load, or the two under the window for a tall one."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, pp. 5-42 to 5-43 (a compartment has its own structural limit; effects of an aft center of gravity)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 10, Weight and Balance Control, pp. 10-2 to 10-3; Terms and Definitions, Floor load limit, p. 10-5; Shifting, Adding, and Removing Weight, pp. 10-10 to 10-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-14 (the pilot supervises baggage loading and security)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Table 7-1-11, Turbulence Reporting Criteria, p. 7-1-61 (what unsecured objects do)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation II, Task B, K4 and S1 (securing items and cargo), p. 12"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Weight Limits, p. 2-7; baggage placard, p. 2-14; Section 6, Baggage Tie-Down, p. 6-8; facts only"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Baggage Tie-Down, p. 6-9; Figure 6-5, p. 6-13; Figure 6-6, p. 6-14; Section 3, Ditching, p. 3-8; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حد الحمل على مساحة الأرضية {{fact:bag.floor_load}}، وذراعا المنطقتين {{fact:bag.area1_arm}} و{{fact:bag.area2_arm}}.",
+   "reason": "مطبوعة في NAV3-IM (Figure 6-5 p. 6-13 وFigure 6-6 p. 6-14)، وتنتظر مراجعة بشرية ومطابقة مع دليل الطائرة نفسها."
+  },
+  {
+   "claim_ar": "المسافة بين وسطي المنطقتين {{fact:bag.arm_gap}}، وحركة مركز الثقل نحو {{fact:bag.shift_cg}} في المثال.",
+   "reason": "حسابنا من الذراعين المطبوعين وعلاقة نقل الوزن في PHAK p. 10-11: الوزن المنقول ضرب المسافة، مقسوماً على الوزن الكلي."
+  },
+  {
+   "claim_ar": "المنطقة 2 فراغ ضيق مرتفع كالرف، والشبكة تغلق مدخله.",
+   "reason": "الشكل من الخطوط المتقطعة في Figure 6-5 وFigure 6-6. ومسار الشبكة استنتاج من أماكن الحلقات التي يذكرها النص، لأن الدليل لا يرسم الشبكة. يُطابق مع الطائرة. والمجسّم ينتهي عند جدار المنطقة 1 ولا يرسم المنطقة 2."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,384 @@
+{
+ "id": "P278",
+ "track": "pilot",
+ "section": 1,
+ "module": "P29",
+ "order": 278,
+ "title_ar": "الطيران فوق الماء: البعد عن الشاطئ",
+ "title_en": "Flying over water: distance from shore",
+ "acs": [
+  "IX.D"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يقيس بعده عن الشاطئ بمدى انزلاقه من ارتفاعه فوق الماء.",
+  "أن يجد الجزء من العبور الذي لا يصل منه إلى أي شاطئ، ويغلقه بالارتفاع أو بمكان أضيق.",
+  "أن يشرح كيف تغيّر الريح الشاطئ الذي يبلغه.",
+  "أن يذكر لماذا يحتاج إلى هامش فوق الحساب.",
+  "أن يجهّز نفسه وركابه: السترة على الجسم، وتُنفخ خارج الطائرة."
+ ],
+ "objectives_en": [
+  "Measure his distance from shore by his glide range from his height above the water.",
+  "Find the part of the crossing from which he reaches no shore, and close it with height or at a narrower place.",
+  "Explain how the wind changes which shore he can reach.",
+  "Say why he needs a margin above the calculation.",
+  "Prepare himself and his passengers: the vest on the body, and inflated outside the airplane."
+ ],
+ "summary_ar": "كم يمكنك أن تبتعد عن الشاطئ؟ الجواب في ارتفاعك. ترى كيف يصنع خطا الانزلاق خيمة فوق الماء لا تصل من داخلها إلى أي شاطئ، وكيف تعبر فوقها، وكيف تميلها الريح، وما الذي تجهزه قبل أن تترك اليابسة.",
+ "summary_en": "How far from shore may you go? The answer is in your height. You see how two glide lines make a tent over the water from which no shore can be reached, how to cross above it, how the wind leans it, and what to prepare before you leave the land.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أمامك خليج، والطريق المستقيم فوقه أقصر من الطريق مع الشاطئ. المحرك يعمل جيداً والسماء صافية. لكن اسأل نفسك قبل العبور: إن توقف المحرك في الوسط، أين أهبط؟\n\nفوق اليابسة يكون الجواب حقلاً. وفوق الماء جوابان فقط: إما أن تصل إلى الشاطئ، وإما أن تهبط على الماء. الدرس P255 يشرح الهبوط الاضطراري على الماء (Ditching). وهنا ما يأتي قبله: كيف تخطط العبور حتى لا تحتاج إلى ذلك الهبوط.",
+   "text_en": "Ahead of you is a bay, and the straight line across it is shorter than the way along the shore. The engine runs well and the sky is clear. But ask yourself before crossing: if the engine stops in the middle, where do I land?\n\nOver land the answer is a field. Over water there are only two answers: either you reach the shore, or you land on the water. Lesson P255 explains ditching, the landing on the water itself. Here is what comes before it: how to plan the crossing so that you do not need that landing."
+  },
+  {
+   "type": "text",
+   "heading": "البعد يُقاس بالارتفاع",
+   "heading_en": "Distance is measured in height",
+   "text": "السؤال «كم أبعد عن الشاطئ؟» ناقص. السؤال الكامل: «كم أبعد عنه، وكم ارتفاعي فوق الماء؟». فالطائرة بلا محرك تشتري المسافة بالارتفاع، وما تقطعه حتى تلمس السطح هو مدى الانزلاق (Glide range).\n\nفي السيسنا 172S يعطي رسم الانزلاق في دليل الطائرة نحو {{fact:glide.nm_per_1000ft}}. ومن ارتفاع {{fact:glide.chart_4000_alt}} تقرأ عليه نحو {{fact:glide.chart_4000_dist}}. وللرسم شروط: هواء ساكن، وقلّابات مرفوعة، ومروحة تدور بالهواء، وسرعة أفضل انزلاق (Best glide speed) {{fact:speed.best_glide}}. وضعف الارتفاع يعطي ضعف المدى.\n\nانتبه فوق البحيرات: مقياس الارتفاع يقيس من مستوى البحر، لا من سطح البحيرة. فوق بحيرة في أرض عالية يكون ارتفاعك فوق الماء أقل مما تقرأ.",
+   "text_en": "The question \"how far am I from the shore?\" is incomplete. The full question is: \"how far am I from it, and how high am I above the water?\" An airplane without an engine buys distance with height, and what it covers until it touches the surface is its glide range.\n\nIn the Cessna 172S the glide chart in the airplane's manual gives about {{fact:glide.nm_per_1000ft}}. From a height of {{fact:glide.chart_4000_alt}} you read about {{fact:glide.chart_4000_dist}} on it. The chart has conditions: still air, flaps up, a propeller turned by the air, and the best glide speed of {{fact:speed.best_glide}}. Twice the height gives twice the range.\n\nTake care over lakes: the altimeter measures from sea level, not from the surface of the lake. Over a lake in high country your height above the water is less than what you read."
+  },
+  {
+   "type": "text",
+   "heading": "خيمة فوق الماء",
+   "heading_en": "A tent over the water",
+   "text": "ارسم من كل شاطئ خطاً يصعد فوق الماء بميل انزلاقك. من كان على خط الشاطئ أو فوقه وصل إلى ذلك الشاطئ. والخطان يلتقيان، فتقوم بينهما وبين الماء خيمة. هذه صورة منا، وليست في الدليل.\n\nداخل الخيمة لا تصل إلى أي شاطئ. وفوقها تصل دائماً إلى شاطئ واحد على الأقل. وفي الهواء الساكن تقف القمة فوق الوسط، على الارتفاع الذي يعطيك نصف عرض الماء. مثال: ماء نصف عرضه {{fact:glide.chart_4000_dist}} تكون قمة خيمته عند {{fact:glide.chart_4000_alt}} فوق الماء، بلا أي هامش.\n\nإذن عندك طريقان: أن تعبر أعلى، أو أن تعبر من مكان أضيق فتصغر الخيمة كلها.",
+   "text_en": "Draw from each shore a line that climbs over the water at the slope of your glide. Whoever is on a shore's line or above it reaches that shore. The two lines meet, and a tent stands between them and the water. This picture is ours, not the manual's.\n\nInside the tent you reach no shore. Above it you always reach at least one. In still air its top stands over the middle, at the height that gives you half the width of the water. An example: for water whose half width is {{fact:glide.chart_4000_dist}}, the top of the tent is at {{fact:glide.chart_4000_alt}} above the water, with no margin at all.\n\nSo you have two ways: cross higher, or cross at a narrower place, which makes the whole tent smaller."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "shore_tent",
+   "caption": "خيمة فوق الماء: من داخلها لا تصل إلى أي شاطئ",
+   "caption_en": "A tent over the water: from inside it you reach no shore",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "المحرك متوقف. كل مربع تنزله يقرّبك مربعاً من الشاطئ. وقياس المربع من رسم الدليل: {{fact:glide.nm_per_1000ft}}.",
+     "text_en": "The engine is stopped. Every box you go down brings you one box nearer to the shore. The size of a box comes from the manual's chart: {{fact:glide.nm_per_1000ft}}."
+    },
+    {
+     "at": 0.17,
+     "show": 0.385,
+     "text": "مدّ الخطين من الشاطئين حتى يلتقيا. تحتهما خيمة حمراء، والرحلة المنخفضة تعبر داخلها.",
+     "text_en": "Extend the two lines from the two shores until they meet. Under them is a red tent, and the low flight passes through it."
+    },
+    {
+     "at": 0.4,
+     "show": 0.515,
+     "text": "توقف المحرك داخل الخيمة. أفضل انزلاق ينتهي هنا في الماء، قبل الشاطئ.",
+     "text_en": "The engine stops inside the tent. Here the best glide ends in the water, short of the shore."
+    },
+    {
+     "at": 0.545,
+     "show": 0.765,
+     "text": "العبور نفسه أعلى من قمة الخيمة. يتوقف المحرك في الوسط، فتصل إلى الشاطئ ومعك ارتفاع باقٍ.",
+     "text_en": "The same crossing, higher than the top of the tent. The engine stops in the middle, and you reach the shore with height left."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "الريح تميل الخيمة نحو الجهة التي تأتي منها. الشاطئ الأقرب صار ضد الريح ولا تبلغه، والأبعد معها وتبلغه.",
+     "text_en": "The wind leans the tent toward the side it comes from. The nearer shore is now against the wind and out of reach; the farther one is with the wind and you reach it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الريح تميل الخيمة",
+   "heading_en": "The wind leans the tent",
+   "text": "الريح تحمل الهواء كله وأنت فيه. فالانزلاق مع الريح يغطي ماءً أكثر، والانزلاق ضدها يغطي ماءً أقل. لذلك تميل الخيمة نحو الشاطئ الذي تأتي منه الريح. قد يكون الشاطئ الذي خلفك هو الأقرب، ويكون الذي أمامك هو الذي تبلغه.\n\nقرر قبل أن تعبر، لا بعد أن يتوقف المحرك: أين النقطة التي أعود قبلها، وأكمل بعدها إلى الأمام؟ إنها تحت قمة الخيمة، فتنتقل معها نحو الجهة التي تأتي منها الريح.",
+   "text_en": "The wind carries all the air, and you in it. A glide with the wind covers more water, and a glide against it covers less. That is why the tent leans toward the shore that the wind comes from. The shore behind you may be the nearer one, and the shore ahead the one that you can reach.\n\nDecide before you cross, not after the engine stops: where is the point before which I turn back, and after which I go on ahead? It lies under the top of the tent, so it moves with it toward the side that the wind comes from."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تكفي الحافة؟",
+   "heading_en": "Why is the edge not enough?",
+   "text": "الحساب يوصلك إلى خط الماء بلا ارتفاع، وهذا ليس هبوطاً. وهناك ما يأكل من ارتفاعك قبل ذلك:\n\n• ثواني الدهشة، ثم ضبط السرعة.\n• الانعطاف، إن كان الشاطئ الذي تبلغه خلفك.\n• شاطئ من صخر أو ميناء أو ناس. أنت تحتاج إلى مكان تهبط فيه، لا إلى يابسة فقط.\n• ريح تختلف عن التوقعات.\n\nلذلك اعبر فوق القمة بهامش واضح. مقداره من حدودك الشخصية (Personal minimums)، تكتبه مع مدربك قبل يوم الرحلة.",
+   "text_en": "The calculation brings you to the waterline with no height, and that is not a landing. And there are things that eat your height before that:\n\n• The seconds of surprise, then setting the airspeed.\n• The turn, if the shore that you can reach is behind you.\n• A shore of rocks, a harbor or people. You need a place to land on, not just dry land.\n• A wind that differs from the forecast.\n\nSo cross above the top with a clear margin. How much is one of your personal minimums, written down with your instructor before the day of the flight."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تمدّ الانزلاق بالمقود",
+   "title_en": "Do not stretch the glide with the yoke",
+   "text": "سرعة أفضل انزلاق تعطيك أبعد مسافة في الهواء الساكن. الأسرع منها والأبطأ كلاهما أقصر. وسحب المقود لأن الشاطئ «قريب جداً» يقصّر الطريق ويقربك من الانهيار. إن تأكدت أنك لن تصل، فانتقل إلى خطة الماء وأنت ما زلت عالياً (راجع الدرس P255).",
+   "text_en": "The best glide speed gives you the greatest distance in still air. Faster and slower are both shorter. Pulling on the yoke because the shore is \"so close\" shortens the way and brings you nearer to a stall. If you are certain that you will not reach it, move to the water plan while you are still high (see lesson P255)."
+  },
+  {
+   "type": "text",
+   "heading": "السترة على جسمك، لا في الخلف",
+   "heading_en": "The vest on your body, not in the back",
+   "text": "سترة النجاة (Flotation gear) في حجرة الأمتعة لا تنفع أحداً. البسها قبل التشغيل، غير منفوخة. يصف دليل AIM السترات المعتمدة للطائرات: تلبسها بسهولة، وتنفخها أسطوانة غاز صغيرة، أو تنفخها بفمك من أنبوب إن لم تعمل، وفيها ضوء يشتغل بالماء. أما سترات القوارب السميكة فقد تسد عليك باباً ضيقاً.\n\nوتُنفخ بعد الخروج من الطائرة، لا قبله. وعدّة النجاة (Survival kit) تكون في حقيبة واحدة تصل إليها يدك، والأفضل أن تطفو.",
+   "text_en": "Flotation gear, that is, a life vest, in the baggage compartment helps nobody. Put it on before starting the engine, not inflated. The AIM describes the vests approved for aircraft: easy to put on, inflated by a small gas cartridge, or by mouth through a tube if that fails, with a light that water switches on. Thick boat vests may block a narrow door for you.\n\nInflate it after leaving the airplane, not before. And keep the survival kit in one bag within reach of your hand, preferably one that floats."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "القاعدة تقيس بالانزلاق أيضاً",
+   "title_en": "The rule measures by the glide too",
+   "text": "في قواعد الولايات المتحدة، كما يذكرها AIM، تلزم معدات الطفو المعتمدة كل طائرة تعمل بأجر فوق الماء أبعد من مسافة انزلاقها بلا محرك عن الشاطئ. وفي ملحق لدليل 172S يخص بلداناً معينة، يُمنع الطيران فوق الماء أبعد من مسافة الانزلاق. كلاهما يقيس البعد بالانزلاق، لا بالأميال. وبلدك ينشر قواعده في دليل معلومات الطيران (AIP). ونصيحتنا: من يعبر الماء يلبس سترة دائماً.",
+   "text_en": "Under the rules of the United States, as the AIM gives them, approved flotation gear is required for every aircraft operated for hire over water beyond its power-off gliding distance from shore. And a supplement to the 172S manual, made for certain countries, forbids flying over water beyond the glide distance. Both measure the distance by the glide, not in miles. Your country publishes its own rules in its Aeronautical Information Publication (AIP). Our advice: whoever crosses water always wears a vest."
+  },
+  {
+   "type": "text",
+   "heading": "الماء يأخذ الأفق",
+   "heading_en": "The water takes the horizon",
+   "text": "في الرهج أو في الليل يختلط الماء بالسماء، فيختفي الأفق الطبيعي (Natural horizon) الذي تقيس عليه جناحيك. يقول كتاب PHAK إن من يعبر ماءً قد يفقد فوقه الأفق يجب أن يكون مستعداً للطيران بالأجهزة. فإن لم تكن مؤهلاً لذلك، فاختر يوماً آخر أو طريق الشاطئ (راجع الدرس P183).",
+   "text_en": "In haze or at night the water blends with the sky, and the natural horizon that you measure your wings against disappears. The PHAK says that a pilot who crosses water where the horizon may be lost must be prepared to fly on instruments. If you are not rated for that, choose another day or the way along the shore (see lesson P183)."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: القلّابات والمروحة اللتان يذكرهما رسم الانزلاق، ثم الباب الذي تخرج منه، وجهاز ELT",
+   "label_en": "Show on the airplane: the flaps and the propeller that the glide chart speaks of, then the door that you leave by, and the ELT",
+   "parts": [
+    "wing_flaps",
+    "propeller",
+    "cabin_door",
+    "elt"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريطا الارتفاع والسرعة، والخريطة، ومفتاح تبديل التردد الذي يستدعي تردد الطوارئ",
+   "label_en": "Show in the cockpit: the altitude and airspeed tapes, the map, and the frequency transfer key that calls up the emergency frequency",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "airspeed_tape",
+    "mfd",
+    "com_ff_transfer"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تترك الشاطئ",
+   "title_en": "Before you leave the shore",
+   "items": [
+    "قِس عرض الماء على الخريطة، وابحث عن أضيق مكان معقول، وقارنه بالطريق مع الشاطئ.",
+    "خذ نصف العرض، واقرأ من رسم دليل طائرتك الارتفاع الذي يعطيه. هذه قمة الخيمة، بلا أي هامش.",
+    "أضف هامشك. ثم اسأل: هل تسمح الغيوم والمجال الجوي بهذا الارتفاع؟ إن كان الجواب لا، فاتبع الشاطئ.",
+    "اصعد إلى ارتفاعك فوق اليابسة، ثم اعبر.",
+    "ضع على خريطتك علامة النقطة بين «أعود» و«أكمل»، واحسب الريح فيها.",
+    "ألبس الجميع السترات، وأخبرهم أين الباب ومتى تُنفخ السترة (راجع الدرس P192).",
+    "قدّم خطة طيران أو اطلب متابعة الرحلة (الدرسان P177 وP061). وفي عبور طويل أبقِ {{fact:com.emergency_vhf}} على الراديو الثاني إن استطعت."
+   ],
+   "items_en": [
+    "Measure the width of the water on the chart, look for the narrowest sensible place, and compare it with the way along the shore.",
+    "Take half the width, and read from your airplane's chart the height that gives it. This is the top of the tent, with no margin at all.",
+    "Add your margin. Then ask: do the clouds and the airspace allow this altitude? If the answer is no, follow the shore.",
+    "Climb to your altitude over land, and then cross.",
+    "Mark on your chart the point between \"I turn back\" and \"I go on\", with the wind taken into account.",
+    "Have everyone put on a vest, and tell them where the door is and when the vest is inflated (see lesson P192).",
+    "File a flight plan or ask for flight following (lessons P177 and P061). On a long crossing keep {{fact:com.emergency_vhf}} on the second radio if you can."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إن شككت فلا تعبر",
+   "title_en": "If in doubt, do not cross",
+   "text": "محرك يعمل بخشونة، أو مؤشر خرج عن مداه المعتاد، أو وقود يكفي بالكاد: واحد منها يكفي لتبقى فوق اليابسة. الشاطئ مكان جيد لتقرر، ووسط الماء مكان سيئ.",
+   "text_en": "An engine that runs rough, an indication outside its usual range, or fuel that is barely enough: any one of them is enough to keep you over land. The shore is a good place to decide, and the middle of the water is a bad one."
+  },
+  {
+   "type": "check",
+   "q_ar": "في صورة الخيمة، تعبر ماءً عرضه ثمانية مربعات على ارتفاع ثلاثة مربعات، بلا ريح. أين الفجوة وكم عرضها؟ وكيف تغلقها؟",
+   "q_en": "In the tent picture you cross water eight boxes wide at a height of three boxes, with no wind. Where is the gap and how wide is it? And how do you close it?",
+   "a_ar": "أصل إلى الشاطئ من أول ثلاثة مربعات ومن آخر ثلاثة. فيبقى في الوسط مربعان لا أصل منهما إلى أي شاطئ. على ارتفاع أربعة مربعات تنغلق الفجوة بلا هامش، فأعبر أعلى من ذلك، أو من مكان أضيق.",
+   "a_en": "I reach the shore from the first three boxes and from the last three. Two boxes remain in the middle from which I reach no shore. At a height of four boxes the gap closes with no margin, so I cross higher than that, or at a narrower place."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقيس العبور بالوقت: «دقائق قليلة فقط». الدقائق لا تخبرك هل تصل.\n\nأن تبدأ العبور عالياً ثم تنزل فوق الماء من أجل المنظر، فتدخل الخيمة من سقفها.\n\nأن تنطلق منخفضاً وتقول: سأصعد في الطريق.\n\nأن تعود دائماً إلى الشاطئ الذي خرجت منه، دون أن تسأل من أين تأتي الريح.\n\nأن تترك السترات مطوية خلف المقعد الخلفي.",
+   "text_en": "Measuring the crossing by time: \"only a few minutes\". Minutes do not tell you whether you will reach the shore.\n\nStarting the crossing high and then descending over the water for the view, so that you enter the tent through its roof.\n\nSetting out low and saying: I will climb on the way.\n\nAlways turning back to the shore that you left, without asking where the wind comes from.\n\nLeaving the vests folded behind the rear seat."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "البعد عن الشاطئ يُقاس بارتفاعك فوق الماء. من كل شاطئ يصعد خط انزلاق، والخطان يصنعان خيمة: اعبر فوقها بهامش، أو من مكان أضيق، أو اتبع الشاطئ. والريح تميلها نحو الجهة التي تأتي منها. اصعد فوق اليابسة، والبس السترة قبل التشغيل، وانفخها خارج الطائرة فقط.",
+   "text_en": "Distance from shore is measured by your height above the water. A glide line climbs from each shore, and the two lines make a tent: cross above it with a margin, or at a narrower place, or follow the shore. The wind leans it toward the side the wind comes from. Climb over land, put the vest on before starting the engine, and inflate it only outside the airplane."
+  }
+ ],
+ "key_terms": [
+  "glide_range",
+  "best_glide_speed",
+  "flotation_gear",
+  "survival_kit",
+  "ditching",
+  "personal_minimums",
+  "natural_horizon",
+  "passenger_briefing",
+  "flight_following",
+  "emergency_frequency"
+ ],
+ "facts_used": [
+  "glide.nm_per_1000ft",
+  "glide.chart_4000_alt",
+  "glide.chart_4000_dist",
+  "speed.best_glide",
+  "com.emergency_vhf"
+ ],
+ "parts": [
+  "wing_flaps",
+  "propeller",
+  "cabin_door",
+  "elt"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "airspeed_tape",
+  "mfd",
+  "com_ff_transfer"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني أن تكون «داخل الخيمة»؟",
+   "q_en": "What does it mean to be \"inside the tent\"?",
+   "choices_ar": [
+    "أنك تحت غيمة منخفضة",
+    "أنك أقرب إلى الشاطئ الذي خلفك",
+    "أنك لو توقف المحرك الآن فلن تصل إلى أي شاطئ",
+    "أنك أبعد من نصف عرض الماء"
+   ],
+   "choices_en": [
+    "That you are under a low cloud",
+    "That you are nearer to the shore behind you",
+    "That if the engine stopped now you would reach no shore",
+    "That you are past half the width of the water"
+   ],
+   "answer": 2,
+   "explain_ar": "الخيمة هي المكان الذي يقع تحت خطي الانزلاق معاً، فلا يبلغ انزلاقك منه أياً من الشاطئين.",
+   "explain_en": "The tent is the place below both glide lines, so your glide from it reaches neither shore."
+  },
+  {
+   "q_ar": "في هواء ساكن، رفعت ارتفاعك فوق الماء إلى الضعف. ماذا يحدث لمدى انزلاقك؟",
+   "q_en": "In still air you double your height above the water. What happens to your glide range?",
+   "choices_ar": [
+    "يصير الضعف",
+    "يبقى كما هو",
+    "يزيد قليلاً فقط",
+    "يقل لأن الهواء أخف"
+   ],
+   "choices_en": [
+    "It doubles",
+    "It stays the same",
+    "It grows only a little",
+    "It decreases because the air is thinner"
+   ],
+   "answer": 0,
+   "explain_ar": "رسم الانزلاق خط مستقيم: كل ارتفاع إضافي يشتري المسافة نفسها.",
+   "explain_en": "The glide chart is a straight line: every extra bit of height buys the same distance."
+  },
+  {
+   "q_ar": "أنت فوق وسط الماء تماماً، والريح تهب من الشاطئ الذي أمامك نحوك. توقف المحرك. أي شاطئ تبلغه أسهل؟",
+   "q_en": "You are exactly over the middle of the water, and the wind blows from the shore ahead toward you. The engine stops. Which shore is easier to reach?",
+   "choices_ar": [
+    "الذي أمامك، لأن الأنف متجه إليه",
+    "لا فرق، فالمسافة واحدة",
+    "الذي أمامك، لأن الريح الأمامية ترفع الطائرة",
+    "الذي خلفك، لأن الريح تحملك إليه"
+   ],
+   "choices_en": [
+    "The one ahead, because the nose points at it",
+    "No difference, the distance is the same",
+    "The one ahead, because a headwind lifts the airplane",
+    "The one behind, because the wind carries you to it"
+   ],
+   "answer": 3,
+   "explain_ar": "مع الريح يغطي الانزلاق ماءً أكثر. لكن احسب الارتفاع الذي يأكله الانعطاف.",
+   "explain_en": "With the wind the glide covers more water. But count the height that the turn eats."
+  },
+  {
+   "q_ar": "متى تُنفخ سترة النجاة؟",
+   "q_en": "When is the life vest inflated?",
+   "choices_ar": [
+    "قبل التشغيل، حتى تكون جاهزة",
+    "بعد الخروج من الطائرة",
+    "عند توقف المحرك مباشرة",
+    "عند لمس الماء والباب مغلق"
+   ],
+   "choices_en": [
+    "Before starting the engine, so that it is ready",
+    "After leaving the airplane",
+    "As soon as the engine stops",
+    "On touching the water with the door closed"
+   ],
+   "answer": 1,
+   "explain_ar": "تُلبس قبل التشغيل وتُنفخ في الخارج. السترة المنفوخة داخل المقصورة قد تمنعك من الخروج.",
+   "explain_en": "It is worn before engine start and inflated outside. A vest inflated inside the cabin may keep you from getting out."
+  },
+  {
+   "q_ar": "حسبت العبور، فوجدت أنك من الوسط تصل إلى خط الماء بلا أي ارتفاع. ماذا تفعل؟",
+   "q_en": "You worked out the crossing and found that from the middle you reach the waterline with no height at all. What do you do?",
+   "choices_ar": [
+    "أعبر، فالحساب يقول إنني أصل",
+    "أعبر بسرعة أكبر حتى أقلل الوقت فوق الماء",
+    "أعبر أعلى، أو من مكان أضيق، أو أتبع الشاطئ",
+    "أعبر، وأسحب المقود إن اقتربت من الشاطئ"
+   ],
+   "choices_en": [
+    "I cross, because the calculation says that I reach it",
+    "I cross faster to spend less time over the water",
+    "I cross higher, or at a narrower place, or I follow the shore",
+    "I cross, and pull on the yoke if I come close to the shore"
+   ],
+   "answer": 2,
+   "explain_ar": "الحساب بلا هامش لا يترك شيئاً للدهشة والانعطاف ومكان الهبوط.",
+   "explain_en": "A calculation without a margin leaves nothing for the surprise, the turn and the place to land."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Glides, pp. 3-21 to 3-23 (best glide speed, wind, drag, minimum sink speed, stretching a glide)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-6-9d and e, pp. 7-6-10 to 7-6-11 (survival kit, flotation gear, 14 CFR 91.205(b)(12))"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 5-1-11b, p. 5-1-27 (guarding the emergency frequency on long over-water flights)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, PAVE checklist, enVironment, p. 2-9 (over water with the chance of losing the horizon)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, p. 11-9 (at night and in poor visibility the horizon blends with the water)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task D, K3c Overwater operations, p. 54"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Figure 3-1, Maximum Glide, p. 3-14; facts only"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Maximum Glide, p. 3-23; Section 9, Supplement 8, Operating Limitations, p. S8-5 (over water beyond the glide distance); facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "من ارتفاع {{fact:glide.chart_4000_alt}} يعطي رسم الانزلاق نحو {{fact:glide.chart_4000_dist}}.",
+   "reason": "قراءة بالعين من خط الرسم في Figure 3-1 (p. 3-14)، والرسم لا يطبع الأرقام على الخط. تطابق القيمة المؤكدة glide.nm_per_1000ft، وتُراجع على رسم دليل الطائرة نفسها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
