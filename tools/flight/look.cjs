@@ -7,7 +7,8 @@
 //   shots: runway (lined up, from the seat) · hold · level (cruise) · final · cold (explore, cold and dark) · explore (engine running) ·
 //          left, right, up, down (head turned from the seat) · chase (outside) · night (lined up at night) · dusk ·
 //          shadow (from the seat, over the right sill: the aircraft's own shadow on the runway) ·
-//          any camera preset of the cockpit (yoke, pedestal, … : __flight.views()) · clean-<shot> hides the page's own buttons
+//          any camera preset of the cockpit (yoke, pedestal, … : __flight.views()) · clean-<shot> hides the page's own buttons ·
+//          <shot>@dusk, <shot>@night: the same at that time of day
 //   --eval "<js>"   run in the page before the pictures (window.__flight, window.__sim)
 //   --stats         prints draw calls, triangles and the seat frame's cost (software drawing: only for comparing)
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -34,17 +35,17 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await pg.route('**/api/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: /auth\/me/.test(r.request().url()) ? JSON.stringify(PAID_ME) : /progress/.test(r.request().url()) ? '{"lessons":{},"parts":[],"badges":[],"days":[]}' : '{"modes":null,"facts":{}}' }));
     await pg.goto(U + SOLO); await pg.waitForFunction('!!window.__ck&&!!window.__flight', null, { timeout: 60000 });
     for (const full of arg('shots', 'runway,explore').split(',')) {
-      const clean = full.startsWith('clean-'), n = clean ? full.slice(6) : full;
+      const [shot, at] = full.split('@'), clean = shot.startsWith('clean-'), n = clean ? shot.slice(6) : shot;
       await go(pg, n in STARTS ? { view: 'fly', start: STARTS[n] } : { view: 'explore', start: n === 'cold' ? 'ramp_cold' : 'lineup' });
       const js = arg('eval', ''); if (js) await pg.evaluate(js);
-      await pg.evaluate(({ n, turn, clean }) => {
+      await pg.evaluate(({ n, turn, clean, at }) => {
         const F = window.__flight;
-        F.flight.setTime(n === 'night' || n === 'dusk' ? n : 'day');
+        F.flight.setTime(at || (n === 'night' || n === 'dusk' ? n : 'day'));
         const vs = F.views().find((v) => v.name === n); if (vs) F.rig.setPreset(n, { instant: true });
         if (turn) { F.rig.resetLook({ instant: true }); F.rig.look(turn[0] * innerHeight / 55, turn[1] * innerHeight / 55); };
         document.documentElement.classList.toggle('look-clean', clean);
         if (!document.getElementById('lookcss')) document.head.insertAdjacentHTML('beforeend', '<style id="lookcss">.look-clean .fl-app>:not(.fl-stage),.look-clean .fl-stage>:not(canvas){visibility:hidden!important}</style>');
-      }, { n, turn: TURN[n] || null, clean });
+      }, { n, turn: TURN[n] || null, clean, at });
       if (n === 'chase') await pg.evaluate(() => window.__flight.flight.cycleCamera()); else await pg.evaluate(() => { const f = window.__flight.flight; for (let i = 0; i < 4 && f.extcam.mode !== 'cockpit'; i++) f.cycleCamera(); });
       await pg.waitForTimeout(700); await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 20000 }).catch(() => {});
       await pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
