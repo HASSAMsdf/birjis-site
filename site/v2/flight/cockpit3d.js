@@ -362,7 +362,7 @@ export function createCockpit(opts = {}) {
 
   // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }; a number = metres off the panel, a function = of the element's frame
   const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
-    pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.031, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: flapZ + flapT * 0.7, trim_wheel: (f) => (trimOut * f.h) / 2, fuel_selector: (f) => f.w * 0.58, mic: (f) => 0.003 + f.w * 0.56,
+    pullhandle: capDepth * 2.5, breaker: cbPop * 2.6, key_switch: 0.031, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: flapZ + flapT * 0.7, trim_wheel: (f) => (trimOut * f.h) / 2, fuel_selector: (f) => f.w * 0.58, mic: (f) => 0.003 + f.w * 0.56,
     screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });
   const wheelBoxes = yokeParts(wheel).map((q) => ({ m: partMatrix(q), h: q.s.map((x) => x / 2) })), pedalBox = pedalParts(pedInfo.w, pedInfo.h)[0];
@@ -379,6 +379,7 @@ export function createCockpit(opts = {}) {
     const c = e.c, f = e.frames[copy];
     if (isPush(c)) { const [D, H, z0] = knobOf(c, f), d = H + (out ? 0 : z0); return mkBox(mul(baseOf(e, copy), T(0, 0, out + z0 + H - d / 2)), [D / 2, D / 2, d / 2]); }   // pushed in: down to the panel
     const D = DEPTH[c.art], d = typeof D === "function" ? D(f) : D ?? (isToggle(c) ? toggleSize[0] : c.art && c.art.startsWith("rocker") ? rockH + (f.h / 2) * Math.sin(tilt) : c.art && c.art.startsWith("pullknob") ? capDepth * 1.6 + 0.0012 : 0.006);
+    if (c.art === "breaker" && st && st.idx === 1) out += cbPop;   // popped: its button stands further out
     return mkBox(mul(baseOf(e, copy), RZ(turnOf(c, st)), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
   }
   const dirtyKinds = new Set();

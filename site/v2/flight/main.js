@@ -2055,7 +2055,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (v.mode === "cockpit") {
       const flags = displays.tick(now, snap());
       cockpit.markDirty(flags);
-      changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held });
+      changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held, servo: loop.servo });
       if (Object.values(flags).some(Boolean)) changed = true;
     }
     lap("displays");
@@ -2101,7 +2101,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   S.snap = snap;
   S.render = () => {
-    cockpit.update(sys.sw, sys.out, { dt: 0, held: sys.held });
+    cockpit.update(sys.sw, sys.out, { dt: 0, held: sys.held, servo: loop.servo });
     flyView(0);
     render();
     return { ...S.draw };

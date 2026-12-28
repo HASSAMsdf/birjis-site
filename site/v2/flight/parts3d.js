@@ -136,7 +136,7 @@ export function cordGeometry(d, hi = true) {
 
 // ---- a pedal: hinge at the plate's bottom (x right, y up the plate, z towards the pilot); its arm to the rudder bar is a shaft of its own.
 // The plate is narrower in the middle, as the drawing of the rudder system shows it (Figure 7-1); ribs across its face
-export function pedalParts(w, h) { return [{ c: [0, h / 2, 0.001], s: [w, h, 0.02], ax: AX, pick: true }]; }
+export function pedalParts(w, h) { return [{ c: [0, h / 2 - 0.003, -0.001], s: [w, h + 0.008, 0.02], ax: AX, pick: true }]; }   // with the hinge tube under the plate
 export function pedalGeometry(w, h, hi = true) {
   const b = new SB(), q = softPoly([[-w * 0.46, 0], [w * 0.46, 0], [w * 0.4, h * 0.48], [w * 0.5, h * 0.94], [w * 0.36, h], [-w * 0.36, h], [-w * 0.5, h * 0.94], [-w * 0.4, h * 0.48]], [0.008, 0.008, 0.05, 0.01, 0.012, 0.012, 0.01, 0.05], hi ? 4 : 2);
   b.layers(q, [{ z: -0.005, in: 0.003 }, { z: -0.003, in: 0 }, { z: 0.002, in: 0 }, { z: 0.0045, in: 0.0025 }], C.pedal);
