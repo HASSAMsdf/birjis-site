@@ -10,7 +10,7 @@
 // mode: an English twin rides in data-en (and title on icon-only buttons), as SLOW_TXT does in main.js.
 import { CRITERIA, criterionRows } from "../../../sim/score.js";
 import { resolveRef } from "../../../sim/mission.js";
-import { esc, bidi } from "./ui.js";
+import { esc, bidi, LOCK_SVG, WARN_SVG, HINT_SVG } from "./ui.js";
 import { planHTML } from "./mission_goal.js";
 
 const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -192,7 +192,7 @@ export function ladderHTML({ missions, P, summary = null, isOpen = () => true })
     const grade = s && s.best ? `<span class="fl-log-g fl-log-g-${s.best.toLowerCase()}" aria-label="أفضل درجة ${esc(s.best)}">${ltr(s.best)}</span>` : `<span class="fl-log-g fl-log-g-none" aria-label="بلا درجة بعد">—</span>`;
     const tries = s && s.n ? `<span class="fl-mis-n">${ltr(NF0.format(s.n))} ${s.n === 1 ? "محاولة" : "محاولات"}</span>` : "";
     const after = m.unlock && byId.get(m.unlock.after);
-    const lock = open ? "" : `<span class="fl-mis-lock"><span aria-hidden="true">🔒</span> بعد «${after ? missionName(P, after)[0] : esc(m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
+    const lock = open ? "" : `<span class="fl-mis-lock"><span class="fl-lk" aria-hidden="true">${LOCK_SVG}</span> بعد «${after ? missionName(P, after)[0] : esc(m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
     const inner = `<span class="fl-mis-num">${ltr(String(m.n))}</span><span class="fl-mis-txt"><span class="fl-mis-t"${en(m.title_en)}>${esc(m.title_ar)}</span><span class="fl-mis-s">${sub}</span>${lock}</span><span class="fl-mis-g">${grade}${tries}</span>`;
     return `<li>${open ? `<a class="fl-mis" href="#mission-${esc(m.id)}" data-mission="${esc(m.id)}">${inner}</a>` : `<div class="fl-mis" data-mission="${esc(m.id)}" aria-disabled="true">${inner}</div>`}</li>`;
   });
@@ -258,7 +258,7 @@ export function coachHTML(line, texts = null) {
   const t = texts && texts.coach && texts.coach[line.rule];
   const words = t && typeof t.fg_line_ar === "string" && t.fg_line_ar ? bidi(t.fg_line_ar) : `<span data-placeholder>${line.cls === "hint" ? "تذكير" : "تنبيه"} من المدرّب (نصّه لم يصل من الخادم)</span>`;
   const enW = t && typeof t.fg_line_en === "string" ? t.fg_line_en : "";
-  return `<span class="fl-co-k" aria-hidden="true">${line.cls === "hint" ? "💡" : "⚠"}</span><span class="fl-co-t"${en(enW)}>${words}</span>`;
+  return `<span class="fl-co-k" aria-hidden="true">${line.cls === "hint" ? HINT_SVG : WARN_SVG}</span><span class="fl-co-t"${en(enW)}>${words}</span>`;
 }
 /** progressHTML(state) → the mission's phases as a short line: «المرحلة 3 من 9» and a bar */
 export function progressHTML(st) {

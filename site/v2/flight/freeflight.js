@@ -16,7 +16,7 @@
 //   applyStart({ hook, loop, makeSys, onSys }, start) → hook.state()   a start (and «أعد»): below
 //   parts: an array of Arabic strings and { ltr: text } (a Latin run, a number: one <bdi dir="ltr">); partsHTML(parts, esc)
 //        → escaped HTML; partsText(parts) → plain text
-//   stateParts({ crashed, paused, rotate, onGround, park }) → the state chip's parts
+//   stateParts({ crashed, held, paused, onGround, park }) → the state chip's parts ([] = no chip: held on the ground, where nothing needs saying)
 //   fdmToast(ev, hard) → parts | null      a flight-model event as a toast (touchdown with its sink rate in ft/min,
 //        tail_strike, runway_excursion, bounds, over_g); hard = a hard_landing event came with the touchdown
 //   crashInfo(ev | crashed) → { title, cause, detail: parts | null }      the crash screen's words for a cause of sim/fdm.js
@@ -95,7 +95,7 @@ export const partsText = (parts) => (parts || []).map((p) => (p && typeof p === 
 
 export function stateParts(o = {}) {
   if (o.crashed) return ["تحطّمت الطائرة"];
-  if (o.rotate) return ["أدر الهاتف أفقياً"];
+  if (o.held) return o.onGround ? [] : ["الطائرة ثابتة في الجو. اضغط «طيران» لتكمل"];
   if (o.paused) return ["متوقّف مؤقتاً"];
   if (o.onGround) return o.park ? ["على الأرض · فرامل الوقوف مشدودة"] : ["على الأرض"];
   return ["في الجو"];
