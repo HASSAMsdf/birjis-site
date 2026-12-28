@@ -1,0 +1,356 @@
+{
+ "id": "P295",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 295,
+ "title_ar": "نظام الهبوط بالأجهزة: محدد المدرج ومنحدر النزول",
+ "title_en": "The ILS: localizer and glide slope",
+ "acs": [],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف الشعاعين اللذين يصنعان نظام الهبوط بالأجهزة، وما يعطيه كل واحد منهما.",
+  "أن يقرأ الإبرتين في 172S، ويقول أين الطائرة من الطريق وإلى أين تصحح.",
+  "أن يشرح متى تكذب عليك جهة الإبرة، أي الإحساس المعكوس.",
+  "أن يشرح فكرة ارتفاع القرار: ترى المدرج فتكمل، أو لا تراه فتصعد."
+ ],
+ "objectives_en": [
+  "Describe the two beams that make the instrument landing system, and what each one gives.",
+  "Read the two needles in the 172S, and say where the airplane is from the path and which way to correct.",
+  "Explain when the side of the needle misleads you, that is, reverse sensing.",
+  "Explain the idea of the decision altitude: you see the runway and continue, or you do not and you climb."
+ ],
+ "summary_ar": "شعاعان من الأرض يلتقيان في خط واحد ينزل إلى المدرج. هنا ما يعطيه محدد المدرج وما يعطيه منحدر النزول، وكيف تظهر الإبرتان في 172S، ولماذا تطير نحو الإبرة، وماذا يعني ارتفاع القرار.",
+ "summary_en": "Two beams from the ground meet in one line that goes down to the runway. Here is what the localizer gives and what the glide slope gives, how the two needles appear in the 172S, why you fly toward the needle, and what the decision altitude means.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "غبار خفيف يخفي المدرج، وعلى التردد طائرة أخرى تقول إنها على ILS وتهبط. كيف تنزل إلى شيء لا تراه؟ تتبع خطاً مرسوماً بالراديو.\n\nفي 172S الأجهزة التي تقرأ هذا الخط، ومنها الإبرة نفسها التي عرفتها في الدرس P056. هنا تتعلم ماذا تقول، لا كيف تطير بها في الغيم: ذلك له التأهيل الآلي (Instrument rating) ومدرب. والأرقام والأسماء من كتب FAA الأمريكية مثالاً، وبلدك ينشر قواعده وإجراءاته في دليل معلومات الطيران الخاص به (AIP).",
+   "text_en": "Light dust hides the runway, and on the frequency another airplane says that it is on the ILS and lands. How do you descend to something you cannot see? You follow a line drawn by radio.\n\nThe 172S has the instruments that read this line, and one of them is the same needle you met in lesson P056. Here you learn what it says, not how to fly by it in cloud: that has the instrument rating and an instructor. The numbers and names are from the United States FAA books, as an example; your own country publishes its rules and procedures in its own aeronautical information publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "الشعاع الأول: يمين أم يسار؟",
+   "heading_en": "The first beam: right or left?",
+   "text": "نظام الهبوط بالأجهزة (Instrument Landing System, ILS) شعاعان. الأول اسمه محدد المدرج (Localizer). هوائيه عند طرف المدرج البعيد، ويرسم خطاً واحداً فوق امتداد خط الوسط. محطة VOR تعطيك خطوطاً كثيرة تختار منها، وهنا خط واحد لا اختيار فيه. لذلك إدارة محدد المسار (OBS) لا تحرك إبرته.\n\nترددُه داخل نطاق أجهزة الملاحة {{fact:nav.vor_freq_band}}، ولذلك يستقبله الجهاز نفسه. ورمزه في شفرة مورس يبدأ بحرف I. لكن إبرته أشد حساسية: أقصى انحراف لها يعني زاوية أصغر بنحو أربع مرات من زاوية VOR. حركة تراها صغيرة هناك، تراها كبيرة هنا.",
+   "text_en": "The instrument landing system (ILS) is two beams. The first is called the localizer. Its antenna is at the far end of the runway, and it draws one line along the extended centerline. A VOR station gives you many lines to choose from; here there is one line and no choice. So turning the course selector (OBS) does not move its needle.\n\nIts frequency is inside the navigation radio band, {{fact:nav.vor_freq_band}}, so the same receiver picks it up. Its Morse identifier begins with the letter I. But its needle is more sensitive: its full deflection means an angle about four times smaller than that of a VOR. A movement that looks small there looks large here."
+  },
+  {
+   "type": "text",
+   "heading": "الشعاع الثاني: فوق أم تحت؟",
+   "heading_en": "The second beam: above or below?",
+   "text": "الثاني اسمه منحدر النزول (Glide slope). مرسله بجانب المدرج، قرب المكان الذي تهبط فيه العجلات، ويميل إلى الأعلى بزاوية تكون في العادة {{fact:ils.gs_angle}}، وهي قريبة من زاوية أضواء PAPI التي عرفتها في الدرس P263. تردده مختلف، لكنك لا تضبطه: يُضبط وحده حين تضبط محدد المدرج.\n\nوهو أرق من الأول، فإبرته أسرع حركة. وحيث يلتقي الشعاعان يبقى خط واحد نازل إلى المدرج. هذا هو الطريق.",
+   "text_en": "The second is called the glide slope. Its transmitter is beside the runway, near the place where the wheels touch down, and it slants upward at an angle that is normally {{fact:ils.gs_angle}}, close to the angle of the PAPI lights that you met in lesson P263. Its frequency is a different one, but you do not tune it: it is tuned by itself when you tune the localizer.\n\nIt is thinner than the first beam, so its needle moves faster. Where the two beams meet, one line remains, going down to the runway. That is the path."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي الملاحة على الذيل العمودي، وهوائي منارات العلامة تحت مخروط الذيل، والشاشة",
+   "label_en": "Show on the airplane: the NAV antenna on the vertical tail, the marker beacon antenna under the tailcone, and the display",
+   "parts": [
+    "nav_antenna",
+    "marker_antenna",
+    "pfd_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "في 172S",
+   "heading_en": "In the 172S",
+   "text": "القضيبان على جانبي الذيل العمودي هوائي واحد يخدم VOR ومحدد المدرج ومنحدر النزول معاً. وتحت مخروط الذيل هوائي ثانٍ لمنارة العلامة (Marker beacon)، وهي مرسل صغير على الأرض تحت طريق الاقتراب، تسمعه لحظة تمر فوقه فتعرف أين وصلت.\n\nعلى شاشة الطيران ترى الأول إبرةً خضراء داخل مؤشر الوضع الأفقي (HSI)، والثاني معيّناً أخضر صغيراً يصعد وينزل على مقياس بجانب شريط الارتفاع. وفي بعض طائرات العدادات الدائرية جهاز واحد فيه إبرتان متعامدتان. الشكل مختلف، والمعنى واحد.",
+   "text_en": "The two rods on the sides of the vertical tail are one antenna that serves the VOR, the localizer and the glide slope. Under the tailcone is a second antenna, for the marker beacon, a small transmitter on the ground under the approach path. You hear it at the moment you pass over it, and so you know how far you have come.\n\nOn the flight display you see the first beam as a green needle inside the horizontal situation indicator (HSI), and the second as a small green diamond that goes up and down on a scale beside the altitude tape. Some airplanes with round gauges have one instrument with two needles at right angles. The look is different; the meaning is the same."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الإبرة داخل HSI، ومقبض التردد وصوته، ومفتاح CDI الذي يختار المصدر، وشريط الارتفاع",
+   "label_en": "Show in the cockpit: the needle inside the HSI, the frequency knob and its volume, the CDI softkey that selects the source, and the altitude tape",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "nav_knob",
+    "nav_vol_id",
+    "pfd_softkeys",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ بهذا الترتيب",
+   "title_en": "Read in this order",
+   "items": [
+    "اضبط تردد محدد المدرج، واسمع رمزه: يبدأ بحرف I.",
+    "تأكد من مصدر الملاحة (Navigation source): الإبرة من جهاز NAV لا من GPS. تختاره بمفتاح CDI (راجع الدرس P056).",
+    "ضع سهم المسار على اتجاه الهبوط.",
+    "هل اختفت علامات التحذير؟ إبرة مع علامة لا تعني شيئاً.",
+    "الآن الإبرة الأولى: أين الخط، يميناً أم يساراً؟",
+    "ثم الثانية: أين المنحدر، فوقك أم تحتك؟"
+   ],
+   "items_en": [
+    "Tune the localizer frequency and hear its identifier: it begins with I.",
+    "Check the navigation source: the needle comes from the NAV receiver, not from GPS. You select it with the CDI softkey (see lesson P056).",
+    "Set the course pointer to the landing direction.",
+    "Are the warning flags gone? A needle with a flag means nothing.",
+    "Now the first needle: where is the line, right or left?",
+    "Then the second: where is the slope, above you or below you?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "طِر نحو الإبرة",
+   "heading_en": "Fly toward the needle",
+   "text": "الإبرتان صورة للشعاعين كما هما من مكانك. أنت في الوسط، والإبرة تقول أين الشعاع. الأولى إلى اليمين: الخط عن يمينك، فانعطف قليلاً إلى اليمين. الثانية فوق: الطريق فوقك، فأنت منخفض، فخفف نزولك حتى يعود إليك. وإذا كانت تحت فأنت عالٍ، فزد نزولك قليلاً.\n\nولا تقلب المعنى: الإبرة ليست أنت، بل المكان الذي تريد أن تذهب إليه.",
+   "text_en": "The two needles are a picture of the two beams as they lie from your place. You are in the middle, and the needle says where the beam is. The first one to the right: the line is on your right, so turn a little to the right. The second one up: the path is above you, so you are low; reduce your descent until it comes back to you. If it is down, you are high, so descend a little faster.\n\nDo not reverse the meaning: the needle is not you, it is the place you want to go to."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "two_beams_cross",
+   "caption": "من خلف الطائرة: الشعاعان صليب ينتهي عند المدرج، والإبرتان ترسمانه من مكانك. المظلل ما يملأ المقياس.",
+   "caption_en": "From behind: the two beams are a cross that ends at the runway, and the needles draw it from your place. The shading is what fills the scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "المدرج مخفي في الغبار. شعاع قائم على خط وسطه، وشعاع مائل ينزل إليه. تقاطعهما هو الطريق، وأنت خارجه.",
+     "text_en": "The runway is hidden in the dust. One beam stands on its centerline, and one slants down to it. Where they cross is the path, and you are off it."
+    },
+    {
+     "at": 0.17,
+     "show": 0.255,
+     "text": "أنت يسار محدد المدرج، فإبرته إلى اليمين. تنعطف قليلاً نحوها، فتعود إلى الوسط.",
+     "text_en": "You are left of the localizer, so its needle is to the right. You turn a little toward it, and it comes back to the center."
+    },
+    {
+     "at": 0.35,
+     "show": 0.43,
+     "text": "أنت تحت منحدر النزول، فإبرته ومعيّنه فوق الوسط. تخفف نزولك حتى يأتي إليك.",
+     "text_en": "You are below the glide slope, so its needle and its diamond are above the center. You reduce your descent until it comes to you."
+    },
+    {
+     "at": 0.54,
+     "show": 0.66,
+     "text": "تقترب فيضيق الشعاعان. إزاحة صغيرة لم تتغير، والإبرة تبتعد أكثر. التصحيح هنا أصغر.",
+     "text_en": "You come closer and the beams get narrower. A small offset has not changed, yet the needle moves farther away. The correction here is smaller."
+    },
+    {
+     "at": 0.72,
+     "show": 0.835,
+     "text": "ارتفاع القرار. ظهر المدرج وأضواؤه، فتكمل الهبوط بعينيك.",
+     "text_en": "The decision altitude. The runway and its lights are in sight, so you continue the landing by eye."
+    },
+    {
+     "at": 0.86,
+     "show": 0.98,
+     "text": "الارتفاع نفسه، ولا مدرج. تصعد فوراً في قطع الاقتراب، ولا تنزل لتبحث.",
+     "text_en": "The same altitude, and no runway. You climb at once on the missed approach, and do not go down to look."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى تكذب جهة الإبرة؟",
+   "heading_en": "When does the side of the needle mislead?",
+   "text": "المؤشر التقليدي المنفصل، وهو قرص لا يدور مع الاتجاه، لا يعرف إلى أين تتجه مقدمتك. إبرته صادقة ما دمت تطير في اتجاه الهبوط، وتنقلب إذا طرت عكسه. ويحدث هذا في حالتين:\n\n• تبتعد عن المدرج في جهة الاقتراب نفسها.\n• تأتي إلى المدرج من طرفه الآخر، على ما يسمى المسار الخلفي (Back course).\n\nفي الحالتين تكون الإبرة إلى اليمين والخط عن يسارك. هذا هو الإحساس المعكوس (Reverse sensing)، وعندها تصحح بعيداً عن الإبرة.\n\nمؤشر الوضع الأفقي يحل المشكلة بشرط واحد: أن يبقى سهم المسار على اتجاه الهبوط الأمامي، حتى لو كنت تطير عكسه. وتقول كتب FAA: لا اقتراب على المسار الخلفي إلا بإجراء منشور له وتصريح من المراقب، ومنحدر النزول هناك لا يُصدَّق، إلا إذا ذكرته خريطة ذلك الاقتراب.",
+   "text_en": "The traditional separate indicator, a dial that does not turn with the heading, does not know where your nose points. Its needle is honest as long as you fly in the landing direction, and it reverses if you fly the opposite way. This happens in two cases:\n\n• You fly away from the runway on the approach side itself.\n• You come to the runway from its other end, on what is called the back course.\n\nIn both cases the needle is to the right while the line is on your left. This is reverse sensing, and then you correct away from the needle.\n\nThe HSI solves the problem on one condition: the course pointer stays on the front landing direction, even if you are flying the opposite way. The FAA books say: no approach on the back course without a procedure published for it and the controller's clearance, and the glide slope there is not to be believed unless the chart of that approach shows one."
+  },
+  {
+   "type": "text",
+   "heading": "ارتفاع القرار",
+   "heading_en": "The decision altitude",
+   "text": "الشعاعان لا يهبطان بك وحدهما. كلما اقتربت ضاقا، وصار الخطأ أكبر على الإبرة وأخطر على الأرض. لذلك تُنشر في خريطة الاقتراب نقطة نهاية للنزول الأعمى، هي ارتفاع القرار (Decision altitude, DA).\n\nعنده سؤال واحد: هل أرى المدرج أو أضواءه رؤية تكفي للهبوط؟ نعم: تكمل بعينيك. لا: تصعد فوراً في إجراء منشور اسمه قطع الاقتراب (Missed approach). لا يوجد جواب ثالث مثل «قليلاً بعد». والقرار نفسه يشبه إعادة المحاولة التي عرفتها في الدرس P084: جاهز قبل أن تحتاج إليه.",
+   "text_en": "The two beams do not land you by themselves. The closer you come, the narrower they get, and an error becomes larger on the needle and more dangerous near the ground. So the approach chart publishes an end to the blind descent: the decision altitude (DA).\n\nThere is one question at it: do I see the runway or its lights well enough to land? Yes: you continue by eye. No: you climb at once, on a published procedure called the missed approach. There is no third answer such as \"a little more\". The decision is like the go-around you met in lesson P084: ready before you need it."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "التقطه من تحت",
+   "title_en": "Meet it from below",
+   "text": "تظهر فوق المنحدر الصحيح منحدرات كاذبة بزوايا أكبر كثيراً، وقد تنقلب الإبرة عندها. من يصل على الارتفاع المنشور يلتقي بالمنحدر من تحته، فيلتقي بالصحيح أولاً. ومن ينزل إليه من ارتفاع عالٍ قد يمسك الخطأ.",
+   "text_en": "Above the true slope there are false ones at much larger angles, where the needle may even reverse. Whoever arrives at the published altitude meets the slope from below, and so meets the true one first. Whoever comes down to it from high up may catch the wrong one."
+  },
+  {
+   "type": "check",
+   "q_ar": "إبرة محدد المدرج إلى اليسار، ومعيّن منحدر النزول تحت الوسط. أين أنت، وماذا تفعل؟",
+   "a_ar": "أنت يمين الخط وفوق المنحدر. انعطف قليلاً إلى اليسار، وزد نزولك قليلاً، ثم خفف الاثنين قبل أن يصلا إلى الوسط.",
+   "q_en": "The localizer needle is to the left, and the glide slope diamond is below the center. Where are you, and what do you do?",
+   "a_en": "You are right of the line and above the slope. Turn a little to the left and descend a little faster, then ease off both before they reach the center."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "تتبع إبرة GPS وأنت تظنها محدد المدرج. ونسيان سماع الرمز. ومطاردة الإبرتين بحركات كبيرة قرب المدرج، حيث تكفي أصغر حركة. وقراءة الإبرة على أنها الطائرة. والنزول تحت ارتفاع القرار بحثاً عن المدرج.\n\nالخلاصة: محدد المدرج يقول يمين أو يسار، ومنحدر النزول يقول فوق أو تحت. طِر نحو الإبرة وأنت متجه إلى المدرج. صحح أقل كلما اقتربت. وعند ارتفاع القرار: ترى فتكمل، أو لا ترى فتصعد.",
+   "text_en": "Following a GPS needle while you think it is the localizer. Forgetting to hear the identifier. Chasing the two needles with large movements close to the runway, where the smallest movement is enough. Reading the needle as if it were the airplane. Going below the decision altitude to look for the runway.\n\nSummary: the localizer says right or left, and the glide slope says above or below. Fly toward the needle while you are heading for the runway. Correct less as you come closer. At the decision altitude: you see and continue, or you do not see and you climb."
+  }
+ ],
+ "key_terms": [
+  "ils",
+  "localizer",
+  "glide_slope",
+  "cdi",
+  "hsi",
+  "reverse_sensing",
+  "back_course",
+  "marker_beacon",
+  "decision_altitude",
+  "missed_approach",
+  "nav_source",
+  "instrument_rating"
+ ],
+ "facts_used": [
+  "ils.gs_angle",
+  "nav.vor_freq_band"
+ ],
+ "parts": [
+  "nav_antenna",
+  "marker_antenna",
+  "pfd_screen"
+ ],
+ "cockpit": [
+  "hsi",
+  "nav_knob",
+  "nav_vol_id",
+  "pfd_softkeys",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أنت متجه إلى المدرج، وإبرة محدد المدرج انحرفت إلى اليمين. ماذا تفعل؟",
+   "q_en": "You are heading for the runway, and the localizer needle has moved to the right. What do you do?",
+   "choices_ar": [
+    "تنعطف قليلاً إلى اليسار",
+    "تنعطف قليلاً إلى اليمين",
+    "تزيد نزولك",
+    "تدير محدد المسار حتى تعود الإبرة"
+   ],
+   "choices_en": [
+    "Turn a little to the left",
+    "Turn a little to the right",
+    "Descend faster",
+    "Turn the course selector until the needle comes back"
+   ],
+   "answer": 1,
+   "explain_ar": "الإبرة تقول أين الخط: عن يمينك. وإدارة محدد المسار لا تحرك إبرة محدد المدرج.",
+   "explain_en": "The needle says where the line is: on your right. Turning the course selector does not move the localizer needle."
+  },
+  {
+   "q_ar": "ارتفع معيّن منحدر النزول فوق الوسط. أين أنت؟",
+   "q_en": "The glide slope diamond has gone above the center. Where are you?",
+   "choices_ar": [
+    "فوق المنحدر",
+    "يمين المدرج",
+    "على الطريق تماماً",
+    "تحت المنحدر"
+   ],
+   "choices_en": [
+    "Above the slope",
+    "Right of the runway",
+    "Exactly on the path",
+    "Below the slope"
+   ],
+   "answer": 3,
+   "explain_ar": "المعيّن هو الطريق وأنت الوسط. الطريق فوقك، فأنت منخفض، فخفف نزولك.",
+   "explain_en": "The diamond is the path and the center is you. The path is above you, so you are low; reduce your descent."
+  },
+  {
+   "q_ar": "كيف تضبط تردد منحدر النزول في 172S؟",
+   "q_en": "How do you tune the glide slope frequency in the 172S?",
+   "choices_ar": [
+    "يُضبط وحده حين تضبط محدد المدرج",
+    "بمقبض COM",
+    "بمقياس الارتفاع",
+    "تطلبه من المراقب"
+   ],
+   "choices_en": [
+    "It is tuned by itself when you tune the localizer",
+    "With the COM knob",
+    "With the altimeter",
+    "You ask the controller for it"
+   ],
+   "answer": 0,
+   "explain_ar": "كل تردد لمحدد المدرج مقترن بتردد لمنحدر النزول، والجهاز يختاره وحده.",
+   "explain_en": "Every localizer frequency is paired with a glide slope frequency, and the receiver selects it by itself."
+  },
+  {
+   "q_ar": "بلغت ارتفاع القرار ولا ترى المدرج ولا أضواءه. ما الصحيح؟",
+   "q_en": "You reach the decision altitude and see neither the runway nor its lights. What is right?",
+   "choices_ar": [
+    "تنزل قليلاً وتبحث",
+    "تطير مستوياً وتنتظر",
+    "تصعد فوراً في إجراء قطع الاقتراب",
+    "تكمل على الإبرتين حتى العجلات"
+   ],
+   "choices_en": [
+    "Go down a little and look",
+    "Fly level and wait",
+    "Climb at once on the missed approach procedure",
+    "Continue on the needles down to the wheels"
+   ],
+   "answer": 2,
+   "explain_ar": "عند ارتفاع القرار جوابان فقط. من لا يرى يصعد في الإجراء المنشور.",
+   "explain_en": "At the decision altitude there are only two answers. Whoever does not see climbs on the published procedure."
+  },
+  {
+   "q_ar": "لماذا تحتاج إلى تصحيح أصغر كلما اقتربت من المدرج؟",
+   "q_en": "Why do you need a smaller correction as you come closer to the runway?",
+   "choices_ar": [
+    "لأن الريح تتوقف",
+    "لأن الشعاعين يضيقان، فالإزاحة نفسها تحرك الإبرة أكثر",
+    "لأن الإبرة تتعطل",
+    "لأن التردد يتغير"
+   ],
+   "choices_en": [
+    "Because the wind stops",
+    "Because the beams get narrower, so the same offset moves the needle more",
+    "Because the needle fails",
+    "Because the frequency changes"
+   ],
+   "answer": 1,
+   "explain_ar": "الشعاع زاوية تلتقي أضلاعها عند المدرج. قربه يكون عرضها قليلاً، فالخطوة الصغيرة تملأ المقياس.",
+   "explain_en": "The beam is an angle whose sides meet at the runway. Close to it the width is small, so a small step fills the scale."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, Instrument Landing Systems, pp. 9-35 to 9-38 (localizer course width, glide slope, marker beacons); ILS Airborne Components and ILS Function, pp. 9-38 to 9-40; Figures 9-38 and 9-39, pp. 9-41 and 9-42"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-9, Instrument Landing System: localizer and back course, p. 1-1-13; identification, p. 1-1-14; glide slope angle, false signals, p. 1-1-16"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-4-5, Decision Altitude, p. 5-4-30; 5-4-21, Missed Approach, p. 5-4-69"
+  },
+  {
+   "id": "IFH",
+   "loc": "Glossary, Decision altitude, p. G-5; Chapter 1, missed approach point of an ILS, p. 1-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Antennas, p. 7-67; Section 4, ILS approaches (navigation source and course pointer), p. 4-44"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 13 (HSI): full-scale deviation for VOR and LOC, course pointer on the inbound front course, pp. S13-5 to S13-7; Supplement 25 (NAV/COM), localizer and glideslope operation, p. S25-12"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية منحدر النزول المعتادة",
+   "reason": "المفتاح ils.gs_angle جديد (AIM 1-1-9 d 3, p. 1-1-16) وينتظر مراجعة المالك"
+  },
+  {
+   "claim_ar": "كلمة «قطع الاقتراب» و«ارتفاع القرار» و«محدد المدرج»",
+   "reason": "ترجمات مقترحة حتى تُطابَق مع المعجم الموحد"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

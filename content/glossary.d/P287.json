@@ -1,0 +1,37 @@
+[
+ {
+  "id": "psychological_stress",
+  "en": "Stress (of a person)",
+  "ar": "الضغط النفسي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ استجابة الجسم والعقل لما يُطلب منهما؛ غير الإجهاد في المعادن (stress). PHAK p. 17-12"
+ },
+ {
+  "id": "stressor",
+  "en": "Stressor",
+  "ar": "مصدر الضغط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كل ما يسبب الضغط: من البيئة أو الجسم أو النفس. PHAK pp. 2-22, 17-12"
+ },
+ {
+  "id": "acute_stress",
+  "en": "Acute stress",
+  "ar": "الضغط الحاد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قصير، يثيره خطر حاضر أو متوقع. PHAK p. 17-12"
+ },
+ {
+  "id": "chronic_stress",
+  "en": "Chronic stress",
+  "ar": "الضغط المزمن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ متراكم ومستمر، يفوق قدرة الشخص على الاحتمال. PHAK p. 17-12"
+ },
+ {
+  "id": "attention_fixation",
+  "en": "Fixation (of attention)",
+  "ar": "تثبّت الانتباه",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أن يبقى الانتباه على شيء واحد ويُهمل ما عداه. PHAK p. 2-24"
+ }
+]

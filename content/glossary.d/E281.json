@@ -1,0 +1,58 @@
+[
+ {
+  "id": "pressurized_cabin",
+  "en": "Pressurized cabin",
+  "ar": "المقصورة المضغوطة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-23"
+ },
+ {
+  "id": "pressure_vessel",
+  "en": "Pressure vessel (of an aircraft)",
+  "ar": "الحيز المضغوط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-23"
+ },
+ {
+  "id": "outflow_valve",
+  "en": "Outflow valve",
+  "ar": "صمام خروج الهواء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 16-29 to 16-31"
+ },
+ {
+  "id": "cabin_altitude",
+  "en": "Cabin altitude",
+  "ar": "ارتفاع المقصورة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 16-22 and 16-23; PHAK p. 7-35"
+ },
+ {
+  "id": "cabin_safety_valve",
+  "en": "Safety valve (cabin pressure)",
+  "ar": "صمام الأمان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-31"
+ },
+ {
+  "id": "negative_pressure_valve",
+  "en": "Negative pressure relief valve",
+  "ar": "صمام الضغط السالب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-32"
+ },
+ {
+  "id": "turbocharger",
+  "en": "Turbocharger",
+  "ar": "الشاحن التوربيني",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-24"
+ },
+ {
+  "id": "bleed_air",
+  "en": "Bleed air (engine compressor)",
+  "ar": "هواء الاستنزاف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-26"
+ }
+]

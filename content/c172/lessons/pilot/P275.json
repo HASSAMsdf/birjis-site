@@ -1,0 +1,353 @@
+{
+  "id": "P275",
+  "track": "pilot",
+  "section": 1,
+  "module": "P29",
+  "order": 275,
+  "title_ar": "الجو الحار: المحرك والناس",
+  "title_en": "Hot weather: the engine and the people",
+  "acs": [
+    "I.G",
+    "I.H"
+  ],
+  "level": "intermediate",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يشرح لماذا يسخن المحرك على الأرض، ولماذا يتأخر مؤشر الزيت عن الأسطوانات.",
+    "أن يختار وضع الطائرة ومدة الانتظار بما يساعد التبريد.",
+    "أن يعرف علامة بخار الوقود في 172S، وفكرة علاجه قبل الإقلاع.",
+    "أن يفرق بين الإنهاك الحراري وضربة الحر، ويعرف التصرف في كل منهما."
+  ],
+  "objectives_en": [
+    "Explain why the engine heats up on the ground, and why the oil indication lags behind the cylinders.",
+    "Choose the position of the airplane and the length of the wait so as to help cooling.",
+    "Know the sign of fuel vapor in the 172S and the idea of its cure before takeoff.",
+    "Tell heat exhaustion from heatstroke, and know what to do in each."
+  ],
+  "summary_ar": "في الحر يحتاج المحرك وجسمك إلى الشيء نفسه: هواء يتحرك. تتعلم هنا كيف تبرد محركاً ينتظر على الأرض، ومتى يهددك بخار الوقود، وكيف تفرق بين الإنهاك الحراري وضربة الحر.",
+  "summary_en": "In the heat the engine and your body need the same thing: moving air. Here you learn how to cool an engine that waits on the ground, when fuel vapor threatens you, and how to tell heat exhaustion from heatstroke.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "ظهيرة صيف، وأمامك ثلاث طائرات عند نقطة الانتظار. المحرك يعمل والمقصورة تسخن. بعد قليل يتأرجح تدفق الوقود، وتتأخر أنت في الرد على البرج. للمشكلتين سبب واحد: المحرك يبرد بهواء يتحرك، وجسمك كذلك، ولا شيء يتحرك هنا.\n\nما يفعله الحر بالإقلاع والصعود شرحه الدرس P040. وهنا ننظر إلى الوقت الذي قبل الإقلاع: ماذا يفعل الحر بالأسطوانات، وبالوقود، وبالناس الذين معك.",
+      "text_en": "A summer noon, and three airplanes are ahead of you at the holding point. The engine is running and the cabin is getting hot. After a while the fuel flow begins to swing, and you are late in answering the tower. Both troubles have one cause: the engine is cooled by moving air, and so is your body, and nothing is moving here.\n\nWhat heat does to the takeoff and the climb is in lesson P040. Here we look at the time before the takeoff: what the heat does to the cylinders, to the fuel, and to the people with you."
+    },
+    {
+      "type": "text",
+      "heading": "الأسطوانات تسخن قبل أن يخبرك الزيت",
+      "heading_en": "The cylinders get hot before the oil tells you",
+      "text": "محرك 172S يبرد بالهواء. يدخل الهواء من فتحتين في مقدمة الغطاء، ويمر على الأسطوانات، ويخرج من أسفل الغطاء (راجع الدرس E070). وليس في هذه الطائرة بوابات لغطاء المحرك (Cowl flaps) يفتحها الطيار. فكل ما عندك هو حركة الهواء نفسه.\n\nفي الطيران تأتي الحركة من السرعة. وعلى الأرض تدفع المروحة وحدها قليلاً منه. ويحذر كتاب FAA لمهارات الطيران (AFH) من أمر خفي: قد تسخن الأسطوانات أكثر من اللازم قبل وقت طويل من ارتفاع مؤشر حرارة الزيت. فالزيت كثير وبعيد عن النار، ويسخن ببطء.\n\nلذلك لا تطمئن إلى مؤشر الزيت وحده. راقب حرارة رأس الأسطوانة (Cylinder head temperature)، وتجدها في 172S بلوحة الشاشتين على صفحة LEAN من صفحات المحرك. ووجّه المقدمة إلى الريح، فتدخل الريح مع هواء المروحة.",
+      "text_en": "The 172S engine is cooled by air. The air enters through two openings at the front of the cowling, passes over the cylinders and leaves at the bottom of the cowling (see lesson E070). This airplane has no cowl flaps for the pilot to open. So all you have is the movement of the air itself.\n\nIn flight the movement comes from the airspeed. On the ground only the propeller pushes a little of it. The FAA's Airplane Flying Handbook (AFH) warns of something hidden: the cylinders may overheat long before the oil temperature indication rises. There is a lot of oil, it is far from the fire, and it warms slowly.\n\nSo do not rest on the oil indication alone. Watch the cylinder head temperature, which a 172S with the two-screen panel shows on the LEAN page of the engine pages. And point the nose into the wind, so that the wind enters together with the propeller's air."
+    },
+    {
+      "type": "motion",
+      "kind": "flow",
+      "scene": "hot_wait",
+      "caption": "مقدمة سيسنا 172S وهي تنتظر في يوم حار. المنحنيان والوقت رسم للفهم، لا قراءات من محرك.",
+      "caption_en": "The nose of a Cessna 172S waiting on a hot day. The two curves and the time are drawn to explain, not readings from an engine.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.05,
+          "text": "الطائرة تنتظر وذيلها إلى الريح. المروحة وحدها تدفع هواءً قليلاً إلى داخل غطاء المحرك.",
+          "text_en": "The airplane waits with its tail to the wind. Only the propeller pushes a little air into the cowling."
+        },
+        {
+          "at": 0.1,
+          "show": 0.42,
+          "text": "تمر الدقائق. اقتربت حرارة الأسطوانات من الحد، وحرارة الزيت تكاد لا تتحرك. مؤشر الزيت وحده يخدعك.",
+          "text_en": "Minutes pass. The cylinder heat has come close to the limit, and the oil temperature has hardly moved. The oil indication alone deceives you."
+        },
+        {
+          "at": 0.46,
+          "show": 0.585,
+          "text": "تدير الطائرة حتى تواجه المقدمة الريح. الآن تدخل الريح مع هواء المروحة من مدخلي التبريد.",
+          "text_en": "You turn the airplane until its nose faces the wind. Now the wind enters the cooling inlets together with the propeller's air."
+        },
+        {
+          "at": 0.6,
+          "show": 0.74,
+          "text": "ينزل الهواء بين الأسطوانات ويخرج ساخناً من أسفل الغطاء، فتبرد بسرعة. والزيت بلغ أعلى حرارته الآن فقط: هو دائماً متأخر.",
+          "text_en": "The air goes down between the cylinders and leaves hot at the bottom of the cowling, so they cool quickly. The oil reaches its highest temperature only now: it is always late."
+        },
+        {
+          "at": 0.8,
+          "show": 1,
+          "text": "ابتعدت الحرارتان عن الحد. اتجاه الوقوف غيّر كل شيء، ومع ذلك فأقصر انتظار هو الأفضل.",
+          "text_en": "Both temperatures are away from the limit. The way you stood changed everything, and still the shortest wait is the best."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "المحرك على الأرض في يوم حار",
+      "title_en": "The engine on the ground on a hot day",
+      "items": [
+        "لا تشغّل المحرك قبل أن تكون جاهزاً للدرج: الركاب مربوطون، والأجهزة مرتبة، والخطة واضحة.",
+        "وجّه المقدمة إلى الريح ما أمكن، في الانتظار وفي فحص ما قبل الإقلاع (راجع الدرس P074).",
+        "لا تطل دوران المحرك على الأرض، فهذا طلب الدليل نفسه في الجو الحار. إن كان الانتظار طويلاً فاسأل عن مدته، وفكر في إطفاء المحرك. وتذكر أن لتشغيل المحرك الساخن طريقته (الدرس P072).",
+        "بعد الإقلاع صارت السرعة هي التبريد. حين تتجاوز العوائق اخفض المقدمة قليلاً إلى سرعة الصعود العادية، {{fact:speed.climb_normal}}، فيمر على الأسطوانات هواء أكثر."
+      ],
+      "items_en": [
+        "Do not start the engine before you are ready to taxi: passengers belted, equipment arranged, the plan clear.",
+        "Point the nose into the wind as far as you can, while waiting and during the before-takeoff check (see lesson P074).",
+        "Do not run the engine long on the ground: that is what the handbook itself asks in hot weather. If the wait is long, ask how long it will be, and consider shutting the engine down. Remember that a hot engine has its own way of starting (lesson P072).",
+        "After takeoff the airspeed does the cooling. Once clear of the obstacles, lower the nose a little to the normal climb speed, {{fact:speed.climb_normal}}, so that more air passes over the cylinders."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الوقود حين يغلي في الأنبوب",
+      "heading_en": "When fuel boils in the line",
+      "text": "شرح الدرس E192 الانسداد البخاري (Vapor lock): وقود ساخن في أنبوب ضيق يصير فقاعات تأخذ مكان السائل. في 172S يظهر هذا غالباً على الأرض حين تزيد حرارة الجو على {{fact:nav3.vapor_oat}}، لأن الوقود يجري ببطء والمحرك على الخمول. علامته أن يتأرجح مؤشر تدفق الوقود أكثر من {{fact:nav3.vapor_swing}}، أو أن يضطرب صوت المحرك.\n\nعلاج الدليل على الأرض فكرته بسيطة: وقود أكثر يعني وقوداً أبرد. الفرامل مضغوطة والمكان خلفك خالٍ. اجعل الخليط غنياً كاملاً، وارفع الدورات إلى {{fact:nav3.vapor_purge_rpm}} مدة {{fact:nav3.vapor_purge_time}} أو حتى ينتظم المحرك. ثم أرجع الخانق إلى الخمول لتتأكد، وأفقر الخليط من جديد للوقوف كما يطلب الدليل. ويجوز أن تساعد بمضخة الوقود الإضافية (Auxiliary fuel pump) على الأرض، وتطفئها قبل الإقلاع.\n\nوقبل الإقلاع مباشرة افتح الخانق كاملاً نحو {{fact:nav3.vapor_full_check}}. إن لم يعمل المحرك بانتظام فلا تقلع.",
+      "text_en": "Lesson E192 explained vapor lock: hot fuel in a narrow line turns into bubbles that take the place of the liquid. In the 172S this mostly appears on the ground when the outside temperature is above {{fact:nav3.vapor_oat}}, because the fuel moves slowly while the engine idles. Its sign is a fuel flow indication that swings by more than {{fact:nav3.vapor_swing}}, or an uneven engine sound.\n\nThe handbook's cure on the ground rests on a simple idea: more fuel means cooler fuel. Hold the brakes, with nobody behind you. Set the mixture full rich and raise the RPM to {{fact:nav3.vapor_purge_rpm}} for {{fact:nav3.vapor_purge_time}} or until the engine runs evenly. Then bring the throttle back to idle to make sure, and lean the mixture again for ground running as the handbook asks. You may help with the auxiliary fuel pump on the ground, and you turn it off before takeoff.\n\nJust before takeoff open the throttle fully for about {{fact:nav3.vapor_full_check}}. If the engine does not run evenly, do not take off."
+    },
+    {
+      "type": "cockpit",
+      "label": "على اللوحة: شريط مؤشرات المحرك وصفحات المحرك والخليط والخانق ومفتاح مضخة الوقود",
+      "label_en": "On the panel: the engine strip, the engine pages, the mixture, the throttle and the fuel pump switch",
+      "panel": "nxi",
+      "hotspots": [
+        "eis_strip",
+        "mfd",
+        "mixture",
+        "throttle",
+        "electrical_switches"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "والناس: إنهاك أم ضربة حر؟",
+      "heading_en": "And the people: exhaustion or heatstroke?",
+      "text": "المقصورة المغلقة تحت الشمس أسخن من الهواء خارجها. والجسم يبرد حين يتبخر عرقه، فيحتاج إلى ماء وإلى هواء يتحرك. الجفاف (Dehydration) والعطش المتأخر في الدرس P186. والجديد هنا أن تفرق بين حالتين.\n\nالإنهاك الحراري (Heat exhaustion): الجسم ما زال يقاوم. عرق كثير، وتعب، وصداع، ودوخة، وغثيان، وربما تقلص في العضلات. صاحبه متعب، لكنه يجيبك جواباً واضحاً.\n\nضربة الحر (Heatstroke): عجز الجسم عن ضبط حرارته. العلامة الفارقة في العقل: تشوش، أو كلام متلعثم، أو سلوك غريب، أو فقدان الوعي. ولا تعتمد على العرق، فقد يكون الجلد جافاً وقد يكون مبتلاً.\n\nوقد تنتقل الأولى إلى الثانية بلا إنذار واضح. فاسأل سؤالاً يحتاج إلى تفكير: ما وجهتنا اليوم؟ جواب مشوش في يوم حار علامة خطر.",
+      "text_en": "A closed cabin in the sun is hotter than the air outside it. The body cools when its sweat evaporates, so it needs water and moving air. Dehydration and late thirst are in lesson P186. What is new here is telling two conditions apart.\n\nHeat exhaustion: the body is still fighting. Heavy sweating, tiredness, headache, dizziness, nausea, and perhaps muscle cramps. The person is worn out, but gives you a clear answer.\n\nHeatstroke: the body can no longer control its temperature. The telling sign is in the mind: confusion, slurred speech, strange behavior or loss of consciousness. Do not rely on sweat, because the skin may be dry and it may be wet.\n\nThe first may turn into the second with no clear warning. So ask a question that needs thought: where are we going today? A confused answer on a hot day is a sign of danger."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "ماذا تفعل على الأرض؟",
+      "title_en": "What do you do on the ground?",
+      "text": "الإنهاك الحراري: أوقف العمل. انقل صاحبه إلى الظل والهواء، وبرّد جسمه بقماش مبلل، ودعه يشرب. وإن لم يتحسن أو ساءت حاله فاطلب طبيباً. ولا أحد يطير وهو هكذا.\n\nضربة الحر: حالة طارئة. اطلب الإسعاف فوراً، وبرّد جسمه بأسرع ما تستطيع بالماء أو الثلج حتى يصلوا. لا تتركه وحده، ولا تسقه وهو مشوش، فقد لا يبلع بأمان.",
+      "text_en": "Heat exhaustion: stop the work. Move the person to shade and moving air, cool the body with wet cloth, and let them drink. If they do not improve or get worse, get a doctor. And nobody flies in that state.\n\nHeatstroke: an emergency. Call for medical help at once, cool the body as fast as you can with water or ice until help arrives. Do not leave the person alone, and give nothing to drink to someone who is confused, because swallowing may not be safe."
+    },
+    {
+      "type": "text",
+      "heading": "الركاب مسؤوليتك",
+      "heading_en": "The passengers are your responsibility",
+      "text": "الراكب لا يعرف هذه العلامات، وقد يخجل أن يقول إنه متعب. قل له قبل الرحلة: أخبرني إن شعرت بدوخة أو غثيان. اتركه في الظل حتى تنهي الفحص الخارجي، ولا تترك أحداً في طائرة مغلقة تحت الشمس. أبقِ النوافذ وفتحات الهواء النقي مفتوحة ما دام ذلك ممكناً، وضع ماءً في متناول كل يد.\n\nوأفضل علاج هو موعد الرحلة: طِر في الصباح الباكر. المحرك والوقود والناس، ومسافة الإقلاع أيضاً، كل ذلك أفضل حالاً قبل حر الظهيرة.",
+      "text_en": "A passenger does not know these signs, and may be shy of saying that he is tired. Tell him before the flight: let me know if you feel dizzy or sick. Leave him in the shade until you finish the walk-around, and leave nobody in a closed airplane in the sun. Keep the windows and the fresh-air vents open as long as you can, and put water within reach of every hand.\n\nThe best cure is the time of the flight: fly early in the morning. The engine, the fuel and the people, and the takeoff distance too, are all better off before the noon heat."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على المجسم: مدخلا هواء التبريد ومخرجه والأسطوانات، ونافذة الباب وفتحة الهواء النقي",
+      "label_en": "Show on the model: the cooling air inlets and outlet, the cylinders, the door window and the fresh-air vent",
+      "parts": [
+        "cooling_air_inlet",
+        "cooling_air_outlet",
+        "cylinder_assembly",
+        "door_window",
+        "overhead_vent"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في الانتظار منذ عشر دقائق في يوم حار، وذيل الطائرة إلى الريح. حرارة الزيت طبيعية، فيقول زميلك: المحرك بخير. ما الذي ينساه؟",
+      "q_en": "You have been waiting for ten minutes on a hot day with the tail to the wind. The oil temperature is normal, so your colleague says: the engine is fine. What is he forgetting?",
+      "a_ar": "الأسطوانات تسخن قبل الزيت بوقت طويل. افتح صفحة LEAN وانظر إلى حرارة رؤوس الأسطوانات، ووجّه المقدمة إلى الريح إن استطعت، واسأل كم بقي من الانتظار.",
+      "a_en": "The cylinders get hot long before the oil does. Open the LEAN page and look at the cylinder head temperatures, point the nose into the wind if you can, and ask how much waiting is left."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تراقب حرارة الزيت وحدها. وأن تقف وذيلك إلى الريح لأن الصف هكذا، وأمامك متسع لتدور. وأن تقلع وتدفق الوقود يتأرجح. وأن تنتظر جفاف الجلد لتقول إنها ضربة حر. وأن تعطي مشوش الذهن ماءً وتنتظر، بدل أن تطلب الإسعاف وتبرد جسمه.",
+      "text_en": "Watching the oil temperature alone. Standing with your tail to the wind because the line does, when you have room to turn. Taking off while the fuel flow swings. Waiting for dry skin before calling it heatstroke. Giving water to a confused person and waiting, instead of calling for help and cooling the body."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "المحرك والجسم يبردان بهواء يتحرك. على الأرض وجّه المقدمة إلى الريح، وقصّر الانتظار، وراقب الأسطوانات لا الزيت وحده. تأرجح تدفق الوقود بخار: اطرده قبل الإقلاع. ومن تشوش عقله في الحر فهذه ضربة حر، وهي حالة طارئة.",
+      "text_en": "The engine and the body are both cooled by moving air. On the ground point the nose into the wind, keep the wait short, and watch the cylinders, not the oil alone. A swinging fuel flow is vapor: purge it before takeoff. And if a mind is confused in the heat, that is heatstroke, and it is an emergency."
+    }
+  ],
+  "key_terms": [
+    "cylinder_head_temperature",
+    "cowl_flaps",
+    "vapor_lock",
+    "fuel_flow",
+    "auxiliary_fuel_pump",
+    "heat_exhaustion",
+    "heatstroke",
+    "dehydration",
+    "fresh_air_vent",
+    "density_altitude"
+  ],
+  "facts_used": [
+    "speed.climb_normal",
+    "nav3.vapor_oat",
+    "nav3.vapor_swing",
+    "nav3.vapor_purge_rpm",
+    "nav3.vapor_purge_time",
+    "nav3.vapor_full_check"
+  ],
+  "parts": [
+    "cooling_air_inlet",
+    "cooling_air_outlet",
+    "cylinder_assembly",
+    "door_window",
+    "overhead_vent",
+    "oil_cooler"
+  ],
+  "cockpit": [
+    "eis_strip",
+    "mfd",
+    "mixture",
+    "throttle",
+    "electrical_switches"
+  ],
+  "quiz": [
+    {
+      "q_ar": "لماذا لا يكفي مؤشر حرارة الزيت في انتظار طويل في الحر؟",
+      "q_en": "Why is the oil temperature indication not enough during a long wait in the heat?",
+      "choices_ar": [
+        "لأن الأسطوانات قد تسخن كثيراً قبل أن يرتفع بوقت طويل",
+        "لأنه لا يعمل إلا في الطيران",
+        "لأن الزيت يبرد على الأرض",
+        "لأنه يقيس حرارة الجو"
+      ],
+      "choices_en": [
+        "Because the cylinders may get very hot long before it rises",
+        "Because it works only in flight",
+        "Because the oil cools on the ground",
+        "Because it measures the outside temperature"
+      ],
+      "answer": 0,
+      "explain_ar": "راقب حرارة رؤوس الأسطوانات أيضاً، على صفحة LEAN.",
+      "explain_en": "Watch the cylinder head temperatures too, on the LEAN page."
+    },
+    {
+      "q_ar": "أي وضع يبرد محرك 172S أفضل وأنت واقف تنتظر؟",
+      "q_en": "Which position cools a 172S engine best while you stand waiting?",
+      "choices_ar": [
+        "الذيل إلى الريح",
+        "الجناح إلى الريح",
+        "المقدمة إلى الريح",
+        "لا فرق ما دامت المروحة تدور"
+      ],
+      "choices_en": [
+        "Tail to the wind",
+        "Wing to the wind",
+        "Nose into the wind",
+        "No difference as long as the propeller turns"
+      ],
+      "answer": 2,
+      "explain_ar": "فتدخل الريح من مدخلي التبريد مع هواء المروحة.",
+      "explain_en": "Then the wind enters the cooling inlets together with the propeller's air."
+    },
+    {
+      "q_ar": "في 172S على الأرض في يوم حار بدأ تدفق الوقود يتأرجح. ماذا يفعل رفع الدورات مع خليط غني؟",
+      "q_en": "In a 172S on the ground on a hot day the fuel flow begins to swing. What does raising the RPM with a rich mixture do?",
+      "choices_ar": [
+        "يبخر الوقود الباقي أسرع",
+        "يمرر وقوداً أكثر وأبرد يطرد البخار",
+        "يبرد الزيت",
+        "يخفض ضغط الوقود"
+      ],
+      "choices_en": [
+        "It vaporizes the remaining fuel faster",
+        "It passes more and cooler fuel, which purges the vapor",
+        "It cools the oil",
+        "It lowers the fuel pressure"
+      ],
+      "answer": 1,
+      "explain_ar": "هذه فكرة إجراء البخار في الدليل: جريان أكثر يعني وقوداً أبرد.",
+      "explain_en": "That is the idea of the handbook's vapor procedure: more flow means cooler fuel."
+    },
+    {
+      "q_ar": "راكب في يوم حار جلده مبتل بالعرق، وسألته عن وجهتكم فأجاب كلاماً مشوشاً. ما الأقرب، وماذا تفعل؟",
+      "q_en": "On a hot day a passenger's skin is wet with sweat. You ask where you are going and the answer is confused. What is most likely, and what do you do?",
+      "choices_ar": [
+        "إنهاك بسيط، تكفيه قارورة ماء",
+        "لا شيء، لأنه ما زال يتعرق",
+        "دوار الحركة، وتقلع ليبرد الهواء",
+        "ضربة حر: تطلب الإسعاف وتبرد جسمه فوراً"
+      ],
+      "choices_en": [
+        "Slight exhaustion, a bottle of water is enough",
+        "Nothing, because he is still sweating",
+        "Motion sickness, and you take off so the air gets cooler",
+        "Heatstroke: you call for medical help and cool the body at once"
+      ],
+      "answer": 3,
+      "explain_ar": "التشوش هو الفارق، لا العرق.",
+      "explain_en": "The confusion is what tells, not the sweat."
+    },
+    {
+      "q_ar": "تجاوزت العوائق بعد الإقلاع في يوم حار، والأسطوانات ساخنة. ما الذي يساعدها؟",
+      "q_en": "You are clear of the obstacles after a hot-day takeoff and the cylinders are hot. What helps them?",
+      "choices_ar": [
+        "أن ترفع المقدمة وتبطئ",
+        "أن تخفض المقدمة قليلاً فتزيد السرعة",
+        "أن تفقر الخليط أكثر",
+        "أن تفتح القلابات"
+      ],
+      "choices_en": [
+        "Raising the nose and slowing down",
+        "Lowering the nose a little so the airspeed increases",
+        "Leaning the mixture more",
+        "Extending the flaps"
+      ],
+      "answer": 1,
+      "explain_ar": "سرعة أكثر تعني هواءً أكثر على الأسطوانات.",
+      "explain_en": "More airspeed means more air over the cylinders."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 2, Before-Takeoff Check, p. 2-21 (cylinders overheat long before the oil temperature shows it; head into the wind)"
+    },
+    {
+      "id": "PP",
+      "loc": "Chapter 10, Engine Warm-Up and Ground Check, p. 10-26 (head into the wind; watch the cylinder temperature)"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 7, Engine Cooling Systems, pp. 7-16 to 7-18; Fuel Injection Systems, p. 7-12"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, Dehydration and Heatstroke, pp. 17-14 to 17-15"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Hot Weather Operation, p. 4-50; Warm Up, p. 4-29; Enroute Climb (the normal climb speed cools better), p. 4-32; Fuel Vapor Procedures, p. 4-38"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, Cylinder Head Temperature, p. 7-33; Cooling System, p. 7-36; Section 3, Excessive Fuel Vapor, p. 3-32"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "علامات الإنهاك الحراري، والفرق بينه وبين ضربة الحر بالتشوش لا بالعرق، والإسعاف الأولي للحالتين، ومنع الشرب عن مشوش الذهن",
+      "reason": "فصل PHAK يصف الجفاف وضربة الحر فقط ولا يذكر الإنهاك الحراري. أُخذ الفرق من صفحات عامة لجهات أمريكية حكومية (صفحة الجفاف في برنامج تعليم الطيارين بموقع FAA، وصفحات NIOSH وOSHA عن أمراض الحر) كما لخصها محرك البحث في بحثين منفصلين متفقين، ولم نستطع فتح الصفحات نفسها هنا. تحتاج إلى مراجعة شخص مختص بالصحة."
+    },
+    {
+      "claim_ar": "دورات طرد البخار ومدتها ومدة اختبار الخانق الكامل",
+      "reason": "أرقام جديدة من دليل 172S، ص 4-38."
+    },
+    {
+      "claim_ar": "إطفاء المحرك إذا طال الانتظار",
+      "reason": "الدليل يطلب تجنب إطالة تشغيل المحرك على الأرض في الحر (ص 4-50)، والإطفاء استنتاج منه يقرره الطيار."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

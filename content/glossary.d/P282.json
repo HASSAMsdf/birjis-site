@@ -1,0 +1,16 @@
+[
+ {
+  "id": "care_checklist",
+  "en": "CARE checklist (Consequences, Alternatives, Reality, External factors)",
+  "ar": "قائمة CARE",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أربعة أسئلة لتحليل الخطر الكامن: العواقب والبدائل والواقع والعوامل الخارجية. PHAK 2-16"
+ },
+ {
+  "id": "team_checklist",
+  "en": "TEAM checklist (Transfer, Eliminate, Accept, Mitigate)",
+  "ar": "قائمة TEAM",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أربعة أفعال للتعامل مع المخاطرة: انقل أو أزل أو اقبل أو خفّف. PHAK 2-16"
+ }
+]

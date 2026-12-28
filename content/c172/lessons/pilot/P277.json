@@ -1,0 +1,341 @@
+{
+  "id": "P277",
+  "track": "pilot",
+  "section": 1,
+  "module": "P29",
+  "order": 277,
+  "title_ar": "الطيران الجبلي: القمم والوديان وطريق الخروج",
+  "title_en": "Mountain flying: ridges, valleys and a way out",
+  "acs": [
+    "I.D",
+    "I.F"
+  ],
+  "level": "advanced",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يخطط طريقاً جبلياً فيه ارتفاع كافٍ ومكان للهبوط الاضطراري وطريق خروج.",
+    "أن يشرح لماذا يقترب من خط القمم مائلاً، ولماذا يضيف ارتفاعاً من الجهة المحمية من الريح.",
+    "أن يختار مكانه في الوادي بحيث يبقى العرض كله للاستدارة.",
+    "أن يربط بين السرعة والارتفاع والميلان واتساع قوس الدوران."
+  ],
+  "objectives_en": [
+    "Plan a mountain route with enough altitude, a place for a forced landing and a way out.",
+    "Explain why you approach a ridge at an angle, and why you add altitude on the leeward side.",
+    "Choose your place in a valley so that the whole width is left for the turn.",
+    "Relate airspeed, altitude and bank to the width of the turn."
+  ],
+  "summary_ar": "الجبل لا يعطيك وقتاً لتفكر. تتعلم هنا كيف تقترب من خط القمم بزاوية تسمح بالابتعاد، وكيف تطير في الوادي قرب جانب واحد فيبقى لك عرض يكفي الاستدارة، ومتى ترجع.",
+  "summary_en": "A mountain gives you no time to think. Here you learn to approach a ridge at an angle that lets you turn away, to fly near one side of a valley so that there is width for a turn, and when to go back.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "وادٍ عريض في أوله، وطريق في قاعه، وقمم على الجانبين. يدخله الطيار لأن السماء مفتوحة فوقه. بعد دقائق يضيق الوادي وترتفع أرضه، والطائرة بخانق كامل لا تصعد أسرع من الأرض. يريد أن يستدير، فلا يجد عرضاً يكفي قوسه. كان المخرج موجوداً، لكنه بقي خلفه.\n\nالدرس P235 شرح كيف ينزل الهواء خلف الجبل. وهنا نتعلم رسم الطريق نفسه: كيف تقترب من القمم، وأين تضع طائرتك في الوادي، ومتى تستدير. وما يأتي توصيات من كتب إدارة الطيران الأمريكية (FAA)، وهي مثالنا هنا. ولبلدك قواعده في دليله المنشور، AIP.",
+      "text_en": "A valley that is wide at its mouth, a road on its floor, and peaks on both sides. The pilot enters it because the sky above it is open. After some minutes the valley narrows and its floor rises, and at full throttle the airplane climbs no faster than the ground. He wants to turn around, and there is not enough width for his arc. There was a way out, but it stayed behind him.\n\nLesson P235 explained how the air sinks behind a mountain. Here we learn to draw the path itself: how to approach the peaks, where to place your airplane in a valley, and when to turn. What follows is advice from the books of the U.S. aviation administration (FAA), which are our example here. Your own country has its rules in its published guide, the AIP."
+    },
+    {
+      "type": "text",
+      "heading": "القرار يبدأ على الأرض",
+      "heading_en": "The decision starts on the ground",
+      "text": "الطائرة الخفيفة ضعيفة أمام الجبل. 172S تصعد {{fact:perf.roc_sl}} عند سطح البحر في الجو القياسي وبأقصى وزن، ولا يبقى منها إلا {{fact:nav3.climb_7k_roc}} عند ارتفاع ضغطي {{fact:nav3.climb_7k_alt}}. والحر ينقصها أكثر.\n\nلذلك اختر طريقاً يمر فوق مناطق مأهولة وممرات جبلية معروفة، وفيه مكان لهبوط اضطراري، لا أقصر خط على الخريطة. وإن زادت الريح عند ارتفاعك على {{fact:aim.mtn_wind_limit}} فلا تطر هناك بطائرة خفيفة. انتبه: هذا الحد بالميل في الساعة لا بالعقدة، وتوقع اضطراباً خلف الجبل من {{fact:awh.ridge_wind}} عند مستوى القمم (الدرس P235). والريح في الممر الجبلي أشد مما تقرؤه محطة قريبة منه.\n\nوقد تجد نقطة ملاحة مرسومة عند مدخل ممر جبلي. هي علامة تساعدك على إيجاد المدخل، وليست طريقاً آمناً داخله.",
+      "text_en": "A light airplane is weak in front of a mountain. A 172S climbs {{fact:perf.roc_sl}} at sea level in standard air at maximum weight, and only {{fact:nav3.climb_7k_roc}} of that is left at a pressure altitude of {{fact:nav3.climb_7k_alt}}. Heat takes away more.\n\nSo choose a route over populated areas and well-known mountain passes, with somewhere to make a forced landing, not the shortest line on the map. If the wind at your altitude is more than {{fact:aim.mtn_wind_limit}}, do not fly a light airplane there. Note that this limit is in miles per hour, not in knots, and that turbulence is to be expected behind the mountain from {{fact:awh.ridge_wind}} at the level of the peaks (lesson P235). And the wind in a mountain pass is stronger than what a nearby station reports.\n\nYou may find a navigation point drawn at the entrance of a mountain pass. It is a mark that helps you find the entrance, and not a safe path through it."
+    },
+    {
+      "type": "text",
+      "heading": "خط القمم: اقترب منه مائلاً",
+      "heading_en": "The ridge: approach it at an angle",
+      "text": "لخط القمم (Mountain ridge) جهتان. جهة تصدم الريح سفحها فيصعد الهواء، وفيها غالباً تيار صاعد (Updraft) أملس. والثانية هي الجهة المحمية من الريح (Leeward side)، وفيها ينزل الهواء مضطرباً: تيار هابط (Downdraft). الأصعب أن تأتي من الجهة المحمية: التيار الهابط يلقاك قبل القمة لا بعدها، وقد يكون أقوى من صعود طائرتك.\n\nلهذا الاقتراب وصيتان. الأولى ارتفاع زائد، نحو {{fact:mtn.lee_extra}} فوق ما كنت ستختاره. والثانية أن تقترب من خط القمم بزاوية قريبة من {{fact:mtn.ridge_angle}}، لا أن تواجهه.\n\nلماذا؟ لأنك إن واجهت الجبل احتجت إلى ربع دورة كاملة حتى تصير موازياً له، وأنت تقترب منه طوال هذه الدورة. وإن جئت مائلاً كفاك نصف ذلك، فتبتعد أسرع وبميلان ألطف.",
+      "text_en": "A mountain ridge has two sides. On one the wind strikes the slope and the air rises, and there is mostly a smooth updraft. The other is the leeward side, where the air sinks and is rough: a downdraft. The harder case is coming from the leeward side: the downdraft meets you before the ridge, not after it, and it may be stronger than your airplane's climb.\n\nThere are two pieces of advice for this approach. The first is extra altitude, about {{fact:mtn.lee_extra}} above what you would have chosen. The second is to approach the line of the ridge at an angle near {{fact:mtn.ridge_angle}}, and not to face it.\n\nWhy? If you face the mountain, you need a full quarter turn before you are parallel to it, and you come closer to it through that whole turn. If you come at an angle, half of that is enough, so you get away sooner and with a gentler bank."
+    },
+    {
+      "type": "text",
+      "heading": "الوادي: عرضه هو مخرجك",
+      "heading_en": "The valley: its width is your way out",
+      "text": "في الوادي سؤال واحد تعيده كل دقيقة: هل أستطيع أن أستدير هنا؟ الاستدارة نصف دائرة، وعرضها ضعف نصف قطر الدوران (Turn radius). فإن طرت في الوسط لم يبق لك إلا نصف العرض. وإن طرت قرب جانب واحد صار العرض كله لك.\n\nوأي جانب؟ الجانب الذي تدفع الريح الهواء إلى أعلى سفحه. هناك قد يرفعك الهواء، وتكون استدارتك نحو الريح، فتأخذ عرضاً أقل فوق الأرض.\n\nوالسرعة أهم من الميلان. نصف القطر يكبر مع مربع السرعة الحقيقية: سرعة مضاعفة تعني أربعة أضعاف. يعطي كتاب FAA مثالاً: وادٍ عرضه {{fact:canyon.width}} وطائرتان بالميلان نفسه. التي سرعتها {{fact:canyon.slow}} استدارت وخرجت، والتي سرعتها {{fact:canyon.fast}} احتاجت إلى أكثر من عرض الوادي. الفرق في السرعة صغير، والفرق في النتيجة كبير.",
+      "text_en": "In a valley there is one question that you repeat every minute: can I turn around here? Turning back is half a circle, and its width is twice the turn radius. If you fly in the middle, only half of the width is left for you. If you fly near one side, the whole width is yours.\n\nWhich side? The side where the wind pushes the air up the slope. There the air may lift you, and your turn is into the wind, so it takes less width over the ground.\n\nAnd speed matters more than bank. The radius grows with the square of the true airspeed: twice the speed means four times the radius. The FAA's handbook gives an example: a canyon {{fact:canyon.width}} wide and two airplanes at the same bank. The one flying at {{fact:canyon.slow}} turned and got out, and the one flying at {{fact:canyon.fast}} needed more than the width of the canyon. The difference in speed is small, and the difference in the result is large."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "way_out",
+      "caption": "من الأعلى: خط قمم تعبره الريح، ثم وادٍ يضيق. الطائرات والمسافات مكبّرة للفهم.",
+      "caption_en": "From above: a ridge with the wind blowing over it, then a valley that narrows. Airplanes and distances are enlarged to explain.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "طائرتان بالسرعة نفسها تقتربان من القمم من الجهة المحمية. الهواء أمام السفح ينزل. واحدة تواجه القمم، والثانية مائلة.",
+          "text_en": "Two airplanes at the same speed approach the ridge from the leeward side. The air before the slope is sinking. One faces the ridge, the other comes at an angle."
+        },
+        {
+          "at": 0.16,
+          "show": 0.27,
+          "text": "تستديران في اللحظة نفسها وبالقوس نفسه. المائلة صارت تبتعد، والمواجهة ظلت تقترب ربع دورة حتى بلغت السفح.",
+          "text_en": "They turn at the same moment with the same arc. The slanting one is already leaving, and the one that faced the ridge kept coming closer for a quarter turn until it reached the slope."
+        },
+        {
+          "at": 0.46,
+          "show": 0.6,
+          "text": "في وادٍ يضيق، من الوسط: نصف الدائرة الذي تحتاجه للرجوع يصطدم بالجدار.",
+          "text_en": "In a valley that narrows, from the middle: the half circle you need to go back runs into the wall."
+        },
+        {
+          "at": 0.63,
+          "show": 0.75,
+          "text": "انتقل إلى الجانب الذي يصعد عنده الهواء. القوس نفسه صار يتسع له العرض كله.",
+          "text_en": "Move to the side where the air rises. The same arc now has the whole width."
+        },
+        {
+          "at": 0.78,
+          "show": 1,
+          "text": "خفف السرعة فيصغر القوس، واستدر نحو الريح قبل أن يضيق الوادي. طريق الخروج هو الذي دخلت منه.",
+          "text_en": "Slow down and the arc shrinks, and turn into the wind before the valley narrows. The way out is the way you came in."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الارتفاع يكبّر قوسك",
+      "heading_en": "Altitude makes your arc larger",
+      "text": "أنت تقرأ على الشاشة السرعة المبينة. وفي الهواء القليل تكون السرعة الجوية الحقيقية (True airspeed) أكبر منها. فالقراءة نفسها ترسم في الجبال قوساً أوسع مما ترسمه قرب البحر.\n\nفماذا تفعل؟ خفف السرعة مبكراً، قبل أن تحتاج إلى الاستدارة، واترك هامشاً آمناً فوق سرعة الانهيار. ولا تعوض ذلك بميلان حاد: الميلان الحاد يرفع سرعة الانهيار (راجع الدرس P209)، ويأكل من الصعود القليل الباقي لك. الخطة الجيدة تكفيها استدارة هادئة.",
+      "text_en": "On the display you read the indicated airspeed. In thin air the true airspeed is greater than it. So the same reading draws a wider arc in the mountains than it draws near the sea.\n\nWhat do you do? Slow down early, before you need to turn, and keep a safe margin above the stall speed. And do not make up for it with a steep bank: a steep bank raises the stall speed (see lesson P209) and eats up the little climb you have left. A good plan needs only a calm turn."
+    },
+    {
+      "type": "cockpit",
+      "label": "في القمرة: السرعة والارتفاع ومعدل الصعود والاتجاه",
+      "label_en": "In the cockpit: airspeed, altitude, vertical speed and heading",
+      "panel": "nxi",
+      "hotspots": [
+        "airspeed_tape",
+        "altitude_tape",
+        "vsi",
+        "hsi"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "قبل أن تدخل وادياً، وأنت فيه",
+      "title_en": "Before you enter a valley, and while you are in it",
+      "items": [
+        "اعرف نهايته من الخريطة: هل يفتح على سهل، أم ينتهي بجدار؟ وقارن ارتفاع أرضه في آخره بارتفاعك الآن.",
+        "اصعد قبل أن تدخل، في المكان الواسع. لا تعتمد على صعود داخل الوادي.",
+        "انتقل إلى جانب واحد، وخفف السرعة، وأبقِ مسافة آمنة عن السفح.",
+        "حدد علامة على الأرض: إن لم أبلغ هذا الارتفاع عندها فسأستدير.",
+        "استدر وأنت لا تزال تملك الخيار: قبل أن يضيق الوادي، وقبل أن تنزل الغيوم على القمم."
+      ],
+      "items_en": [
+        "Know its end from the chart: does it open onto a plain, or does it end in a wall? Compare the height of its floor at the far end with your altitude now.",
+        "Climb before you enter, where there is room. Do not count on climbing inside the valley.",
+        "Move to one side, slow down, and keep a safe distance from the slope.",
+        "Choose a mark on the ground: if I am not at this altitude when I reach it, I will turn around.",
+        "Turn while you still have the choice: before the valley narrows, and before the clouds come down onto the peaks."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "لا تنتظر أن تتأكد",
+      "title_en": "Do not wait to be sure",
+      "text": "إن سألت نفسك «هل يكفي العرض؟» فالجواب أن تستدير الآن. الدقيقة التالية لا تعطيك عرضاً أكثر، بل أقل.\n\nوإن دخلت اضطراباً شديداً فخفف إلى سرعة المناورة (راجع الدرس P015)، وابتعد عن المكان. ولا تطر أول مرة في الجبال وحدك: اطلب مدرباً يعرف تلك الجبال.",
+      "text_en": "If you ask yourself \"is it wide enough?\", the answer is to turn now. The next minute does not give you more width, but less.\n\nIf you enter severe turbulence, slow to maneuvering speed (see lesson P015) and leave the place. And do not fly in the mountains alone the first time: ask for an instructor who knows those mountains."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في وادٍ، والريح تأتي من يسارك عبره. في أي جانب تطير، وإلى أي جهة تستدير إن أردت الرجوع؟",
+      "q_en": "You are in a valley, and the wind comes from your left across it. On which side do you fly, and which way do you turn if you want to go back?",
+      "a_ar": "قرب الجانب الأيمن: هناك تدفع الريح الهواء إلى أعلى السفح. ثم تستدير إلى اليسار، نحو الريح ونحو العرض كله. ولو طرت قرب الأيسر لكنت في الهواء النازل، ولجرفتك الريح نحو الجدار المقابل وأنت تستدير.",
+      "a_en": "Near the right side: there the wind pushes the air up the slope. Then you turn left, into the wind and toward the whole width. Had you flown near the left side, you would be in the sinking air, and the wind would carry you toward the opposite wall as you turned."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تطير في وسط الوادي لأنه يبدو أبعد عن الجدران. وأن تواجه خط القمم مباشرة من الجهة المحمية. وأن تنتظر التيار الصاعد وأنت قادم من تلك الجهة. وأن تشد الميلان والسرعة عالية، بدل أن تخفف السرعة. وأن تطير في الاقتراب من مطار مرتفع بسرعة مبينة أعلى من المعتاد: السرعة المبينة هي نفسها، أما الحقيقية ومسافة الهبوط فأكبر (راجع الدرس P223).",
+      "text_en": "Flying in the middle of the valley because it seems farther from the walls. Facing the ridge directly from the leeward side. Waiting for an updraft while you come from that side. Steepening the bank at high speed instead of slowing down. Flying the approach to a high airport at a higher indicated airspeed than usual: the indicated airspeed is the same, but the true airspeed and the landing distance are greater (see lesson P223)."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "اقترب من القمم مائلاً وعالياً. في الوادي طِر قرب جانب واحد وببطء آمن، واترك العرض كله لاستدارتك. واعرف طريق الخروج قبل الدخول، واستدر وأنت لا تزال تملك الخيار.",
+      "text_en": "Approach the ridges at an angle and high. In a valley fly near one side and safely slow, and leave the whole width for your turn. Know the way out before you go in, and turn while you still have the choice."
+    }
+  ],
+  "key_terms": [
+    "mountain_ridge",
+    "leeward_side",
+    "updraft",
+    "downdraft",
+    "turn_radius",
+    "true_airspeed",
+    "maneuvering_speed",
+    "mountain_wave",
+    "density_altitude",
+    "accelerated_stall"
+  ],
+  "facts_used": [
+    "perf.roc_sl",
+    "nav3.climb_7k_roc",
+    "nav3.climb_7k_alt",
+    "aim.mtn_wind_limit",
+    "awh.ridge_wind",
+    "mtn.lee_extra",
+    "mtn.ridge_angle",
+    "canyon.width",
+    "canyon.slow",
+    "canyon.fast"
+  ],
+  "parts": [],
+  "cockpit": [
+    "airspeed_tape",
+    "altitude_tape",
+    "vsi",
+    "hsi"
+  ],
+  "quiz": [
+    {
+      "q_ar": "تقترب من خط قمم من الجهة المحمية من الريح. لماذا تختار الزاوية المائلة؟",
+      "q_en": "You are approaching a ridge from the leeward side. Why do you choose an angle?",
+      "choices_ar": [
+        "لأن الطائرة تصعد أسرع وهي مائلة عن القمم",
+        "لأنك تحتاج إلى استدارة أصغر لتبتعد",
+        "لأن الريح تقف عند هذه الزاوية",
+        "لأن ذلك يقصّر الطريق"
+      ],
+      "choices_en": [
+        "Because the airplane climbs faster at an angle to the ridge",
+        "Because you need a smaller turn to get away",
+        "Because the wind stops at that angle",
+        "Because it shortens the route"
+      ],
+      "answer": 1,
+      "explain_ar": "المائل يصير موازياً للجبل بنصف الاستدارة التي يحتاجها المواجه.",
+      "explain_en": "At an angle you become parallel to the mountain with half the turn that a head-on approach needs."
+    },
+    {
+      "q_ar": "لماذا لا تطير في وسط الوادي الضيق؟",
+      "q_en": "Why do you not fly in the middle of a narrow valley?",
+      "choices_ar": [
+        "لأن الراديو لا يعمل هناك",
+        "لأن الهواء هناك أثقل",
+        "لأن المحرك يسخن أكثر",
+        "لأن نصف العرض فقط يبقى لاستدارتك"
+      ],
+      "choices_en": [
+        "Because the radio does not work there",
+        "Because the air is heavier there",
+        "Because the engine gets hotter",
+        "Because only half of the width is left for your turn"
+      ],
+      "answer": 3,
+      "explain_ar": "من الجانب يصير العرض كله لنصف دائرتك.",
+      "explain_en": "From the side, the whole width is there for your half circle."
+    },
+    {
+      "q_ar": "زادت سرعتك الحقيقية إلى الضعف وبقي الميلان نفسه. ماذا يحدث لنصف قطر دورانك؟",
+      "q_en": "Your true airspeed doubles and the bank stays the same. What happens to your turn radius?",
+      "choices_ar": [
+        "يصير أربعة أضعاف",
+        "يبقى كما هو",
+        "يصير الضعف",
+        "يصير النصف"
+      ],
+      "choices_en": [
+        "It becomes four times as large",
+        "It stays the same",
+        "It becomes twice as large",
+        "It becomes half"
+      ],
+      "answer": 0,
+      "explain_ar": "نصف القطر يكبر مع مربع السرعة، لذلك تخفف السرعة قبل أن تزيد الميلان.",
+      "explain_en": "The radius grows with the square of the speed, so you slow down before you add bank."
+    },
+    {
+      "q_ar": "172S تطير في الجبال بالسرعة المبينة نفسها التي تطير بها قرب البحر. ما الذي يتغير؟",
+      "q_en": "A 172S flies in the mountains at the same indicated airspeed as near the sea. What changes?",
+      "choices_ar": [
+        "لا شيء، لأن المؤشر نفسه",
+        "السرعة الحقيقية أقل والقوس أضيق",
+        "السرعة الحقيقية أكبر والقوس أوسع",
+        "معدل الصعود أعلى"
+      ],
+      "choices_en": [
+        "Nothing, because the indication is the same",
+        "The true airspeed is lower and the arc is tighter",
+        "The true airspeed is higher and the arc is wider",
+        "The rate of climb is higher"
+      ],
+      "answer": 2,
+      "explain_ar": "في الهواء القليل تسير الطائرة أسرع مما يقرؤه المؤشر.",
+      "explain_en": "In thin air the airplane moves faster than the indication reads."
+    },
+    {
+      "q_ar": "أنت في وادٍ يضيق، ولم تبلغ الارتفاع الذي حددته عند العلامة. ماذا تفعل؟",
+      "q_en": "You are in a narrowing valley and have not reached the altitude you set for the mark. What do you do?",
+      "choices_ar": [
+        "تكمل قليلاً لترى ما بعد المنعطف",
+        "تستدير الآن وترجع من حيث أتيت",
+        "ترفع المقدمة حتى يصيح منبه الانهيار",
+        "تنتقل إلى الوسط وتزيد السرعة"
+      ],
+      "choices_en": [
+        "Go on a little to see what is behind the bend",
+        "Turn now and go back the way you came",
+        "Raise the nose until the stall warning sounds",
+        "Move to the middle and speed up"
+      ],
+      "answer": 1,
+      "explain_ar": "العلامة قرار أخذته وأنت مرتاح على الأرض أو في السهل، فالتزم به.",
+      "explain_en": "The mark is a decision you made at ease, on the ground or over the plain, so keep to it."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AIM",
+      "loc": "Paragraph 7-6-7, Mountain Flying, pp. 7-6-6 to 7-6-8"
+    },
+    {
+      "id": "AIM",
+      "loc": "Paragraph 1-1-17, VFR waypoints at mountain passes, p. 1-1-28"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Radius of Turn, pp. 5-39 to 5-41 (Figure 5-62, two aircraft in a canyon)"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 12, Effect of Obstructions on Wind, pp. 12-10 to 12-11"
+    },
+    {
+      "id": "AWH",
+      "loc": "Chapter 19, Low-Level Mountain Flying, p. 19-10"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 5, Figure 5-7, p. 5-18 (rate of climb by pressure altitude)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "زاوية الاقتراب من خط القمم والارتفاع الزائد من الجهة المحمية من الريح",
+      "reason": "رقمان جديدان من AIM، الفقرة 7-6-7، ص 7-6-8."
+    },
+    {
+      "claim_ar": "مثال الوادي: عرضه وسرعتا الطائرتين",
+      "reason": "أرقام جديدة من PHAK، الشكل 5-62، ص 5-41، بميلان واحد للطائرتين. تعليق الشكل يقرّب عرض استدارة الأبطأ، وحساب الكتاب نفسه في ص 5-40 يعطي عرضاً أكبر قليلاً. والنتيجة نفسها في الحالين."
+    },
+    {
+      "claim_ar": "الطيران قرب جانب الوادي الذي يصعد عنده الهواء، والاستدارة نحو الريح",
+      "reason": "كتب FAA في مكتبتنا تطلب متسعاً للاستدارة وتصف الهواء الصاعد على السفح المواجه للريح، لكنها لا تذكر أي جانب من الوادي تختار. الاختيار استنتاج هندسي منها، ويحتاج إلى مراجعة مدرب جبال."
+    },
+    {
+      "claim_ar": "العلامة التي يستدير الطيار عندها إن لم يبلغ ارتفاعه",
+      "reason": "تطبيق عملي لطلب AIM أن يكون للطيار مخرج مخطط دائماً، وليس نصاً حرفياً."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

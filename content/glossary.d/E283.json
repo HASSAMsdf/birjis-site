@@ -1,0 +1,30 @@
+[
+ {
+  "id": "anti_icing",
+  "en": "Anti-icing",
+  "ar": "منع تكوّن الجليد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 15-3; PHAK p. 7-40"
+ },
+ {
+  "id": "deicing",
+  "en": "Deicing",
+  "ar": "إزالة الجليد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 15-3; PHAK p. 7-40"
+ },
+ {
+  "id": "deicing_boots",
+  "en": "Deicing boots (pneumatic)",
+  "ar": "الأغشية المطاطية القابلة للنفخ",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 15-12; PHAK p. 7-40"
+ },
+ {
+  "id": "weeping_wing",
+  "en": "Weeping wing",
+  "ar": "الجناح الراشح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 15-9 and 15-10; PHAK p. 7-41"
+ }
+]

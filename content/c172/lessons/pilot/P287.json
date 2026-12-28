@@ -1,0 +1,331 @@
+{
+ "id": "P287",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 287,
+ "title_ar": "الضغط النفسي والأداء",
+ "title_en": "Stress and performance",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يصف استجابة الجسم للضغط، ويعدد مصادره من البيئة والجسم والنفس.",
+  "أن يرسم علاقة الضغط بالأداء، ويشرح لماذا يضعف الأداء عند القليل وعند الكثير.",
+  "أن يفرق بين الضغط الحاد والضغط المزمن، ومن يجب ألا يطير.",
+  "أن يتعرف على تثبّت الانتباه، ويرجع منه بخطوات مرتبة.",
+  "أن يحسب حمله قبل الرحلة، ويقرر متى يؤجلها."
+ ],
+ "objectives_en": [
+  "Describe the body's response to stress, and list its sources in the environment, the body and the mind.",
+  "Draw the relation of stress to performance, and explain why performance is weak with too little and with too much.",
+  "Tell acute stress from chronic stress, and say who must not fly.",
+  "Recognize fixation, and come back from it in ordered steps.",
+  "Add up the load before the flight, and decide when to postpone it."
+ ],
+ "summary_ar": "بعض الضغط يوقظك، وكثيره يسقط أداءك بسرعة. هنا ترى المنحنى بين القليل والمناسب والكثير، وتفرق بين ضغط يزول وضغط يتراكم، وتتعلم كيف ترجع بانتباهك إلى الطائرة.",
+ "summary_en": "Some stress wakes you up, and too much of it drops your performance quickly. Here you see the curve between too little, right and too much, tell the stress that passes from the stress that accumulates, and learn how to bring your attention back to the airplane.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ينفتح باب سيسنا 172S بعد الإقلاع بصوت قوي. طيار يثبّت المقدمة والسرعة، ويكمل الدائرة، ويهبط. وطيار آخر، في الطائرة نفسها ومع الصوت نفسه، ينسى كل شيء إلا الباب، فتميل الطائرة وتنقص سرعتها.\n\nالباب واحد، كما رأيت في الدرس P257. الفرق في مقدار الضغط الذي حمله كل منهما، وفي ما فعله به. هنا نفهم كيف يرفع الضغط أداءك ثم يسقطه، وكيف تعرف أين أنت منه.",
+   "text_en": "The door of a Cessna 172S opens after takeoff with a loud bang. One pilot holds the nose and the airspeed, completes the pattern and lands. Another pilot, in the same airplane and with the same bang, forgets everything except the door, so the airplane banks and its airspeed falls.\n\nThe door is the same, as you saw in lesson P257. The difference is how much stress each of them carried, and what he did with it. Here we understand how stress raises your performance and then drops it, and how to know where you stand."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل الضغط في جسمك؟",
+   "heading_en": "What does stress do in your body?",
+   "text": "الضغط النفسي (Stress) هو استجابة الجسم لما يُطلب منه. يطلق الجسم هرمونات مثل الأدرينالين، فيسرع القلب والتنفس، ويرتفع سكر الدم وضغطه، ويزيد التعرق. كل هذا تجهيز للحركة.\n\nوكل ما يثير هذه الاستجابة اسمه مصدر الضغط (Stressor). بعضه من البيئة: حر المقصورة والضجيج والاهتزاز. وبعضه من الجسم: الإرهاق والمرض ووجبة فاتتك. وبعضه من النفس: مشكلة في البيت، أو مهمة صعبة. والمهم أنها تتجمع: حر مع جوع مع خلاف في الصباح حمل واحد كبير.",
+   "text_en": "Stress is the body's response to the demands placed upon it. The body releases hormones such as adrenaline, so the heart and the breathing speed up, blood sugar and blood pressure rise, and you sweat more. All of this is preparation for action.\n\nWhatever triggers this response is called a stressor. Some come from the environment: cabin heat, noise and vibration. Some come from the body: fatigue, illness and a missed meal. Some come from the mind: a problem at home, or a difficult task. What matters is that they add up: heat with hunger with an argument in the morning make one large load."
+  },
+  {
+   "type": "text",
+   "heading": "المنحنى: قليل، مناسب، كثير",
+   "heading_en": "The curve: too little, right, too much",
+   "text": "ارسم الأداء مقابل الضغط، ترَ تلاً. عند ضغط قليل جداً يكون الأداء ضعيفاً: ساعة هادئة في الجو، ولا شيء يحدث، فينام انتباهك. ومع بعض الضغط يرتفع الأداء: أنت يقظ، وعينك تزور كل الأجهزة. ثم تأتي القمة، وبعدها يسقط الأداء بسرعة حين يزيد الضغط على قدرتك.\n\nوللسقوط علامة: تثبّت الانتباه (Fixation). تلتصق عينك بشيء واحد، مثل باب أو تردد أو مؤشر، ويترك الباقي بلا رقيب. ولا تشعر بذلك وأنت فيه، لأنك مشغول جداً.",
+   "text_en": "Plot performance against stress and you see a hill. With very little stress performance is weak: a quiet hour in the air, nothing happens, and your attention falls asleep. With some stress performance rises: you are alert, and your eyes visit all the instruments. Then comes the peak, and after it performance falls off quickly as the stress exceeds your ability to cope.\n\nThe fall has a sign: fixation. Your eyes stick to one thing, such as a door, a frequency or a gauge, and the rest is left unwatched. You do not feel it while you are in it, because you are very busy."
+  },
+  {
+   "type": "text",
+   "heading": "حاد ومزمن",
+   "heading_en": "Acute and chronic",
+   "text": "الضغط الحاد (Acute stress) قصير. يثيره خطر حاضر، حقيقي أو متخيل، فيستعد الجسم للمواجهة أو الهرب. وقد يبدأ بردة فعل الفزع (Startle response): صوت مفاجئ يوقف تفكيرك لحظة، كما في الدرس P257. والإنسان السليم يحتمله عادة، ثم يزول.\n\nوالضغط المزمن (Chronic stress) طويل ومتراكم: هم المال، والوحدة، ومشكلات العمل والعلاقات. يصبح حملاً لا يُحتمل، فيسقط الأداء بشدة. والحاد إذا استمر قد يصير مزمناً.\n\nانظر إلى المنحنى مرة أخرى. من يصعد إلى الطائرة وهو يحمل ضغطاً مزمناً يبدأ قرب القمة أو بعدها. حادثة صغيرة، كان غيره سينتبه بها فقط، تكفي لتسقطه.",
+   "text_en": "Acute stress is short. An immediate threat, real or imagined, triggers it, and the body prepares to fight or to flee. It may begin with the startle response: a sudden noise stops your thinking for a moment, as in lesson P257. A healthy person normally copes with it, and then it passes.\n\nChronic stress is long and cumulative: money worries, loneliness, trouble at work and in relationships. It becomes an intolerable burden, and performance falls sharply. Acute stress that goes on may turn into chronic stress.\n\nLook at the curve again. A pilot who boards the airplane carrying chronic stress starts near the peak or beyond it. A small event, which would only have woken another pilot up, is enough to push him over."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "stress_hill",
+   "caption": "التل فوق: الأداء مقابل الضغط. وتحته: أين تذهب عين الطيار. الشكل مبسط بلا أرقام.",
+   "caption_en": "The hill above: performance against stress. Below it: where the pilot's eyes go. A simplified shape without numbers.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "رحلة هادئة وضغط قليل. تكاد عينك تنام، ومؤشر الارتفاع يتحرك قليلاً ولا تلاحظ.",
+     "text_en": "A quiet flight and little stress. Your eyes are almost asleep, and the altimeter moves a little without your noticing."
+    },
+    {
+     "at": 0.18,
+     "show": 0.37,
+     "text": "يقترب المطار فيزيد الضغط قليلاً. أنت قرب القمة: عينك تزور الأجهزة كلها وتعود إلى الموقف.",
+     "text_en": "The airport comes near and stress rises a little. You are near the peak: your eyes visit all the instruments and come back to the attitude."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "ينفتح الباب بصوت قوي. زاد الضغط على قدرتك، فالتصقت عينك بالباب. الطائرة تميل وتنقص سرعتها بلا رقيب.",
+     "text_en": "The door opens with a loud bang. Stress has passed your ability to cope, and your eyes stick to the door. The airplane banks and loses airspeed with nobody watching."
+    },
+    {
+     "at": 0.625,
+     "show": 0.785,
+     "text": "تطير أولاً: الموقف، ثم السرعة، ثم الارتفاع. ثم تفكر. فيقل الضغط، وتعود إلى قرب القمة.",
+     "text_en": "You fly first: the attitude, then the airspeed, then the altitude. Then you think. The stress falls, and you return near the peak."
+    },
+    {
+     "at": 0.8,
+     "show": 0.985,
+     "text": "الحدث نفسه لطيارين. المرتاح يرتفع إلى القمة، والمثقل بضغط قديم يسقط بعدها.",
+     "text_en": "The same event for two pilots. The rested one rises to the peak; the one loaded with old stress falls past it."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ضغط مزمن: لا تطر",
+   "title_en": "Chronic stress: do not fly",
+   "text": "يقول PHAK إن الطيار الذي وصل إلى هذا المستوى غير آمن، ولا ينبغي أن يطير، وعليه أن يراجع طبيباً. ويقول AIM إن من مر بحدث مؤلم، مثل وفاة قريب أو خلاف شديد أو فقد عمل، لا يطير حتى يتعافى. وهذه نصيحة كتب FAA؛ ولبلدك جهته وقواعده في دليل معلومات الطيران (AIP).",
+   "text_en": "The PHAK says that a pilot who has reached this level is not safe, should not fly, and should consult a physician. The AIM says that anyone who has been through an upsetting event, such as the death of a relative, a serious argument or the loss of a job, should not fly until he has recovered. This is the advice of the FAA books; your country has its own authority and its own rules in its Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "steps",
+   "title": "في الجو: كيف ترجع عن الحافة",
+   "title_en": "In the air: how to come back from the edge",
+   "items": [
+    "طِر أولاً: الجناحان، والمقدمة، والسرعة.",
+    "تنفس ببطء. الموقف الضاغط قد يسرّع تنفسك دون أن تشعر، وهذا فرط التنفس (Hyperventilation)، راجع الدرس P181.",
+    "توقف وفكر: ماذا حدث فعلاً؟ وماذا أظن أنه حدث؟ في الغالب عندك وقت قبل أن تحكم.",
+    "رتب: ما الذي لا ينتظر؟ وما الذي ينتظر حتى الأرض؟",
+    "خفف الحمل، وهذه إدارة عبء العمل (Workload management): اطلب من المراقب وقتاً، أو أعطِ الراكب مهمة صغيرة، أو استعمل نمطاً بسيطاً من الطيار الآلي، راجع الدرس P286."
+   ],
+   "items_en": [
+    "Fly first: the wings, the nose and the airspeed.",
+    "Breathe slowly. A stressful situation may speed up your breathing without your noticing: this is hyperventilation, see lesson P181.",
+    "Stop and think: what really happened? And what do I only suppose has happened? There is usually time before you judge.",
+    "Set an order: what cannot wait? What can wait until the ground?",
+    "Lighten the load, which is workload management: ask the controller for time, give your passenger a small task, or use a simple autopilot mode, see lesson P286."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: ما تعود إليه عينك أولاً",
+   "label_en": "Show in the cockpit: what your eyes come back to first",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "airspeed_tape",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "قبل الرحلة: كم تحمل اليوم؟",
+   "heading_en": "Before the flight: how much are you carrying today?",
+   "text": "حرف S في قائمة IMSAFE يسأل عن هذا (راجع الدرس P188). وخذ السؤال بجد، لأن معظم الطيارين لا يتركون همومهم على الأرض. أثرها خفي: تشغل تفكيرك فتقل يقظتك، وتدفعك إلى مخاطرة كي لا تتأخر، مثل دخول طقس يسوء. وإذا اجتمع الضغط والإرهاق اشتد الخطر.\n\nإذا كان يومك أصعب من المعتاد فأخّر الرحلة. ولا تنتظر أن يمنعك نظام: القواعد الأمريكية تذكر أمراضاً توقف الطيار، والضغط ليس بينها، فالحكم لك. وتخفف الحمل على المدى الطويل حين تنظم وقتك فلا تطارد المواعيد، وتجعل في يومك راحة، وتحافظ على لياقتك.",
+   "text_en": "The letter S in the IMSAFE checklist asks about this (see lesson P188). Take the question seriously, because most pilots do not leave their worries on the ground. Their effect is subtle: they occupy your thoughts, so you are less alert, and they push you to take a risk in order to stay on schedule, such as flying into worsening weather. When stress and fatigue come together, the danger is severe.\n\nIf your day is harder than usual, delay the flight. And do not wait for a rule to stop you: the United States regulations list illnesses that ground a pilot, and stress is not among them, so the judgment is yours. You lighten the load over the long term when you manage your time so that you do not chase deadlines, set aside time for rest each day, and stay fit."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "والضغط القليل أيضاً",
+   "title_en": "Too little counts as well",
+   "text": "في الطيران المستوي الطويل اصنع لنفسك عملاً: حدد موقعك على الخريطة، واقرأ مؤشرات الوقود والمحرك، واسأل: أين أهبط لو توقف المحرك الآن؟ هكذا تبقى يقظاً، وتقل مهامك عند الاقتراب.",
+   "text_en": "In a long level cruise make work for yourself: find your position on the chart, read the fuel and engine indications, and ask: where would I land if the engine stopped now? This keeps you alert, and leaves you fewer tasks for the approach."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الباب الذي يسرق الانتباه",
+   "label_en": "Show on the airplane: the door that steals attention",
+   "parts": [
+    "cabin_door",
+    "door_handle_interior",
+    "control_wheel"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "طياران يسمعان الصوت نفسه في الجو. أحدهما ينتبه، والآخر يرتبك. ما الذي قد يفسر الفرق؟",
+   "a_ar": "نقطة البداية. الأول بدأ مرتاحاً فرفعه الحدث نحو القمة. والثاني جاء محمّلاً بضغط متراكم، فدفعه الحدث نفسه بعد القمة.",
+   "q_en": "Two pilots hear the same bang in the air. One becomes alert, the other is confused. What may explain the difference?",
+   "a_en": "The starting point. The first began rested, so the event lifted him toward the peak. The second came loaded with accumulated stress, so the same event pushed him past it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن كل ضغط ضار، أو أن الطيار القوي لا يشعر به. وأن تعد الرحلة علاجاً لهمومك. وأن تجمع مصادر صغيرة ولا تحسبها حملاً واحداً. وأن تتصرف فوراً مع حدث لا يستعجل، وتترك الطائرة. وأن تكمل رحلة لأن موعدها يضغط عليك (راجع الدرس P284).",
+   "text_en": "Thinking that all stress is harmful, or that a strong pilot does not feel it. Treating the flight as a cure for your worries. Collecting small stressors without counting them as one load. Reacting at once to an event that is not urgent, and leaving the airplane. Continuing a flight because its schedule presses you (see lesson P284)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "بعض الضغط يوقظك، وكثيره يسقطك بسرعة. الحاد يزول، والمزمن يتراكم ويصعد معك إلى الطائرة. احسب حملك قبل الرحلة، واصنع لنفسك مهام صغيرة حين تهدأ الرحلة. وإذا ضاق انتباهك في الجو: طِر، ثم توقف وفكر، ثم رتب.",
+   "text_en": "Some stress wakes you up; too much of it drops you quickly. Acute stress passes; chronic stress accumulates and climbs into the airplane with you. Count your load before the flight, and give yourself small tasks when the flight is quiet. If your attention narrows in the air: fly, then stop and think, then set an order."
+  }
+ ],
+ "key_terms": [
+  "psychological_stress",
+  "stressor",
+  "acute_stress",
+  "chronic_stress",
+  "attention_fixation",
+  "imsafe_checklist",
+  "hyperventilation",
+  "startle_response",
+  "fatigue",
+  "workload_management"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cabin_door",
+  "door_handle_interior",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "attitude",
+  "airspeed_tape",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف يتغير الأداء حين يزيد الضغط من قليل جداً إلى كثير جداً؟",
+   "q_en": "How does performance change as stress goes from very little to very much?",
+   "choices_ar": [
+    "ينقص من البداية إلى النهاية",
+    "يرتفع إلى قمة، ثم يسقط بسرعة",
+    "يرتفع دائماً مع الضغط",
+    "لا يتغير عند الطيار المتمرس"
+   ],
+   "choices_en": [
+    "It falls from beginning to end",
+    "It rises to a peak, then falls off quickly",
+    "It always rises with stress",
+    "It does not change for an experienced pilot"
+   ],
+   "answer": 1,
+   "explain_ar": "بعض الضغط يزيد اليقظة. وحين يفوق قدرتك على الاحتمال يسقط الأداء بسرعة.",
+   "explain_en": "Some stress increases alertness. When it exceeds your ability to cope, performance falls off quickly."
+  },
+  {
+   "q_ar": "أي حالة هي ضغط مزمن؟",
+   "q_en": "Which case is chronic stress?",
+   "choices_ar": [
+    "هبة ريح مفاجئة قبل الهبوط",
+    "صوت قوي عند انفتاح باب",
+    "نداء غير متوقع من البرج",
+    "هم مالي مستمر منذ أشهر"
+   ],
+   "choices_en": [
+    "A sudden gust before landing",
+    "A loud bang when a door opens",
+    "An unexpected call from the tower",
+    "Money worries that have lasted for months"
+   ],
+   "answer": 3,
+   "explain_ar": "المزمن طويل ومتراكم. والثلاثة الأخرى أحداث قصيرة تثير ضغطاً حاداً.",
+   "explain_en": "Chronic stress is long and cumulative. The other three are short events that trigger acute stress."
+  },
+  {
+   "q_ar": "بعد الإقلاع انفتح الباب، ولاحظت أن عينك لا تترك المقبض. ما أول ما تفعله؟",
+   "q_en": "After takeoff the door opened, and you notice that your eyes do not leave the handle. What do you do first?",
+   "choices_ar": [
+    "تعيد عينك إلى الموقف والسرعة، وتطير الطائرة",
+    "تمد يدك وتغلق الباب بسرعة",
+    "تعلن الطوارئ قبل أي شيء",
+    "تستدير فوراً نحو المدرج"
+   ],
+   "choices_en": [
+    "Bring your eyes back to the attitude and the airspeed, and fly the airplane",
+    "Reach out and close the door quickly",
+    "Declare an emergency before anything else",
+    "Turn back to the runway at once"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا تثبّت انتباه. الطائرة أولاً، ثم فكر ورتب. والباب المفتوح يستطيع أن ينتظر.",
+   "explain_en": "This is fixation. The airplane comes first, then think and set an order. An open door can wait."
+  },
+  {
+   "q_ar": "تخاصمت صباحاً، ونمت قليلاً، ولم تفطر، ورحلتك بعد ساعة. ما الحكم الصحيح؟",
+   "q_en": "You had an argument in the morning, slept little and skipped breakfast, and your flight is in an hour. What is the right judgment?",
+   "choices_ar": [
+    "كل سبب صغير وحده، فلا مشكلة",
+    "تطير لتنسى الخلاف",
+    "المصادر تتجمع في حمل واحد، فأخّر الرحلة",
+    "تطير إن لم يمنعك نظام"
+   ],
+   "choices_en": [
+    "Each cause is small by itself, so there is no problem",
+    "Fly in order to forget the argument",
+    "The stressors add up to one load, so delay the flight",
+    "Fly if no rule forbids it"
+   ],
+   "answer": 2,
+   "explain_ar": "آثار الضغط تتراكم، ومع الإرهاق يصير الخطر شديداً. والقواعد لا تحكم مكانك هنا.",
+   "explain_en": "The effects of stress are cumulative, and with fatigue the danger becomes severe. The rules do not judge for you here."
+  },
+  {
+   "q_ar": "ساعة هادئة في الطيران المستوي، وأنت شارد. أين أنت على المنحنى، وماذا تفعل؟",
+   "q_en": "A quiet hour in level cruise, and your mind is wandering. Where are you on the curve, and what do you do?",
+   "choices_ar": [
+    "على القمة، فلا تغيّر شيئاً",
+    "في جهة الضغط القليل، فأعطِ نفسك مهام صغيرة",
+    "بعد القمة، فاهبط فوراً",
+    "لا علاقة للمنحنى بالطيران المستوي"
+   ],
+   "choices_en": [
+    "At the peak, so change nothing",
+    "On the side of too little stress, so give yourself small tasks",
+    "Past the peak, so land at once",
+    "The curve has nothing to do with level cruise"
+   ],
+   "answer": 1,
+   "explain_ar": "ضغط قليل جداً يعني انتباهاً ضعيفاً. الموقع والوقود ومكان الهبوط الاضطراري مهام توقظك.",
+   "explain_en": "Very little stress means weak attention. Your position, the fuel and a place for a forced landing are tasks that wake you up."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Stress, p. 17-12; Fatigue, p. 17-13"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, IMSAFE, p. 2-8; Stress Management, p. 2-21; Figure 2-16, p. 2-22; Obstacles to Maintaining Situational Awareness, p. 2-24; p. 2-25"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-1f and g, Stress and Emotion, p. 8-1-3; 8-1-3, Hyperventilation in Flight, p. 8-1-6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Door Opening In-Flight, p. 18-17"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors, K1g"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

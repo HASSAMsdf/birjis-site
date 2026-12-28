@@ -1,0 +1,32 @@
+// P295: the ILS seen from behind the airplane, looking along the path: the localizer is a standing sheet and the glide slope a lying one, so from here they are a cross that ends on the runway. The shaded bands are the
+// width that fills the needle's scale; both shrink on the way in. The two instruments draw the same cross from the airplane's place: the needle is where the beam is. Last the decision altitude: runway seen, or not.
+import { cl, seg, segLin, lerp, alpha, mix, split, z1, tags, rear, line, arrow, disc, box, poly, label, fade, compass, land } from "../draw.js";
+export default {
+  id: "two_beams_cross", kind: "flight", dur: 30,
+  labels: { "محدد المدرج": "Localizer", "منحدر النزول": "Glide slope", "عدادات دائرية": "Round gauges", "شاشة الطيران": "Flight display", "ارتفاع القرار": "Decision altitude" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [M, I] = split(W, H, W / H > 1.35 ? 0.62 : 0.6), wide = I[1] === 0, z = z1(W, H), T = tags(g, W, H, C, env), cx = M[0] + M[2] / 2, cy = M[1] + M[3] * 0.5, LC = C.sys, GC = C.hyd, last = p >= 0.86;
+    const d = 1 - 0.25 * segLin(p, 0.16, 0.52) - 0.39 * segLin(p, 0.57, 0.66) - 0.14 * segLin(p, 0.7, 0.8), up = seg(p, 0.89, 0.97), wl = M[2] * 0.37 * d, hg = M[3] * 0.28 * d;
+    const u = -0.25 * (1 - seg(p, 0.21, 0.325)) - 0.09 * (seg(p, 0.54, 0.57) - seg(p, 0.675, 0.715)), v = 0.16 * (1 - seg(p, 0.41, 0.515)) - 0.24 * up, bank = 17 * (seg(p, 0.19, 0.22) - seg(p, 0.257, 0.28)) - 12 * (seg(p, 0.28, 0.3) - seg(p, 0.32, 0.345)) + 9 * (seg(p, 0.665, 0.677) - seg(p, 0.686, 0.695)) - 6 * (seg(p, 0.695, 0.703) - seg(p, 0.71, 0.718));
+    const x = cx + u * M[2], y = cy + v * M[3], nl = cl(-u * M[2] / wl, -1, 1), ng = cl(v * M[3] / hg, -1, 1), a1 = seg(p, 0.02, 0.055), a2 = seg(p, 0.075, 0.11);
+    // ---- outside: haze, the runway at the end of the path, the two beams with their bands
+    g.save(); g.beginPath(); g.rect(...M); g.clip(); const hz = M[3] * 0.17, Y0 = cy - hz, D = 5 * d, clear = seg(p, 0.75, 0.79) * (1 - seg(p, 0.855, 0.875)); g.fillStyle = mix(C.bg, C.ctrl, 0.2); g.fillRect(...M); land(g, M[0], Y0, M[2], M[1] + M[3] - Y0, C);
+    const at = (q) => [Y0 + hz * D / q, 44 * z / q], [yn, wn] = at(D - 0.14), [yf, wf] = at(D + 1.3), rw = [[cx - wf, yf], [cx + wf, yf], [cx + wn, yn], [cx - wn, yn]]; g.fillStyle = alpha(mix(C.bg, C.muted, 0.7), (0.36 + 0.3 * seg(p, 0.855, 0.88)) * (1 - clear)); g.fillRect(...M);
+    if (clear < 1) line(g, rw.concat([rw[0]]), alpha(C.ink, 0.7 * (1 - clear)), 1.5, { dash: [3, 3] }); fade(g, clear, () => { poly(g, rw, mix(C.panel, C.struct, 0.6), C.ink, 1.6); line(g, [[cx, lerp(yn, yf, 0.12)], [cx, lerp(yn, yf, 0.9)]], C.ink, 2.4, { dash: [6, 5] }); for (let i = 1; i < 6; i++) { const [b, w] = at(D - 0.14 - i * 0.075); for (const s of [-1, 0, 1]) disc(g, cx + s * w * 0.55, b, 2.3 * z, C.ink); } });
+    const da = 1 - 0.6 * seg(p, 0.86, 0.9); fade(g, a1 * da, () => { g.fillStyle = alpha(LC, 0.12); g.fillRect(cx - wl, M[1], 2 * wl, M[3]); for (const s of [-1, 1]) line(g, [[cx + s * wl, M[1]], [cx + s * wl, M[1] + M[3]]], alpha(LC, 0.6), 1.2, { dash: [4, 5] }); line(g, [[cx, M[1]], [cx, M[1] + M[3]]], LC, 3.2); }); fade(g, a2 * da, () => { g.fillStyle = alpha(GC, 0.14); g.fillRect(M[0], cy - hg, M[2], 2 * hg); for (const s of [-1, 1]) line(g, [[M[0], cy + s * hg], [M[0] + M[2], cy + s * hg]], alpha(GC, 0.6), 1.2, { dash: [4, 5] }); line(g, [[M[0], cy], [M[0] + M[2], cy]], GC, 3.2); });
+        g.restore(); const sp = Math.min(M[2] * 0.25, 112 * z);
+    if (p > 0.18 && p < 0.285) arrow(g, x + sp * 0.62, y - 2, x + sp * 0.62 + 30 * z, y - 2, C.ink, 3.2, 11); if (p > 0.38 && p < 0.52) arrow(g, x + sp * 0.4, y - 12 * z, x + sp * 0.4, y - 40 * z, C.ink, 3.2, 11); if (up > 0.05) arrow(g, x, y - 14 * z, x, y - 46 * z, C.ink, 3.6, 13);
+    rear(g, x, y, sp, bank, C, { hi: { wing: C.ink, body: C.ink, tail: C.ink } }); T.keep([x - sp / 2, y - sp * 0.1, sp, sp * 0.3]);
+    fade(g, last ? 0 : a1, () => T("محدد المدرج", cx, M[1] + 15 * z, { at: "r", d: 7 * z, c: LC })); fade(g, last ? 0 : a2, () => T("منحدر النزول", M[0] + M[2] - 50 * z, cy, { at: "t", d: 7 * z, c: GC }));
+    // ---- the height on the way down and the decision altitude
+    const k = seg(p, 0.7, 0.725); if (k) fade(g, k, () => { const X = M[0] + 20 * z, t = M[1] + 14 * z, b = M[1] + M[3] - 12 * z, yh = (h) => lerp(b, t, h), h = lerp(0.62, 0.3, segLin(p, 0.72, 0.8)) + 0.36 * up; line(g, [[X, t], [X, b]], C.muted, 3); line(g, [[X - 9 * z, yh(0.3)], [X + 16 * z, yh(0.3)]], C.accent, 3.4); poly(g, [[X + 2, yh(h)], [X + 14 * z, yh(h) - 7 * z], [X + 14 * z, yh(h) + 7 * z]], C.ink); T("ارتفاع القرار", X + 14 * z, yh(0.3), { at: "br", d: 6 * z, c: C.accent, mw: 90 * z }); });
+    // ---- the same cross on the two instruments
+    g.fillStyle = mix(C.bg, C.panel, 0.6); g.fillRect(...I); line(g, wide ? [[I[0], 0], [I[0], H]] : [[0, I[1]], [W, I[1]]], C.line, 1.5);
+    const r = Math.min(wide ? I[2] * 0.36 : I[2] * 0.19, (wide ? H / 2 : I[3]) * 0.36), P1 = wide ? [I[0] + I[2] / 2, H * 0.225] : [I[2] * 0.25, I[1] + I[3] * 0.45], P2 = wide ? [I[0] + I[2] * 0.44, H * 0.72] : [I[2] * 0.7, P1[1]];
+    disc(g, ...P1, r, mix(C.panel, C.bg, 0.5), C.muted, 2.2); for (const s of [-1, -0.5, 0.5, 1]) { disc(g, P1[0] + s * r * 0.66, P1[1], 2, null, C.muted, 1.3); disc(g, P1[0], P1[1] + s * r * 0.66, 2, null, C.muted, 1.3); } disc(g, ...P1, r * 0.1, null, C.ink, 1.5);
+    const e = (o) => Math.sqrt(1 - o * o) * 0.92, ox = nl * 0.66, oy = -ng * 0.66; fade(g, a1, () => line(g, [[P1[0] + ox * r, P1[1] - e(ox) * r], [P1[0] + ox * r, P1[1] + e(ox) * r]], LC, 3.8)); fade(g, a2, () => line(g, [[P1[0] - e(oy) * r, P1[1] + oy * r], [P1[0] + e(oy) * r, P1[1] + oy * r]], GC, 3.8));
+    compass(g, ...P2, r, 0, C, { crs: 0, dev: nl * a1, to: 1, names: { N: " ", S: " ", E: " ", W: " " } }); const gx = P2[0] + r + 22 * z; box(g, gx - 8 * z, P2[1] - r, 16 * z, 2 * r, 3, mix(C.panel, C.bg, 0.5), C.muted, 1.4); for (const s of [-1, -0.5, 0.5, 1]) disc(g, gx, P2[1] + s * r * 0.8, 2, null, C.muted, 1.3); line(g, [[gx - 8 * z, P2[1]], [gx + 8 * z, P2[1]]], C.ink, 1.6);
+    fade(g, a2, () => { const q = P2[1] - ng * r * 0.8; poly(g, [[gx, q - 9 * z], [gx + 8 * z, q], [gx, q + 9 * z], [gx - 8 * z, q]], GC, C.bg, 1); }); label(g, env.t("عدادات دائرية"), P1[0], P1[1] + r + 16 * z, { s: T.fs, w: 600, c: C.muted, mw: wide ? I[2] - 10 : I[2] * 0.42 }); label(g, env.t("شاشة الطيران"), P2[0] + 10 * z, P2[1] + r + 16 * z, { s: T.fs, w: 600, c: C.muted, mw: wide ? I[2] - 10 : I[2] * 0.5 });
+  },
+};

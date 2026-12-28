@@ -1,0 +1,319 @@
+{
+ "id": "P284",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 284,
+ "title_ar": "الإصرار على الخطة",
+ "title_en": "Plan continuation bias",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "تشرح لماذا يصعب التراجع كلما اقتربت من الوجهة.",
+  "تميز انحياز التوقع وانحياز التأكيد في كلامك وأنت تطير.",
+  "تكتب قبل الرحلة بوابة فيها مكان وشرط يقاس وفعل.",
+  "تخفف الضغوط الخارجية قبل الإقلاع."
+ ],
+ "objectives_en": [
+  "Explain why turning back gets harder the nearer you are to the destination.",
+  "Recognize expectation bias and confirmation bias in your own words in flight.",
+  "Write a gate before the flight with a place, a condition that can be measured, and an action.",
+  "Reduce external pressures before takeoff."
+ ],
+ "summary_ar": "كلما اقتربت من الهدف صعب عليك أن تعود، حتى حين يسوء الطقس. ترى هنا ما الذي يصنع هذا المنحدر تحت قرارك، وكيف تضع قبل الإقلاع بوابة: مكان، وشرط يقاس، وفعل مكتوب.",
+ "summary_en": "The nearer you are to the goal, the harder it is to turn back, even as the weather gets worse. Here you see what builds this slope under your decision, and how to set a gate before takeoff: a place, a condition that can be measured, and a written action.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "لو سألك أحد وأنت على الأرض: «هل تطير تحت سقف منخفض بين التلال؟» لقلت: لا. والطيار نفسه، بعد أن يقطع معظم الطريق، قد يفعلها بالضبط. لم يتغير علمه، بل تغير مكانه من الهدف.\n\nعرّفك الدرس P052 بالانحياز للاستمرار في الخطة (Plan continuation bias)، وأراك الدرس P099 كيف تغلق القرارات الصغيرة مخارجك. هنا تفهم لماذا يصعب التراجع كلما اقتربت، وكيف تضع قبل الإقلاع بوابة تقرر عنك.",
+   "text_en": "If someone asked you on the ground, \"Would you fly under a low ceiling between the hills?\" you would say no. The same pilot, with most of the way behind him, may do exactly that. His knowledge has not changed; his distance from the goal has.\n\nLesson P052 introduced plan continuation bias, and lesson P099 showed how small decisions close your exits. Here you learn why turning back gets harder the nearer you are, and how to set a gate before takeoff that decides for you."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يصعب التراجع كلما اقتربت؟",
+   "heading_en": "Why is it harder to turn back the nearer you are?",
+   "text": "تصور قرارك كرة على أرض. في أول الرحلة الأرض مستوية، ودفعة صغيرة تعيدك. وقرب الهدف تنحدر الأرض نحوه، فلا تكفي الدفعة نفسها. أربعة أشياء تصنع هذا المنحدر:\n\nما دفعته: الوقت والوقود والتعب كلها تقول «لا تضيّعه الآن». لكنها ذهبت في الحالتين، ولا تجعل الطريق أمامك أكثر أماناً.\n\nمن ينتظرك: كلما قرب الموعد، زاد ثقل الضغوط الخارجية (External pressures).\n\nالخيارات: مطارات جيدة كثيرة صارت خلفك.\n\nالتغير البطيء: ينزل السقف قليلاً ثم قليلاً، ولا توجد لحظة واحدة تقول لك «الآن ساء الطقس».",
+   "text_en": "Picture your decision as a ball on the ground. Early in the flight the ground is level, and a small push sends you back. Near the goal the ground slopes down toward it, and the same push is not enough. Four things make that slope:\n\nWhat you have paid: time, fuel and tiredness all say \"don't waste it now\". But they are gone either way, and they do not make the way ahead any safer.\n\nWho is waiting: the nearer the appointed time, the heavier the external pressures.\n\nThe options: many good airports are now behind you.\n\nThe slow change: the ceiling comes down a little, then a little more, and no single moment tells you \"now the weather is bad\"."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "slope_to_goal",
+   "caption": "الأرض تحت قرارك: مستوية في أول الرحلة ومنحدرة قرب الهدف",
+   "caption_en": "The ground under your decision: level early in the flight, sloping near the goal",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "في الأعلى رحلتك، وفي الأسفل قرارك: كرة على أرض مستوية، ودفعة صغيرة تعيدها.",
+     "text_en": "Above is your flight, below is your decision: a ball on level ground, and a small push sends it back."
+    },
+    {
+     "at": 0.17,
+     "show": 0.3,
+     "text": "تتقدم، فيصير البديل خلفك، وينزل السقف قليلاً، ويبدأ المنحدر تحت الكرة نحو الهدف.",
+     "text_en": "You go on, the alternate falls behind you, the ceiling comes down a little, and the slope toward the goal begins under the ball."
+    },
+    {
+     "at": 0.32,
+     "show": 0.45,
+     "text": "قرب الهدف ترى الفتحة المضيئة وحدها، وتمر عينك على الغيوم الأخرى كأنها غير موجودة.",
+     "text_en": "Near the goal you see only the bright gap, and your eye passes over the other clouds as if they were not there."
+    },
+    {
+     "at": 0.47,
+     "show": 0.595,
+     "text": "انغلقت الفتحة والتلال تحتك. الدفعة نفسها لا تكفي الآن، لأن الأرض تنحدر نحو الهدف.",
+     "text_en": "The gap has closed and the hills are below you. The same push is not enough now, because the ground slopes toward the goal."
+    },
+    {
+     "at": 0.625,
+     "show": 0.745,
+     "text": "الرحلة من جديد: قبل الإقلاع تضع بوابة حيث الأرض مستوية، وتكتب أدنى سقف تقبله عندها.",
+     "text_en": "The flight again: before takeoff you set a gate where the ground is level, and write the lowest ceiling you accept there."
+    },
+    {
+     "at": 0.755,
+     "text": "تصل البوابة والغيوم تحت الخط الذي كتبته: دفعة صغيرة تكفي، فتستدير وتهبط في البديل.",
+     "text_en": "You reach the gate with the clouds under the line you wrote: a small push is enough, so you turn and land at the alternate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا ترى عينك وأنت متعلق بالهدف؟",
+   "heading_en": "What does your eye see when you are set on the goal?",
+   "text": "التعلق بالوجهة يغيّر ما تراه أيضاً. انحياز التوقع (Expectation bias) يجعلك ترى ما تنتظره: توقعت طقساً يتحسن، فتراه يتحسن. وانحياز التأكيد (Confirmation bias) يجعلك تأخذ المعلومة التي تؤيد خطتك وتدفع المخالفة جانباً: ثلاث غيوم تنزل، وفتحة واحدة مضيئة، فتتكلم عن الفتحة. والتعب يزيد الاثنين، لأنه يوقفك عن التحقق.\n\nويسمي الطيارون هذا التعلق «هوس الوصول» (Get-there-itis). ومن أسوأ نهاياته الطيران المنخفض تحت الغيوم، والدخول بالرؤية إلى ظروف لا تسمح بها.",
+   "text_en": "Being set on the destination also changes what you see. Expectation bias makes you see what you are waiting for: you expected the weather to improve, so you see it improving. Confirmation bias makes you take the information that supports your plan and push aside what contradicts it: three clouds are coming down and there is one bright gap, and you talk about the gap. Fatigue feeds both, because it stops you from verifying.\n\nPilots call this fixation \"get-there-itis\". Among its worst endings are flying low under the clouds, and continuing by sight into conditions that do not allow it."
+  },
+  {
+   "type": "steps",
+   "title": "البوابة: قرار تكتبه قبل أن تنحدر الأرض",
+   "title_en": "The gate: a decision you write before the ground slopes",
+   "items": [
+    "اختر مكاناً على الخريطة قبل الوجهة، والبديل ما زال قريباً منه. لا تضعها قرب الوجهة.",
+    "اكتب شرطاً تقدر أن تقيسه: السقف، والرؤية، والوقود، والساعة. «إذا ساء الطقس» ليس شرطاً.",
+    "اكتب الفعل معه: «إن لم يتحقق الشرط فسأستدير إلى مطار كذا». لا تكتب «سأفكر».",
+    "أخبر به شخصاً: مدربك أو الطيار الذي معك، واتفقا أن اعتراض أي منكما يكفي للتحويل.",
+    "عند البوابة اسأل: لو كنت على الأرض الآن وهذا هو الطقس أمامي، هل أقلع نحوه؟"
+   ],
+   "items_en": [
+    "Choose a place on the chart before the destination, while the alternate is still close to it. Do not put it near the destination.",
+    "Write a condition that you can measure: the ceiling, the visibility, the fuel, the time. \"If the weather gets bad\" is not a condition.",
+    "Write the action with it: \"If the condition is not met, I turn to such an airport.\" Do not write \"I will think about it\".",
+    "Tell someone: your instructor or the pilot with you, and agree that either one's objection is enough to divert.",
+    "At the gate ask: if I were on the ground now with this weather ahead, would I take off toward it?"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع ومؤشره، وكمية الوقود في شريط المحرك",
+   "label_en": "Show in the cockpit: the altitude tape and its bug, and the fuel quantity on the engine strip",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "اجعل الطائرة تذكّرك",
+   "title_en": "Let the airplane remind you",
+   "text": "في السيسنا 172S ذات الشاشتين مؤشر ارتفاع سماوي اللون تضبطه على شريط الارتفاع. ضعه على أدنى ارتفاع كتبته لهذا الجزء من الطريق. إن أجبرتك الغيوم على النزول تحته، فقد وصلت إلى البوابة، وإن لم تبلغ مكانها على الخريطة بعد.",
+   "text_en": "The Cessna 172S with the two displays has a cyan altitude bug that you set on the altitude tape. Put it at the lowest altitude that you wrote for this part of the route. If the clouds force you below it, you have reached the gate, even if you are not yet at its place on the chart."
+  },
+  {
+   "type": "text",
+   "heading": "خفف المنحدر قبل أن تطير",
+   "heading_en": "Make the slope gentler before you fly",
+   "text": "لا تعطِ من ينتظرك ساعة محددة. قل: «سأتصل بك حين أصل، وقد أصل غداً». واحمل ما يجعل المبيت في مطار آخر سهلاً: مال، ودواء، ورقم سيارة أجرة. وأسهل وقت للإلغاء قبل أن يركب أحد الطائرة، وبعده قبل الإقلاع مباشرة. وفي منتصف الطريق راجع الطقس، ولا تنتظر حتى تقترب.\n\nوإذا حوّلت فالدرس P059 يشرح التحويل خطوة خطوة.",
+   "text_en": "Do not give the person waiting a fixed hour. Say: \"I'll call you when I arrive, and it may be tomorrow.\" Carry what makes a night at another airport easy: money, medicine, a taxi number. The easiest time to cancel is before anyone boards the airplane, and the next is just before takeoff. Halfway along, check the weather again; do not wait until you are close.\n\nIf you do divert, lesson P059 explains the diversion step by step."
+  },
+  {
+   "type": "check",
+   "q_ar": "وصلت إلى بوابتك والسقف تحت الشرط قليلاً، والوجهة تظهر على الخريطة قريبة. يقول راكبك: «قطعنا معظم الطريق». ماذا تفعل؟",
+   "q_en": "You reach your gate with the ceiling slightly below your condition, and the destination looks close on the chart. Your passenger says: \"We have done most of the way.\" What do you do?",
+   "a_ar": "أستدير إلى البديل. الشرط لم يتحقق، و«قليلاً» هي بداية المنحدر. وما قطعناه لا يجعل الباقي أكثر أماناً. ثم أتصل بمن ينتظرنا بعد الهبوط.",
+   "a_en": "I turn to the alternate. The condition is not met, and \"slightly\" is where the slope begins. What we have flown does not make the rest any safer. After landing I call the people waiting for us."
+  },
+  {
+   "type": "steps",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "items": [
+    "تضع البوابة قرب الوجهة، حيث يصعب التراجع أكثر.",
+    "تكتب شرطاً لا يقاس، فتفاوض نفسك في الجو.",
+    "تنقل البوابة إلى الأمام حين تصلها: «سأقرر عند النهر التالي».",
+    "تحسب ما أنفقته سبباً لتكمل."
+   ],
+   "items_en": [
+    "Putting the gate near the destination, where turning back is hardest.",
+    "Writing a condition that cannot be measured, so you bargain with yourself in the air.",
+    "Moving the gate forward when you reach it: \"I'll decide at the next river.\"",
+    "Counting what you have spent as a reason to go on."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "قرب الهدف لا يغيّر الطقس، بل يغيّر حكمك عليه. لذلك قرر والأرض مستوية: مكان، وشرط يقاس، وفعل مكتوب. وعند البوابة لا تسأل كم بقي، بل هل تحقق الشرط.",
+   "text_en": "Being near the goal does not change the weather; it changes how you judge it. So decide while the ground is level: a place, a condition that can be measured, and a written action. At the gate do not ask how much is left, but whether the condition is met."
+  }
+ ],
+ "key_terms": [
+  "plan_continuation_bias",
+  "confirmation_bias",
+  "expectation_bias",
+  "external_pressure",
+  "personal_minimums",
+  "alternate_airport",
+  "diversion",
+  "ceiling"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "altitude_tape",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا توضع البوابة بعيداً عن الوجهة، لا قربها؟",
+   "q_en": "Why is the gate placed well before the destination and not near it?",
+   "choices_ar": [
+    "لأن الخريطة أوضح هناك",
+    "لأن التراجع هناك أسهل والبديل قريب",
+    "لأن الوقود يكون قد انتهى قرب الوجهة",
+    "لأن المراقبة الجوية تطلب ذلك"
+   ],
+   "choices_en": [
+    "Because the chart is clearer there",
+    "Because turning back is easier there and the alternate is close",
+    "Because the fuel is gone near the destination",
+    "Because air traffic control asks for it"
+   ],
+   "answer": 1,
+   "explain_ar": "قرب الوجهة تنحدر الأرض تحت قرارك، والمطارات الجيدة صارت خلفك.",
+   "explain_en": "Near the destination the ground slopes under your decision, and the good airports are behind you."
+  },
+  {
+   "q_ar": "أي شرط يصلح لبوابة؟",
+   "q_en": "Which condition is fit for a gate?",
+   "choices_ar": [
+    "إذا شعرت بعدم الارتياح",
+    "إذا ساء الطقس كثيراً",
+    "إذا نزل السقف عن الرقم الذي كتبته",
+    "إذا اعترض الراكب على التأخير"
+   ],
+   "choices_en": [
+    "If I feel uneasy",
+    "If the weather gets very bad",
+    "If the ceiling is below the figure I wrote",
+    "If the passenger objects to the delay"
+   ],
+   "answer": 2,
+   "explain_ar": "الشرط الذي يقاس لا يقبل المفاوضة. الكلمات العامة تترك لك باباً لتكمل.",
+   "explain_en": "A condition that can be measured allows no bargaining. General words leave you a door to go on."
+  },
+  {
+   "q_ar": "ثلاث علامات تقول إن الطقس يسوء، وواحدة تقول إنه جيد، فتتمسك بالواحدة. ما اسم هذا؟",
+   "q_en": "Three signs say that the weather is getting worse and one says that it is good, and you hold on to the one. What is this called?",
+   "choices_ar": [
+    "انحياز التأكيد",
+    "الوعي بالموقف",
+    "إدارة عبء العمل",
+    "الحدود الشخصية"
+   ],
+   "choices_en": [
+    "Confirmation bias",
+    "Situational awareness",
+    "Workload management",
+    "Personal minimums"
+   ],
+   "answer": 0,
+   "explain_ar": "تأخذ ما يؤيد الخطة وتدفع ما يخالفها.",
+   "explain_en": "You take what supports the plan and push aside what contradicts it."
+  },
+  {
+   "q_ar": "قطعت ثلاثة أرباع الطريق، وصرفت وقوداً ووقتاً. ماذا يعني ذلك لقرارك الآن؟",
+   "q_en": "You have flown three quarters of the way and spent fuel and time. What does that mean for your decision now?",
+   "choices_ar": [
+    "أن الإكمال أكثر أماناً من العودة",
+    "أن عليك أن تسرع",
+    "أن البوابة لم تعد مهمة",
+    "لا شيء: اسأل فقط عما أمامك وعما بقي من وقود"
+   ],
+   "choices_en": [
+    "That going on is safer than turning back",
+    "That you must hurry",
+    "That the gate no longer matters",
+    "Nothing: ask only about what is ahead and the fuel that remains"
+   ],
+   "answer": 3,
+   "explain_ar": "ما صرفته ذهب في الحالتين. القرار عن الطريق الباقي.",
+   "explain_en": "What you spent is gone either way. The decision is about the way that remains."
+  },
+  {
+   "q_ar": "ماذا تقول لصديق ينتظرك في الوجهة، قبل الإقلاع؟",
+   "q_en": "What do you tell a friend waiting at the destination before you take off?",
+   "choices_ar": [
+    "سأصل عند السابعة تماماً",
+    "سأتصل بك حين أصل، وقد أتأخر أو أبيت في مطار آخر",
+    "لا تقلق، سأصل مهما حدث",
+    "انتظرني على المدرج"
+   ],
+   "choices_en": [
+    "I'll be there at seven sharp",
+    "I'll call you when I arrive, and I may be late or spend the night at another airport",
+    "Don't worry, I'll get there whatever happens",
+    "Wait for me on the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "الوعد بساعة محددة ضغط تصنعه لنفسك. الوعد باتصال لا يدفعك إلى الأمام.",
+   "explain_en": "A promise of a fixed hour is a pressure that you make for yourself. A promise of a call does not push you forward."
+  }
+ ],
+ "sources": [
+  {
+   "id": "RMH",
+   "loc": "Chapter 6, Psychological Effects, pp. 6-2 to 6-4, and Figure 6-2, p. 6-5; Chapter 8, p. 8-2 (what comes after safety)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Figure 2-15, p. 2-22 (get-there-itis, scud running); pp. 2-13 to 2-14 (decision points) and 2-18 (a set point before the destination, veto, managing expectations)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, p. 8 (confirmation and expectation bias)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Altimeter and Fuel Indicating System, pp. 7-17 and 7-38"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أربعة أسباب تجعل التراجع أصعب قرب الوجهة.",
+   "reason": "الكتابان يذكران التعلق بالوجهة وضغط المنتظرين والتعب وأن خيارات كثيرة تصير خلفك (PHAK ص 2-13 و2-22، وRMH ص 6-2). أما أثر الوقت والوقود المصروفين والتغير البطيء فصياغة تعليمية منا، ولم نجد في المكتبة صفحة تقيس أثر القرب نفسه."
+  },
+  {
+   "claim_ar": "صورة الكرة والمنحدر.",
+   "reason": "تشبيه تعليمي منا، ليست قياساً."
+  },
+  {
+   "claim_ar": "ضبط مؤشر الارتفاع على أدنى ارتفاع مكتوب.",
+   "reason": "الدليل يذكر المؤشر وطريقة ضبطه فقط، واستعماله تذكيراً بالبوابة اقتراح منا يؤكده المدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

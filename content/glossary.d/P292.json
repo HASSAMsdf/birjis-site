@@ -1,0 +1,23 @@
+[
+ {
+  "id": "control_instruments",
+  "en": "Control instruments",
+  "ar": "أجهزة التحكم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مؤشر الموقف ومؤشر القدرة: ما يضبطه الطيار. IFH pp. 6-2, 6-18"
+ },
+ {
+  "id": "performance_instruments",
+  "en": "Performance instruments",
+  "ar": "أجهزة الأداء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ السرعة والارتفاع والسرعة العمودية والاتجاه: ما فعلته الطائرة. IFH pp. 6-2, 6-19"
+ },
+ {
+  "id": "navigation_instruments",
+  "en": "Navigation instruments",
+  "ar": "أجهزة الملاحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موقع الطائرة من محطة أو نقطة. IFH pp. 6-2, 6-19"
+ }
+]

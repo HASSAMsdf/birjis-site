@@ -1,0 +1,330 @@
+{
+ "id": "E283",
+ "track": "engineer",
+ "section": 1,
+ "module": "E32",
+ "order": 283,
+ "title_ar": "الحماية من الجليد: المنع والإزالة",
+ "title_en": "Ice protection: anti-ice and deice",
+ "ata": [
+  "30"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين منع تكوّن الجليد وإزالته بعد أن يتكوّن.",
+  "أن يشرح كيف تكسر الأغشية المطاطية المنفوخة الجليد عن الحافة الأمامية.",
+  "أن يصف استعمال الحرارة والسائل لحماية الجناح والمروحة والمجسات.",
+  "أن يحدد ما تملكه 172S فعلاً: تسخين أنبوب بيتو ومزيل الضباب عن الزجاج.",
+  "أن يشرح لماذا لا تجعلها هاتان الأداتان صالحة للطيران في الجليد."
+ ],
+ "objectives_en": [
+  "Tell apart preventing ice from forming and removing it after it has formed.",
+  "Explain how inflated rubber boots break the ice off the leading edge.",
+  "Describe the use of heat and of fluid to protect the wing, the propeller and the probes.",
+  "Identify what the 172S really has: pitot heat and the windshield defroster.",
+  "Explain why these two tools do not make it fit to fly in ice."
+ ],
+ "summary_ar": "لا يوجد على جناح سيسنا 172S أو مروحتها ما يمنع الجليد أو يزيله. يشرح الدرس طريقتين في الطائرات المجهزة: منع الجليد قبل أن يلتصق بالحرارة أو السائل، وإزالته بعد أن يتكوّن بأغشية تنتفخ فتكسره. ثم يبيّن حدود ما في 172S: تسخين بيتو ومزيل الضباب.",
+ "summary_en": "There is nothing on the wing or the propeller of the Cessna 172S that prevents ice or removes it. The lesson explains two ways used on equipped airplanes: preventing ice before it sticks, with heat or fluid, and removing it after it forms, with boots that inflate and break it. Then it shows the limits of what the 172S has: pitot heat and the defroster.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "لا يوجد على جناح سيسنا 172S ولا على ذيلها أو مروحتها ما يمنع الجليد أو يزيله. ودليلها يمنع الطيران في ظروف تجمد معروفة. عرفت في الدرس P233 كيف يغيّر الجليد شكل الجناح، وفي الدرس P049 كيف تخرج منه.\n\nلكنك سترى طائرات تدخل الغيوم الباردة وتكمل رحلتها. ماذا فيها؟ وما الذي في طائرتك أنت، وأين يتوقف؟ من يخلط بين الاثنين قد يشغّل تسخين أنبوب بيتو ويظن أنه محمي.",
+   "text_en": "There is nothing on the wing of the Cessna 172S, on its tail or on its propeller that prevents ice or removes it. Its handbook prohibits flight into known icing conditions. In lesson P233 you learned how ice changes the shape of the wing, and in lesson P049 how to get out of it.\n\nBut you will see airplanes that enter cold clouds and go on with their flight. What do they have? And what does your own airplane have, and where does it stop? Someone who confuses the two may switch on the pitot heat and believe he is protected."
+  },
+  {
+   "type": "text",
+   "heading": "طريقتان: امنع أو أزِل",
+   "heading_en": "Two ways: prevent or remove",
+   "text": "منع تكوّن الجليد (Anti-icing) يُشغَّل قبل الدخول في الظروف الباردة الرطبة. يسخّن السطح حتى تتبخر القطرات، أو يبقيه دافئاً فقط حتى يسيل الماء ولا يتجمد. فلا يلتصق شيء.\n\nوإزالة الجليد (Deicing) تعمل بعد أن تتكوّن طبقة. تتركها تتكوّن، ثم تكسرها أو تفك التصاقها، ويحملها الهواء بعيداً، ثم تعيد الدورة.\n\nالأولى تشبه زجاج سيارة دافئاً لا يتجمد عليه شيء. والثانية تشبه أن تكشط ما تجمّد كل مرة. ولكل منهما مكان يناسبه.",
+   "text_en": "Anti-icing is switched on before entering cold, wet conditions. It heats the surface until the drops evaporate, or keeps it just warm enough for the water to run off and not freeze. Nothing sticks.\n\nDeicing works after a layer has formed. It lets the layer form, then breaks it or loosens its bond, the air carries it away, and the cycle starts again.\n\nThe first is like a warm car windshield on which nothing freezes. The second is like scraping off what has frozen, every time. Each has a place that suits it."
+  },
+  {
+   "type": "text",
+   "heading": "غشاء ينتفخ فيكسر الجليد",
+   "heading_en": "A boot that inflates and breaks the ice",
+   "text": "أشهر وسائل الإزالة في الطائرات الخفيفة المجهزة أغشية مطاطية قابلة للنفخ (Deicing boots)، ملصوقة على الحافة الأمامية (Leading edge) للجناح والذيل. فيها أنابيب متجاورة. حين تتكوّن طبقة الجليد يضغط الطيار المفتاح، فتدفع مضخة الهواء إلى الأنابيب، فتنتفخ وتنحني الطبقة وتتشقق، ثم يحملها الهواء. بعدها يسحب التفريغ الهواء من الأنابيب، فتعود ملتصقة بالجناح ولا تفسد شكله.\n\nكان الطيارون يؤخرون النفخ خوفاً من أن يتكوّن الجليد فوق الغشاء المنفوخ كجسر. يذكر كتاب معارف الطيار أن هذا لا يحدث مع الأغشية الحديثة، فتُشغَّل عند أول طبقة تُرى، حسب دليل الطائرة.",
+   "text_en": "The best-known means of removal on equipped light airplanes is inflatable rubber boots, glued to the leading edge of the wing and tail. They have tubes side by side in them. When a layer of ice has formed the pilot presses the switch, and a pump pushes air into the tubes; they swell, the layer bends and cracks, and the air carries it off. Then suction draws the air out of the tubes, so they lie flat on the wing again and do not spoil its shape.\n\nPilots used to delay inflation for fear that ice would form over the inflated boot like a bridge. The pilot's knowledge handbook states that this does not happen with modern boots, so they are operated at the first layer seen, according to the airplane's handbook."
+  },
+  {
+   "type": "text",
+   "heading": "حرارة وسائل",
+   "heading_en": "Heat and fluid",
+   "text": "الحرارة تأتي من مصدرين. هواء ساخن يؤخذ من ضاغط المحرك التوربيني، ويسمى هواء الاستنزاف (Bleed air)، يمر داخل الحافة الأمامية. وهو مناسب للطائرات الكبيرة. أو كهرباء تمر في سلك فتسخّنه. والكهرباء تكلّف تياراً كبيراً، لذلك تُستعمل غالباً للأجزاء الصغيرة: أنبوب بيتو والفتحات الساكنة وأحياناً الزجاج.\n\nوالسائل طريقة أخرى. في الجناح الراشح (Weeping wing) يخرج سائل مانع للتجمد من ثقوب دقيقة في الحافة الأمامية، فيمنع الالتصاق، ويفكه إن حدث.\n\nوالمروحة تُحمى أيضاً، والجليد يظهر عليها عادة قبل الجناح. تُلصق على شفراتها وسائد تسخنها الكهرباء، أو يُوزَّع عليها سائل من المحور. ودورانها نفسه يقذف القطع.",
+   "text_en": "Heat comes from two sources. Hot air taken from the compressor of a turbine engine, called bleed air, passes inside the leading edge. This suits large airplanes. Or electricity passes through a wire and heats it. Electricity costs a large current, so it is used mostly for small parts: the pitot tube, the static ports and sometimes the windshield.\n\nFluid is another way. In a weeping wing an antifreeze fluid comes out of tiny holes in the leading edge; it prevents sticking, and loosens the ice if it has stuck.\n\nThe propeller is protected too, and ice usually appears on it before the wing. Pads heated by electricity are glued to its blades, or fluid is spread on them from the hub. Its own rotation throws the pieces off."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "ice_two_ways",
+   "caption": "ثلاثة أشياء في الغيمة نفسها: جناح عليه غشاء مطاطي، وأنبوب بيتو مسخن، وجناح 172S. المنحنى سماكة الجليد مع الوقت.",
+   "caption_en": "Three things in the same cloud: a wing with a rubber boot, a heated pitot tube, and the wing of the 172S. The graph is the ice thickness in time.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "قبل الغيمة. سلك يسخن داخل أنبوب بيتو، وغشاء مطاطي مسطح على جناح مجهز، ولا شيء على جناح 172S.",
+     "text_en": "Before the cloud. A wire heats up inside the pitot tube, a rubber boot lies flat on an equipped wing, and there is nothing on the wing of the 172S."
+    },
+    {
+     "at": 0.165,
+     "show": 0.33,
+     "text": "في الغيمة الباردة. على الأنبوب الدافئ تبقى القطرات ماء وتسيل. وعلى الجناحين تتجمد وتكبر الطبقة.",
+     "text_en": "In the cold cloud. On the warm tube the drops stay water and run off. On the two wings they freeze, and the layer grows."
+    },
+    {
+     "at": 0.36,
+     "show": 0.415,
+     "text": "يضغط الطيار المفتاح. تنتفخ أنابيب الغشاء، فيتشقق الجليد ويحمله الهواء.",
+     "text_en": "The pilot presses the switch. The tubes of the boot inflate, so the ice cracks and the air carries it off."
+    },
+    {
+     "at": 0.465,
+     "show": 0.525,
+     "text": "يسحب التفريغ الهواء من الأنابيب، فيعود الغشاء مسطحاً ونظيفاً. ثم تبدأ طبقة جديدة ودورة جديدة.",
+     "text_en": "Suction draws the air out of the tubes, so the boot is flat and clean again. Then a new layer begins, and a new cycle."
+    },
+    {
+     "at": 0.68,
+     "show": 0.86,
+     "text": "انظر إلى المنحنى. الأنبوب بلا جليد، والغشاء يصعد وينزل، وجناح 172S يصعد فقط لأن لا شيء يزيله.",
+     "text_en": "Look at the graph. The tube has no ice, the boot goes up and down, and the 172S wing only goes up, because nothing removes it."
+    },
+    {
+     "at": 0.875,
+     "show": 0.985,
+     "text": "خرجت الطائرات إلى هواء أدفأ فذاب الجليد. الخروج من الجليد هو العلاج الوحيد لجناح 172S.",
+     "text_en": "The airplanes have left for warmer air, and the ice melts. Getting out of the ice is the only cure for the wing of the 172S."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تملك 172S؟",
+   "heading_en": "What does the 172S have?",
+   "text": "أداتان صغيرتان. الأولى تسخين أنبوب بيتو (Pitot heat): سلك مقاومة داخل الأنبوب يبقي فتحته مفتوحة، فيبقى مؤشر السرعة صادقاً. وله قاطع قيمته {{fact:cb.pitot_heat_nav3}} في طراز الشاشات. وهو منع لا إزالة: شغّله قبل الرطوبة الباردة.\n\nوالثانية مزيل الضباب عن الزجاج الأمامي (Windshield defroster): هواء المقصورة الدافئ يُوجَّه إلى أسفل الزجاج من الداخل (الدرس E081). عمله الأصلي إزالة الضباب. وفي قائمة الجليد غير المقصود يُفتح إلى أقصاه حتى يساعد على بقاء جزء من الزجاج صافياً، ولا يعد الدليل بأكثر من ذلك.\n\nوكلتاهما تحمي معلومة أو رؤية. لا شيء منهما يحمي الرفع.",
+   "text_en": "Two small tools. The first is pitot heat: a resistance wire inside the tube keeps its opening clear, so the airspeed indicator stays truthful. Its circuit breaker is rated {{fact:cb.pitot_heat_nav3}} in the model with screens. It is prevention, not removal: switch it on before cold moisture.\n\nThe second is the windshield defroster: warm cabin air is directed to the bottom of the windshield from inside (lesson E081). Its original job is to clear fog. In the checklist for inadvertent icing it is opened fully to help keep part of the glass clear, and the handbook promises no more than that.\n\nBoth protect a piece of information or a view. Neither of them protects the lift."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: سخان أنبوب بيتو ومفتاحه، وفتحات مزيل الضباب عند الزجاج الأمامي",
+   "label_en": "Show on the airplane: the pitot heater and its switch, and the defroster outlets at the windshield",
+   "parts": [
+    "pitot_heater_element",
+    "pitot_mast",
+    "pitot_heat_switch",
+    "defroster_outlets",
+    "windshield"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "مفتاح تسخين بيتو ومقبضا هواء المقصورة وتدفئتها: هذا كل ما في يدك هنا",
+   "label_en": "The pitot heat switch and the cabin air and heat knobs: this is all you have at hand here",
+   "panel": "nxi",
+   "hotspots": [
+    "pitot_heat",
+    "cabin_heat_air"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لمسة خفيفة، ثم أطفئه",
+   "title_en": "A light touch, then switch it off",
+   "text": "أنبوب بيتو يسخن على الأرض إلى حد يحرق الجلد، لأن الهواء لا يبرّده. افحصه كما يقول الدليل: شغّله مدة قصيرة، والمس بحذر، ثم أطفئه. ولا تقبض عليه بيدك.\n\nوقبل الإقلاع يجب ألا يبقى على الجناح أو الذيل أو المروحة جليد أو ثلج أو صقيع. لا أداة في 172S تزيله بعد أن تترك الأرض.",
+   "text_en": "On the ground the pitot tube gets hot enough to burn skin, because no air cools it. Check it as the handbook says: switch it on for a short time, touch it with care, then switch it off. Do not grip it with your hand.\n\nBefore takeoff no ice, snow or frost may remain on the wing, the tail or the propeller. No tool on the 172S removes it once you have left the ground."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفحص الفني؟",
+   "heading_en": "What does the technician check?",
+   "text": "في 172S: أن يسخن الأنبوب، وأن يظهر حمله على مقياس التيار، وأن تعمل فتحات الزجاج وصماماتها. وفي طائرة ذات أغشية: يبحث عن قطوع وثقوب وأطراف مرتخية، ويراقب الانتفاخ والعودة. والمطاط يتلفه الوقود والزيت، فلا تُجرّ عليه خراطيم ولا تُسند إليه أدوات. وكل حدّ في الفحص مكانه دليل صيانة تلك الطائرة.",
+   "text_en": "On the 172S: that the tube heats up, that its load shows on the ammeter, and that the windshield outlets and their valves work. On an airplane with boots he looks for cuts, holes and loose edges, and watches them inflate and go flat. Fuel and oil spoil the rubber, so no hoses are dragged over it and no tools are leaned on it. Every limit in the inspection has its place in that airplane's maintenance manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن تسخين بيتو يحمي الطائرة. يحمي فتحة صغيرة واحدة.\n\nثانياً: تشغيله بعد أن تختفي السرعة. المنع يسبق الجليد.\n\nثالثاً: الظن أن الطائرة المجهزة تبقى في الجليد بلا حد. هذه الأجهزة تعطي وقتاً للخروج، ولم تُصنع لبقاء طويل فيه.\n\nرابعاً: الظن أن مزيل الضباب يذيب الجليد عن الزجاج من الخارج دائماً.",
+   "text_en": "First: thinking that pitot heat protects the airplane. It protects one small opening.\n\nSecond: switching it on after the airspeed has gone. Prevention comes before the ice.\n\nThird: thinking that an equipped airplane may stay in ice without limit. This equipment gives time to get out, and was not made for a long stay in it.\n\nFourth: thinking that the defroster always melts the ice off the outside of the windshield."
+  },
+  {
+   "type": "check",
+   "q_ar": "صنّف: تسخين أنبوب بيتو، والأغشية المنفوخة، والجناح الراشح. أيها منع وأيها إزالة؟",
+   "q_en": "Sort these: pitot heat, inflated boots, a weeping wing. Which is prevention and which is removal?",
+   "a_ar": "تسخين بيتو منع. والأغشية إزالة، لأنها تحتاج طبقة تكسرها. والجناح الراشح منع في الأصل، ويستطيع الإزالة أيضاً.",
+   "a_en": "Pitot heat is prevention. Boots are removal, because they need a layer to break. A weeping wing is mainly prevention, and can remove ice too."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المنع يسبق الجليد بالحرارة أو السائل، والإزالة تأتي بعده فتكسره وتترك الهواء يحمله. الطائرات المجهزة تحمي جناحها وذيلها ومروحتها ومجساتها. و172S تحمي أنبوب بيتو وجزءاً من الزجاج فقط، ولذلك يمنعها دليلها من الجليد المعروف. إذا رأيته على جناحها فالجواب واحد: اخرج.",
+   "text_en": "Prevention comes before the ice, with heat or fluid; removal comes after it, breaks it and lets the air carry it away. Equipped airplanes protect their wing, tail, propeller and probes. The 172S protects only its pitot tube and part of the windshield, and so its handbook keeps it out of known ice. If you see ice on its wing there is one answer: get out."
+  }
+ ],
+ "key_terms": [
+  "anti_icing",
+  "deicing",
+  "deicing_boots",
+  "weeping_wing",
+  "leading_edge",
+  "pitot_heat",
+  "pitot_tube",
+  "defroster",
+  "structural_icing",
+  "bleed_air"
+ ],
+ "facts_used": [
+  "cb.pitot_heat_nav3"
+ ],
+ "parts": [
+  "pitot_heater_element",
+  "pitot_mast",
+  "pitot_heat_switch",
+  "defroster_outlets",
+  "windshield"
+ ],
+ "cockpit": [
+  "pitot_heat",
+  "cabin_heat_air"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق بين منع تكوّن الجليد وإزالته؟",
+   "q_en": "What is the difference between anti-icing and deicing?",
+   "choices_ar": [
+    "المنع يعمل قبل أن يلتصق، والإزالة بعد أن تتكوّن طبقة",
+    "المنع للأرض والإزالة للجو",
+    "المنع بالهواء والإزالة بالكهرباء دائماً",
+    "لا فرق بينهما"
+   ],
+   "choices_en": [
+    "Anti-icing works before ice sticks, and deicing after a layer has formed",
+    "Anti-icing is for the ground and deicing for the air",
+    "Anti-icing is always by air and deicing by electricity",
+    "There is no difference"
+   ],
+   "answer": 0,
+   "explain_ar": "المنع يُشغَّل قبل دخول الظروف ليبقى السطح جافاً أو مبللاً بلا تجمد. والإزالة دورات تتكرر.",
+   "explain_en": "Anti-icing is switched on before entering the conditions, to keep the surface dry or wet without freezing. Deicing is a repeated cycle."
+  },
+  {
+   "q_ar": "كيف يزيل الغشاء المطاطي الجليد عن الحافة الأمامية؟",
+   "q_en": "How does a rubber boot remove ice from the leading edge?",
+   "choices_ar": [
+    "يذيبه بهواء ساخن",
+    "يرش عليه سائلاً",
+    "تنتفخ أنابيبه فيتشقق الجليد ويحمله الهواء",
+    "يهز الجناح كله"
+   ],
+   "choices_en": [
+    "It melts it with hot air",
+    "It sprays fluid on it",
+    "Its tubes inflate, the ice cracks and the air carries it off",
+    "It shakes the whole wing"
+   ],
+   "answer": 2,
+   "explain_ar": "النفخ يغير شكل السطح تحت الجليد الصلب فيكسره. ثم يعيد التفريغ الغشاء مسطحاً.",
+   "explain_en": "Inflation changes the shape of the surface under the hard ice and breaks it. Suction then pulls the boot flat again."
+  },
+  {
+   "q_ar": "ماذا يحمي تسخين بيتو في 172S؟",
+   "q_en": "What does pitot heat protect on the 172S?",
+   "choices_ar": [
+    "الجناح كله",
+    "المروحة",
+    "الزجاج الأمامي",
+    "فتحة أنبوب بيتو، فتبقى قراءة السرعة صحيحة"
+   ],
+   "choices_en": [
+    "The whole wing",
+    "The propeller",
+    "The windshield",
+    "The opening of the pitot tube, so the airspeed reading stays correct"
+   ],
+   "answer": 3,
+   "explain_ar": "سلك صغير في أنبوب صغير. لا أثر له على الجناح أو الذيل أو المروحة.",
+   "explain_en": "A small wire in a small tube. It has no effect on the wing, the tail or the propeller."
+  },
+  {
+   "q_ar": "متى يُشغَّل تسخين بيتو؟",
+   "q_en": "When is pitot heat switched on?",
+   "choices_ar": [
+    "بعد أن تصير قراءة السرعة صفراً",
+    "قبل دخول رطوبة مرئية في هواء بارد",
+    "على الأرض طوال الوقت قبل الإقلاع",
+    "عند الهبوط فقط"
+   ],
+   "choices_en": [
+    "After the airspeed has gone to zero",
+    "Before entering visible moisture in cold air",
+    "On the ground, all the time before takeoff",
+    "Only at landing"
+   ],
+   "answer": 1,
+   "explain_ar": "هو أداة منع، فمكانه قبل الجليد. وعلى الأرض يُشغَّل مدة قصيرة للفحص فقط لأنه يسخن بشدة.",
+   "explain_en": "It is a tool of prevention, so its place is before the ice. On the ground it is switched on only briefly for the check, because it gets very hot."
+  },
+  {
+   "q_ar": "طائرة مجهزة بأغشية وتسخين للمروحة دخلت الجليد. ما الصحيح؟",
+   "q_en": "An airplane equipped with boots and a heated propeller has entered ice. What is right?",
+   "choices_ar": [
+    "تبقى فيه ما شاءت",
+    "تطفئ الأجهزة لتوفير الكهرباء",
+    "تنزل العجلات لتكسر الجليد",
+    "تستعمل الأجهزة وتعمل على الخروج، فهي لم تُصنع لبقاء طويل"
+   ],
+   "choices_en": [
+    "It may stay in it as long as it likes",
+    "It switches the equipment off to save electricity",
+    "It lowers the wheels to break the ice",
+    "It uses the equipment and works on getting out, because it was not made for a long stay"
+   ],
+   "answer": 3,
+   "explain_ar": "الأجهزة تشتري وقتاً. ودليل كل طائرة يحدد الظروف التي اعتُمدت لها.",
+   "explain_en": "The equipment buys time. Each airplane's handbook states the conditions for which it is approved."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 15, p. 15-3, Figure 15-5 (anti-icing and deicing, methods of control); pp. 15-4 and 15-9 (hot air, electric heat, pitot tube)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 15, pp. 15-9 to 15-11 (chemical anti-icing, weeping wing); pp. 15-12, 15-20 and 15-21, Figure 15-17 (deice boots, checks and care)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 15, pp. 15-22 and 15-23, Figure 15-35 (propeller deice, ground deicing before takeoff)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Anti-Ice and Deice Systems, pp. 7-40 and 7-41, Figures 7-48 to 7-50"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2 (flight into known icing prohibited); Section 3, Icing, pp. 3-12 and 3-29; Section 4 (pitot heat check); Section 7, pp. 7-57 and 7-59"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Icing, pp. 3-9 and 3-18; Section 7, p. 7-39 (heating, ventilating and defrosting)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مزيل الضباب يساعد على بقاء جزء من الزجاج صافياً في الجليد غير المقصود.",
+   "reason": "The checklists (NAV3 p. 3-12, IM p. 3-9) call for maximum defroster heat and airflow and, separately, for scraping ice from part of the windshield. They do not say how much the defroster clears."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

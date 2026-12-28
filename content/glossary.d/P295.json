@@ -1,0 +1,51 @@
+[
+ {
+  "id": "ils",
+  "en": "Instrument Landing System (ILS)",
+  "ar": "نظام الهبوط بالأجهزة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شعاعان من الأرض يرسمان خط الاقتراب إلى المدرج. IFH Chapter 9, p. 9-35"
+ },
+ {
+  "id": "localizer",
+  "en": "Localizer (LOC)",
+  "ar": "محدد المدرج",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شعاع ILS الذي يعطي اليمين واليسار على امتداد خط وسط المدرج. AIM 1-1-9 b, p. 1-1-13"
+ },
+ {
+  "id": "glide_slope",
+  "en": "Glide slope (GS)",
+  "ar": "منحدر النزول",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شعاع ILS الذي يعطي فوق وتحت. AIM 1-1-9 d, p. 1-1-16"
+ },
+ {
+  "id": "back_course",
+  "en": "Back course (localizer)",
+  "ar": "المسار الخلفي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خط محدد المدرج في الجهة المعاكسة لاتجاه الهبوط. AIM 1-1-9 b 3, p. 1-1-13"
+ },
+ {
+  "id": "marker_beacon",
+  "en": "Marker beacon",
+  "ar": "منارة العلامة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مرسل صغير تحت طريق الاقتراب يُسمع حين تمر فوقه. IFH Chapter 9, pp. 9-37 and 9-38"
+ },
+ {
+  "id": "decision_altitude",
+  "en": "Decision altitude (DA)",
+  "ar": "ارتفاع القرار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الارتفاع الذي يُقطع عنده الاقتراب إذا لم تظهر المراجع البصرية المطلوبة. IFH Glossary, p. G-5"
+ },
+ {
+  "id": "missed_approach",
+  "en": "Missed approach",
+  "ar": "قطع الاقتراب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إجراء منشور للصعود حين لا يمكن الهبوط. AIM 5-4-21, p. 5-4-69"
+ }
+]

@@ -1,0 +1,370 @@
+{
+ "id": "P292",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 292,
+ "title_ar": "التحكم والأداء: اضبط، تأكد، عدّل",
+ "title_en": "Control and performance: set, check, adjust",
+ "acs": [
+  "VIII.A",
+  "VIII.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين أجهزة التحكم وأجهزة الأداء في الـ172S.",
+  "أن يطبق الخطوات الأربع بالترتيب: اضبط، وازن، تأكد، عدّل.",
+  "أن يشرح لماذا يصل التعديل الصغير إلى الهدف قبل الكبير.",
+  "أن يقرر من الارتفاع والسرعة معاً: هل يعدّل الوضع وحده أم الوضع والقدرة؟"
+ ],
+ "objectives_en": [
+  "Distinguish the control instruments from the performance instruments in the 172S.",
+  "Apply the four steps in order: set, trim, check, adjust.",
+  "Explain why a small adjustment reaches the target before a large one.",
+  "Decide from the altitude and the speed together whether to adjust the attitude alone, or the attitude and the power."
+ ],
+ "summary_ar": "طريقة تمنعك من مطاردة المؤشرات: اضبط الوضع والقدرة على أجهزة التحكم، ووازن، وتأكد من أجهزة الأداء، ثم عدّل قليلاً. مع مثال الصعود العادي في الـ172S، ومتى يكفي الوضع وحده.",
+ "summary_en": "A method that keeps you from chasing the instruments: set attitude and power on the control instruments, trim, check the performance instruments, then adjust a little. With the example of a normal climb in the 172S, and when the attitude alone is enough.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "تريد أن تصعد بالـ172S. ترفع الأنف وتنظر إلى السرعة: ما زالت عالية. ترفعه أكثر. بعد ثوانٍ تنزل السرعة تحت ما تريد، فتدفع المقود. صارت الطائرة تعلو وتهبط، وأنت خلف الإبر. هذه مطاردة المؤشرات (Chasing the instruments)، وقد مرت بك في الدرس P104.\n\nالمشكلة ليست في يدك. أنت تقود بالنتيجة، والنتيجة تأتي متأخرة. عرفت من الدرس P092 أن الوضع مع القدرة يعطي الأداء. وهنا تحوّل هذه القاعدة إلى طريقة عمل: اضبط، تأكد، عدّل. وهي معرفة أولية، لا تدريب على الطيران بالأجهزة: الطيران داخل الغيم يحتاج تأهيلاً خاصاً به ومدرباً.",
+   "text_en": "You want to climb in the 172S. You raise the nose and look at the speed: it is still high. You raise it more. Seconds later the speed falls below what you want, so you push the control wheel. Now the airplane goes up and down, and you are always behind the needles. This is chasing the instruments, which you met in lesson P104.\n\nThe trouble is not in your hand. You are steering by the result, and the result comes late. From lesson P092 you know that attitude plus power gives performance. Here you turn that rule into a way of working: set, check, adjust. This is first knowledge, not instrument training: flight in cloud needs its own rating and an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "ما تضبطه، وما ينتج عنه",
+   "heading_en": "What you set, and what comes of it",
+   "text": "أجهزة التحكم (Control instruments) تريك ما ضبطته أنت، وتجيب فوراً. في الـ172S اثنان: مؤشر الموقف (Attitude indicator) للوضع، وعداد الدورات (Tachometer) للقدرة، لأن مروحتها ثابتة الخطوة (راجع الدرس P135).\n\nوأجهزة الأداء (Performance instruments) تريك ما فعلته الطائرة بعد ذلك: السرعة، والارتفاع، والسرعة العمودية، والاتجاه. هي صادقة لكنها تتأخر، فللطائرة كتلة، ولا تتغير سرعتها في لحظة.\n\nوهناك مجموعة ثالثة، أجهزة الملاحة (Navigation instruments)، تقول أين أنت من طريقك.\n\nالقاعدة كلها في جملة: اضبط على أجهزة التحكم، وتأكد من أجهزة الأداء.",
+   "text_en": "Control instruments show you what you have set, and they answer at once. In the 172S there are two: the attitude indicator for the attitude, and the tachometer for the power, because its propeller has a fixed pitch (see lesson P135).\n\nPerformance instruments show you what the airplane did afterwards: the airspeed, the altitude, the vertical speed and the heading. They tell the truth but they come late, because the airplane has mass, and its speed does not change in an instant.\n\nThere is a third group, the navigation instruments, which say where you are from your route.\n\nThe whole rule is in one sentence: set on the control instruments, and check on the performance instruments."
+  },
+  {
+   "type": "steps",
+   "title": "الخطوات الأربع",
+   "title_en": "The four steps",
+   "items": [
+    "اضبط: ضع الأنف والجناحين على الوضع الذي تعرفه، وحرك الخانق إلى القدرة التي تعرفها.",
+    "وازن: أزل الضغط عن يدك بعجلة الموازنة حتى تثبت الطائرة على هذا الوضع وحدها (الدرس P107).",
+    "تأكد: مرّ بعينك على أجهزة الأداء (الدرس P290). هل جاءت النتيجة؟ وإن لم تأتِ، فكم الفرق، وإلى أي جهة؟",
+    "عدّل: عد إلى أجهزة التحكم، وغيّر الوضع أو القدرة تغييراً صغيراً. ثم وازن وتأكد من جديد."
+   ],
+   "items_en": [
+    "Set: put the nose and the wings at the attitude you know, and move the throttle to the power you know.",
+    "Trim: take the pressure off your hand with the trim wheel until the airplane holds this attitude by itself (lesson P107).",
+    "Check: pass your eye over the performance instruments (lesson P290). Has the result come? If not, how big is the difference, and which way?",
+    "Adjust: go back to the control instruments, and make a small change of attitude or power. Then trim and check again."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "التعديل الصغير يصل أولاً",
+   "heading_en": "The small adjustment arrives first",
+   "text": "نقص ارتفاعك قليلاً. طيار يسحب بقوة حتى يقرأ الارتفاع الصحيح. لكن أنفه ما زال مرتفعاً في تلك اللحظة، فيعبر ارتفاعه. ثم يدفع بقوة، فيعبره إلى الجهة الأخرى.\n\nوطيار آخر يرفع الأنف قليلاً على مؤشر الموقف، ويثبّته، وينتظر. وحين يقترب من ارتفاعه يعيد الأنف إلى وضع الطيران المستوي قبل أن يصل، فيبقى عليه.\n\nفكر في التصحيح كحركتين: الأولى توقف الانحراف، والثانية تعيدك. وكم يكون معدل الرجوع؟ راجع الدرس P130.",
+   "text_en": "Your altitude is slightly low. One pilot pulls hard until he reads the correct altitude. But his nose is still high at that moment, so he goes through his altitude. Then he pushes hard, and goes through it the other way.\n\nAnother pilot raises the nose a little on the attitude indicator, holds it, and waits. As he nears his altitude he returns the nose to the level-flight attitude before he arrives, and he stays there.\n\nThink of the correction as two moves: the first stops the deviation, and the second brings you back. How fast should you return? See lesson P130."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "chase_or_set",
+   "caption": "الخطأ نفسه وطياران. الحلقة هي عين الطيار، والحركات مرسومة أكبر من حقيقتها",
+   "caption_en": "The same error and two pilots. The ring is the pilot's eye, and the movements are drawn larger than life",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الاثنان أقل من ارتفاعهما بالقدر نفسه. الجهاز الأعلى للتحكم: الوضع. والأسفل للأداء: الارتفاع.",
+     "text_en": "Both are below their altitude by the same amount. The upper instrument is for control: attitude. The lower one is for performance: altitude."
+    },
+    {
+     "at": 0.165,
+     "show": 0.29,
+     "text": "الأول يسحب بقوة وعينه على الارتفاع. والثاني يضبط الأنف أعلى قليلاً على مؤشر الموقف، وينتظر.",
+     "text_en": "The first pulls hard with his eye on the altitude. The second sets the nose slightly higher on the attitude indicator, and waits."
+    },
+    {
+     "at": 0.32,
+     "show": 0.5,
+     "text": "قرأ الأول الارتفاع الصحيح وأنفه ما زال مرتفعاً، فعبره، ثم دفع بقوة. والثاني نظر وتأكد: النتيجة قادمة.",
+     "text_en": "The first read the correct altitude with his nose still high, so he went through it, then pushed hard. The second looked and checked: the result is coming."
+    },
+    {
+     "at": 0.6,
+     "show": 0.98,
+     "text": "الثاني أعاد الأنف إلى الاستواء قبل الوصول، فبقي على ارتفاعه. والأول ما زال يطارد الإبرة.",
+     "text_en": "The second returned the nose to level before arriving, so he stayed at his altitude. The first is still chasing the needle."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "مثال: من الطيران المستوي إلى الصعود العادي في الـ172S",
+   "title_en": "Example: from level flight to a normal climb in the 172S",
+   "items": [
+    "اضبط: ارفع الأنف إلى وضع الصعود الذي تدربت عليه، وافتح الخانق كاملاً، واضغط الدواسة اليمنى حتى تبقى الكرة في الوسط.",
+    "وازن: السرعة تنقص، فيتغير الضغط على يدك. أزله بعجلة الموازنة.",
+    "تأكد: انتظر حتى تثبت السرعة، ثم قارنها بمدى الصعود العادي عند مستوى البحر {{fact:speed.climb_normal}}.",
+    "عدّل: السرعة أقل من المدى؟ اخفض الأنف قليلاً. أعلى منه؟ ارفعه قليلاً. القدرة كاملة أصلاً، فلم يبقَ لك إلا الوضع."
+   ],
+   "items_en": [
+    "Set: raise the nose to the climb attitude you have practiced, open the throttle fully, and press the right rudder pedal so that the ball stays in the center.",
+    "Trim: the speed is decreasing, so the pressure on your hand changes. Take it away with the trim wheel.",
+    "Check: wait until the speed steadies, then compare it with the normal climb range at sea level, {{fact:speed.climb_normal}}.",
+    "Adjust: is the speed below the range? Lower the nose a little. Above it? Raise it a little. The power is already full, so only the attitude is left to you."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الوضع أم القدرة؟",
+   "heading_en": "Attitude or power?",
+   "text": "قبل أن تعدّل، انظر إلى الارتفاع والسرعة معاً. إذا زاد أحدهما ونقص الآخر، فقد يكفي الوضع وحده: تبادل أحدهما بالآخر (راجع الدرس P207). ارتفاعك زائد وسرعتك ناقصة؟ اخفض الأنف قليلاً. أما إذا زاد الاثنان معاً أو نقصا معاً، فتحتاج إلى الوضع والقدرة كليهما.\n\nلهذا لا تقفز إلى الخانق كلما نقصت السرعة. قد يكون السبب أنفاً مرتفعاً.",
+   "text_en": "Before you adjust, look at the altitude and the speed together. If one is high and the other low, the attitude alone may be enough: you trade one for the other (see lesson P207). Altitude high and speed low? Lower the nose a little. But if both are high or both are low, you need the attitude and the power together.\n\nThat is why you do not jump to the throttle every time the speed drops. The cause may be a high nose."
+  },
+  {
+   "type": "text",
+   "heading": "اعرف أرقام طائرتك",
+   "heading_en": "Know your airplane's figures",
+   "text": "أسرع طريق إلى الاستقرار أن تبدأ من ضبط قريب من الصحيح. جدول التطواف في دليل الـ172S يعطيك السرعة التي تنتظرها من كل ضبط للدورات (راجع الدرس P222). وأوضاع الأنف اجمعها مع مدربك: كيف يبدو الأفق في المستوي، وفي الصعود، وفي النزول؟\n\nولا تحدق في العداد حتى تصيب الرقم تماماً. خطأ صغير في الدورات أهون من خطأ كبير في الارتفاع والاتجاه. وبعد أن تثبت السرعة عد إلى الدورات مرة ثانية، لأنها تتغير مع السرعة والخانق في مكانه.",
+   "text_en": "The fastest way to settle is to start from a setting close to the right one. The cruise table in the 172S handbook gives you the speed to expect from each RPM setting (see lesson P222). Collect the nose attitudes with your instructor: how does the horizon look in level flight, in a climb, and in a descent?\n\nDo not stare at the tachometer until you hit the figure exactly. A small error in RPM matters less than a large error in altitude and heading. After the speed has steadied, go back to the RPM a second time, because it changes with speed while the throttle stays in place."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "مع الشاشات: جهازا التحكم متباعدان",
+   "title_en": "With the displays: the two control instruments are apart",
+   "text": "في الـ172S ذات شاشات G1000 يكون الموقف أمامك، والدورات على الشاشة اليمنى. حرك الخانق بإحساس يدك وصوت المحرك، ثم خذ نظرة واحدة إلى الدورات، وعد إلى الموقف.",
+   "text_en": "In a 172S with G1000 displays the attitude is in front of you, and the RPM is on the right display. Move the throttle by the feel of your hand and the sound of the engine, then take one look at the RPM, and return to the attitude."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: ما تضبطه، ثم ما تتأكد منه",
+   "label_en": "Show in the cockpit: what you set, then what you check",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "eis_strip",
+    "throttle",
+    "trim_wheel_indicator",
+    "airspeed_tape",
+    "altitude_tape",
+    "hsi"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "وعلى اللوحة الكلاسيكية: جهازا التحكم، ثم أجهزة الأداء",
+   "label_en": "And on the classic panel: the two control instruments, then the performance instruments",
+   "panel": "classic",
+   "hotspots": [
+    "ai",
+    "tach",
+    "asi",
+    "altimeter",
+    "vsi",
+    "heading_indicator"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "ما تضبطه بيدك: عجلة التحكم والخانق وعجلة الموازنة",
+   "label_en": "What you set with your hand: the control wheel, the throttle and the trim wheel",
+   "parts": [
+    "control_wheel",
+    "throttle_control",
+    "trim_wheel_indicator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "وأنت تطير بالرؤية",
+   "title_en": "When you fly by outside vision",
+   "text": "الطريقة نفسها، لكن جهاز الوضع الأول هو الأفق خلف الزجاج لا الشاشة. اضبط على الأفق، وتأكد بنظرة قصيرة إلى الداخل، ثم أعد عينك إلى الخارج حيث الطائرات الأخرى.",
+   "text_en": "The method is the same, but the first attitude instrument is the horizon beyond the windshield, not the display. Set on the horizon, check with a short look inside, then return your eye outside, where the other airplanes are."
+  },
+  {
+   "type": "check",
+   "q_ar": "ضبطت وضعاً وقدرة لتصعد، ومرت لحظة والسرعة لم تصل بعد. ماذا تفعل؟",
+   "q_en": "You have set an attitude and a power to climb, a moment has passed, and the speed has not arrived yet. What do you do?",
+   "a_ar": "تثبّت الوضع وتوازن وتنتظر. السرعة جهاز أداء، وهي تتأخر. لا تعدّل إلا بعد أن تثبت.",
+   "a_en": "Hold the attitude, trim, and wait. The airspeed is a performance instrument, and it comes late. Adjust only after it has steadied."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: تصحيح أكبر من اللازم؛ وتعديل جديد قبل أن يظهر أثر الأول؛ ونسيان الموازنة، فتعود الطائرة إلى وضعها القديم كلما أرخيت يدك؛ وصنع الوضع بعجلة الموازنة بدلاً من المقود؛ والتحديق في عداد الدورات.\n\nالخلاصة: لك شيئان تضبطهما: الوضع والقدرة. والباقي نتيجة. اضبط القيم التي تعرفها، ووازن، وانتظر، وتأكد من أجهزة الأداء، ثم عدّل قليلاً على أجهزة التحكم. من يطارد المؤشرات يصل متأخراً دائماً.",
+   "text_en": "Among the mistakes: a correction larger than necessary; a new adjustment before the effect of the first has appeared; forgetting the trim, so the airplane returns to its old attitude whenever you relax your hand; making the attitude with the trim wheel instead of the control wheel; and staring at the tachometer.\n\nIn short: you have two things to set, the attitude and the power. The rest is the result. Set the values you know, trim, wait, check the performance instruments, then adjust a little on the control instruments. Whoever chases the instruments always arrives late."
+  }
+ ],
+ "key_terms": [
+  "control_instruments",
+  "performance_instruments",
+  "navigation_instruments",
+  "attitude_indicator",
+  "tachometer",
+  "fixed_pitch_propeller",
+  "pitch_attitude",
+  "throttle",
+  "airspeed_indicator",
+  "altimeter",
+  "vsi",
+  "instrument_cross_check",
+  "chasing_instruments",
+  "attitude_flying"
+ ],
+ "facts_used": [
+  "speed.climb_normal"
+ ],
+ "parts": [
+  "control_wheel",
+  "throttle_control",
+  "trim_wheel_indicator"
+ ],
+ "cockpit": [
+  "attitude",
+  "eis_strip",
+  "throttle",
+  "trim_wheel_indicator",
+  "airspeed_tape",
+  "altitude_tape",
+  "hsi",
+  "ai",
+  "tach",
+  "asi",
+  "altimeter",
+  "vsi",
+  "heading_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي زوج هو أجهزة التحكم في الـ172S؟",
+   "q_en": "Which pair are the control instruments in the 172S?",
+   "choices_ar": [
+    "السرعة والارتفاع",
+    "مؤشر الاتجاه والبوصلة",
+    "السرعة العمودية وعداد الدورات",
+    "مؤشر الموقف وعداد الدورات"
+   ],
+   "choices_en": [
+    "Airspeed and altitude",
+    "The heading indicator and the compass",
+    "Vertical speed and the tachometer",
+    "The attitude indicator and the tachometer"
+   ],
+   "answer": 3,
+   "explain_ar": "تضبط عليهما الوضع والقدرة، ويجيبان فوراً. الباقي يريك النتيجة.",
+   "explain_en": "You set the attitude and the power on them, and they answer at once. The rest show you the result."
+  },
+  {
+   "q_ar": "لماذا يعبر الطيار ارتفاعه حين يسحب المقود حتى يقرأ الارتفاع الصحيح؟",
+   "q_en": "Why does a pilot go through his altitude when he pulls until he reads the correct altitude?",
+   "choices_ar": [
+    "لأن مقياس الارتفاع يقرأ ارتفاعاً أعلى من الحقيقي",
+    "لأن الأنف ما زال مرتفعاً حين تصل القراءة",
+    "لأن المحرك يزيد قدرته وحده",
+    "لأن الموازنة تمنع الصعود"
+   ],
+   "choices_en": [
+    "Because the altimeter reads higher than the true altitude",
+    "Because the nose is still high when the reading arrives",
+    "Because the engine increases its power by itself",
+    "Because the trim prevents a climb"
+   ],
+   "answer": 1,
+   "explain_ar": "الارتفاع نتيجة متأخرة. يجب أن يعود الأنف إلى وضع الطيران المستوي قبل الوصول، لا بعده.",
+   "explain_en": "Altitude is a late result. The nose must return to the level-flight attitude before you arrive, not after."
+  },
+  {
+   "q_ar": "ارتفاعك أعلى مما تريد وسرعتك أقل. بماذا تبدأ؟",
+   "q_en": "Your altitude is higher than you want and your speed is lower. What do you start with?",
+   "choices_ar": [
+    "تخفض الأنف قليلاً",
+    "تسحب المقود",
+    "تقلل القدرة",
+    "تنزل القلابات"
+   ],
+   "choices_en": [
+    "Lower the nose a little",
+    "Pull the control wheel",
+    "Reduce the power",
+    "Lower the flaps"
+   ],
+   "answer": 0,
+   "explain_ar": "أحدهما زائد والآخر ناقص، فقد يكفي الوضع: تحوّل الارتفاع الزائد إلى سرعة.",
+   "explain_en": "One is high and the other low, so the attitude may be enough: you turn the extra altitude into speed."
+  },
+  {
+   "q_ar": "ما الذي يأتي بعد أن تضبط الوضع والقدرة مباشرة؟",
+   "q_en": "What comes directly after you set the attitude and the power?",
+   "choices_ar": [
+    "تعديل كبير سريع",
+    "التحديق في السرعة حتى تتغير",
+    "الموازنة حتى يزول الضغط عن يدك",
+    "إطفاء الشاشة اليمنى"
+   ],
+   "choices_en": [
+    "A big, quick adjustment",
+    "Staring at the airspeed until it changes",
+    "Trimming until the pressure leaves your hand",
+    "Switching off the right display"
+   ],
+   "answer": 2,
+   "explain_ar": "الطائرة الموازنة تحفظ الوضع وحدها، فتتفرغ عينك للتأكد من أجهزة الأداء.",
+   "explain_en": "A trimmed airplane holds the attitude by itself, so your eye is free to check the performance instruments."
+  },
+  {
+   "q_ar": "ضبطت الدورات ثم زادت السرعة، فتغيرت الدورات والخانق في مكانه. ماذا تفعل؟",
+   "q_en": "You set the RPM, then the speed increased, and the RPM changed while the throttle stayed in place. What do you do?",
+   "choices_ar": [
+    "تعلن حالة طوارئ لأن المحرك معطل",
+    "تطفئ أحد المغناطيسين",
+    "تضبطها من جديد بعد أن تثبت السرعة",
+    "تتجاهل عداد الدورات بقية الرحلة"
+   ],
+   "choices_en": [
+    "Declare an emergency because the engine has failed",
+    "Switch off one magneto",
+    "Set it again after the speed has steadied",
+    "Ignore the tachometer for the rest of the flight"
+   ],
+   "answer": 2,
+   "explain_ar": "المروحة ثابتة الخطوة تدور أسرع حين تزيد سرعة الطائرة. هذا طبيعي، والضبط الأخير يأتي بعد الاستقرار.",
+   "explain_en": "A fixed-pitch propeller turns faster when the airplane's speed increases. This is normal, and the final setting comes after things have settled."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section I, Control and Performance Method, pp. 6-2 to 6-4"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section II, Control Instruments to the Four-Step Process, pp. 6-18 to 6-21"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Section I, Pitch Control, p. 7-4; Power Control and Power Settings, pp. 7-8 to 7-11; Trim Technique and Common Errors, pp. 7-12 and 7-13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Speeds for Normal Operation, p. 4-5; Enroute Climb, p. 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-2, pp. 7-13 and 7-14 (displays, throttle, trim wheel)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area VIII, Tasks A and B, pp. 46 and 47"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

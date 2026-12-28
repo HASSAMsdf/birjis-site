@@ -1,0 +1,23 @@
+[
+ {
+  "id": "radial_cross_check",
+  "en": "Radial cross-check",
+  "ar": "المسح الشعاعي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ العين تعود إلى مؤشر الموقف بعد كل جهاز. IFH p. 6-11"
+ },
+ {
+  "id": "inverted_v_cross_check",
+  "en": "Inverted-V cross-check",
+  "ar": "المسح بشكل V مقلوب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ من مؤشر الموقف إلى منسق الانعطاف ثم إلى مؤشر السرعة العمودية، والعودة إليه بينهما. IFH pp. 6-11, 6-12"
+ },
+ {
+  "id": "rectangular_cross_check",
+  "en": "Rectangular cross-check",
+  "ar": "المسح المستطيل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ على الأجهزة الثلاثة العليا ثم الثلاثة السفلى، بوزن واحد لكل جهاز. IFH pp. 6-11, 6-12"
+ }
+]

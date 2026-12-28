@@ -9567,5 +9567,536 @@
   "loc": "Chapter 11, p. 11-38",
   "status": "verified",
   "note": "طول نصف الموجة عند أول نطاق الاتصال كما تطبعه الصفحة؛ الصيغة على الصفحة نفسها تعطي قيمة تختلف في الخانة الأخيرة فقط"
+ },
+ {
+  "key": "cold.preheat_f",
+  "value": 20,
+  "unit": "°F",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Cold Weather Operation, p. 4-48",
+  "note": "Below this outside air temperature the handbook recommends an external preheater and an external power source whenever possible. The page prints -6 °C beside it; Supplement 4, p. S4-4, prints -7 °C for the same 20 °F.",
+  "status": "verified"
+ },
+ {
+  "key": "start.crank_on",
+  "value": 10,
+  "unit": "s",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Recommended Starter Duty Cycle, p. 4-26",
+  "note": "Longest single run of the starter motor in the recommended cycle.",
+  "status": "verified"
+ },
+ {
+  "key": "start.crank_rest",
+  "value": 20,
+  "unit": "s",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Recommended Starter Duty Cycle, p. 4-26",
+  "note": "Cool-down after each run; the cycle may be repeated two additional times.",
+  "status": "verified"
+ },
+ {
+  "key": "start.crank_long",
+  "value": 10,
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Recommended Starter Duty Cycle, p. 4-26",
+  "note": "Cool-down after three cycles before cranking again.",
+  "status": "verified"
+ },
+ {
+  "key": "oil.show_warm",
+  "value": 30,
+  "unit": "s",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Starting Engine, p. 4-26",
+  "note": "Oil pressure must begin to show within this time in warmer temperatures. AFH p. 2-16 and PP p. 10-26 give the same figure.",
+  "status": "verified"
+ },
+ {
+  "key": "oil.show_cold",
+  "value": 1,
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Starting Engine, p. 4-26",
+  "note": "Approximate; in very cold weather.",
+  "status": "verified"
+ },
+ {
+  "key": "cold.warm_time",
+  "value": "2–5",
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Cold Weather Operation, p. 4-49",
+  "note": "Suitable warm-up period in cold weather.",
+  "status": "verified"
+ },
+ {
+  "key": "cold.warm_rpm",
+  "value": 1000,
+  "unit": "RPM",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Cold Weather Operation, p. 4-49",
+  "note": "Engine speed of the cold weather warm-up.",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.vapor_purge_rpm",
+  "value": "1800–2000",
+  "unit": "RPM",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Fuel Vapor Procedures, p. 4-38",
+  "note": "Throttle setting with the mixture full rich to purge fuel vapor on the ground.",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.vapor_purge_time",
+  "value": "1–2",
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Fuel Vapor Procedures, p. 4-38",
+  "note": "Or until smooth engine operation returns.",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.vapor_full_check",
+  "value": 10,
+  "unit": "s",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Fuel Vapor Procedures, p. 4-38",
+  "note": "Approximate; full throttle just before takeoff to verify smooth operation.",
+  "status": "verified"
+ },
+ {
+  "key": "lean.ground_rpm",
+  "value": 1200,
+  "unit": "RPM",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Leaning for Ground Operations, p. 4-27",
+  "note": "Throttle setting at which the mixture is leaned for maximum RPM on the ground.",
+  "status": "verified"
+ },
+ {
+  "key": "lean.taxi_rpm",
+  "value": "800–1000",
+  "unit": "RPM",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Leaning for Ground Operations, p. 4-27",
+  "note": "Recommended RPM for ground operations after leaning.",
+  "status": "verified"
+ },
+ {
+  "key": "mtn.ridge_angle",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7j3, Mountain Flying, p. 7-6-8",
+  "note": "Approximate angle to the line of the ridge when approaching it from the downwind side.",
+  "status": "verified"
+ },
+ {
+  "key": "mtn.lee_extra",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7j2, Mountain Flying, p. 7-6-8",
+  "note": "\"An extra thousand feet or so\" when approaching a range from the leeward side.",
+  "status": "verified"
+ },
+ {
+  "key": "canyon.width",
+  "value": 5000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Figure 5-62, p. 5-41",
+  "note": "Handbook example: width of the canyon.",
+  "status": "verified"
+ },
+ {
+  "key": "canyon.slow",
+  "value": 120,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Figure 5-62, p. 5-41",
+  "note": "Handbook example at 30 degrees of bank: this aircraft turns 180 degrees inside the canyon.",
+  "status": "verified"
+ },
+ {
+  "key": "canyon.fast",
+  "value": 140,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Figure 5-62, p. 5-41",
+  "note": "Handbook example at 30 degrees of bank: this aircraft needs over 6,000 ft and hits the wall.",
+  "status": "verified"
+ },
+ {
+  "key": "glide.chart_4000_alt",
+  "value": 4000,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 3, Figure 3-1, Maximum Glide, p. 3-14",
+  "status": "verified",
+  "note": "نقطة مختارة على محور الارتفاع في رسم الانزلاق الأقصى (فوق السطح)، مثال للقراءة"
+ },
+ {
+  "key": "glide.chart_4000_dist",
+  "value": 6,
+  "unit": "NM",
+  "source_id": "IM",
+  "loc": "Section 3, Figure 3-1, Maximum Glide, p. 3-14",
+  "status": "verified",
+  "note": "قراءة من خط الرسم عند glide.chart_4000_alt بشروطه المطبوعة: هواء ساكن، والمروحة تدور بالهواء، والقلابات مرفوعة، وسرعة speed.best_glide"
+ },
+ {
+  "key": "bag.area1_arm",
+  "value": 95,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-5, Loading Arrangements, p. 6-13",
+  "status": "verified",
+  "note": "ذراع وسط المنطقة 1 (اسمها A في هذا الدليل)، مطبوع بجانب الرسم"
+ },
+ {
+  "key": "bag.area2_arm",
+  "value": 123,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-5, Loading Arrangements, p. 6-13",
+  "status": "verified",
+  "note": "ذراع وسط المنطقة 2 (اسمها B في هذا الدليل)، مطبوع بجانب الرسم"
+ },
+ {
+  "key": "bag.floor_load",
+  "value": 200,
+  "unit": "lb/sq ft",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-6, Internal Cabin Dimensions, p. 6-14",
+  "status": "verified",
+  "note": "الحد الأقصى المسموح للحمل على الأرضية، مطبوع في ملاحظة تحت الرسم"
+ },
+ {
+  "key": "cg.fuel_arm",
+  "value": 48,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-5, Loading Arrangements, p. 6-13",
+  "status": "verified",
+  "note": "ذراع الوقود القابل للاستعمال، مطبوع في الملاحظة تحت الرسم. وIM يذكر الرقم نفسه في Figure 6-3 p. 6-9"
+ },
+ {
+  "key": "cg.fwd_break_weight",
+  "value": 1950,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2, Center of Gravity Limits, Normal Category, p. 2-7",
+  "status": "verified",
+  "note": "الوزن الذي يثبت الحد الأمامي عنده وتحته على cg.range_fwd_1950"
+ },
+ {
+  "key": "wb.sample_to_moment",
+  "value": 112.8,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "عزم الطائرة النموذجية عند الإقلاع، مطبوع في الجدول"
+ },
+ {
+  "key": "frat.sleep_poor",
+  "value": 2,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط «نوم غير جيد أو قصير» في الاستمارة الرقمية المطبوعة في الكتاب؛ «نمت جيداً» تأخذ صفراً",
+  "status": "verified"
+ },
+ {
+  "key": "frat.feel_off",
+  "value": 2,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط «أشعر أني لست على ما يرام»؛ المرض 4 والشعور الجيد 0 في الشكل نفسه",
+  "status": "verified"
+ },
+ {
+  "key": "frat.wx_middle",
+  "value": 3,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط الطقس المتوسط عند الوصول (فوق حد الرؤية الأدنى ودون الجيد)؛ الجيد 1 وظروف الأجهزة 4",
+  "status": "verified"
+ },
+ {
+  "key": "frat.day_bad",
+  "value": 3,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط «اليوم يسير من مشكلة إلى مشكلة»؛ اليوم الجيد 0",
+  "status": "verified"
+ },
+ {
+  "key": "frat.night",
+  "value": 3,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط الرحلة الليلية",
+  "status": "verified"
+ },
+ {
+  "key": "frat.daylight",
+  "value": 1,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط الرحلة النهارية",
+  "status": "verified"
+ },
+ {
+  "key": "frat.rush",
+  "value": 3,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط الاستعجال للإقلاع",
+  "status": "verified"
+ },
+ {
+  "key": "frat.no_hurry",
+  "value": 1,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط «لا استعجال»",
+  "status": "verified"
+ },
+ {
+  "key": "frat.no_brief",
+  "value": 2,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط ترك إحاطة الركاب؛ إعطاؤها 0",
+  "status": "verified"
+ },
+ {
+  "key": "frat.no_perf",
+  "value": 3,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نقاط ترك حساب الأداء، ومثلها ترك التحقق من الوزن والتوازن؛ عملهما 0",
+  "status": "verified"
+ },
+ {
+  "key": "frat.band_mid",
+  "value": 10,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "أول المدى الأوسط على مقياس الشكل (Exercise caution). يطبع الشكل 10 نهايةً للمدى الأول وبدايةً للثاني معاً",
+  "status": "verified"
+ },
+ {
+  "key": "frat.band_high",
+  "value": 20,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "أول المدى الأعلى على مقياس الشكل (Area of concern). الرقم نفسه نهاية المدى الأوسط",
+  "status": "verified"
+ },
+ {
+  "key": "frat.scale_top",
+  "value": 30,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "note": "نهاية مقياس الشكل. وأعلى مجموع ممكن بنقاط الشكل، بجمعنا: 2+4+4+3+3 ثم 3+3+3+3+2 = 30",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.scuba_wait_nostop",
+  "value": 12,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "8-1-2d2, Decompression Sickness After Scuba Diving, p. 8-1-6",
+  "status": "verified",
+  "note": "أقل انتظار قبل ارتفاع طيران حتى 8000 قدم بعد غوص بلا وقفات تخفيف ضغط؛ مقروء من الصفحة، ومطابق لـPHAK ص 17-19"
+ },
+ {
+  "key": "aeromed.scuba_wait_stop",
+  "value": 24,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "8-1-2d2, Decompression Sickness After Scuba Diving, p. 8-1-6",
+  "status": "verified",
+  "note": "أقل انتظار بعد غوص احتاج إلى وقفات تخفيف ضغط، وقبل أي طيران فوق 8000 قدم بعد أي غوص؛ مقروء من الصفحة، ومطابق لـPHAK ص 17-19"
+ },
+ {
+  "key": "aeromed.scuba_wait_alt",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2d2, Decompression Sickness After Scuba Diving, p. 8-1-6",
+  "status": "verified",
+  "note": "ارتفاع الطيران فوق متوسط سطح البحر، لا ارتفاع المقصورة؛ مقروء من الصفحة، ومطابق لـPHAK ص 17-19"
+ },
+ {
+  "key": "co.body_clear_max",
+  "value": 48,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Carbon Monoxide (CO) Poisoning, p. 17-12",
+  "status": "verified",
+  "note": "أطول مدة يذكرها النص ليتخلص الجسم من أول أكسيد الكربون؛ مقروءة من الصفحة"
+ },
+ {
+  "key": "press.cabin_alt_typ",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 16, Pressurization Issues, p. 16-23",
+  "note": "ارتفاع المقصورة المطلوب تقريباً أو أقل؛ وكذلك PHAK p. 7-35",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_alt",
+  "value": 24000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24",
+  "note": "ارتفاع الطائرة في المثال المرسوم",
+  "status": "verified"
+ },
+ {
+  "key": "press.cabin_psi",
+  "value": 10.92,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24; Figure 16-40, p. 16-23",
+  "note": "الضغط المطلق عند ارتفاع مقصورة 8,000 ft",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_ambient",
+  "value": 5.7,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24; Figure 16-40, p. 16-23",
+  "note": "الضغط المطلق خارج الطائرة عند ارتفاع المثال",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_diff",
+  "value": 5.22,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24",
+  "note": "10.92 - 5.70 = 5.22 كما في الشكل",
+  "status": "verified"
+ },
+ {
+  "key": "std.full_turn_time",
+  "value": 2,
+  "unit": "min",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-19; Section II, p. 7-51",
+  "status": "verified",
+  "note": "زمن الدورة الكاملة بالمعدل القياسي كما يذكره الدليل في الصفحتين"
+ },
+ {
+  "key": "std.ex_tas1",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل لقاعدة الميلان: السرعة الأولى"
+ },
+ {
+  "key": "std.ex_bank1",
+  "value": 15,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل: 100 ÷ 10 = 10، و10 + 5 = 15"
+ },
+ {
+  "key": "std.ex_tas2",
+  "value": 120,
+  "unit": "kt",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل لقاعدة الميلان: السرعة الثانية"
+ },
+ {
+  "key": "std.ex_bank2",
+  "value": 18,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل: 120 ÷ 10 = 12، و12 + 6 = 18"
+ },
+ {
+  "key": "std.ex_turn",
+  "value": 45,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل للدوران بالوقت: مقدار الدوران"
+ },
+ {
+  "key": "std.ex_time",
+  "value": 15,
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل: زمن الدوران بالمعدل القياسي (45 ÷ 3)"
+ },
+ {
+  "key": "std.ex_time_half",
+  "value": 30,
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل: زمن الدوران نفسه بنصف المعدل القياسي"
+ },
+ {
+  "key": "ils.gs_angle",
+  "value": 3,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "1-1-9 d 3, p. 1-1-16",
+  "status": "verified",
+  "note": "زاوية منحدر النزول المعتادة فوق الأفق: normally adjusted to 3 degrees above horizontal. ومثلها IFH Chapter 9, p. 9-35"
+ },
+ {
+  "key": "hold.leg_time",
+  "value": 1,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "5-3-8 j 4 (a) (1), p. 5-3-33",
+  "status": "verified",
+  "note": "زمن الضلع المقترب في نمط الانتظار عند 14,000 ft MSL وتحته (فوقه دقيقة ونصف). ومثله IFH Chapter 10, pp. 10-10 و10-12. سقف 172S لا يتجاوز هذا الارتفاع"
+ },
+ {
+  "key": "hold.min_ias",
+  "value": 90,
+  "unit": "KIAS",
+  "source_id": "AIM",
+  "loc": "5-3-8 j 8 (a) (1) [a], p. 5-3-38",
+  "status": "verified",
+  "note": "أقل سرعة توصي بها AIM لكل الطائرات ثابتة الجناح في نمط الانتظار، لتقليل أثر الريح: at or above 90 KIAS. توصية، وليست حداً في دليل 172S"
  }
 ]

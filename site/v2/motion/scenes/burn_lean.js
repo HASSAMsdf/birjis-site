@@ -1,0 +1,32 @@
+// P280: weight (up) against the centre of gravity (nose left, tail right) as a frame under the aircraft. The fuel stands on a line of its own; what burns goes from that line, so every loading sinks and leans away from it: x' = arm + (x - arm) W / W'.
+// In the 172S the line is behind the aft limit, so the lean is to the nose everywhere. In the other aircraft the tanks are ahead of its CG and the lean is aft, over the limit. True to the handbooks' limits and arms; the loadings are examples.
+import { seg, segLin, lerp, alpha, mix, split, z1, tags, side, sideAt, line, arrow, disc, poly, tank, tick, cross, fade } from "../draw.js";
+const S = [{ a: 33.7, lo: 1690, arm: 48, env: [[35, 1690], [35, 1950], [41, 2550], [47.3, 2550], [47.3, 1690]] }, { a: 71.1, lo: 2540, arm: 75, env: [[78, 2540], [78, 3400], [86, 3400], [86, 2540]] }];
+const L = [null, [2300, 39.33, 240, 0.2, 0.32], [2540, 47.2, 240, 0.4, 0.5], null, [3360, 85.54, 410, 0.76, 0.84], [3360, 83.3, 410, 0.9, 0.96]], ST = [0, 0.16, 0.36, 0.53, 0.7, 0.87];
+export default {
+  id: "burn_lean", kind: "diagram", dur: 24,
+  labels: { "الوزن": "Weight", "الأنف": "Nose", "الذيل": "Tail", "الحد الأمامي": "Forward limit", "الحد الخلفي": "Aft limit", "الوقود": "Fuel", "الإقلاع": "Takeoff", "الهبوط": "Landing", "الهامش": "Margin", "طائرة أخرى": "Another airplane", "خزانها في الأمام": "Its tank is forward" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    let i = 0; while (i < 5 && p >= ST[i + 1]) i++; const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.42 : 0.29), z = z1(W, H), T = tags(g, W, H, C, env), o = i > 3 ? 1 : 0, s = S[o], ld = L[i];
+    const kx = (B[2] - 12 * z) / 17.8, X = (x) => B[0] + 6 * z + (x - s.a) * kx, y0 = B[1] + 26 * z, y1 = H - 26 * z, Y = (w) => y1 - (w - s.lo) / 900 * (y1 - y0), P = ([x, w]) => [X(x), Y(w)], move = (x, w, v) => s.arm + (x - s.arm) * w / v, u = ld ? segLin(p, ld[3], ld[4]) : i === 3 ? segLin(p, 0.55, 0.68) : 0, lvl = 1 - 0.75 * u, wn = seg(p, 0.02, 0.09);
+    // the aircraft over the frame, its fuel and its people
+    const len = Math.min(A[2] * 0.86, A[3] * 2.6), ax = A[0] + A[2] * 0.46, ay = A[1] + A[3] * (wide ? 0.4 : 0.5), a1 = sideAt("baggage_tiedown_ring", ax, ay, len, 0, false, 1), a0 = sideAt("baggage_tiedown_ring", ax, ay, len, 0, false, 0), k = (a0[0] - a1[0]) / 17, F = (f) => a1[0] + (f - 90) * k;
+    if (!o) { side(g, ax, ay, len, 0, C, { ghost: true }); tank(g, F(35), ay - 0.0985 * len, 28 * k, 8 * k, lvl, C, C.fuel, { r: 2, edge: C.fuel }); const sy = a1[1] - 14 * k, sit = (f) => { line(g, [[F(f), sy + 9 * z], [F(f), sy]], C.accent, 5 * z); disc(g, F(f), sy - 6 * z, 3.6 * z, C.accent); }; if (ld) { sit(37); if (i === 2) { sit(73); line(g, [[F(91), a1[1] - 4 * z], [F(99), a1[1] - 4 * z]], C.accent, 8 * z); } } }
+    else { const q = (v) => v.map(([x, y]) => [ax + (x - 50) * len / 100, ay + y * len / 100]), m = mix(C.panel, C.struct, 0.45); poly(g, q([[2, 1], [8, -4], [30, -5], [38, -11], [56, -11], [66, -5], [84, -3], [92, -15], [98, -15], [98, 0], [60, 6], [12, 6]]), m, C.muted, 1.4); poly(g, q([[30, 3], [58, 2], [60, 5], [32, 7]]), mix(C.panel, C.struct, 0.75), C.muted, 1.4); const t = q([[33, 5], [49, 1]]); tank(g, t[0][0] - 8 * z, t[0][1] - 5 * z, 16 * z, 10 * z, lvl, C, C.fuel, { r: 3 }); disc(g, t[1][0] + (i > 4 ? 0 : 0.05 * len), t[1][1], 4.5 * z, C.accent, C.bg, 1.5); }
+    // the frame: limits, the fuel's line with its tank
+    if (!wide) for (const [f, x] of o ? [] : [[s.a, X(s.a)], [s.a + 17.8, X(s.a + 17.8)]]) line(g, [[F(f), a1[1] + 3 * z], [lerp(F(f), x, wn), lerp(a1[1] + 3 * z, y0 - 12 * z, wn)]], alpha(C.muted, 0.7), 1.2);
+    if (!o) line(g, [[F(s.a), a1[1] + 3 * z], [F(s.a + 17.8), a1[1] + 3 * z]], C.ink, 2.4);
+    const E = s.env.map(P), bad = i === 4 && u > 0.36; fade(g, wn, () => { poly(g, E, alpha(C.hyd, 0.13)); line(g, E, C.hyd, 2.6); line(g, [[X(s.a), y1], [X(s.a + 17.8), y1]], C.line, 1.5); line(g, [[X(s.arm), y0], [X(s.arm), y1]], C.fuel, 3, { dash: [7, 5] }); tank(g, X(s.arm) - 9 * z, y0 - 20 * z, 18 * z, 20 * z, lvl, C, C.fuel, { r: 4 }); });
+    // where a loading goes from any place in the frame
+    if (i > 2) { g.save(); g.beginPath(); E.forEach((q) => g.lineTo(...q)); g.clip(); const a = i === 3 ? 0.75 * seg(p, 0.53, 0.57) : 0.22; for (let x = s.env[0][0] + 1.4; x < 53 + o * 40; x += 1.75) { const c = []; for (let w = s.lo + 860; w > s.lo - 40; w -= 60) c.push(P([move(x, s.lo + 860, w), w])); line(g, c, alpha(C.ink, a * 0.6), 1.4); if (i === 3) for (let j = 0; j < 4; j++) { const w = s.lo + 860 - ((u * 2 + j / 4 + 0.12) % 1) * 860; disc(g, ...P([move(x, s.lo + 860, w), w]), 2.6 * z, C.accent); } } g.restore(); }
+    if (ld) { const [w0, x0, f] = ld, w = w0 - f * u, x = move(x0, w0, w), a = P([x0, w0]), b = P([x, w]), c = []; for (let j = 0; j <= 12; j++) { const v = w0 - f * u * j / 12; c.push(P([move(x0, w0, v), v])); }
+      line(g, [a, [a[0], b[1]]], alpha(C.muted, 0.8), 1.3, { dash: [3, 4] }); line(g, c, C.accent, 3.4); if (bad) line(g, c.filter((q) => q[0] > E[2][0] - 1), C.power, 3.4); const m = (v, y) => { const l = X(35 + Math.max(0, v - 1950) / 100); arrow(g, X(y), Y(v), l + 2, Y(v), C.hyd, 2.2, 6); };
+      if (i === 1) { m(w0, x0); if (u > 0.98) { m(w, x); T("الهامش", X(37.2), b[1], { at: "bl", d: 6 * z, c: C.hyd }); } } disc(g, ...a, 5.5 * z, C.bg, C.accent, 2.6); if (u > 0) (bad ? cross : i === 5 && u > 0.98 ? tick : (h, X1, Y1, r) => disc(h, X1, Y1, r, C.accent))(g, ...b, (bad || (i === 5 && u > 0.98) ? 8 : 5.5) * z, C);
+      T("الإقلاع", a[0], a[1] + (i === 2 ? 11 * z : 0), { at: i === 1 ? "r" : "l", d: 11 * z, c: C.accent }); if (u > 0.6) T("الهبوط", ...b, { at: bad ? "b" : i === 1 ? "r" : "l", d: 12 * z, c: bad ? C.power : C.accent }); }
+    // names
+    if (wn > 0.6) { arrow(g, X(s.a) + 5 * z, y0 + 44 * z, X(s.a) + 5 * z, y0 + 4 * z, C.muted, 2, 7); T("الوزن", X(s.a) + 5 * z, y0 + 12 * z, { at: "r", d: 7 * z, c: C.muted }); T("الأنف", X(s.a), y1 + 13 * z, { at: "r", d: 0, c: C.muted, w: 500 }); T("الذيل", X(s.a + 17.8), y1 + 13 * z, { at: "l", d: 0, c: C.muted, w: 500 });
+      T("الوقود", X(s.arm) + 3, y0 + (o ? 60 : 6) * z, { at: "r", d: 5 * z, c: C.fuel }); if (i < 3) T("الحد الأمامي", ...P([39, 2350]), { at: "l", d: 8 * z, c: C.hyd }); if (i !== 3) T("الحد الخلفي", ...P([o ? 86 : 47.3, s.lo + 130]), { at: "l", d: 7 * z, c: C.hyd }); }
+    if (o) { T("طائرة أخرى", ax, A[1] + (wide ? ay * 0.4 : 12 * z), { at: "c", c: C.ink }); T("خزانها في الأمام", ax, ay + 0.1 * len + 15 * z, { at: "c", c: C.fuel }); }
+  },
+};

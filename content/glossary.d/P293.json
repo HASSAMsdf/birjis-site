@@ -1,0 +1,16 @@
+[
+ {
+  "id": "timed_turn",
+  "en": "Timed turn",
+  "ar": "الدوران بالوقت",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دوران بمعدل ثابت مدة محسوبة بالثواني. IFH p. 7-21"
+ },
+ {
+  "id": "half_standard_rate",
+  "en": "Half standard rate",
+  "ar": "نصف المعدل القياسي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نصف سرعة الدوران القياسية. IFH p. 7-21"
+ }
+]

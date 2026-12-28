@@ -1,0 +1,388 @@
+{
+  "id": "P274",
+  "track": "pilot",
+  "section": 1,
+  "module": "P29",
+  "order": 274,
+  "title_ar": "الجو البارد: التسخين المسبق والتشغيل",
+  "title_en": "Cold weather: preheat and starting",
+  "acs": [
+    "II.C"
+  ],
+  "level": "intermediate",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يشرح ماذا يفعل البرد بالزيت والبطارية والوقود والماء.",
+    "أن يقرر متى يسخّن المحرك مسبقاً، وأين يوجه الهواء الدافئ، وما حدود السلامة.",
+    "أن يفسر لماذا يشتعل المحرك البارد لحظات ثم لا يعود يشتعل.",
+    "أن يطبق ما يغيره البرد في تسلسل تشغيل 172S ودورة عمل البادئ.",
+    "أن يحكم على جاهزية المحرك للإقلاع من ضغط الزيت وسلاسة التسارع."
+  ],
+  "objectives_en": [
+    "Explain what the cold does to oil, battery, fuel and water.",
+    "Decide when to preheat the engine, where to aim the warm air, and what the safety limits are.",
+    "Explain why a cold engine fires for a moment and then does not fire again.",
+    "Apply what the cold changes in the 172S starting sequence and the starter duty cycle.",
+    "Judge whether the engine is ready for takeoff from the oil pressure and smooth acceleration."
+  ],
+  "summary_ar": "في البرد يثخن الزيت وتضعف البطارية ويتجمد الماء. تتعلم هنا متى تسخّن المحرك قبل تشغيله وكيف، ولماذا يشتعل محرك بارد لحظات ثم يسكت، وماذا تراقب بعد أن يدور.",
+  "summary_en": "In the cold the oil thickens, the battery weakens and water freezes. Here you learn when and how to preheat the engine before starting, why a cold engine fires for a moment and then falls silent, and what to watch once it is turning.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "صباح شتوي، والطائرة باتت ليلة كاملة في الساحة تحت درجة التجمد. تدير مفتاح الإشعال فتدور المروحة ببطء كأنها مثقلة. يشتعل المحرك مرتين أو ثلاثاً ثم يسكت. بعدها لا يعطي شيئاً مهما حاولت، والبطارية تفرغ.\n\nلم ينكسر شيء. كان المحرك يحتاج إلى حرارة قبل أن يحتاج إلى بادئ التشغيل (Starter). تسلسل التشغيل نفسه في الدرس P072. وهنا نضيف إليه ما يغيره البرد: ماذا تسخن ولماذا، ومتى، وماذا تراقب بعد أن يدور المحرك.",
+      "text_en": "A winter morning, and the airplane spent the whole night on the ramp below freezing. You turn the ignition switch and the propeller turns slowly, as if it were loaded. The engine fires two or three times, then falls silent. After that it gives nothing however often you try, and the battery is running down.\n\nNothing is broken. The engine needed heat before it needed the starter. The starting sequence itself is in lesson P072. Here we add what the cold changes: what to heat and why, when, and what to watch once the engine is turning."
+    },
+    {
+      "type": "text",
+      "heading": "ماذا يفعل البرد بالمحرك؟",
+      "heading_en": "What does the cold do to the engine?",
+      "text": "الزيت يثخن. لزوجته تزيد كلما برد، كما شرح الدرس E150، فيثقل دوران المحرك ويتأخر وصول الزيت إلى المحامل. وفي البرد الشديد قد يتخثر الزيت الباقي في مبرّد الزيت (Oil cooler) فلا يجري حتى يدفأ.\n\nالبطارية تضعف. تقل سعتها في البرد، كما في الدرس E224، في الوقت نفسه الذي صار فيه تدوير المحرك أصعب.\n\nالوقود يتبخر أقل. والذي يحترق هو البخار لا السائل. لذلك يحتاج المحرك البارد إلى تحضير (Priming) أكثر، وإن قل التحضير لم يشتعل أصلاً.\n\nالماء يتجمد. قطرة ماء في أسفل نظام الوقود قد تصير جليداً يسد الأنبوب. لذلك يبدأ يوم البرد بتصريف الوقود والبحث عن الماء.",
+      "text_en": "Oil thickens. Its viscosity rises as it cools, as lesson E150 explained, so the engine is harder to turn and the oil reaches the bearings late. In severe cold the oil left in the oil cooler may even congeal, and it does not flow until it is warmed.\n\nThe battery weakens. Its capacity falls in the cold, as in lesson E224, just when the engine has become harder to turn.\n\nFuel vaporizes less. What burns is the vapor, not the liquid. So a cold engine needs more priming, and with too little of it the engine does not fire at all.\n\nWater freezes. A drop of water low in the fuel system may turn to ice and block the line. So a cold day begins by draining fuel and looking for water."
+    },
+    {
+      "type": "text",
+      "heading": "متى تسخّن، وماذا تسخّن؟",
+      "heading_en": "When do you preheat, and what?",
+      "text": "التسخين المسبق للمحرك (Engine preheat) هو أن تدفع هواءً دافئاً على المحرك وزيته قبل أن تديره. يوصي به دليل 172S كلما أمكن حين تنزل الحرارة تحت {{fact:cold.preheat_f}}، ومعه مصدر كهرباء خارجي، ليكون التشغيل أكيداً ويقل البلى. انتبه إلى الوحدة: هذه درجات فهرنهايت، والماء يتجمد فيها عند {{fact:temp.water_freeze_f}}، فالحد أبرد من التجمد بقليل. وكتاب FAA لمهارات الطيران (AFH) أحذر منه: يوصي بالتسخين منذ أن تقترب الحرارة من التجمد. خذ بالأحذر، وبما يقوله دليل طائرتك ومدرستك.\n\nوانظر أين باتت الطائرة، لا إلى حرارة الهواء الآن فقط. التي باتت في هنجر دافئ محركها دافئ، والتي باتت في الساحة محركها ببرودة الليل.\n\nيدخل الهواء الدافئ من مدخلي هواء التبريد خلف المروحة. واترك له وقتاً يكفي ليدفئ حوض الزيت ومبرّد الزيت أيضاً. رؤوس الأسطوانات تدفأ أولاً، والزيت يحتاج إلى وقت أطول.",
+      "text_en": "Engine preheat means blowing warm air over the engine and its oil before you turn it. The 172S handbook advises it whenever possible when the temperature is below {{fact:cold.preheat_f}}, together with an external power source, so that the start is sure and the wear is less. Mind the unit: these are degrees Fahrenheit, on which water freezes at {{fact:temp.water_freeze_f}}, so the limit is somewhat colder than freezing. The FAA's Airplane Flying Handbook (AFH) is more cautious: it advises preheat from the point where the temperature nears freezing. Take the more cautious one, and what your own airplane's handbook and your school say.\n\nLook at where the airplane spent the night, not only at the air temperature now. One that slept in a warm hangar has a warm engine, and one that slept on the ramp has an engine as cold as the night.\n\nThe warm air goes in through the two cooling air inlets behind the propeller. Give it enough time to warm the oil sump and the oil cooler too. The cylinder heads warm first, and the oil needs longer."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "حرارة بلا لهب",
+      "title_en": "Heat without a flame",
+      "text": "لا لهب مكشوفاً قرب الطائرة أبداً، فالوقود وأبخرته قريبة. استعمل مدفأة مصنوعة لهذا العمل، ولا تتركها بلا مراقب، ولا تلصق فوهتها بالطلاء أو بالخراطيم. وأبعد المدفأة وخرطومها وسلكها من أمام المروحة قبل أن تلمس مفتاح الإشعال.",
+      "text_en": "Never an open flame near the airplane, because fuel and its vapor are close. Use a heater made for this work, do not leave it unattended, and do not press its outlet against the paint or the hoses. Move the heater, its duct and its cord away from the front of the propeller before you touch the ignition switch."
+    },
+    {
+      "type": "text",
+      "heading": "اشتعل ثم مات: الصقيع على الشمعة",
+      "heading_en": "It fired, then died: frost on the plug",
+      "text": "حين يحترق الوقود يتكون بخار ماء (Water vapor). في محرك دافئ يخرج البخار مع العادم. أما إذا اشتعل المحرك البارد لحظات ثم توقف، فإن البخار يبقى داخل الأسطوانة، ويتجمد على المعدن البارد، ومنه طرف شمعة الإشعال (Spark plug).\n\nهذا الصقيع (Frost) يسد فجوة الشمعة (Spark plug electrode gap)، والرطوبة توصل الكهرباء. فيتسرب الجهد من خلالها ولا تقفز شرارة. كل محاولة بعد ذلك تأكل من البطارية فقط.\n\nلذلك يقول دليل 172S: إن لم يشتغل المحرك في المحاولات الأولى، أو ضعف اشتعاله، فقد يكون الصقيع قد غطى الشمعات، ولا محاولة أخرى قبل التسخين.",
+      "text_en": "When fuel burns, water vapor forms. In a warm engine the vapor leaves with the exhaust. But if a cold engine fires for a moment and then stops, the vapor stays inside the cylinder and freezes on the cold metal, and the tip of the spark plug is part of that metal.\n\nThis frost fills the gap of the plug, and moisture conducts electricity. The voltage leaks away through it and no spark jumps. Every attempt after that only eats into the battery.\n\nSo the 172S handbook says: if the engine does not start in the first few attempts, or its firing grows weaker, the spark plugs may be frosted over, and there is no further attempt before preheat."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "frosted_plug",
+      "caption": "أسطوانة من محرك بارد وشمعتها العليا مكبّرة. سرعة التجمد والحرارة ومستوى البطارية رسم للفهم لا قياس.",
+      "caption_en": "One cylinder of a cold engine with its upper plug enlarged. The speed of freezing, the temperatures and the battery level are drawn to explain, not measured.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.07,
+          "text": "المحرك بات في البرد: معدنه تحت درجة التجمد. بين قطبي الشمعة فجوة صغيرة تقفز فيها الشرارة.",
+          "text_en": "The engine spent the night in the cold: its metal is below freezing. Between the plug's electrodes is a small gap where the spark jumps."
+        },
+        {
+          "at": 0.14,
+          "show": 0.2533,
+          "text": "تدير البادئ فيشتعل المحرك لحظات. الاحتراق يصنع بخار ماء يملأ الأسطوانة، والمعدن ما زال تحت التجمد.",
+          "text_en": "You run the starter and the engine fires for a moment. The burning makes water vapor that fills the cylinder, and the metal is still below freezing."
+        },
+        {
+          "at": 0.31,
+          "show": 0.44,
+          "text": "توقف المحرك. لمس البخار المعدن البارد فتجمد، وسد الصقيع الفجوة.",
+          "text_en": "The engine stopped. The vapor touched the cold metal and froze, and frost filled the gap."
+        },
+        {
+          "at": 0.46,
+          "show": 0.565,
+          "text": "تحاول مرة أخرى. يتسرب الجهد خلال الصقيع فلا تقفز شرارة. المروحة تدور والبطارية تفرغ فقط.",
+          "text_en": "You try again. The voltage leaks through the frost, so no spark jumps. The propeller turns and only the battery runs down."
+        },
+        {
+          "at": 0.6,
+          "show": 0.73,
+          "text": "تترك البادئ وتسخّن. يدخل هواء دافئ من مدخل التبريد، فيعبر المعدن درجة التجمد ويذوب الصقيع ويجف.",
+          "text_en": "You leave the starter and preheat. Warm air enters the cooling inlet, the metal passes the freezing point, and the frost melts and dries."
+        },
+        {
+          "at": 0.82,
+          "show": 1,
+          "text": "أبعدت المدفأة وأدرت البادئ. الفجوة نظيفة، فقفزت الشرارة واستمر المحرك يعمل ويدفئ نفسه.",
+          "text_en": "You moved the heater away and ran the starter. The gap is clear, so the spark jumped, and the engine keeps running and warms itself."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "التشغيل في صباح بارد (استعمل قائمة POH لطائرتك)",
+      "title_en": "Starting on a cold morning (use the POH checklist of your airplane)",
+      "items": [
+        "صرّف عينات الوقود وابحث عن الماء. وأزل كل صقيع وجليد وثلج عن الطائرة، ولو كان قليلاً.",
+        "سخّن المحرك إن كان البرد يستدعي ذلك، ثم أبعد المدفأة.",
+        "إن استعملت كهرباء خارجية، فاجعل قسمي المفتاح الرئيسي (Master switch) ALT وBAT على OFF قبل أن توصلها بالمقبس على يسار غطاء المحرك.",
+        "اضغط الفرامل وانظر إلى الخارج. على الجليد أو الثلج قد تنزلق الطائرة إلى الأمام والعجلات مقفلة.",
+        "اتبع تسلسل الدرس P072. الفرق أنك تحضّر المحرك أكثر، ويجوز أن تبقى المنارة الوامضة (Beacon light) مطفأة حتى يشتغل المحرك توفيراً للبطارية. أما النداء لتحذير الناس من المروحة فلا يسقط أبداً.",
+        "أدر البادئ {{fact:start.crank_on}} ثم أرحه {{fact:start.crank_rest}}. بعد ثلاث مرات أرحه {{fact:start.crank_long}} كاملة. وإن اشتعل المحرك لحظات ثم سكت، فلا تكمل المحاولات: سخّنه أولاً."
+      ],
+      "items_en": [
+        "Drain the fuel samples and look for water. Remove all frost, ice and snow from the airplane, even a small amount.",
+        "Preheat the engine if the cold calls for it, then take the heater away.",
+        "If you use external power, set the ALT and BAT sections of the master switch to OFF before you connect it to the receptacle on the left side of the cowling.",
+        "Hold the brakes and look outside. On ice or snow the airplane may slide forward with its wheels locked.",
+        "Follow the sequence of lesson P072. The difference is that you prime more, and the beacon light may stay off until the engine is running, to save the battery. The call that warns people of the propeller is never dropped.",
+        "Run the starter for {{fact:start.crank_on}}, then rest it for {{fact:start.crank_rest}}. After three times rest it for a full {{fact:start.crank_long}}. If the engine fires for a moment and then falls silent, do not go on trying: preheat it first."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "على اللوحة: المفتاح الرئيسي والمنارة ومفتاح الإشعال والخليط وشريط مؤشرات المحرك",
+      "label_en": "On the panel: the master switch, the beacon, the ignition switch, the mixture and the engine strip",
+      "panel": "nxi",
+      "hotspots": [
+        "master_switch",
+        "electrical_switches",
+        "ignition_switch",
+        "mixture",
+        "eis_strip"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "بعد أن يدور المحرك",
+      "heading_en": "Once the engine is running",
+      "text": "راقب ضغط الزيت أولاً. في الجو الدافئ يجب أن يبدأ بالظهور خلال {{fact:oil.show_warm}}، وفي البرد الشديد خلال نحو {{fact:oil.show_cold}}. فإن لم يظهر فأوقف المحرك وابحث عن السبب.\n\nثم قد ترى الضغط عالياً، قريباً من أعلى المقياس، لأن الزيت ما زال ثخيناً. ينزل إلى القوس الأخضر كلما دفئ الزيت.\n\nاترك المحرك يدفأ {{fact:cold.warm_time}} عند {{fact:cold.warm_rpm}}، ولا تستعجل الدفء برفع الدورات. وفي البرد الشديد قد لا تصل حرارة الزيت إلى القوس الأخضر قبل الإقلاع. حينها يعطيك الدليل علامة أخرى: ارفع الدورات عدة مرات. إذا تسارع المحرك بسلاسة، وبقي ضغط الزيت طبيعياً وثابتاً، فالمحرك جاهز.",
+      "text_en": "Watch the oil pressure first. In warm weather it should begin to show within {{fact:oil.show_warm}}, and in very cold weather within about {{fact:oil.show_cold}}. If it does not show, stop the engine and look for the cause.\n\nThen you may see a high pressure, near the top of the scale, because the oil is still thick. It comes down to the green arc as the oil warms.\n\nLet the engine warm for {{fact:cold.warm_time}} at {{fact:cold.warm_rpm}}, and do not hurry the warming by raising the RPM. In severe cold the oil temperature may not reach the green arc before takeoff. Then the handbook gives you another sign: raise the RPM several times. If the engine accelerates smoothly and the oil pressure stays normal and steady, the engine is ready."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على المجسم: مدخلي هواء التبريد ومبرّد الزيت وشمعات الإشعال والبطارية ومقبس الكهرباء الخارجية",
+      "label_en": "Show on the model: the cooling air inlets, the oil cooler, the spark plugs, the battery and the external power receptacle",
+      "parts": [
+        "cooling_air_inlet",
+        "oil_cooler",
+        "spark_plug",
+        "battery",
+        "external_power_receptacle"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "المروحة والفرامل والبطارية",
+      "title_en": "The propeller, the brakes and the battery",
+      "text": "ينصح الدليل في الصباح البارد بتدوير المروحة باليد عدة أدوار ليلين الزيت، عكس دورانها الطبيعي، حتى لا تعمل وصلة الدفع (Impulse coupling) فتأتي شرارة. لا تفعل هذا قبل أن يدربك مدربك عليه، وعامل المروحة دائماً كأن المغانيط تعمل.\n\nوعند الوقوف لا تثبّت فرامل الوقوف وهي رطبة في البرد، فقد تتجمد: استعمل سدادات العجلات واربط الطائرة. واترك البطارية مشحونة، فالفارغة تتجمد قبل المشحونة.",
+      "text_en": "On a cold morning the handbook advises turning the propeller by hand for several turns to loosen the oil, against its normal rotation, so that the impulse coupling does not act and give a spark. Do not do this before your instructor has trained you for it, and always treat the propeller as if the magnetos were on.\n\nWhen you park, do not set the parking brake while it is damp in the cold, because it may freeze: use wheel chocks and tie the airplane down. And leave the battery charged, because a flat battery freezes before a charged one."
+    },
+    {
+      "type": "check",
+      "q_ar": "حاولت ثلاث مرات في صباح بارد. في الأولى اشتعل المحرك لحظات، وبعدها لم يعط شيئاً. يقول زميلك: مرة رابعة، فالبطارية ما زالت بخير. بماذا تجيبه؟",
+      "q_en": "You tried three times on a cold morning. The first time the engine fired for a moment, and after that it gave nothing. Your colleague says: a fourth time, the battery is still fine. What do you answer?",
+      "a_ar": "لا. الاشتعال القصير ترك بخار ماء، والغالب أنه تجمد على الشمعات. المحاولة الرابعة تأكل البطارية وتسخن البادئ ولا تعطي شرارة. نسخّن المحرك أولاً، ثم نحاول.",
+      "a_en": "No. The short firing left water vapor behind, and most likely it froze on the plugs. A fourth attempt eats the battery and heats the starter and gives no spark. We preheat the engine first, then try."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تكرر البادئ بدل أن تسخّن. وأن تدفئ رؤوس الأسطوانات وتنسى الزيت ومبرّده. وأن تترك المدفأة وحدها. وأن ترفع الدورات لتدفئ المحرك أسرع، والزيت لم يصل بعد إلى كل المحامل. وأن تظن أن هذا الدرس لبلاد الثلج فقط: في ليالي الشتاء الصافية تنزل الحرارة تحت التجمد في بلاد حارة الصيف أيضاً.",
+      "text_en": "Repeating the starter instead of preheating. Warming the cylinder heads and forgetting the oil and its cooler. Leaving the heater alone. Raising the RPM to warm the engine faster while the oil has not yet reached every bearing. And thinking this lesson is only for snowy countries: on clear winter nights the temperature falls below freezing in countries with hot summers too."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "البرد يثخن الزيت ويضعف البطارية ويقلل بخار الوقود ويجمد الماء. سخّن المحرك وزيته قبل البادئ، بلا لهب. وإن اشتعل ثم مات فلا تكرر: قد يكون الصقيع على الشمعات. وبعد التشغيل راقب ضغط الزيت، وامنح المحرك وقتاً ليدفأ.",
+      "text_en": "Cold thickens the oil, weakens the battery, reduces fuel vapor and freezes water. Preheat the engine and its oil before the starter, without a flame. And if it fires and then dies, do not repeat: there may be frost on the plugs. After the start watch the oil pressure, and give the engine time to warm."
+    }
+  ],
+  "key_terms": [
+    "engine_preheat",
+    "priming",
+    "starter",
+    "starter_duty_cycle",
+    "spark_plug",
+    "spark_plug_gap",
+    "frost",
+    "water_vapor",
+    "oil_cooler",
+    "viscosity",
+    "impulse_coupling",
+    "master_switch"
+  ],
+  "facts_used": [
+    "cold.preheat_f",
+    "temp.water_freeze_f",
+    "start.crank_on",
+    "start.crank_rest",
+    "start.crank_long",
+    "oil.show_warm",
+    "oil.show_cold",
+    "cold.warm_time",
+    "cold.warm_rpm",
+    "temp.water_freeze_c"
+  ],
+  "parts": [
+    "cooling_air_inlet",
+    "oil_cooler",
+    "spark_plug",
+    "battery",
+    "external_power_receptacle",
+    "starter_motor",
+    "propeller"
+  ],
+  "cockpit": [
+    "master_switch",
+    "electrical_switches",
+    "ignition_switch",
+    "mixture",
+    "eis_strip",
+    "parking_brake"
+  ],
+  "quiz": [
+    {
+      "q_ar": "لماذا يسكت محرك اشتعل لحظات في البرد ثم لا يعطي شرارة بعدها؟",
+      "q_en": "Why does an engine that fired for a moment in the cold then give no spark?",
+      "choices_ar": [
+        "لأن الوقود نفد من الخزانات",
+        "لأن المروحة ثقلت",
+        "لأن بخار الماء من الاحتراق تجمد على فجوات الشمعات",
+        "لأن الزيت صار أخف"
+      ],
+      "choices_en": [
+        "Because the tanks ran out of fuel",
+        "Because the propeller became heavier",
+        "Because water vapor from the burning froze on the plug gaps",
+        "Because the oil became thinner"
+      ],
+      "answer": 2,
+      "explain_ar": "الصقيع يسد الفجوة فيتسرب الجهد. الحل هو التسخين لا التكرار.",
+      "explain_en": "Frost fills the gap and the voltage leaks away. The cure is preheat, not repetition."
+    },
+    {
+      "q_ar": "أين يدخل الهواء الدافئ من المدفأة إلى المحرك؟",
+      "q_en": "Where does the warm air from the heater enter the engine compartment?",
+      "choices_ar": [
+        "من مدخلي هواء التبريد خلف المروحة",
+        "من ماسورة العادم",
+        "من فتحة هواء المقصورة",
+        "من فتحة ملء الزيت"
+      ],
+      "choices_en": [
+        "Through the two cooling air inlets behind the propeller",
+        "Through the tailpipe",
+        "Through the cabin air vent",
+        "Through the oil filler"
+      ],
+      "answer": 0,
+      "explain_ar": "ومن هناك يمر على الأسطوانات. واترك له وقتاً حتى يدفأ حوض الزيت ومبرّده.",
+      "explain_en": "From there it passes over the cylinders. Give it time until the oil sump and cooler are warm."
+    },
+    {
+      "q_ar": "شغّلت المحرك في برد شديد، ومضت دقيقة ونصف ولم يظهر أي ضغط زيت. ماذا تفعل؟",
+      "q_en": "You started the engine in severe cold, a minute and a half has passed and no oil pressure shows. What do you do?",
+      "choices_ar": [
+        "ترفع الدورات ليصل الزيت أسرع",
+        "توقف المحرك وتبحث عن السبب",
+        "تنتظر حتى تدفأ المقصورة",
+        "تقلع لأن الهواء سيبرد الزيت"
+      ],
+      "choices_en": [
+        "Raise the RPM so the oil arrives faster",
+        "Stop the engine and look for the cause",
+        "Wait until the cabin is warm",
+        "Take off because the air will cool the oil"
+      ],
+      "answer": 1,
+      "explain_ar": "حتى في البرد الشديد يجب أن يبدأ الضغط بالظهور خلال نحو دقيقة. والدوران بلا زيت يتلف المحرك.",
+      "explain_en": "Even in severe cold the pressure should begin to show within about a minute. Turning without oil ruins the engine."
+    },
+    {
+      "q_ar": "قبل أن توصل الكهرباء الخارجية بالمقبس في 172S، كيف يكون المفتاح الرئيسي؟",
+      "q_en": "Before you connect external power to the receptacle of a 172S, how is the master switch set?",
+      "choices_ar": [
+        "BAT فقط على ON",
+        "ALT فقط على ON",
+        "القسمان على ON",
+        "القسمان ALT وBAT على OFF"
+      ],
+      "choices_en": [
+        "Only BAT on ON",
+        "Only ALT on ON",
+        "Both sections ON",
+        "Both ALT and BAT sections OFF"
+      ],
+      "answer": 3,
+      "explain_ar": "هكذا يطلب الدليل قبل التوصيل.",
+      "explain_en": "That is what the handbook requires before connecting."
+    },
+    {
+      "q_ar": "البرد شديد، والمحرك دفئ عدة دقائق، وحرارة الزيت لم تبلغ القوس الأخضر. ما العلامة التي يعطيها الدليل على الجاهزية؟",
+      "q_en": "It is very cold, the engine has warmed for several minutes, and the oil temperature has not reached the green arc. What sign of readiness does the handbook give?",
+      "choices_ar": [
+        "أن تسخن المروحة",
+        "أن تنطفئ المنارة",
+        "أن يتسارع المحرك بسلاسة وضغط الزيت طبيعي وثابت",
+        "أن تمضي ساعة كاملة"
+      ],
+      "choices_en": [
+        "That the propeller gets warm",
+        "That the beacon goes out",
+        "That the engine accelerates smoothly with a normal, steady oil pressure",
+        "That a full hour passes"
+      ],
+      "answer": 2,
+      "explain_ar": "التسارع السلس مع ضغط ثابت يعني أن الزيت يجري كما يجب.",
+      "explain_en": "Smooth acceleration with steady pressure means the oil is flowing as it should."
+    }
+  ],
+  "sources": [
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Cold Weather Operation, pp. 4-48 to 4-49; Starting Engine and Recommended Starter Duty Cycle, p. 4-26"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 9, Supplement 8, Cold Soak, p. S8-19 (moisture of combustion freezing on the plugs; warm air into the cooling inlets; no open flame)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, External Power Receptacle, pp. 7-52 to 7-53; oil pressure in cold weather, p. 7-32"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 8, Parking, p. 8-11; Flyable Storage (a charged battery does not freeze), p. 8-13"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 2, Engine Starting, p. 2-16"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 7, oil systems and engine cooling, pp. 7-16 to 7-17; fuel contamination, p. 7-27; electrical system, p. 7-30"
+    },
+    {
+      "id": "PP",
+      "loc": "Glossary, Ice bridging, p. G-15; Chapter 4, pp. 4-7 and 4-26 (moisture conducts electricity); Chapter 6, pp. 6-2 to 6-3 (cold oil); Chapter 10, Engine Warm-Up, pp. 10-25 to 10-26"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 9, lead-acid batteries, p. 9-22"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "حد التسخين المسبق {{fact:cold.preheat_f}}",
+      "reason": "رقم جديد من دليل 172S، ص 4-48. الصفحة تكتب معه ناقص ست درجات مئوية، والملحق الرابع يكتب ناقص سبع للحد نفسه، لذلك نعرض الفهرنهايت فقط حتى المراجعة."
+    },
+    {
+      "claim_ar": "مدد البادئ والراحة وظهور ضغط الزيت",
+      "reason": "أرقام جديدة من دليل 172S، ص 4-26."
+    },
+    {
+      "claim_ar": "مدة الدفء ودوراته",
+      "reason": "أرقام جديدة من دليل 172S، ص 4-49."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

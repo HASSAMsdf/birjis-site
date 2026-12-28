@@ -1,0 +1,30 @@
+[
+ {
+  "id": "decompression_sickness",
+  "en": "Decompression sickness (DCS)",
+  "ar": "مرض تخفيف الضغط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فقاعات غاز، أغلبه نيتروجين، تتكون في الجسم حين ينقص الضغط. PHAK p. 17-18؛ AIM 8-1-2d, pp. 8-1-5 to 8-1-6"
+ },
+ {
+  "id": "dissolved_nitrogen",
+  "en": "Dissolved nitrogen (in the body)",
+  "ar": "النيتروجين الذائب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ غاز خامل يبقى ذائباً في سوائل الجسم وأنسجته. PHAK p. 17-18"
+ },
+ {
+  "id": "decompression_stop",
+  "en": "Decompression stop (controlled ascent)",
+  "ar": "وقفة تخفيف الضغط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وقفة في صعود الغواص المنظّم. AIM 8-1-2d2, p. 8-1-6؛ PHAK p. 17-19"
+ },
+ {
+  "id": "bends_pain",
+  "en": "The bends (joint pain of DCS)",
+  "ar": "ألم المفاصل من تخفيف الضغط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أكثر أعراض مرض تخفيف الضغط شيوعاً. PHAK p. 17-18 and Figure 17-10, p. 17-19"
+ }
+]

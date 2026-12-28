@@ -1,0 +1,350 @@
+{
+ "id": "P285",
+ "track": "pilot",
+ "section": 1,
+ "module": "P30",
+ "order": 285,
+ "title_ar": "التشتت والقمرة الهادئة",
+ "title_en": "Distraction and the sterile flight deck",
+ "acs": [
+  "I.H",
+  "II.B"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "تشرح كيف يصرف شيء صغير انتباهك عن قيادة الطائرة.",
+  "تحدد أوقات القمرة الهادئة في رحلتك، وما الذي يدخلها دائماً.",
+  "تعيد انتباهك بالترتيب: قُد، ثم انظر إلى الخارج، ثم اسأل هل يجب الآن.",
+  "تتفق مع ركابك على وقت الكلام قبل تشغيل المحرك."
+ ],
+ "objectives_en": [
+  "Explain how a small thing takes your attention away from flying the airplane.",
+  "Set the sterile times of your flight, and say what may always come in.",
+  "Bring your attention back in order: fly, then look outside, then ask whether it must be now.",
+  "Agree with your passengers on the time for talk before the engine starts."
+ ],
+ "summary_ar": "شيء تافه يصرف عينك عن الطيران، ثم يحدث ما هو أكبر منه. تتعلم هنا كيف يعمل التشتت، ومتى تجعل القمرة هادئة في المغادرة والوصول، وماذا يدخلها دائماً، وكيف تعود إلى القيادة إذا شتتك شيء.",
+ "summary_en": "Something trivial takes your eyes off flying, and then something bigger happens. Here you learn how distraction works, when to keep the flight deck sterile on departure and arrival, what may always come in, and how to get back to flying when something distracts you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ينطفئ مصباح صغير في لوحة الأجهزة وأنت تصعد بعد الإقلاع. المصباح لا يؤثر في الطيران أبداً. لكنك تنظر إليه، وتضغطه، وتفكر فيه، والأنف يهبط قليلاً قليلاً، وطائرة أخرى أمامك لا تراها.\n\nكثير من الحوادث بدأ هكذا: شيء تافه صرف الطيار عن الطيران. عرّفك الدرس P071 بإدارة عبء العمل، وهنا تتعلم كيف يعمل التشتت (Distraction)، وكيف تمنعه في أشد دقائق الرحلة عملاً.",
+   "text_en": "A small lamp on the panel goes out while you are climbing after takeoff. The lamp has no effect on the flight at all. But you look at it, press it, think about it, and the nose drops little by little, and there is another airplane ahead that you do not see.\n\nMany accidents began like this: something trivial took the pilot away from flying. Lesson P071 introduced workload management. Here you learn how distraction works, and how to keep it out of the busiest minutes of the flight."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يعمل التشتت؟",
+   "heading_en": "How does distraction work?",
+   "text": "انتباهك مثل ضوء كشاف: قوي، لكنه يقع على مكان واحد. قدرتك على معالجة المعلومات محدودة، وما يزيد عليها يضيع دون أن تشعر. فإذا وقع الضوء على المصباح المنطفئ خرج منه الأنف والسرعة والسماء.\n\nوأخطر أشكاله تثبّت الانتباه (Fixation): أن يعلق الضوء بشيء واحد (راجع الدرس P287). ثم تحتاج عينك وقتاً حين تعود من قريب إلى بعيد حتى تتضح السماء من جديد. ليس المصباح ما يؤذيك، بل ما تتوقف عن فعله وأنت تنظر إليه.",
+   "text_en": "Your attention is like a searchlight: strong, but it falls on one place. You can process only so much information, and what is beyond that is lost without your feeling it. When the light falls on the dead lamp, the nose, the airspeed and the sky go out of it.\n\nIts most dangerous form is fixation: the light sticks to one thing (see lesson P287). Then, when your eye goes back from near to far, it needs time before the sky is clear again. The lamp does you no harm; what you stop doing while you look at it does."
+  },
+  {
+   "type": "steps",
+   "title": "من أين يأتي؟",
+   "title_en": "Where does it come from?",
+   "items": [
+    "من داخل القمرة: راكب يسأل، وهاتف يرن، وقلم يسقط، وجهاز لوحي يحتاج لمسة.",
+    "من الطائرة: مصباح، أو قراءة غريبة، أو باب ينفتح (راجع الدرس P257).",
+    "من الشاشات: تبرمج وجهة جديدة، فتبقى عينك في الداخل أكثر مما تظن.",
+    "من رأسك: مشكلة في البيت، أو خطأ وقع قبل دقائق وما زلت تفكر فيه."
+   ],
+   "items_en": [
+    "From inside the cockpit: a passenger asks, a phone rings, a pencil falls, a tablet needs a touch.",
+    "From the airplane: a lamp, an odd reading, or a door that opens (see lesson P257).",
+    "From the displays: you program a new destination, and your eye stays inside longer than you think.",
+    "From your own head: a problem at home, or a mistake made minutes ago that you are still thinking about."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القمرة الهادئة",
+   "heading_en": "The sterile flight deck",
+   "text": "الحل الأول أن تمنع التشتت قبل أن يأتي. القمرة الهادئة (Sterile flight deck) وقت متفق عليه: لا كلام ولا عمل إلا ما يخص الطيران الآن. وهي نفسها حجرة القيادة المعقمة (Sterile cockpit) في الدرسين P071 وP192.\n\nمتى؟ ينصح كتاب إدارة الطيران الفيدرالية (FAA) طيار الطيران العام بها مرتين: من بدء المغادرة حتى أول ارتفاع وسطي والخروج من منطقة المطار، ثم في الوصول من بداية الاقتراب أو النزول إليه. وأضف إليهما الدرج على الأرض (Taxiing): قوائم التحقق تعملها والطائرة واقفة، وبعد الهبوط لا كلام جانبي حتى تخلي المدرج وتقف.\n\nهذه نصيحة من كتاب أمريكي نستعملها مثالاً. قواعد بلدك في دليل الطيران AIP الخاص به، وقد تضع مدرستك وقتاً أطول.",
+   "text_en": "The first answer is to keep distraction out before it comes. The sterile flight deck is an agreed time with no talk and no work except what concerns flying now. It is the same thing as the sterile cockpit in lessons P071 and P192.\n\nWhen? The book of the Federal Aviation Administration (FAA) advises the general aviation pilot to use it twice: from departure until the first intermediate altitude and clear of the airport area, and then on arrival from the start of the approach or the descent to it. Add taxiing to these: do checklists with the airplane stopped, and after landing no side talk until you are clear of the runway and stopped.\n\nThis is advice from an American book, used here as an example. The rules of your own country are in its AIP, and your school may set a longer time."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "lamp_and_domes",
+   "caption": "مصباح صغير يشغل عينك، ثم رحلة كاملة بقمرة هادئة",
+   "caption_en": "A small lamp takes your eyes, then a whole flight with a sterile flight deck",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "تصعد بعد الإقلاع وعينك في الخارج تمسح السماء، فترى طائرة أخرى بعيدة.",
+     "text_en": "You climb after takeoff with your eyes outside sweeping the sky, and you see another airplane far off."
+    },
+    {
+     "at": 0.125,
+     "show": 0.235,
+     "text": "ينطفئ مصباح صغير في لوحة الأجهزة، فتدخل عينك إليه وتبقى عنده، ولا أحد ينظر إلى الخارج.",
+     "text_en": "A small lamp on the panel goes out, your eye goes in to it and stays there, and nobody looks outside."
+    },
+    {
+     "at": 0.25,
+     "show": 0.385,
+     "text": "يهبط الأنف وتنزل تحت مسارك، والطائرة الأخرى تقترب. المصباح لم يفعل ذلك، بل انشغالك به.",
+     "text_en": "The nose drops, you sink below your path, and the other airplane comes nearer. The lamp did not do that; your attention to it did."
+    },
+    {
+     "at": 0.4,
+     "show": 0.51,
+     "text": "تقود أولاً: عينك إلى الخارج، والأنف إلى مكانه، فتعود إلى مسارك. والمصباح ينتظر.",
+     "text_en": "You fly first: eyes outside, the nose back in its place, and you return to your path. The lamp waits."
+    },
+    {
+     "at": 0.53,
+     "show": 0.655,
+     "text": "والآن الرحلة كلها: القمرة هادئة قرب الأرض، في المغادرة وفي الوصول، حيث العمل أكثر.",
+     "text_en": "Now the whole flight: the flight deck is sterile near the ground, on departure and on arrival, where the work is greatest."
+    },
+    {
+     "at": 0.67,
+     "show": 0.835,
+     "text": "سؤال الراكب ينتظر وأنت تصعد، فإذا خرجت من منطقة المطار واستويت أجبته.",
+     "text_en": "The passenger's question waits while you climb; once you are out of the airport area and level, you answer it."
+    },
+    {
+     "at": 0.85,
+     "text": "في الوصول هدوء من جديد، وكلمة واحدة تدخل فوراً: «طائرة هناك!». فتنظر إليها وتراها.",
+     "text_en": "On arrival it is quiet again, and one word comes in at once: \"Traffic there!\" You look and see it.",
+     "show": 0.925
+    },
+    {
+     "at": 0.95,
+     "text": "مرت الطائرة الأخرى فوقك. تكمل وتهبط، والقمرة هادئة حتى تقف.",
+     "text_en": "The other airplane has passed above you. You go on and land, and the flight deck stays sterile until you stop."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "هادئة لا تعني صامتة عن الخطر",
+   "title_en": "Quiet does not mean silent about danger",
+   "text": "قل للراكب قبل الرحلة: «إن رأيت طائرة، أو دخاناً، أو باباً مفتوحاً، أو شعرت بسوء، فتكلم فوراً، في أي وقت». السلامة تدخل دائماً. الذي ينتظر هو الأسئلة والصور والقصص، وتعطيه أنت وقتها حين يخف العمل.",
+   "text_en": "Tell the passenger before the flight: \"If you see an airplane, smoke or an open door, or if you feel unwell, speak at once, at any time.\" Safety always comes in. What waits is questions, photos and stories, and you give them their time when the work is light."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: لوحة الصوت بين الشاشتين",
+   "label_en": "Show in the cockpit: the audio panel between the displays",
+   "panel": "nxi",
+   "hotspots": [
+    "audio_panel"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "السيسنا 172S تساعدك",
+   "heading_en": "The Cessna 172S helps you",
+   "text": "في السيسنا 172S ذات الشاشتين تختار من لوحة الصوت وضعاً يعزل اتصال المقاعد، فتسمع البرج ولا تسمع حديث الركاب. اتفق معهم عليه أولاً، واعرف كيف يصلون إليك إن رأوا خطراً، بلمسة على الكتف مثلاً. وفي الطائرة نفسها مدخل يشغّل الموسيقى في السماعات: اتركه لوقت الطيران المستوي، أو لا تستعمله.",
+   "text_en": "In the Cessna 172S with two displays you can choose a mode on the audio panel that isolates the seat-to-seat intercom, so you hear the tower and not the passengers' talk. Agree on it with them first, and know how they will reach you if they see a danger, with a touch on the shoulder for example. The same airplane has a jack that plays music in the headsets: leave it for level cruise, or do not use it."
+  },
+  {
+   "type": "steps",
+   "title": "إذا جاءك التشتت رغم ذلك",
+   "title_en": "If a distraction comes anyway",
+   "items": [
+    "قُد الطائرة أولاً: الأنف والسرعة والاتجاه.",
+    "انظر إلى الخارج قبل أن تنظر إلى الشيء الصغير.",
+    "اسأل: هل يجب أن يحدث الآن؟ المصباح ينتظر، والراكب ينتظر، والقلم يبقى على الأرضية.",
+    "إن وجب، فخذه على لقطات قصيرة: نظرة إلى الداخل، ثم نظرة أطول إلى الخارج.",
+    "إن قاطعك أثناء قائمة تحقق، فارجع إلى آخر بند أنت متأكد منه، وإن شككت فابدأها من جديد."
+   ],
+   "items_en": [
+    "Fly the airplane first: the nose, the airspeed and the heading.",
+    "Look outside before you look at the small thing.",
+    "Ask: must it be now? The lamp can wait, the passenger can wait, the pencil stays on the floor.",
+    "If it must, take it in short looks: a glance inside, then a longer one outside.",
+    "If it broke into a checklist, go back to the last item you are sure of; if in doubt, start it again."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على الاقتراب النهائي، وانفتح باب الراكب بصوت عالٍ. ماذا تفعل بالباب؟",
+   "q_en": "You are on final approach and the passenger door pops open with a loud noise. What do you do about the door?",
+   "a_ar": "لا شيء الآن. أقود الطائرة، وأكمل قائمة الهبوط، وأهبط هبوطاً عادياً، ثم أغلقه وأنا واقف على الأرض. الباب المفتوح لا يكاد يسبب حادثاً، بل انشغال الطيار به.",
+   "a_en": "Nothing now. I fly the airplane, finish the landing checklist, make a normal landing, and close it when I am stopped on the ground. An open door almost never causes an accident; the pilot's distraction by it does."
+  },
+  {
+   "type": "steps",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "items": [
+    "تجيب الراكب بأدب في لحظة الإقلاع، بدل أن تكون قد اتفقت معه قبلها.",
+    "تحل المشكلة الصغيرة حتى آخرها، ثم تتذكر أنك تطير.",
+    "تؤجل برمجة الشاشات إلى ما بعد الإقلاع، وكان وقتها على الأرض.",
+    "تجعل القمرة هادئة إلى حد أن الراكب يخاف أن يخبرك بخطر."
+   ],
+   "items_en": [
+    "Politely answering the passenger at the moment of takeoff, instead of having agreed with him beforehand.",
+    "Working on the small problem to the very end, then remembering that you are flying.",
+    "Leaving the programming of the displays until after takeoff, when its time was on the ground.",
+    "Making the cockpit so quiet that the passenger is afraid to tell you about a danger."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التشتت لا يهاجم الطائرة، بل يصرف عينك عنها. اجعل القمرة هادئة قرب الأرض، وأعطِ الكلام وقته في الأعلى، ودع كلمة السلامة تدخل دائماً. وإذا شتتك شيء فقُد الطائرة أولاً، ثم انظر إلى الخارج، ثم اسأل: هل يجب الآن؟",
+   "text_en": "Distraction does not attack the airplane; it takes your eyes off it. Keep the cockpit quiet near the ground, give talk its time up high, and always let the word of safety in. If something distracts you, fly first, then look outside, then ask whether it must be now."
+  }
+ ],
+ "key_terms": [
+  "sterile_cockpit",
+  "distraction",
+  "attention_fixation",
+  "workload_management",
+  "situational_awareness",
+  "passenger_briefing",
+  "checklist"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "audio_panel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ينطفئ مصباح صغير في لوحة الأجهزة وأنت تصعد بعد الإقلاع. ما أول ما تفعله؟",
+   "q_en": "A small lamp on the panel goes out as you climb after takeoff. What do you do first?",
+   "choices_ar": [
+    "تضغط المصباح لتتأكد",
+    "تبحث عن القاطع",
+    "تقود الطائرة وتنظر إلى الخارج",
+    "تعود فوراً للهبوط"
+   ],
+   "choices_en": [
+    "Press the lamp to check it",
+    "Look for the circuit breaker",
+    "Fly the airplane and look outside",
+    "Turn back at once to land"
+   ],
+   "answer": 2,
+   "explain_ar": "المصباح ينتظر. الأنف والسرعة والسماء لا تنتظر.",
+   "explain_en": "The lamp can wait. The nose, the airspeed and the sky cannot."
+  },
+  {
+   "q_ar": "متى تطلب القمرة الهادئة؟",
+   "q_en": "When do you ask for a sterile flight deck?",
+   "choices_ar": [
+    "في المغادرة وفي الوصول، حيث العمل أكثر",
+    "في الطيران المستوي فقط",
+    "طوال الرحلة، من أولها إلى آخرها",
+    "حين يزعجك الراكب فقط"
+   ],
+   "choices_en": [
+    "On departure and on arrival, where the work is greatest",
+    "Only in level cruise",
+    "For the whole flight, from beginning to end",
+    "Only when the passenger annoys you"
+   ],
+   "answer": 0,
+   "explain_ar": "قرب الأرض العمل كثير والوقت قليل. في الأعلى يخف العمل، وهناك تجيب عن الأسئلة.",
+   "explain_en": "Near the ground there is much work and little time. Up high the work is lighter, and that is where you answer questions."
+  },
+  {
+   "q_ar": "في وقت القمرة الهادئة رأى الراكب طائرة قريبة. ماذا يفعل؟",
+   "q_en": "During the sterile time the passenger sees an airplane close by. What does he do?",
+   "choices_ar": [
+    "ينتظر حتى الطيران المستوي",
+    "يكتبها لك على ورقة",
+    "يسأل هل يجوز له الكلام",
+    "يخبرك فوراً ويشير إليها"
+   ],
+   "choices_en": [
+    "Wait until level cruise",
+    "Write it on paper for you",
+    "Ask whether he may speak",
+    "Tell you at once and point to it"
+   ],
+   "answer": 3,
+   "explain_ar": "كلمة السلامة تدخل في أي وقت، وهذا ما تقوله له قبل الرحلة.",
+   "explain_en": "The word of safety comes in at any time, and that is what you tell him before the flight."
+  },
+  {
+   "q_ar": "لماذا تؤذيك نظرة طويلة إلى الشاشة حتى لو كانت المعلومة مفيدة؟",
+   "q_en": "Why does a long look at a display hurt you even when the information is useful?",
+   "choices_ar": [
+    "لأن الشاشة تخطئ دائماً",
+    "لأن ما هو خارج انتباهك يتغير ولا تراه",
+    "لأن الضوء يتعب المحرك",
+    "لأن النظر إلى الداخل ممنوع"
+   ],
+   "choices_en": [
+    "Because the display is always wrong",
+    "Because what is outside your attention changes and you do not see it",
+    "Because the light strains the engine",
+    "Because looking inside is forbidden"
+   ],
+   "answer": 1,
+   "explain_ar": "الانتباه يقع على مكان واحد، وعينك تحتاج وقتاً حين تعود إلى البعيد.",
+   "explain_en": "Attention falls on one place, and your eye needs time when it goes back to far things."
+  },
+  {
+   "q_ar": "قاطعك اتصال وأنت في وسط قائمة تحقق، ولا تتذكر أين وقفت. ماذا تفعل؟",
+   "q_en": "A radio call breaks into the middle of a checklist and you do not remember where you stopped. What do you do?",
+   "choices_ar": [
+    "تكمل من البند الذي تظن أنك وصلته",
+    "تترك القائمة لأن معظمها تم",
+    "تبدأ القائمة من جديد",
+    "تطلب من الراكب أن يتذكر"
+   ],
+   "choices_en": [
+    "Go on from the item you think you reached",
+    "Leave the checklist, as most of it is done",
+    "Start the checklist again",
+    "Ask the passenger to remember"
+   ],
+   "answer": 2,
+   "explain_ar": "البند الذي تقفز عنه هو الذي لا تعرف أنك قفزت عنه.",
+   "explain_en": "The item you skip is the one you do not know you skipped."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Obstacles to Maintaining Situational Awareness and Workload Management, p. 2-24; Managing Risks (sterile flight deck, SAFETY list), p. 2-25; Chapter 14, pp. 14-30, 14-32 and 14-36 (scan, taxi, after landing)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 1, pp. 1-10 to 1-11 (scan for other aircraft); Chapter 2, Task Management, p. 2-14; Chapter 18, p. 18-17 (door open in flight)"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-4-15 g, Scanning Techniques for Traffic Avoidance, p. 4-4-17"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, p. 8 (distractions); Area II, Task B, p. 12 (passenger distractions, sterile aircraft)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Auxiliary Audio Input Jack, p. 7-68 (intercom isolation modes on the audio panel)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وقت القمرة الهادئة في المغادرة والوصول.",
+   "reason": "نصيحة من PHAK ص 2-25 للطيران العام، لا قاعدة ملزمة لطيار 172. يصفها الكتاب بأنها صامتة تماماً، ثم يطلب من الراكب أن يبلغ عن الطائرات، فجمعنا الاثنين."
+  },
+  {
+   "claim_ar": "عزل اتصال المقاعد من لوحة الصوت في 172S.",
+   "reason": "دليل الطائرة ص 7-68 يذكر أوضاع العزل ولا يشرح أزرارها. اسم الزر وما يسمعه الركاب يُراجَعان في دليل لوحة الصوت."
+  },
+  {
+   "claim_ar": "الرجوع إلى آخر بند مؤكد في قائمة التحقق أو البدء من جديد.",
+   "reason": "ممارسة تعليمية معروفة، ولم نفتح لها صفحة بنصها في المكتبة. يؤكدها المدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
