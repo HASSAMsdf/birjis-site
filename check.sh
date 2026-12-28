@@ -58,7 +58,8 @@ step pool   400 'node tests/cockpit_shell_test.js'   # the Cessna's one 3D cockp
 step pool   170 'node tests/cockpit_unify_test.js phone'   # the one cockpit as a student meets it, in the published copy: every way in, both screens on from the first look, one scene for explore, fly and checklist, no button over another in the six states, a whole circuit flown inside the app
 step pool   170 'node tests/cockpit_unify_test.js ipad'
 step pool   170 'node tests/cockpit_unify_test.js desk'
-step pool   400 'node tests/flight_overlay_test.js'   # the touch controls and the pilot's camera on four screens: both displays readable, nothing over them, nor over another control; the 83 lesson hotspots
+step pool   800 'node tests/flight_overlay_test.js'   # the touch controls and the pilot's camera on four screens and at the eight sizes the page has inside the app, with real fingers: both displays readable, nothing over them, nor over another control; the 83 lesson hotspots
+step pool   420 'I18N_ONLY=words,fly,lists,line,look,alone node tests/flight_i18n_test.js'   # the cockpit in English: no Arabic left on the page, back to the Arabic exactly, the look
 step pool   200 'node tests/flight_embed_test.js'   # the cockpit's page inside the app's frame: the calls and messages of docs/cockpit-unify-contract.md
 step pool   300 'node tests/c172_app_test.js'   # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
 step first   10 'node tools/pages/review_book.mjs'   # the owner's private review copy (local only, never deployed): the labs test opens its app
@@ -90,6 +91,7 @@ step pool   400 'node tests/sim/index.mjs'   # the live cockpit's pure modules i
 step pool  2400 'node tests/flight_cockpit_test.js'   # the live cockpit /c172/flight/: every control from its hit button or sheet, 44 px targets, draw calls per preset, 2017-2022, modes, memory after leaving
 step pool   120 'node tests/flight_sim_hook_test.js'   # window.__sim on the live loop: every method, pause/step determinism, the air start level hands-off 30 s on the PFD, the chocks at run-up RPM, save and restore
 step last   240 'node tests/flight_free_test.js'   # free flight: the start card behind the same check, the world through the windows, the overlay and the hit buttons, keyboard throttle and 3D lever, pause, cameras, settings, crash and «أعد» without a reload, «خروج», the phone's rotate message, a visitor's lock, no other host
+step last    40 'I18N_ONLY=cost node tests/flight_i18n_test.js'   # what the English costs a frame
 step last   275 'node tests/flight_perf_test.js'   # the flight frame budget, CPU x4 (SwiftShader: NOT GPU numbers): draw calls, triangles, one chunk a frame, no paints outside the seat, the adaptive pixel ratio, the ?perf=1 HUD; sim + displays JS reported against 6 ms (over today), under a regression ceiling
 step pool   190 'node tests/flight_circuit_test.js'   # a whole left circuit flown by a pilot script through window.__sim on rwy 27: liftoff, pattern altitude +-100 ft, PAPI 2W2R on final, touchdown in the TDZ and on the centreline, no crash, stopped on the runway
 step pool   285 'node tests/flight_full_test.js'   # the full flight in the page (Phase 6 core 2, mission 9): cold and dark, the walk-around on its cards, start, taxi, run-up, takeoff, circuit, landing, taxi back, shutdown, securing from the mission panel, debrief and logbook, through the real controls with no teleport, flown twice in fresh contexts with the same numbers (deterministic)
