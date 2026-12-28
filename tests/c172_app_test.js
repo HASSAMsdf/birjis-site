@@ -150,7 +150,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(at.ok && at.on === 'CANVAS', 'the chosen oil pump is on screen, clear of the card ' + JSON.stringify(at)); if (at.ok) { await pg.mouse.click(at.x, at.y); await pg.waitForTimeout(400); const k = await pg.evaluate('S.sel'); ok(k === 'c7_oil_pump', 'a tap on it through the faded parts keeps it chosen: ' + k); }
       await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400); const z = await op();
       ok(z.case && z.case[0] >= 0.5 && z.elt && z.elt[0] >= 0.5, 'nothing chosen: the inside parts are solid again ' + JSON.stringify(z)); }
-    await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
+    // a part with two pieces or more (left and right, four grips): its name stands on the piece the camera went to, whole, inside the picture
+    await pg.evaluate('S.xray=false; syncDock()');
+    for (const id of ['c7_control_wheel_grip', 'c7_nav_light_lens']) { await pg.evaluate((k) => select(k), id); await pg.waitForTimeout(500); await pg.waitForFunction('!GL.camState().goalOn', null, { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(150);
+      const t = await pg.evaluate((k) => { const g = document.getElementById('gl').getBoundingClientRect(), e = document.getElementById('tag'), r = () => { const q = e.getBoundingClientRect(); return [q.left - g.left, q.right - g.left, q.top - g.top].map(Math.round); }, P = GL.projectPoint(GL.dbg().c7Near[k][0]), o = { hidden: e.hidden, r: r(), p: [P.x, P.y].map(Math.round), W: Math.round(g.width) };
+        const f = GL.projectPoint; try { o.edge = [3, g.width - 3].map((x) => { GL.projectPoint = () => ({ x, y: 120, ok: true }); updateTag(); return r(); }); GL.projectPoint = () => ({ x: -40, y: 120, ok: true }); updateTag(); o.off = e.hidden; } finally { GL.projectPoint = f; updateTag(); } return o; }, id);
+      ok(!t.hidden && Math.abs((t.r[0] + t.r[1]) / 2 - t.p[0]) <= 3 && t.edge.every((r) => r[0] >= 0 && r[1] <= t.W) && t.off, `the name of ${id} stands on the piece in view, whole even at the edge, and goes away with it ` + JSON.stringify(t)); }
+    await pg.evaluate('clearSel(); S.xray=false; syncDock(); GL.sync()');
     // the pieces move in the viewer's own frame: once the explode (S.ex, eased per page frame) reaches its end, wait for two drawn frames (a slow frame, e.g. while
     // shaders recompile, can take longer than a fixed wait)
     const settle = () => pg.evaluate(() => new Promise((ok) => { GL.kick(); const f0 = GL.info().frame, t0 = performance.now();
