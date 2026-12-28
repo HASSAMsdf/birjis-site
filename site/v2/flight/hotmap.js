@@ -67,7 +67,7 @@ const MAP = {
     "باللوحة الكلاسيكية هذه أضواء صغيرة، وبهذه القمرة تُكتب التنبيهات هنا عند حدوثها.", "On the classic panel these are small lights; this cockpit writes the alerts here when they occur."] },
   tach: { mfd: ["rpm"], note: DIAL }, oil_temp_press: { mfd: ["oil"], note: DIAL }, fuel_qty_l_r: { mfd: ["fuel"], note: DIAL }, egt: { mfd: ["egt"], note: DIAL },
   light_switches_breakers: { ids: ["beacon", "land", "taxi", "nav_lights", "strobe", "cb_bus1_bcn_lt", "cb_bus1_land_lt", "cb_bus2_nav_lts", "cb_bus2_taxi_lt", "cb_bus2_strobe_lts"], note: [
-    "باللوحة الكلاسيكية المفتاح وقاطعه قطعة واحدة، وبهذه القمرة المفاتيح بصف والقواطع بصف.", "On the classic panel a switch and its breaker are one piece; in this cockpit the switches are in one row and the breakers in another."] },
+    "باللوحة الكلاسيكية المفتاح وقاطعه قطعة واحدة، وبهذه القمرة المفاتيح على لوحة والقواطع على لوحة تحتها.", "On the classic panel a switch and its breaker are one piece; in this cockpit the switches are on one plate and the breakers on another under it."] },
   pitot_heat: { ids: ["pitot_heat"], note: SWITCH }, alt_static: { ids: ["alt_static"], note: SWITCH },
   dimmers: { ids: ["dim_displays", "dim_panel", "dim_pedestal", "dim_flood"], note: [
     "أسماء بعض المقابض باللوحة الكلاسيكية تختلف، وهذه مقابض الإضاءة بهذه القمرة.", "Some of the knobs have other names on the classic panel; these are the lighting knobs of this cockpit."] },
