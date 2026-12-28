@@ -4,6 +4,7 @@
 // merge or a new sentence run this file, and write the English of what it names into i18n_words.js (the format is told there).
 // A text is taken as the student sees it: the pieces of a template with each side of its «a ? b : c», «5» in every other hole, cut at
 // its HTML tags, its labels (aria-label, title …) by themselves.
+import { createRequire } from "node:module";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -14,14 +15,14 @@ import { createTranslator, pairsOf, plainOf } from "../../site/v2/flight/i18n.js
 import { simHints } from "../../site/v2/flight/modes.js";
 import { WORDS } from "../../site/v2/flight/i18n_words.js";
 import { makeParams } from "../../sim/params.js";
+import { factOut, loadFacts } from "../../tools/pages/paid.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..") + "/";
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
 const LET = /[\u0620-\u065f\u066e-\u06d3]/, HOLE = "\u0001";
 const CONTROLS = J("data/cockpit-controls.json"), CK = J("content/c172/cockpit.json"), MISSIONS = J("data/missions.json"), WORLD = J("data/world.json");
 const P = makeParams(J("data/c172s-training-values.json"));
-const FACTS = J("content/facts/c172s.json").facts;
-const facts = Array.isArray(FACTS) ? Object.fromEntries(FACTS.map((f) => [f.key, f])) : FACTS;
+const facts = Object.fromEntries(loadFacts().map((f) => [f.key, factOut(f)]));   // as the page has them (birjis:facts, tools/pages/build.mjs)
 const full = () => pairsOf(createTranslator(), { CONTROLS, CK, MISSIONS, WORLD, FACTS: facts, P });
 
 // ---- the texts of a file
@@ -148,4 +149,12 @@ test("the subscriber's texts (content/c172/cockpit-modes.json): every one has it
   (function walk(o, w) { for (const k in o) { const v = o[k], at = `${w}.${k}`; if (typeof v === "string") { if (LET.test(v) && !/note|needs_review|claim/.test(at)) { n++; if (tr.t(plain(v)) == null) miss.push(at); } } else if (v && typeof v === "object") walk(v, at); } })(M, "modes");
   assert.ok(n > 300, `${n} texts`);
   assert.deepEqual(miss, []);
+});
+
+test("no English of the page says a subscriber's sentence (tests/lib/en_probes.cjs: what tests/security_test.mjs looks for in dist/site); write it in other words", () => {
+  const req = createRequire(import.meta.url), { probes } = req("../lib/en_probes.cjs")(), { probeHits } = req("../lib/leak.cjs");
+  const own = [...Object.entries(WORDS).map(([ar, en]) => [ar, String(en)]), ...J("data/cockpit-controls.json").controls.flatMap((c) => [[c.id, c.name_en], [c.id, c.fn_en]])].filter(([, en]) => typeof en === "string");
+  const hits = probeHits(own.map(([, en]) => en), probes.map((p) => p[2])).map(([pi, ti]) => `${own[ti][0]}: the same words as ${probes[pi][0]} ${probes[pi][1]}`);
+  assert.ok(probes.length > 10000, `${probes.length} probes`);
+  assert.deepEqual(hits, []);
 });

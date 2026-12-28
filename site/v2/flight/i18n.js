@@ -103,11 +103,12 @@ export function createTranslator(words = WORDS) {
 const UNESC = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
 const strip = (html) => html.replace(/<[^>]*>/g, "").replace(/&(?:amp|lt|gt|quot|#39);/g, (x) => UNESC[x]);
 /** plainOf(FACTS, P) → (a data text, en) => the words the page shows: the same factHTML of ui.js without its tags; in English a fact
- *  that has words in it («OFF وR …») gives its value_en, unit_en */
+ *  that has words in it («2019 أو 2020») gives its value_en, unit_en, and one without a source yet the English of its «قيد التحقق» */
 export function plainOf(facts, P) {
   const F = facts || {};
   const E = new Proxy({}, { get: (_, k) => { const f = F[k]; return f && { ...f, value: f.value_en ?? f.value, unit: f.unit_en ?? f.unit }; } });
-  return (s, en) => (/\{\{/.test(s) ? strip(factHTML(s, en ? E : F, P || null)) : s);
+  const nr = (html) => html.replace(/>قيد التحقق</g, `>${WORDS["قيد التحقق"]}<`);
+  return (s, en) => (/\{\{/.test(s) ? strip(en ? nr(factHTML(s, E, P || null)) : factHTML(s, F, P || null)) : s);
 }
 
 /** The pairs the public data hold: data = { CONTROLS, CK, MISSIONS, WORLD, FACTS, P } (what main.js already has) */

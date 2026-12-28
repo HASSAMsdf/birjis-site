@@ -851,7 +851,7 @@ export const WORDS = {
   // the controls' notes
   "يختار جهاز الاتصال الذي يرسل عليه زر الإرسال (COM1 أو COM2)، وضوؤه يدل على المختار": "Selects the COM radio the push-to-talk switch transmits on (COM1 or COM2); its light shows the one selected",
   "يعمل بالفاكيوم في هذه النسخة": "Vacuum driven in this version",
-  "يرسم الأفق وحوله شريطي السرعة والارتفاع، وله بطارية داخلية": "Draws the horizon with the airspeed and altitude tapes on its sides, and has an internal battery",
+  "يرسم الأفق وحوله شريطي السرعة والارتفاع، وله بطارية داخلية": "Draws the horizon between an airspeed tape and an altitude tape, and has an internal battery",
   "يضبط ضغط الارتفاع في الجهاز الاحتياطي": "Sets the altimeter setting of the standby unit",
   "لا يبقى على ON بلا BAT: تشغيله يشغّل BAT معه، وإطفاء BAT يطفئه": "Does not stay ON without BAT: turning it on turns BAT on with it, and turning BAT off turns it off",
   "TEST يرجع بنابض إلى OFF حين تتركه، ولمبة TEST الخضراء بجانبه": "TEST springs back to OFF when released; the green TEST lamp is beside it",
@@ -917,7 +917,7 @@ export const WORDS = {
   "وجود تسخين البيتو وموضع مفتاحه في طرازات 172N/P": "whether the 172N/P models have pitot heat, and where its switch is",
   "وجود مصدر الضغط الساكن البديل وموضعه في طرازات 172N/P": "whether the 172N/P models have an alternate static source, and where it is",
   "عدد مقابض التعتيم وتسمياتها في طرازات 172N/P": "the number and names of the dimming knobs in the 172N/P models",
-  "موضع مقبضي التدفئة والتهوية في طرازات 172N/P": "where the cabin heat and cabin air knobs are in the 172N/P models",
+  "موضع مقبضي التدفئة والتهوية في طرازات 172N/P": "where the heating and ventilation knobs are in the 172N/P models",
   "طرازات أجهزة الراديو وترتيبها في طرازات 172N/P": "the radios' models and their order in the 172N/P models",
   "شكل مفتاح التشغيل وتسمياته في الطائرات المزودة بإشعال إلكتروني مزدوج": "the look and labels of the start switch in aircraft with dual electronic ignition",
   "مواقع مفتاح الإشعال وشكله في طرازات 172N/P": "the positions and look of the ignition switch in the 172N/P models",
