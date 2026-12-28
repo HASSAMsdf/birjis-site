@@ -35,7 +35,7 @@ export const BEZELS = [
 ];
 // the flap lever's slot: the first detent below the slot's top, and the step between detents (panel units)
 const FLAP_TOP = 14, FLAP_STEP = 26;
-const TOGGLE_WORDS = 26;   // UI (panel units): the words painted over a toggle switch that stands alone reach this far above it
+const TOGGLE_WORDS = [26, -20, 67];   // UI (panel units): the words painted over a toggle switch that stands alone (STBY BATT, its bracket and the lamp beside it: panelpaint.js) reach this far above it, to its left and to its right
 
 const D2R = Math.PI / 180;
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -190,7 +190,7 @@ export function createLayout(P, controls, opts = {}) {
   }
   function fitPreset(name, els, extra = {}) {
     // a toggle switch that stands alone (STBY BATT): the words painted over it come into the view with it
-    const over = (c) => { if (c.art !== "toggle" || c.group) return []; const f = frame(c); return [-1, 1].map((a) => add(add(f.p, mul(f.right, (a * f.w) / 2)), mul(f.up, f.h / 2 + TOGGLE_WORDS * f.k))); };
+    const over = (c) => { if (c.art !== "toggle" || c.group) return []; const f = frame(c); return [TOGGLE_WORDS[1], TOGGLE_WORDS[2]].map((u) => add(add(f.p, mul(f.right, u * f.k)), mul(f.up, f.h / 2 + TOGGLE_WORDS[0] * f.k))); };
     const list = els.map((c) => ({ id: c.id, stands: frame(c)?.region === "glare", pts: [...Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat(), ...over(c)] })).filter((e) => e.pts.length);
     const pts = list.flatMap((e) => e.pts);
     if (!pts.length) return null;
