@@ -23,7 +23,14 @@
 //                                                a slow frame never skips a flash
 //   lampStates(P, lights, t0, t1) → { nav, beacon, strobe, land, taxi }   which lamps are lit (lights = sys.out.pwr.lights)
 //   lampColours(states) → Float32Array(LAMPS.length × 3)   each lamp's lens colour (linear RGB), lit or dark
-//   discPixels(n, tip) / blobPixels(n) → Uint8Array RGBA   the turning propeller's disc and the ground shadow under the aircraft
+//   discPixels(n, tip) → Uint8Array RGBA   the turning propeller's disc
+//   shadowShape(P) → { fus, wing, tail, fin, caps }   the numbers of the shadow's shader, in the values file's frame (X aft of the spinner
+//        tip, H above the ground of the standing aircraft, Y right; metres). fus = [X, middle H, half height, half width] stations
+//        (FUS_N of them); wing = [root leading edge X, root chord, taper start Y, leading edge's way back, tip chord, tip Y, H,
+//        tan(dihedral)]; tail = [H, half span, root and tip leading edge X, trailing edge X]; fin = six points [X, H] around it, convex;
+//        caps = [[X, H, Y, X, H, Y, radius] …] rods and wheels
+//   shadowPose(P, kin, out) → out   pure, no allocation: the aircraft's 3 × 3 (rows; model x forward, y up, z right → world) and its
+//        spinner tip's ground point, 12 numbers; the same as world_ext.js modelToWorld(P, kin, 0)
 
 import { qToMat, nedToWorld } from "../../../sim/vec.js";
 import { PROP_SPIN } from "../../../sim/aero.js";
@@ -147,18 +154,43 @@ export function discPixels(n = 128, tip = [240, 112, 95]) {
   }
   return px;
 }
-// a soft dark ellipse for the ground under the aircraft (no shadow maps, ق134): alpha falls off as 1 − r² (RGBA, n × n)
-export function blobPixels(n = 64) {
-  const px = new Uint8Array(n * n * 4);
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const u = ((i + 0.5) / n) * 2 - 1, v = ((j + 0.5) / n) * 2 - 1, r2 = u * u + v * v, o = (j * n + i) * 4;
-    px[o] = px[o + 1] = px[o + 2] = 0; px[o + 3] = Math.round(clamp(1 - r2, 0, 1) ** 1.5 * 255);
+
+// ---------------------------------------------------------------------------------------------------- the shadow on the ground (acshadow.js)
+// the counts of the shader's arrays: stations of the body, rods and wheels
+export const FUS_N = 13, CAP_N = 10;
+const lerpAt = (L, x, k) => { for (let i = 1; i < L.length; i++) if (x <= L[i][0]) { const a = L[i - 1], b = L[i], t = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0]))); return a[k] + (b[k] - a[k]) * t; } return L[L.length - 1][k]; };
+
+export function shadowShape(P) {
+  const side = P.v("fuselage.side_profile"), plan = P.v("fuselage.plan_half_width"), hub = P.v("prop.hub_h"), sr = P.v("spinner.base_diameter") / 2;
+  const fus = [[0, hub, 0.02, 0.02], [P.v("spinner.length"), hub, sr, sr]];
+  for (const x of [side[0][0], 0.81, 1.09, 1.53, 2, 2.5, 3.63, 4.15, 5.5, 7.13, side[side.length - 1][0]]) { const t = lerpAt(side, x, 1), b = lerpAt(side, x, 2); fus.push([x, (t + b) / 2, (t - b) / 2, lerpAt(plan, x, 1)]); }
+  const wing = [P.v("wing.root_le_x"), P.v("wing.chord_root"), P.v("wing.taper_start_y"), P.v("wing.le_taper_back"), P.v("wing.chord_tip"), P.v("wing.tip_end_y"), P.v("wing.chord_line_h"), Math.tan((P.v("wing.dihedral_deg") * Math.PI) / 180)];
+  const te = P.v("htail.te_x"), tail = [P.v("htail.h"), P.v("tail.h_span") / 2, P.v("htail.root_le_x"), te - P.v("htail.tip_chord"), te];
+  const fb = P.v("fin.le_base"), tb = P.v("rudder.te_bottom"), fin = [fb, P.v("fin.tip"), P.v("rudder.te_top"), tb, [tb[0] - 0.4, P.v("rudder.bottom_h")], [fb[0] - 0.2, (lerpAt(side, fb[0], 1) + lerpAt(side, fb[0], 2)) / 2]];
+  const nx = P.v("gear.nose_x"), mx = nx + P.v("gear.wheelbase"), y = P.v("gear.track") / 2, rn = P.v("tire.nose_diameter") / 2, rm = P.v("tire.main_diameter") / 2, wm = P.v("tire.main_width") / 2;
+  const st = P.v("strut.top"), sb = P.v("strut.bottom"), sr2 = P.v("strut.chord") / 2, lt = P.v("gear.main_leg_top"), nt = P.v("gear.nose_strut_top"), caps = [];
+  for (const s of [-1, 1]) {
+    caps.push([sb[0], sb[2], s * sb[1], st[0], st[2], s * st[1], sr2 * 0.8]);
+    caps.push([lt[0], lt[2], s * lt[1], mx, rm, s * (y - wm), 0.035]);
+    caps.push([mx - rm * 0.4, rm, s * y, mx + rm * 0.4, rm, s * y, rm * 0.72]);
   }
-  return px;
+  caps.push([nt[0], nt[1], 0, nx, rn, 0, 0.05], [nx - rn * 0.3, rn, 0, nx + rn * 0.3, rn, 0, rn * 0.75]);
+  const dl = P.v("dorsal.top_line");   // the low fin in front of the tall one
+  caps.push([dl[0][0], dl[0][1] - 0.06, 0, dl[2][0], dl[2][1] - 0.06, 0, 0.06]);
+  caps.push([P.v("prop.plane_x"), hub, 0, P.v("prop.plane_x"), hub, 0, 0.12]);
+  return { fus, wing, tail, fin, caps };
 }
-// how dark the ground shadow is at a height above the ground (m): full on the ground, gone by span × BLOB_FADE (UI constants)
-export const BLOB_ALPHA = 0.42, BLOB_FADE = 1.2;
-export function blobAlpha(agl_m, span_m) {
-  const h = Math.max(0, num(agl_m)), far = Math.max(1e-6, span_m * BLOB_FADE);
-  return BLOB_ALPHA * clamp(1 - h / far, 0, 1);
+
+export function shadowPose(P, kin, out) {
+  let a, b, c, d, e, f, g, h, i;   // R_bn (body → north, east, down), by rows
+  if (kin.R_bn) { const R = kin.R_bn; a = R[0][0]; b = R[0][1]; c = R[0][2]; d = R[1][0]; e = R[1][1]; f = R[1][2]; g = R[2][0]; h = R[2][1]; i = R[2][2]; }
+  else {
+    const w = kin.q[0], x = kin.q[1], y = kin.q[2], z = kin.q[3];
+    a = 1 - 2 * (y * y + z * z); b = 2 * (x * y - w * z); c = 2 * (x * z + w * y); d = 2 * (x * y + w * z); e = 1 - 2 * (x * x + z * z); f = 2 * (y * z - w * x); g = 2 * (x * z - w * y); h = 2 * (y * z + w * x); i = 1 - 2 * (x * x + y * y);
+  }
+  out[0] = d; out[1] = -f; out[2] = e; out[3] = -g; out[4] = i; out[5] = -h; out[6] = -a; out[7] = c; out[8] = -b;
+  const o0 = P.v("cg.datum_x") - kin.cg_s[0], o1 = -kin.cg_s[1], o2 = -kin.cg_s[2];
+  out[9] = kin.pos_w[0] + d * o0 + e * o1 + f * o2; out[10] = kin.pos_w[1] - (g * o0 + h * o1 + i * o2); out[11] = kin.pos_w[2] - (a * o0 + b * o1 + c * o2);
+  return out;
 }
+

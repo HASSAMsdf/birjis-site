@@ -3,17 +3,17 @@
 // frame from the flight model's state through world.js's floating origin. Its moving parts follow the controls the page
 // passes (world_ext.extInputs: sys.out, the autopilot's servos, the nose wheel's angle), the propeller turns (a disc above
 // ext.prop_disc_rpm), the lamps follow the light switches (nav, beacon, strobe, landing, taxi; flashing by ext.*_flash), the
-// wheels follow their struts, and a soft shadow lies on the ground under it. three.js WebGLRenderer, no shadow maps (ق134).
+// wheels follow their struts. Its shadow on the ground is the world's (acshadow.js: from the seat too). three.js WebGLRenderer, no
+// shadow maps (ق134).
 //
 //   const ext = createExterior({ P, renderer?, quality: "high" | "low" })
 //   world.scene.add(ext.group)                  the group lives in world.scene's coordinates (the origin taken off)
-//   ext.update({ t, dt, kin, origin, inp, wheels, gnd_h })
+//   ext.update({ t, dt, kin, origin, inp, wheels })
 //        t       sim time (s; loop / fdm kin.t): the flashes count from it (a slow frame never skips one)
 //        kin     fdm.kin() (pos_w, q or R_bn, cg_s, agl_m, gnd.h_m)
 //        origin  world.origin (read it after world.update of this frame)
 //        inp     world_ext.extInputs(sys.out, loop.servo, { nose_deg: fdm.detail().gear.nose_deg })
 //        wheels  [{ id: "nose" | "main_l" | "main_r", comp_m }] (hook.state().wheels or fdm.detail().gear.wheels); none = static
-//        gnd_h   ground height under the aircraft (m MSL; default kin.gnd.h_m) for the shadow
 //   ext.setTime("day" | "dusk" | "night")     the reflections (an environment from world.js's sky colours) and the glow size
 //   ext.setVisible(bool)                       the cockpit view hides it (extcam's showExterior)
 //   ext.stats() → { meshes, drawCalls, triangles, lamps, discOn, buildMs }   drawCalls = meshes drawn now (frustum aside)
@@ -28,17 +28,17 @@
 // Merging: every visible mesh of one rigid piece (the airframe; each aileron, flap, the elevator, its trim tab, the rudder,
 // the propeller, the nose wheel with its fork and fairing, each main wheel with its fairing) becomes ONE mesh with the
 // colour, roughness and metalness per vertex (one MeshStandardMaterial with a two-number attribute), plus the glass, the
-// lamps (unlit, colour per vertex), the glow points, the disc and the shadow: 17 meshes; 16 or 17 draw calls at a time (the
-// blades or the disc; the shadow near the ground only), 19 165 triangles (measured in the scratch harness, decision ق135).
+// lamps (unlit, colour per vertex), the glow points and the disc: 16 meshes; 15 draw calls at a time (the blades or the
+// disc), about 19 160 triangles (measured in the scratch harness, decision ق135).
 import * as THREE from "three";
 import { buildC172 } from "../viewer/model.js";
 import { TIMES } from "./world.js";
-import { modelToWorld, poseElements, surfaceAngles, propStep, propDisc, lampStates, lampColours, lampOn, LAMPS, LAMP_OF, discPixels, blobPixels, blobAlpha } from "./world_ext.js";
+import { modelToWorld, poseElements, surfaceAngles, propStep, propDisc, lampStates, lampColours, lampOn, LAMPS, LAMP_OF, discPixels } from "./world_ext.js";
 
 const D2R = Math.PI / 180;
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 // UI constants: the glow sprites' sizes (CSS px at full brightness), how big they get by the time of day, the reflections'
-// strength, the shadow's size against the model's outline and its lift above the ground (no z-fight with the paint)
+// strength
 const GLOW_PX = { nav_l: 12, nav_r: 12, tail: 10, strobe: 44, beacon: 26, land: 34, taxi: 24 };
 const GLOW_K = { day: 0.7, dusk: 1.3, night: 1.8 };
 const ENV_K = { day: 0.5, dusk: 0.45, night: 0.3 };
@@ -46,7 +46,6 @@ const ENV_K = { day: 0.5, dusk: 0.45, night: 0.3 };
 // the light of the time of day
 const ALBEDO_K = { day: 0.85, dusk: 1, night: 1 };
 const DISC_K = { day: 1, dusk: 0.55, night: 0.12 };
-const BLOB_SIZE = 0.92, BLOB_LIFT_M = 0.04;
 const GLOW_LIFT_M = 0.4;   // UI: the glow sprites' depth lift toward the eye
 // the pieces that move, and how: the axis of the pivot, or a wheel (steer about y, slide along y)
 const BONES = ["ail_l", "ail_r", "flap_l", "flap_r", "elev", "tab", "rud", "prop", "nose", "main_l", "main_r"];
@@ -237,7 +236,7 @@ void main() {
   const glowPts = new THREE.Points(glowGeo, glowMat); glowPts.name = "ext-glows"; glowPts.matrixAutoUpdate = false; glowPts.renderOrder = 5;
   root.add(glowPts); meshes.push(glowPts);
 
-  // ---- the propeller disc (a still disc in the blades' plane) and the shadow on the ground
+  // ---- the propeller disc (a still disc in the blades' plane). The shadow on the ground is the world's (acshadow.js)
   const PR = P.v("prop.diameter") / 2;
   const discTex = new THREE.DataTexture(discPixels(128), 128, 128, THREE.RGBAFormat); discTex.colorSpace = THREE.SRGBColorSpace; discTex.magFilter = THREE.LinearFilter; discTex.minFilter = THREE.LinearMipmapLinearFilter; discTex.generateMipmaps = true; discTex.needsUpdate = true; own.tex.add(discTex);
   const discMat = M(new THREE.MeshBasicMaterial({ map: discTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, name: "ext-disc" }));
@@ -245,10 +244,6 @@ void main() {
   disc.matrix.copy(rest.prop); disc.visible = false;
   const bb = new THREE.Box3(); for (const k of ["static", "ail_l", "ail_r"]) { const a = acc[k].p; for (let i = 0; i < a.length; i += 3) { const p = new THREE.Vector3(a[i], a[i + 1], a[i + 2]).applyMatrix4(restRoot[k] || inv.static); bb.expandByPoint(p); } }
   const outline = { cx: (bb.min.x + bb.max.x) / 2, len: bb.max.x - bb.min.x, span: bb.max.z - bb.min.z };
-  const blobTex = new THREE.DataTexture(blobPixels(64), 64, 64, THREE.RGBAFormat); blobTex.magFilter = THREE.LinearFilter; blobTex.minFilter = THREE.LinearFilter; blobTex.needsUpdate = true; own.tex.add(blobTex);
-  const blobMat = M(new THREE.MeshBasicMaterial({ map: blobTex, color: 0x000000, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, name: "ext-shadow" }));
-  const blob = new THREE.Mesh(G(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), blobMat); blob.name = "ext-shadow"; blob.matrixAutoUpdate = false; blob.renderOrder = 1;
-  group.add(blob); meshes.push(blob);
 
   // ---- reflections: a small environment made from the world's sky colours (metal would be black without one)
   let envRT = null, time = "day";
@@ -315,18 +310,6 @@ void main() {
     const t1 = isNum(o.t) ? o.t : (lastT == null ? 0 : lastT + dt);
     setLamps(lampStates(P, inp.lights || {}, lastT == null ? t1 - Math.max(dt, 1e-3) : lastT, t1));
     lastT = t1;
-    // the shadow: under the model's outline centre, flat on the ground, along the heading; fades out with the height
-    if (kin) {
-      const gh = isNum(o.gnd_h) ? o.gnd_h : kin.gnd && isNum(kin.gnd.h_m) ? kin.gnd.h_m : null;
-      const al = gh == null ? 0 : blobAlpha(isNum(kin.agl_m) ? kin.agl_m : 0, outline.span);
-      blob.visible = al > 0.003; blobMat.opacity = al;
-      if (blob.visible) {
-        const { A, b } = modelToWorld(P, kin, noseX), c = [A[0][0] * outline.cx + b[0], 0, A[2][0] * outline.cx + b[2]];
-        const hdg = Math.atan2(A[0][0], -A[2][0]);   // the model's +x (forward) on the ground
-        tmpM.makeRotationY(-hdg).scale(new THREE.Vector3(outline.span * BLOB_SIZE, 1, outline.len * BLOB_SIZE)).setPosition(c[0] - origin[0], gh + BLOB_LIFT_M - origin[1], c[2] - origin[2]);
-        blob.matrix.copy(tmpM); blob.matrixWorldNeedsUpdate = true;
-      }
-    }
     group.updateMatrixWorld(true);
   }
 
