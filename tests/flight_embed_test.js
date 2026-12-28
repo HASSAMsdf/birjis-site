@@ -17,7 +17,7 @@
 //     the checklist and its steps, and a mission's walk-around opens again in «طيران»; the dark screens' words in «طيران» too; one Escape
 //     closes one thing
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
-// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes,pair)
+// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes,pair,small)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { PAID_ME } = require('./lib/ck_page.cjs'), { views, targets } = require('./lib/ck_drive.cjs');
@@ -376,6 +376,40 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     await pg.context().close();
   }
 
+  // ---- small upright phones (the second review: SCR-1 … SCR-5)
+  if (runs('small')) for (const [w, h] of [[360, 584], [390, 607]]) {
+    // steps of no meaning, as long as the real ones (one or two lines on a phone), each with elements to go to
+    const checklist = ['ignition_switch', 'electrical_switches', 'avionics_switch', 'fuel_selector', 'flap_lever_indicator'].map((id, i) => ({ panels: ['nxi', '172np'], hotspots: [id], phase_ar: 'مرحلة تجريبية', phase_en: 'Placeholder phase', step_ar: `خطوة تجريبية رقم ${i} بكلام بديل يأخذ سطرين على الهاتف، ثم انتظر`, step_en: `Placeholder step number ${i} in other words that take two lines on a phone, then wait` }));
+    const pg = await open(w, h, true, { modes: { checklist } }), t = pg._tag;
+    const step = () => E(pg, () => { const p = document.querySelector('.fl-panel').getBoundingClientRect(), b = document.querySelector('.fl-ckbar').getBoundingClientRect(), at = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(100 * Math.max(0, Math.min(r.bottom, b.top) - Math.max(r.top, p.top)) / r.height); }; return { step: at('.fl-ckstep'), tick: at('.fl-tick'), bar: Math.round(b.height), i: window.__flight.state().mode.check.i }; });
+    for (const lang of ['ar', 'en']) {
+      await E(pg, (l) => window.__ck.lang(l), lang);
+      await show(pg, { view: 'explore', start: 'ramp_run' }); await press(pg, '.fl-views [data-view="check"]'); await pg.waitForTimeout(500);
+      const all = [await step()]; for (let i = 0; i < 3; i++) { await press(pg, '[data-ck-next]'); await pg.waitForTimeout(250); all.push(await step()); }
+      ok(all.every((x) => x.step === 100 && x.tick === 100 && x.bar < 64), `${t} ${lang}: the step's sentence and its line are whole over its buttons, at the start and after «التالي» ${JSON.stringify(all)}`);
+      await pg.screenshot({ path: path.join(SHOTS, `embed-small-${w}-${lang}-check.png`) });
+    }
+    await E(pg, () => window.__ck.lang('ar'));
+    // the dark screens' words: short on a low stage, gone when one screen is lit, and what is left is said once the engine runs
+    await show(pg, { view: 'fly', start: 'ramp_cold' }); await pg.waitForTimeout(500);
+    const hint = () => E(pg, () => { const e = document.querySelector('.fl-shint'), r = e.getBoundingClientRect(), over = [...document.querySelectorAll('.fl-ctl [data-box]')].filter((x) => x.offsetParent).filter((x) => { const b = x.getBoundingClientRect(); return !e.hidden && Math.min(r.right, b.right) - Math.max(r.left, b.left) > 1 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 1; }).map((x) => x.dataset.box); return { kind: e.hidden ? null : e.dataset.kind, spill: e.scrollWidth - e.clientWidth, over, text: e.innerText.slice(0, 50) }; });
+    const h0 = await hint(); await pg.screenshot({ path: path.join(SHOTS, `embed-small-${w}-dark.png`) });
+    ok(h0.kind === 'dark' && h0.spill <= 0 && !h0.over.length, `${t}: the dark screens' words keep off the controls and inside their box ${JSON.stringify(h0)}`);
+    await E(pg, () => { const s = window.__flight; s.set('stby_batt', 'ARM'); s.set('master_bat', 'ON'); s.set('master_alt', 'ON'); });
+    ok(await until(pg, () => window.__flight.sys.out.pwr.pfd && document.querySelector('.fl-shint').hidden, null, 30000), `${t}: they go when the first screen is lit`);
+    // «أرني» then the list: only the step's own elements are lit
+    await show(pg, { view: 'check', start: 'ramp_cold' }); await E(pg, () => window.__flight.drawer(false)); await pg.waitForTimeout(400);
+    const did = await E(pg, () => { const e = document.querySelector('.fl-shint:not([hidden]) .btn'); if (e) e.click(); return !!e; }); await E(pg, () => window.__flight.drawer(true)); await pg.waitForTimeout(300);
+    const l0 = await E(pg, () => (window.__flight.state().highlights.select || []).length); await press(pg, '[data-ck-next]'); await pg.waitForTimeout(250); const l1 = await E(pg, () => (window.__flight.state().highlights.select || []).length);
+    ok(did && l0 > 2 && l1 === 0, `${t}: the next step puts out what «أرني» lit (${l0} then ${l1})`);
+    // «طيران» with the drawer open: the controls stepped aside, so the PFD stands in the middle
+    await show(pg, { view: 'fly', start: 'cruise' }); await E(pg, () => window.__flight.drawer(true)); await pg.waitForTimeout(500);
+    const f = await E(pg, () => { const c = window.__flight; return { tucked: c.flight.controls.tucked, x: c.rig.fly.pfd.x + c.rig.fly.pfd.w / 2, w: c.rig.viewport.w }; });
+    ok(!f.tucked || Math.abs(f.x - f.w / 2) < f.w * 0.1, `${t}: the drawer open in «طيران»: the PFD in the middle ${JSON.stringify(f)}`);
+    ok(!pg._errs.length, `${t}: no error ${pg._errs.slice(0, 3).join(' | ')}`);
+    await pg.context().close();
+  }
+
   // ---------------------------------------------------------------- no WebGL, and WebGL lost
   // ---- one thing at a time over the scene, and whose pause it is (the second review: SC-1 … SC-4)
   if (runs('pair')) {
@@ -383,6 +417,9 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const seen = () => E(pg, () => { const v = (q) => [...document.querySelectorAll(q)].some((e) => e.offsetParent && !e.closest('[hidden]')), F = window.__flight; return { mix: v('.fl-ctl-sheet'), box: v('.fl-dock .fl-card') || v('.fl-dock .fl-sheet'), room: document.querySelector('.fl-dock').dataset.room || null, paused: window.__sim.loop ? window.__sim.loop.paused : null, held: F.held, toast: [...document.querySelectorAll('.fl-toast,.fl-toasts>*')].map((e) => e.textContent).join(' ') }; });
     await show(pg, { view: 'fly', start: 'cruise' });
     await press(pg, '[data-act="more"]'); const a1 = await seen();
+    // the sheet itself is there to be used: its slider, the parking brake and its close answer at their middles
+    const use = await E(pg, () => { const d = document.querySelector('.fl-dock'), hit = (q) => { const e = d.querySelector('.fl-ctl-sheet ' + q); if (!e) return `no ${q}`; const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && (e.contains(h) || h.contains(e)) && r.width > 20 ? '' : `${q} ${Math.round(r.width)}x${Math.round(r.height)}`; }; return { room: d.dataset.room || null, bad: ['input', '[data-close]', 'button:not([data-close])'].map(hit).filter(Boolean) }; });
+    ok(use.room && !use.bad.length, `${T0}: the mixture's sheet can be used ${JSON.stringify(use)}`);
     await E(pg, () => { const h = [...document.querySelectorAll('.fl-hit')].find((x) => x.offsetParent && x.dataset.ids.split(' ').length > 1) || document.querySelector('.fl-hit'); h.click(); }); const a2 = await seen();
     ok(a1.mix && !a2.mix && a2.box && !a2.room, `${T0}: a control's sheet closes the mixture's and takes its own place ${JSON.stringify([a1, a2])}`);
     await show(pg, { view: 'fly', start: 'ramp_cold' }); await press(pg, '[data-act="more"]');

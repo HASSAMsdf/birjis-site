@@ -18,6 +18,7 @@
 //   P         optional sim/params.js: with it the simulated airspeed goes through indicatedAirspeed() below, like the explore view
 //             of main.js: the published calibration of the static source in use (alternate while air.alt_static is ON), 0 while
 //             the pitot is blocked (sys.fail("pitot_blocked"))
+//   onStep    (i) => void: a checklist step opens (main.js puts out what «أرني» lit before it)
 //   onCold    () => void: «ابدأ التشغيل من الصفر», the button over a checklist begun with the engine running; without it no button
 // onTap(id): call it first for every tap on an element; true = the mode used the tap (a quiz answer: do not act on the element),
 //   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys) (not for the current checklist step's own element:
@@ -378,13 +379,27 @@ export function createModes(o = {}) {
   function showStep(i) {
     const { steps } = CK, s = steps[i], w = CK.wants[i], ids = s.hs ? elsOf(s.hs).filter((id) => !w.ids || w.ids.includes(id)) : [];
     CK.open(i); CK.ids = ids;
+    o.onStep?.(i);
     if (ids.length) aim(ids);
-    box.innerHTML = `<div class="fl-ckcold" data-ck-warm hidden><p>المحرك يعمل، وهذه القائمة تبدأ من طائرة مطفأة.</p><button type="button" class="btn ghost" data-ck-cold>ابدأ التشغيل من الصفر</button></div>
-<p class="fl-ckphase"><strong>للتعليم فقط</strong> · ${bidi(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count></bdi></p>
+    box.innerHTML = `<p class="fl-ckphase"><strong>للتعليم فقط</strong> · ${bidi(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count></bdi></p>
 <p class="fl-ckstep">${factHTML(s.step, FA)}</p>
-<p class="fl-tick" data-tick role="status"></p><div class="toolbar fl-ckbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-tick hidden></button><button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>
+<p class="fl-tick" data-tick role="status"></p>
+<div class="fl-ckcold" data-ck-warm hidden><p>المحرك يعمل، وهذه القائمة تبدأ من طائرة مطفأة.</p><button type="button" class="btn ghost" data-ck-cold>ابدأ التشغيل من الصفر</button></div>
+<div class="toolbar fl-ckbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-tick hidden></button><button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>
 <p class="muted">استخدم دائماً قائمة <bdi>POH</bdi> الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>`;
-    showHow(); showWarm();
+    showHow(); showWarm(); reveal();
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(reveal);   // again once the words are in the page's language (i18n.js): English may take a line more
+  }
+  // the open step whole in the drawer, over its buttons: on a small upright phone the row of scenarios and the line of a running engine
+  // left only the buttons in sight, with no sentence of what is to be done (review SCR-1)
+  function reveal() {
+    if (modeName !== "check") return;
+    try {
+      const p = box.closest(".fl-panel"), ph = box.querySelector(".fl-ckphase"), t = box.querySelector("[data-tick]"), bar = box.querySelector(".fl-ckbar");
+      if (!p || !ph || !p.offsetHeight) return;
+      const r = p.getBoundingClientRect(), up = ph.getBoundingClientRect().top - r.top - 8;
+      if (up < 0 || t.getBoundingClientRect().bottom + bar.offsetHeight + 8 > r.bottom) p.scrollTop += up;
+    } catch {}
   }
   // where the open step stands: its line, its lights, the student's own button, the count
   function showHow() {
@@ -534,7 +549,7 @@ export function createModes(o = {}) {
   return {
     set,
     get name() { return modeName; },
-    onTap, onGroup, tick,
+    onTap, onGroup, tick, reveal,
     state() {
       return {
         mode: modeName, paid: PAID, variant,

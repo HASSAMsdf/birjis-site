@@ -4,7 +4,7 @@
 // controls.js the controls' boxes, so the two can never disagree. Pure: no DOM, no three.js (Node: tests/sim/flyframe.test.mjs).
 //
 //   flyGeom(layout)                                → the points of the cockpit it frames: { eye, pfd, mfd, keys, base }
-//   flyFrame({ w, h, top, hand, lens, geom })      → { cls, tight, pos, yaw, pitch, fov, shift, horizon, glare, pfd, mfd, mfdWhole, zones }
+//   flyFrame({ w, h, top, hand, lens, bare, geom })      → { cls, tight, pos, yaw, pitch, fov, shift, horizon, glare, pfd, mfd, mfdWhole, zones }
 //     w, h    the stage in CSS px; top = the px the page's bar covers at its top; hand "right" | "left" (the yoke pad's side)
 //     lens    the page's cameras take a shifted lens (rig.lens() in camera.js). The pilot sits left of the middle, so the picture
 //             must go right to hold both displays. Turning the head there shows the panel askew, as if the aircraft were banked; a
@@ -91,9 +91,9 @@ function aim(pos, w, h, hy, foot, cx, wide, low, lens) {
 const classOf = (w, h) => (h < SHORT && w >= 560 ? "side" : w < 620 ? "upright" : w >= h ? "wide" : "band");
 
 /** The camera and the controls' boxes for a stage of w × h px. */
-export function flyFrame({ w, h, top = FLY_TOP, hand = "right", lens = false, geom }) {
+export function flyFrame({ w, h, top = FLY_TOP, hand = "right", lens = false, bare = false, geom }) {
   const list = w >= 620 && h >= SHORT ? ["wide", "band"] : [classOf(w, h)];   // both could hold a near-square stage: the bigger PFD wins
-  const all = list.map((cls) => build(cls, w, h, top, geom, lens));
+  const all = list.map((cls) => build(cls, w, h, top, geom, lens, bare));
   const best = all.reduce((a, b) => (b.pfd.w > a.pfd.w + 1 ? b : a));
   return { ...best, zones: handZones(best, hand) };
 }
@@ -107,7 +107,7 @@ export function handZones(frame, hand) {
 
 const glareOf = (cam, w, h, geom) => Math.max(...geom.base.map((p) => project(cam, w, h, p)).filter((q) => q && q[0] >= 0 && q[0] <= w).map((q) => q[1]));
 const horizonOf = (cam, h) => h / 2 - (h / 2 / Math.tan((cam.fov * D2R) / 2)) * Math.tan(-cam.pitch);
-function build(cls, w, h, top, geom, lens) {
+function build(cls, w, h, top, geom, lens, bare) {
   const small = Math.min(w, h) < SMALL, pos = geom.eye.map((v, i) => v + (small ? LEAN[i] : 0));
   const both = cls !== "upright", frameOf = both ? [...geom.pfd, ...geom.mfd] : geom.pfd;
   // what the displays' foot is: the key rows too where there is room for them, else the screens (a phone: the keys work from the cards)
@@ -132,7 +132,8 @@ function build(cls, w, h, top, geom, lens) {
   let pfd = boxOf(cam, w, h, geom.pfd), mfd = boxOf(cam, w, h, geom.mfd);
   // an upright stage too low for the trim, «lock», «more» and the pad one over the other
   const tight = !both && h - EDGE - glareOf(cam, w, h, geom) < pad + 2 * GAP + 5 * MIN + 4;
-  if (tight || (!both && mfd.x < w)) {   // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out,
+  if (!bare && (tight || (!both && mfd.x < w))) {   // bare: they stepped aside (the drawer is open), so the PFD stays in the middle (review SCR-4)
+    // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out,
     const room = tight ? EDGE + 3 * MIN + 8 + GAP - pfd.x : 0;   // and on a low stage until the three columns stand left of the PFD
     cam = aim(pos, w, h, horizonOf(cam, h), foot, w / 2 + Math.min(w - (tight ? 2 : side) - pfd.x - pfd.w, Math.max(w - mfd.x + 2, room)), frameOf, low, lens);
     pfd = boxOf(cam, w, h, geom.pfd); mfd = boxOf(cam, w, h, geom.mfd);

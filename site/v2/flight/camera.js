@@ -24,6 +24,7 @@
 //                                      sheet's elements so that a zoom never mixes the two)
 //   rig.focusIds                       → the ids that preset frames while it is the current one, else null (main.js then lays out
 //                                      the hit buttons of those elements only, decision ق53)
+//   rig.setBare(bool)                  the touch controls stepped aside: the flight view leaves them no room
 //   rig.setView("fly" | "explore", { top, instant })   what the pilot's eye is for: "fly" = the runway over the glareshield and the
 //                                      displays whole between the touch controls (flyframe.js, for the stage's size; top = the px
 //                                      the page's bar covers); "explore" (the default) = the seat looking at the panel. Only the
@@ -173,10 +174,10 @@ export function createCameraRig(camera, layout, opts = {}) {
   }
 
   // the frame of the flight view at this viewport (the geometry is the layout's: it changes with nothing but the data)
-  let geom = null, flyCache = null;
+  let geom = null, flyCache = null, bare = false;   // bare: the touch controls stepped aside, nothing to leave room for
   function fly() {
-    const key = `${vw}x${vh}|${top}|${lensOn}`;
-    if (!flyCache || flyCache.key !== key) flyCache = { key, f: flyFrame({ w: vw, h: vh, top, lens: lensOn, geom: geom || (geom = flyGeom(layout)) }) };
+    const key = `${vw}x${vh}|${top}|${lensOn}|${bare}`;
+    if (!flyCache || flyCache.key !== key) flyCache = { key, f: flyFrame({ w: vw, h: vh, top, lens: lensOn, bare, geom: geom || (geom = flyGeom(layout)) }) };
     return flyCache.f;
   }
 
@@ -248,6 +249,11 @@ export function createCameraRig(camera, layout, opts = {}) {
     if (opts.cockpit && typeof opts.cockpit.setYokesHidden === "function") opts.cockpit.setYokesHidden(!!pr.hideYokes);
     startTo(o.instant || !had); emit("start"); if (!tw) emit("end");
     return true;
+  }
+  // the touch controls stepped aside (true) or came back: the flight view leaves them room or not
+  function setBare(v) {
+    if (!!v === bare) return;
+    bare = !!v; setViewport(vw, vh);
   }
   function setView(v, o = {}) {
     const to = v === "fly" ? "fly" : "explore", t = o.top >= 0 ? o.top : top;
@@ -323,7 +329,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get moving() { return !!tw; },
     get view() { return view; }, get top() { return top; }, get viewport() { return { w: vw, h: vh }; },
     get fly() { return fly(); },
-    setPreset, setView, lens: worldLens, look, resetLook, update, setViewport, focus,
+    setPreset, setView, setBare, lens: worldLens, look, resetLook, update, setViewport, focus,
     pose(end) { const c = end && tw ? tw.to : cur; return { pos: c.pos.toArray(), yaw: c.yaw, pitch: c.pitch, fov: c.fov, shift: c.shift, look: [lookY, lookP] }; },
     onChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     dispose() { listeners.clear(); tw = null; },
