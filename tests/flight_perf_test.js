@@ -22,6 +22,7 @@
 // usage: node tests/flight_perf_test.js  (run it under flock with the other browser tests; FLIGHT_SHOTS=<dir> keeps the shots,
 // FLIGHT_PERF_JSON=<file> writes the numbers)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+const { SOLO } = require('./lib/ck_page.cjs');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
 const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
@@ -65,7 +66,7 @@ let LAST_ERRS = [];
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PAID_ME) }));
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"modes":null,"facts":{}}' }));
-    await pg.goto(U + '/c172/flight/' + (o.query || ''));
+    await pg.goto(U + SOLO + (o.query || ''));
     await pg.waitForFunction('window.__flight && window.__sim && document.querySelector("[data-enter]")', null, { timeout: 30000 });
     await pg.waitForFunction('window.__flight.paid', null, { timeout: 30000 });
     pg._cdp = await ctx.newCDPSession(pg);
@@ -94,7 +95,7 @@ let LAST_ERRS = [];
   const line = (p) => `frames ${p.n} (drawn ${p.rendered}), steps p50 ${p.steps.p50}; ms p50/p95: sim ${r1(p.p50.sim, 100)}/${r1(p.p95.sim, 100)}, displays ${r1(p.p50.displays, 100)}/${r1(p.p95.displays, 100)}, camera ${r1(p.p50.camera, 100)}/${r1(p.p95.camera, 100)}, render ${r1(p.p50.render)}/${r1(p.p95.render)}, frame JS ${r1(p.p50.frame)}/${r1(p.p95.frame)}; interval p50 ${r1(p.interval.p50)} ms; sim+displays p95 as run ${r1(p.simDisplays.p95, 100)}, in a 60 fps frame ${r1(p.sim2Displays.p95, 100)}; calls ≤ ${p.calls.max}, triangles ≤ ${p.triangles.max}; pixel ratio ${p.dprNow}`;
 
   for (const dev of [
-    { tag: 'phone 844x390', w: 844, h: 390, touch: true, dpr: 3, query: '?perf=1', quality: 'low' },
+    { tag: 'phone 844x390', w: 844, h: 390, touch: true, dpr: 3, query: '&perf=1', quality: 'low' },
     { tag: 'desktop 1280x800', w: 1280, h: 800, touch: false, dpr: 2, query: '', quality: 'high' },
   ]) {
     const pg = await open(dev);
@@ -145,7 +146,7 @@ let LAST_ERRS = [];
       }
       await ev(pg, () => window.__flight.flight.cycleCamera());   // back in the seat
       await throttle(pg, 1);
-      if (dev.query === '?perf=1') {
+      if (dev.query === '&perf=1') {
         // the measures are cleared each time the HUD is written (every 500 ms): wait for a frame's
         const read = () => { const h = document.querySelector('.fl-perf'); return { shown: !!h && !!h.textContent, text: h ? h.textContent : '', measures: performance.getEntriesByType('measure').filter((m) => m.name.startsWith('fl:')).map((m) => m.name), on: window.__flight.perf().on }; };
         const hud = await pg.waitForFunction((src) => { const r = (0, eval)(src)(); return r.measures.includes('fl:sim') && r.measures.includes('fl:render') ? r : false; }, `(${read})`, { timeout: 10000 })

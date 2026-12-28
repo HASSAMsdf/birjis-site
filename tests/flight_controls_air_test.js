@@ -17,6 +17,7 @@
 //          AIR_IDS=a,b, AIR_BLOCKS=main,live,react,new,phone,lights and AIR_CASES (of react) run a part (then the file is
 //          neither checked nor written)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+const { SOLO } = require('./lib/ck_page.cjs');
 const { pathToFileURL } = require('url');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { kindOf, springOnly, st, closeAll, viewName, view, targets, findTarget, throughChooser } = require('./lib/ck_drive.cjs');
@@ -70,12 +71,12 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     await pg.addInitScript(([v, s]) => { localStorage.setItem('birjis-ck-var', v); localStorage.setItem('birjis-flight-settings', JSON.stringify({ v: 1, quality: 'low', ...s })); }, [variant, set]);
     // fewer frames while the main pass runs (the software renderer takes most of the time): window.__gap ms between two frames
     await pg.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); window.__gap = 0; window.requestAnimationFrame = (cb) => (window.__gap ? setTimeout(() => raf(cb), window.__gap) : raf(cb)); });
-    await pg.goto(U + '/c172/flight/#fly-cruise');
+    await pg.goto(U + SOLO + '#fly-cruise');
     await pg.waitForFunction('window.__flight && window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 });
     await pg.waitForFunction('window.__flight.state().fly.world.pending === 0', null, { timeout: 60000 });
     await pg.waitForFunction('!!window.__flight.env.checklists', null, { timeout: 10000 });
     // the overlay («أدوات») put away, as a player does to reach the panel under it
-    if (await pg.evaluate(() => document.querySelector('.fl-ctl-toggle').getAttribute('aria-pressed') === 'true')) await pg.click('.fl-ctl-toggle');
+    if (await pg.evaluate(() => { const b = document.querySelector('[data-ctl]'); return !!b && b.offsetParent && b.getAttribute('aria-pressed') === 'true'; })) await pg.click('[data-ctl]');
     // the common flying state: the trimmed cruise start, one second flown
     pg._env = await pg.evaluate((n) => { const s = window.__sim; s.pause(); s.teleport('cruise_3000'); s.step(n); window.__base = s.serialize(); return JSON.parse(JSON.stringify(window.__flight.env)); }, HZ);
     pg._sys = await pg.evaluate(() => window.__base.sys);
