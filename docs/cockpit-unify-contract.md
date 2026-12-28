@@ -65,6 +65,8 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   side, `min(25%, 340px)` wide, it pushes the scene (nothing under it). Portrait phone: a sheet from below, at most 45 % of the height.
 - A control's card with the drawer closed: a floating card on the half of the scene away from the control, never over it; in `fly` a simple
   switch shows only a short line (its name and new position), no card.
+- One thing at a time: a control's sheet takes the place of its card (one close closes all), and «ما هذا؟» in the head of a single control's
+  sheet brings the card, whose «تحكّم به بأزرار كبيرة» leads back.
 - A push-pull knob is tapped where it is drawn: `screenRects()` and `pick()` follow its pull, and `reach` (its whole travel) is what a card keeps
   clear of.
 - A checklist step's camera frames its elements (`hotmap.aimAt`), whole in the stage; its buttons stay in sight at the foot of the upright drawer.

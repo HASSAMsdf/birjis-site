@@ -991,6 +991,19 @@ async function mfdChk(pg) {
       const rel = await sw(pp, 'elec.stby');
       ok(held === 'TEST' && rel === 'OFF', `sheet hold: STBY BATT TEST while held, OFF when let go (${held} -> ${rel})`);
     }
+    // a lever's tap opens its sheet in the place of its card: one close closes both, and «ما هذا؟» in its head brings the card (review eyes5)
+    {
+      await closeAll(pp);
+      const c = byId.get('throttle'), now = async () => { const x = await st(pp); return [x.sheet && x.sheet.join(' '), x.card]; };
+      await tap(pp, o, await findTarget(pp, c)); await pp.waitForTimeout(150); const a = await now();
+      await pp.click('.fl-sheet [data-close]'); await pp.waitForTimeout(100); const b = await now();
+      await tap(pp, o, await findTarget(pp, c)); await pp.waitForTimeout(150);
+      await pp.click('.fl-sheet [data-about]'); await pp.waitForTimeout(100); const d = await now(), words = await pp.evaluate(() => document.querySelector('.fl-card').innerText);
+      await pp.click('.fl-card [data-control]'); await pp.waitForTimeout(100); const e = await now();
+      await pp.click('.fl-sheet [data-close]'); await pp.waitForTimeout(100); const f = await now();
+      ok(same(a, ['throttle', null]) && same(b, [null, null]) && same(d, [null, 'throttle']) && /ماذا يفعل/.test(words) && same(e, a) && same(f, b),
+        `subscriber: the throttle's sheet alone, closed by one close; «ما هذا؟» shows its card and the card leads back ${JSON.stringify([a, b, d, e, f])}`);
+    }
     // the MFD checklists as a subscriber (stub lines): CHKLIST opens the page, ENT checks an item, a list is finished; the card's Arabic panel
     {
       await closeAll(pp);

@@ -644,22 +644,27 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function openSheet(ids, opener, extra = {}) {
     if (S.setForm) closeSettings();
     if (S.radioOpen && small()) radioClose(false);
+    // the sheet takes the place of its element's card, so that one close closes both; «ما هذا؟» in its head brings the card (review eyes5)
+    const one = ids.length === 1 ? ids[0] : null;
+    S.selected = null; S.ui.closeCard();
     ids = withMounted(ids);
     S.lit = [];
     try { cockpit.setHighlight(ids, "select"); } catch {}
     S.sheetSel = true;
     S.ui.sheet(ids, {
       ...extra,
+      about: one ? () => showCard(one) : null,
       sys,
       // in flight the yoke and the pedals of a sheet go through the flight controls (ق191): over the trimmed rest, with the auto-rudder off
       set: (id, v) => { if (S.ctl && S.ctl.hand(id, v)) after(); else input("set", id, v); },
       press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
       move: (id, d) => input("move", id, d),
-      returnFocus: opener || null,
+      returnFocus: opener || (one && hitLayer.querySelector(`button[data-ids="${one}"]`)) || null,
       onClose: () => { S.sheetSel = false; litNow(); placeDock(); S.dirty = true; },
     });
     placeDock();
   }
+  function showCard(id) { S.selected = id; S.ui.card(id, sys)?.querySelector("[data-close]")?.focus({ preventScroll: true }); litNow(); placeDock(); S.dirty = true; }
   // what is lit while no sheet is open: the element under the mouse, else the one whose card shows, else what «أرني» showed
   function litNow() { try { cockpit.setHighlight(S.hover ? [S.hover] : S.selected ? [S.selected] : S.lit, "select"); } catch {} }
   // the short line of a simple switch moved in flight with the drawer closed (contract §5): its name and its new position, no card over

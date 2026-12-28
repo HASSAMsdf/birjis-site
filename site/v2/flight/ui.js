@@ -21,12 +21,13 @@
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
 // sheet(ids, handlers): a bottom sheet with the right big control per element (see sheetKind). handlers = { sys, set(id, v),
-//   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to
+//   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, about?(), returnFocus?, onClose?(), pick?(id) }: each input goes to
 //   handlers.set/press/release/turn/move when given, else straight to handlers.sys (sys.set/press/release/turn/move): a plain
 //   input, never a decoration. A sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (.fl-tile, one
 //   big button per element, breakers by bus); with handlers.zoom a «كبّر المنطقة» button in its head closes it and calls zoom()
 //   (handlers.zoom = [{ label, ids, fn }]: one button each, in a row under the title when there are several; zoomList),
-//   and handlers.note is a line under the title. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
+//   and handlers.note is a line under the title; handlers.about = a function: «ما هذا؟» in the head closes the sheet and calls it (the
+//   element's card). A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
 //   PAN, ID, SQ, the tune box, MENU), held while pressed and pressed-looking while what it switches is on; a map joystick
 //   (positions.stick) has its range − / +, its PAN push and a 2-D pad that moves the map pointer (sys.move) while PAN is on.
 //   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
@@ -972,7 +973,7 @@ export function createUI(opts = {}) {
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
     const zooms = zoomList(handlers);
     const zoomBtn = (z, i) => `<button type="button" class="fl-zoom" data-zoom="${i}"${z.ids ? ` data-zoom-ids="${esc(z.ids.join(" "))}"` : ""}>${bidi(z.label)}</button>`;
-    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${bidi(title)}</h2>${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${bidi(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${bidi(title)}</h2>${typeof handlers.about === "function" ? '<button type="button" class="fl-zoom" data-about>ما هذا؟</button>' : ""}${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${bidi(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
     let sections;
@@ -1020,6 +1021,7 @@ export function createUI(opts = {}) {
   }
   sheetEl.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) closeSheet();
+    else if (e.target.closest("[data-about]") && S) { const f = S.handlers.about; feedback(); closeSheet(true); f(); }
     else if (e.target.closest("[data-zoom]") && S) {
       const z = S.zooms[Number(e.target.closest("[data-zoom]").dataset.zoom) || 0];
       if (!z) return;
