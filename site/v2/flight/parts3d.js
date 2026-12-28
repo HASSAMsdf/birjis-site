@@ -34,7 +34,7 @@ export const KIND_GEO = {
   mark: () => prim(new THREE.BoxGeometry(1, 1, 1)),
   lamp: () => new THREE.CircleGeometry(0.5, 20),
   // the bat handle of a small switch, from its ball joint at z = 0 (metres; L long, D its end)
-  toggle: (hi = true, [L, D]) => { const b = new SB(), r = D / 2, z = L - r; b.lathe([[0.0021, 0], [0.0021, L * 0.3], [r * 0.78, z - r * 0.7], ...sphere(r, z, hi ? 5 : 3, -0.7)], (i) => (i >= 2 ? C.tip : C.chrome), { seg: hi ? 12 : 8, crease: 200 }); return b.geometry(); },
+  toggle: (hi = true, [L, D]) => { const b = new SB(), r = D / 2, z = L - r; b.lathe([[0.0021, 0], [0.0021, L * 0.3], [r * 0.78, z - r * 0.7], ...sphere(r, z, hi ? 6 : 4, -0.7)], (i) => (i >= 2 ? C.tip : C.chrome), { seg: hi ? 20 : 14, crease: 200 }); return b.geometry(); },
   // the throttle: a smooth round knob on a neck; the mixture: a red knob with raised points round its rim and the lock button in its end
   throttle: (hi = true) => new SB().lathe([[0.2, 0], [0.2, 0.2], [0.3, 0.3], [0.43, 0.4], [0.49, 0.5], [0.5, 0.6], [0.495, 0.76], [0.455, 0.88], [0.37, 0.95], [0.2, 0.99], [0, 1]], grey(1), { seg: hi ? 32 : 22, crease: 200 }).geometry(),
   mixture: (hi = true) => {
@@ -193,7 +193,7 @@ export function fixedGeometry({ L, rows, size, hi }) {
   const frameRing = (g, w, h, t, z, r, col) => { const o = softPoly([[-w / 2 - t, -h / 2 - t], [w / 2 + t, -h / 2 - t], [w / 2 + t, h / 2 + t], [-w / 2 - t, h / 2 + t]], r, hi ? 3 : 1); g.layers(o, [{ z: 0, in: 0 }, { z: z * 0.7, in: 0 }, { z, in: t * 0.3 }, { z, in: t }, { z: 0, in: t }], col, { caps: [false, false] }); };
   for (const c of rows) {
     if (!c.at || L.mountOf(c)) continue; const a = c.art || "";
-    if (isToggle(c)) on(c, (g) => { const r = size.toggle[2] / 2; g.lathe([[r, 0], [r, 0.0014], [r * 0.86, 0.0024], [r * 0.56, 0.0024], [r * 0.5, 0.0006], [0, 0.0006]], (i) => (i > 3 ? C.black : C.chrome), { seg: hi ? 18 : 10 }); });
+    if (isToggle(c)) on(c, (g) => { const r = size.toggle[2] / 2; g.lathe([[r, 0], [r, 0.0014], [r * 0.86, 0.0024], [r * 0.56, 0.0024], [r * 0.5, 0.0006], [0, 0.0006]], (i) => (i > 3 ? C.black : C.chrome), { seg: hi ? 24 : 18 }); });
     else if (a.startsWith("rocker")) on(c, (g, f) => frameRing(g, f.w, f.h, 0.0019, 0.0022, 0.002, C.bezel));
     else if (a === "breaker" && hi) on(c, (g, f) => g.lathe([[f.w * 0.47, 0], [f.w * 0.47, 0.0008], [f.w * 0.4, 0.0014], [f.w * 0.36, 0.0014]], C.bezel, { seg: 10 }));
     else if (a.startsWith("pullknob") && c.positions && c.positions.push_pull) on(c, (g) => {
