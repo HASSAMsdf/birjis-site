@@ -1,6 +1,7 @@
 // The live cockpit /c172/flight/ in Chromium (SwiftShader), with real clicks and taps (site/v2/flight/main.js, docs/flight-contract.md).
 // At 360x800 and 390x844 (phones, touch), 844x390 (phone on its side, touch) and 1280x800 (desktop, mouse):
-//   - the start screen and its cards; entering the cockpit
+//   - the page alone (?solo=1): the start screen and its cards; entering the cockpit opens it held on the runway with the engine running
+//     (docs/cockpit-unify-contract.md); everything below then runs on the ramp cold and dark, «استكشاف», with the drawer open
 //   - EVERY operable element of data/cockpit-controls.json valid for the variant is activated through its hit button (a tap, or a
 //     group target that opens the bottom sheet) and then through the sheet where it is a knob or a lever; sys.sw[state_key] must
 //     change: keys count up, toggles flip, rotaries step, knobs and levers move, the yoke and the pedals move and spring back
@@ -67,6 +68,7 @@ const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
 // how an element is found and tapped (the bar's views, its hit button, the sheet's chooser and tiles): shared with the flight test
+const { SOLO, cold, reveal, mode } = require('./lib/ck_page.cjs');
 const { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf, BUSY } = require('./lib/ck_drive.cjs');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // step B6-A: the displays powered up on the navigation map, and the Latin words drawn on the MFD canvas (a spy on fillText; the
@@ -77,7 +79,7 @@ async function mfdChk(pg) {
     p.fillText = function (s, ...a) { if (this.canvas === window.__flight.displays.mfd) window.__mfdTxt.add(String(s)); return ft.call(this, s, ...a); };
     window.__flight.set('display_backup', 'OFF');   // no reversion (the failures mode may have left DISPLAY BACKUP in)
     for (const id of ['master_bat', 'master_alt', 'avn_bus1', 'avn_bus2']) window.__flight.set(id, 'ON'); });
-  await pg.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 15000 });
+  await pg.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 60000 });
   if ((await f(() => window.__flight.sys.out.av.mfd.phase)) === 'powerup') await f(() => window.__flight.press('mfd_ent'));
   await pg.waitForFunction(() => window.__flight.sys.out.av.mfd.page.id === 'nav_map', null, { timeout: 5000 });
   const words = async () => { await f(() => { window.__mfdTxt.clear(); window.__flight.displays.invalidate(); }); await pg.waitForFunction(() => window.__mfdTxt.size > 5, null, { timeout: 8000 }); await pg.waitForTimeout(100); return f(() => [...window.__mfdTxt]); };
@@ -95,7 +97,7 @@ async function mfdChk(pg) {
   });
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
+  const fails = [], oks = []; const ok = (c, m) => { (c ? oks : fails).push(m); if (process.env.FLIGHT_LIVE) console.error(c ? 'ok  ' : 'FAIL', m); };   // FLIGHT_LIVE=1: each line as it comes too
   // the judge of every control (step B6, decision ق71): the same module as the Node check, and the powered running state made in Node
   const { pathToFileURL } = require('url');
   const CE = await import(pathToFileURL(path.join(ROOT, 'tools/flight/controls_expect.mjs')).href);
@@ -125,8 +127,12 @@ async function mfdChk(pg) {
     await pg.evaluate((snap) => window.__flight.sys.restore(snap), COLD[variant]);
   }
   const snapP = (pg) => pg.evaluate(`(${CE.SNAP_SRC})(window.__flight.sys, window.__flight.env)`);
-  // sim time for the consequence to show (the engine, the flaps, the tanks), stepped in the page on top of its own loop
-  const settleSim = (pg, c) => pg.evaluate((n) => { const F = window.__flight; for (let i = 0; i < n; i++) F.sys.step(1 / 60, F.env); }, Math.round((CC.SETTLE[c.id] || 0.1) * 60));
+  // sim time for the consequence to show (the engine, the flaps, the tanks), stepped in the page on top of its own loop. The view the
+  // test runs in holds the aircraft (env.held: no fuel is burnt), these steps do not: the tank the selector takes from is judged by it
+  // waits on the cockpit's own clock (view().t) and for a few frames: on a slow machine a frame holds less of it than the wall clock
+  const simWait = (pg, ms) => pg.evaluate((s) => new Promise((r) => { const F = window.__flight, t0 = F.view().t, end = performance.now() + 60000; let n = 0; const f = () => ((++n > 6 && F.view().t - t0 >= s) || performance.now() > end ? r() : requestAnimationFrame(f)); f(); }), ms / 1000);
+  const booted = (pg) => pg.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.pfd.phase !== 'boot' && a.pfd.phase !== 'off' && a.mfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 60000 });
+  const settleSim = (pg, c) => pg.evaluate((n) => { const F = window.__flight; for (let i = 0; i < n; i++) F.sys.step(1 / 60, { ...F.env, held: false }); }, Math.round((CC.SETTLE[c.id] || 0.1) * 60));
   const judged = { n: 0, effect: 0, none: [] };
   // judges c from snapshot A (before) to B (after), through M (while held) when there is one; "" or what is wrong
   function verdict(c, A, M, B) {
@@ -162,11 +168,16 @@ async function mfdChk(pg) {
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
-    await pg.goto(U + '/c172/flight/');
+    await pg.goto(U + SOLO);
     await pg.waitForFunction('window.__flight && document.querySelector("[data-enter]")', null, { timeout: 30000 });
     if (o.paid) await pg.waitForFunction('window.__flight.paid', null, { timeout: 10000 });
     else await pg.waitForTimeout(300);
     return pg;
+  }
+  // «القمرة» on the start screen, then the ramp cold and dark with the drawer (the views, the modes, the panel's year) in sight
+  async function enter(pg) {
+    await pg.click('[data-enter]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await cold(pg); await reveal(pg, '.fl-presets'); await pg.waitForTimeout(200);
   }
   const preset = (pg, name) => view(pg, { preset: name, part: 0 });
   // the controls of the open sheet smaller than 44x44
@@ -340,12 +351,15 @@ async function mfdChk(pg) {
     // ---- start screen
     const startUi = await pg.evaluate(() => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent), soon: document.querySelectorAll('.fl-soon[aria-disabled="true"]').length,
       links: [...document.querySelectorAll('.fl-start a')].map((a) => a.getAttribute('href')), notice: (document.getElementById('flNotice') || {}).textContent || '' }));
-    ok(same(startUi.cards, ['القمرة', 'المهمات', 'رحلة كاملة', 'دفتر الطيار', 'طيران حر']) && startUi.soon === 0, `${tag} start: the cockpit, the missions, the full flight, free flight and the logbook (ق171), no «قريباً» card (ق138) ${JSON.stringify(startUi.cards)}`);
-    ok(startUi.links.includes('/c172/') && startUi.links.includes('/c172/cockpit/') && /ليست بيانات تشغيل/.test(startUi.notice), `${tag} start: links /c172/ and /c172/cockpit/, and the notice`);
+    ok(same(startUi.cards, ['القمرة', 'المهمات', 'رحلة كاملة', 'تشغيل من الصفر', 'دفتر الطيار', 'طيران حر']) && startUi.soon === 0, `${tag} start: the cockpit, the missions, the full flight, the cold start, the logbook and free flight (ق171), no «قريباً» card (ق138) ${JSON.stringify(startUi.cards)}`);
+    ok(startUi.links.includes('/c172/') && !startUi.links.some((x) => /c172\/cockpit/.test(x)) && /ليست بيانات تشغيل/.test(startUi.notice), `${tag} start: links /c172/, none to the flat cockpit, and the notice`);
     await pg.click('[data-enter]');
     await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
     await pg.waitForTimeout(300);
-    const s0 = await st(pg), cold = await pg.evaluate(() => window.__flight.sys.serialize());   // the cold cockpit, for the B5 checks
+    const f0 = await pg.evaluate(() => ({ ck: window.__ck.state(), drawer: window.__flight.drawer(), park: window.__flight.sys.sw['ctl.park'], rpm: Math.round(window.__flight.sys.out.eng.rpm) }));
+    ok(f0.ck.view === 'explore' && f0.ck.start === 'lineup' && f0.ck.held && f0.park === 'SET' && f0.rpm > 500 && !f0.drawer, `${tag} the first opening: the runway's start held in «${f0.ck.view}», the engine at ${f0.rpm} RPM, the parking brake ${f0.park}, the drawer ${f0.drawer ? 'open' : 'closed'}`);
+    await cold(pg); await reveal(pg, '.fl-presets', o.touch ? (s) => pg.tap(s) : null); await pg.waitForTimeout(300);
+    const s0 = await st(pg), coldSys = await pg.evaluate(() => window.__flight.sys.serialize());   // the cold cockpit, for the B5 checks
     ok(s0.screen === 'cockpit' && s0.variant === '2023+' && s0.preset === 'eye' && s0.mode.mode === 'explore', `${tag} cockpit: open, 2023+ by default, eye preset, explore`);
     const dirs = await pg.evaluate(() => ({ app: document.querySelector('.fl-app').getAttribute('dir'), stage: document.querySelector('.fl-stage').getAttribute('dir'), hits: document.querySelector('.fl-hitlayer').getAttribute('dir'),
       canvas: getComputedStyle(document.querySelector('.fl-canvas')).direction, scrollX: document.documentElement.scrollWidth > innerWidth, inert: document.querySelector('main').inert && document.querySelector('header.top').inert }));
@@ -532,12 +546,12 @@ async function mfdChk(pg) {
     // ---- step B5: dense clusters, the combined MET control, the map joystick and every knob push, all from real taps
     const smallsB5 = [];
     // the cold cockpit again (the loop above left every breaker pulled and every switch moved), then BAT, ALT and both AVN buses on
-    const powerUp = () => pg.evaluate((snap) => { const F = window.__flight; F.sys.restore(snap); for (const id of ['master_bat', 'master_alt', 'avn_bus1', 'avn_bus2']) F.set(id, 'ON'); for (let i = 0; i < 120 * 60; i++) F.sys.step(1 / 120); }, cold);
+    const powerUp = () => pg.evaluate((snap) => { const F = window.__flight; F.sys.restore(snap); for (const id of ['master_bat', 'master_alt', 'avn_bus1', 'avn_bus2']) F.set(id, 'ON'); for (let i = 0; i < 120 * 60; i++) F.sys.step(1 / 120); }, coldSys);
     const powerDown = () => pg.evaluate(() => { const F = window.__flight; for (const id of ['avn_bus2', 'avn_bus1', 'master_alt', 'master_bat']) F.set(id, 'OFF'); });
     const tapLoc = async (loc) => { await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox(); await tap(pg, o, { x: r.x + r.width / 2, y: r.y + r.height / 2 }); };
     {   // the breakers: a group button holding four or more of them opens tiles under their bus rows (ق53); a tile pulls and pushes one
       await closeAll(pg);
-      await pg.evaluate((snap) => window.__flight.sys.restore(snap), cold);
+      await pg.evaluate((snap) => window.__flight.sys.restore(snap), coldSys);
       let tb = null;
       for (const v of (await views(pg)).filter((v) => v.preset === 'switches')) {
         await view(pg, v);
@@ -820,7 +834,7 @@ async function mfdChk(pg) {
     {
       await closeAll(pg);
       const keep = await pg.evaluate(() => ({ bat: window.__flight.sys.sw['elec.bat'], sel: window.__flight.sys.sw['fuel.selector'], trim: window.__flight.sys.sw['ctl.trim'] }));
-      await pg.selectOption('.fl-bar [data-var]', '2017-2022');
+      await pg.selectOption('.fl-panel [data-var]', '2017-2022');
       await pg.waitForTimeout(150);
       const s = await st(pg), saved = await pg.evaluate(() => localStorage.getItem('birjis-ck-var'));
       const kept = await pg.evaluate(() => ({ bat: window.__flight.sys.sw['elec.bat'], sel: window.__flight.sys.sw['fuel.selector'], trim: window.__flight.sys.sw['ctl.trim'] }));
@@ -856,8 +870,8 @@ async function mfdChk(pg) {
       ok(L && L.same && same(L.start, L.end), `${tag} leave: renderer.info.memory back to its start ${JSON.stringify(L)}`);
       ok(gone, `${tag} leave: the cockpit screen is gone, the page scrolls and takes the focus again (on the cockpit card)`);
       // the saved variant opens next time
-      await pg.click('[data-enter]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
-      const v = await pg.evaluate(() => [window.__flight.state().variant, document.querySelector('.fl-bar [data-var]').value]);
+      await enter(pg);
+      const v = await pg.evaluate(() => [window.__flight.state().variant, document.querySelector('.fl-panel [data-var]').value]);
       ok(same(v, ['2017-2022', '2017-2022']), `${tag} re-enter: the saved variant 2017-2022 is back`);
       await pg.goBack(); await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 5000 });
       const L2 = await pg.evaluate('window.__flight.lastLeave');
@@ -872,9 +886,13 @@ async function mfdChk(pg) {
   if (!ONLY) {
     const o = DESK;
     const pv = await open({ ...o, paid: false });
-    await pv.click('[data-enter]'); await pv.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await enter(pv);
     const res = {};
-    for (const m of ['explore', 'quiz', 'check', 'sim', 'fail']) { await pv.click(`.fl-mtabs [data-m="${m}"]`); await pv.waitForTimeout(100); res[m] = await pv.evaluate(() => ({ locked: !!document.querySelector('.fl-modebox .locked'), buy: (document.querySelector('.fl-modebox .locked a') || {}).getAttribute?.('href') || '' })); }
+    for (const m of ['explore', 'quiz', 'sim', 'fail']) { await mode(pv, m); await pv.waitForTimeout(100); res[m] = await pv.evaluate(() => ({ locked: !!document.querySelector('.fl-modebox .locked'), buy: (document.querySelector('.fl-modebox .locked a') || {}).getAttribute?.('href') || '' })); }
+    // the checklist is a view of the bar: the code box's link opens over the scene, which stays where it was
+    await pv.click('.fl-views [data-view="check"]'); await pv.waitForFunction('window.__flight.over() === "lock"', null, { timeout: 20000 });
+    res.check = await pv.evaluate(() => ({ locked: !!document.querySelector('.fl-over .locked') && window.__ck.state().view === 'explore', buy: (document.querySelector('.fl-over .locked a') || {}).getAttribute?.('href') || '' }));
+    await pv.keyboard.press('Escape'); await pv.waitForFunction('!window.__flight.over()', null, { timeout: 5000 });
     ok(!res.explore.locked && ['quiz', 'check', 'sim', 'fail'].every((m) => res[m].locked && res[m].buy === '/account/?next=%2Fc172%2Fflight%2F#code'), `visitor: explore open, the four others locked with the link to the code box ${JSON.stringify(res)}`);
     // the MFD checklists without a file (a visitor): CHKLIST dim and dead, the page (large FMS knob) says NO CHECKLIST FILE, the card says why
     {
@@ -895,9 +913,9 @@ async function mfdChk(pg) {
     await pv.context().close();
 
     const pp = await open({ ...o, paid: true });
-    await pp.click('[data-enter]'); await pp.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await enter(pp);
     await pp.waitForFunction('window.__flight.state().mode.texts === "ready"', null, { timeout: 10000 });
-    await pp.click('.fl-mtabs [data-m="quiz"]'); await pp.waitForTimeout(100);
+    await mode(pp, 'quiz'); await pp.waitForTimeout(100);
     const q = await pp.evaluate(() => ({ s: window.__flight.state().mode.quiz, h: (document.querySelector('.fl-modebox h3') || {}).textContent || '' }));
     ok(q.s && q.s.ids.length === 10 && /أين/.test(q.h), `subscriber quiz: 10 questions («${q.h}»)`);
     {   // the mode box writes classes, never style attributes (flight.css styles them)
@@ -915,7 +933,7 @@ async function mfdChk(pg) {
       const s = await sw(pp, el ? el.state_key : 'x');
       ok(t && q2 && q2.score === 1 && q2.i === 1, `subscriber quiz: a tap on the right element scores (${need} via ${el && el.id}: ${JSON.stringify(q2 && { i: q2.i, score: q2.score })}, element state ${JSON.stringify(s)})`);
     }
-    await pp.click('.fl-mtabs [data-m="check"]'); await pp.waitForTimeout(200);
+    await mode(pp, 'check'); await pp.waitForTimeout(200);
     const ck = await pp.evaluate(() => ({ s: window.__flight.state().mode.check, step: (document.querySelector('.fl-ckstep') || {}).textContent || '', lit: window.__flight.cockpit.highlights().step }));
     ok(ck.s && ck.s.n === 3 && ck.s.ids.length > 0 && /خطوة تجريبية 1/.test(ck.step) && same(ck.lit, ck.s.ids), `subscriber checklist: the stub's steps, the step's elements lit ${JSON.stringify(ck.s)}`);
     {
@@ -932,7 +950,7 @@ async function mfdChk(pg) {
       ok(card === null, `subscriber checklist: a tap on the step's element opens no card over the checklist (card ${card})`);
     }
     await closeAll(pp);
-    await pp.click('.fl-mtabs [data-m="sim"]'); await pp.waitForTimeout(200);
+    await mode(pp, 'sim'); await pp.waitForTimeout(200);
     const sim = await pp.evaluate(() => ({ sv: window.__flight.state().mode.simView, sliders: document.querySelectorAll('.fl-modebox .sims input[type=range]').length }));
     ok(sim.sv && sim.sv.source === 'sim' && sim.sliders === 6, `subscriber simulation: the sliders and the simulated view ${JSON.stringify(sim.sv && sim.sv.air)}`);
     {   // the simulated airspeed goes through the same indicated-airspeed function as the explore view: the alternate static
@@ -948,11 +966,11 @@ async function mfdChk(pg) {
       ok(Math.abs(r.ias0 - r.slider) < 1e-6 && Math.abs(r.alt - r.want) < 1e-6 && r.alt !== r.slider && r.sbAlt === r.alt && r.applied && r.blk === 0 && r.sbBlk === 0 && r.shown === 0,
         `subscriber simulation: IAS ${r.slider} kt; ALT STATIC ON -> ${r.alt && r.alt.toFixed(2)} kt (table ${r.want && r.want.toFixed(2)}); pitot blocked -> ${r.blk} on the PFD and the standby, the displays get ${r.shown}`);
     }
-    await pp.click('.fl-mtabs [data-m="fail"]'); await pp.waitForTimeout(200);
+    await mode(pp, 'fail'); await pp.waitForTimeout(200);
     await pp.click('.fl-modebox [data-f="backup"]'); await pp.waitForTimeout(150);
     const fl = await pp.evaluate(() => ({ f: window.__flight.state().mode.fail, sw: window.__flight.sys.sw['disp.backup'], pressed: document.querySelector('.fl-modebox [data-f="backup"]').getAttribute('aria-pressed') }));
     ok(fl.f.backup && fl.sw === 'ON' && fl.pressed === 'true', `subscriber failures: DISPLAY BACKUP from the mode sets disp.backup ${JSON.stringify(fl)}`);
-    await pp.click('.fl-mtabs [data-m="explore"]'); await pp.waitForTimeout(100);
+    await mode(pp, 'explore'); await pp.waitForTimeout(100);
     ok(!(await pp.evaluate('!!document.querySelector(".fl-modebox .locked")')) && pp._ck === 1, `subscriber: explore open, /api/cockpit/1 asked once (${pp._ck})`);
     // the spring position from the sheet's hold button (card → «تحكّم به بأزرار كبيرة»)
     {
@@ -1038,9 +1056,9 @@ async function mfdChk(pg) {
     const realSteps = PAIDT.checklist.map((x, i) => ({ panels: x.panels, hotspots: x.hotspots, phase_ar: 'مرحلة تجريبية', step_ar: `خطوة تجريبية ${i + 1}`, step_en: `Placeholder step ${i + 1}` }));
     const nxi = MD.stepsFor({ checklist: realSteps }, 'nxi');
     const pm = await open({ ...o, paid: true, modes: { ...MODES_STUB, checklist: realSteps } });
-    await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await enter(pm);
     await pm.waitForFunction('window.__flight.state().mode.texts === "ready"', null, { timeout: 10000 });
-    const tab = async (m) => { await pm.click(`.fl-mtabs [data-m="${m}"]`); await pm.waitForTimeout(120); };
+    const tab = async (m) => { await mode(pm, m); await pm.waitForTimeout(120); };
     const M = () => pm.evaluate(() => window.__flight.state().mode);
     const hashOf = (n) => pm.evaluate((n) => { const c = window.__flight.displays[n], d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 3) h = (Math.imul(h, 31) + d[i]) >>> 0; return h; }, n);
     const textOf = (sel) => pm.evaluate((sel) => (document.querySelector(sel) || {}).textContent || '', sel);
@@ -1215,7 +1233,7 @@ async function mfdChk(pg) {
   // B5: the toast was placed from the sliding sheet's top (still below the screen), so with motion on it stayed over the sheet.
   for (const o of ONLY ? [] : [SIZES_ALL[1], DESK]) {
     const tag = `${o.w}x${o.h}`, pm = await open({ ...o, paid: false, motion: true });
-    await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pm.waitForTimeout(300);
+    await enter(pm); await pm.waitForTimeout(300);
     const motionOn = await pm.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches);
     // a button that opens a sheet: a group's, else a knob's or a lever's own one, at the first view that has one with a free centre
     const sheetKinds = ROWS.filter((c) => ['encoder', 'slider', 'detents', 'pad'].includes(kindOf(c))).map((c) => c.id);
@@ -1232,11 +1250,11 @@ async function mfdChk(pg) {
       if (at) break;
     }
     const geo = () => pm.evaluate(() => {
-      const t = document.querySelector('.fl-toast'), s = document.querySelector('.fl-sheet'), tr = t.getBoundingClientRect();
+      const t = document.querySelector('.fl-toast'), s = document.querySelector('.fl-sheet'), tr = t.getBoundingClientRect(), sr = s.getBoundingClientRect();
       const top = s.hidden ? null : innerHeight - s.offsetHeight;   // the open sheet's top when it has slid up
-      return { on: t.hasAttribute('data-on'), text: t.textContent, bottom: Math.round(tr.bottom), top: top == null ? null : Math.round(top), shown: s.hidden ? null : Math.round(s.getBoundingClientRect().top), anim: s.getAnimations().length };
+      return { on: t.hasAttribute('data-on'), text: t.textContent, beside: !s.hidden && (tr.left >= sr.right - 1 || tr.right <= sr.left + 1), bottom: Math.round(tr.bottom), top: top == null ? null : Math.round(top), shown: s.hidden ? null : Math.round(s.getBoundingClientRect().top), anim: s.getAnimations().length };
     });
-    const above = (g) => g.on && g.top != null && g.bottom <= g.top + 1;
+    const above = (g) => g.on && g.top != null && (g.bottom <= g.top + 1 || g.beside);   // on a wide screen the sheet is at the side: the toast beside it
     const res = {};
     if (at) {
       await pm.evaluate(() => window.__flight.set('master_bat', 'ON')); await pm.waitForTimeout(300);   // its news: a toast
@@ -1251,7 +1269,7 @@ async function mfdChk(pg) {
       await closeAll(pm);
       await pm.evaluate(() => window.__flight.set('stby_batt', 'OFF'));
     }
-    ok(motionOn && at && res.first.ok && res.then.ok, `${tag} motion on: a toast showing when a sheet slides up, and one that comes while it is open, sit above the sheet ${JSON.stringify({ motionOn, at, ...res })}`);
+    ok(motionOn && at && res.first.ok && res.then.ok, `${tag} motion on: a toast showing when a sheet slides up, and one that comes while it is open, sit above the sheet or beside it ${JSON.stringify({ motionOn, at, ...res })}`);
     ok(!pm._errs.length, `${tag} motion on: no console or page error ${pm._errs.slice(0, 3).join(' | ')}`);
     await pm.context().close();
   }
@@ -1263,7 +1281,7 @@ async function mfdChk(pg) {
     const pd = await open({ ...o, paid: false });
     const card = await pd.evaluate(() => (document.querySelector('[data-enter] p') || {}).textContent || '');
     ok(/صفحات الشاشة متعددة الوظائف تعمل/.test(card) && !/قيد البناء/.test(card) && !/كل مفتاح/.test(card), `start card: says what works, the MFD pages included, and does not claim every key yet («${card}»)`);
-    await pd.click('[data-enter]'); await pd.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await enter(pd);
     const elev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')).airports[0].elev_ft;
     const alt = await pd.evaluate(() => { const v = window.__flight.view(), e = window.__flight.env, s = window.__sim.state(); return { env: e.alt_ft, oat: e.oat_c, rho: e.rho, pfd: v.air.alt_ft, sb: v.sb.alt_ft, baro: v.nav.baro_inhg, sbBaro: window.__flight.state().variant === '2023+' ? v.nav.gi275_baro_inhg : v.nav.sb_baro_inhg, ias: v.air.ias_kt, sbIas: v.sb.ias_kt, msl: s.msl_ft, agl: s.agl_ft }; });
     // the live aircraft (F14, decision ق117): the altimeters read the height of its static source (the air data at the CG), which
@@ -1287,9 +1305,10 @@ async function mfdChk(pg) {
     {
       const f = (fn, a) => pd.evaluate(fn, a);
       const red = (n, x0, y0, x1, y1) => f(([n, x0, y0, x1, y1]) => { const d = window.__flight.displays[n].getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] < 90 && d[i + 2] < 90) k++; return k; }, [n, x0, y0, x1, y1]);
-      const set = async (pairs, ms = 500) => { await f((p) => { for (const [id, v] of p) window.__flight.set(id, v); }, pairs); await pd.waitForTimeout(ms); };
+      const set = async (pairs, ms = 500) => { await f((p) => { for (const [id, v] of p) window.__flight.set(id, v); }, pairs); await simWait(pd, ms); };
       const shot = (n, file) => f((n) => window.__flight.displays[n].toDataURL('image/png'), n).then((u) => fs.writeFileSync(path.join(SHOTS, file), Buffer.from(u.split(',')[1], 'base64')));
       await set([['master_bat', 'ON'], ['avn_bus1', 'ON'], ['avn_bus2', 'ON'], ['dim_flood', 0.8], ['dim_panel', 0.7], ['dim_pedestal', 0.6]], 900);
+      await booted(pd); await simWait(pd, 300);
       // lights: STDBY IND on ESS (stby_ind_lts), the panel and pedestal dimmers on PANEL LTS (lights.js, ق34)
       const l0 = await f(() => window.__flight.cockpit.lightLevels());
       await set([['cb_ess_stby_ind_lts', 'OUT'], ['cb_bus2_panel_lts', 'OUT']]);
@@ -1341,32 +1360,32 @@ async function mfdChk(pg) {
       const shot = (n, file) => f((n) => window.__flight.displays[n].toDataURL('image/png'), n).then((u) => fs.writeFileSync(path.join(SHOTS, file), Buffer.from(u.split(',')[1], 'base64')));
       const av = () => f(() => window.__flight.sys.out.av);
       await f(() => { for (const id of ['master_bat', 'avn_bus1', 'avn_bus2']) window.__flight.set(id, 'ON'); });
-      await pd.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.pfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 15000 });
-      if ((await av()).mfd.phase === 'powerup') { await f(() => window.__flight.press('mfd_ent')); }
+      await pd.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.pfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 60000 });
+      if ((await av()).mfd.phase === 'powerup') { await f(() => window.__flight.press('mfd_ent')); await simWait(pd, 100); }
       await pd.waitForFunction(() => window.__flight.sys.out.av.mfd.page.id === 'nav_map', null, { timeout: 5000 });
-      await f(() => window.__flight.turn('mfd_fms_inner', 1)); await pd.waitForTimeout(500);
+      await f(() => window.__flight.turn('mfd_fms_inner', 1)); await simWait(pd, 500);
       const a0 = await av(), t0 = await hash('mfd', 235, 84, 1024, 736);
-      await f(() => window.__flight.turn('mfd_joystick', 1)); await pd.waitForTimeout(500);
+      await f(() => window.__flight.turn('mfd_joystick', 1)); await simWait(pd, 500);
       const a1 = await av(), t1 = await hash('mfd', 235, 84, 1024, 736);
       await shot('mfd', 'review-b4-traffic-rings.png');
       ok(a0.mfd.page.id === 'traffic_map' && JSON.stringify(a0.mfd.page.traffic.rings_nm) === '[2,6]' && JSON.stringify(a1.mfd.page.traffic.rings_nm) === '[6,12]' && t1 !== t0 && a1.mfd.map.range_nm === a0.mfd.map.range_nm,
         `traffic map: the joystick steps the rings ${JSON.stringify(a0.mfd.page.traffic.rings_nm)} → ${JSON.stringify(a1.mfd.page.traffic.rings_nm)} and the page is redrawn (${t0} → ${t1}); the navigation map's range stays ${a1.mfd.map.range_nm}`);
       await f(() => { window.__flight.turn('mfd_joystick', -1); window.__flight.turn('mfd_fms_inner', -1); });
       // the PFD flight plan window, empty plan: the first small-knob click (CRG p36)
-      await f(() => window.__flight.press('fpl')); await pd.waitForTimeout(500);
+      await f(() => window.__flight.press('fpl')); await simWait(pd, 500);
       const w0 = (await av()).pfd.window, h0 = await hash('pfd', 770, 512, 1020, 696);
-      await f(() => window.__flight.turn('fms_inner', 1)); await pd.waitForTimeout(500);
+      await f(() => window.__flight.turn('fms_inner', 1)); await simWait(pd, 500);
       const w1 = (await av()).pfd.window, h1 = await hash('pfd', 770, 512, 1020, 696);
       await shot('pfd', 'review-b3-fpl-entry.png');
       ok(w0 && w0.kind === 'fpl' && !w0.legs.length && !w0.ins && w1.ins && w1.ins.stage === 'ident' && h1 !== h0,
         `PFD flight plan, empty plan: the first small-knob click opens a blank entry and the window is redrawn (${h0} → ${h1})`);
-      await f(() => { window.__flight.press('clr'); window.__flight.press('fpl'); }); await pd.waitForTimeout(200);
+      await f(() => { window.__flight.press('clr'); window.__flight.press('fpl'); }); await simWait(pd, 200);
       const w2 = (await av()).pfd.window;
       ok(!w2, `the flight plan window closes (${JSON.stringify(w2 && w2.kind)})`);
-      await f(() => { for (const id of ['avn_bus1', 'avn_bus2', 'master_bat']) window.__flight.set(id, 'OFF'); }); await pd.waitForTimeout(300);
+      await f(() => { for (const id of ['avn_bus1', 'avn_bus2', 'master_bat']) window.__flight.set(id, 'OFF'); }); await simWait(pd, 300);
     }
     // 2017-2022 on the ramp, the engine stopped: the GYRO flag shows (vacuum 0)
-    await pd.selectOption('.fl-bar [data-var]', '2017-2022'); await pd.waitForTimeout(200);
+    await pd.selectOption('.fl-panel [data-var]', '2017-2022'); await simWait(pd, 200);
     const fl = await pd.evaluate(() => { const v = window.__flight.view(); return { flag: v.sb.aiFlag, vac: v.vac_inhg, at: window.__flight.P.v('sys.gyro_flag_vac_inhg') }; });
     ok(fl.flag === true && fl.vac < fl.at, `2017-2022 engine stopped: the vacuum standby AI shows its GYRO flag (vacuum ${fl.vac} < ${fl.at} in.hg)`);
     // a running engine (the same sim code in Node, its state restored here), then the mixture to cut-off on the ramp
@@ -1382,7 +1401,7 @@ async function mfdChk(pg) {
     ok(run.running && run.pfd && run.vac >= 3.5 && run.flag === false, `2017-2022 engine running at idle: vacuum ${run.vac && run.vac.toFixed(2)} in.hg, no GYRO flag ${JSON.stringify(run)}`);
     await pd.evaluate(() => { window.__flight.set('mixture', 0); });
     await pd.waitForFunction(() => window.__flight.sys.out.annun.includes('OIL PRESSURE'), null, { timeout: 20000 });
-    await pd.waitForTimeout(200);
+    await simWait(pd, 200);
     const t2 = await pd.evaluate(() => ({ toasts: window.__toasts.map((x) => x.text), annun: window.__flight.view().annun, running: window.__flight.sys.out.eng.running, flag: window.__flight.view().sb.aiFlag }));
     ok(!t2.running && t2.annun.includes('LOW VACUUM') && t2.flag && t2.toasts.some((x) => /OIL PRESSURE/.test(x)) && !t2.toasts.some((x) => /LOW VACUUM/.test(x)),
       `ramp shutdown: LOW VACUUM stays on the PFD and the GYRO flag shows, but no toast tells it (toasts ${JSON.stringify(t2.toasts)}, annunciations ${JSON.stringify(t2.annun)})`);
@@ -1394,7 +1413,7 @@ async function mfdChk(pg) {
   // and 1280x800: each check below failed before its fix
   for (const o of [SIZES_ALL[1], SIZES_ALL[2], DESK]) {
     const tag = `${o.w}x${o.h} boards`, pu = await open({ ...o, paid: true });
-    await pu.click('[data-enter]'); await pu.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pu.waitForTimeout(300);
+    await enter(pu); await pu.waitForTimeout(300);
     // the card's «تحكّم به بأزرار كبيرة» button is a button of its own: the flight controls' overlay class (.fl-ctl, decision ق126)
     // made it absolute, click-through and borderless
     {
@@ -1410,7 +1429,7 @@ async function mfdChk(pg) {
     // the panel selector: «2023+» read «+2023» in the right-to-left bar, so the list itself runs left to right (dir="ltr") and its
     // options hold the plain value; the values the page and the tests use stay «2023+» and «2017-2022»
     {
-      const v = await pu.evaluate(() => { const s = document.querySelector('.fl-bar [data-var]');
+      const v = await pu.evaluate(() => { const s = document.querySelector('.fl-panel [data-var]');
         return { dir: getComputedStyle(s).direction, o: [...s.options].map((x) => [x.value, x.text, getComputedStyle(x).direction]) }; });
       ok(v.dir === 'ltr' && v.o.length === 2 && v.o.every(([val, t, d]) => t === val && d === 'ltr') && v.o.map((x) => x[0]).join() === '2023+,2017-2022',
         `${tag}: the panel selector and its options run left to right ${JSON.stringify(v)}`);
@@ -1428,7 +1447,7 @@ async function mfdChk(pg) {
         for (let n; (n = sw.nextNode());) { const i = n.nodeValue.indexOf('الإلكترونيات 2'); if (i >= 0) out.ar2 = at(n, i + 13); }
         return { runs: out, ar2: out.ar2 };
       });
-      ok(q.runs.length >= 2 && q.runs.every((r) => r.open.x < r.a.x && r.close.x > r.two.x && r.open.y === r.close.y)
+      ok(q.runs.length >= 2 && q.runs.every((r) => r.open.x < r.a.x && r.close.x > r.two.x && r.open.y === r.a.y && r.two.y === r.close.y && r.open.y <= r.close.y)   // its title may run over two lines there, still in order
         && q.ar2 && (q.ar2.y !== q.runs[1].close.y || q.ar2.x - q.runs[1].close.r >= 2),   // the narrow side card wraps it at 844x390
         `${tag}: «(AVN BUS 2)» reads in order on the breaker card, brackets around it ${JSON.stringify(q)}`);
       await closeAll(pu);
@@ -1472,25 +1491,23 @@ async function mfdChk(pg) {
       ok(!bad.length, `${tag}: the pressed view button is always inside the list${o.touch && o.w > o.h ? ', and no button shows in part' : ''} ${bad.slice(0, 3).join('; ')}`);
       await pu.evaluate(() => window.__flight.camera('eye'));
     }
-    // the near sheet with the audio jack and the cabin outlet (the eye view): no tile shows an English name as its legend, and
+    // the near sheets with the audio jack and the cabin outlet (the eye view): no tile shows an English name as its legend, and
     // no tile name is cut (a two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»)
     {
-      let h = null;
-      for (const v of await pu.evaluate(() => window.__flight.views().map((x) => x.name || x))) {
-        await pu.evaluate((v) => window.__flight.camera(v), v); await pu.waitForTimeout(120);
-        h = (await pu.evaluate(() => window.__flight.hits())).filter((x) => x.ids.includes('aux_jack') && x.ids.length > 1).sort((a, b) => b.ids.length - a.ids.length)[0];
-        if (h) break;
+      const seen = [], bad = [];
+      for (const id of ['aux_jack', 'outlet_12v']) {   // each tapped at its own place from the seat: the sheet lists what is near the tap
+        await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye')); await pu.waitForTimeout(200);
+        const p = (await targets(pu, id)).sort((a, b) => b.ids.length - a.ids.length)[0]; if (!p) continue;
+        if (o.touch) await pu.touchscreen.tap(p.x, p.y); else await pu.mouse.click(p.x, p.y); await pu.waitForTimeout(300);
+        const t = await pu.evaluate(() => {
+          const en = new Set(window.__flight.controls.controls.map((c) => c.name_en));
+          return [...document.querySelectorAll('.fl-sheet .fl-tile')].map((e) => { const l = e.querySelector('.fl-tile-l'), n = e.querySelector('.fl-tile-n');
+            return { id: e.dataset.id, l: getComputedStyle(l).display === 'none' ? '' : l.textContent, n: n.textContent, cut: n.scrollHeight > n.clientHeight + 1 }; })
+            .map((x) => ({ ...x, en: en.has(x.l) }));
+        });
+        if (t.some((x) => x.id === id)) seen.push(id); bad.push(...t.filter((x) => x.en || x.cut || !(x.l || x.n)));
       }
-      if (h) { const x = h.left + h.width / 2, y = h.top + h.height / 2; if (o.touch) await pu.touchscreen.tap(x, y); else await pu.mouse.click(x, y); await pu.waitForTimeout(300); }
-      const t = await pu.evaluate(() => {
-        const en = new Set(window.__flight.controls.controls.map((c) => c.name_en));
-        return [...document.querySelectorAll('.fl-sheet .fl-tile')].map((e) => { const l = e.querySelector('.fl-tile-l'), n = e.querySelector('.fl-tile-n');
-          return { id: e.dataset.id, l: getComputedStyle(l).display === 'none' ? '' : l.textContent, n: n.textContent, cut: n.scrollHeight > n.clientHeight + 1 }; })
-          .map((x) => ({ ...x, en: en.has(x.l) }));
-      });
-      const bad = t.filter((x) => x.en || x.cut || !(x.l || x.n));
-      ok(h && t.some((x) => x.id === 'aux_jack') && t.some((x) => x.id === 'outlet_12v') && !bad.length,
-        `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${t.length} tiles) ${JSON.stringify(bad.slice(0, 4))}`);
+      ok(seen.length === 2 && !bad.length, `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${seen.join(', ')}) ${JSON.stringify(bad.slice(0, 4))}`);
       await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye'));
     }
     // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)
@@ -1525,12 +1542,12 @@ async function mfdChk(pg) {
         for (let n; (n = w.nextNode());) for (let i = 0; i < n.data.length; i++) if (/[,،]/.test(n.data[i])) {
           const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const x = g.getBoundingClientRect(), row = names.filter((m) => Math.abs(m.top - x.top) < 6);
           const L = row.filter((m) => m.r <= x.left + 1).sort((a, b) => b.r - a.r)[0], R = row.filter((m) => m.l >= x.right - 1).sort((a, b) => a.l - b.l)[0];
-          out.push({ c: n.data[i], L: L && L.t, gapL: L ? Math.round((x.left - L.r) * 10) / 10 : null, R: R && R.t, gapR: R ? Math.round((R.l - x.right) * 10) / 10 : null });
+          out.push({ c: n.data[i], L: L && L.t, gapL: L ? Math.round((x.left - L.r) * 10) / 10 : null, R: R && R.t, gapR: R ? Math.round((R.l - x.right) * 10) / 10 : null, last: !R && names.some((m) => m.top > x.top + 6) });
         }
         return { text: t.textContent, names: names.map((m) => m.t), commas: out };
       });
-      ok(c.names.includes('LOW VOLTS') && c.names.includes('STBY BAT') && c.commas.length === c.names.length - 1 && c.commas.every((x) => x.L && x.R && x.gapL < 1.5 && x.gapR >= 3),
-        `${tag}: a toast's Latin names read «A, B»: each comma against the name on its left, a space before the next («${c.text}» ${JSON.stringify(c.commas)})`);
+      ok(c.names.includes('LOW VOLTS') && c.names.includes('STBY BAT') && c.commas.length === c.names.length - 1 && c.commas.every((x) => x.L && x.gapL < 1.5 && (x.R ? x.gapR >= 3 : x.last)),
+        `${tag}: a toast's Latin names read «A, B»: each comma against the name on its left, a space before the next or the next on the line below («${c.text}» ${JSON.stringify(c.commas)})`);
       await pu.evaluate((s) => window.__flight.sys.restore(s), snap); await pu.waitForTimeout(100);
     }
     if (!o.touch) {   // 2017-2022: the highlight of a round standby dial is a ring just outside its rim, centred on it (it was a square on the
@@ -1585,7 +1602,7 @@ async function mfdChk(pg) {
   // and no placeholder; after the retry the texts the server sends show
   {
     const pk = await open({ ...DESK, paid: true, ckDown: true });
-    await pk.click('[data-enter]'); await pk.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pk.waitForTimeout(300);
+    await enter(pk); await pk.waitForTimeout(300);
     const down = {};
     for (const m of ['check', 'sim', 'fail']) { await pk.evaluate((m) => window.__flight.mode(m), m); await pk.waitForTimeout(250); down[m] = await pk.evaluate(() => { const b = document.querySelector('.fl-modebox'); return { callout: /نصوص هذا الوضع لم تصل بعد/.test(b.textContent), retry: !!b.querySelector('[data-ckretry]'), stub: /تجريبي|Placeholder/.test(document.body.textContent) }; }); }
     pk._ckDown = false;
@@ -1598,12 +1615,12 @@ async function mfdChk(pg) {
     await pk.context().close();
   }
 
-  // ---- no WebGL: a message with the flat cockpit's link, no error
+  // ---- no WebGL: a message with a way to try again and the lessons' link, no error
   if (!ONLY) {
     const pn = await open({ ...SIZES_ALL[0], paid: false, nogl: true });
     await pn.click('[data-enter]'); await pn.waitForTimeout(300);
-    const m = await pn.evaluate(() => ({ box: !!document.querySelector('.fl-nogl'), link: (document.querySelector('.fl-nogl a') || {}).getAttribute?.('href'), app: !!document.querySelector('.fl-app'), screen: window.__flight.screen }));
-    ok(m.box && m.link === '/c172/cockpit/' && !m.app && m.screen === 'start', `no WebGL: a message linking /c172/cockpit/, no cockpit screen ${JSON.stringify(m)}`);
+    const m = await pn.evaluate(() => ({ box: !!document.querySelector('.fl-nogl'), link: (document.querySelector('.fl-nogl a') || {}).getAttribute?.('href'), retry: !!document.querySelector('.fl-nogl [data-retry]'), app: !!document.querySelector('.fl-app'), screen: window.__flight.screen }));
+    ok(m.box && m.link === '/c172/lessons/' && m.retry && !m.app && m.screen === 'start', `no WebGL: a message with «أعد المحاولة» and the lessons' link, no cockpit screen ${JSON.stringify(m)}`);
     ok(!pn._errs.length, `no WebGL: no console or page error ${pn._errs.slice(0, 3).join(' | ')}`);
     await pn.context().close();
   }

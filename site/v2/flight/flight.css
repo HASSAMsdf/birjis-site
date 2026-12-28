@@ -71,7 +71,7 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 .fl-place .btn{min-block-size:44px;padding-block:6px;padding-inline:12px;font-size:14px}
 .fl-dh{margin:14px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
 .fl-presets{display:flex;flex-wrap:wrap;gap:6px}
-.fl-pre{flex:none;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+.fl-pre{flex:none;max-inline-size:100%;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
 .fl-pre[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fl-pre:focus-visible,.fl-var select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-tools{display:flex;flex-wrap:wrap;gap:6px}
@@ -255,13 +255,13 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 .fl-mstack button{pointer-events:auto}
 .fl-chip{max-inline-size:100%;padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;letter-spacing:0}
 .fl-chip:empty{display:none}
-.fl-hint{max-inline-size:100%;display:grid;gap:8px;justify-items:start;padding-block:10px;padding-inline:14px;border:1px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);font-size:15px;line-height:1.55;text-align:start}
-.fl-hint[data-kind="park"]{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
-.fl-hint p,.fl-hint ol{margin:0;color:var(--ink)}
-.fl-hint ol{padding-inline-start:20px;font-size:14px}
-.fl-hint li[data-ok]{color:var(--muted)}
-.fl-hint-ok{color:var(--ok)}
-.fl-hint .btn{min-block-size:44px;padding-block:6px;padding-inline:16px;font-size:14px}
+.fl-shint{max-inline-size:100%;display:grid;gap:8px;justify-items:start;padding-block:10px;padding-inline:14px;border:1px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);font-size:15px;line-height:1.55;text-align:start}
+.fl-shint[data-kind="park"]{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.fl-shint p,.fl-shint ol{margin:0;color:var(--ink)}
+.fl-shint ol{padding-inline-start:20px;font-size:14px}
+.fl-shint li[data-ok]{color:var(--muted)}
+.fl-shint-ok{color:var(--ok)}
+.fl-shint .btn{min-block-size:44px;padding-block:6px;padding-inline:16px;font-size:14px}
 /* in the held views the way back to the seat stands at the scene's foot, clear of what was enlarged; in flight the rudder is there */
 .fl-app:not([data-view="fly"]) .fl-mstack{inset-block-end:8px}
 .fl-app:not([data-view="fly"]) .fl-seat{margin-block-start:auto}
@@ -530,9 +530,9 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .fl-chip{padding-block:1px}
   .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .fl-hint{font-size:14px;padding-block:6px;gap:4px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .fl-hint > .btn{grid-column:2;grid-row:1 / span 2}
-  .fl-hint ol{font-size:13px;line-height:1.45}
+  .fl-shint{font-size:14px;padding-block:6px;gap:4px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .fl-shint > .btn{grid-column:2;grid-row:1 / span 2}
+  .fl-shint ol{font-size:13px;line-height:1.45}
   .fl-debrief{padding:8px}
   .fl-db-box{padding-block:12px;padding-inline:14px;gap:8px}
   .fl-db-g{min-inline-size:44px;block-size:44px;font-size:22px}

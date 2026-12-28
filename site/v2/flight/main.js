@@ -524,7 +524,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
 <div class="fl-views" role="group" aria-label="القمرة">${VIEWS.map(([v, ar, en]) => `<button type="button" data-view="${v}" data-en="${en}" aria-pressed="false">${ar}</button>`).join("")}</div>
 <div class="fl-fbtns" role="group" aria-label="أدوات القمرة">${ib("data-pause", "إيقاف مؤقت", ICON.pause, ' aria-pressed="false"')}${ib("data-cam", `الكاميرا: ${CAM_AR.cockpit}`, ICON.cam)}${ib("data-ctl", "أدوات الطيران", ICON.ctl, ' aria-pressed="true"')}${ib("data-panel", "اللوحة", ICON.drawer, ' aria-expanded="false" aria-controls="flDrawer"')}</div></div>`;
   app.innerHTML = `${bar}
-<div class="fl-stage" dir="ltr" data-cam="cockpit"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div><div class="fl-mstack" dir="rtl" lang="ar"><div class="fl-mtop" role="group" aria-label="المهمة الآن" hidden></div><div class="fl-chip" role="status" aria-live="polite"></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p><p class="fl-coach" role="status" aria-live="polite" hidden></p><div class="fl-hint" role="status" aria-live="polite" hidden></div><button type="button" class="fl-seat" data-seat hidden>ارجع إلى المقعد</button></div></div>
+<div class="fl-stage" dir="ltr" data-cam="cockpit"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div><div class="fl-mstack" dir="rtl" lang="ar"><div class="fl-mtop" role="group" aria-label="المهمة الآن" hidden></div><div class="fl-chip" role="status" aria-live="polite"></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p><p class="fl-coach" role="status" aria-live="polite" hidden></p><div class="fl-shint" role="status" aria-live="polite" hidden></div><button type="button" class="fl-seat" data-seat hidden>ارجع إلى المقعد</button></div></div>
 <aside class="fl-panel" id="flDrawer" aria-label="اللوحة" hidden>
 <div class="fl-place"><p><span class="fl-k">السيناريو</span> <strong data-place></strong></p><button type="button" class="btn ghost" data-scn data-en="Scenarios">السيناريوهات</button></div>
 <section class="fl-mpanel" aria-label="المهمة" hidden></section>
@@ -777,6 +777,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // the modes open a tapped element's card, except where only the short line shows
   const modesUI = Object.create(S.ui, { card: { value: (id, sy) => (lineOnly(id) ? null : S.ui.card(id, sy)) } });
   S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  // a mode chosen in a low drawer (a phone on its side) comes in sight: half the drawer at least, or all of it when it is shorter
+  modesEl.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-m]")) return;
+    const b = modesEl.querySelector(".fl-modebox").getBoundingClientRect(), p = panelEl.getBoundingClientRect(), over = b.top + Math.min(b.height, p.height / 2) - p.bottom;
+    if (over > 0) panelEl.scrollTop += Math.ceil(over) + 8;
+  });
   // «محاكاة» and «أعطال» read the aircraft while it flies or is held in the air: no sliders, the turn rate and the VSI of the air
   // data, the failures on the live systems (review F1; modes.js setLive); held on the ground the sliders draw their own flight
   const VSI_LAG = P.v("airdata.vs_tau_s") > 0;
@@ -878,7 +884,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   syncPresets();
 
   // ---- the views, the drawer, the lists over the scene (docs/cockpit-unify-contract.md §4–§5)
-  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash"), dbEl = app.querySelector(".fl-debrief"), overEl = app.querySelector(".fl-over"), hintEl = app.querySelector(".fl-hint");
+  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash"), dbEl = app.querySelector(".fl-debrief"), overEl = app.querySelector(".fl-over"), hintEl = app.querySelector(".fl-shint");
   const small = () => w < 700 || h < 480;   // UI: a stage where only one card fits beside the flight
   // the modal dialogs (a list over everything, then the crash screen, a mission's debrief): while one shows, the rest of the screen is
   // inert, so that Tab and a screen reader stay in it (review F3 of the free-flight core)
@@ -1101,7 +1107,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.mis || S.crash || S.over) return null;
     const o = sys.out, pw = o.pwr || {}, E = loop.env || {};
     if (!pw.pfd && !pw.mfd) S.darkHint = true; else if (pw.pfd && pw.mfd) S.darkHint = false;
-    if (S.darkHint && S.view !== "fly" && S.extcam.mode === "cockpit") return { kind: "dark", rows: POWER_ROWS.map((r) => [r, rowMet(r)]) };
+    // from the seat only: at a panel brought closer the student is at work, and the words would lie over its switches
+    if (S.darkHint && S.view !== "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye") return { kind: "dark", rows: POWER_ROWS.map((r) => [r, rowMet(r)]) };
     if (S.view === "fly" && !loop.paused && E.onGround !== false && sys.sw["ctl.park"] === "SET" && o.eng && o.eng.running) return { kind: "park" };
     return null;
   }
@@ -1112,7 +1119,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const had = hintEl.contains(document.activeElement);
     hintEl.dataset.kind = k ? k.kind : "";
     hintEl.innerHTML = !k ? "" : k.kind === "park" ? '<p>فرامل الوقوف مشدودة</p><button type="button" class="btn" data-hint="park">حرّرها</button>'
-      : `<p>الشاشتان مطفأتان. شغّلهما بهذا الترتيب:</p><ol>${k.rows.map(([r, ok]) => `<li${ok ? ' data-ok=""' : ""}>${bidi(r.name)}: <bdi dir="ltr">${esc(toSay(r.items[0].expect))}</bdi>${r.after && !ok ? "، بعد تشغيل المحرك" : ""}${ok ? ' <span class="fl-hint-ok">✓</span>' : ""}</li>`).join("")}</ol><button type="button" class="btn" data-hint="dark">أرني</button>`;
+      : `<p>الشاشتان مطفأتان. شغّلهما بهذا الترتيب:</p><ol>${k.rows.map(([r, ok]) => `<li${ok ? ' data-ok=""' : ""}>${bidi(r.name)}: <bdi dir="ltr">${esc(toSay(r.items[0].expect))}</bdi>${r.after && !ok ? "، بعد تشغيل المحرك" : ""}${ok ? ' <span class="fl-shint-ok">✓</span>' : ""}</li>`).join("")}</ol><button type="button" class="btn" data-hint="dark">أرني</button>`;
     hintEl.hidden = !k;
     if (had) try { (hintEl.querySelector("button") || drawerBtn).focus({ preventScroll: true }); } catch {}
   }
@@ -2221,9 +2228,10 @@ window.__flight = {
       world: { frameBuilds: ws.frameBuilds, maxFrameBuilds: ws.maxFrameBuilds, frameMerges: ws.frameMerges, mergeMs: ws.mergeMs, buildMs: ws.buildMs, updateMs: ws.updateMs, builds: ws.builds, pending: ws.pending, triangles: ws.triangles },
       paint: S.displays.stats(), hud: S.hud ? S.hud.textContent : null };
   },
-  press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
-  set(id, v) { const S = need(); const r = S.sys.set(id, v); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
-  turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
+  // a control operated by code counts as the pilot's act (ق162: from then on the annunciations are told)
+  press(id) { const S = need(); S.quiet = false; S.sys.press(id); S.sys.release(id); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
+  set(id, v) { const S = need(); S.quiet = false; const r = S.sys.set(id, v); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
+  turn(id, n) { const S = need(); S.quiet = false; const r = S.sys.turn(id, n); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
   move(id, d) { const S = need(); const r = S.sys.move(id, d); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },   // a joystick's pan
   camera(name, part) { const S = need(); const ok = S.rig.setPreset(name, Number.isInteger(part) ? { part } : {}); S.relayoutHits(); return ok; },
   views() { return need().rig.views(); },

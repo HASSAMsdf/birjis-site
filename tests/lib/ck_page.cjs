@@ -7,6 +7,7 @@
 //                         button when the drawer is closed, then scrolled to. press(selector): the test's own click or tap (else click)
 //   cold(pg, view)        the aircraft cold and dark on the ramp, everything off («explore» unless said): what the cockpit's own
 //                         tests start from; the first opening is the runway with the engine running
+//   mode(pg, m)           a mode of the cockpit as a student opens it: the checklist is a view of the bar, the others are the drawer's tabs
 const SOLO = '/c172/flight/?solo=1';
 const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
 async function go(pg, route) {
@@ -22,5 +23,13 @@ async function reveal(pg, sel, press) {
   if (s.drawer) await pg.evaluate((q) => document.querySelector(q).scrollIntoView({ block: 'center' }), sel);
   return s.there;
 }
+async function mode(pg, m) {
+  const view = m === 'check' ? 'check' : 'explore';
+  if ((await pg.evaluate(() => window.__ck.state().view)) !== view) { await pg.click(`.fl-views [data-view="${view}"]`); await pg.waitForFunction((v) => window.__ck.state().view === v, view, { timeout: 20000 }); }
+  // an open card lies over the open drawer: closed first, as a student does it to come back to the drawer
+  await pg.evaluate(() => { for (const b of document.querySelectorAll('.fl-dock [data-close]')) if (b.offsetParent) b.click(); });
+  await reveal(pg, '.fl-modebox');
+  if (m !== 'check') await pg.click(`.fl-mtabs [data-m="${m}"]`);
+}
 const cold = (pg, view = 'explore') => go(pg, { view, start: 'ramp_cold' });
-module.exports = { SOLO, PAID_ME, go, cold, reveal };
+module.exports = { SOLO, PAID_ME, go, cold, reveal, mode };
