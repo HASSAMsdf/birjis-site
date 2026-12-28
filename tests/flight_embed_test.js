@@ -156,8 +156,8 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(await until(pg, () => window.__flight.state().highlights && Object.values(window.__flight.state().highlights).some((x) => x && x.length) && window.__flight.state().preset !== 'eye', null, 10000), `${t}: «أرني» brings the switches near and lights them`);
 
     // the calls that change no scene
-    const th = await E(pg, () => { window.__ck.theme('light'); const l = document.documentElement.dataset.theme; window.__ck.theme('dark'); return [l, document.documentElement.dataset.theme, window.__ck.lang('en'), document.documentElement.lang]; });
-    ok(th.join() === 'light,dark,ar,ar', `${t}: theme() marks the page, lang("en") changes nothing yet (${th.join()})`);
+    const th = await E(pg, () => { window.__ck.theme('light'); const l = document.documentElement.dataset.theme; window.__ck.theme('dark'); return [l, document.documentElement.dataset.theme, window.__ck.lang('en'), document.querySelector('.fl-app').lang, window.__ck.lang('ar'), document.querySelector('.fl-app').lang, document.documentElement.lang]; });
+    ok(th.join() === 'light,dark,en,en,ar,ar,ar', `${t}: theme() marks the page, lang("en") puts the cockpit in English and lang("ar") back (${th.join()}); the words: tests/flight_i18n_test.js`);
     const h1 = await HOME(pg), a1 = await E(pg, () => ({ at: location.href, n: history.length }));
     ok(JSON.stringify(h0) === JSON.stringify(h1) && JSON.stringify(a0) === JSON.stringify(a1), `${t}: neither the host's history nor the frame's address moved (${h1.n} entries)`);
     ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
