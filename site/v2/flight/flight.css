@@ -538,7 +538,7 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .fl-shint{font-size:14px;padding-block:6px;gap:4px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .fl-shint > .btn{grid-column:2;grid-row:1 / span 2}
+  .fl-shint[data-kind="dark"] > .btn{grid-column:2;grid-row:1 / span 2}
   .fl-shint ol{font-size:13px;line-height:1.45}
   .fl-debrief{padding:8px}
   .fl-db-box{padding-block:12px;padding-inline:14px;gap:8px}

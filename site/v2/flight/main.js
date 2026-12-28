@@ -911,7 +911,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (v === was) return;
     if (was === "fly") { S.playerPause = loop.paused; toSeat(); endHold(); }
     S.view = v; app.dataset.view = v;
-    for (const b of app.querySelectorAll(".fl-views [data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+    for (const b of app.querySelectorAll(".fl-views [data-view]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.view === v));
+      if (b.dataset.view === v && b !== document.activeElement && document.activeElement?.closest(".fl-views")) b.focus({ preventScroll: true });   // changed by the app: its ring goes with it
+    }
     if (!S.crash && !S.db) { if (v === "fly" && S.playerPause) loop.pause(); else loop.resume(); }
     syncHold();
     const m = S.modes.name;
