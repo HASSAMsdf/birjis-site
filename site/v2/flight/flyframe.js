@@ -153,11 +153,15 @@ const ZONES = {
     return { throttle: [EDGE, y0, c, lev], ...column(FLAPS, EDGE + c + 4, y0, c, lev, btn), ...column(TRIM, EDGE + 2 * c + 8, y0, c, lev, btn), rudder: [EDGE, y1 - MIN, lw, MIN],
       ...row(["brakeL", "brakes", "brakeR"], rx, y0, rw, MIN), ...row(["lock", "more"], rx, y0 + MIN + 4, rw, MIN, 4), yoke: [rx, y0 + 2 * MIN + 8, rw, tall - 2 * MIN - 8] };
   },
-  wide({ w, h, pad, left, right }) {
+  wide({ w, h, pad, glare, left, right }) {
     const y1 = h - EDGE, rx = w - EDGE - pad, c = (pad - 8) / 3, ry = y1 - pad - GAP - 2 * MIN - 4, btn = clamp(0.3 * pad, MIN, 52);
     const rl = Math.max(EDGE + pad + EDGE, left), rr = Math.min(w - 2 * EDGE - pad, w - right), rud = Math.min(rr - rl, 380);
+    // over the pad: «lock» and «more» one above the other at the stage's edge, so the standby instrument beside the MFD stays free;
+    // a stage without that height has them side by side
+    const half = (pad - 4) / 2, tall = ry - MIN - 4 >= glare, hx = rx + half + 4;
     return { throttle: [EDGE, y1 - pad, c, pad], ...column(FLAPS, EDGE + c + 4, y1 - pad, c, pad, btn), ...column(TRIM, EDGE + 2 * c + 8, y1 - pad, c, pad, btn), rudder: [(rl + rr - rud) / 2, y1 - MIN, rud, MIN],
-      ...row(["brakeL", "brakes", "brakeR"], rx, ry, pad, MIN), ...row(["lock", "more"], rx, ry + MIN + 4, pad, MIN, 4), yoke: [rx, y1 - pad, pad, pad] };
+      ...row(["brakeL", "brakes", "brakeR"], rx, tall ? ry - MIN - 4 : ry, pad, MIN),
+      ...(tall ? { more: [hx, ry, half, MIN], lock: [hx, ry + MIN + 4, half, MIN] } : row(["lock", "more"], rx, ry + MIN + 4, pad, MIN, 4)), yoke: [rx, y1 - pad, pad, pad] };
   },
   band({ w, h, pad }) {
     const y1 = h - EDGE, y0 = y1 - pad, c = 52, rx = w - EDGE - pad, bx = rx - GAP - 56, lx = EDGE + 3 * c + 8 + 2 * GAP, mid = bx - 2 * GAP - lx, mw = Math.min(mid, 380), mx = lx + (mid - mw) / 2, btn = clamp(0.3 * pad, MIN, 52);
