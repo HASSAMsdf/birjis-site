@@ -6,6 +6,7 @@
 //
 //   shots: runway (lined up, from the seat) · hold · level (cruise) · final · cold (explore, cold and dark) · explore (engine running) ·
 //          left, right, up, down (head turned from the seat) · chase (outside) · night (lined up at night) · dusk ·
+//          shadow (from the seat, over the right sill: the aircraft's own shadow on the runway) ·
 //          any camera preset of the cockpit (yoke, pedestal, … : __flight.views()) · clean-<shot> hides the page's own buttons
 //   --eval "<js>"   run in the page before the pictures (window.__flight, window.__sim)
 //   --stats         prints draw calls, triangles and the seat frame's cost (software drawing: only for comparing)
@@ -15,8 +16,8 @@ const { SOLO, PAID_ME, go } = require('../../tests/lib/ck_page.cjs');
 const ROOT = path.resolve(__dirname, '../..'), DIST = path.join(ROOT, 'dist/site');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; }, has = (n) => process.argv.includes('--' + n);
 const SIZES = { desk: [1440, 900, false], ipad: [1180, 820, true], phone: [390, 844, true], land: [844, 390, true] };
-const STARTS = { runway: 'lineup', hold: 'hold', level: 'cruise', final: 'final', chase: 'cruise', night: 'lineup', dusk: 'lineup', left: 'lineup', right: 'lineup', up: 'lineup', down: 'lineup' };
-const TURN = { left: [-70, 0], right: [70, 0], up: [0, 35], down: [0, -40] };   // degrees
+const STARTS = { runway: 'lineup', hold: 'hold', level: 'cruise', final: 'final', chase: 'cruise', night: 'lineup', dusk: 'lineup', left: 'lineup', right: 'lineup', up: 'lineup', down: 'lineup', shadow: 'lineup' };
+const TURN = { left: [-70, 0], right: [70, 0], up: [0, 35], down: [0, -40], shadow: [72, -26] };   // degrees
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 (async () => {
   const out = path.resolve(arg('out', '/tmp/look')); fs.mkdirSync(out, { recursive: true });
