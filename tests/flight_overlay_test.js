@@ -284,13 +284,15 @@ const measure = () => {
     }
     // a mission with its bar, the state, the «slower» notice and a line of the coach (a stand-in: his words are not in this test)
     await pg.evaluate(() => window.__flight.mission.start('m2_taxi_runup')); await pg.waitForFunction(() => window.__flight.ready && document.querySelector('.fl-mtop').textContent, null, { timeout: 60000 });
-    for (const [w, h] of sizes) for (const coach of [false, true]) {
-      await size(w, h);
+    // in both languages: the English page runs the other way, its words must not (review EN-1); its longer mission line may leave no room
+    // for the «slower» notice on a low stage, the least needed goes first (flight.css [data-fit])
+    for (const lang of ['ar', 'en']) for (const [w, h] of sizes) for (const coach of [false, true]) {
+      await pg.evaluate((l) => window.__ck.lang(l), lang); await size(w, h);
       await pg.evaluate((on) => { document.querySelector('[data-slow]').hidden = false; const c = document.querySelector('.fl-coach'); c.innerHTML = '<span class="fl-co-k" aria-hidden="true">!</span><span class="fl-co-t">كلام بديل للفحص بطول سطر المدرّب: خفّف السرعة قبل الدوران وارفع رجلك عن الفرامل.</span>'; c.hidden = !on; }, coach);
       await frames(pg, 4); const m = await look(), bad = clear(m, m.words), names = m.words.map((x) => x.k);
       for (const x of m.words) for (const y of m.ctl) if (cut(x, y) > 1) bad.push(`${x.k} on ${y.k}`);
-      ok(!bad.length && names.includes(coach ? 'fl-coach' : 'fl-mtop') && (coach || names.includes('fl-slow')), `${w}x${h} in the app: a mission's words${coach ? ' with the coach' : ''} keep off the runway, the displays and the controls (${names.join(' ')}) ${bad.join('; ')}`);
-      if (coach && w === 375) await pg.screenshot({ path: path.join(SHOTS, `overlay-app-${w}x${h}-words.png`) });
+      ok(!bad.length && names.includes(coach ? 'fl-coach' : 'fl-mtop') && (coach || lang === 'en' || names.includes('fl-slow')), `${w}x${h} in the app, ${lang}: a mission's words${coach ? ' with the coach' : ''} keep off the runway, the displays and the controls (${names.join(' ')}) ${bad.join('; ')}`);
+      if (coach && w === 375) await pg.screenshot({ path: path.join(SHOTS, `overlay-app-${w}x${h}-words-${lang}.png`) });
     }
     ok(!pg._errs.length, `in the app: no error ${pg._errs.slice(0, 3).join(' | ')}`); await pg.context().close();
   }

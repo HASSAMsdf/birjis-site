@@ -120,3 +120,11 @@ test("a view of the panel is framed as before in flight, and the bar's height mo
   assert.deepEqual(a.pose(), b.pose(), "the preset pfd is the same in both views");
   assert.ok(flyFrame({ w, h, top: 96, lens: true, geom }).horizon > flyFrame({ w, h, top: 48, lens: true, geom }).horizon + 30);
 });
+
+test("the controls stepped aside (the drawer open on a low upright stage): the PFD stands in the middle, as big as with them", () => {
+  for (const [w, h] of [[360, 225], [375, 176], [390, 237]]) {
+    const f = flyFrame({ w, h, top: 0, lens: true, bare: true, geom }), g = flyFrame({ w, h, top: 0, lens: true, geom }), mid = f.pfd.x + f.pfd.w / 2;
+    assert.ok(Math.abs(mid - w / 2) < 0.1 * w, `${w}x${h}: the PFD's middle at ${mid.toFixed(0)}`);
+    assert.ok(f.pfd.w > 0.95 * g.pfd.w && f.glare < f.pfd.y && f.horizon < f.glare, `${w}x${h}: its size and the runway stay`);
+  }
+});

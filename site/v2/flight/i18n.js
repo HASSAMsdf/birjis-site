@@ -23,6 +23,7 @@ const NEED = /[\u060c\u061b\u061f\u0620-\u06d3\u066a«»]/;   // a letter, or a 
 const MARKS = { "،": ",", "؛": ";", "؟": "?", "٪": "%", "«": "“", "»": "”" };
 const marks = (s) => s.replace(/[،؛؟٪«»]/g, (c) => MARKS[c]);
 const tidy = (s) => String(s).replace(/[\u200e\u200f\u061c\u2066-\u2069]/g, "").replace(/\s+/g, " ").trim();
+const LONG = 8;           // a text of more pieces than this is read once from end to end (row), not cut in every way (parts)
 const CACHE_MAX = 4000;   // texts remembered: the state lines of 173 controls and the numbers of a flight, then it starts again
 
 export function createTranslator(words = WORDS) {
@@ -65,9 +66,30 @@ export function createTranslator(words = WORDS) {
     }
     return null;
   }
+  // a long row of names («…، …، …»: a group's button on a phone tells sixty): from the left, the most words that have an English of their
+  // own, up to ROW pieces at a time (a name may have a «،» in it). Each piece is asked for a few times only: parts() tries every pair of
+  // halves of every half, and a row of sixty names stopped the page
+  const ROW = 5;
+  function row(s) {
+    const cut = s.split(/(؛ |، | · |\. |؟ |! | — )/), n = (cut.length + 1) / 2, to = (i, k) => cut.slice(2 * i, 2 * k - 1).join("");
+    const rest = new Array(n + 1); rest[n] = "";
+    for (let i = n - 1; i >= 0; i--) {
+      rest[i] = null;
+      for (const say of [(x) => exact.get(x), t]) {
+        for (let k = Math.min(n, i + ROW); k > i && rest[i] == null; k--) {
+          if (rest[k] == null) continue;
+          const a = say(to(i, k)); if (a == null) continue;
+          const c = k < n ? cut[2 * k - 1] : "";
+          rest[i] = a + marks(c) + (c === "، " ? rest[k].replace(/^The /, "the ") : rest[k]);
+        }
+      }
+    }
+    return rest[0];
+  }
   function find(s) {
     if (!LET.test(s)) return marks(s);
     const x = exact.get(s); if (x != null) return x;
+    if (s.split(/[؛،·.؟!—] /, LONG + 1).length > LONG) return row(s);
     const f = form(s); if (f != null) return f;
     const end = /^(.*[^.:،؛؟!…\s])\s*([.:،؛؟!…]+)$/.exec(s);   // «…:», «….»: the same words with a mark after them
     if (end) { const e = t(end[1]); if (e != null) return e + marks(end[2]); }
@@ -144,7 +166,10 @@ const CSS = `
 [lang="en"] :is([data-spot="prev"],[data-spot="next"]) svg{transform:scaleX(-1)}
 .fl-app[lang="en"] .fl-set input:is([type="checkbox"],[type="radio"]){flex:none}
 .fl-app[lang="en"]:not([data-drawer="open"]) > .fl-dock{inset-inline:auto var(--dx,0)}
+.fl-app[lang="en"] .fl-mstack{inset-inline:var(--words-b,8px) var(--words-a,8px)}
 .fl-walk[lang="en"] .fl-walk-card{inset-inline:auto 8px}
+@media (orientation:landscape){.fl-stage:has(> .fl-walk[lang="en"]:not([hidden])) > .fl-mstack{inset-inline:8px 360px}
+.fl-stage:has(> .fl-walk[lang="en"]:not([hidden]) .fl-walk-card[data-side="end"]:not([hidden])) > .fl-mstack{inset-inline:360px 8px}}
 .fl-walk[lang="en"] .fl-walk-card[data-side="end"]{inset-inline:8px auto}
 @media (orientation:landscape) and (prefers-reduced-motion:no-preference){.fl-app[lang="en"][data-drawer="open"] > .fl-panel{animation-name:fl-drawer-in-en}}
 @keyframes fl-drawer-in-en{from{transform:translateX(-100%)}to{transform:none}}`;

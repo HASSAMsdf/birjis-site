@@ -774,7 +774,7 @@ export function createUI(opts = {}) {
           if (lit) b.dataset.lit = ""; else delete b.dataset.lit;
           if (off) b.dataset.off = ""; else delete b.dataset.off;
           if (kind === "positions" && c.positions.includes("OUT") && v === "OUT") b.dataset.out = ""; else delete b.dataset.out;
-          b.setAttribute("aria-label", `${c.name_ar}${legend ? ` ${legend}` : ""}${kind === "positions" ? `: ${posWord(c, v) || v}` : st ? `: ${st}` : ""}`);
+          b.setAttribute("aria-label", `${c.name_ar}${legend ? ` · ${legend}` : ""}${kind === "positions" ? `: ${posWord(c, v) || v}` : st ? `: ${st}` : ""}`);
         });
         grid.append(b);
       }

@@ -138,6 +138,19 @@ test("the forms: a number, a name or a whole sentence in a hole; the most words 
   assert.deepEqual([t("سطر تجريبي"), t("خطوة ثانية تجريبية"), t("نصيحة بلا إنجليزي")], ["A test line", "Test step two", null]);
 });
 
+test("a long row of names (a group's button on a phone tells sixty of them) has its English at once, and one unknown name in it does not stop the page", () => {
+  const tr = full(), short = (x) => String(x).replace(/\s*\([^)]*\)\s*$/, ""), names = CONTROLS.controls.map((c) => c.name_ar);
+  const timed = (x) => { const t0 = performance.now(), r = tr.t(x); return [r, performance.now() - t0]; };
+  for (const list of [names, names.map(short), names.slice(0, 60), [...names].reverse()]) {
+    const [r, ms] = timed(list.join("، "));
+    assert.ok(r && !LET.test(r), `${list.length} names: ${String(r).slice(0, 200)}`);
+    assert.equal(r.split(", ").length >= list.length, true, "every name is there");
+    assert.ok(ms < 1500, `${list.length} names in ${ms.toFixed(0)} ms`);
+  }
+  const [bad, ms] = timed([...names.slice(0, 40), "كلمة لا إنجليزي لها", ...names.slice(40, 80)].join("، "));
+  assert.equal(bad, null); assert.ok(ms < 1500, `an unknown name in the row: ${ms.toFixed(0)} ms`);
+});
+
 test("simHints: the sentence of a dark panel, whole", () => {
   const { t } = full(), txt = (s) => s.replace(/<[^>]*>/g, "");
   for (const variant of ["2017-2022", "2023+"]) for (const vac of [0, 5]) for (const l of simHints({ out: { pwr: { pfd: false, mfd: false }, vac_inhg: vac }, sw: {} }, variant, P)) assert.ok(t(txt(l)), txt(l));

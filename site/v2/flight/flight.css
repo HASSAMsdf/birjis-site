@@ -115,6 +115,7 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
    the step's length (a phone on its side has the room for its words only: there they follow them) */
 .fl-modebox .fl-ckbar{margin:0;padding-block:6px;background:var(--panel)}
 .fl-modebox .fl-ckbar .btn{padding-inline:14px}
+@media (min-width:341px) and (max-width:430px){.fl-modebox .fl-ckbar{flex-wrap:nowrap;gap:6px}.fl-modebox .fl-ckbar .btn{padding-inline:8px;font-size:13px;white-space:nowrap}}   /* one row: two took the step's place (review SCR-1) */
 @media (orientation:portrait){.fl-modebox .fl-ckbar{position:sticky;inset-block-end:-16px;z-index:1}}   /* the panel's own padding */
 .fl-modebox .fl-qz-en{text-align:end}
 /* a slider of «محاكاة»: its name with the unit and the value on one line, the slider under them (each was a line of its own) */
@@ -259,15 +260,19 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-mstack[data-fit~="alone"] .fl-co-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .fl-mstack.off{visibility:hidden}
 .fl-shint{max-inline-size:100%;display:grid;gap:8px;justify-items:start;padding-block:10px;padding-inline:14px;border:1px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);font-size:15px;line-height:1.55;text-align:start}
-.fl-shint[data-kind="park"]{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.fl-shint:is([data-kind="park"],[data-kind="avn"]){grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .fl-shint p,.fl-shint ol{margin:0;color:var(--ink)}
 .fl-shint ol{padding-inline-start:20px;font-size:14px}
 .fl-shint li[data-ok]{color:var(--muted)}
 .fl-shint-ok{color:var(--ok)}
+.fl-shint{min-inline-size:0;overflow-wrap:anywhere}
+/* the last step of a low stage: one line and its button, the order is in the picture it shows (review SCR-5) */
+.fl-mstack[data-fit~="alone"] .fl-shint[data-kind="dark"]{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding-block:4px;padding-inline:10px;font-size:13px}
+.fl-mstack[data-fit~="alone"] .fl-shint :is(ol,.fl-shint-how){display:none}
 .fl-shint .btn{min-block-size:44px;padding-block:6px;padding-inline:16px;font-size:14px}
 /* the hint of the parking brake says what the state chip says, with its button; at a panel brought near in flight the words and the way
    back to the seat share a row, clear of the switches */
-.fl-mstack:has(.fl-shint[data-kind="park"]:not([hidden])) .fl-chip{display:none}
+.fl-mstack:has(.fl-shint:is([data-kind="park"],[data-kind="avn"]):not([hidden])) .fl-chip{display:none}
 .fl-app[data-view="fly"] .fl-mstack:has(.fl-seat:not([hidden])){flex-flow:row wrap;justify-content:center}
 /* in the held views the way back to the seat stands at the scene's foot, clear of what was enlarged; in flight the rudder is there */
 .fl-app:not([data-view="fly"]) .fl-mstack{inset-block-end:8px}

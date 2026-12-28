@@ -124,6 +124,22 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
     for (const v of ['2023+', '2017-2022']) { await pg.evaluate((x) => window.__flight.variant(x), v); const r = await each(ids, false); n = Math.max(n, r.n); bad.push(...r.out); }
     ok(n > 150 && !bad.length, `1180x820: no Arabic in the card of ${n} controls and instruments, both panels ${JSON.stringify(bad.slice(0, 12))}`);
     const sh = await each(ids, true); ok(sh.n > 60 && !sh.out.length, `1180x820: no Arabic in the sheets of ${sh.n} controls ${JSON.stringify(sh.out.slice(0, 12))}`);
+    // the sheets of the groups of buttons, from every view of the cockpit: the tiles' own labels too (review EN-3)
+    const gr = await pg.evaluate(async () => {
+      const out = [], seen = new Set(), F = window.__flight, frame = () => new Promise((r) => requestAnimationFrame(() => r())); let tiles = 0;
+      for (const p of [...new Set([...document.querySelectorAll('.fl-presets [data-preset]')].map((x) => x.dataset.preset))]) {
+        F.rig.setPreset(p, { instant: true }); for (let i = 0; i < 4; i++) await frame();
+        for (const k of [...document.querySelectorAll('.fl-hit')].filter((x) => (x.dataset.ids || '').split(' ').length > 1).map((x) => x.dataset.ids)) {
+          if (seen.has(k)) continue; seen.add(k);
+          const e = [...document.querySelectorAll('.fl-hit')].find((x) => x.dataset.ids === k); if (!e) continue;
+          e.click(); await new Promise((r) => setTimeout(r)); tiles += document.querySelectorAll('.fl-dock .fl-sheet button').length;
+          const x = window.__left('.fl-dock'); if (x.length) out.push(p, ...x.slice(0, 3));
+          for (const c of document.querySelectorAll('.fl-dock [data-close]')) c.click();
+        }
+      }
+      F.rig.setPreset('eye', { instant: true }); return { out, n: seen.size, tiles };
+    });
+    ok(gr.n > 8 && gr.tiles > 60 && !gr.out.length, `1180x820: no Arabic in the ${gr.n} group sheets (${gr.tiles} buttons) ${JSON.stringify(gr.out.slice(0, 12))}`);
     // the drawer's modes
     await mode(pg, 'quiz'); await none(pg, 'the quiz');
     await pg.evaluate(() => { const h = window.__flight.hits(); const e = document.querySelector('.fl-hit'); void h; if (e) e.click(); }); await none(pg, 'the quiz answered');
@@ -146,7 +162,12 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
     const calls = await pg.evaluate(() => window.__flight.radio.info().calls || []);
     for (const c of calls) { await pg.evaluate((x) => window.__flight.radio.select(x), c); const l = await left(pg); if (l.length) ok(false, `1180x820: the radio call ${c}: ${JSON.stringify(l)}`); }
     await pg.evaluate(() => window.__flight.radio.tower(false)); await none(pg, `the radio’s ${calls.length} calls, the tower closed`); await shot(pg, 'radio-en');
-    await pg.evaluate(() => { window.__flight.radio.tower(true); window.__flight.radio.close(); });
+    await pg.evaluate(() => { window.__flight.radio.tower(true); });
+    // on an upright phone the chosen call's phrase is in sight above the talk key, in English too (ق204, review EN-2)
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(400);
+    const say = []; for (const c of calls) { await press(pg, `[data-rcall="${c}"]`); say.push(await pg.evaluate((id) => { const q = (s) => document.querySelector('.fl-radio ' + s).getBoundingClientRect(), s = q('.fl-radio-say'), t = q('.fl-radio-tx'), r = document.querySelector('.fl-radio').getBoundingClientRect(); return { id, h: s.height, seen: Math.min(s.bottom, t.top, r.bottom) - Math.max(s.top, r.top) }; }, c)); }
+    ok(say.length > 4 && say.every((x) => x.h > 10 && x.seen >= Math.min(x.h, 40) - 1), `390x844: each call's English phrase in sight above the talk key ${JSON.stringify(say.filter((x) => x.seen < Math.min(x.h, 40) - 1))}`);
+    await shot(pg, 'radio-phone-en'); await pg.setViewportSize({ width: 1180, height: 820 }); await pg.waitForTimeout(300); await pg.evaluate(() => window.__flight.radio.close());
     await go(pg, { view: 'fly', start: 'ramp_cold' });
     await pg.evaluate(() => window.__flight.walk.open()); await pg.waitForTimeout(300); await none(pg, 'the walk-around'); await shot(pg, 'walk-en');
     const { POINTS } = await import(require('url').pathToFileURL(path.join(ROOT, 'sim/walkaround.js')).href);
