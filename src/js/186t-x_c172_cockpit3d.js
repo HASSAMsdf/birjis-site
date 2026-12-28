@@ -12,10 +12,11 @@
      part cards, links), flyStart / flyStartSoft, the «القمرة» button of the navigation, the card on Home, the addresses (ck3Hash, ck3Query).
      ck3Open(route) takes a route of the contract: { view, start, mission, hl, panel, screen }.
    - The browser's back: opening adds one entry (#c172-…), leaving takes it back, back leaves to the tab before.
+   - The place asked for stays in CK3.route (its start, mission or list): the address, and a page inside that starts again, go by it.
    - Put away, the host keeps its size and is only not visible: the page inside is not resized to nothing and back.
    - While it shows, the app's own 3D view is paused and gives its drawing buffer back (GL.rest, 052); on leaving the frame is told to stop
      drawing and the app's view goes on. */
-const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null};
+const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false};
 const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
@@ -73,7 +74,7 @@ function ck3Open(route){
    other tab puts it away. Declared in 188, wrapped here before anything calls it */
 (function(){
   const st=setTab, rt=renderTab, ck=c7Cockpit, fs=flyStart, fss=flyStartSoft, pOn=uiPeekOn, pOff=uiPeekOff;
-  setTab=function(){ if(!CK3.on) CK3.y=window.scrollY||0; return st.apply(this,arguments); };   /* where the reader was: back returns there */
+  setTab=function(){ if(!CK3.on) CK3.y=window.scrollY||0; CK3.tap=true; try{ return st.apply(this,arguments); }finally{ CK3.tap=false; } };   /* y: where the reader was, back returns there */
   renderTab=function(){
     if((S.tab==="ckpt"||S.tab==="fly")&&ck3On()){
       labStop(); lrnStop(); ckStop(); camStop(); uiHomeStop(); if(typeof nbLeave==="function") nbLeave();
@@ -145,6 +146,8 @@ function ck3Place(){
   el.style.inset=`${Math.round((top?top.bottom:0)+(wide?12:8))}px ${wide&&nav&&right?Math.round(W-nav.left+g):g}px ${wide?g+badge:nav?Math.round(nav.height):0}px ${wide&&nav&&!right?Math.round(nav.right+g):g}px`;
 }
 function ck3Show(){
+  /* the same tab drawn again (renderTab after a language change), nobody asked for a place: the one inside and its address stay */
+  if(CK3.on&&!CK3.next&&!CK3.tap&&(S.tab==="fly")===(CK3.view==="fly")){ ck3NavMark(); ck3Place(); ck3Load(); return; }
   const r=CK3.next||{view:S.tab==="fly"?"fly":"explore"}, first=!CK3.on; CK3.next=null; CK3.route=r; if(r.view) CK3.view=r.view; else if(r.mission||r.start) CK3.view="fly";
   ck3Host();
   if(first){ CK3.on=true; CK3.n++; CK3.from=document.activeElement; document.documentElement.classList.add("ckOn"); try{ window.scrollTo(0,0); }catch(e){} CK3.el.classList.add("on"); ck3Gl(); }
@@ -190,14 +193,14 @@ function ck3Push(r){
   try{ const st=history.state, mine=CK3.pushed||(st&&(st.ck3||st.bj)); try{ if(!mine) CK3.deep=1; history[mine?"replaceState":"pushState"]({ck3:CK3.deep},"",url); }catch(e){ if(!mine) history.pushState({ck3:1},""); } CK3.pushed=true; }catch(e){}
 }
 function ck3Pop(){ if(!CK3.pushed) return; CK3.pushed=false; const t=CK3.popping=Date.now(); try{ history.go(-CK3.deep); }catch(e){ CK3.popping=0; }
-  setTimeout(()=>{ if(CK3.popping===t){ CK3.popping=0; if(CK3.on) ck3Push({view:CK3.view}); } },700); }
+  setTimeout(()=>{ if(CK3.popping===t){ CK3.popping=0; if(CK3.on) ck3Push(CK3.route); } },700); }
 function ck3Leave(){ const y=CK3.y; CK3.pushed=false; setTab(CK3.prev||"home"); if(y) requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} }); }
 /* the way out in the cockpit's own bar */
 function ck3Exit(){ if(CK3.pushed&&!CK3.popping) try{ const k=CK3.n; history.go(-CK3.deep); setTimeout(()=>{ if(CK3.on&&CK3.n===k) ck3Leave(); },400); return; }catch(e){} ck3Leave(); }
 addEventListener("popstate",()=>{
   if(document.getElementById("bjOver")) return;   /* a page of the one-file copy is over the app: the entry is its own */
   const r=ck3Hash(location.hash);
-  if(CK3.popping){ CK3.popping=0; if(CK3.on) ck3Push({view:CK3.view}); return; }
+  if(CK3.popping){ CK3.popping=0; if(CK3.on) ck3Push(CK3.route); return; }
   if(r&&!C7_FLAT&&ck3Avail()){ const d=history.state&&history.state.ck3; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
   else if(!r&&CK3.on) ck3Leave();
 });
@@ -228,7 +231,7 @@ addEventListener("message",e=>{
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar"); ck3Place(); });
-document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key; if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want={view:CK3.view}; ck3Load(); } },0));   /* a code entered, signed in or out */
+document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key; if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want=Object.assign({view:CK3.view},CK3.route); ck3Load(); } },0));   /* a code entered, signed in or out */
 
 /* ---- the card on Home: a picture and the two ways in ---- */
 function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-pic");

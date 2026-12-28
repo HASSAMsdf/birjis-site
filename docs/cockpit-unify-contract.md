@@ -41,6 +41,9 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
 `#missions`, `#logbook` go to these.
 
 What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
+- **The place asked for** (`CK3.route`: start, mission, list, `hl`) is the address until a `view` event or another way in. The same tab drawn again
+  (a language change) calls nothing and leaves the address. When what is open to the student changes (a code, sign-out), the page inside
+  starts again at that place.
 - **Leaving** reads `state().view`: «القمرة» opens the view the scene was in, not a place that was only asked for and is locked.
 
 ## 4. The one scene (lane A)
