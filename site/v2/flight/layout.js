@@ -191,7 +191,7 @@ export function createLayout(P, controls, opts = {}) {
   function fitPreset(name, els, extra = {}) {
     // a toggle switch that stands alone (STBY BATT): the words painted over it come into the view with it
     const over = (c) => { if (c.art !== "toggle" || c.group) return []; const f = frame(c); return [-1, 1].map((a) => add(add(f.p, mul(f.right, (a * f.w) / 2)), mul(f.up, f.h / 2 + TOGGLE_WORDS * f.k))); };
-    const list = els.map((c) => ({ id: c.id, pts: [...Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat(), ...over(c)] })).filter((e) => e.pts.length);
+    const list = els.map((c) => ({ id: c.id, stands: frame(c)?.region === "glare", pts: [...Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat(), ...over(c)] })).filter((e) => e.pts.length);
     const pts = list.flatMap((e) => e.pts);
     if (!pts.length) return null;
     const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
