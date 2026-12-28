@@ -1,0 +1,333 @@
+{
+ "id": "P291",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 291,
+ "title_ar": "أخطاء المسح: التثبيت والإهمال والتركيز الزائد",
+ "title_en": "Scan errors: fixation, omission and emphasis",
+ "acs": [
+  "VIII.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف التثبيت والإهمال والتركيز الزائد، ويعطي مثالاً لكل منها على الـ172S.",
+  "أن يشرح لماذا يولّد التحديق في جهاز واحد خطأ ثانياً.",
+  "أن يحدد الأجهزة التي تُنسى عادة في الـ172S، ولماذا.",
+  "أن يطبق طريقة لكسر كل خطأ: جواب واحد، ثم تأكيد من جهاز ثانٍ."
+ ],
+ "objectives_en": [
+  "Define fixation, omission and emphasis, and give an example of each on the 172S.",
+  "Explain why staring at one instrument produces a second error.",
+  "Identify the instruments that are usually forgotten in the 172S, and why.",
+  "Apply a way to break each error: one answer, then confirmation by a second instrument."
+ ],
+ "summary_ar": "ثلاث طرق تفشل بها عين الطيار: عين توقفت على جهاز، وجهاز لا تزوره أبداً، وجهاز تثق به وحده. سبب كل منها، ومثاله في الـ172S، وكيف تكسره قبل أن ينمو الخطأ حيث لا تنظر.",
+ "summary_en": "Three ways a pilot's eye fails: an eye that stopped on one instrument, an instrument it never visits, and an instrument trusted alone. The cause of each, its example in the 172S, and how to break it before the error grows where you are not looking.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "تنظر إلى مقياس الارتفاع (Altimeter) في الـ172S فتجده أقل قليلاً مما تريد. تبقى عينك عليه وأنت تفكر: كيف نزلت؟ تشد يدك على المقود دون أن تشعر. وحين ترفع عينك تجد الاتجاه قد تغيّر أيضاً. بدأت بخطأ صغير واحد، وصار عندك اثنان.\n\nفي الدرس P290 تعلمت كيف تدور العين. وهنا نتعلم كيف تفشل. ذكر الدرس P092 الأخطاء الثلاثة في سطر واحد: التثبيت، والإهمال، والتركيز الزائد. ولكل منها سبب مختلف وعلاج مختلف. وتذكر أن هذه معرفة أولية: الطيران داخل الغيم يحتاج تأهيلاً خاصاً به ومدرباً.",
+   "text_en": "You look at the altimeter in the 172S and find it slightly lower than you want. Your eye stays on it while you think: how did I descend? Your hand tightens on the control wheel without your feeling it. When you lift your eye you find that the heading has changed too. You started with one small error, and now you have two.\n\nIn lesson P290 you learned how the eye goes round. Here we learn how it fails. Lesson P092 named the three errors in one line: fixation, omission and emphasis. Each has a different cause and a different cure. And remember that this is first knowledge: flight in cloud needs its own rating and an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "التثبيت: عين توقفت",
+   "heading_en": "Fixation: an eye that stopped",
+   "text": "التثبيت، أو تثبّت الانتباه (Fixation)، أن تحدق في جهاز واحد وتترك الباقي. وله سبب دائماً: قراءة أقلقتك، أو جهاز لست واثقاً من قراءته.\n\nمثال آخر: تبدأ انعطافاً خفيفاً نحو اتجاه بعيد، ثم تراقب مؤشر الاتجاه (Heading indicator) طول الانعطاف. لا فائدة من ذلك، فالاتجاه المطلوب ما زال بعيداً. والارتفاع والميلان يتغيران الآن بلا رقيب.\n\nوللشاشة الإلكترونية فخ خاص: أرقامها دقيقة جداً، فتغريك بمطاردة آخر رقم في السرعة. لا تحتاج إلى ذلك. حتى اختبار الطيار الخاص الأمريكي يسمح، في الطيران المستوي بالأجهزة، بتفاوت {{fact:acs.airspeed_tol}} في السرعة.",
+   "text_en": "Fixation is staring at one instrument and leaving the rest. It always has a reason: a reading that worried you, or an instrument whose reading you are not sure of.\n\nAnother example: you start a shallow turn toward a distant heading, then watch the heading indicator all through the turn. There is no use in that, because the heading you want is still far away. Meanwhile the altitude and the bank are changing with nobody watching.\n\nThe electronic display has a trap of its own: its figures are very precise, so they tempt you to chase the last digit of the airspeed. You do not need to. Even the American private pilot test allows, in level flight by instruments, a difference of {{fact:acs.airspeed_tol}} in speed."
+  },
+  {
+   "type": "text",
+   "heading": "الإهمال: جهاز لا تزوره",
+   "heading_en": "Omission: an instrument you never visit",
+   "text": "الإهمال (Omission) أن يخرج جهاز من دورتك كلها. لا تشعر بذلك، لأنك لم تتوقع أن يتغير فيه شيء.\n\nأكثر ما يُنسى مؤشر الانزلاق (Slip/skid indicator): الكرة في اللوحة الكلاسيكية، والعلامة البيضاء الصغيرة تحت سهم الميلان (Roll pointer) على الشاشة. مثاله في الـ172S الصعود بقدرة كاملة. الجناحان مستويان والسرعة صحيحة، لكنك نسيت الدواسة اليمنى، فيبتعد الأنف إلى اليسار وتخرج الكرة إلى اليمين (راجع الدرسين P014 وP109). الطائرة تطير منحرفة، والهواء يأتيها من جانبها قليلاً، ولا يخبرك بذلك إلا ذلك الجهاز.\n\nوتُنسى أيضاً الأجهزة البعيدة: الأجهزة الاحتياطية (Standby instruments) والبوصلة المغناطيسية. الشاشة تعمل دائماً، فلماذا أنظر إليها؟ لأن عطل الجهاز الاحتياطي لا تكتشفه إلا إذا زرته قبل أن تحتاجه.",
+   "text_en": "Omission is when an instrument drops out of your circuit altogether. You do not feel it, because you did not expect anything in it to change.\n\nThe one most often forgotten is the slip/skid indicator: the ball on the classic panel, and the small white mark under the roll pointer on the display. Its example in the 172S is a climb at full power. The wings are level and the speed is right, but you forgot the right rudder pedal, so the nose moves off to the left and the ball goes out to the right (see lessons P014 and P109). The airplane is flying slightly sideways, with the air coming a little from its side, and only that instrument tells you so.\n\nThe distant instruments are forgotten too: the standby instruments and the magnetic compass. The display always works, so why look at them? Because you find a failure of the standby instrument only if you visit it before you need it."
+  },
+  {
+   "type": "text",
+   "heading": "التركيز الزائد: جهاز تثق به وحده",
+   "heading_en": "Emphasis: one instrument you trust alone",
+   "text": "التركيز الزائد (Emphasis) أخفى الثلاثة. العين تتحرك، لكن قرارك كله من جهاز واحد، لأنه أسهلها فهماً. تضع الأنف على الأفق في مؤشر الموقف (Attitude indicator)، فتبدو الصورة مرتبة، وتقول: أنا مستوٍ. وقد تحفظ الارتفاع بذلك تقريباً، لكن لا تحفظه بدقة ما لم تسأل مقياس الارتفاع. نقص صغير في القدرة، أو تيار هابط، ينزل بالطائرة ببطء والصورة كما هي.\n\nيقع كثيرون في هذا أول التدريب، وإذا لم يُصحح صار عادة.",
+   "text_en": "Emphasis is the best hidden of the three. The eye moves, but your whole decision comes from one instrument, because it is the easiest to understand. You put the nose on the horizon in the attitude indicator, the picture looks tidy, and you say: I am level. You may hold the altitude roughly that way, but you will not hold it precisely unless you ask the altimeter. A small loss of power, or sinking air, takes the airplane down slowly while the picture stays the same.\n\nMany fall into this early in training, and if it is not corrected it becomes a habit."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "unseen_drift",
+   "caption": "الدائرة هي عين الطيار، واللون الأحمر خطأ ينمو ولا يراه",
+   "caption_en": "The ring is the pilot's eye, and the red is an error that grows without being seen",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.27,
+     "text": "التثبيت: العين واقفة على الارتفاع لأنه نقص قليلاً. وفي هذه الأثناء مالت الطائرة، والاتجاه يهرب.",
+     "text_en": "Fixation: the eye stands on the altitude because it is slightly low. Meanwhile the airplane has banked, and the heading is running away."
+    },
+    {
+     "at": 0.29,
+     "show": 0.525,
+     "text": "الإهمال: صعود بقدرة كاملة، والعين تتحرك لكنها لا تزور الكرة. الأنف إلى اليسار، والهواء يأتي الطائرة من جانبها.",
+     "text_en": "Omission: a full-power climb, and the eye moves but never visits the ball. The nose is to the left, and the air meets the airplane from the side."
+    },
+    {
+     "at": 0.54,
+     "show": 0.77,
+     "text": "التركيز الزائد: صورة الموقف مرتبة، فتثق بها وحدها. الارتفاع ينزلق ببطء والصورة لا تتغير.",
+     "text_en": "Emphasis: the attitude picture is tidy, so you trust it alone. The altitude slips away slowly and the picture does not change."
+    },
+    {
+     "at": 0.78,
+     "show": 0.985,
+     "text": "المسح السليم: جواب واحد ثم مغادرة. كل جهاز يُزار، فلا يجد الخطأ وقتاً لينمو.",
+     "text_en": "A good scan: one answer, then leave. Every instrument is visited, so the error finds no time to grow."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ميّز بينها بسؤال واحد",
+   "title_en": "Tell them apart with one question",
+   "items": [
+    "أين كانت عيني طول الوقت؟ على جهاز واحد: هذا تثبيت.",
+    "أي جهاز لم أزره أبداً؟ إن وجدته فهذا إهمال.",
+    "من أي جهاز أخذت قراري؟ إن كان جهازاً واحداً لم تؤكده من غيره فهذا تركيز زائد."
+   ],
+   "items_en": [
+    "Where was my eye all the time? On one instrument: this is fixation.",
+    "Which instrument did I never visit? If you find one, this is omission.",
+    "Which instrument did I take my decision from? If it was one instrument that you did not confirm with another, this is emphasis."
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تكسر الخطأ؟",
+   "title_en": "How do you break the error?",
+   "items": [
+    "خذ جواباً واحداً وغادر. إن لم تفهم القراءة بنظرة قصيرة فعد إلى مؤشر الموقف، ثم زرها مرة ثانية.",
+    "قبل أن تصحح، أكد القراءة من جهاز ثانٍ. الارتفاع ينقص؟ اسأل مؤشر السرعة العمودية.",
+    "بعد كل تغيير في الوضع أو القدرة اسأل: أي القراءات يجب أن تتغير الآن؟ ثم انظر إليها، والكرة معها.",
+    "أرخِ قبضتك ووازن الطائرة (الدرس P107). اليد المشدودة تحرك المقود وأنت لا تدري.",
+    "صحح الانحراف الصغير فور أن تراه. الانحراف الذي تتركه يكبر."
+   ],
+   "items_en": [
+    "Take one answer and leave. If you do not understand the reading in a short look, go back to the attitude indicator, then visit it a second time.",
+    "Before you correct, confirm the reading with a second instrument. The altitude is decreasing? Ask the vertical speed indicator.",
+    "After every change of attitude or power ask: which readings must change now? Then look at them, and at the ball with them.",
+    "Loosen your grip and trim the airplane (lesson P107). A tight hand moves the control wheel without your knowing.",
+    "Correct a small deviation as soon as you see it. A deviation that you leave grows."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ابحث عن مؤشر الانزلاق تحت سهم الميلان، ثم زر ما يُنسى عادة",
+   "label_en": "Find the slip/skid indicator under the roll pointer, then visit what is usually forgotten",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "altitude_tape",
+    "hsi",
+    "standby_2017_2022",
+    "standby_gi275",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الأجهزة البعيدة عن العين: البوصلة والجهاز الاحتياطي",
+   "label_en": "The instruments far from the eye: the compass and the standby instrument",
+   "parts": [
+    "magnetic_compass",
+    "standby_indicator",
+    "pfd_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حين يختلف جهازان",
+   "title_en": "When two instruments disagree",
+   "text": "لا تختر القراءة التي تعجبك. ثبّت الوضع، ثم اسأل جهازاً ثالثاً. وإن شككت في مؤشر الموقف نفسه فالجهاز الاحتياطي موجود لهذا (الدرس P294). والخطأ الذي يطول قد ينتهي بوضع غير طبيعي (الدرس P092)، لذلك يكون التدريب والأفق محجوب مع مدرب، وفي جو صحو.",
+   "text_en": "Do not choose the reading you like. Hold the attitude steady, then ask a third instrument. If you doubt the attitude indicator itself, the standby instrument is there for that (lesson P294). An error that lasts may end in an unusual attitude (lesson P092), so practice with the horizon hidden is done with an instructor, and in clear weather."
+  },
+  {
+   "type": "check",
+   "q_ar": "الجناحان مستويان على مؤشر الموقف بعد خروجك من انعطاف، وأنت مرتاح. وبعد قليل تجد الاتجاه قد تغيّر. ما الخطأ؟",
+   "q_en": "The wings are level on the attitude indicator after you roll out of a turn, and you are at ease. A little later you find that the heading has changed. What is the error?",
+   "a_ar": "إهمال مؤشر الاتجاه. بعد الخروج من الانعطاف قد يخطئ مؤشر الموقف الجيروسكوبي قليلاً لوقت قصير، ونظرة إلى مؤشر الاتجاه تكشف ذلك فوراً.",
+   "a_en": "Omission of the heading indicator. After you roll out of a turn, a gyroscopic attitude indicator may be slightly wrong for a short time, and one look at the heading indicator shows it at once."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: أن تظن أن التحديق يصلح القراءة؛ وأن تصحح من جهاز واحد؛ وأن تعالج التثبيت بعين أسرع لا تقرأ شيئاً؛ وأن تنسى الكرة كلما زدت القدرة.\n\nالخلاصة: التثبيت عين توقفت، والإهمال جهاز لا تزوره، والتركيز الزائد جهاز تثق به وحده. والنتيجة واحدة: ينمو الخطأ حيث لا تنظر. خذ جواباً واحداً وغادر، وأكد كل قرار من جهاز ثانٍ، واسأل بعد كل تغيير: ماذا يجب أن يتحرك الآن؟",
+   "text_en": "Among the mistakes: thinking that staring repairs the reading; correcting from one instrument; treating fixation with a faster eye that reads nothing; and forgetting the ball every time you add power.\n\nIn short: fixation is an eye that stopped, omission is an instrument you never visit, and emphasis is an instrument you trust alone. The result is the same: the error grows where you are not looking. Take one answer and leave, confirm every decision with a second instrument, and ask after every change: what must move now?"
+  }
+ ],
+ "key_terms": [
+  "instrument_cross_check",
+  "attention_fixation",
+  "scan_omission",
+  "scan_emphasis",
+  "slip_skid_indicator",
+  "attitude_indicator",
+  "altimeter",
+  "heading_indicator",
+  "vsi",
+  "standby_instruments",
+  "magnetic_compass"
+ ],
+ "facts_used": [
+  "acs.airspeed_tol"
+ ],
+ "parts": [
+  "magnetic_compass",
+  "standby_indicator",
+  "pfd_screen"
+ ],
+ "cockpit": [
+  "attitude",
+  "altitude_tape",
+  "hsi",
+  "standby_2017_2022",
+  "standby_gi275",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تحدق في مقياس الارتفاع وتتساءل كيف نزلت. ما الذي يحدث غالباً في هذه الأثناء؟",
+   "q_en": "You stare at the altimeter and wonder how you descended. What usually happens meanwhile?",
+   "choices_ar": [
+    "يعود الارتفاع وحده إلى مكانه",
+    "يتغير الاتجاه دون أن تلاحظ",
+    "تتوقف الطائرة عن الانعطاف",
+    "يتعطل مؤشر الموقف"
+   ],
+   "choices_en": [
+    "The altitude returns to its place by itself",
+    "The heading changes without your noticing",
+    "The airplane stops turning",
+    "The attitude indicator fails"
+   ],
+   "answer": 1,
+   "explain_ar": "التوتر يشد يدك على المقود فتميل الطائرة قليلاً، ولا أحد يراقب الاتجاه.",
+   "explain_en": "Tension tightens your hand on the control wheel, so the airplane banks a little, and nobody is watching the heading."
+  },
+  {
+   "q_ar": "تصعد بقدرة كاملة والجناحان مستويان والسرعة صحيحة، لكن الكرة خارجة إلى اليمين منذ دقائق ولم ترها. ما هذا الخطأ؟",
+   "q_en": "You are climbing at full power with the wings level and the speed right, but the ball has been out to the right for minutes and you did not see it. Which error is this?",
+   "choices_ar": [
+    "تثبيت",
+    "تركيز زائد",
+    "إهمال",
+    "خطأ في ضبط مقياس الارتفاع"
+   ],
+   "choices_en": [
+    "Fixation",
+    "Emphasis",
+    "Omission",
+    "A wrong altimeter setting"
+   ],
+   "answer": 2,
+   "explain_ar": "مؤشر الانزلاق خرج من دورة المسح كلها. زره كلما غيّرت القدرة، واضغط الدواسة اليمنى حتى تعود الكرة.",
+   "explain_en": "The slip/skid indicator dropped out of the circuit altogether. Visit it whenever you change the power, and press the right rudder pedal until the ball returns."
+  },
+  {
+   "q_ar": "ما الفرق بين التثبيت والتركيز الزائد؟",
+   "q_en": "What is the difference between fixation and emphasis?",
+   "choices_ar": [
+    "في التثبيت تقف العين، وفي التركيز الزائد يؤخذ القرار من جهاز واحد",
+    "لا فرق بينهما، فهما اسمان لخطأ واحد",
+    "التثبيت يحدث على الأرض فقط",
+    "التركيز الزائد يعني أن تنظر إلى الخارج كثيراً"
+   ],
+   "choices_en": [
+    "In fixation the eye stops, and in emphasis the decision is taken from one instrument",
+    "There is no difference, they are two names for one error",
+    "Fixation happens only on the ground",
+    "Emphasis means looking outside a lot"
+   ],
+   "answer": 0,
+   "explain_ar": "قد تتحرك العين في التركيز الزائد، لكنك تثق بجهاز واحد لأنه أسهل فهماً ولا تؤكده من غيره.",
+   "explain_en": "In emphasis the eye may move, but you trust one instrument because it is the easiest to understand, and you do not confirm it with another."
+  },
+  {
+   "q_ar": "لماذا تزور الجهاز الاحتياطي والشاشة الرئيسية تعمل؟",
+   "q_en": "Why do you visit the standby instrument while the main display is working?",
+   "choices_ar": [
+    "لأنه أدق من الشاشة دائماً",
+    "لأن الشاشة لا تعرض الارتفاع",
+    "لتريح عينك من الضوء",
+    "لتعرف أنه سليم قبل أن تحتاجه"
+   ],
+   "choices_en": [
+    "Because it is always more precise than the display",
+    "Because the display does not show altitude",
+    "To rest your eye from the light",
+    "To know that it is sound before you need it"
+   ],
+   "answer": 3,
+   "explain_ar": "بعده عن العين يجعله أول ما يُنسى، وعطله لا يظهر إلا لمن ينظر إليه.",
+   "explain_en": "Its distance from the eye makes it one of the first to be forgotten, and its failure shows only to someone who looks at it."
+  },
+  {
+   "q_ar": "الارتفاع ينقص على الشاشة. ما أفضل خطوة قبل التصحيح؟",
+   "q_en": "The altitude is decreasing on the display. What is the best step before correcting?",
+   "choices_ar": [
+    "تحدق في الارتفاع حتى يثبت",
+    "تؤكده من مؤشر السرعة العمودية وتنظر إلى الموقف",
+    "تسحب المقود بقوة فوراً",
+    "تنتظر حتى يكبر الانحراف"
+   ],
+   "choices_en": [
+    "Stare at the altitude until it steadies",
+    "Confirm it with the vertical speed indicator and look at the attitude",
+    "Pull the control wheel hard at once",
+    "Wait until the deviation grows"
+   ],
+   "answer": 1,
+   "explain_ar": "جهاز ثانٍ يؤكد الاتجاه والسرعة التي يتغير بها الارتفاع، ومؤشر الموقف يريك أين تصحح.",
+   "explain_en": "A second instrument confirms which way and how fast the altitude is changing, and the attitude indicator shows you where to correct."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section I, Common Cross-Check Errors, pp. 6-11 and 6-13"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section II, Common Errors: Fixation, Omission and Emphasis, pp. 6-27 and 6-28"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Section I, Common Errors in Straight-and-Level Flight, pp. 7-12 and 7-13; Pitch Control, p. 7-3"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Torque and P-Factor, pp. 5-30 to 5-33 (left-turning tendency in a full-power climb)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-2, pp. 7-10 and 7-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Attitude Indicator (slip-skid mark, standby attitude indicator), p. 7-16"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area VIII, Task A (straight-and-level flight by instruments), PA.VIII.A.S2, p. 46; the same speed tolerance in Area V, Task A, PA.V.A.S5, p. 36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

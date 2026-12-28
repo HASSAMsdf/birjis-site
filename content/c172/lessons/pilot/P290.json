@@ -1,0 +1,384 @@
+{
+ "id": "P290",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 290,
+ "title_ar": "المسح المتقاطع للأجهزة",
+ "title_en": "Cross-check: scanning the instruments",
+ "acs": [
+  "VIII.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا لا يكفي جهاز واحد لمعرفة وضع الطائرة وأدائها.",
+  "أن يحدد أماكن الأجهزة على حرف T في لوحتي الـ172S.",
+  "أن يقارن بين المسح الشعاعي والمسح بشكل V مقلوب والمسح المستطيل.",
+  "أن يصف مسار العين على شاشة الطيران الرئيسية، وما يبقى خارجها.",
+  "أن يسأل في كل وقفة: أين القراءة، وهل تتحرك، وإلى أين؟"
+ ],
+ "objectives_en": [
+  "Explain why one instrument is not enough to know the airplane's attitude and performance.",
+  "Locate the instruments of the T on both panels of the 172S.",
+  "Compare the radial, inverted-V and rectangular cross-checks.",
+  "Describe the path of the eye on the primary flight display, and what stays outside it.",
+  "Ask at every stop: where is the reading, is it moving, and which way?"
+ ],
+ "summary_ar": "كيف تتحرك عين الطيار بين الأجهزة: ترتيب حرف T في الـ172S، وثلاث طرق للمسح مركزها مؤشر الموقف، ومسار العين على الشاشة الإلكترونية التي لا يغيب عنها الأفق، والأسئلة الثلاثة التي تجعل النظرة قراءة.",
+ "summary_en": "How the pilot's eye moves between the instruments: the T arrangement in the 172S, three ways of scanning centered on the attitude indicator, the path of the eye on the electronic display where the horizon never leaves, and the three questions that turn a look into a reading.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "يوم صافٍ، والـ172S تطير مستقيمة ومستوية. تنظر إلى مقياس الارتفاع (Altimeter) فتجده صحيحاً، وتطمئن. بعد قليل تكتشف أن الاتجاه تغيّر وأن السرعة نقصت. لم يتعطل شيء في الطائرة. أنت فقط لم تنظر.\n\nعرفت من الدرس P092 أن الوضع مع القدرة يعطي الأداء، وأن مؤشر الموقف (Attitude indicator) مركز النظر. هنا تتعلم حركة العين نفسها: من أين تبدأ، ومتى تعود، وكيف تختلف بين العدادات الدائرية والشاشة الإلكترونية. وهذه معرفة أولية وليست تدريباً على الطيران بالأجهزة: الطيران داخل الغيم يحتاج تأهيلاً خاصاً به ومدرباً.",
+   "text_en": "A clear day, and the 172S is flying straight and level. You look at the altimeter, find it correct, and relax. A little later you discover that the heading has changed and the speed has dropped. Nothing in the airplane has failed. You simply did not look.\n\nFrom lesson P092 you know that attitude plus power gives performance, and that the attitude indicator is the center of your gaze. Here you learn the movement of the eye itself: where it starts, when it returns, and how it differs between round dials and the electronic display. This is first knowledge, not instrument training: flight in cloud needs its own rating and an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يكفي جهاز واحد؟",
+   "heading_en": "Why is one instrument not enough?",
+   "text": "المسح المتقاطع للأجهزة (Instrument cross-check) مراقبة مستمرة ومرتبة، تعرف بها وضع الطائرة وأداءها معاً. وسببه بسيط: كل جهاز يجيب عن سؤال واحد.\n\nمؤشر الموقف يقول فوراً أين الأنف وأين الجناحان، لكنه لا يقول كم ارتفاعك. قد يبقى الأنف في مكانه المعتاد والطائرة تنزل ببطء لأن القدرة نقصت. ومقياس الارتفاع يقول كم ارتفاعك، ولا يقول لماذا تغيّر. ومؤشر الاتجاه (Heading indicator) يكشف ميلاناً صغيراً لم تلاحظه. اقرأها معاً تكتمل الصورة.\n\nوأنت محتاج إلى ذلك حتى في الجو الصافي: الأفق الطبيعي (Natural horizon) يعطيك الوضع، ولا يعطيك الارتفاع.",
+   "text_en": "The instrument cross-check is a continuous and orderly observation that tells you the airplane's attitude and its performance together. The reason for it is simple: each instrument answers one question.\n\nThe attitude indicator says at once where the nose is and where the wings are, but it does not say how high you are. The nose may stay in its usual place while the airplane slowly descends because the power has dropped. The altimeter says how high you are, and does not say why that changed. The heading indicator exposes a small bank that you did not notice. Read them together and the picture is complete.\n\nYou need this even in clear weather: the natural horizon gives you the attitude, and does not give you the altitude."
+  },
+  {
+   "type": "text",
+   "heading": "العدادات الدائرية: حرف T",
+   "heading_en": "Round dials: the letter T",
+   "text": "في الـ172S ذات اللوحة الكلاسيكية تقف الأجهزة أمام الطيار على شكل حرف T. مؤشر الموقف في الوسط، وتحته مؤشر الاتجاه. إلى يسار مؤشر الموقف مؤشر السرعة الجوية (Airspeed indicator)، وإلى يمينه مقياس الارتفاع. وفي الزاويتين السفليتين منسق الانعطاف (Turn coordinator) يساراً، ومؤشر السرعة العمودية (Vertical speed indicator) يميناً. أما عداد الدورات (Tachometer) فأسفل يمين المجموعة.\n\nهذا الترتيب ليس صدفة. أهم جهاز في الوسط، وما تسأل عنه كثيراً قريب منه.",
+   "text_en": "In a 172S with the classic panel, the instruments stand in front of the pilot in the shape of the letter T. The attitude indicator is in the middle, with the heading indicator under it. To the left of the attitude indicator is the airspeed indicator, and to its right the altimeter. In the two lower corners are the turn coordinator on the left and the vertical speed indicator on the right. The tachometer is at the lower right of the group.\n\nThis arrangement is no accident. The most important instrument is in the middle, and what you ask about often is close to it."
+  },
+  {
+   "type": "steps",
+   "title": "ثلاث طرق لحركة العين",
+   "title_en": "Three ways to move the eye",
+   "items": [
+    "المسح الشعاعي (Radial cross-check): من مؤشر الموقف إلى جهاز واحد، ثم تعود إليه قبل أن تذهب إلى غيره. لا تقفز العين بين جهازين آخرين مباشرة، ومعظم وقتها على مؤشر الموقف.",
+    "المسح بشكل V مقلوب (Inverted-V cross-check): من مؤشر الموقف نزولاً إلى منسق الانعطاف، ثم عودة إليه، ثم نزولاً إلى مؤشر السرعة العمودية، ثم عودة إليه.",
+    "المسح المستطيل (Rectangular cross-check): تمر على الأجهزة الثلاثة العليا، ثم على الثلاثة السفلى، وتكمل الدورة. كل جهاز يأخذ الوزن نفسه مهما كانت أهميته، فتتأخر عودتك إلى الجهاز الأهم."
+   ],
+   "items_en": [
+    "Radial cross-check: from the attitude indicator to one instrument, then back to it before you go to another. The eye does not jump directly between two other instruments, and it spends most of its time on the attitude indicator.",
+    "Inverted-V cross-check: from the attitude indicator down to the turn coordinator, back to it, then down to the vertical speed indicator, and back to it.",
+    "Rectangular cross-check: you pass over the three upper instruments, then the three lower ones, and complete the circuit. Each instrument gets the same weight whatever its importance, so your return to the most important instrument is late."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أي طريقة تختار؟",
+   "heading_en": "Which way should you choose?",
+   "text": "لا يوصي كتاب الطيران بالأجهزة الأمريكي (IFH) بطريقة واحدة للجميع. القاعدة أن تختار الأجهزة التي تعطيك أفضل معلومة لمناورتك. في الطيران المستوي اسأل عن الارتفاع والاتجاه أكثر. وفي الصعود اسأل عن السرعة أكثر. والباقي تمر عليه أقل، لكنك لا تنساه.",
+   "text_en": "The American Instrument Flying Handbook (IFH) does not recommend one way for everybody. The rule is to choose the instruments that give you the best information for your maneuver. In level flight, ask about altitude and heading more often. In a climb, ask about speed more often. You visit the rest less, but you do not forget them."
+  },
+  {
+   "type": "text",
+   "heading": "الشاشة الإلكترونية: الأفق لا يغيب",
+   "heading_en": "The electronic display: the horizon never leaves",
+   "text": "في الـ172S ذات شاشات G1000 يبقى حرف T نفسه، لكن داخل شاشة الطيران الرئيسية (Primary flight display, PFD). وخط الأفق فيها بعرض الشاشة كلها. فحين تقرأ شريط السرعة (Airspeed tape) يبقى الأفق في طرف عينك، ولا تحتاج العين إلا حركة قصيرة. لذلك يناسبها المسح الشعاعي.\n\nابدأ من رمز الطائرة في الوسط. اصعد إلى سهم الميلان (Roll pointer) وتحته مؤشر الانزلاق (Slip/skid indicator)، ثم عد إلى الوسط. اذهب يساراً إلى السرعة، وعد. ثم يميناً إلى الارتفاع والسرعة العمودية، وعد. ثم انزل إلى مؤشر الوضع الأفقي (Horizontal situation indicator, HSI) لتقرأ الاتجاه، وعد.\n\nلكن شيئين يبقيان خارج هذه الشاشة: عداد الدورات مع قراءات المحرك على الشاشة متعددة الوظائف (MFD) إلى اليمين، والأجهزة الاحتياطية (Standby instruments) أسفل اللوحة بين الشاشتين. أدخلهما في دورتك من وقت إلى آخر.",
+   "text_en": "In a 172S with G1000 displays the letter T stays the same, but inside the primary flight display (PFD). Its horizon line is as wide as the whole display. So when you read the airspeed tape, the horizon stays at the edge of your vision, and the eye needs only a short movement. That is why the radial cross-check suits it.\n\nStart at the airplane symbol in the center. Go up to the roll pointer and, just under it, the slip/skid indicator, then return to the center. Go left to the airspeed, and return. Then right to the altitude and the vertical speed, and return. Then down to the horizontal situation indicator (HSI) to read the heading, and return.\n\nBut two things stay outside this display: the tachometer with the engine readings on the multi-function display (MFD) to the right, and the standby instruments low on the panel between the two displays. Bring them into your circuit from time to time."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "gaze_circuit",
+   "caption": "كم مضى منذ نظرت إلى كل جهاز؟ الحلقة تنقص حتى تعود العين",
+   "caption_en": "How long since you looked at each instrument? The ring runs out until the eye returns",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.07,
+     "text": "اللوحة الكلاسيكية: الموقف في الوسط، والسرعة يساره، والارتفاع يمينه، والاتجاه تحته. هذا حرف T.",
+     "text_en": "The classic panel: attitude in the middle, speed to its left, altitude to its right, heading under it. This is the letter T."
+    },
+    {
+     "at": 0.095,
+     "show": 0.385,
+     "text": "المسح الشعاعي: جهاز واحد، ثم عودة إلى الوسط. بقية الأجهزة تبهت حين تتركها العين، والموقف لا يبهت.",
+     "text_en": "The radial scan: one instrument, then back to the middle. The others fade when the eye leaves them, and the attitude does not."
+    },
+    {
+     "at": 0.415,
+     "show": 0.614,
+     "text": "المسح المستطيل: الوزن نفسه للجميع. انظر إلى الموقف: بهت قبل أن تكمل العين دورتها.",
+     "text_en": "The rectangular scan: the same weight for all. Look at the attitude: it has faded before the eye completes its circuit."
+    },
+    {
+     "at": 0.655,
+     "show": 0.846,
+     "text": "الشاشة الإلكترونية: الأفق بعرض الشاشة، فيبقى أمامك وأنت تقرأ السرعة أو الارتفاع أو الاتجاه.",
+     "text_en": "The electronic display: the horizon is as wide as the screen, so it stays before you while you read speed, altitude or heading."
+    },
+    {
+     "at": 0.862,
+     "show": 0.935,
+     "text": "وخارج هذه الشاشة شيئان: عداد الدورات على الشاشة اليمنى، والجهاز الاحتياطي أسفل اللوحة. زرهما من وقت إلى آخر.",
+     "text_en": "And two things are outside this display: the tachometer on the right display, and the standby instrument low on the panel. Visit them from time to time."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "النظر ليس قراءة",
+   "heading_en": "Looking is not reading",
+   "text": "المبتدئ يحرك عينه بسرعة ولا يعرف عمّ يبحث. في كل وقفة اسأل ثلاثة أسئلة: هل القراءة حيث أريدها؟ هل تتحرك؟ وإلى أي جهة وبأي سرعة؟ الإبرة الواقفة قرب الهدف أفضل من إبرة تمر عليه مسرعة. وعلى الشاشة يجيبك سهم الاتجاه (Trend vector) عن السؤالين الأخيرين بنظرة واحدة (راجع الدرس P136).",
+   "text_en": "The beginner moves the eye quickly and does not know what to look for. At each stop ask three questions: is the reading where I want it? Is it moving? Which way, and how fast? A needle standing still near the target is better than one rushing past it. On the display, the trend vector answers the last two questions in one glance (see lesson P136)."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "متى تسرع العين؟",
+   "title_en": "When does the eye speed up?",
+   "text": "حين تغيّر القدرة أو وضع الأنف أو القلابات تتغير عدة قراءات معاً، فأسرع دورتك حتى تستقر الطائرة. وحين تستقر وتوازنها (الدرس P107) تهدأ الدورة، لكنها لا تتوقف.",
+   "text_en": "When you change the power, the nose attitude or the flaps, several readings change together, so speed up your circuit until the airplane settles. When it has settled and you have trimmed it (lesson P107), the circuit calms down, but it does not stop."
+  },
+  {
+   "type": "steps",
+   "title": "تمرّن",
+   "title_en": "Practice",
+   "items": [
+    "على الأرض: اجلس أمام اللوحة وعينك على مؤشر الموقف، وسمِّ كل جهاز من مكانه.",
+    "تحرك شعاعياً، وقل سؤال الجهاز قبل أن تقرأه: كم السرعة؟ ثم عد إلى الوسط.",
+    "في الجو مع مدربك وفي جو صحو: الأفق الحقيقي هو المركز. نظرة قصيرة إلى جهاز واحد، ثم تعود عينك إلى الخارج (الدرس P108)."
+   ],
+   "items_en": [
+    "On the ground: sit in front of the panel with your eye on the attitude indicator, and name each instrument from its place.",
+    "Move radially, and say the instrument's question before you read it: how fast? Then return to the center.",
+    "In the air with your instructor and in clear weather: the real horizon is the center. One short look at one instrument, then your eye goes back outside (lesson P108)."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "المس أجهزة حرف T على اللوحة الكلاسيكية",
+   "label_en": "Touch the instruments of the T on the classic panel",
+   "panel": "classic",
+   "hotspots": [
+    "ai",
+    "asi",
+    "altimeter",
+    "heading_indicator",
+    "turn_coordinator",
+    "vsi",
+    "tach"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ثم اتبع المسار نفسه على الشاشة، وابحث عن قراءات المحرك والجهاز الاحتياطي",
+   "label_en": "Then follow the same path on the display, and find the engine readings and the standby instrument",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "airspeed_tape",
+    "altitude_tape",
+    "hsi",
+    "eis_strip",
+    "standby_2017_2022",
+    "standby_gi275"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "أين تقع الشاشتان والجهاز الاحتياطي في الطائرة؟",
+   "label_en": "Where are the two displays and the standby instrument in the airplane?",
+   "parts": [
+    "pfd_screen",
+    "mfd_screen",
+    "standby_indicator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تدع اللوحة تسرق عينك",
+   "title_en": "Do not let the panel steal your eye",
+   "text": "وأنت تطير بالرؤية يبقى معظم انتباهك خارج القمرة، فالطائرات الأخرى لا تظهر على مؤشر الموقف. ولا تتدرب على اللوحة وحدها، والأفق محجوب عنك، إلا ومعك مدرب يراقب الخارج، وفي جو صحو.",
+   "text_en": "When you fly by outside vision, most of your attention stays outside the cockpit, because other airplanes do not appear on the attitude indicator. Do not practice on the panel alone, with the horizon hidden from you, unless an instructor is with you to watch outside, and only in clear weather."
+  },
+  {
+   "type": "check",
+   "q_ar": "في المسح الشعاعي قرأت السرعة، وتريد الآن الارتفاع. ما طريق العين؟",
+   "q_en": "In the radial cross-check you have read the airspeed, and now you want the altitude. What is the path of the eye?",
+   "a_ar": "من السرعة إلى مؤشر الموقف، ثم إلى الارتفاع. بهذا لا يمر وقت طويل دون أن ترى وضع الطائرة.",
+   "a_en": "From the airspeed to the attitude indicator, then to the altitude. This way no long time passes without seeing the airplane's attitude."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: عين سريعة لا تعرف سؤالها؛ وقفز مباشر بين الأجهزة حول مؤشر الموقف؛ ودورة تتوقف حين تستقر الطائرة؛ ونسيان عداد الدورات والأجهزة الاحتياطية لأنها بعيدة. وأخطاء المسح الثلاثة المشهورة لها درسها: P291.\n\nالخلاصة: كل جهاز يجيب عن سؤال واحد. ابدأ من مؤشر الموقف، وخذ جواباً واحداً، ثم عد إليه. اختر الأجهزة حسب مناورتك، وأسرع حين يتغير شيء. وعلى الشاشة الإلكترونية يبقى الأفق في طرف عينك، فاستفد من ذلك ولا تنسَ ما هو خارجها.",
+   "text_en": "Among the mistakes: a fast eye that does not know its question; jumping directly between the instruments around the attitude indicator; a circuit that stops when the airplane settles; and forgetting the tachometer and the standby instruments because they are far away. The three well-known scan errors have their own lesson: P291.\n\nIn short: each instrument answers one question. Start from the attitude indicator, take one answer, then return to it. Choose the instruments to suit your maneuver, and speed up when something changes. On the electronic display the horizon stays at the edge of your vision, so use that, and do not forget what lies outside it."
+  }
+ ],
+ "key_terms": [
+  "instrument_cross_check",
+  "attitude_indicator",
+  "radial_cross_check",
+  "inverted_v_cross_check",
+  "rectangular_cross_check",
+  "heading_indicator",
+  "airspeed_indicator",
+  "altimeter",
+  "turn_coordinator",
+  "vsi",
+  "tachometer",
+  "pfd",
+  "mfd",
+  "hsi",
+  "slip_skid_indicator",
+  "standby_instruments",
+  "trend_vector",
+  "natural_horizon"
+ ],
+ "facts_used": [],
+ "parts": [
+  "pfd_screen",
+  "mfd_screen",
+  "standby_indicator"
+ ],
+ "cockpit": [
+  "ai",
+  "asi",
+  "altimeter",
+  "heading_indicator",
+  "turn_coordinator",
+  "vsi",
+  "tach",
+  "attitude",
+  "airspeed_tape",
+  "altitude_tape",
+  "hsi",
+  "eis_strip",
+  "standby_2017_2022",
+  "standby_gi275"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يميز المسح الشعاعي؟",
+   "q_en": "What distinguishes the radial cross-check?",
+   "choices_ar": [
+    "تمر العين على الأجهزة الستة بالوزن نفسه",
+    "تنظر إلى جهاز واحد حتى تستقر الطائرة",
+    "تعود العين إلى مؤشر الموقف بعد كل جهاز",
+    "تبدأ العين من عداد الدورات دائماً"
+   ],
+   "choices_en": [
+    "The eye passes over the six instruments with the same weight",
+    "You look at one instrument until the airplane settles",
+    "The eye returns to the attitude indicator after each instrument",
+    "The eye always starts from the tachometer"
+   ],
+   "answer": 2,
+   "explain_ar": "مؤشر الموقف هو المركز، والعين لا تنتقل بين جهازين آخرين إلا عبره. المرور بالوزن نفسه هو المسح المستطيل.",
+   "explain_en": "The attitude indicator is the center, and the eye goes from one other instrument to the next only through it. Passing with the same weight is the rectangular cross-check."
+  },
+  {
+   "q_ar": "ما عيب المسح المستطيل؟",
+   "q_en": "What is the drawback of the rectangular cross-check?",
+   "choices_ar": [
+    "تتأخر العودة إلى الجهاز الأهم لمناورتك",
+    "لا يمر على مؤشر الاتجاه",
+    "يصلح للشاشات الإلكترونية فقط",
+    "يحتاج إلى مؤشر موقف معطل"
+   ],
+   "choices_en": [
+    "The return to the instrument that matters most for your maneuver is late",
+    "It does not pass over the heading indicator",
+    "It works only for electronic displays",
+    "It needs a failed attitude indicator"
+   ],
+   "answer": 0,
+   "explain_ar": "كل جهاز يأخذ الوزن نفسه، فعليك أن تكمل الدورة قبل أن ترى الجهاز المهم من جديد.",
+   "explain_en": "Every instrument gets the same weight, so you must complete the circuit before you see the important instrument again."
+  },
+  {
+   "q_ar": "لماذا يسهل المسح على شاشة الطيران الرئيسية في الـ172S؟",
+   "q_en": "Why is scanning easier on the primary flight display of the 172S?",
+   "choices_ar": [
+    "لأنها تعرض عداد الدورات في وسطها",
+    "لأن خط الأفق بعرض الشاشة، فيبقى في طرف العين",
+    "لأنها تطير بالطائرة بدلاً منك",
+    "لأنها لا تحتاج إلى أجهزة احتياطية"
+   ],
+   "choices_en": [
+    "Because it shows the tachometer in its center",
+    "Because the horizon line is as wide as the display, so it stays at the edge of your vision",
+    "Because it flies the airplane for you",
+    "Because it needs no standby instruments"
+   ],
+   "answer": 1,
+   "explain_ar": "تقرأ الشريط الجانبي والأفق ما زال ظاهراً. أما قراءات المحرك فعلى الشاشة الأخرى، والأجهزة الاحتياطية تبقى ضرورية.",
+   "explain_en": "You read the tape at the side and the horizon is still visible. The engine readings are on the other display, and the standby instruments remain necessary."
+  },
+  {
+   "q_ar": "الأنف في مكانه المعتاد على مؤشر الموقف، لكن الارتفاع ينقص ببطء. ماذا يعلّمك هذا؟",
+   "q_en": "The nose is in its usual place on the attitude indicator, but the altitude is slowly decreasing. What does this teach you?",
+   "choices_ar": [
+    "أن مقياس الارتفاع معطل حتماً",
+    "أن الطائرة تصعد في الحقيقة",
+    "أن الأفق الطبيعي غير موجود",
+    "أن مؤشر الموقف وحده لا يكفي لحفظ الارتفاع"
+   ],
+   "choices_en": [
+    "That the altimeter has certainly failed",
+    "That the airplane is really climbing",
+    "That there is no natural horizon",
+    "That the attitude indicator alone is not enough to hold altitude"
+   ],
+   "answer": 3,
+   "explain_ar": "مؤشر الموقف يعطي الوضع لا الارتفاع. قد تكون القدرة نقصت، والمسح يقودك إلى عداد الدورات لتتأكد.",
+   "explain_en": "The attitude indicator gives the attitude, not the altitude. The power may have dropped, and the scan leads you to the tachometer to make sure."
+  },
+  {
+   "q_ar": "متى تسرّع دورة المسح؟",
+   "q_en": "When do you speed up the scan?",
+   "choices_ar": [
+    "حين تستقر الطائرة وتوازنها",
+    "حين تغيّر القدرة أو وضع الأنف",
+    "حين تنتهي الرحلة فقط",
+    "لا تتغير سرعة المسح أبداً"
+   ],
+   "choices_en": [
+    "When the airplane has settled and is trimmed",
+    "When you change the power or the nose attitude",
+    "Only when the flight ends",
+    "The speed of the scan never changes"
+   ],
+   "answer": 1,
+   "explain_ar": "عند التغيير تتحرك عدة قراءات معاً، فتحتاج أن تراها كلها أسرع حتى تستقر الطائرة من جديد.",
+   "explain_en": "During a change several readings move together, so you need to see them all sooner, until the airplane settles again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section I, Instrument Cross-Check, pp. 6-10 to 6-12 with Figures 6-17 to 6-19; Interpretation, p. 6-13"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Section II, Scanning Techniques, pp. 6-24 to 6-26 with Figure 6-33"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Section I, Power Settings, pp. 7-9 to 7-11 (faster cross-check during a power change); Section II, Attitude Indicator, p. 7-35"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Instrument Panel, p. 7-9, and Figure 7-2, pp. 7-10 and 7-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-2, pp. 7-13 and 7-14; Flight Instruments, pp. 7-15 to 7-18"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Integrated Flight Instruction, pp. 3-5 and 3-6"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

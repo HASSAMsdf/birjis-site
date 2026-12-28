@@ -1,0 +1,359 @@
+{
+ "id": "P293",
+ "track": "pilot",
+ "section": 1,
+ "module": "P31",
+ "order": 293,
+ "title_ar": "الدوران بالمعدل القياسي",
+ "title_en": "The standard-rate turn",
+ "acs": [
+  "VIII.D"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف المعدل القياسي، ويفرق بين معدل الانعطاف وزاوية الميلان.",
+  "أن يشرح لماذا تحتاج الطائرة الأسرع إلى ميلان أكبر للمعدل نفسه.",
+  "أن يحسب الميلان التقريبي من السرعة الجوية الحقيقية.",
+  "أن يجد علامة المعدل القياسي على لوحتي الـ172S.",
+  "أن يحوّل درجات الدوران إلى ثوانٍ."
+ ],
+ "objectives_en": [
+  "Define the standard rate, and distinguish the rate of turn from the angle of bank.",
+  "Explain why a faster airplane needs more bank for the same rate.",
+  "Work out the approximate bank from the true airspeed.",
+  "Find the standard-rate mark on both 172S panels.",
+  "Convert degrees of turn into seconds."
+ ],
+ "summary_ar": "سرعة دوران واحدة يستعملها الطيارون في الطيران بالأجهزة: ما هي، ولماذا تحتاج إلى ميلان أكبر كلما زادت سرعة الطائرة، وكيف تحسبه بقاعدة سريعة، وأين تراها على لوحتي الـ172S، وكيف تعد الساعة معك الدرجات.",
+ "summary_en": "One speed of turning that pilots use when they fly by instruments: what it is, why it needs more bank as the airplane flies faster, how to work out that bank with a quick rule, where to see it on both 172S panels, and how the clock counts the degrees with you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "تريد أن تنعطف إلى اتجاه جديد وعينك على الأجهزة. إن دارت الطائرة بسرعة سبقتك القراءات، ولم تجد عينك وقتاً لتراها كلها. وإن دارت ببطء شديد طال الانعطاف. لذلك يستعمل الطيارون في الطيران بالأجهزة سرعة دوران واحدة: المعدل القياسي. يصل بك إلى اتجاهك في وقت معقول، ويترك لعينك وقتاً تراقب فيه بقية الأجهزة.\n\nوله فائدة ثانية: ما دمت عليه يصير الوقت مقياساً للدوران. وهذا درس معرفة أولية، لا تدريب على الأجهزة: الطيران داخل الغيم يحتاج تأهيلاً خاصاً به ومدرباً.",
+   "text_en": "You want to turn to a new heading with your eyes on the instruments. If the airplane turns quickly, the readings run ahead of you, and your eye has no time to see them all. If it turns very slowly, the turn takes too long. So pilots flying by instruments use one speed of turning: the standard rate. It brings you to your heading in a reasonable time, and leaves your eye time to watch the other instruments.\n\nIt has a second benefit: as long as you hold it, time becomes a measure of the turn. This is a lesson of first knowledge, not instrument training: flight in cloud needs its own rating and an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "سرعة يتغير بها الاتجاه",
+   "heading_en": "A speed at which the heading changes",
+   "text": "معدل الانعطاف (Rate of turn) يقول كم درجة يتغير اتجاه الطائرة في كل ثانية. وهو غير الميلان (Bank): الميلان زاوية الجناحين مع الأفق.\n\nوالانعطاف بالمعدل القياسي (Standard-rate turn) هو {{fact:phak.standard_rate}}. الدائرة الكاملة إذن تأخذ {{fact:std.full_turn_time}}، ونصف الدورة نصف هذا الوقت، وربعها ربعه. لاحظ أن السرعة الجوية غير موجودة في هذا الحساب: كل طائرة على هذا المعدل تكمل دورتها في الوقت نفسه.",
+   "text_en": "The rate of turn says how many degrees the airplane's heading changes each second. It is not the bank: bank is the angle of the wings to the horizon.\n\nA standard-rate turn is {{fact:phak.standard_rate}}. So a full circle takes {{fact:std.full_turn_time}}, half a turn takes half of that time, and a quarter takes a quarter of it. Notice that the airspeed is not in this calculation: every airplane at this rate completes its turn in the same time."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يزيد الميلان مع السرعة؟",
+   "heading_en": "Why does the bank rise with speed?",
+   "text": "تخيل طائرتين تدوران بالمعدل القياسي، وسرعة الثانية ضعف سرعة الأولى. الاثنتان تكملان الدورة معاً، لكن الثانية قطعت في الوقت نفسه ضعف المسافة. فعرض دائرتها ضعف عرض دائرة الأولى.\n\nوالذي يدير الطائرة هو الجزء الأفقي من الرفع (راجع الدرس P123). كلما زادت السرعة احتجت إلى جزء أفقي أكبر حتى يدور المسار بالعدد نفسه من الدرجات في الثانية. وتحصل عليه بميلان أكبر.\n\nوالعكس صحيح: إذا ثبّتَّ الميلان وزادت السرعة، بطؤ الدوران. وإذا ثبّتَّه ونقصت السرعة، أسرع الدوران.",
+   "text_en": "Imagine two airplanes turning at the standard rate, the second twice as fast. Both complete the turn together, but the second has covered twice the distance in the same time. So its circle is twice as wide.\n\nWhat turns the airplane is the horizontal part of the lift (see lesson P123). The higher the speed, the larger the horizontal part you need to turn the path by the same number of degrees each second. You get it with more bank.\n\nThe reverse is also true: if you hold the bank and the speed increases, the turn slows down. If you hold it and the speed decreases, the turn quickens."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "same_clock_circles",
+   "caption": "طائرتان بالمعدل نفسه حول مركز واحد، وسرعة الخارجية ضعف سرعة الداخلية",
+   "caption_en": "Two airplanes at the same rate about one center; the outer one flies at twice the speed of the inner one",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تدخل الطائرتان الدوران معاً. وفي كل منهما يمتد خط المعدل حتى علامة المعدل القياسي. لكن السريعة مالت أكثر.",
+     "text_en": "The two airplanes enter the turn together. In each, the rate line stretches to the standard-rate mark. But the fast one has banked more."
+    },
+    {
+     "at": 0.2,
+     "show": 0.42,
+     "text": "خط واحد من المركز يمر بهما دائماً: الدرجات نفسها في الوقت نفسه، مهما كانت السرعة.",
+     "text_en": "One line from the center always passes through both: the same degrees in the same time, whatever the speed."
+    },
+    {
+     "at": 0.47,
+     "show": 0.53,
+     "text": "دار عقرب الثواني مرتين، فأُغلقت الدائرتان معاً. دائرة السريعة أكبر لأنها قطعت مسافة أطول.",
+     "text_en": "The second hand has gone round twice, and both circles have closed together. The fast one's circle is larger because it covered more distance."
+    },
+    {
+     "at": 0.58,
+     "show": 0.97,
+     "text": "الآن أعطِ السريعة ميلان البطيئة. الخط يقف عند نصف المعدل، فلا تدور إلا ربع دورة حين أكملت الأخرى نصفها.",
+     "text_en": "Now give the fast one the slow one's bank. The line stops at half the rate, so it turns only a quarter while the other has completed a half."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم أميل؟ قاعدة سريعة",
+   "heading_en": "How much bank? A quick rule",
+   "text": "لدليل الطيران بالأجهزة قاعدة تقريبية: اقسم السرعة الجوية الحقيقية (True airspeed) بالعقد على عشرة، ثم أضف إلى الناتج نصفه.\n\nمثال الدليل: السرعة {{fact:std.ex_tas1}}. القسمة تعطي عشرة، ونصفها خمسة، والمجموع {{fact:std.ex_bank1}}.\n\nالقاعدة تعطيك بداية، لا الجواب النهائي. تميل بهذا القدر، ثم يقول لك مؤشر المعدل: زد قليلاً أو أنقص قليلاً.",
+   "text_en": "The instrument flying handbook has an approximate rule: divide the true airspeed in knots by ten, then add half of the result to it.\n\nThe handbook's example: the speed is {{fact:std.ex_tas1}}. The division gives ten, half of that is five, and the sum is {{fact:std.ex_bank1}}.\n\nThe rule gives you a start, not the final answer. You bank by this much, then the rate indicator tells you: a little more, or a little less."
+  },
+  {
+   "type": "text",
+   "heading": "أين تراه في الـ172S؟",
+   "heading_en": "Where do you see it in the 172S?",
+   "text": "على اللوحة الكلاسيكية: في منسق الانعطاف (Turn coordinator) علامة سفلى في كل جهة. حين يستقر جناح الطائرة الصغيرة عليها فأنت على المعدل القياسي (راجع الدرس P131). وفي مؤشر السرعة نافذة صغيرة تقرأ فيها السرعة الحقيقية، بعد أن تضبطها بمقبض الجهاز.\n\nومع الشاشات: من أعلى قرص الاتجاه يمتد خط أرجواني نحو جهة الدوران كلما دارت الطائرة. وفي كل جهة علامتان: القريبة لنصف المعدل القياسي (Half standard rate)، والبعيدة للمعدل القياسي. والسرعة الحقيقية مكتوبة أسفل شريط السرعة، جاهزة للقاعدة.\n\nالجهازان يعرضان المعدل، لا الميلان. الميلان تقرؤه من مؤشر الموقف (Attitude indicator).",
+   "text_en": "On the classic panel: the turn coordinator has a lower mark on each side. When the wing of the miniature airplane settles on it, you are at the standard rate (see lesson P131). The airspeed indicator has a small window where you read the true airspeed, after you set it with the instrument's knob.\n\nWith the displays: a magenta line stretches from the top of the compass rose toward the side of the turn whenever the airplane turns. On each side there are two marks: the near one for half standard rate, the far one for the standard rate. The true airspeed is written below the airspeed tape, ready for the rule.\n\nBoth instruments show the rate, not the bank. You read the bank from the attitude indicator."
+  },
+  {
+   "type": "steps",
+   "title": "ادخل الدوران واثبت عليه",
+   "title_en": "Enter the turn and stay in it",
+   "items": [
+    "انظر حولك في جهة الدوران، ثم احسب الميلان من السرعة الحقيقية.",
+    "مِل بيد وقدم معاً حتى هذا الميلان على مؤشر الموقف، ثم أوقف الدحرجة.",
+    "انتظر لحظة وانظر إلى مؤشر المعدل: هل وصل إلى العلامة؟ عدّل الميلان قليلاً. هذه هي خطوات اضبط وتأكد وعدّل في الدرس P292.",
+    "احفظ الارتفاع بسحب خفيف، وراقب السرعة. وإن نقصت فأنقص الميلان معها.",
+    "ابدأ الخروج قبل الاتجاه المطلوب بنصف الميلان (راجع الدرس P112)."
+   ],
+   "items_en": [
+    "Look around in the direction of the turn, then work out the bank from the true airspeed.",
+    "Roll with hand and foot together to this bank on the attitude indicator, then stop the roll.",
+    "Wait a moment and look at the rate indicator: has it reached the mark? Adjust the bank a little. These are the set, check and adjust steps of lesson P292.",
+    "Hold the altitude with a light pull, and watch the speed. If it decreases, reduce the bank with it.",
+    "Begin the rollout before the wanted heading by half the bank (see lesson P112)."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الساعة تعد الدرجات",
+   "heading_en": "The clock counts the degrees",
+   "text": "ما دام المعدل ثابتاً، فالوقت يخبرك كم درت. اقسم عدد الدرجات على ثلاثة تحصل على عدد الثواني. مثال الدليل: {{fact:std.ex_turn}} تأخذ {{fact:std.ex_time}}، وبنصف المعدل تأخذ {{fact:std.ex_time_half}}. اسم هذا الدوران بالوقت (Timed turn)، ويفيد حين يتعطل مؤشر الاتجاه.\n\nومثال من إجراءات الولايات المتحدة: طيار فقد مؤشر الاتجاه يطلب من مراقب الرادار أن يوجهه. يقول له المراقب متى يبدأ الانعطاف ومتى يتوقف، وعلى الطيار أن يجعل انعطافاته بالمعدل القياسي، إلا إذا طُلب منه غير ذلك. ولبلدك إجراءاته وعباراته، وهو ينشرها في دليل معلومات الطيران (AIP).",
+   "text_en": "As long as the rate is constant, the time tells you how far you have turned. Divide the number of degrees by three and you get the number of seconds. The handbook's example: {{fact:std.ex_turn}} takes {{fact:std.ex_time}}, and at half the rate it takes {{fact:std.ex_time_half}}. This is called a timed turn, and it helps when the heading indicator has failed.\n\nAn example from the procedures of the United States: a pilot who has lost the heading indicator asks a radar controller to guide him. The controller tells him when to start the turn and when to stop it, and the pilot should make his turns at the standard rate unless he is told otherwise. Your own country has its procedures and its wording, and publishes them in its aeronautical information publication (AIP)."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "لتغيير صغير في الاتجاه",
+   "title_en": "For a small change of heading",
+   "text": "لا تحتاج إلى المعدل القياسي كله. اجعل زاوية الميلان لا تزيد على عدد الدرجات التي تريد أن تدورها، ولا على ميلان المعدل القياسي. بهذا لا تتجاوز اتجاهك قبل أن يستوي الجناحان.",
+   "text_en": "You do not need the whole standard rate. Keep the angle of bank no larger than the number of degrees you want to turn, and no larger than the bank of the standard rate. This way you will not pass your heading before the wings are level."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة الكلاسيكية: علامة المعدل، والميلان، والسرعة، والساعة",
+   "label_en": "On the classic panel: the rate mark, the bank, the speed and the clock",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator",
+    "ai",
+    "asi",
+    "clock_oat_voltmeter",
+    "heading_indicator"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ومع الشاشات: خط المعدل أعلى قرص الاتجاه، والسرعة الحقيقية أسفل الشريط",
+   "label_en": "With the displays: the rate line at the top of the compass rose, and the true airspeed below the tape",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "attitude",
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "ما يصنع الميلان ويحفظ الأنف: الجنيح ودفة الاتجاه ودفة الارتفاع",
+   "label_en": "What makes the bank and keeps the nose: the aileron, the rudder and the elevator",
+   "parts": [
+    "aileron",
+    "rudder",
+    "elevator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "سرعتك الحقيقية {{fact:std.ex_tas2}}. ما الميلان التقريبي للمعدل القياسي؟",
+   "q_en": "Your true airspeed is {{fact:std.ex_tas2}}. What is the approximate bank for the standard rate?",
+   "a_ar": "القسمة على عشرة تعطي اثني عشر، ونصفها ستة، والمجموع {{fact:std.ex_bank2}}. أكثر من مثال الدرس، لأنك أسرع.",
+   "a_en": "Dividing by ten gives twelve, half of that is six, and the sum is {{fact:std.ex_bank2}}. More than in the example of the lesson, because you are faster."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: أن تحفظ زاوية واحدة لكل السرعات؛ وأن تحكم على المعدل وأنت ما زلت تدحرج الطائرة؛ وأن تحدق في علامة المعدل فيضيع الارتفاع؛ وأن تبطئ وتترك الميلان كما هو، فيزيد الدوران على المعدل القياسي.\n\nالخلاصة: المعدل القياسي سرعة دوران، لا زاوية ميلان. كل طائرة عليه تكمل الدورة في الوقت نفسه، والأسرع تميل أكثر وترسم دائرة أكبر. احسب الميلان من السرعة الحقيقية، واضبطه على مؤشر الموقف، وتأكد من العلامة، ودع الساعة تعد معك.",
+   "text_en": "Among the mistakes: memorizing one angle for all speeds; judging the rate while you are still rolling the airplane; staring at the rate mark until the altitude is lost; and slowing down with the bank left as it was, so that the turn becomes quicker than the standard rate.\n\nIn short: the standard rate is a speed of turning, not an angle of bank. Every airplane at it completes the turn in the same time, and the faster one banks more and draws a larger circle. Work out the bank from the true airspeed, set it on the attitude indicator, check the mark, and let the clock count with you."
+  }
+ ],
+ "key_terms": [
+  "standard_rate_turn",
+  "rate_of_turn",
+  "bank",
+  "true_airspeed",
+  "turn_coordinator",
+  "hsi",
+  "attitude_indicator",
+  "half_standard_rate",
+  "timed_turn",
+  "rollout",
+  "heading_indicator"
+ ],
+ "facts_used": [
+  "phak.standard_rate",
+  "std.full_turn_time",
+  "std.ex_tas1",
+  "std.ex_bank1",
+  "std.ex_turn",
+  "std.ex_time",
+  "std.ex_time_half",
+  "std.ex_tas2",
+  "std.ex_bank2"
+ ],
+ "parts": [
+  "aileron",
+  "rudder",
+  "elevator"
+ ],
+ "cockpit": [
+  "turn_coordinator",
+  "ai",
+  "asi",
+  "clock_oat_voltmeter",
+  "heading_indicator",
+  "hsi",
+  "attitude",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "طائرتان على المعدل القياسي، إحداهما أسرع. أيهما تكمل الدورة أولاً؟",
+   "q_en": "Two airplanes are at the standard rate, one of them faster. Which completes the turn first?",
+   "choices_ar": [
+    "الأسرع",
+    "الأبطأ",
+    "تكملان الدورة معاً",
+    "يعتمد ذلك على الوزن"
+   ],
+   "choices_en": [
+    "The faster one",
+    "The slower one",
+    "They complete the turn together",
+    "It depends on the weight"
+   ],
+   "answer": 2,
+   "explain_ar": "المعدل عدد ثابت من الدرجات في الثانية، فالزمن واحد. السرعة تغيّر حجم الدائرة والميلان.",
+   "explain_en": "The rate is a fixed number of degrees each second, so the time is the same. Speed changes the size of the circle and the bank."
+  },
+  {
+   "q_ar": "زادت سرعتك وتريد أن تبقى على المعدل القياسي. ماذا تفعل بالميلان؟",
+   "q_en": "Your speed has increased and you want to stay at the standard rate. What do you do with the bank?",
+   "choices_ar": [
+    "تزيده",
+    "تنقصه",
+    "تتركه كما هو",
+    "تلغيه وتدير بالدواسة"
+   ],
+   "choices_en": [
+    "Increase it",
+    "Reduce it",
+    "Leave it as it is",
+    "Take it out and turn with the pedal"
+   ],
+   "answer": 0,
+   "explain_ar": "المسار الأسرع يحتاج إلى جزء أفقي أكبر من الرفع حتى يدور بالمعدل نفسه.",
+   "explain_en": "A faster path needs a larger horizontal part of the lift to turn at the same rate."
+  },
+  {
+   "q_ar": "ماذا تقول لك العلامة السفلى في منسق الانعطاف حين يستقر عليها الجناح الصغير؟",
+   "q_en": "What does the lower mark of the turn coordinator tell you when the small wing settles on it?",
+   "choices_ar": [
+    "زاوية الميلان بالدرجات",
+    "أن الكرة في الوسط",
+    "أن الارتفاع ثابت",
+    "أن الطائرة تدور بالمعدل القياسي"
+   ],
+   "choices_en": [
+    "The angle of bank in degrees",
+    "That the ball is in the center",
+    "That the altitude is steady",
+    "That the airplane is turning at the standard rate"
+   ],
+   "answer": 3,
+   "explain_ar": "الجهاز يعرض المعدل. الميلان من مؤشر الموقف، والكرة تحكم على التنسيق، والارتفاع له مقياسه.",
+   "explain_en": "The instrument shows the rate. The bank comes from the attitude indicator, the ball judges coordination, and the altitude has its own instrument."
+  },
+  {
+   "q_ar": "كيف تحسب ثواني دوران بالمعدل القياسي؟",
+   "q_en": "How do you work out the seconds of a standard-rate turn?",
+   "choices_ar": [
+    "تضرب الدرجات في ثلاثة",
+    "تقسم الدرجات على ثلاثة",
+    "تقسم السرعة على عشرة",
+    "تأخذ نصف الميلان"
+   ],
+   "choices_en": [
+    "Multiply the degrees by three",
+    "Divide the degrees by three",
+    "Divide the speed by ten",
+    "Take half of the bank"
+   ],
+   "answer": 1,
+   "explain_ar": "في كل ثانية تدور الطائرة ثلاث درجات. القسمة على عشرة بداية قاعدة الميلان، ونصف الميلان للخروج من الدوران.",
+   "explain_en": "The airplane turns three degrees each second. Dividing by ten is the start of the bank rule, and half of the bank is for the rollout."
+  },
+  {
+   "q_ar": "تدور بالمعدل القياسي وأنت تبطئ، والميلان ثابت. ماذا يحدث؟",
+   "q_en": "You turn at the standard rate while slowing down, with the bank constant. What happens?",
+   "choices_ar": [
+    "يبطؤ الدوران",
+    "يتوقف الدوران",
+    "يصير الدوران أسرع من المعدل القياسي",
+    "لا يتغير شيء"
+   ],
+   "choices_en": [
+    "The turn slows down",
+    "The turn stops",
+    "The turn becomes quicker than the standard rate",
+    "Nothing changes"
+   ],
+   "answer": 2,
+   "explain_ar": "الميلان نفسه يدير الطائرة البطيئة أسرع. لذلك تنقصه كلما نقصت السرعة.",
+   "explain_en": "The same bank turns a slow airplane more quickly. That is why you reduce it as the speed decreases."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Section I, Bank Control, p. 7-7; Standard Rate Turns and Timed Turns, pp. 7-19 to 7-21; Change of Airspeed During Turns, p. 7-24"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Section II, Standard Rate Turns and Timed Turns, pp. 7-51 to 7-53"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, Turn Rate Indicator, p. 8-13; Turn Coordinator, p. 8-17"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airspeed Indicator (true airspeed window), p. 7-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Airspeed Indicator, p. 7-17; Horizontal Situation Indicator, p. 7-18"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-4-11, Radar Approaches, No-Gyro Approach, p. 5-4-46"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area VIII, Task D, p. 48"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام مثال القاعدة وزمن الدورة وأمثلة الدوران بالوقت من دليل الطيران بالأجهزة",
+   "reason": "مفاتيح جديدة في content/facts.d/P293.json قُرئت على الصفحات 7-19 إلى 7-21 وتنتظر التدقيق"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
