@@ -81,7 +81,7 @@ const measure = () => {
     await pg.route('**/api/auth/me', (r) => r.fulfill({ json: PAID_ME }));
     await pg.route('**/api/progress', (r) => r.fulfill({ json: { lessons: {}, parts: [], badges: [], days: [] } }));
     await pg.route('**/api/cockpit/1', (r) => r.fulfill({ json: { modes: null, facts: {} } }));
-    await pg.goto(`${U}/c172/flight/#fly-${start}`);
+    await pg.goto(`${U}/c172/flight/?solo=1#fly-${start}`);   // solo: the page alone, not sent on to the app
     await pg.waitForFunction(() => window.__flight && window.__flight.ready && window.__flight.flight && window.__flight.flight.controls, null, { timeout: 120000 });
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForFunction(() => !window.__flight.rig.moving && document.querySelector('.fl-ctl [data-box="yoke"]').getClientRects().length, null, { timeout: 60000 });

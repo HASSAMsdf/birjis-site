@@ -61,7 +61,8 @@ async function claude(b) {
     ok(asked() === 1, `${at} the page is asked for once (${asked()})`);
     const g = await pg.evaluate(() => { const q = (x) => { const e = document.querySelector(x), r = e && e.getBoundingClientRect(); return r && [r.left, r.top, r.right, r.bottom].map(Math.round); }; return { ck: q('#ckLive'), nav: q('#uiNav'), tabs: q('#tabs'), top: q('.top'), W: innerWidth, H: innerHeight, sy: scrollY, lock: getComputedStyle(document.documentElement).overflowY, foc: document.activeElement === CK3.fr, cur: document.querySelector('#uiNav [aria-current]').id, title: CK3.fr.title, allow: CK3.fr.allow, src: CK3.fr.src.slice(0, 5) }; });
     ok(g.src === 'blob:' && g.title && /autoplay/.test(g.allow) && /gamepad/.test(g.allow), `${at} the frame: ${JSON.stringify(g)}`);
-    ok(g.ck[1] >= g.tabs[3] && g.ck[1] - g.tabs[3] <= 16 && (z === 'phone' ? g.ck[0] === 0 && g.ck[2] === g.W && g.ck[3] === g.nav[1] : g.ck[0] >= 0 && g.ck[2] <= g.nav[0] && g.nav[0] - g.ck[2] <= 16 && g.ck[3] <= g.H && g.H - g.ck[3] <= 16), `${at} it fills the space between the app's bars: ${JSON.stringify(g)}`);
+    const over0 = g.tabs[3] || g.top[3];   // an upright phone gives the sections' row to the scene: the header is over it then
+    ok(!!g.tabs[3] === (z !== 'phone') && g.ck[1] >= over0 && g.ck[1] - over0 <= 16 && (z === 'phone' ? g.ck[0] === 0 && g.ck[2] === g.W && g.ck[3] === g.nav[1] : g.ck[0] >= 0 && g.ck[2] <= g.nav[0] && g.nav[0] - g.ck[2] <= 16 && g.ck[3] <= g.H && g.H - g.ck[3] <= 16), `${at} it fills the space between the app's bars: ${JSON.stringify(g)}`);
     ok(g.lock === 'hidden' && g.sy === 0 && g.foc && g.cur === 'g-ck', `${at} the page under it does not scroll, the keyboard is in it, the navigation says where: ${JSON.stringify(g)}`);
     const o = await over(pg); ok(!o.length, `${at} something of the app is over the cockpit: ${o.slice(0, 5).join(' ')}`);
     if (OUT) await pg.screenshot({ path: `${OUT}/claude-${z}-cockpit.png` });
