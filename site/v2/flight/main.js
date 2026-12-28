@@ -647,6 +647,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const withMounted = (ids) => (ids.some((id) => byId.get(id) && byId.get(id).art === "yoke") ? [...new Set([...ids, ...mounted()])] : ids);
   function openSheet(ids, opener, extra = {}) {
     if (S.setForm) closeSettings();
+    S.ctl.closeSheet();   // one thing at a time: the mixture's sheet kept its small box, and the control's was squeezed into it (review SC-1)
     if (S.radioOpen && small()) radioClose(false);
     // the sheet takes the place of its element's card, so that one close closes both; «ما هذا؟» in its head brings the card (review eyes5)
     const one = ids.length === 1 ? ids[0] : null;
@@ -668,7 +669,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     });
     placeDock();
   }
-  function showCard(id) { S.selected = id; S.ui.card(id, sys)?.querySelector("[data-close]")?.focus({ preventScroll: true }); litNow(); placeDock(); S.dirty = true; }
+  function showCard(id) { S.ctl.closeSheet(); S.selected = id; S.ui.card(id, sys)?.querySelector("[data-close]")?.focus({ preventScroll: true }); litNow(); placeDock(); S.dirty = true; }
   // what is lit while no sheet is open: the element under the mouse, else the one whose card shows, else what «أرني» showed
   function litNow() { try { cockpit.setHighlight(S.hover ? [S.hover] : S.selected ? [S.selected] : S.lit, "select"); } catch {} }
   // the short line of a simple switch moved in flight with the drawer closed (contract §5): its name and its new position, no card over
@@ -786,7 +787,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) litNow(); placeDock(); S.dirty = true; } });
   // the modes open a tapped element's card, except where only the short line shows
-  const modesUI = Object.create(S.ui, { card: { value: (id, sy) => (lineOnly(id) ? null : S.ui.card(id, sy)) } });
+  const modesUI = Object.create(S.ui, { card: { value: (id, sy) => { if (lineOnly(id)) return null; S.ctl.closeSheet(); return S.ui.card(id, sy); } } });
   // and what a mode brings near (a checklist's step) is seen from the seat, wherever the camera was
   const seatRig = { setPreset: (...a) => { toSeat(); return rig.setPreset(...a); }, focus: (...a) => { toSeat(); return rig.focus(...a); }, get viewport() { return rig.viewport; } };
   S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig: seatRig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P,
@@ -928,7 +929,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (v === was) return;
     // the bar's views are seen from the seat, the walk-around left too; a mission's, not done yet, opens again with «طيران» (missionFrame)
     const walking = was === "fly" && S.mis && S.walkUI && S.walkUI.isOpen && !S.walk.result().complete;
-    if (was === "fly") { S.playerPause = loop.paused; endHold(); }
+    if (was === "fly") { S.playerPause = loop.paused && !S.pagePause; endHold(); }   // the page's own pause (out of sight) is not the player's (review SC-3)
     if (walking) { walkClose(false, false); S.wantWalk = true; }
     toSeat();
     S.view = v; app.dataset.view = v;
@@ -977,7 +978,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function placeDock() {
     const st = dockEl.style;
     if (S.drawer || !dockBusy()) { if (dockAt) { dockAt = null; for (const k of ["--dx", "--dy", "--dw", "--dh"]) st.removeProperty(k); delete dockEl.dataset.at; delete dockEl.dataset.room; } return; }
-    const mix = S.view === "fly" && S.ctl.sheet && rig.fly;   // the mixture's sheet in flight: clear of the runway, the displays and the brakes
+    const mix = S.view === "fly" && S.ctl.sheet && rig.fly && rig.preset === "eye";   // the mixture's sheet in flight, from the seat: clear of the runway, the displays and the brakes
     const ids = S.ui.sheetIds || (S.ui.cardId != null ? [S.ui.cardId] : []);
     const spot = S.spotter && S.spotter.on ? S.spotter.rect : null;   // a lesson's lit elements and their line, where the camera leaves them
     const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false).map((r) => r.reach || r) : [];   // a push-pull knob: all of its travel
@@ -1059,6 +1060,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.lit = []; litNow();
     if (S.crash) { S.crash = null; crashEl.hidden = true; }
     if (S.db) { S.db = null; dbEl.hidden = true; }
+    if (S.walkUI && S.walkUI.isOpen) walkClose(false, false);   // the walk-around of the mission that is left: nothing said over the new flight (review SC-4)
     toSeat(); radioClose(false); closeSettings(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
     syncInert();
     if (S.mis && S.hook.mission.runner) try { S.hook.mission.end(); } catch {}
@@ -1117,7 +1119,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.hidden = true;
     cancelAnimationFrame(S.raf); S.raf = 0;
     endHold(); if (S.radioPtt) radioRelease();
-    if (S.view === "fly" && !loop.paused) setPaused(true);
+    if (S.view === "fly" && !loop.paused) { setPaused(true); S.pagePause = true; }
     freeLogSave();
     syncCtl(); quietAudio(true); S.slow.reset();
   };
@@ -1162,7 +1164,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.ui.feedback();
     if (b.dataset.hint === "park") { input("set", "parking_brake", "OFF"); sayLine("parking_brake"); return; }
     const left = POWER_ROWS.filter((r) => !rowMet(r)).flatMap(rowIds);
-    toSeat(); S.ui.closeSheet(); S.ui.closeCard();
+    toSeat(); S.ui.closeSheet(); S.ui.closeCard(); S.ctl.closeSheet();   // the mixture's sheet lay over the switches it brings near (review SC-2)
     try { rig.focus(left); } catch {}
     S.lit = left; litNow(); S.relayout = true; S.dirty = true;
   });
@@ -1207,6 +1209,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // the crash screen and a mission's debrief hold the flight: no resume under them (review P6C-1)
   function setPaused(on) {
     if (S.view !== "fly") return;   // the other views have no flight to pause: it is held already
+    S.pagePause = false;
     if (on) loop.pause();
     else if (!S.crash && !S.db) loop.resume();
     S.dirty = true;
@@ -1562,7 +1565,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const z = zoomsOf([c.control]);
     if (z.length) z[0].fn(); else { try { rig.focus([c.control]); } catch {} relayoutHits(); }
     S.selected = c.control; S.lit = [];
-    try { S.ui.card(c.control, sys); placeDock(); } catch {}
+    try { S.ctl.closeSheet(); S.ui.card(c.control, sys); placeDock(); } catch {}
     try { cockpit.setHighlight([c.control], "select"); } catch {}
     S.mPaintAt = 0; S.dirty = true;
     return c;
@@ -1785,7 +1788,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (!loop.paused) setPaused(true); S.slow.reset(); freeLogSave(); }   // in flight: paused, the player resumes (ق147); a phone may close a hidden page without a word
+    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.view === "fly" && !loop.paused) { setPaused(true); S.pagePause = true; } S.slow.reset(); freeLogSave(); }   // in flight: paused, the player resumes (ق147); a phone may close a hidden page without a word
     else if (S.hidden) quietAudio(true);   // the tab is back, the app's frame is not
     else if (!S.raf && C === S) { S.last = performance.now(); S.drewLast = false; S.raf = requestAnimationFrame(frame); }
   });

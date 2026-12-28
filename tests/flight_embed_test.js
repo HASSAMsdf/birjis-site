@@ -17,7 +17,7 @@
 //     the checklist and its steps, and a mission's walk-around opens again in «طيران»; the dark screens' words in «طيران» too; one Escape
 //     closes one thing
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
-// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes)
+// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes,pair)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { PAID_ME } = require('./lib/ck_page.cjs'), { views, targets } = require('./lib/ck_drive.cjs');
@@ -377,6 +377,28 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
   }
 
   // ---------------------------------------------------------------- no WebGL, and WebGL lost
+  // ---- one thing at a time over the scene, and whose pause it is (the second review: SC-1 … SC-4)
+  if (runs('pair')) {
+    const pg = await open(390, 844, true), T0 = pg._tag;
+    const seen = () => E(pg, () => { const v = (q) => [...document.querySelectorAll(q)].some((e) => e.offsetParent && !e.closest('[hidden]')), F = window.__flight; return { mix: v('.fl-ctl-sheet'), box: v('.fl-dock .fl-card') || v('.fl-dock .fl-sheet'), room: document.querySelector('.fl-dock').dataset.room || null, paused: window.__sim.loop ? window.__sim.loop.paused : null, held: F.held, toast: [...document.querySelectorAll('.fl-toast,.fl-toasts>*')].map((e) => e.textContent).join(' ') }; });
+    await show(pg, { view: 'fly', start: 'cruise' });
+    await press(pg, '[data-act="more"]'); const a1 = await seen();
+    await E(pg, () => { const h = [...document.querySelectorAll('.fl-hit')].find((x) => x.offsetParent && x.dataset.ids.split(' ').length > 1) || document.querySelector('.fl-hit'); h.click(); }); const a2 = await seen();
+    ok(a1.mix && !a2.mix && a2.box && !a2.room, `${T0}: a control's sheet closes the mixture's and takes its own place ${JSON.stringify([a1, a2])}`);
+    await show(pg, { view: 'fly', start: 'ramp_cold' }); await press(pg, '[data-act="more"]');
+    const there = await E(pg, () => { const x = document.querySelector('.fl-shint .btn'); if (x) x.click(); return !!x; }); const b1 = await seen();
+    ok(there && !b1.mix, `${T0}: «أرني» of the dark screens closes the mixture's sheet`);
+    await show(pg, { view: 'fly', start: 'cruise' }); await E(pg, () => window.__ck.hide()); await show(pg, { view: 'explore', hl: ['flap_lever_indicator'] }); await press(pg, '.fl-views [data-view="fly"]');
+    const c1 = await E(pg, () => ({ held: window.__flight.held, chip: document.querySelector('.fl-app').innerText.includes('متوقّف مؤقتاً') }));
+    ok(!c1.held && !c1.chip, `${T0}: a flight paused by leaving goes on with «طيران» ${JSON.stringify(c1)}`);
+    await press(pg, '[data-pause]'); await press(pg, '.fl-views [data-view="explore"]'); await press(pg, '.fl-views [data-view="fly"]');
+    ok(await E(pg, () => document.querySelector('.fl-app').innerText.includes('متوقّف مؤقتاً')), `${T0}: the student's own pause stays`);
+    await show(pg, { view: 'fly', mission: 'm0_walkaround' }); await until(pg, () => window.__flight.walk && window.__flight.walk.isOpen);
+    await show(pg, { view: 'fly', start: 'final' }); const d1 = await seen();
+    ok(!/الجولة لم تكتمل/.test(d1.toast) && !(await E(pg, () => document.querySelector('.fl-app').innerText.includes('الجولة لم تكتمل'))), `${T0}: nothing of the mission that was left is said over the new flight`);
+    ok(!pg._errs.length, `${T0}: no error ${pg._errs.slice(0, 3).join(' | ')}`);
+    await pg.context().close();
+  }
   if (runs('lost')) {
     const no = await open(390, 844, true, { init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; } });
     await E(no, () => { window.__ck.show({ view: 'explore' }); }); await no.waitForTimeout(500);
