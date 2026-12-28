@@ -498,10 +498,13 @@ const GL = !HAS3D ? null : (()=>{
     return moving;
   }
 
+  /* (c7) the rest of a Cessna mesh's way out or back («فكّ القطعة»), added to v. The engine lab places its parts itself */
+  function pullLeft(m,v){ const L=PULLK*B.c.L, at=(p,k)=>{ let nv=0, g=null; for(const q of m.userData.pg||[]){ const x=p[q[0]]||0; if(x>nv){ nv=x; g=q; } } if(g){ v.x+=g[1]*nv*L*k; v.y+=g[2]*nv*L*k; v.z+=g[3]*nv*L*k; } };
+    if(m&&!(typeof C7X!=="undefined"&&C7X.lab)){ at(pulledTgt,1); at(pulled,-1); } }
   function symR(list){ let r=false; B.root.traverse(m=>{ const u=m.userData; if(u&&u.id&&!u.child&&!u.mirror&&m.geometry&&m.visible&&list.indexOf(u.id)>=0) r=true; }); return r; }
   function focus(ids,xr,tight,ang,both){
-    if(!B) return; const list=[].concat(ids), sm=!xr&&list.length===1&&B.c7Near&&B.c7Near[list[0]], at=sm&&B.c7At(list[0]);
-    if(at){ goal.t.copy(at); goal.r=Math.max(0.5,sm[1]*2.6*(sm[2]?sm[2].matrixWorld.getMaxScaleOnAxis():1)); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it, where that piece is now (taken out, apart, or large in the engine lab) */
+    if(!B) return; const list=[].concat(ids), sm=!xr&&B.c7Near&&list.length===1+((PARTS[list[0]]||{}).kids||[]).length&&B.c7Near[list[0]], at=sm&&B.c7At(list[0],true);   /* alone, or with the parts mounted on it */
+    if(at){ goal.t.copy(at); pullLeft(sm[2],goal.t); goal.r=Math.max(0.5,sm[1]*2.6*(sm[2]?sm[2].matrixWorld.getMaxScaleOnAxis():1)); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it, where that piece is now (apart, or large in the engine lab), or where it is going (taken out, put back) */
     const box=new THREE.Box3(); let n=0;
     B.root.updateMatrixWorld(true);
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */

@@ -100,7 +100,7 @@ function c7Merge(){
 const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],propeller:[2.1,0,0],spinner:[0.35,0,0],cowling_baffling:[0.3,0.95,0],
   main_gear_strut:[0,-0.45,0],main_wheel_tire:[0,-0.75,0],wheel_fairing:[0,-0.35,0],nose_gear_strut:[0.2,-0.45,0],nose_gear_fork:[0.2,-0.6,0],nose_wheel_tire:[0.2,-0.8,0]};
 const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
-const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
+const C7_EXS=new Set(["wing_strut","cabin_door","rear_side_window","elevator_hinge_bolt"]);   /* drawn on both sides: each half goes out to its own side, with what is mounted on it */
 /* (E5) the model's thin pieces laid on another surface (mesh names): drawn with a polygon offset */
 const C7_DECAL=/^(belly_stripe|side_stripe|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets)$/;
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
@@ -149,8 +149,18 @@ function c7BuildAircraft(opt){
   Object.keys(M.parts).forEach(id=>{ for(let q=M.parts[id].parent;q;q=q.parent){ const p=q.userData&&q.userData.part_id; if(p) (kids[p]=kids[p]||[]).push("c7_"+id); } });
   Object.keys(kids).forEach(id=>{ if(PARTS["c7_"+id]) PARTS["c7_"+id].kids=kids[id]; });
   /* the model's offsets (metres) of the part and the groups above it, in the app's axes and in units of the length (the pull's ways out) */
-  const exOf=g=>{ const e=new T.Vector3(); let s=1; for(let q=g;q;q=q.parent){ if(q.userData&&q.userData.twin) s=-1; const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],s*x[2])); }   /* twin: the left one of a pair goes out to the left */
+  const exOf=(g,s)=>{ const e=new T.Vector3(); for(let q=g;q;q=q.parent){ const x=q.userData&&q.userData.part_id&&q.userData.explode; if(x) e.add(offOf(q,x,s)); }
     return e.applyMatrix4(ROT).divideScalar(c.L); };
+  /* one offset of one part node, for a piece of it on side s (1 right, -1 left, 0 the centre). A copy (twin) moves as the viewer moves it (main.js: the first one's
+     movement, in its holder's own frame, with z turned over), so the left one of a pair goes out to the left, and the other cylinder of the same side, whose holder
+     is turned half round, goes the first one's way. A part one node draws on both sides, in the wing or on a strut or a door: each half to its own side. Any other
+     part has one place and goes the way the model says */
+  const twM=new Map(), offOf=(q,x,s)=>{ const v=new T.Vector3(x[0],x[1],x[2]), k=q.userData.part_id;
+    if(q.userData.twin){ let m=twM.get(q); if(!m){ const r=o=>new T.Matrix4().extractRotation(o.matrixWorld); m=r(q.parent).multiply(new T.Matrix4().makeScale(1,1,-1)).multiply(r(M.parts[k].parent).transpose()); twM.set(q,m); } return v.applyMatrix4(m); }
+    if(isTwo(q)) v.z*=s||0; return v; };
+  const own={}, two={}, isTwo=q=>{ const k=q.userData.part_id; if(!k||q.userData.twin) return false; if(k in two) return two[k];
+    let r=k==="wing"||C7_EXS.has(k)||C7_EXW.has(k); if(!r&&own[k]&&own[k].min.z<-0.03&&own[k].max.z>0.03) for(let p=q.parent;p&&!r;p=p.parent) r=isTwo(p); return two[k]=r; };
+  M.root.traverse(o=>{ const k=o.isMesh&&o.userData.part, q=k&&M.parts[k]&&pOf(o); if(!q||q.userData.twin) return; if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); (own[k]=own[k]||new T.Box3()).union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); });
   /* (R057) the explode is composed, not a push from the centre: each half of the wing goes out to its own side, the engine forward
      with the propeller ahead of it, the wheels down, the tail back, the fuselage stays. A mesh the model draws on both sides (the
      spars, ribs, wingtips, tanks, struts, door windows) is cut into its left and right halves here; a part that runs from the
@@ -159,8 +169,8 @@ function c7BuildAircraft(opt){
      theirs), a sideways value outward on the right and mirrored on the left */
   const fhw=M.parts.fuselage?new T.Box3().setFromObject(M.parts.fuselage).max.z+0.05:0.6;   /* the wing starts just outside the fuselage's side */
   const inChain=(o,k)=>{ for(let q=o;q;q=q.parent) if(q.userData&&q.userData.part_id===k) return true; return false; };
-  const exC=(o,pid,s,ride,mir)=>{ const e=new T.Vector3(), w=C7_EXP.wing;
-    for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(!k) continue; const x=C7_EXP[k]||q.userData.explode; if(x) e.add(new T.Vector3(x[0],x[1],(mir&&s<0)||q.userData.twin||(s<0&&C7_EXS.has(k))?-x[2]:x[2])); }
+  const exC=(o,pid,s,ride)=>{ const e=new T.Vector3(), w=C7_EXP.wing;
+    for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(!k) continue; const x=C7_EXP[k]||q.userData.explode; if(x) e.add(offOf(q,x,s)); }
     if(ride&&s) e.add(new T.Vector3(w[0],w[1],w[2]*s));
     return e.applyMatrix4(ROT).divideScalar(c.L); };
   /* the pieces of one mesh (app axes: +x is the model's right): [geometry, side (1 right, -1 left, 0 the centre)] */
@@ -174,23 +184,25 @@ function c7BuildAircraft(opt){
       return [ng,k]; }); };
   const side=x=>x>=0?1:-1, sideOf=g=>{ g.computeBoundingBox(); const x=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return Math.abs(x)<1e-3?0:side(x); };
   const pieces=(o,pid,g)=>{
-    const wing=inChain(o,"wing"), reg=C7_EXR.has(pid)||C7_EXR.has(o.name), sd=!reg&&(wing||C7_EXW.has(pid)||C7_EXS.has(pid));
-    const list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?cut(g,side):[[g,null]];
+    const at=pOf(o)||M.parts[pid], any=f=>{ for(let q=at;q;q=q.parent) if(q.userData&&q.userData.part_id&&f(q.userData.part_id,q)) return true; return false; };   /* what is mounted on one of these parts goes with it */
+    const wing=inChain(o,"wing"), reg=C7_EXR.has(o.name)||any(k=>C7_EXR.has(k)), sd=!reg&&any((k,q)=>isTwo(q)); g.computeBoundingBox();
+    const mid=Math.max(-g.boundingBox.min.x,g.boundingBox.max.x)<0.15;   /* a small thing on the centre line (the GPS antenna) is not cut in two */
+    const list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?mid?[[g,0]]:cut(g,side):[[g,null]];
     return list.map(([pg,s])=>{ if(s===null) s=sideOf(pg);
-      return [pg,exC(o,pid,s,reg||(sd&&!wing&&C7_EXW.has(pid)),sd)]; }); };
+      return [pg,exC(o,pid,s,reg||(sd&&!wing&&any(k=>C7_EXW.has(k)))),s]; }); };
   /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
      the airliners' default pull length, 052 PULLD [0,0.35,0]), so pulling the wing or the engine moves every mesh in it the same way */
   const PL=0.35, pgC={};
-  const pgDir=q=>{ const k=q.userData.part_id+(q.userData.twin?"|l":""); if(!pgC[k]){ const e=exOf(q); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
-  const pgOf=(o,pid)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
+  const pgDir=(q,s)=>{ const k=q.uuid+"|"+s; if(!pgC[k]){ const e=exOf(q,s); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
+  const pgOf=(o,pid,s)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q,s); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
   const W=new T.Matrix4(), riders=[], small=[], decal=[];
   M.root.traverse(o=>{
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
     const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
-    const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
-    pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
-      const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
+    const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pv=pivOf(o), own=pv&&pOf(pv);
+    pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d,s])=>{
+      const pg=pgOf(o,pid,s), m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
       m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m); if(/_stripe$|_seams$|^cowl_belly$/.test(o.name)) decal.push(m);
       if(M.parts[pid]&&M.parts[pid].userData.detail){ g.computeBoundingBox(); small.push([m,g.boundingBox.getCenter(new T.Vector3()),M.parts[pid].userData.focus[3],pg.map(q=>q[0])]); }
       if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id,pv.userData.side===-1]); return; }   /* the trim tab turns with the elevator */
@@ -216,10 +228,11 @@ function c7BuildAircraft(opt){
      chosen, isolated or taken off, or what is mounted on it. By the drawn layer (0), so the X-ray and the cockpit view (which use .visible and layer 1) are not undone; 052 calls it before each picture */
   const sv=new T.Vector3(), rows=small.map(([m,c,z,q])=>{ m.geometry.computeBoundingBox(); m.geometry.boundingBox.getCenter(c); return {m,c,q,n:1,z,at:new T.Vector3(),near:false,on:false}; });
   B.c7Near={}; Object.keys(M.parts).forEach(id=>{ const f=M.parts[id].userData.detail&&M.parts[id].userData.focus; if(f) B.c7Near["c7_"+id]=[new T.Vector3(f[0],f[1],f[2]).applyMatrix4(A),f[3]]; });
-  /* c7At(id): that point now, on the piece it lies on: it goes with it when the part is taken out, spread apart or turned in the engine lab. null: the piece is not shown */
-  B.root.updateMatrixWorld(true); Object.keys(B.c7Near).forEach(id=>{ const n=B.c7Near[id], bx=new T.Box3(), c=new T.Vector3(); let d0=Infinity; B.root.traverse(m=>{ const u=m.userData; if(!m.isMesh||!u||u.id!==id) return;
+  /* c7At(id): that point now, on the piece it lies on: it goes with it when the part is taken out, spread apart or turned in the engine lab. null: the piece is not shown
+     (with any: also of a hidden one, as an inside part is chosen before the sync that draws it) */
+  B.root.updateMatrixWorld(true); Object.keys(B.c7Near).forEach(id=>{ const n=B.c7Near[id], bx=new T.Box3(), c=new T.Vector3(); let d0=Infinity; (B.byId[id]||[]).forEach(m=>{
     if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bx.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); const d=bx.distanceToPoint(n[0])+0.01*bx.getCenter(c).distanceTo(n[0]); if(d<d0){ d0=d; n[2]=m; } }); if(n[2]) n[3]=n[2].worldToLocal(n[0].clone()); });
-  const av=new T.Vector3(); B.c7At=id=>{ const n=B.c7Near[id]; if(!n) return null; if(!n[2]) return n[0]; return n[2].visible?av.copy(n[3]).applyMatrix4(n[2].matrixWorld):null; };
+  const av=new T.Vector3(); B.c7At=(id,any)=>{ const n=B.c7Near[id]; if(!n) return null; if(!n[2]) return n[0]; return any||n[2].visible?av.copy(n[3]).applyMatrix4(n[2].matrixWorld):null; };
   B.c7Small=(cam,h,s)=>{ const k=h/(2*Math.tan(cam.fov*Math.PI/360)), near=q=>q.some(i=>i===s.sel||(s.grp&&s.grp.indexOf(i)>=0)||(s.isolate&&s.isolate.has(i))||(s.pulled&&s.pulled.has(i)));
     const L=rows.filter(r=>{ if(!r.m.visible||(r.m.layers.mask&2)) return false; r.near=near(r.q); r.at.copy(r.c).applyMatrix4(r.m.matrixWorld); return true; }); C7M.chooseSmall(L,cam,k,sv);
     L.forEach(r=>{ if(r.on) r.m.layers.enable(0); else r.m.layers.disable(0); });
