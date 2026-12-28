@@ -148,6 +148,10 @@ const WALK_GS_KT = 1, WALK_RPM = 50, WALK_FAILS = ["pitot_blocked"], WALK_SEED_K
 // the settings gets 1, always
 const dprCap = () => Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, DPR_CAP);
 const dprOf = (setting) => (setting === "low" ? 1 : dprCap());
+// at rest (the flight held or paused, the head still and no control in the hand for REST_MS) the scene is drawn as sharp as the screen, up to REST_DPR: the
+// panel's small words are read then, and a frame may take its time
+const REST_DPR = 2, REST_MS = 350;
+const dprRest = (setting) => (setting === "low" ? 1 : Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, REST_DPR));
 // ---- the missions (Phase 6, core 1: docs/flight-contract.md «Phase 6, core (mission screens)», decisions ق170–ق176)
 const MIS = MISSIONS.missions.filter((m) => m.graded !== false);   // the ladder, in the file's order
 const misById = new Map(MISSIONS.missions.map((m) => [m.id, m]));
@@ -2078,6 +2082,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     lap("modes");
     const moving = rig.update(dt);
     const v = flyView(dt);
+    if (still && !moving && v.tween == null && !S.grab.active) S.stillAt = S.stillAt || now; else S.stillAt = 0;
+    S.rest = S.sharp || (!!S.stillAt && now - S.stillAt >= REST_MS);
+    setDpr(S.rest ? dprRest(S.settings.get().quality) : S.gov.dpr);
     lap("camera");
     // the displays and the 3D cockpit only while the camera is in the seat or on its way there (W10): outside, nothing of the
     // cockpit is drawn, and the screens repaint from their signatures when the camera comes back
@@ -2111,7 +2118,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function frameDone(drew, n, intervalMs, now) {
     S.stats.add({ stages: S.clock.stages, steps: n, interval: S.drewLast && drew ? intervalMs : null, calls: drew && S.draw ? S.draw.calls : null,
       triangles: drew && S.draw ? S.draw.triangles : null, dpr: renderer.getPixelRatio(), rendered: drew });
-    if (drew && S.drewLast && intervalMs > 0) setDpr(S.gov.update(intervalMs, intervalMs / 1000));
+    if (drew && S.drewLast && intervalMs > 0 && !S.rest) setDpr(S.gov.update(intervalMs, intervalMs / 1000));
     S.drewLast = drew;
     if (S.hud && now - S.hudAt >= PERF_HUD_MS) {
       S.hudAt = now;
@@ -2238,7 +2245,8 @@ window.__flight = {
     if (!S) return null;
     return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, audio: S.audio, sound: S.snd, view: S.lastView,
       openSettings() { S.openSettings(); return !!S.setForm; }, closeSettings() { S.closeSettings(); return !S.setForm; }, draw: S.draw, quality: S.quality, crash: S.crash || null,
-      setTime(t) { S.setTimeOfDay(t); return S.time; }, cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
+      setTime(t) { S.setTimeOfDay(t); return S.time; }, sharp(on) { S.sharp = !!on; return S.renderer.getPixelRatio(); },   // sharp: for pictures, as at rest
+      cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
   },
   // the walk-around of the flight screen (Phase 6, M7, ق166; null elsewhere): open / close it, plant items (a mission's: the covers
   // and its defect; the page then applies their holds unless own(false)), its state, result and events (also on(fn) as they happen)

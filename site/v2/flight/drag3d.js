@@ -179,6 +179,7 @@ export function createGrab(o) {
 
   return {
     down,
+    get active() { return holds.size > 0; },
     hover(ids, x, y) { hov = { ids, x, y }; },
     leave() { hov = null; if (!holds.size) cursor(""); },
     tick(dt) {
