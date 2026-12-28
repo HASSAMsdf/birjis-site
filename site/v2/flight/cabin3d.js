@@ -56,7 +56,8 @@ export function buildCabin({ L, group, G, mats }) {
       const z = mix(S.foot(C.halfW)[0], postLow[0], (a - q) / (1 - q)); return W(sx, z, sillAt(z)); });
     const bow = range(n(30), (u) => bowAt(dense(2 * u - 1)));
     glass.rows(range(low ? 4 : 7, (v) => lowEdge.map((p, i) => { const q = bow[i], b = Math.sin(Math.PI * v) * 0.05; return [mix(p[0], q[0], v), mix(p[1], q[1], v) + b * 0.6, mix(p[2], q[2], v) - b]; })), { from: HEAD });
-    shell.paint(CAB.seal, SURF.rubber).tube(lowEdge.map((p) => [p[0], p[1] + 0.002, p[2] + 0.004]), [0.007, 0.006], { seg: 6 });
+    // its seal: the top of it is the line the pilot looks over (glare.js foot)
+    shell.paint(CAB.seal, SURF.rubber).tube(lowEdge.map((p) => [p[0], p[1] - 0.005, p[2] + 0.004]), [0.007, 0.006], { seg: 6 });
     // its frame, one slim rounded strip: up the left door post, over the top, down the right one
     const post = (sx) => [[sx * (half(postLow[0], 0.6) - 0.002), 0.6, postLow[0] + 0.012], ...range(n(6), (v) => { const z = mix(postLow[0], postTop[0], v), y = mix(postLow[1] - 0.02, postTop[1], v); return [sx * (half(z, y) - 0.004), y, z + 0.01]; })];
     const over = range(n(34), (u) => { const p = bowAt(dense(2 * u - 1)); return [p[0] * 0.992, p[1] - 0.003, p[2] + 0.01]; });
