@@ -20,7 +20,8 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 |---|---|
 | `show(route)` | shows the cockpit there and starts drawing. The scene, the switches, the levers and the aircraft are kept: a route changes only what it names |
 | `hide()` | stops drawing and the sounds, pauses a flight (as a hidden browser tab does) and writes a free flight into the logbook; nothing is freed. A route still waiting for the sign-in answer is dropped: nothing starts out of sight |
-| `theme("dark"\|"light")`, `lang("ar"\|"en")` | the app's theme and language |
+| `theme("dark"\|"light")` | the app's theme |
+| `lang("ar"\|"en")` → the language now on | the app's language, at any time, before the scene or over it; without an argument it only answers. See below |
 | `state()` | `{ view, start, mission, held, paused, ready }` |
 
 `route = { view, start?, mission?, hl?, panel?, screen? }`
@@ -33,6 +34,18 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 A crash screen or a debrief left open stays for the cockpit as it was left (`show({})`, `show({ view: "fly" })`); a `screen` list opens over
 it. A held view, or `hl` / `panel`, without a place of its own takes the aircraft to the first start, so what is asked for is seen.
 `hl` / `panel` are seen from the seat: an open walk-around, settings or mixture sheet closes for them.
+
+The page in English (`site/v2/flight/i18n.js`, the words `i18n_words.js`): the page is written in Arabic and stays so in the code.
+- `lang("en")` puts the English over the Arabic of the page's DOM (texts, `aria-label`, `title`, `placeholder`, `aria-valuetext`, `alt`) and one
+  MutationObserver does the same with what comes later; `.fl-app` and what has `dir="rtl"` in it are `dir="ltr" lang="en"`, the stage is ltr as
+  before. `lang("ar")` gives every word, attribute and node order back as it was. Until the first `lang("en")` nothing of this runs.
+- Where the English comes from: `i18n_words.js` for the code's own words (`{1}` a hole, `{1#}` a hole without Arabic), the data's own `*_en`
+  (controls, instruments, missions, world, facts' `value_en`), and for the subscriber's texts the `*_en` beside each text in the same gated
+  answer (`I18N.learn(modes)`): never in the code. A text without an English stays Arabic, `lang="ar" dir="rtl" data-only-ar`, and the drawer
+  has one line, «Some texts are in Arabic only for now.», while such a text is on the screen.
+- A new Arabic sentence in `site/v2/flight/*.js` or `sim/*.js` needs its English in `i18n_words.js`: `node --test tests/sim/i18n.test.mjs` names the
+  ones without. Code that compares or reads back a text of the DOM (`textContent`) would read English: keep the value in a variable or `data-*`.
+- The page alone (`?solo=1`) takes `localStorage["birjis-lang"]`, the app's stored choice; in the frame only the app says.
 
 Frame → app: `parent.postMessage({ bj: "ck", ev, ... }, "*")`; the app checks `event.source`.
 `ready` · `view` `{ view }` (the switch was pressed inside, or the student closed the lock card of a place that needs a code: then `view` is

@@ -72,6 +72,7 @@ import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
 import { createSpot } from "./spot.js";
 import { floatBox, stripRoom, sheetRoom, latinParts } from "./place.js";
+import { createI18n } from "./i18n.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -194,7 +195,7 @@ async function loadModes() {
 }
 // one request for the modes' texts and the MFD checklists' texts (both in the same answer); a failure is asked again next time
 let modesP = null;
-function modesOnce() { if (!modesP) modesP = loadModes().then((m) => { if (!m) modesP = null; return m; }); return modesP; }
+function modesOnce() { if (!modesP) modesP = loadModes().then((m) => { if (!m) modesP = null; I18N.learn(m); return m; }); return modesP; }
 // The MFD checklists (step B6-A, decision ق62): the public structure (data/checklists.json) and the subscriber's texts (mfd_checklists of
 // GET /api/cockpit/1) make the unit's checklist file, handed to the avionics in the env of every step (ARR.checklists through the
 // loop's arrays). Without it (a
@@ -229,6 +230,9 @@ let WISH = null;         // a route that needs the section, waiting for the sign
 let lastLeave = null;    // { start, end, same } renderer.info.memory around the last scene
 let pushed = false;      // the scene's history entry is ours
 const root = document.getElementById("flight");
+// the page in English (i18n.js): in the app's frame the app says which (__ck.lang); alone, the app's own stored choice
+const I18N = createI18n({ roots: [root && (root.closest("main") || root)], data: { CONTROLS, CK, MISSIONS, WORLD, FACTS, P } });
+if (!EMBED && store.get("birjis-lang") === "en") I18N.lang("en");
 // a screen of this page shows from its top under the sticky header, whose height differs (one line on the site, two lines on a narrow phone in the Claude copy)
 { const head = document.querySelector("header.top,.rv-top"), fit = () => { root.style.scrollMarginBlockStart = `${Math.ceil(head.getBoundingClientRect().height) + 10}px`; };
   if (root && head) { fit(); try { new ResizeObserver(fit).observe(head); } catch {} } }
@@ -538,7 +542,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
 <div class="fl-debrief" role="dialog" aria-modal="true" aria-labelledby="flDbT" hidden><div class="fl-db-box"></div></div>
 <div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>السيناريوهات</button><button type="button" class="btn ghost fl-wayout" data-wayout data-en="Back">رجوع</button></div></div></div>
 <div class="fl-over" role="dialog" aria-modal="true" hidden><div class="fl-over-box"><div class="fl-over-head"><span data-over-up></span><h2 data-over-t tabindex="-1"></h2><button type="button" class="btn ghost" data-over-x>رجوع للقمرة</button></div><div class="fl-start fl-over-body" data-over-body></div></div></div>`;
-  document.body.append(app);
+  document.body.append(app); I18N.attach(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
   root.innerHTML = "";   // the page's own lists: the same ones open over the scene, and two of an id would not do
@@ -2167,8 +2171,7 @@ window.__ck = {
   show: (r) => show(r),
   hide() { WISH = null; if (C) C.sleep(); },   // a flight still waiting for the sign-in answer does not start out of sight
   theme(t) { document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; },
-  // the cockpit is written in Arabic only: the page keeps its language and says so (an English one needs its texts first)
-  lang: () => "ar",
+  lang: (l) => I18N.lang(l),   // i18n.js; the answer is the language now on
   state: () => ({ view: C ? C.view : null, start: C && !C.mis ? C.fly.id : null, mission: C && C.mis ? C.mis.id : null, held: C ? C.loop.held : false, paused: C ? C.loop.paused : false, ready: !!(C && C.ready) }),
 };
 

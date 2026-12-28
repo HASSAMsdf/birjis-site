@@ -65,7 +65,7 @@ test("ق207: no line of the simulator or the page names a dropped field", () => 
   // the names other objects of the code use too (a run-time event's src and why, a source on the navigation bus, the pilot's own
   // confirm window): for those the guarded runs above are the proof
   const shared = new Set(["src", "source", "sources", "why", "note", "about", "frame", "confirmed", "condition"]);
-  const names = ["confirm_why", "confirm_why_ar", "fn_en", "sourceUrl", "after_group_why", "close_why", "fields_why", "order_why", "fms_why"];
+  const names = ["confirm_why", "confirm_why_ar", "sourceUrl", "after_group_why", "close_why", "fields_why", "order_why", "fms_why"];
   for (const rel of Object.keys(DROP)) for (const k of [...DROP[rel].top, ...(DROP[rel].rows ? DROP[rel].rows[1] : [])]) assert.ok(shared.has(k) || names.includes(k), `${k} (${rel}) has no check here`);
   const files = ["sim", "site/v2/flight"].flatMap((d) => fs.readdirSync(ROOT + d).filter((f) => f.endsWith(".js")).map((f) => `${d}/${f}`));
   assert.ok(files.length > 50);
