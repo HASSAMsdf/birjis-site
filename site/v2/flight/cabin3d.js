@@ -11,7 +11,7 @@ import { SURF } from "./mats3d.js";
 
 // cabin and hardware colours (UI)
 export const CAB = { hood: "#17181a", carpet: "#53545a", firewall: "#1a1b1d", under: "#1e1f21", kick: "#55565a", wall: "#8f8f8d", wallUp: "#b9b6af", roof: "#cfccc5", trim: "#a9a7a1", seal: "#151618", post: "#a19f99",
-  seat: "#6d6b68", seatSide: "#4b4a49", seatBase: "#2a2b2e", strap: "#232427", metal: "#a4a7ab", plastic: "#1f2022", lens: "#e9e6da", grille: "#0d0e0f", visor: "#77756f", tunnel: "#4c4d52", pedSide: "#44474c",
+  seat: "#6d6b68", seatSide: "#4b4a49", seatBase: "#2a2b2e", strap: "#232427", metal: "#a4a7ab", plastic: "#1f2022", lens: "#e9e6da", grille: "#0d0e0f", visor: "#8b8880", tunnel: "#4c4d52", pedSide: "#44474c",
   bezelSide: "#1c1e22", housing: "#121314", rim: "#1b1d21", hourBox: "#101113" };
 
 const mix = (a, b, t) => a + (b - a) * t, smooth = (t) => t * t * (3 - 2 * t);
@@ -34,9 +34,10 @@ export function buildCabin({ L, group, G, mats }) {
     for (const t of low ? [1, 0.6, 0.25, 0.08] : [1, 0.8, 0.6, 0.4, 0.24, 0.12, 0.05]) prof.push(topRow(t));
     const roll = (d, z) => at.map((q) => [q.x - q.nx * d, q.y - q.ny * d, z]);
     for (const a of range(low ? 5 : 9, (t) => t * Math.PI)) prof.push(roll(r * (1 - Math.cos(a)), zl - r + r * Math.sin(a)));
-    for (const [d, z] of [[h.roll + 0.003, zl - 0.03], [h.roll + 0.014, zl * 0.35], [h.roll + 0.042, 0.0005]]) prof.push(roll(d, z));
+    // the padding under the lip: thick over the panel, thin at the ends, where it follows the edge of the panel's face
+    for (const [a, b, z] of [[0.003, 0.001, zl - 0.03], [0.014, -0.004, zl * 0.35], [0.04, -0.016, 0.0005]]) prof.push(at.map((q) => { const d = h.roll + mix(b, a, Math.abs(q.ny)); return [q.x - q.nx * d, q.y - q.ny * d, z]; }));
     fit.paint(CAB.hood, SURF.hood).rows(prof, { from: [0, 0.75, 0.02] });
-    for (const i of [0, m]) fit.rows([prof.map((row) => row[i]), prof.map((row) => [row[i][0], row[i][1], 0.02])], { from: [0, 2, 0] });   // the ends, cut square
+    for (const i of [0, m]) fit.poly(prof.map((row) => [row[i][0], h.endY, row[i][2]]), [prof[0][i][0], 0, 0]);   // the ends, cut square
     // the defroster's outlets near the windshield, and the screen of the avionics fan
     const [dx, dl, dt] = C.defroster, on = (x, t, up) => [x, S.y(x, t) + up, mix(zl - r, S.z(x, 1), t)];
     for (const sx of [-1, 1]) {
@@ -164,7 +165,7 @@ export function buildCabin({ L, group, G, mats }) {
 
   function pedestal() {
     const [x0, x1] = C.pedX, tH = C.tunnelH, z0 = C.pedEndZ, z1 = C.seat.z + C.seat.depth / 2 + 0.08;
-    for (const [px, to] of [[x0, [-9, 0.3, 0.2]], [x1, [9, 0.3, 0.2]]]) { const Q = (z, y) => [px, y, z]; fit.paint(CAB.pedSide, SURF.paint).poly([Q(0, C.yb), Q(C.zf, tH), Q(z0, tH), Q(z0, 0), Q(fw, 0), Q(fw, C.yb)], to); }
+    for (const [px, to] of [[x0, [-9, 0.3, 0.2]], [x1, [9, 0.3, 0.2]]]) fit.paint(CAB.pedSide, SURF.paint).poly(C.pedSide.map(([z, y]) => [px, y, z]), to);
     // the tunnel between the seats, carpeted, its edges round
     const r = 0.018, sec = [[x0, 0], [x0, tH - r], ...range(4, (t) => [x0 + r * (1 - Math.cos((t * Math.PI) / 2)), tH - r * (1 - Math.sin((t * Math.PI) / 2))]).slice(1), ...range(4, (t) => [x1 - r * (1 - Math.sin((t * Math.PI) / 2)), tH - r * (1 - Math.cos((t * Math.PI) / 2))]), [x1, 0]];
     fit.paint(CAB.tunnel, SURF.carpet).rows([z0, mix(z0, z1, 0.5), z1].map((z) => sec.map(([x, y]) => [x, y, z])), { from: [(x0 + x1) / 2, 0, mix(z0, z1, 0.5)] });

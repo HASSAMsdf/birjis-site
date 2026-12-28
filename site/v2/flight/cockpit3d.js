@@ -27,7 +27,7 @@ import { lightLevels } from "./lights.js";
 import { D2R, num, clamp, GB, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
 import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
 import { buildCabin } from "./cabin3d.js";
-import { buildHardware, bezelFace } from "./hardware3d.js";
+import { buildHardware } from "./hardware3d.js";
 import { createMats } from "./mats3d.js";
 
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
@@ -101,7 +101,7 @@ export function createCockpit(opts = {}) {
     const gb = new GB({ uv: true, color: false }), vb = C.vb;
     const cols = [[C.uL, 0], [0, L.PANEL_W], [L.PANEL_W, C.uR]];
     for (const [u0, u1] of cols) gb.quad(PU(u0, vb), PU(u1, vb), PU(u1, 0), PU(u0, 0), null, [L.uvUpper(u0, vb), L.uvUpper(u1, vb), L.uvUpper(u1, 0), L.uvUpper(u0, 0)]);
-    for (const bz of BEZELS) if (!bz.variant) { const pts = roundRect(...bezelFace(bz.r, bz.rx)); gb.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), null, pts.map(([u, vv]) => L.uvUpper(u, vv))); }
+    for (const bz of BEZELS) if (!bz.variant) { const [x, y, w, h] = bz.r, pts = roundRect(x, y, w, h, bz.rx); gb.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), null, pts.map(([u, vv]) => L.uvUpper(u, vv))); }
     const m = new THREE.Mesh(G(gb.geometry()), matUp); m.name = "panel-upper"; group.add(m);
   }
   {
@@ -115,7 +115,7 @@ export function createCockpit(opts = {}) {
   for (const m of group.children) m.receiveShadow = true;   // the panel faces
   buildCabin({ L, group, G, mats });
 
-  // ---- hardware (hardware3d.js): bezel sides, screws, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
+  // ---- hardware (hardware3d.js): bezel edges, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
   const byId = L.byId, rectOf = (id) => (byId.get(id) ? L.rect(byId.get(id)) : null);
   const housing = { magnetic_compass: 0.03, aoa: 0.015, hour_meter: 0.003 };
   const hw = buildHardware({ L, G, mats, depth: bezelDepth, housing }), hwVar = hw.variants;

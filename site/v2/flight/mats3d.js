@@ -13,7 +13,7 @@
 //
 // The light in the cabin. Three plain things, the same for every surface and every lane's parts, because all are read from the place in
 // the cockpit frame, not from the vertices:
-//   - the sky through the windows: SKY_N rays from each point of a coarse grid (bake) tell how much of the sky and the lit ground is seen
+//   - the sky through the windows: a few dozen rays from each point of a coarse grid (bake) tell how much of the sky and the lit ground is seen
 //     from there and from which side; a 3D texture holds it, so the footwell, the back of the seats and the room under the hood are dark;
 //   - the sun through the windows: from the point towards the sun, does the line leave through a window (the wing over the cabin stops it)?
 //     Worked out per pixel, so the patches of sun wander over the seats as the aircraft turns, at no cost of a pass;
@@ -28,15 +28,15 @@ const D2R = Math.PI / 180;
 // night that the airfield lights and the displays stand out, light enough that the controls stay readable (ق164)
 export const CABIN_LIGHT = { day: [4.1, 2.8, 0.9, 1], dusk: [2.6, 1.5, 0.6, 0.6], night: [1.5, 0.12, 0.25, 0] };
 const SUN_DEG = 0.3, SHADOW_DEG = 1.5, SHADOW_PX = 1024;
-const SKY_N = 56, GRID = [10, 12, 24], B_MAX = 1.6;
+const GRID = [10, 12, 24, 48], GRID_LOW = [8, 10, 18, 32], B_MAX = 1.6;
 const TINT = 0.045;   // how much of the outside the windows take (a light tint, no veil)
 // surfaces: [roughness, metalness, grain 0 leather · 1/3 cloth · 2/3 carpet · 1 fine plastic or paint, how strong]
 const L0 = 0, CL = 1 / 3, CP = 2 / 3, FP = 1;
-export const SURF = { hood: [0.8, 0, L0, 0.75], leather: [0.52, 0, L0, 0.6], cloth: [0.95, 0, CL, 0.6], carpet: [1, 0, CP, 1], plastic: [0.6, 0, FP, 0.5], paint: [0.5, 0.1, FP, 0.35], smooth: [0.35, 0, FP, 0.1],
+export const SURF = { hood: [0.8, 0, L0, 0.75], leather: [0.52, 0, L0, 0.6], cloth: [0.95, 0, CL, 0.35], carpet: [1, 0, CP, 1], plastic: [0.6, 0, FP, 0.5], paint: [0.5, 0.1, FP, 0.35], smooth: [0.35, 0, FP, 0.1],
   rubber: [0.9, 0, FP, 0.2], metal: [0.32, 0.9, FP, 0.15], strap: [0.75, 0, CL, 0.9], dark: [1, 0, FP, 0] };
 
 // ---------------------------------------------------------------------------------------------------- what is seen from a point
-// The cabin as a few planes, windows and boxes: enough to know where light comes in. trace(p, d) → [1 outside | 0 inside, brightness].
+// The cabin as a few planes, windows and boxes: enough to know where light comes in. trace(x, y, z, dx, dy, dz) → the brightness there: above 0 outside, below 0 inside.
 export function cabinSight(c, wing) {
   const S = glareSurface(c), dw = c.doorWin, rw = c.rearWin, roof = c.roof[1][1], st = c.seat, rs = c.rearSeat;
   const boxes = [];
@@ -48,40 +48,37 @@ export function cabinSight(c, wing) {
   box(-rs.w / 2, 0.1, rs.z - 0.22, rs.w / 2, rs.cushionY, rs.z + 0.2); box(-rs.w / 2, rs.cushionY, rs.z + 0.14, rs.w / 2, rs.backY, rs.z + 0.3);
   box(c.pedX[0], 0, -0.4, c.pedX[1], c.yb, 0.1);
   const inWin = (z, y) => (z > dw.z0 && z < dw.z1 && y > dw.y0 && y < dw.y1) || (z > rw.z0 && z < rw.z1 && y > rw.y0 && y < rw.y1 - 0.15 * (z - rw.z0)) || (z < c.wsSide[1][0] + 0.06 && y > c.wsSide[1][1]);
-  return function trace(p, d) {
-    const [x, y, z] = p, [a, b, e] = d;
-    let t = Infinity, k = 0.1;
-    for (const q of boxes) {
-      let lo = 0, hi = t, inside = true;
-      for (let i = 0; i < 3 && lo < hi; i++) { if (p[i] < q[i] || p[i] > q[i + 3]) inside = false; const u = (q[i] - p[i]) / (d[i] || 1e-9), v = (q[i + 3] - p[i]) / (d[i] || 1e-9); lo = Math.max(lo, Math.min(u, v)); hi = Math.min(hi, Math.max(u, v)); }
-      if (!inside && lo < hi && lo > 0) { t = lo; k = 0.1; }
-    }
+  const front = c.wsBase[0], zb = c.back.z1, lip = c.glareLip;
+  return function trace(x, y, z, a, b, e) {   // no arrays in here: it runs some tens of thousands of times when the cockpit opens
     // the panel and the hood: nothing passes below the lip but on the cabin's side of the panel
-    const zl = c.glareLip, under = z < zl && y < S.y(x, 0) - 0.01;
-    if (e < 0 || under) {
-      const tl = (zl - z) / (e || -1e-9), yl = y + b * tl, xl = x + a * tl;
-      if (tl > 0 && !under && tl < t && yl < S.y(xl, 0)) return [0, 0.03];
-      if (under && (e <= 0 || (tl > 0 && yl > S.y(xl, 0) - c.hood.roll))) return [0, 0.02];
+    if (z < lip && y < c.hood.lipY && y < S.y(x, 0) - 0.01) { const tl = (lip - z) / (e || 1e-9); if (e <= 0 || y + b * tl > S.y(x + a * tl, 0) - c.hood.roll) return -0.02; }
+    else if (e < 0) { const tl = (lip - z) / e; if (tl > 0 && y + b * tl < c.hood.lipY && y + b * tl < S.y(x + a * tl, 0)) return -0.03; }
+    const ia = 1 / (a || 1e-9), ib = 1 / (b || 1e-9), ie = 1 / (e || 1e-9), tx = ((a > 0 ? c.halfW : -c.halfW) - x) * ia, ty = ((b > 0 ? roof - 0.02 : 0) - y) * ib, tz = ((e > 0 ? zb : front) - z) * ie, te = Math.min(tx, ty, tz);
+    for (const q of boxes) {
+      const x0 = (q[0] - x) * ia, x1 = (q[3] - x) * ia, y0 = (q[1] - y) * ib, y1 = (q[4] - y) * ib, z0 = (q[2] - z) * ie, z1 = (q[5] - z) * ie;
+      const t0 = Math.max(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), t1 = Math.min(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)); if (t0 > 0 && t0 < t1 && t0 < te) return -0.1;
     }
-    const tx = ((a > 0 ? c.halfW : -c.halfW) - x) / (a || 1e-9), ty = ((b > 0 ? roof - 0.02 : 0) - y) / (b || 1e-9), tz = ((e > 0 ? c.back.z1 : c.wsBase[0]) - z) / (e || 1e-9), te = Math.min(tx, ty, tz);
-    if (t < te) return [0, k];
     const X = x + a * te, Y = y + b * te, Z = z + e * te;
     const open = te === tx ? inWin(Z, Y) : te === ty ? b > 0 && Z < c.roof[0][0] : e < 0 ? Y > c.wsBase[1] : Y > c.back.y1 && Math.abs(X) < 0.35;
-    if (!open) return [0, te === ty && b > 0 ? 0.24 : Y > 0.6 ? 0.2 : 0.09];
-    if (b <= 0) return [1, 0.36];
-    const tw = (wing[0] - y) / b, zw = z + e * tw;   // the wing from below
-    return [1, zw > wing[1] && zw < wing[2] && Math.abs(x + a * tw) < wing[3] ? 0.24 : 1 - 0.25 * b];
+    if (!open) return te === ty && b > 0 ? -0.24 : Y > 0.6 ? -0.2 : -0.09;
+    if (b <= 0) return 0.36;
+    const tw = (wing[0] - y) * ib, zw = z + e * tw;   // the wing from below
+    return zw > wing[1] && zw < wing[2] && Math.abs(x + a * tw) < wing[3] ? 0.24 : 1 - 0.25 * b;
   };
 }
 const spiral = (n) => Array.from({ length: n }, (_, i) => { const y = 1 - (2 * i + 1) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963; return [r * Math.cos(a), y, r * Math.sin(a)]; });
 // the sky seen from each point of the grid: how much (x), and from which side (yzw): light on a surface = x · (1 + side · normal)
-export function bakeSky(c, wing, [nx, ny, nz] = GRID) {
-  const trace = cabinSight(c, wing), dirs = spiral(SKY_N), lo = [-c.halfW, 0, -0.35], span = [2 * c.halfW, c.roof[1][1], c.back.z1 + 0.35], out = new Uint8Array(nx * ny * nz * 4);
-  for (let k = 0, o = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++, o += 4) {
+export function bakeSky(c, wing, [nx, ny, nz, rays] = GRID) {
+  const trace = cabinSight(c, wing), dirs = spiral(rays), lo = [-c.halfW, 0, -0.35], span = [2 * c.halfW, c.roof[1][1], c.back.z1 + 0.35], out = new Uint8Array(nx * ny * nz * 4);
+  // the cabin is the same left and right: one half is worked out, the other is its mirror. What lies behind the panel's face takes the
+  // light just before it, so that the panel is not darkened by the space behind it
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx / 2; i++) {
     const p = [lo[0] + (span[0] * (i + 0.5)) / nx, lo[1] + (span[1] * (j + 0.5)) / ny, lo[2] + (span[2] * (k + 0.5)) / nz], s = [0, 0, 0, 0];
-    for (const d of dirs) { const l = trace(p, d)[1]; s[0] += l; for (let q = 0; q < 3; q++) s[q + 1] += l * d[q]; }
-    out[o] = Math.min(255, Math.round((s[0] / dirs.length) * 255 * 1.4));
-    for (let q = 1; q < 4; q++) out[o + q] = Math.round(255 * (0.5 + 0.5 * Math.max(-1, Math.min(1, (2 * s[q]) / s[0] / B_MAX))));
+    if (p[1] > c.yB && p[1] < c.hood.lipY && p[2] < 0.07) p[2] = 0.07;
+    for (const d of dirs) { const l = Math.abs(trace(p[0], p[1], p[2], d[0], d[1], d[2])); s[0] += l; for (let q = 0; q < 3; q++) s[q + 1] += l * d[q]; }
+    const o = ((k * ny + j) * nx + i) * 4, m = ((k * ny + j) * nx + nx - 1 - i) * 4;
+    out[o] = out[m] = Math.min(255, Math.round((s[0] / dirs.length) * 255 * 1.4));
+    for (let q = 1; q < 4; q++) { const g = 0.5 * Math.max(-1, Math.min(1, (2 * s[q]) / s[0] / B_MAX)); out[o + q] = Math.round(255 * (0.5 + g)); out[m + q] = Math.round(255 * (0.5 + (q === 1 ? -g : g))); }
   }
   return { data: out, lo, span, size: [nx, ny, nz] };
 }
@@ -169,7 +166,7 @@ const AMBIENT = /* glsl */`
 const SUN_FROM = "getDirectionalLightInfo( directionalLight, directLight );";
 
 export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX = (t) => t }) {
-  const high = level !== "low", all = [], sky = bakeSky(c, wing, high ? GRID : [8, 10, 18]);
+  const high = level !== "low", all = [], sky = bakeSky(c, wing, high ? GRID : GRID_LOW);
   const vol = TX(new THREE.Data3DTexture(sky.data, ...sky.size)); vol.format = THREE.RGBAFormat; vol.minFilter = vol.magFilter = THREE.LinearFilter; vol.needsUpdate = true;
   const gN = high ? 256 : 128, grain = TX(new THREE.DataTexture(grainTile(gN), gN, gN)); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.magFilter = THREE.LinearFilter; grain.minFilter = THREE.LinearMipmapLinearFilter; grain.generateMipmaps = true; grain.anisotropy = high ? 4 : 1; grain.needsUpdate = true;
   const dw = c.doorWin, rw = c.rearWin, V4 = (...a) => new THREE.Vector4(...a), V3 = (a) => new THREE.Vector3(...a);
@@ -246,7 +243,7 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
     const T = TIMES[time], white = new THREE.Color(1, 1, 1), soft = (h) => { const q = new THREE.Color(h); return q.lerp(white.setScalar(Math.max(q.r, q.g, q.b)), 0.55); }, zen = soft(T.zenith), hor = soft(T.horizon), gnd = new THREE.Color(T.hemi[1]).lerp(hor, 0.3), trace = cabinSight(c, wing), at = [0, 0.98, 0.55], sg = new THREE.SphereGeometry(5, 48, 32), pa = sg.attributes.position, cols = [], k = new THREE.Color();
     const top = Math.max(zen.r, zen.g, zen.b, hor.b);
     for (let i = 0; i < pa.count; i++) {
-      const d = new THREE.Vector3().fromBufferAttribute(pa, i).normalize(), [open, l] = trace(at, d.toArray());
+      const d = new THREE.Vector3().fromBufferAttribute(pa, i).normalize(), q = trace(...at, d.x, d.y, d.z), open = q > 0, l = Math.abs(q);
       if (open) { if (d.y > 0) k.copy(hor).lerp(zen, Math.pow(d.y, 0.6)).multiplyScalar(l < 0.3 ? 0.35 : 1.6); else k.copy(hor).lerp(gnd, Math.min(1, -d.y * 5)); } else k.setScalar(l * top * 1.2);
       cols.push(k.r, k.g, k.b);
     }

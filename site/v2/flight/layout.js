@@ -177,7 +177,7 @@ export function createLayout(P, controls, opts = {}) {
   const [dX0, dX1] = v("door.box");
   const cabin = {
     halfW, floorY: 0, s, top, vb, yb, yB, zB, bendDeg, pedDeg, tunnelH, zf, L1, L2, pu0, pu1, vf, ks, uL, uR,
-    pedX: [(pu0 - 800) * s, (pu1 - 800) * s], pedEndZ: zf + L2,
+    pedX: [(pu0 - 800) * s, (pu1 - 800) * s], pedEndZ: zf + L2, pedSide: [[0, yb], [zf, tunnelH], [zf + L2, tunnelH], [zf + L2, 0], [-v("ck.footwell_m"), 0], [-v("ck.footwell_m"), yb]],
     glareLip: v("ck.glare_lip"), bezelDepth, ...cabinRows(v),
     wsBase: [X(wbX), H(wbH)], wsTop: [X(wtX), H(wtH)], wsBaseHalf: v("windshield.base_half_y"), wsSideCornerY: H(v("windshield.side_corner_h")),
     doorZ: [X(dX0), X(dX1)], sillY: H(v("door.window_sill_h")),

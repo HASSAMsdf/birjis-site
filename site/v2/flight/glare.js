@@ -3,10 +3,11 @@
 // here (cabin3d.js draws it, mats3d.js lights it, nose3d.js stands the compass on it, flyframe.js finds where the view starts over it).
 // Sizes: data/c172s-training-values.json ck.* (measured in the manual's figures 6-6 and 7-2, all estimates).
 //   cabinRows(v)          → the fields layout.js adds to `cabin`
-//   glareSurface(cabin)   → { y(x, t), z(x, t), edge(x, eye), rim(s), foot(x), n }   x: metres from the cockpit's middle, −half … half;
+//   glareSurface(cabin)   → { y(x, t), z(x, t), edge(x, eye), rim(s), foot(x) }   x: metres from the cockpit's middle, −half … half;
 //                           t: 0 at the lip over the panel … 1 at the windshield's lower edge.  edge = the point of the hood (or of the
 //                           windshield's foot) over which that eye sees the outside at x.  rim(s), s −1 … 1: the lip's outline from the
-//                           left end over the shoulders to the right end, { x, y, nx, ny } (n points out of the hood)
+//                           left end over the shoulders to the right end, { x, y, nx, ny } (n points out of the hood).  foot(x): the
+//                           windshield's lower edge as [z, y]
 //   lerpRow(rows, z)      → a [[z, value], …] row read at z
 const { abs, max, min, sqrt, sign } = Math;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -40,5 +41,5 @@ export function glareSurface(c) {
     for (let i = 0; i <= n; i++) { const p = [x, y(x, i / n), z(x, i / n)], e = (p[1] - eye[1]) / Math.hypot(p[0] - eye[0], p[2] - eye[2]); if (e > k) { k = e; best = p; } }
     return best;
   }
-  return { y, z, edge, rim, foot, yEnd };
+  return { y, z, edge, rim, foot };
 }
