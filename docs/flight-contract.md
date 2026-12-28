@@ -3363,7 +3363,7 @@ DROP   // { "data/<file>.json": { top: [keys], rows: [array, [keys]] | deep: Reg
 slim(rel, json) → the file as the page gets it (a new object)
 flightData(root) → esbuild plugin; only imports from site/v2/flight/ are changed
 ```
-- Dropped: `condition`, `source`, `sourceUrl` of the values; `src`, `confirmed`, `confirm_why`, `confirm_why_ar`, `fn_en` of the controls; `src`,
+- Dropped: `condition`, `source`, `sourceUrl` of the values; `src`, `confirmed`, `confirm_why`, `confirm_why_ar` of the controls (`fn_en` is read since the page has an English, i18n.js); `src`,
   `why`, `note`, `confirmed` and every `*_why`, `*_note`, `*_confirmed` of avionics.json; `about`, `frame`, `sources` at the top.
   `P.entry(id)` in the page therefore has `id`, `value`, `unit`, `verified` only.
 - **To read a dropped field in the page or in sim/, take it off `DROP` first.** `tests/sim/bundle_data.test.mjs` fails otherwise. Data read in a

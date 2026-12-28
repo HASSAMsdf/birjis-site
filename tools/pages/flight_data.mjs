@@ -13,7 +13,7 @@ import path from "node:path";
 export const FLIGHT_DIR = "site/v2/flight/";
 export const DROP = {
   "data/c172s-training-values.json": { top: ["about", "frame"], rows: ["values", ["condition", "source", "sourceUrl"]] },
-  "data/cockpit-controls.json": { top: ["about"], rows: ["controls", ["src", "confirmed", "confirm_why", "confirm_why_ar", "fn_en"]] },
+  "data/cockpit-controls.json": { top: ["about"], rows: ["controls", ["src", "confirmed", "confirm_why", "confirm_why_ar"]] },
   "data/avionics.json": { top: ["about", "sources"], deep: /^(src|why|note|confirmed|\w+_(why|note|confirmed))$/ },
 };
 
