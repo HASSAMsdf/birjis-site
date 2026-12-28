@@ -1121,7 +1121,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const o = sys.out, pw = o.pwr || {}, E = loop.env || {};
     if (!pw.pfd && !pw.mfd) S.darkHint = true; else if (pw.pfd && pw.mfd) S.darkHint = false;
     // from the seat only: at a panel brought closer the student is at work, and the words would lie over its switches
-    if (S.darkHint && S.view !== "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye") return { kind: "dark", rows: POWER_ROWS.map((r) => [r, rowMet(r)]) };
+    // (paused, no switch lights anything: the words come with the flight)
+    if (S.darkHint && !(S.view === "fly" && loop.paused) && S.extcam.mode === "cockpit" && rig.preset === "eye") return { kind: "dark", rows: POWER_ROWS.map((r) => [r, rowMet(r)]) };
     if (S.view === "fly" && !loop.paused && !(S.extcam.mode === "cockpit" && rig.preset !== "eye") && E.onGround !== false && sys.sw["ctl.park"] === "SET" && o.eng && o.eng.running) return { kind: "park" };
     return null;
   }

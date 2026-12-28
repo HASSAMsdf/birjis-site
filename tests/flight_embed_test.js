@@ -13,7 +13,8 @@
 //   - the logbook: a free flight is in it as soon as the app hides the cockpit, the page goes away or the list opens, once, and it is the
 //     same entry when it goes on after; a cockpit that never flew writes nothing; hidden before the sign-in answer, no flight starts
 //   - what stands in the way of a route: the crash box and the debrief go when a view, an element or a place is asked for (and stay for the cockpit as it was left), with «رجوع» in them on a short frame;
-//     the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»
+//     the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»;
+//     the dark screens' words in «طيران» too
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
 // usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
@@ -332,8 +333,13 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     await show(pg, { view: 'explore' }); const d1 = await now();
     ok(clear(d1) && d1.view === 'explore' && d1.held && !d1.mission, `${t}: «استكشاف» asked for after a debrief: the cockpit, no box over it ${JSON.stringify(d1)}`);
 
+    // ---- the cold aircraft in «طيران»: what lights the screens is said there too
+    await show(pg, { view: 'check', start: 'ramp_cold' }); await pg.waitForTimeout(300); await E(pg, () => window.__ck.hide());
+    await show(pg, { view: 'fly' }); await pg.waitForTimeout(700); const c0 = await now(); await shot(pg, 'fly-cold');
+    ok(c0.view === 'fly' && !c0.paused && c0.start === 'ramp_cold' && /الشاشتان مطفأتان/.test(c0.hint), `${t}: «طيران» with both screens dark says how to light them («${c0.hint.slice(0, 60)}…»)`);
+    if (c0.hint) { await press(pg, '.fl-shint .btn'); ok(await until(pg, () => { const h = window.__flight.state().highlights; return h && Object.values(h).some((x) => x && x.length) && window.__flight.state().preset !== 'eye' && document.querySelector('.fl-shint').hidden; }, null, 10000), `${t}: «أرني» in «طيران» brings the switches near and lights them, the words out of their way`); await pg.waitForTimeout(600); await shot(pg, 'fly-cold-show'); }
+
     // ---- the walk-around open, and something of the seat asked for
-    await show(pg, { view: 'explore', start: 'ramp_cold' });
     const walkIn = async (v) => { await show(pg, { view: v }); await E(pg, () => window.__flight.walk.open()); await walk(true); };
     await walkIn('explore'); await show(pg, { view: 'explore', hl: ['flap_lever_indicator'] }); await pg.waitForTimeout(500); const e0 = await now();
     ok(!e0.walk && e0.cam === 'cockpit' && e0.card === 'flaps', `${t}: a lesson's element during the walk-around: from the seat ${JSON.stringify(e0)}`);

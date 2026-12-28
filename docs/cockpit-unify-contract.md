@@ -51,7 +51,10 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   jump of attitude, speed, altitude or autopilot command. Switching views changes no switch, lever or knob.
 - First opening: start `lineup` (on the runway, engine running, battery and avionics on, both screens on), view as asked.
 - `ramp_cold` is the scenario «تشغيل من الصفر»: not among the free flights; opens in `check`. While both screens are dark in a scene without a
-  mission, one short hint says which switches to turn on, in order, with «أرني» that frames them.
+  mission, one short hint says which switches to turn on, in order, with «أرني» that frames them: in the three views, from the seat, not
+  while a flight is paused (no switch lights anything then).
+- The bar's views and the checklist's steps are seen from the seat: they close the walk-around. A mission's walk-around not done yet opens
+  again with «طيران».
 - `quiz`, `sim`, `fail` stay in the drawer's tabs. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
 
 ## 5. The screen (lane A: bar, drawer, cards; lane C: `.fl-ctl*`, camera)
