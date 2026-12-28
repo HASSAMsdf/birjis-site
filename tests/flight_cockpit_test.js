@@ -553,10 +553,10 @@ async function mfdChk(pg) {
     {   // the breakers: a group button holding four or more of them opens tiles under their bus rows (ق53); a tile pulls and pushes one
       await closeAll(pg);
       await pg.evaluate((snap) => window.__flight.sys.restore(snap), coldSys);
-      let tb = null;
+      let tb = null;   // the button that holds the most of them (from the seat the wheel's keys and the switches beside them have lists of their own)
       for (const v of (await views(pg)).filter((v) => v.preset === 'breakers' || v.preset === 'eye')) {
         await view(pg, v);
-        tb = await pg.evaluate(() => { window.__flight.hits(); for (const e of document.querySelectorAll('.fl-hit')) { if (e.dataset.kind === 'one' || e.dataset.ids.split(' ').filter((i) => i.startsWith('cb_')).length < 4) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) return { x, y, n: e.dataset.ids.split(' ').length }; } return null; });
+        tb = await pg.evaluate(() => { window.__flight.hits(); let best = null; for (const e of document.querySelectorAll('.fl-hit')) { const ids = e.dataset.ids.split(' '), cb = ids.filter((i) => i.startsWith('cb_')).length; if (e.dataset.kind === 'one' || cb < 4 || (best && best.cb >= cb)) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) best = { x, y, n: ids.length, cb }; } return best; });
         if (tb) break;
       }
       if (tb) {
@@ -637,7 +637,9 @@ async function mfdChk(pg) {
       await closeAll(pg);
       const ids = ROWS.filter((c) => c.group === 'wheel_left').map((c) => c.id), t = await findTarget(pg, byId.get('met_trim_a'));
       if (t) { await tap(pg, o, t); if (t.kind !== 'one') await throughChooser(pg, byId.get('met_trim_a')); }
-      const zb = pg.locator('.fl-sheet [data-zoom]');
+      // from the seat a key of the wheel shares its sheet with the breakers seen beside it (they stand under the switch panel, Figure 7-2
+      // items 31-38): the sheet then has a zoom for the panel and one for the wheel's keys, so the one that frames this key is taken
+      const zb = pg.locator('.fl-sheet [data-zoom-ids~="met_trim_a"]');
       if (!t || !(await zb.count())) ok(false, `${tag} wheel keys: no zoom in the sheet a tap on a MET half opens (${JSON.stringify((await st(pg)).sheet)})`);
       else {
         const sheet0 = (await st(pg)).sheet;
@@ -1127,7 +1129,7 @@ async function mfdChk(pg) {
       let tiles = 0;
       for (const w of (await views(pm)).filter((w) => w.preset === 'breakers' || w.preset === 'eye')) {
         await view(pm, w);
-        const g = (await pm.evaluate(() => window.__flight.hits())).find((h) => h.kind !== 'one' && h.ids.filter((id) => /^cb_/.test(id)).length >= 4);
+        const cb = (h) => h.ids.filter((id) => /^cb_/.test(id)).length, g = (await pm.evaluate(() => window.__flight.hits())).filter((h) => h.kind !== 'one' && cb(h) >= 4).sort((x, y) => cb(y) - cb(x))[0];
         if (!g) continue;
         await tap(pm, o, { x: g.left + g.width / 2, y: g.top + g.height / 2 }); await pm.waitForTimeout(150);
         tiles = await pm.locator('.fl-sheet .fl-tile').count();

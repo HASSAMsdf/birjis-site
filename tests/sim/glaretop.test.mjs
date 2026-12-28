@@ -65,8 +65,8 @@ test("its button, its frame, its near view and its light are where it is drawn; 
   const pos = mesh.geometry.attributes.position, uv = mesh.geometry.attributes.uv, n = mesh.geometry.attributes.normal; let best = 0;
   for (let i = 0; i < pos.count; i++) { if (uv.getY(i) > 1 - COMPASS_ATLAS.card / COMPASS_ATLAS.h - 1e-6) { assert.ok(Math.abs(Math.asin(n.getX(i)) * D - (uv.getX(i) - 0.5) * 2 * COMPASS_ATLAS.half) < 1e-3); if (pos.getZ(i) > pos.getZ(best)) best = i; } }
   assert.ok(Math.abs(uv.getX(best) - 0.5) < 1e-6 && Math.abs(pos.getX(best)) < 1e-6 && pos.getZ(best) < G.compass.z);
-  // the preset «panel»: where it is split, they are a part of their own and the panel's face the others
-  for (const [w, h] of [[900, 744], [390, 660], [844, 338]]) {
+  // the preset «panel»: where it is split (a phone, either way up; a wider stage shows it whole), they are a part of their own and the panel's face the others
+  for (const [w, h] of [[390, 660], [844, 338]]) {
     rig.setViewport(w, h); const vs = rig.views().filter((v) => v.name === "panel"); assert.ok(vs.length > 1, `${w}x${h}`);
     assert.deepEqual(vs.filter((v) => v.ids.includes("magnetic_compass") || v.ids.includes("aoa")).map((v) => v.ids.slice().sort()), [["aoa", "magnetic_compass"]], `${w}x${h}`);
   }
