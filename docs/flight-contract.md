@@ -34,6 +34,8 @@
 | `site/v2/flight/panelpaint.js` | the static paint of the panel: plates, seams, screws, frames, labels, packed into two canvases (see «The panel as the manual shows it») | Node + browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
 | `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
+| `site/v2/flight/nose3d.js`, `nose_prop.js`, `nose_data.js` | the aircraft itself seen from the seat (cowling, propeller, high wing, struts, main wheels), cut out of the site's own model by `tools/flight/mk_nose.mjs` | browser (`nose_prop.js` pure) |
+| `site/v2/flight/glaretop.js`, `compass3d.js` | what stands on the glareshield: the places (pure, layout.js takes the frames from here) and the solids of the compass and the angle of attack indicator | Node + browser |
 | `site/v2/flight/camera.js` | camera presets, 0.5 s tween (instant under reduced motion), head look by drag around the eye | browser |
 | `site/v2/flight/hits.js` | transparent HTML buttons over the scene, at least 44×44 CSS px, group targets for dense clusters | browser |
 | `site/v2/flight/ui.js` | the element card, the bottom sheet (slider, ± buttons, positions, pad), toasts, click sound and vibration | browser |
@@ -162,7 +164,7 @@ view and the simulation mode. On the ramp `env.alt_ft` is the pressure altitude 
 with its `qnh_inhg` when the world gives one, else the standard setting `av.std_baro_inhg`) and `rho`/`oat_c` are ISA there, so the
 altimeters set to that setting read the field elevation.
 `createDisplays({ P, variant, airport, world, canvas })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
-`tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
+`tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 15 times a second, the MFD at most
 10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
 An unpowered display is black. Airspeed tape colours from `arc.white/green/yellow/red_low` and the red line `spd.vne`.
 `power.adc` / `power.ahrs` are `sys.out.pwr.adc/ahrs` (false only when both ADC AHRS breakers are out, ق25). Without the air data
@@ -498,7 +500,7 @@ tapes, attitude, MFD map and engine strip, signatures; it calls the two), test `
 - `sim/avionics.js` adds for the drawing: each `fpl.legs[i].pos` (`[x_m, z_m]` or null) and `nav.gps.active_pos`, `from_pos`,
   `from_label`.
 - Redraws: the signature of each screen holds the phase, the avionics state that is drawn (`unitSig`) and the blink phase only when
-  something blinks, so a still screen is not redrawn; the PFD at most 30 times a second, as before.
+  something blinks, so a still screen is not redrawn; the PFD at most 15 times a second (30 before the cockpit's phase 2).
 
 ## Step B4: the MFD draws the avionics (track cessna-flight, decisions ق42–ق46)
 Files: `site/v2/flight/mfd_av.js` (new: everything the MFD page area draws of `view.av`), `displays.js` (the MFD canvas:
@@ -2313,7 +2315,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
 - The frame (ق144): `controls.tick` → `loop.advance` → one `loop.events()` (system events to the toasts, flight-model
   events to the toasts and to `__sim.events()`, the crash check) → `modes.tick` → `rig.update` and the world camera
   (`cameraPose` of the blended kin, `extcam.update`, `world.update`, `exterior.update` when shown) → `displays.tick` (PFD
-  ≤ 30 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
+  ≤ 15 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
   while the cockpit is drawn → `soundParams` / `audio.update` (paused with the loop) → render (`renderLayered` in the
   seat, the world alone outside; skipped while paused with nothing changed) → `ui.update` when steps ran, the chip.
 - Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright. Paused,
@@ -2726,7 +2728,12 @@ Decisions ق160–ق164 (ق150–ق159 belong to lane A). Files: `site/v2/flight
 night), `tests/flight_perf_test.js` (the PFD/MFD share, a poked MFD paint). No new browser test file; `check.sh` unchanged.
 
 ### Display redraw rate (ق160)
-- `displays.tick(nowMs, view)` still paints the PFD at most 30 times a second and the MFD at most 10, never both in one call.
+- `displays.tick(nowMs, view)` paints the PFD at most 15 times a second and the MFD at most 10, never both in one call. The PFD's
+  rate was 30 until phase 2 of the real cockpit: the owner asked for the display textures to be uploaded 10 to 15 times a second. The
+  GI 275 and the mechanical dials went from 30 to 15 with it (the compass and the AoA were at 15). At 60 frames a second the PFD's picture is 33 ms old on
+  average and 83 ms at worst (17 and 50 before), so in a roll of 20 degrees a second the horizon is under a degree behind on
+  average. A late PFD counts three times a late MFD, so on 10 frames a second it still gets two turns of three.
+  The numbers of the paragraph below are of the old rates.
   New: when both are due, the one furthest behind its own period goes first, so at 4–10 frames a second the PFD paints
   about 2.4–2.6 times as often as the MFD (final run of `flight_perf_test.js`: 2.42–2.63 : 1, the cockpit eye at 5–10
   frames a second; before: 1:1, they took turns).
@@ -3447,3 +3454,31 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
 - m8: the time at a checkpoint passed outside its ring is the last time it came abeam of the first leg (`S.cp.ab`), not the closest approach.
 - A takeoff given up in the air (phase `climb`, the heading never more than `game.mission.leg_align_deg` off the departure runway's, down and
   slow on that runway, same heading) goes back to the phase `takeoff`; its touchdown is not kept. `S.away` marks a turn away: then it is a landing.
+
+## The real cockpit, lane R4: the aircraft from the seat, the compass on the glareshield
+### `nose3d.js` (drawn with the cockpit, in its frame)
+- The shapes, stripes and colours come from `site/v2/viewer/model.js` through `node tools/flight/mk_nose.mjs` → `nose_data.js` (packed; `--check` says
+  when the model changed since). Nothing of the model is built or loaded in the flight page. Only what the seat can see is in it, for the head at
+  `ck.eye` and leaning; the left and right halves share one copy where they mirror.
+- `createNose({ P, quality, reducedMotion, time })` → `{ group, update({ dt, kin, out, servo }), setTime, setQuality, stats, dispose }`. `update` returns
+  true when the picture changed; `main.js` adds that to the reasons to draw a frame, so a held view sleeps while nothing moves (engine stopped, or
+  reduced motion). Two draw calls: one lit mesh, whose flaps and ailerons turn in the vertex shader with `surfaceAngles()` (world_ext.js, the same
+  angles as the outside view), and the propeller's blur (hidden at 0 RPM). The light is `TIMES` of world.js, turned with the aircraft's attitude.
+- The propeller (`nose_prop.js`): `propLook(rpm)` says how much of the blade itself and how much of its smear is drawn. The smear is what an eye keeps
+  of a turning blade over `MEMORY` seconds: a fan at low RPM, an even faint haze at idle and above, so nothing beats against the frame rate. The
+  angle is the integral of the RPM. Reduced motion: no fan, only the haze; the standing blade at 0 RPM is the same.
+- `tests/sim/nose3d.test.mjs`: sizes against the values, the horizon and the runway over the cowling from `ck.eye`, triangles, the propeller's looks,
+  the sleep.
+
+### `glaretop.js` and `compass3d.js`
+- `glareTop(P, cabin, size)` → `{ compass, aoa }`, each `{ x, y, z, w, h, d, low, base }`. Along the aircraft the compass is at its arm in the equipment
+  list (`compass.arm_in`), put into the cockpit frame with the nose wheel's arm and place; its foot is on `glareSurface()` whatever that file says.
+  The angle of attack indicator stands left of it at the same distance.
+- `layout.js` `frame()` returns these places for `magnetic_compass` and `aoa` (region `glare`); `corners()` gives the 8 corners of such a housing. So
+  the hit button, the highlight, `rig.focus` and the preset `panel` follow by themselves; `L.onGlare` is the same object. Nothing of them is painted
+  on the panel any more: its top middle is free.
+- The compass's canvas is `COMPASS_ATLAS` (glaretop.js): the card unrolled, `half` degrees each way of the heading, and under it the deviation card's
+  paper. `compassFace()` rolls the first round a drum behind the window. It is lit like the cabin and by its own lamp (`compass-light`, the standby
+  instruments' dimmer), not like a screen. The deviation card's readings are left empty: they are written for one airframe after a compass swing.
+- `place.js` `standOf(f, onGlare)`, `besideStand(strip, box)`: the words over the scene keep off the compass where the strip beside it is wide enough.
+- `tests/sim/glaretop.test.mjs`: place, sizes, sight lines, pick box, near view, lamp, drum, words.

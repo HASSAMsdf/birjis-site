@@ -315,7 +315,6 @@ export function createPanelPaint(L) {
     for (const u of [445, 484]) circ(u, 774, 8, "#33363a", "#1c1d1f", 1); for (const w of [724, 774, 826]) circ(561, w, 8, "#33363a", "#1c1d1f", 1);   // round plugs: no breaker there
     for (const u of [128, 176]) { halo(u, 600, 15, 0.25); circ(u, 600, 15.5, COL.plate, COL.seam, 1.2); }   // the electrical row's two blank plugs
     if (W[3] > 1300 && W[0] < B.pu1) { plate(rectPts(690, 1318, 826, 1388, 6), "#26282b", []); path([[B.pu0, B.vs], [B.pu1, B.vs]], false); x.strokeStyle = COL.seam; x.lineWidth = 2.4; x.stroke(); for (const [u, w] of [[676, 1444], [944, 1444], [676, 1572], [944, 1572], [944, 912]]) screw(u, w, 5); }
-    for (const id of ["magnetic_compass", "aoa"]) { const c = byId.get(id); if (c) { const [u, w, a, b] = rect(c); boxAt(u - a / 2, w - b / 2, a, b, 5, COL.dark); } }
     for (const c of rows) { if (!c.at || !L.inVariant(c) || c.art === "yoke") continue; const r = rect(c); if (vis(r[0], r[1], Math.max(r[2], r[3]) + 14)) decor(c, ...r); }
     for (const [dx, list] of [[0, BEZEL_WORDS], [DX, BEZEL_WORDS], [0, PFD_WORDS]]) for (const [t, u, w, s, align] of list) txt(t, bx + u + dx, w, s, { align });
     for (const [t, u, w, s, align, turn] of WORDS) txt(t, u, w, s, { align, turn });

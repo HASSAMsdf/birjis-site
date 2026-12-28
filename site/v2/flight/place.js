@@ -7,10 +7,14 @@
 //   In «طيران» the words over the scene and the mixture's sheet have a room of their own, from the frame of the flight view (flyframe.js:
 //   f = rig.fly, boxes = controls.boxes()), so that the runway, the displays and the brakes stay free:
 //   stripRoom(f, boxes) → { x, y, w, h }   the panel between the windshield's edge and the displays, between the controls beside it
+//   standOf(f, onGlare) → { x, y, w, h }   where the compass and the indicator beside it stand in that strip (glaretop.js, as this frame shows them)
+//   besideStand(s, box) → { x, w }   the part of the strip beside them for the words: the wider one, or all of it where even that is too narrow to read in
 //   sheetRoom(f, boxes) → { x, y, w, h, at, room }   the mixture's sheet: in that strip on the side of «الخليط», or where the strip is
 //        too low for it over the levers beside the displays. room = the sheet's shape (flight.css [data-room]): "row" (its words beside the slider), "col"
 //        (over it), "stack" (the slider on a line of its own); "lean" = no words at the slider's ends, "snug" = the bare height
 //   latinParts(text) → parts      Arabic text with Latin names and numbers in it, as the toasts take it: strings and { ltr }
+
+import { project } from "./flyframe.js";
 
 const GAP = 8;        // UI: from the stage's edges and from the control
 const CARD_W = 340, CARD_W_UP = 440;   // UI: the widest card beside a control (a wide stage), above or below it (an upright one)
@@ -42,6 +46,17 @@ export function stripRoom(f, boxes = {}) {
   let a = 0, b = f.w;
   for (const z of Object.values(boxes)) if (z.y < foot && z.y + z.h > y) { if (z.x + z.w / 2 < f.w / 2) a = Math.max(a, z.x + z.w); else b = Math.min(b, z.x); }
   return { x: a, y, w: b - a, h: foot - y };
+}
+export function standOf(f, onGlare) {
+  const pts = Object.values(onGlare).flatMap((q) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => project(f, f.w, f.h, [q.x + (i & 1 ? 0.5 : -0.5) * q.w, q.y + (i & 2 ? 0.5 * q.h : -0.5 * q.h - q.low), q.z - (i & 4 ? q.d : 0)]))).filter(Boolean);
+  const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), x = Math.min(...X), y = Math.min(...Y);
+  return pts.length ? { x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y } : null;
+}
+const WORDS_W = 300;   // UI: the words over the scene need this much to be read without being cut into many lines
+export function besideStand(s, b) {
+  if (!b || b.x >= s.x + s.w || b.x + b.w <= s.x) return { x: s.x, w: s.w };
+  const left = b.x - s.x, right = s.x + s.w - b.x - b.w;
+  return Math.max(left, right) < WORDS_W ? { x: s.x, w: s.w } : left >= right ? { x: s.x, w: left } : { x: b.x + b.w, w: right };
 }
 const SHEET_H = { row: 94, col: 116, stack: 164 }, EASY = 28;   // UI: the sheet's bare height in each shape, and what its usual spaces add
 const KEEP = ["yoke", "rudder", "brakeL", "brakes", "brakeR"];   // what the sheet never covers: at the moment the parking brake is let go the feet are on the brakes

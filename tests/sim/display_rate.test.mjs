@@ -1,5 +1,5 @@
 // node --test tests/sim/ : the two screens' redraw turns (Phase 6, lane B, decision ق160; docs/flight-design.md «ترتيب
-// التحديث في الإطار»: the PFD at most 30 times a second, the MFD at most 10, never both in one frame, and an input on a
+// التحديث في الإطار»: the PFD at most 15 times a second (30 until the owner asked for 10 to 15), the MFD at most 10, never both in one frame, and an input on a
 // screen's bezel answered on the next frame). Drives the real sim/systems.js + sim/avionics.js and draws on a fake canvas
 // that only counts; the attitude changes every frame (a turning, pitching aircraft), so both screens always want a redraw.
 import test from "node:test";
@@ -59,15 +59,15 @@ function drive(D, s, frameMs, ms, t0 = 0) {
   return n;
 }
 
-test("never both screens in one frame; at 60 frames a second the PFD at most 30 redraws a second and the MFD at most 10", () => {
+test("never both screens in one frame; at 60 frames a second the PFD at most 15 redraws a second and the MFD at most 10", () => {
   const s = powered(), D = createDisplays({ P, variant: "2017-2022", world: W, canvas: nullCanvas });
   const n = drive(D, s, 1000 / 60, 6000);
   assert.equal(n.both, 0, "never both in one frame");
-  assert.ok(n.pfd <= 30 * 6 + 1 && n.pfd >= 25 * 6, `PFD ${n.pfd} redraws in 6 s (≤ 30 a second, and close to it)`);
+  assert.ok(n.pfd <= 15 * 6 + 1 && n.pfd >= 14 * 6, `PFD ${n.pfd} redraws in 6 s (≤ 15 a second, and close to it)`);
   assert.ok(n.mfd <= 10 * 6 + 1 && n.mfd >= 8 * 6, `MFD ${n.mfd} redraws in 6 s (≤ 10 a second, and close to it)`);
 });
 
-test("on a slow frame rate the PFD gets three turns for each of the MFD's (attitude and heading as smooth as the frames allow)", () => {
+test("on a slow frame rate the PFD gets the larger share of the turns (attitude and heading as smooth as the frames allow)", () => {
   const s = powered();
   for (const fps of [10, 15, 20]) {
     const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: nullCanvas });
@@ -75,8 +75,24 @@ test("on a slow frame rate the PFD gets three turns for each of the MFD's (attit
     assert.equal(n.both, 0, `${fps} fps: never both`);
     assert.equal(n.pfd + n.mfd, n.frames, `${fps} fps: one screen every frame (${n.pfd} + ${n.mfd} of ${n.frames})`);
     const ratio = n.pfd / n.mfd;
-    assert.ok(ratio >= 2.5 && ratio <= 3.5, `${fps} fps: PFD ${n.pfd} : MFD ${n.mfd} = ${ratio.toFixed(2)} (the rates' 30 : 10)`);
+    // the PFD is capped at 15 a second now: at 20 frames it may take 15 of them, at 10 and 15 it gets two turns for each of the MFD's
+    assert.ok(ratio >= (fps === 20 ? 1.3 : 1.9) && ratio <= 3.5, `${fps} fps: PFD ${n.pfd} : MFD ${n.mfd} = ${ratio.toFixed(2)}`);
     assert.ok(Math.max(...n.gapsM) <= 4 * (1000 / fps) + 1, `${fps} fps: the MFD never waits more than 4 frames (${Math.max(...n.gapsM).toFixed(0)} ms)`);
+  }
+});
+
+test("how old the PFD's picture gets at 15 a second: a third of a tenth of a second on average, never a full tenth at 50 or 60 frames", () => {
+  const s = powered();
+  for (const [fps, mean, max] of [[60, 36, 90], [50, 38, 90], [30, 40, 110]]) {
+    const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: nullCanvas }), dt = 1000 / fps;
+    let last = 0, sum = 0, n = 0, worst = 0;
+    for (let t = 0, i = 0; t <= 6000; t += dt, i++) {
+      if (D.tick(t, viewOf(s, i)).pfd) last = t;
+      if (t < 500) continue;
+      sum += t - last + dt / 2; n++; worst = Math.max(worst, t - last + dt);   // the age while this frame is on the screen
+    }
+    // in a 20 degree-a-second roll (a brisk one for this aircraft) the horizon is then behind by under a degree on average, two at worst
+    assert.ok(sum / n <= mean && worst <= max, `${fps} fps: the picture is ${(sum / n).toFixed(0)} ms old on average, ${worst.toFixed(0)} ms at worst`);
   }
 });
 
@@ -108,7 +124,7 @@ test("a key on the MFD's bezel repaints the MFD on the next frame, whatever its 
 
 test("a knob turned every frame on one bezel never freezes the other screen: neither goes two periods without a paint, never both in one frame (review B-1)", () => {
   const s = powered();
-  const PERIOD = { pfd: 1000 / 30, mfd: 100 };
+  const PERIOD = { pfd: 1000 / 15, mfd: 100 };
   for (const who of ["mfd", "pfd"]) {
     const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: nullCanvas });
     const last = { pfd: null, mfd: null }, gap = { pfd: 0, mfd: 0 }, n = { pfd: 0, mfd: 0 };

@@ -24,11 +24,12 @@ import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import { createLayout, BEZELS, COL, TEST_LAMP_DU, TRIM_IND } from "./layout.js";
 import { lightLevels } from "./lights.js";
-import { D2R, num, clamp, GB, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
+import { D2R, lin, num, clamp, GB, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
 import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
 import { buildCabin } from "./cabin3d.js";
 import { buildHardware } from "./hardware3d.js";
 import { createMats } from "./mats3d.js";
+import { compassSolids, compassFace } from "./compass3d.js";
 
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
 export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce35a", no: "#ff3434" };
@@ -111,8 +112,9 @@ export function createCockpit(opts = {}) {
 
   // ---- hardware (hardware3d.js): bezel edges, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
   const byId = L.byId, rectOf = (id) => (byId.get(id) ? L.rect(byId.get(id)) : null);
-  const housing = { magnetic_compass: 0.03, aoa: 0.015, hour_meter: 0.003 };
+  const housing = { hour_meter: 0.003 }, stand = L.onGlare;   // the compass and the AoA indicator stand on the glareshield (glaretop.js, compass3d.js)
   const hw = buildHardware({ L, G, mats, depth: bezelDepth, housing, onPlane }), hwVar = hw.variants;
+  { const gb = new GB(); compassSolids(gb, stand, P, lin); const m = new THREE.Mesh(G(gb.geometry()), mats.part("hardware", MT(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })))); m.name = "stand"; m.receiveShadow = true; group.add(m); }
   group.add(hw.common, ...Object.values(hwVar));
 
   // ---- screens (MeshBasic, the displays' canvases); the hour meter has its own small canvas
@@ -133,7 +135,10 @@ export function createCockpit(opts = {}) {
     }
     if (geos.length) { const g = G(mergeGeometries(geos)); geos.forEach((q) => q.dispose()); const m = new THREE.Mesh(g, scrMat()); m.name = "screen-standby"; group.add(m); screens.standby = { mesh: m, tex: null, electronic: false }; }
   }
-  for (const [id, name] of [["magnetic_compass", "compass"], ["aoa", "aoa"]]) { const r = rectOf(id); if (r) screenQuad(name, r[0], r[1], r[2] - 6, r[3] - 6, housing[id] + 0.0005); }
+  if (byId.get("magnetic_compass")) {   // not a lit screen: its card is lit by the cabin and by its own lamp, as everything else in there
+    const m = new THREE.Mesh(G(compassFace(stand, P)), MT(new THREE.MeshLambertMaterial({ color: 0x000000 }))); m.name = "screen-compass"; group.add(m); screens.compass = { mesh: m, tex: null, electronic: false };
+  }
+  if (byId.get("aoa")) { const a = stand.aoa, r = rectOf("aoa"); screenQuad("aoa", r[0], r[1], r[2] - 6, r[3] - 6, 0); const q = PU(r[0], r[1]); screens.aoa.mesh.position.set(a.x - q[0], a.y - q[1], a.z + 0.0005); }
   let hourCanvas = null, hourTex = null, hourText = "";
   {
     const r = rectOf("hour_meter");
@@ -318,7 +323,7 @@ export function createCockpit(opts = {}) {
   // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }
   const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, rocker_white: 0.01, toggle: batL, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
     pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.025, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: 0.035, trim_wheel: 0.02, fuel_selector: 0.02, mic: 0.02,
-    screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
+    screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: stand.compass.d + 0.002, aoa: stand.aoa.d + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });
   function boxesOf(e, copy, st) {
     const c = e.c, f = e.frames[copy];
@@ -366,10 +371,7 @@ export function createCockpit(opts = {}) {
   // flood lights have their own dimmers in the overhead console, which this cockpit does not have (no control: not drawn).
   const stbyLight = new THREE.PointLight("#ffe2b8", 0, 0.4, 2); stbyLight.name = "stby-ind-light"; group.add(stbyLight);
   const compassLight = new THREE.PointLight("#ffe2b8", 0, 0.25, 2); compassLight.name = "compass-light"; group.add(compassLight);
-  {
-    const r = rectOf("magnetic_compass");
-    if (r) compassLight.position.set(...PU(r[0], r[1]).slice(0, 2), housing.magnetic_compass + 0.08);
-  }
+  compassLight.position.set(stand.compass.x, stand.compass.y + 0.012, stand.compass.z + 0.045);
   function placeStbyLight() {   // the centre of this variant's standby instruments (the three gauges, or the GI 275)
     const ids = L.variant === "2017-2022" ? ["sb_asi", "sb_ai", "sb_alt"] : ["gi275"], rs = ids.map(rectOf).filter(Boolean);
     if (!rs.length) return;

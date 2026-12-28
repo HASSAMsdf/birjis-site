@@ -23,6 +23,7 @@
 import { createPanelPaint, YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, TRIM_IND } from "./panelpaint.js";
 export { YOKE_KEY_SCALE, LABELS, COL, cbLines, TEST_LAMP_DU, TRIM_IND };
 import { cabinRows } from "./glare.js";
+import { glareTop } from "./glaretop.js";
 
 // the frames of the displays and the audio panel (measured on the photograph): [u, v, w, h] top-left, corner radius. Not controls.
 export const BEZELS = [
@@ -106,11 +107,14 @@ export function createLayout(P, controls, opts = {}) {
     return { centre: [x, pedY, pedZ], left: [x - pedHalf, pedY, pedZ], right: [x + pedHalf, pedY, pedZ], w: pedW, h: pedH, tiltDeg: v("ck.pedal_tilt_deg"), travel: v("ck.pedal_travel_m"), toeDeg: v("ck.toe_brake_deg") };
   }
 
+  let onGlare = null; const glare = () => (onGlare ||= glareTop(P, cabin, (id) => { const c = byId.get(id), r = c ? rect(c) : [0, 0, 0, 0]; return [r[2] * s, r[3] * s]; }));
   // an element's frame: where its face centre is, its basis and its size in metres (copy 1 = its also_at drawing)
   function frame(c, copy = 0) {
     if (c.art === "yoke") { const y = yoke(copy); return y && { p: y.hub, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: y.horn + 2 * y.grip, region: "yoke", base: 0 }; }
     if (c.art === "pedals") { const q = pedals(copy); return q && { p: q.centre, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: 2 * pedHalf + pedW, h: pedH, region: "floor", base: 0 }; }
     const r = rect(c, copy); if (!r) return null;
+    const g = c.id === "magnetic_compass" ? glare().compass : c.id === "aoa" ? glare().aoa : null;   // these two stand on the glareshield (glaretop.js)
+    if (g) return { p: [g.x, g.y - g.low / 2, g.z - g.d], n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: g.w, h: g.h + g.low, region: "glare", base: g.d };
     const m = mountOf(c);
     if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), YOKE_KEY_SCALE x the panel keys
       const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE;
@@ -119,12 +123,13 @@ export function createLayout(P, controls, opts = {}) {
     const t = toCockpit(r[0], r[1]), bz = t.region === "upper" && bezelOf(r[0], r[1]) ? bezelDepth : painter.liftAt(t.region, r[0], r[1]);
     return { ...t, p: add(t.p, mul(t.n, bz)), w: r[2] * t.k, h: r[3] * t.k, base: bz };
   }
-  // the 4 face corners of an element (copy), plus one point out along the normal (what it occupies)
+  // the 4 face corners of an element (copy), plus one point out along the normal (what it occupies); the 8 of a housing on the glareshield
   function corners(c, copy = 0, depth = 0.01) {
     const f = frame(c, copy); if (!f) return [];
     const hw = f.w / 2, hh = f.h / 2, out = [];
     for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) out.push(add(add(f.p, mul(f.right, a * hw)), mul(f.up, b * hh)));
-    out.push(add(f.p, mul(f.n, depth)));
+    if (f.region === "glare") for (const q of out.slice()) out.push(add(q, mul(f.n, f.base)));   // a housing: its front face too
+    else out.push(add(f.p, mul(f.n, depth)));
     return out;
   }
 
@@ -221,7 +226,7 @@ export function createLayout(P, controls, opts = {}) {
     inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, travel, mountOf, yoke, pedals, bezelOf,
     flapDetentV(c, i) { const r = rect(c); return r[1] - r[3] / 2 + FLAP_TOP + i * FLAP_STEP; },
     flapIndicatorV(c, deg) { const r = rect(c), pos = Array.isArray(c.positions) ? c.positions : [0]; const lastDeg = Number(pos[pos.length - 1]) || 1, steps = pos.length - 1 || 1; return r[1] - r[3] / 2 + FLAP_TOP + (Math.max(0, Math.min(lastDeg, Number(deg) || 0)) / lastDeg) * steps * FLAP_STEP; },
-    presets,
+    presets, get onGlare() { return glare(); },   // what stands on the glareshield (glaretop.js)
     plateOf: (c) => { const r = c.bus && cbRows.find((q) => q.bus === c.bus); return r ? r.from_x : null; },   // the breakers stand on two plates, left and right of the wheel's column
     // the static paint: L.paint(quality) makes the two canvases and says where each cell is; L.repaint() after a variant change or once the font has
     // loaded; L.uvRect(c) and L.uvAt(cell, u, v) for the meshes; L.faces and L.edges: the painted pieces cockpit3d.js builds

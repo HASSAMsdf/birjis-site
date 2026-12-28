@@ -122,10 +122,10 @@ let LAST_ERRS = [];
           if (over) overs.push(`${dev.tag} ${start}: ${r1(j.sim2Displays.p95, 100)} ms (sim ${r1(j.p95.sim / Math.max(1, j.steps.p50) * 2, 100)} ms for two steps at p95, displays ${r1(j.p95.displays, 100)} ms at p95)`);
           ok(j.sim2Displays.n >= 5 && j.sim2Displays.p95 < CEILING_MS,
             `${dev.tag} ${start} cockpit eye, CPU ×${THROTTLE}: the p95 of the flight model's and the displays' JS in a 60 fps frame ${r1(j.sim2Displays.p95, 100)} ms, ${over ? 'OVER' : 'within'} the budget of ${BUDGET.simDisplaysMs} ms, under the regression ceiling of ${CEILING_MS} ms (${j.sim2Displays.n} frames; with the software 2D canvas's drawing: ${r1(p.sim2Displays.p95, 100)} ms; as run with ${p.steps.p50} steps a frame: ${r1(p.simDisplays.p95, 100)} ms)`);
-          // the screens' turns (ق160): on these slow frames the PFD gets about three for each of the MFD's, and a key on the MFD's
+          // the screens' turns (ق160): on these slow frames the PFD gets about two for each of the MFD's (at most 15 a second against 10), and a key on the MFD's
           // bezel repaints the MFD on the next frame (displays.poke), not at its turn
           const pp = j.paint, ratio = pp.mfd.count ? pp.pfd.count / pp.mfd.count : Infinity;
-          ok(ratio >= 2 && ratio <= 4, `${dev.tag} ${start} cockpit eye: PFD ${pp.pfd.count} paints, MFD ${pp.mfd.count} (${r1(ratio, 100)} : 1, the rates' 30 : 10)`);
+          ok(ratio >= 1.3 && ratio <= 3, `${dev.tag} ${start} cockpit eye: PFD ${pp.pfd.count} paints, MFD ${pp.mfd.count} (${r1(ratio, 100)} : 1; the rates 15 : 10, the PFD first when both are late)`);
           const poke = await ev(pg, async () => {
             const F = window.__flight, before = F.perf().paint.mfd;
             F.turn('mfd_fms_outer', 1);
