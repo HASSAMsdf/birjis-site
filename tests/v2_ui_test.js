@@ -27,7 +27,7 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   const card = await pg.evaluate('({open:!document.querySelector(".vcard").hidden, h:(document.querySelector(".vcard h3")||{}).textContent||"", label:!!document.querySelector(".vlabel")&&getComputedStyle(document.querySelector(".vlabel")).display!=="none"&&document.querySelector(".vlabel").getBoundingClientRect().width>0})');
   ok(card.open && card.h.length > 1, `viewer: a real click on the model picks a part and opens its card («${card.h}»)`); ok(card.label, 'viewer: Arabic label (CSS2D) shown (away from the card, the label itself is displayed)');
   const links = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:(document.querySelector(".vbar .vlink")||{}).getAttribute?.("href")})');
-  ok(/^\/c172\/parts\/[a-z0-9_]+\/$/.test(links.card[0]) && /#askBox$/.test(links.card[1] || '') && links.cockpit === '/c172/cockpit/', 'viewer: on the site the card links the part page and Meyslon, the bar the cockpit ' + JSON.stringify(links));
+  ok(/^\/c172\/parts\/[a-z0-9_]+\/$/.test(links.card[0]) && /#askBox$/.test(links.card[1] || '') && links.cockpit === '/#c172-cockpit', 'viewer: on the site the card links the part page and Meyslon, the bar the cockpit ' + JSON.stringify(links));
   for (const a of ['explode', 'xray', 'cut', 'play', 'flow', 'lab']) { const clk = () => pg.evaluate((a) => document.querySelector(`.vbar [data-a="${a}"]`).click(), a); await clk(); await pg.waitForTimeout(500); ok((await pg.getAttribute(`.vbar [data-a="${a}"]`, 'aria-pressed')) === 'true', `viewer: ${a} on`); await clk(); await pg.waitForTimeout(400); }
   ok(await pg.evaluate('!document.querySelector(".vcut").hidden') === false, 'viewer: cutaway slider hidden again');
   await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); for (const [s, v] of [['view', 'inside'], ['system', 'fuel'], ['env', 'hangar'], ['env', 'sky'], ['paint', '2'], ['tour', 'fuel']]) { await pg.evaluate(([s, v]) => { const e = document.querySelector(`.vmore [data-s="${s}"]`); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [s, v]); await pg.waitForTimeout(700); }
@@ -114,8 +114,8 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   pg._errs.forEach((e) => fails.push('hub app link: ' + e)); await pg.close();
   pg = await page({ nogl: true }); await pg.goto(U + '/c172/#viewer'); await pg.waitForTimeout(2500);
   ok(/تعذّر تشغيل العرض/.test(await pg.textContent('#v3d')) && (await pg.evaluate('document.querySelectorAll("#viewer details .items li").length')) === CNT.PARTS, 'viewer: without WebGL a message, retry and the text list'); await pg.close();
-  // ---- cockpit
-  pg = await page(); await pg.goto(U + '/c172/cockpit/?hl=fuel_selector'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(500);
+  // ---- the drawn cockpit: its page goes to the 3D cockpit in the app, and stays behind ?flat=1 (tests/cockpit_shell_test.js has the way in)
+  pg = await page(); await pg.goto(U + '/c172/cockpit/?flat=1&hl=fuel_selector'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(500);
   const sem = await pg.evaluate(() => { const h = [...document.querySelectorAll('.hs')]; return { n: h.length, ok: h.every((x) => x.getAttribute('role') === 'button' && x.getAttribute('tabindex') === '0' && x.getAttribute('aria-label')), ltr: document.querySelector('.ck-svgwrap').getAttribute('dir'), hl: !!document.querySelector('.hs.hl[data-id="fuel_selector"]'), card: !document.getElementById('ckCard').hidden }; });
   ok(sem.n >= 60 && sem.ok, `cockpit: ${sem.n} hotspots with role=button, tabindex=0, aria-label`); ok(sem.ltr === 'ltr', 'cockpit: panel never mirrored (dir=ltr)'); ok(sem.hl && sem.card, 'cockpit: a lesson link highlights its hotspot and opens its card');
   await pg.evaluate('__ck.setMode("quiz")'); let right = 0; for (let i = 0; i < 10; i++) { const want = await pg.evaluate('(document.querySelector("#ckMode h3")||{}).textContent||""'); const id = await pg.evaluate((w) => { const n = w.replace(/^أين: |؟$/g, ''); return [...document.querySelectorAll('.hs')].find((h) => h.getAttribute('aria-label').startsWith(n + ' ('))?.dataset.id; }, want);
@@ -174,13 +174,13 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   await pg.evaluate('__ck.unmount()'); const gone = await tick(), empty = await pg.evaluate('document.getElementById("cockpit").children.length');
   ok(gone === 0 && empty === 0, `cockpit: after unmount() the loop is stopped (${gone}) and #cockpit is empty (${empty} children)`);
   pg._errs.forEach((e) => fails.push('cockpit: ' + e)); await pg.close();
-  pg = await page(); await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  pg = await page(); await pg.goto(U + '/c172/cockpit/?flat=1'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
   const live = await tick(); await pg.evaluate('document.getElementById("cockpit").remove()'); await pg.waitForTimeout(100); const off = await tick();
   ok(live > 0.1 && off === 0, `cockpit: taken out of the page without unmount(), the loop stops by itself (${live.toFixed(2)} s, then ${off})`);
   pg._errs.forEach((e) => fails.push('cockpit loop: ' + e)); await pg.close();
   // blocked storage (a Claude artifact, a private window): the cockpit still starts, and a variant change does not throw
   pg = await page(); await pg.addInitScript(() => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage blocked'); } }); });
-  await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  await pg.goto(U + '/c172/cockpit/?flat=1'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
   await pg.evaluate(() => { const s = document.querySelector('#ckVar'); s.value = '2017-2022'; s.dispatchEvent(new Event('change')); }); await pg.waitForTimeout(200);
   const sb = await pg.evaluate('({n:__ck.spots().length, std:__ck.spots().includes("standby_2017_2022"), blocked:(()=>{try{localStorage;return false}catch(e){return true}})()})');
   ok(sb.blocked && sb.n >= 60 && sb.std && !pg._errs.length, `cockpit: with storage blocked it starts and switches to the 2017–2022 standby instruments ${JSON.stringify(sb)} ${pg._errs.join(' | ')}`);
@@ -188,11 +188,11 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   // the paid mode texts are not in the page (content/c172/cockpit-modes.json → GET /api/cockpit/1): signed out, the lock box and no request;
   // refused (402), «نصوص هذا الوضع لم تصل بعد» with a retry while the sliders and failure buttons still work; the retry loads the checklist
   pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
-  await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  await pg.goto(U + '/c172/cockpit/?flat=1'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
   const lk = []; for (const m of ['check', 'sim', 'fail']) { await pg.evaluate((m) => __ck.setMode(m), m); lk.push(/يحتاج كود تفعيل[\s\S]*سيسنا 172/.test(await pg.textContent('#ckMode')) && !!(await pg.$('#ckMode a[href="/account/?next=%2Fc172%2Fcockpit%2F#code"]')) && !(await pg.$('#ckNext, .sims, [data-f]'))); }
   ok(lk.every(Boolean) && pg._ck === 0, `cockpit: signed out, check, sim and fail show the lock box and the page never asks for the texts (${lk}, ${pg._ck} requests)`);
   pg._errs.forEach((e) => fails.push('cockpit signed out: ' + e)); await pg.close();
-  pg = await page({ ckSt: 402 }); await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
+  pg = await page({ ckSt: 402 }); await pg.goto(U + '/c172/cockpit/?flat=1'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
   await pg.evaluate('__ck.setMode("check")'); await pg.waitForSelector('[data-ckretry]', { timeout: 5000 }).catch(() => {});
   const no = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, next:!!document.querySelector("#ckNext"), retry:!!document.querySelector("[data-ckretry]")})');
   await pg.evaluate('__ck.setMode("sim")'); const ns = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, sl:document.querySelectorAll(".sims input[type=range]").length})');
@@ -262,13 +262,13 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
       `part page: the paid card's ${ch.length} lesson links use lowercase paths ${JSON.stringify(ch)} ${pg._errs.join(' ')}`); await pg.close(); }
   // one GET /api/auth/me per v2 page (common.js me() keeps the promise): the account chip, the progress sync, the section cards and the
   // cockpit (cockpit/main.js asks me() too) all ask at load; the cockpit still opens paid for a subscriber and free for a visitor
-  for (const [p, who] of [['/c172/cockpit/', 'sub'], ['/c172/cockpit/', 'visitor'], ['/c172/', 'sub'], ['/c172/parts/', 'sub'], ['/c172/lessons/', 'sub'], ['/account/', 'sub'], ['/about/', 'visitor']]) {
+  for (const [p, who] of [['/c172/cockpit/?flat=1', 'sub'], ['/c172/cockpit/?flat=1', 'visitor'], ['/c172/', 'sub'], ['/c172/parts/', 'sub'], ['/c172/lessons/', 'sub'], ['/account/', 'sub'], ['/about/', 'visitor']]) {
     pg = await page(who === 'visitor' ? { me: { user: null, config: {} } } : {}); await pg.goto(U + p, { waitUntil: 'load' });
-    if (p === '/c172/cockpit/') await pg.waitForFunction('window.__ck', null, { timeout: 30000 });
+    if (p === '/c172/cockpit/?flat=1') await pg.waitForFunction('window.__ck', null, { timeout: 30000 });
     // a subscriber's chip is drawn from the answer: on a busy machine that can take longer than the 2.5 s left here for a second request
     if (who === 'sub') await pg.waitForFunction(() => { const c = document.getElementById('acctChip'); return c && c.textContent.trim() && !/تسجيل الدخول/.test(c.textContent); }, null, { timeout: 20000 }).catch(() => {});
     await pg.waitForTimeout(2500);
-    const ck = p === '/c172/cockpit/' ? await pg.evaluate('__ck.paid') : null, chip = await pg.evaluate('(document.getElementById("acctChip")||{}).textContent||""');
+    const ck = p === '/c172/cockpit/?flat=1' ? await pg.evaluate('__ck.paid') : null, chip = await pg.evaluate('(document.getElementById("acctChip")||{}).textContent||""');
     ok(pg._me === 1 && (ck === null || ck === (who === 'sub')) && (who === 'sub' ? !/تسجيل الدخول/.test(chip) : /تسجيل الدخول/.test(chip)) && !pg._errs.length,
       `${p} (${who === 'sub' ? 'a subscriber' : 'a visitor'}) makes exactly one /api/auth/me request (${pg._me})${ck === null ? '' : `, the cockpit opens ${ck ? 'paid' : 'free'}`}, chip «${chip.trim()}» ${pg._errs.join(' ')}`); await pg.close(); }
   await b.close(); srv.close(); oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
