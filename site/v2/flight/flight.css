@@ -183,6 +183,22 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
   .fl-ctl-park{grid-row:1;grid-column:1}
 }
 .fl-ctl-k bdi{font-family:var(--mono)}
+/* in flight with the drawer closed (place.js sheetRoom): a low sheet between the windshield and the displays, or over the levers. The
+   parking brake takes the title's place as above; "row": the words beside the slider; "stack": the slider on a line of its own; "lean": no
+   words at its ends; "snug": the bare height */
+.fl-dock[data-room] .fl-ctl-sheet-t{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl-dock[data-room] .fl-ctl-park{grid-row:1;grid-column:1}
+.fl-dock[data-room] .fl-ctl-k{font-size:14px;line-height:20px;white-space:nowrap}
+.fl-dock[data-room] .fl-ctl-k bdi{line-height:1}
+.fl-dock[data-room] .fl-ctl-mixrow{gap:2px}
+.fl-dock[data-room~="row"] .fl-ctl-mixrow{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.fl-dock[data-room~="lean"] .fl-ctl-end{display:none}
+.fl-dock[data-room~="lean"] .fl-ctl-park{padding-block:0;padding-inline:8px;font-size:14px;line-height:1.4}
+.fl-dock[data-room~="stack"] .fl-ctl-mixctl{flex-wrap:wrap;gap:2px;justify-content:space-between}
+.fl-dock[data-room~="stack"] .fl-ctl-range{order:-1;flex:1 0 100%}
+.fl-dock[data-room] .fl-ctl-range{margin:0}
+.fl-dock[data-room~="snug"] .fl-ctl-sheet{gap:2px;padding-block:1px;padding-inline:6px}
+.fl-dock[data-room~="snug"] .fl-ctl-mixrow{row-gap:0}
 .fl-ctl-mixctl{display:flex;align-items:center;gap:6px}
 .fl-ctl-sheet .fl-ctl-btn{min-inline-size:44px;min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
 .fl-ctl-sheet .fl-ctl-btn[aria-pressed="true"]{background:var(--con);border-color:var(--accent)}
@@ -220,10 +236,22 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 .fl-flylock{margin-block:12px 0}
 /* ---- the words over the scene, in one column at its top (nothing covers anything): a mission's bar, the state chip, the «slower than
    real time» badge, the coach's line, a hint with its button, the way back to the seat, the toasts. Taps go through all but the buttons */
-.fl-mstack{position:absolute;z-index:4;inset-block-start:var(--words,8px);inset-inline:8px;margin-inline:auto;max-inline-size:min(460px,var(--words-w,460px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;letter-spacing:0}
+.fl-mstack{position:absolute;z-index:4;inset-block-start:var(--words,8px);inset-inline:var(--words-a,8px) var(--words-b,8px);margin-inline:auto;max-inline-size:460px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;letter-spacing:0}
 .fl-mstack button{pointer-events:auto}
 .fl-chip{max-inline-size:100%;padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;letter-spacing:0}
 .fl-chip:empty{display:none}
+/* too tall for its room between the windshield and the displays (main.js placeWords), step by step: the state chip goes; the mission's
+   bar in small, its button beside its two lines; the «slower» notice goes; and for as long as the coach speaks the bar goes too. Under
+   the mixture's sheet nothing of it shows */
+.fl-mstack[data-fit] .fl-chip,.fl-mstack[data-fit~="slow"] .fl-slow,.fl-mstack[data-fit~="alone"]:has(> :is(.fl-coach,.fl-shint):not([hidden])) > .fl-mtop{display:none}
+.fl-mstack[data-fit~="snug"]{gap:2px}
+.fl-mstack[data-fit~="snug"]:not([data-fit~="alone"]) > .fl-mtop:not(:empty,[hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+.fl-mstack[data-fit~="snug"] > .fl-mtop{padding-block:1px;padding-inline:8px;font-size:13px;line-height:1.35}
+.fl-mstack[data-fit~="snug"] .fl-mt-take{grid-column:2;grid-row:1/span 2;padding-inline:8px;font-size:13px}
+.fl-mstack[data-fit~="snug"] > .fl-slow{padding-block:0}
+.fl-mstack[data-fit~="snug"] > .fl-coach{gap:6px;padding-block:3px;padding-inline:8px;font-size:13px;line-height:1.4}
+.fl-mstack[data-fit~="alone"] .fl-co-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.fl-mstack.off{visibility:hidden}
 .fl-shint{max-inline-size:100%;display:grid;gap:8px;justify-items:start;padding-block:10px;padding-inline:14px;border:1px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);font-size:15px;line-height:1.55;text-align:start}
 .fl-shint[data-kind="park"]{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .fl-shint p,.fl-shint ol{margin:0;color:var(--ink)}

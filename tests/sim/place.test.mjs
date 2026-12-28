@@ -1,7 +1,19 @@
-// site/v2/flight/place.js: the floating card is on the stage, on the side away from the control and never over it
+// site/v2/flight/place.js: the floating card is on the stage, on the side away from the control and never over it; in «طيران» the
+// mixture's sheet and the words keep off the runway, the displays and the brakes
 import test from "node:test";
 import assert from "node:assert/strict";
-import { floatBox, latinParts } from "../../site/v2/flight/place.js";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { makeParams } from "../../sim/params.js";
+import { createLayout } from "../../site/v2/flight/layout.js";
+import { flyFrame, flyGeom, handZones } from "../../site/v2/flight/flyframe.js";
+import { floatBox, stripRoom, sheetRoom, latinParts } from "../../site/v2/flight/place.js";
+
+const J = (p) => JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8"));
+const geom = flyGeom(createLayout(makeParams(J("data/c172s-training-values.json")), J("data/cockpit-controls.json"), { variant: "2023+" }));
+// the stages inside the app with the drawer closed (flyframe.test.mjs APP): 390x844, 390x664, 375x667, 360x640, 375x553, 360x568, 667x375, 740x360, 844x390,
+// 820x1180, 1180x820, 1440x900; the page alone is higher
+const FLY = [[390, 646], [390, 466], [375, 469], [360, 442], [375, 355], [360, 370], [344, 442], [667, 324], [740, 309], [844, 339], [820, 1003], [1180, 643], [1440, 743], [390, 785], [360, 533]];
 
 const STAGES = [[390, 560], [390, 740], [360, 540], [844, 338], [740, 306], [1180, 716], [1440, 796], [885, 716]];
 const over = (a, b) => a.x < b.x + b.w - 1e-9 && b.x < a.x + a.w - 1e-9 && a.y < b.y + b.h - 1e-9 && b.y < a.y + a.h - 1e-9;
@@ -28,6 +40,29 @@ test("a display of the panel: beside it where there is room, over its far edge o
 test("no control (a sheet of the flight controls): on the stage, at its start side", () => {
   const l = floatBox({ w: 1180, h: 716 }), u = floatBox({ w: 390, h: 560 });
   assert.equal(l.side, "right"); assert.equal(u.side, "above");
+});
+
+test("the mixture's sheet in flight: on the stage, under the windshield, never on a display, the brakes, the rudder or the yoke; the levers are its last resort", () => {
+  for (const [w, h] of FLY) for (const hand of ["right", "left"]) {
+    const f = flyFrame({ w, h, top: 0, lens: true, geom }), z = handZones(f, hand), b = sheetRoom(f, z), n = `${w}x${h} ${hand} ${JSON.stringify(b)}`;
+    assert.ok(b.ok && b.w >= 130 && b.h >= 96, "big enough " + n);
+    assert.ok(b.x >= 0 && b.x + b.w <= w && b.y >= f.glare && b.y + b.h <= h, "under the windshield, on the stage " + n);
+    for (const k of ["pfd", "mfd"]) assert.ok(!over(b, f[k]), `on the ${k} ${n}`);
+    const on = Object.keys(z).filter((k) => over(b, z[k]));
+    for (const k of ["yoke", "rudder", "brakeL", "brakes", "brakeR"]) assert.ok(!on.includes(k), `on ${k} ${n}`);
+    if (!f.tight) assert.deepEqual(on, [], "on a control " + n);
+    assert.match(b.room, /^(row|col|stack)( lean)?( snug)?$/); if (f.cls !== "upright") assert.match(b.room, /^row/, n);
+  }
+});
+
+test("the words' strip in flight: between the windshield and the displays, clear of the controls, wide enough to read", () => {
+  for (const [w, h] of FLY) for (const hand of ["right", "left"]) {
+    const f = flyFrame({ w, h, top: 0, lens: true, geom }), z = handZones(f, hand), s = stripRoom(f, z), n = `${w}x${h} ${hand} ${JSON.stringify(s)}`;
+    assert.ok(s.w >= 170 && s.h >= 80 && s.y >= f.glare && s.x >= 0 && s.x + s.w <= w, n);
+    for (const b of [f.pfd, f.mfd, ...Object.values(z)]) assert.ok(!over(s, b), n);
+  }
+  const f = flyFrame({ w: 1180, h: 643, top: 0, lens: true, geom });
+  assert.equal(stripRoom(f).w, 1180, "the whole width with the controls hidden");
 });
 
 test("latinParts: the Latin names and numbers apart, nothing lost", () => {
