@@ -10098,5 +10098,396 @@
   "loc": "5-3-8 j 8 (a) (1) [a], p. 5-3-38",
   "status": "verified",
   "note": "أقل سرعة توصي بها AIM لكل الطائرات ثابتة الجناح في نمط الانتظار، لتقليل أثر الريح: at or above 90 KIAS. توصية، وليست حداً في دليل 172S"
+ },
+ {
+  "key": "wb.sample_empty",
+  "value": 1642,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 1 في الجدول: وزن الطائرة الفارغة الأساسي"
+ },
+ {
+  "key": "wb.sample_empty_moment",
+  "value": 62.6,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 1 في الجدول"
+ },
+ {
+  "key": "wb.sample_fuel",
+  "value": 180,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 2 في الجدول: الوقود المخفّض (30 غالوناً)"
+ },
+ {
+  "key": "wb.sample_fuel_table_moment",
+  "value": 8.6,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 2 في الجدول"
+ },
+ {
+  "key": "wb.sample_front",
+  "value": 340,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 3 في الجدول: الطيار والراكب الأمامي"
+ },
+ {
+  "key": "wb.sample_front_moment",
+  "value": 12.6,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 3 في الجدول"
+ },
+ {
+  "key": "wb.sample_taxi",
+  "value": 8,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 8 في الجدول: وقود التشغيل والتدرج والتجربة، مطبوع بإشارة سالب"
+ },
+ {
+  "key": "wb.sample_taxi_moment",
+  "value": 0.4,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "السطر 8 في الجدول، مطبوع بإشارة سالب"
+ },
+ {
+  "key": "phak.ldgx_tail_book",
+  "value": 2240,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "الرقم المطبوع بعد زيادة الريح: أضاف الكتاب 320 قدماً، أي عشرين بالمئة من التقدير الأول، مع أن جملته تقول إن الزيادة على التقدير بعد زيادة السرعة"
+ },
+ {
+  "key": "power.ex_imep",
+  "value": 165,
+  "unit": "psi",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "verified",
+  "note": "محسوب من بقية أرقام المثال المطبوعة: 12 أسطوانة، ونصف الدورات. الصفحة تطبع 1.65 وجوابها المطبوع (1,069 حصاناً) لا يخرج إلا بـ165، فالفاصلة العشرية خطأ طباعة",
+  "calc": "power.ex_ihp * unit.hp_ftlb_min / (power.ex_stroke * power.ex_area * power.ex_rpm / 2 * 12)"
+ },
+ {
+  "key": "awh.close_rate",
+  "value": 2.5,
+  "unit": "°C per 1,000 ft",
+  "source_id": "AWH",
+  "loc": "Chapter 12, p. 12-2",
+  "status": "verified",
+  "note": "محسوب: الفرق بين المعدلين المطبوعين؛ وPHAK صفحة 12-14 تعطي 4.4 °F وهو قريب جداً منه",
+  "calc": "awh.dry_rate - awh.dew_rate"
+ },
+ {
+  "key": "perf.stop_sum_ex",
+  "value": 1535,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii; method: AFH Chapter 6, Rejected Takeoff/Engine Failure, p. 6-14",
+  "status": "verified",
+  "note": "محسوب: مجموع perf.to_ground_roll وperf.ldg_ground_roll المطبوعين في الصفحة: 960 + 575 = 1535. الطريقة من AFH: جمع مسافتي الدرج يعطي تقديراً جيداً لما يلزم للتسارع ثم التوقف. الشروط هي شروط الرقمين: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح",
+  "calc": "perf.to_ground_roll + perf.ldg_ground_roll"
+ },
+ {
+  "key": "phak.cr5_b_kt",
+  "value": 101,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "محسوب: من الرقم المطبوع: 116 mph على 1.15 = 100.9",
+  "calc": "phak.cr5_b_tas / phak.nm_in_sm"
+ },
+ {
+  "key": "phak.crmid_alt",
+  "value": 6250,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "محسوب: منتصف 5000 و7500 = 6250",
+  "calc": "(phak.cr5_alt + phak.cr75_alt) / 2"
+ },
+ {
+  "key": "phak.crmid_tas",
+  "value": 114.5,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "محسوب: منتصف 116 و113 = 114.5",
+  "calc": "(phak.cr5_b_tas + phak.cr75_b_tas) / 2"
+ },
+ {
+  "key": "phak.crmid_gph",
+  "value": 6.8,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "محسوب: منتصف 6.9 و6.7 = 6.8",
+  "calc": "(phak.cr5_b_gph + phak.cr75_b_gph) / 2"
+ },
+ {
+  "key": "phak.ldgx_tail",
+  "value": 2304,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "محسوب: 1920 × 1.2 = 2304. الكتاب يقول إن الزيادة على التقدير بعد زيادة السرعة، لكنه يضيف 320 (عشرين بالمئة من 1600) فيطبع 2,240",
+  "calc": "phak.ldgx_speed * (1 + phak.ldgx_pct / 100)"
+ },
+ {
+  "key": "phak.ldgx_total",
+  "value": 3304,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "محسوب: 2304 + 1000 = 3304؛ المطبوع 3,240 للسبب نفسه",
+  "calc": "phak.ldgx_tail + phak.ldgx_late"
+ },
+ {
+  "key": "phak.ldgx_left",
+  "value": 196,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "محسوب: 3500 - 3304 = 196؛ المطبوع 260 للسبب نفسه",
+  "calc": "phak.ldgx_runway - phak.ldgx_total"
+ },
+ {
+  "key": "awh.fb_mid_alt",
+  "value": 7500,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: منتصف المستويين 6000 و9000 المطبوعين في المثال",
+  "calc": "(6000 + 9000) / 2"
+ },
+ {
+  "key": "awh.fb_mid_dir",
+  "value": 185,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "(awh.fb_dir6 + awh.fb_dir9) / 2"
+ },
+ {
+  "key": "awh.fb_mid_spd",
+  "value": 13.5,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "(awh.fb_spd6 + awh.fb_spd9) / 2"
+ },
+ {
+  "key": "awh.fb_mid_temp",
+  "value": 3,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "(awh.fb_temp6 + awh.fb_temp9) / 2"
+ },
+ {
+  "key": "awh.fb_8k_alt",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: ثلثا الطريق بين المستويين 6000 و9000 المطبوعين في المثال",
+  "calc": "6000 + (9000 - 6000) * 2 / 3"
+ },
+ {
+  "key": "awh.fb_8k_dir",
+  "value": 190,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "awh.fb_dir6 + (awh.fb_dir9 - awh.fb_dir6) * 2 / 3"
+ },
+ {
+  "key": "awh.fb_8k_spd",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "awh.fb_spd6 + (awh.fb_spd9 - awh.fb_spd6) * 2 / 3"
+ },
+ {
+  "key": "awh.fb_8k_temp",
+  "value": 2,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "محسوب: من المستويين المجاورين في المثال المطبوع في الصفحة، وليس قيمة مطبوعة",
+  "calc": "awh.fb_temp6 + (awh.fb_temp9 - awh.fb_temp6) * 2 / 3"
+ },
+ {
+  "key": "bag.arm_gap",
+  "value": 28,
+  "unit": "in",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-5, Loading Arrangements, p. 6-13",
+  "status": "verified",
+  "note": "محسوب: bag.area2_arm ناقص bag.area1_arm، وليس رقماً مطبوعاً",
+  "calc": "bag.area2_arm - bag.area1_arm"
+ },
+ {
+  "key": "bag.shift_cg",
+  "value": 0.55,
+  "unit": "in",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-5, Loading Arrangements, p. 6-13",
+  "status": "verified",
+  "note": "محسوب: بعلاقة نقل الوزن (PHAK p. 10-11): bag.area2_max ضرب bag.arm_gap مقسوماً على weight.max_takeoff_landing، مقرّب، وليس رقماً مطبوعاً",
+  "calc": "bag.area2_max * bag.arm_gap / weight.max_takeoff_landing"
+ },
+ {
+  "key": "wb.sample_to_cg",
+  "value": 44.2,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: wb.sample_to_moment ضرب ألف مقسوماً على وزن الإقلاع في الجدول، مقرّب",
+  "calc": "wb.sample_to_moment * 1000 / weight.max_takeoff_landing"
+ },
+ {
+  "key": "wb.sample_fuel_left",
+  "value": 172,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: وقود الجدول ناقص وقود التشغيل والتدرج",
+  "calc": "wb.sample_fuel - wb.sample_taxi"
+ },
+ {
+  "key": "wb.sample_fuel_moment",
+  "value": 8.2,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: عزم وقود الجدول ناقص عزم وقود التشغيل والتدرج",
+  "calc": "wb.sample_fuel_table_moment - wb.sample_taxi_moment"
+ },
+ {
+  "key": "wb.sample_end_weight",
+  "value": 2378,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: وزن الإقلاع ناقص wb.sample_fuel_left",
+  "calc": "weight.max_takeoff_landing - wb.sample_fuel_left"
+ },
+ {
+  "key": "wb.sample_end_moment",
+  "value": 104.6,
+  "unit": "lb-in/1000",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: wb.sample_to_moment ناقص wb.sample_fuel_moment",
+  "calc": "wb.sample_to_moment - wb.sample_fuel_moment"
+ },
+ {
+  "key": "wb.sample_end_cg",
+  "value": 44.0,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: wb.sample_end_moment ضرب ألف مقسوماً على wb.sample_end_weight، مقرّب",
+  "calc": "wb.sample_end_moment * 1000 / wb.sample_end_weight"
+ },
+ {
+  "key": "wb.two_burn",
+  "value": 40,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "كمية اخترناها للمثال، أقل من الوقود القابل للاستعمال، وليست رقماً مطبوعاً",
+  "example": true
+ },
+ {
+  "key": "wb.two_cg_to",
+  "value": 39.3,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: صف الطائرة الفارغة وصف المقعدين الأماميين من الجدول، مع fuel.usable عند cg.fuel_arm، مقرّب",
+  "calc": "((wb.sample_empty_moment + wb.sample_front_moment) * 1000 + fuel.usable * fuel.avgas_lb_per_gal * cg.fuel_arm) / (wb.sample_empty + wb.sample_front + fuel.usable * fuel.avgas_lb_per_gal)"
+ },
+ {
+  "key": "wb.two_cg_ldg",
+  "value": 38.3,
+  "unit": "in aft of datum",
+  "source_id": "NAV3-IM",
+  "loc": "Section 6, Figure 6-3, Sample Loading Problem, p. 6-10",
+  "status": "verified",
+  "note": "محسوب: التحميل السابق بعد طرح wb.two_burn بوزنه وعزمه، مقرّب",
+  "calc": "((wb.sample_empty_moment + wb.sample_front_moment) * 1000 + (fuel.usable - wb.two_burn) * fuel.avgas_lb_per_gal * cg.fuel_arm) / (wb.sample_empty + wb.sample_front + (fuel.usable - wb.two_burn) * fuel.avgas_lb_per_gal)"
+ },
+ {
+  "key": "frat.ex_evening",
+  "value": 18,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "status": "verified",
+  "note": "محسوب: من نقاط الشكل: 2+2+3+3+3+3+2 = 18 (وصفر للخرائط والوزن والأداء)",
+  "calc": "frat.sleep_poor + frat.feel_off + frat.wx_middle + frat.day_bad + frat.night + frat.rush + frat.no_brief"
+ },
+ {
+  "key": "frat.ex_morning",
+  "value": 5,
+  "unit": "",
+  "source_id": "RMH",
+  "loc": "Chapter 3, Figure 3-6, p. 3-10",
+  "status": "verified",
+  "note": "محسوب: من نقاط الشكل: طقس متوسط 3 + نهار 1 + لا استعجال 1 = 5",
+  "calc": "frat.wx_middle + frat.daylight + frat.no_hurry"
  }
 ]

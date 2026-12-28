@@ -549,7 +549,7 @@ LAB.aoa_stall=function(P){
       if(i<n-1){ var ax2=x-2, ay2=cyb; if(st.cbo&&i>=1) ln(g,[[ax2,ay2],[ax2-8,ay2]],K.alpha(C.muted,0.4),2,[2,2]); else K.flow(g,[[ax2,ay2],[ax2-8,ay2]],st.t,i<2?C.sys:C.gear,2,{v:run||i===0?20:0}); } }
     if(!M.ph) K.tx(g,AO.cables,M.pad+4,y1+h1-M.sm*0.4,{c:C.muted,s:M.sm,a:"left",mw:W*0.4});
   }
-  function preqF(v,fl){ var vs=fl?(wr?wr[0]:44):(gr?gr[0]:54), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
+  function preqF(v,fl){ var vs=fl?(wr?wr[0]:47):(gr?gr[0]:54), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
   function drawSlow(g,W,H,st,C,M){
     var vs=st.fl?(wr?wr[0]:0):(gr?gr[0]:0), vm=vs*1.3, sp=st.sd, back=st.spd<vm, hn=st.spd<vs*1.09;
     var y0=head(g,W,C,M,AO.capSl,back?AO.back:AO.fSl1,{line:back?C.fuel:C.accent,tag:G.rel});
@@ -2156,7 +2156,7 @@ LAB.abnormal_flight=function(P){
   else { ctl.push({k:"v",ar:AB.v,min:60,max:175,step:1,v:100,f:function(v){ return nf(v)+" KIAS"; }},{k:"cd",ar:AB.cond,min:0,max:2,step:1,v:0,f:function(v){ return CONDS[v|0]; }},
       {k:"fl",ar:AB.fl,min:0,max:2,step:1,v:0,f:function(v){ return v===0?AB.up0:v===1?(F10?nf(F10)+"°":"1"):(F30?nf(F30)+"°":"2"); }}); tog.push({k:"kt",ar:AB.kit,v:false}); eq=[AB.posG,AB.dLevel]; }
 
-  function flapDeg(stage){ return stage>=3?(F30!=null?F30:44):stage>=2?(F20!=null?F20:26):stage>=1?(F10!=null?F10:13):0; }
+  function flapDeg(stage){ return stage>=3?(F30!=null?F30:47):stage>=2?(F20!=null?F20:26):stage>=1?(F10!=null?F10:13):0; }
   function flapC(s){ return s<=1?s*flapDeg(1):s<=2?lerp(flapDeg(1),flapDeg(2),s-1):lerp(flapDeg(2),flapDeg(3),Math.min(1,s-2)); }
   function flapTxt(stage){ var d=stage>=3?F30:stage>=2?F20:stage>=1?F10:0; return stage===0?AB.up0:d?nf(d)+"°":G.poh; }
   function gsv(c){ return c===-2?(VBL!=null?VBL:64):c===-3?(VY!=null?VY:66):VT; }

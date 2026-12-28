@@ -72,7 +72,7 @@
 - الفحص: skill `checking-rtl-ui`.
 
 ## قواعد المحتوى والأرقام
-- كل رقم بوحدة في درس أو قطعة = `{{fact:key}}` (يُعرض «القيمة الوحدة»). لا مفتاح بلا مصدر. المقترح الجديد في `content/facts.d/<ID>.json` بحالة `needs_review` فقط.
+- كل رقم بوحدة في درس أو قطعة = `{{fact:key}}` (يُعرض «القيمة الوحدة»). لا مفتاح بلا مصدر. المقترح الجديد في `content/facts.d/<ID>.json` بحالة `needs_review` فقط. الرقم المحسوب من أرقام مطبوعة يدخل `c172s.json` مع معادلته (`calc`) من حقائق `verified`، والمدقق يعيد الحساب.
 - وثائق FAA/eCFR تُترجم وتُكيَّف مع ذكر المصدر؛ وثائق Cessna/Garmin/Lycoming حقائق فقط بكلماتنا. لا P/N ولا عزوم ولا توترات.
 - الدروس المولَّدة `draft` حتى مراجعة بشرية؛ الإنتاج لا يعرض المسودات (`PUBLISH_DRAFTS`).
 - **الإنجليزي (`*_en`)**: لكل نص عربي X في درس أو قطعة أو `cockpit.json` أو `cockpit-modes.json` أخ إنجليزي في نفس الملف: `_ar` ← `_en` (`summary_en`، `description_en`، `step_en`) أو `X_en` إذا ما بيه `_ar` (`text_en`، `items_en`، `checklist_steps_en`). القوائم بنفس الطول، ونفس رموز `{{fact:key}}`، بلا حرف عربي ولا رقم غير موجود بالعربي؛ `needs_review` و`sources` و`note` لا تُترجم، و`title_en`/`name_en` من الكتالوج. كل `*_en` مدفوع أو عام مثل عربيه بالضبط (`paid.mjs`، `c172_gen`، `leak.cjs`). التطبيق بالإنجليزي يعرضه، والنص بلا إنجليزي يبقى عربياً (`lang="ar" dir="rtl"`) مع سطر «Arabic only for now» فقط عند وجوده. validate:content يحسب `en_missing` (تحذير) ويرفض الإنجليزي المخالف (خطأ)؛ `--en-required` يجعل الناقص خطأ.

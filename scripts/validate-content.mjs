@@ -51,6 +51,13 @@ const uniq = (arr, what) => { const s = new Set(); for (const x of arr) { if (s.
 const FK = new Map(FACTS.map((f) => [f.key, f])), SID = new Map(SOURCES.map((s) => [s.id, s])), GID = uniq(GLOSS.map((g) => g.id), "glossary"), PID = new Set(PCAT.map((p) => p.id));
  uniq(SOURCES.map((s) => s.id), "sources");
 for (const f of FACTS) if (!SID.has(f.source_id)) err("facts", `${f.key}: unknown source ${f.source_id}`);
+// a value we work out (calc: a sum over the keys of other facts) is verified only as long as the sum, done again here, gives it to its last printed
+// decimal, and every number that goes into it is itself verified; a quantity chosen for an example (example: true) is no printed number, and its note says so
+for (const f of FACTS) { if (f.example && !/للمثال/.test(f.note)) err("facts", `${f.key}: the note of a chosen example must say «للمثال»`); if (!f.calc) continue;
+  if (f.status !== "verified" || !f.note.startsWith("محسوب")) err("facts", `${f.key}: a calculated fact is verified and its note starts with «محسوب»`);
+  const bad = [], sum = f.calc.replace(/[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+/g, (k) => { const g = FK.get(k), v = g && g.status === "verified" && k !== f.key ? Number(g.value) : NaN; if (!Number.isFinite(v)) bad.push(k); return `(${v})`; });
+  if (bad.length || !/^[\d.+*/() -]+$/.test(sum)) { err("facts", `${f.key}: its sum uses ${bad.join(", ") || "something else than numbers and facts"}: only verified numbers go into a calculated fact`); continue; }
+  const r = Function(`"use strict";return (${sum});`)(), dec = (String(f.value).split(".")[1] || "").length; if (!(Math.abs(r - Number(f.value)) <= 0.5 * 10 ** -dec + 1e-9)) err("facts", `${f.key}: ${f.calc} = ${r}, not ${f.value}`); }
 const pricing = rd("config/pricing.json");
 for (const s of SECTIONS) { const p = pricing.sections?.[String(s.id)]; if (!p || ![10, 15, 20].includes(p.price_usd)) err("config/pricing.json", `section ${s.id}: price missing`); }
 if (pricing.sections?.["1"]?.price_usd !== 10 || pricing.sections?.["2"]?.price_usd !== 15 || pricing.sections?.["3"]?.price_usd !== 20) err("config/pricing.json", "USD prices must be 10 / 15 / 20");
@@ -101,7 +108,7 @@ function common(doc, where, opts = {}) {
 // elt.freqs_im; a value ending a sentence, «… هي 1E10.», counts too), no number with a unit, no year. A fact's value is an error
 // everywhere (the cockpit, the lessons, the part cards). A number with a unit or a year is an error for content/c172/cockpit.json and a
 // warning (--warn) for the lessons and part cards, where such a year is mostly an edition or a designation («IM 2004», «2024-T3»).
-const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x) && x !== "172");   // 172 in a claim is the airplane's name (a weight of 172 lb would still be caught as a number with a unit)
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x));
 const VERPARTS = new Set(FACTS.filter((f) => f.status === "verified").flatMap(valParts));
 const NVRE = FACTS.filter((f) => f.status !== "verified").map((f) => [f.key, valParts(f).filter((x) => !VERPARTS.has(x))])
   .filter(([, p]) => p.length).map(([k, p]) => [k, new RegExp(p.map((x) => `(?<![\\w]|\\d\\.)${reEsc(x)}(?![\\w]|\\.\\d)`).join("|"))]);

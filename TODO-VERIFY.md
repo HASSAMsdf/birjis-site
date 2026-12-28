@@ -1420,3 +1420,16 @@
 - `P294`: site/v2/motion/scenes/stop_then_return.js (the writer's first picture, untracked) is no longer used by any lesson. I did not delete it: remove it before tools/motion/index.mjs runs, or it enters the scene list for nothing. The GI 275 text rests on the registry (CAP172S) only; the 172S book in the library is older. Handbook conflicts: NAV3-IM p. 7-60 puts the standby attitude indicator below the MFD, p. 7-11 below the audio panel (the lesson follows 7-11); IFH p. 11-6 gives 19 V and NAV3-IM 20 V for the standby battery (no voltage in the lesson).
 - `P295`: The key ils.gs_angle and the terms «محدد المدرج»، «ارتفاع القرار»، «قطع الاقتراب» wait for the owner's review. In the picture the localizer is cyan only to tell it from the glide slope; on the real display both are green (the text says green). Handbook conflict, not used in the lesson: IFH p. 9-37 and AIM give different side offsets for the glide slope transmitter (400 to 600 ft against 250 to 650 ft).
 - `P296`: No newer G1000 book is in the library, so whether newer software guides the whole pattern is not confirmed (the lesson only says it may do more). hold.leg_time and hold.min_ias wait for the owner's review. The entry names and leg names are proposed translations. IFH p. 10-12 refers to AIM 5-3-7 for holding; the current paragraph is 5-3-8.
+
+## الأرقام المحسوبة بأمثلة الدروس (2026-12-28)
+
+كانت 32 قيمة بتسعة دروس (E144 وP145 وP195 وP222 وP223 وP227 وP279 وP280 وP283) تظهر للطالب «قيد التحقق» لأنها نتيجة حساب من أرقام مطبوعة، لا أرقاماً مطبوعة. القرار (قابل للرجوع، بصلاحية المالك العامة للبرومتات، ولم يُسأل عنه بعينه):
+
+- القيمة المحسوبة تحمل معادلتها بحقل `calc` في `content/facts/c172s.json`، والمدقق (`scripts/validate-content.mjs`) يعيد الحساب كل مرة من حقائق `verified` فقط، ويرفض البناء إن خالفت. ملاحظتها تبدأ بـ«محسوب».
+- `wb.two_burn` كمية اختارها الكاتب للمثال (`example: true`) وليست رقماً من مصدر.
+- بنود «قيد التحقق» في آخر هذه الدروس باقية كما هي وتقول إنها حسابنا وتنتظر مراجعاً بشرياً.
+- `P223`: الكتاب (PHAK p. 11-18) يكتب أن زيادة الريح على المسافة بعد زيادة السرعة، ثم يضيف 320 من المسافة الأولى ويطبع 2,240. الدرس يتبع القاعدة المكتوبة ويذكر الرقم المطبوع وسبب الفرق. ينتظر رأي طيار.
+- `E144`: الصفحة تطبع 1.65 والجواب المطبوع لا يخرج إلا بـ165، والمعادلة تثبت ذلك من بقية أرقام المثال.
+- صفوف جدول المثال (NAV3-IM Figure 6-3 p. 6-10: الطائرة الفارغة، الوقود، المقعدان الأماميان، وقود التدرج) قُرئت من صورة الصفحة ودخلت حقائق.
+
+كلمات توحّدت بين الدروس في اليوم نفسه: المرسل المجيب، دليل معلومات الطيران (AIP)، منحدر النزول، حلّل (Process)، الحشية، مفتاح الإلكترونيات، المغانيط، حواجز العجلات، الانحياز للاستمرار في الخطة. باقٍ بلا توحيد: اسم كتاب الصيانة العام (ثلاث صيغ في 31 موضعاً)، و«مؤشر الارتفاع» في E166 وP104 وP111 وP204.

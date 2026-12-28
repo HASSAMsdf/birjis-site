@@ -1,3 +1,0 @@
-[
- {"key": "perf.stop_sum_ex", "value": 1535, "unit": "ft", "source_id": "IM", "loc": "Introduction, Performance - Specifications, p. ii; method: AFH Chapter 6, Rejected Takeoff/Engine Failure, p. 6-14", "note": "مجموع perf.to_ground_roll وperf.ldg_ground_roll المطبوعين في الصفحة: 960 + 575 = 1535. الطريقة من AFH: جمع مسافتي الدرج يعطي تقديراً جيداً لما يلزم للتسارع ثم التوقف. الشروط هي شروط الرقمين: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح", "status": "needs_review"}
-]

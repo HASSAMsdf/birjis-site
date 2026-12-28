@@ -102,14 +102,14 @@
     "المدرج {{fact:phak.ldgx_runway}}. والمسافة المخططة من ارتفاع العبور إلى الوقوف {{fact:phak.ldgx_plan}}، بسرعة {{fact:phak.ldgx_v_plan}}. الخطة تأخذ أقل من نصف المدرج.",
     "عبر الطيار الارتفاع نفسه بعد أن مرّ من تحته {{fact:phak.ldgx_late}} من المدرج. هذه القطعة ضاعت قبل أن يبدأ الحساب.",
     "كانت سرعته {{fact:phak.ldgx_v_real}}. يضيف الكتاب {{fact:phak.ldgx_pct}} إلى المسافة المخططة: صارت {{fact:phak.ldgx_speed}}.",
-    "ومن خلفه ريح {{fact:phak.ldgx_wind}}. يضيف الكتاب {{fact:phak.ldgx_pct}} أخرى، وهذه المرة على المسافة الجديدة: صارت {{fact:phak.ldgx_tail}}.",
+    "ومن خلفه ريح {{fact:phak.ldgx_wind}}. يضيف الكتاب {{fact:phak.ldgx_pct}} أخرى، وهذه المرة على المسافة الجديدة: صارت {{fact:phak.ldgx_tail}}. ستجد المطبوع في الكتاب {{fact:phak.ldgx_tail_book}}، لأنه أخذ الزيادة من المسافة الأولى. نحن تبعنا قاعدته المكتوبة، وهي تعطي مسافة أطول.",
     "أضف القطعة الضائعة: المجموع {{fact:phak.ldgx_total}}. بقي من المدرج {{fact:phak.ldgx_left}} فقط، والمدرج مبتل."
    ],
    "items_en": [
     "The runway is {{fact:phak.ldgx_runway}}. The planned distance from the crossing height to the stop is {{fact:phak.ldgx_plan}}, at {{fact:phak.ldgx_v_plan}}. The plan takes less than half the runway.",
     "The pilot passed that height after {{fact:phak.ldgx_late}} of runway had gone by below. This piece was lost before the sum began.",
     "His speed was {{fact:phak.ldgx_v_real}}. The book adds {{fact:phak.ldgx_pct}} to the planned distance: it became {{fact:phak.ldgx_speed}}.",
-    "Behind him was a wind of {{fact:phak.ldgx_wind}}. The book adds another {{fact:phak.ldgx_pct}}, this time to the new distance: it became {{fact:phak.ldgx_tail}}.",
+    "Behind him was a wind of {{fact:phak.ldgx_wind}}. The book adds another {{fact:phak.ldgx_pct}}, this time to the new distance: it became {{fact:phak.ldgx_tail}}. The book prints {{fact:phak.ldgx_tail_book}}, because it took the increase from the first distance. We follow its written rule, which gives a longer distance.",
     "Add the lost piece: the total is {{fact:phak.ldgx_total}}. Only {{fact:phak.ldgx_left}} of runway is left, and the runway is wet."
    ]
   },
@@ -203,6 +203,7 @@
   "phak.ldgx_speed",
   "phak.ldgx_wind",
   "phak.ldgx_tail",
+  "phak.ldgx_tail_book",
   "phak.ldgx_total",
   "phak.ldgx_left",
   "perf.ldg_ground_roll",
