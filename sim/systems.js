@@ -599,7 +599,8 @@ export function createSystems(P, opts = {}) {
       S.cabinC += (cabinTarget() - S.cabinC) * (1 - Math.exp(-dt / cabinTau));
     }
 
-    const gal = env.held ? 0 : (S.eng.ff_gph * dt) / 3600;
+    // the still aircraft takes nothing out of its tanks, but the line behind a closed valve still runs dry: shutoff OFF stops its engine too
+    const burn = (S.eng.ff_gph * dt) / 3600, gal = env.held ? 0 : burn;
     if (S.eng.fuelPressure) {
       S.lineGal = lineFull;
       if (gal > 0) {
@@ -607,7 +608,7 @@ export function createSystems(P, opts = {}) {
         else if (sel === "RIGHT" || (sel === "BOTH" && rUse && !lUse)) S.fuelR = Math.max(unusable, S.fuelR - gal);
         else { S.fuelL = Math.max(unusable, S.fuelL - gal / 2); S.fuelR = Math.max(unusable, S.fuelR - gal / 2); }
       }
-    } else if (gal > 0 && S.lineGal > 0) S.lineGal = Math.max(0, S.lineGal - gal);
+    } else if (burn > 0 && S.lineGal > 0) S.lineGal = Math.max(0, S.lineGal - burn);
     S.lowL = S.fuelL < lowFuelGal ? S.lowL + dt : 0;
     S.lowR = S.fuelR < lowFuelGal ? S.lowR + dt : 0;
 

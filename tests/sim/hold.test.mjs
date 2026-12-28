@@ -127,6 +127,38 @@ test("released in a climb with an altitude armed: no captured mode, no wound-up 
   assert.equal(B.loop.sys.out.ap.vert.active, A.loop.sys.out.ap.vert.active);
 });
 
+test("held: what stops an engine stops it, in the unheld one's time, and the tanks and the hour meter stand", (t) => {
+  const unusable = P.v("fuel.per_tank") - P.v("fuel.usable_per_tank");
+  // the ramp with the engine running and the brake set; f = what the student does; → the seconds until it stops (null: it runs on)
+  const stop = (held, f, over) => {
+    const { hook, loop } = rig();
+    loop.setSys(createSystems(P, { controls: CONTROLS, variant: "2023+", seed: 1, start: "running", avionics: AV, world: W, env: { onGround: true, tas_ms: 0 }, ...over }));
+    hook.input({ park: "SET" });
+    hook.step(120);
+    if (held) loop.hold(true);
+    const o = loop.sys.out, f0 = { l: o.fuel.l_gal, r: o.fuel.r_gal, h: o.eng.hobbs_h };
+    f(loop.sys);
+    let s = 0;
+    while (loop.sys.out.eng.running && s < 300) { hook.step(60); s += 0.5; }
+    const e = loop.sys.out;
+    if (held) assert.deepEqual({ l: e.fuel.l_gal, r: e.fuel.r_gal, h: e.eng.hobbs_h }, f0, "no fuel out of the tanks, no hour metered");
+    return e.eng.running ? null : s;
+  };
+  const ways = {
+    "fuel shutoff OFF": [(s) => s.set("fuel.shutoff", "OFF")],
+    "mixture pulled": [(s) => s.set("eng.mixture", 0)],
+    "magnetos OFF": [(s) => s.set("eng.mags", "OFF")],
+    "selector on the empty tank": [(s) => s.set("fuel.selector", "LEFT"), { fuel_gal: [unusable, 20] }],
+  };
+  for (const [name, [f, over]] of Object.entries(ways)) {
+    const free = stop(false, f, over), held = stop(true, f, over);
+    t.diagnostic(`${name}: ${free} s, held ${held} s`);
+    assert.ok(free != null, `${name}: the unheld engine stops`);
+    assert.ok(held != null && Math.abs(held - free) <= Math.max(1, free * 0.05), `${name}: held ${held} s, unheld ${free} s`);
+  }
+  assert.equal(stop(true, () => {}), null, "left alone it runs on");
+});
+
 test("on the ground with the engine running: held it does not roll, released it rolls as it did", () => {
   const make = () => {
     const r = rig();

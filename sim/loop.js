@@ -29,8 +29,9 @@
 // loop.hold(on) / loop.held         the still aircraft of the cockpit's «explore» and «checklist» views (docs/cockpit-unify-contract.md
 //                                   §4): while held a step steps the systems alone (engine, electrics, avionics, displays live)
 //                                   with the env of the aircraft as it stands: nothing of the flight model, the air data's lags,
-//                                   the servos or the wind moves, loop.t stands, and no fuel is burnt, no hour metered and no
-//                                   flight time or distance counted (env.held, sim/systems.js and sim/avionics.js). The servos'
+//                                   the servos or the wind moves, loop.t stands, and no fuel leaves the tanks, no hour is metered
+//                                   and no flight time or distance counted (env.held, sim/systems.js and sim/avionics.js); what
+//                                   stops an engine stops it, the fuel shutoff once its line has run dry included. The servos'
 //                                   efforts read 0 there (no load to alert about, no autotrim) and stay as they were inside, so
 //                                   on release the flight goes on from the same attitude, speed, altitude and vertical speed with
 //                                   the same elevator; what the user moved meanwhile (throttle, flaps, trim, modes) acts from then.
