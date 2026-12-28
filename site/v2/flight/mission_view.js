@@ -295,8 +295,9 @@ function measuredHTML(c, P) {
 export function debriefHTML({ def, result, step = "self", self = null, texts = null, P, saved = null, next = null, mfd = null }) {
   const [nmAr, nmEn] = missionName(P, def), nx = next ? missionName(P, next) : null;
   const head = `<h2 id="flDbT"${en("Debrief: " + nmEn)}>التقييم: ${nmAr}</h2>`;
+  const out = `<button type="button" class="btn ghost fl-out" data-out${en("Back")}>رجوع</button>`;   // the bar's way out, under this dialog (flight.css shows it where the bar has one)
   if (step === "self") {
-    return `${head}<p id="flDbD"${en("Before the grade: how did you fly?")}>قبل الدرجة: كيف كان طيرانك برأيك؟</p><div class="fl-db-self" role="group" aria-labelledby="flDbD">${SELF.map(([k, ar, e]) => `<button type="button" class="btn ghost" data-self="${k}"${en(e)}>${esc(ar)}</button>`).join("")}</div>`;
+    return `${head}<p id="flDbD"${en("Before the grade: how did you fly?")}>قبل الدرجة: كيف كان طيرانك برأيك؟</p><div class="fl-db-self" role="group" aria-labelledby="flDbD">${SELF.map(([k, ar, e]) => `<button type="button" class="btn ghost" data-self="${k}"${en(e)}>${esc(ar)}</button>`).join("")}</div>${out}`;
   }
   const r = result || { points: null, grade: null, criteria: [] };
   const judged = (r.criteria || []).filter((c) => c.rule_id !== "not_judged");
@@ -316,5 +317,5 @@ export function debriefHTML({ def, result, step = "self", self = null, texts = n
   const log = saved == null ? "" : saved.ok ? `<p class="fl-db-log">كُتبت الرحلة في دفتر الطيار${saved.stamp ? ' <span class="fl-log-stamp">مختومة: الطائرة مؤمّنة</span>' : ""}.</p>` : `<p class="fl-db-log fl-log-warn">تعذّر حفظ الرحلة في دفتر الطيار على هذا الجهاز.</p>`;
   return `${head}<div class="fl-db-top"><span class="fl-db-g fl-log-g fl-log-g-${esc(String(g).toLowerCase())}" aria-label="الدرجة ${esc(g)}">${ltr(g)}</span><div><p class="fl-db-pts">${isNum(r.points) ? `${ltr(`${NF0.format(r.points)}/100`)} نقطة` : ""}${GRADE_AR[g] ? ` · ${esc(GRADE_AR[g])}` : ""}</p>${selfW ? `<p class="fl-log-note">قيّمت طيرانك: ${esc(selfW)}</p>` : ""}${r.aids ? `<p class="fl-log-note">استعملت المساعدة ${ltr(NF0.format(r.aids))} ${r.aids === 1 ? "مرة" : "مرات"}.</p>` : ""}</div></div>
 <ul class="fl-db-list">${rows || '<li class="fl-db-c" data-st="ok">لم يُقَس شيء في هذه الرحلة.</li>'}</ul>${quiet.length ? `<p class="fl-log-note">حدود الطائرة والمحرك: لم تتجاوز أياً منها (${ltr(String(quiet.length))}).</p>` : ""}${notJudged ? `<p class="fl-log-note">${ltr(String(notJudged))} ${notJudged === 1 ? "معيار لم يُقَس" : "معايير لم تُقَس"} في هذه الرحلة.</p>` : ""}
-${tip}${log}<div class="fl-db-btns"><button type="button" class="btn" data-db-again${en("Again")}>أعد</button>${next ? `<button type="button" class="btn ghost" data-db-next="${esc(next.id)}"${en("Next: " + nx[1])}>التالي: ${nx[0]}</button>` : `<button type="button" class="btn ghost" data-db-log${en("Logbook")}>دفتر الطيار</button>`}<button type="button" class="btn ghost" data-db-leave${en("Scenarios")}>السيناريوهات</button></div>`;
+${tip}${log}<div class="fl-db-btns"><button type="button" class="btn" data-db-again${en("Again")}>أعد</button>${next ? `<button type="button" class="btn ghost" data-db-next="${esc(next.id)}"${en("Next: " + nx[1])}>التالي: ${nx[0]}</button>` : `<button type="button" class="btn ghost" data-db-log${en("Logbook")}>دفتر الطيار</button>`}<button type="button" class="btn ghost" data-db-leave${en("Scenarios")}>السيناريوهات</button>${out}</div>`;
 }

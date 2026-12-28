@@ -12,7 +12,8 @@
 //   - no WebGL, and WebGL lost while the cockpit is open: a plain message, «أعد المحاولة» and the lessons' link; the app hears lost
 //   - the logbook: a free flight is in it as soon as the app hides the cockpit, the page goes away or the list opens, once, and it is the
 //     same entry when it goes on after; a cockpit that never flew writes nothing; hidden before the sign-in answer, no flight starts
-//   - what stands in the way of a route: the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»
+//   - what stands in the way of a route: the crash box and the debrief go when a view, an element or a place is asked for (and stay for the cockpit as it was left), with «رجوع» in them on a short frame;
+//     the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
 // usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
@@ -296,12 +297,40 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const pg = await open(844, 390, true, { modes: { checklist: ['fuel_selector', 'flap_lever_indicator', 'ignition_switch'].map(step) } }), t = pg._tag;
     const now = () => E(pg, () => { const F = window.__flight, s = window.__ck.state(), on = (q) => { const e = document.querySelector(q); return !!e && !e.hidden && e.getClientRects().length > 0; };
       return { view: s.view, start: s.start, mission: s.mission, held: s.held, paused: s.paused, crash: on('.fl-crash'), db: on('.fl-debrief'), bar: !document.querySelector('.fl-bar').inert, card: F.state().card, cam: F.state().fly.cam, walk: !!(F.walk && F.walk.isOpen), over: F.over(), drawer: F.drawer(), preset: F.state().preset, rpm: Math.round(F.sys.out.eng.rpm), hint: on('.fl-shint') ? document.querySelector('.fl-shint').textContent : '' }; });
-    // ---- a mission's walk-around: a look at «استكشاف» and back
+    const clear = (x) => !x.crash && !x.db && x.bar && !x.paused;
+    const out = async (box) => {   // «رجوع» of the box, whole, 44 px at least, and it says exit
+      const n = (await msgs(pg, 'exit')).length, b = await E(pg, (q) => { const e = document.querySelector(q + ' [data-out]'); if (!e || !e.offsetParent) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), in: r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }, box);
+      if (b) { await press(pg, box + ' [data-out]'); await pg.waitForTimeout(150); }
+      ok(b && b.t === 'رجوع' && b.w >= 44 && b.h >= 44 && b.in && (await msgs(pg, 'exit')).length === n + 1, `${t}: «رجوع» in ${box}, over a bar that is not to be touched: the app hears exit ${JSON.stringify(b)}`);
+    };
+    // ---- a crash
+    const crash = async () => { await show(pg, { view: 'fly', start: 'cruise' }); await E(pg, () => window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 })); return until(pg, () => window.__flight.state().fly.crash, null, 60000); };
+    ok(await crash(), `${t}: a crash in the free flight`); await pg.waitForTimeout(200); await shot(pg, 'crash');
+    await out('.fl-crash');
+    await E(pg, () => window.__ck.hide()); await show(pg, {}); const k0 = await now(); await show(pg, { view: 'fly' }); const k1 = await now();
+    ok(k0.crash && k1.crash && k1.view === 'fly', `${t}: the cockpit as it was left still says the crash`);
+    await show(pg, { screen: 'scenarios' }); await until(pg, () => window.__flight.over() === 'scenarios', null, 5000);
+    const kl = await E(pg, () => { const e = document.querySelector('.fl-over'), r = e.getBoundingClientRect(); return { top: e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)), inert: !!e.closest('[inert]'), n: e.querySelectorAll('button').length }; });
+    ok(kl.top && !kl.inert && kl.n > 3, `${t}: a list asked for after the crash lies over its box and can be used ${JSON.stringify(kl)}`); await pg.keyboard.press('Escape');
+    await E(pg, () => window.__ck.hide()); await show(pg, { view: 'explore', hl: ['flap_lever_indicator'] }); await pg.waitForTimeout(500);
+    const k2 = await now(); await shot(pg, 'crash-lesson');
+    ok(clear(k2) && k2.view === 'explore' && k2.held && k2.card === 'flaps' && k2.rpm > 500, `${t}: a lesson's element after the crash: the held cockpit with its card, no box over it ${JSON.stringify(k2)}`);
+    await crash(); await show(pg, { view: 'check' }); const k3 = await now();
+    ok(clear(k3) && k3.view === 'check' && k3.drawer, `${t}: the checklist after a crash: no box over it ${JSON.stringify(k3)}`);
+
+    // ---- a mission's walk-around: a look at «استكشاف» and back; then its debrief
     const walk = (on) => until(pg, (o) => !!(window.__flight.walk && window.__flight.walk.isOpen) === o, on, 15000);
     await show(pg, { view: 'fly', mission: 'm0_walkaround' }); ok(await walk(true), `${t}: the walk-around mission opens outside`);
     await press(pg, '.fl-views [data-view="explore"]'); await pg.waitForTimeout(300); const w0 = await now(), w0t = await E(pg, () => { const e = document.querySelector('.fl-toast'); return e.hasAttribute('data-on') ? e.textContent : ''; });
     await press(pg, '.fl-views [data-view="fly"]'); const back = await walk(true), w1 = await now();
     ok(!w0.walk && w0.cam === 'cockpit' && !/لم تكتمل/.test(w0t) && back && w1.view === 'fly' && w1.cam === 'chase' && w1.mission === 'm0_walkaround', `${t}: «استكشاف» goes to the seat («${w0t}»), «طيران» back to the walk-around ${JSON.stringify(w1)}`);
+    await E(pg, () => { const M = window.__flight.mission, s = M.state().walk; for (const a of ['cabin', 'tail', 'wing_r', 'nose', 'wing_l']) M.walk(a); for (const c of s.covers) M.fix(c); M.board(); });
+    ok(await until(pg, () => window.__flight.mission.debrief() && window.__flight.mission.debrief().open, null, 15000), `${t}: the mission's debrief`); await pg.waitForTimeout(200);
+    await shot(pg, 'debrief-self'); await out('.fl-debrief');
+    await E(pg, () => window.__flight.mission.rate('ok')); await pg.waitForTimeout(200); await out('.fl-debrief'); await shot(pg, 'debrief');
+    await E(pg, () => window.__ck.hide()); await show(pg, {}); ok((await now()).db, `${t}: left and come back as it was: the debrief is still there`);
+    await show(pg, { view: 'explore' }); const d1 = await now();
+    ok(clear(d1) && d1.view === 'explore' && d1.held && !d1.mission, `${t}: «استكشاف» asked for after a debrief: the cockpit, no box over it ${JSON.stringify(d1)}`);
 
     // ---- the walk-around open, and something of the seat asked for
     await show(pg, { view: 'explore', start: 'ramp_cold' });
