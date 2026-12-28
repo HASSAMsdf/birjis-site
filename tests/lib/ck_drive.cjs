@@ -28,7 +28,10 @@ const viewName = (v) => v.preset + (v.parts > 1 ? `-${v.part}` : '');
 const BUSY = 30000;
 async function view(pg, v) {
   await reveal(pg, '.fl-presets');   // the views are in the drawer: opened as a student does it
-  await pg.click(`.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`);
+  const sel = `.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`;
+  // a control's card or sheet lies over the open drawer: shut first, as a student does to come back to the views
+  if (await pg.evaluate((q) => { const e = document.querySelector(q); if (!e) return false; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && !!h.closest('.fl-dock'); }, sel)) await closeAll(pg);
+  await pg.click(sel);
   await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: BUSY });
   await pg.waitForTimeout(80);   // one frame: the hit buttons follow the camera
 }
