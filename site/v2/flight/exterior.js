@@ -29,7 +29,7 @@
 // the propeller, the nose wheel with its fork and fairing, each main wheel with its fairing) becomes ONE mesh with the
 // colour, roughness and metalness per vertex (one MeshStandardMaterial with a two-number attribute), plus the glass, the
 // lamps (unlit, colour per vertex), the glow points and the disc: 16 meshes; 15 draw calls at a time (the blades or the
-// disc), about 19 160 triangles (measured in the scratch harness, decision ق135).
+// disc), about 19 080 triangles (measured in the scratch harness, decision ق135).
 import * as THREE from "three";
 import { buildC172 } from "../viewer/model.js";
 import { TIMES } from "./world.js";

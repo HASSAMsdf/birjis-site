@@ -21,8 +21,9 @@ import { h32, b8 } from "./land.js";
 const MAST_M = 6, SOCK_M = 3.6, SOCK_R = [0.45, 0.22], SOCK_DOWN = 1.4, SOCK_KT = 15, BANDS = 5;
 const SHADOW_LIFT = 0.05;
 // the tufts: so many in a square tile of this side (m; it divides the floating origin's grid, so they stay put when it moves), seen to
-// half a tile, as high as this (m)
-const TUFTS = 5200, TILE_M = 128, TUFT_H = [0.07, 0.24];
+// half a tile, as high as this (m), each of so many blades; near the eye a blade is a thin leaf, further off it widens to a clump, so
+// that it is neither a cartoon leaf at the wing tip nor a flicker of single pixels at the far edge
+const TUFTS = 5200, TILE_M = 128, TUFT_H = [0.06, 0.2], BLADES = 5;
 
 export function createAirfield({ gl, own }) {
   const uTy = { value: 0 }, uLit = { value: 0 }, uW = { value: new THREE.Vector4(0, 1, SOCK_DOWN, 0) };
@@ -46,15 +47,15 @@ export function createAirfield({ gl, own }) {
   // ---- the tufts of grass
   let tufts = null;
   if (!gl.low) {
-    const g = new THREE.InstancedBufferGeometry(), P = [], A = new Float32Array(TUFTS * 4), v = (x) => x.toFixed(4); own.geo.add(g);
-    for (let i = 0; i < 3; i++) { const a = i * 2.1 + 0.4, c = Math.cos(a), s = Math.sin(a); P.push(c * 0.12 - s * 0.16, 0, s * 0.12 + c * 0.16, c * 0.12 + s * 0.16, 0, s * 0.12 - c * 0.16, c * 0.42, 0.75 + 0.12 * i, s * 0.42); }
+    const g = new THREE.InstancedBufferGeometry(), P = [], E = [], A = new Float32Array(TUFTS * 4), v = (x) => x.toFixed(4); own.geo.add(g);
+    for (let i = 0; i < BLADES; i++) { const a = i * 2.4 + 0.4, r = 0.1 + 0.07 * (i % 3), t = r + 0.16 + 0.12 * (i % 2); for (const [k, y, e] of [[r, 0, 1], [r, 0, -1], [t, 0.62 + 0.095 * i, 0]]) { P.push(Math.cos(a) * k, y, Math.sin(a) * k); E.push(-Math.sin(a) * e, Math.cos(a) * e); } }
     for (let i = 0; i < TUFTS; i++) { const h = h32(i, 9001), k = h32(i, 9002); A.set([((h & 65535) / 65536) * TILE_M, ((h >>> 16) / 65536) * TILE_M, b8(k, 0), b8(k, 1)], i * 4); }
-    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute("iT", new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = TUFTS;
+    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute("aE", new THREE.Float32BufferAttribute(E, 2)); g.setAttribute("iT", new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = TUFTS;
     const col = hexLinear(GROUND_COL.airfield);
     tufts = new THREE.Mesh(g, withU(gl.solid({ side: THREE.DoubleSide }, "tufts", {
-      vPars: `attribute vec4 iT;uniform float uTy;varying vec3 vTc;${FIELD_GLSL}`, vNormal: "vec3 objectNormal=vec3(0.,1.,0.);",
-      vBegin: `vec2 tp=iT.xy+${TILE_M}.*floor((cameraPosition.xz-iT.xy)/${TILE_M}.+.5),ts=stOf(tp);float te=max(max(inRw(ts),inTx(ts)),inRp(ts)),tk=te>-.4||te<-80.?0.:1.-smoothstep(${TILE_M * 0.3},${TILE_M * 0.48},distance(tp,cameraPosition.xz));
-tk*=mix(${v(TUFT_H[0])},${v(TUFT_H[1])},iT.z*iT.z*iT.z+.35*step(-1.8,te));float ta=iT.w*6.283;vec3 transformed=vec3(tp.x,uTy,tp.y)+vec3(position.x*cos(ta)-position.z*sin(ta),position.y,position.x*sin(ta)+position.z*cos(ta))*vec3(min(tk*2.,.3),tk,min(tk*2.,.3))*vec3(1.4,1.,1.4);
+      vPars: `attribute vec4 iT;attribute vec2 aE;uniform float uTy;varying vec3 vTc;${FIELD_GLSL}`, vNormal: "vec3 objectNormal=vec3(0.,1.,0.);",
+      vBegin: `vec2 tp=iT.xy+${TILE_M}.*floor((cameraPosition.xz-iT.xy)/${TILE_M}.+.5),ts=stOf(tp);float te=max(max(inRw(ts),inTx(ts)),inRp(ts)),td=distance(tp,cameraPosition.xz),tk=te>-.4||te<-80.?0.:smoothstep(1.,4.,td)*(1.-smoothstep(${TILE_M * 0.3},${TILE_M * 0.48},td));
+tk*=mix(${v(TUFT_H[0])},${v(TUFT_H[1])},iT.z*iT.z*iT.z+.35*step(-1.8,te));float ta=iT.w*6.283,tw=min(tk*2.6,.42);vec2 tl=position.xz+aE*mix(.035,.17,smoothstep(5.,32.,td));vec3 transformed=vec3(tp.x,uTy,tp.y)+vec3(tl.x*cos(ta)-tl.y*sin(ta),position.y,tl.x*sin(ta)+tl.y*cos(ta))*vec3(tw,tk,tw);
 vTc=vec3(${col.map(v).join(",")})*(.62+.62*position.y)*(.85+.4*iT.w)*mix(vec3(1.),vec3(1.4,1.2,.9),step(.85,iT.w));`,
       fPars: "varying vec3 vTc;", fColor: "diffuseColor.rgb=vTc;", up: true,
     }), { uTy })); tufts.name = "tufts"; tufts.frustumCulled = false; tufts.visible = false;

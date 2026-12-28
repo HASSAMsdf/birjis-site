@@ -58,11 +58,11 @@ if(L.kind<0)k=${v3(WOOD_COL)}*(.42+1.05*nB.a+.3*(nC.g-.5));
 else{k=uKind[L.kind]*(.86+.28*B8(L.h,0))*(1.+.16*(nB.g-.5)+.2*(nC.g-.5));
 #ifndef LOW
 bool q=B8(L.h,1)<.5;float t=q?L.ab.x:L.ab.y,wd=16.+14.*B8(L.h,2),rw=uRow[L.kind],a=q?L.ab.y:L.ab.x;
-k*=1.+.34*(textureLod(uNz,vec2(t*.021,a*.0011)+B8(L.h,3)*7.,clamp(ld-5.6,0.,8.)).g-.5);
+k*=1.+.34*(textureLod(uNz,vec2(t*.021,a*.0004)+B8(L.h,3)*7.,clamp(ld-5.6,0.,8.)).g-.5);
 k*=1.-.2*rw*lineA(abs(fract(t/wd)-.5)*wd,.5,fp)+.09*rw*sin(t*2.4)*(1.-smoothstep(.3,1.1,fp));
 #endif
 }
-if(eg<11.+1.6*fp){float e=L.ed+(nC.r-.5)*5.;
+if(eg<11.+1.6*fp){float e=L.ed+(nC.r-.5)*2.+(nB.r-.5)*4.;
 if(L.ek==0){k=mix(k,${v3(VERGE_COL)}*.86,lineA(e,8.,fp)*.8);k=mix(k,${v3(HEDGE_COL)}*(.5+.9*nB.a),lineA(e,3.6,fp));}
 else if(L.ek==1){k=mix(k,${v3(VERGE_COL)},lineA(e,4.4,fp)*.8);k=mix(k,${v3(TRACK_COL)}*(.86+.28*nC.g),lineA(L.ed,1.5,fp)*.85);}
 else k=mix(k,${v3(VERGE_COL)}*(.8+.3*nC.g),lineA(e,2.2,fp)*.8);
