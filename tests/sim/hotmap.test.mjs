@@ -61,9 +61,9 @@ test("the standby set of the other variant leads to this one's, and says so; the
   assert.equal(hot("ammeter_vacuum", "2023+").regions.length, 1);
   assert.notEqual(hot("ammeter_vacuum", "2023+").note_ar, hot("ammeter_vacuum", "2017-2022").note_ar);
   assert.equal(AV.softkeys.pfd.top[9].label, "TMR/REF", "clock: softkey_10 is the timer's key");
-  // the aircraft shows the time on the PFD's lower edge (IM 172S NAV III p.7-62); what is missing is this cockpit's, not the aircraft's
+  // the time is on the PFD's lower edge, in the aircraft too (IM 172S NAV III p.7-62), where it is GPS time; here it is the simulator's clock
   const clock = hot("clock_oat_voltmeter");
-  assert.match(clock.note_ar, /بالطائرة[^.]*الوقت[^.]*PFD[^.]*لا ترسمه بعد/); assert.match(clock.note_en, /In the aircraft the time[^.]*PFD[^.]*does not draw it yet/);
+  assert.match(clock.note_ar, /الوقت أسفل شاشة PFD.*ساعة المحاكي[^.]*GPS/); assert.match(clock.note_en, /time are on the lower edge of the PFD.*simulator's clock[^.]*GPS time/);
 });
 
 // ---------------------------------------------------------------------------------------------------- what the displays draw
@@ -82,7 +82,7 @@ function recorder(w, h) {
   return { width: w, height: h, getContext: () => ctx, log };
 }
 const view = (variant) => ({
-  t: 0, variant, power: { pfd: true, mfd: true, gi275: true, adc: true, ahrs: true },
+  t: 3725, variant, power: { pfd: true, mfd: true, gi275: true, adc: true, ahrs: true },
   air: { ias_kt: 95, tas_kt: 97, gs_kt: 97, alt_ft: 2340, vs_fpm: 700, pitch_deg: 3, roll_deg: 0, hdg_deg: 123, trk_deg: 123, slip: 0, oat_c: 17 },
   sb: { ias_kt: 95, alt_ft: 2340 }, nav: { baro_inhg: 29.87 }, ap: { hdg_bug_deg: 90, alt_sel_ft: 3000 },
   radio: { com_active: [121.8, 118.5], com_stby: [119.1, 120.2], nav_active: [110.5, 113.9], nav_stby: [111.7, 116.4] },
@@ -104,7 +104,7 @@ test("each region holds the words of its reading, and no other gauge's label", (
     inside(reg("ammeter_vacuum"), amps); only(reg("ammeter_vacuum"), amps);
     if (!nv) { inside(reg("ammeter_vacuum", 1), ["VAC IN HG", "5.2"]); only(reg("ammeter_vacuum", 1), ["VAC IN HG"]); }
     else assert.ok(!D.mfd.log.some((e) => e.s === "VAC IN HG"), "no vacuum bar in 2023+");
-    inside(reg("clock_oat_voltmeter"), ["OAT", "17°C"]); inside(reg("clock_oat_voltmeter", 1), volts); only(reg("clock_oat_voltmeter", 1), volts);
+    inside(reg("clock_oat_voltmeter"), ["OAT", "17°C"]); inside(reg("clock_oat_voltmeter", 1), ["TIME", "01:02:05"]); inside(reg("clock_oat_voltmeter", 2), volts); only(reg("clock_oat_voltmeter", 2), volts);
     for (const id of ["airspeed_tape", "asi"]) inside(reg(id), ["TAS", "97KT", "100"]);
     for (const id of ["altitude_tape", "altimeter"]) inside(reg(id), ["29.87IN", "2300"]);
     inside(reg("vsi"), ["1", "2", "700"]);
@@ -140,11 +140,15 @@ test("near things share a view, far ones on a small stage do not; the order is t
   assert.deepEqual(phone.map((f) => f.ids), [["pfd"], ["eis"]]);
   assert.equal(frames(["airspeed_tape", "tach"], [1440, 800]).length, 1, "a desktop shows both displays at once");
   assert.equal(frames(["attitude", "airspeed_tape", "altitude_tape", "hsi"], [390, 640]).length, 1, "one display, one view");
-  // the round airspeed dial: the tape first, then the standby instrument
-  assert.deepEqual(frames(["asi"], [390, 640], "2017-2022").map((f) => f.ids), [["pfd"], ["sb_asi"]]);
-  // a row of keys is one outline, two rows of things are two
+  // the round airspeed dial: the tape first, then the standby instrument, which stands 5 cm under the PFD (IM 172S NAV III Figure 7-2 item
+  // 39; it stood at the far right until the layout of that figure): one view, on a phone too
+  assert.deepEqual(frames(["asi"], [390, 640], "2017-2022").map((f) => f.ids), [["pfd", "sb_asi"]]);
+  // a softkey under the PFD would be 13 px wide in the view of the whole display on a phone: it has its own; a big stage shows both
+  assert.deepEqual(frames(["clock_oat_voltmeter"], [360, 600]).map((f) => f.ids), [["pfd"], ["softkey_10"], ["eis"]]);
+  assert.deepEqual(frames(["clock_oat_voltmeter"], [1440, 800]).map((f) => f.ids), [["pfd", "softkey_10", "eis"]]);
+  // a row of keys is one outline, two rows of things are two: the switches of the electrical plate, and their breakers under it
   assert.equal(frames(["audio_panel"], [390, 640])[0].outlines.length, 1);
-  assert.ok(frames(["light_switches_breakers"], [390, 640]).flatMap((f) => f.outlines).length >= 3);
+  assert.equal(frames(["light_switches_breakers"], [390, 640]).flatMap((f) => f.outlines).length, 2);
   // the wheel: the wheel alone, not its keys one by one
   const wheel = frames(["control_wheel"], [390, 640]);
   assert.deepEqual([wheel.length, wheel[0].ids, wheel[0].outlines.length], [1, ["yoke"], 1]);

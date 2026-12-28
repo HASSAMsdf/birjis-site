@@ -150,10 +150,27 @@ test("top bar: a direct-to shows the leg, DIS and DTK in magenta", () => {
   assert.ok(has(log, "DIS") && has(log, "DTK") && log.some((e) => e.y < 58 && /NM$/.test(e.s) && e.color === C.magenta));
 });
 
+// ---------------------------------------------------------------------------------------------------- the time
+test("the time on the PFD's lower edge (IM 172S NAV III p. 7-62): the simulator's clock, one redraw a second, the clock of the MFD's DEPARTURE TIME", () => {
+  const s = powered({ ...PARKED, t: 3599 });
+  const at = (log) => log.filter((e) => e.y > 700 && e.y < 736 && e.x > 893).map((e) => e.s);
+  assert.deepEqual(at(texts(s, "pfd")), ["TIME", "00:59:59"]);
+  const sig = () => D.signature ? D.signature("pfd", viewOf(s)) : JSON.stringify(s.out.av.pfd);
+  s.step(1 / 60, { ...PARKED, t: 3599.2 }); const a = sig(); s.step(1 / 60, { ...PARKED, t: 3599.9 }); assert.equal(sig(), a, "within the second the picture does not change");
+  s.step(1 / 60, { ...PARKED, t: 3600.1 }); assert.notEqual(sig(), a);
+  assert.deepEqual(at(texts(s, "pfd")), ["TIME", "01:00:00"]);
+  // the same clock stamps the departure time (sim/avionics.js, the utility page)
+  s.step(1 / 60, { ...PARKED, t: 3725.5 }); s.step(1 / 60, { ...FLIGHT, t: 3725.6 });
+  assert.deepEqual(at(texts(s, "pfd", FLIGHT)), ["TIME", "01:02:05"]);
+  // it leaves the screen in an unusual attitude, with the OAT and the transponder (CRG p110)
+  for (let i = 0; i < 30; i++) s.step(1 / 60, { ...FLIGHT, roll_deg: 80, t: 3726 });
+  assert.deepEqual(at(texts(s, "pfd", { ...FLIGHT, roll_deg: 80 })), []);
+});
+
 // ---------------------------------------------------------------------------------------------------- transponder
 test("XPDR > CODE: the typed digits show in the transponder box, then the new code", () => {
   const s = powered();
-  const box = (log) => log.filter((e) => e.y > 700 && e.y < 736 && e.x > 760);
+  const box = (log) => log.filter((e) => e.y > 700 && e.y < 736 && e.x > 712 && e.x < 893);   // left of the time (Figure 7-2 has the two side by side)
   assert.ok(has(box(texts(s)), "1200") && has(box(texts(s)), "GND"), "XPDR box: code and mode");
   pressLabel(s, "XPDR"); pressLabel(s, "CODE");
   pressLabel(s, "4"); pressLabel(s, "5");
@@ -167,7 +184,7 @@ test("XPDR > CODE: the typed digits show in the transponder box, then the new co
 
 test("XPDR > CODE with the FMS knobs: four cyan digits, the pair under the knob changes", () => {
   const s = powered();
-  const box = (log) => log.filter((e) => e.y > 700 && e.y < 736 && e.x > 760);
+  const box = (log) => log.filter((e) => e.y > 700 && e.y < 736 && e.x > 712 && e.x < 893);   // left of the time (Figure 7-2 has the two side by side)
   pressLabel(s, "XPDR"); pressLabel(s, "CODE");
   s.turn("fms_inner", 1); run(s, 0.1);
   assert.equal(s.out.av.xpdr.entryPair, 0);

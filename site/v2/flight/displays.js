@@ -62,7 +62,7 @@ import {
 } from "./draw2d.js";
 import {
   avView, extLayout, drawTopBar, drawAfcsBar, drawFdAv, drawUaChevrons, drawHsiAv, drawHsiSide, drawSpeedRefs,
-  drawAltBoxes, altMetresBoxes, drawXpdrBox, drawWindows, drawInset, unitSig, drawBoot,
+  drawAltBoxes, altMetresBoxes, drawXpdrBox, drawTimeBox, drawWindows, drawInset, unitSig, drawBoot,
 } from "./pfd_av.js";
 import { createMfdPainter } from "./mfd_av.js";
 
@@ -619,7 +619,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     // so the map does not show through the windows' translucent panels
     if (!(rev && !A.ua && (p.window || p.menu || p.confirm))) drawInset(ctx, L, V, A, world, terrainBands);
     drawWindows(ctx, L, A);
-    drawXpdrBox(ctx, L, A);
+    drawXpdrBox(ctx, L, A); drawTimeBox(ctx, L, A);
     drawSoftkeys(ctx, (A[unit] || p).softkeys, now);
   }
 
