@@ -53,7 +53,7 @@ export function better(a, b) {
 }
 
 // ---- the flight's clock: hour meter, air time, landings ----
-// createFlightTimer({ minAirS, t, onGround, hobbs_h }) → { update({ t, hobbs_h, events }), finish(t), times(), serialize(), restore(o) }
+// createFlightTimer({ minAirS, t, onGround, hobbs_h }) → { update({ t, hobbs_h, events }), finish(t), asOf(t), times(), serialize(), restore(o) }
 //   t, onGround: the flight model's time and whether the aircraft stands on its wheels when the flight starts (an air start
 //   begins airborne); hobbs_h: sys.out.eng.hobbs_h then. update(): every frame (or step) with the events drained that frame
 //   (sim/loop.js events(): { t, kind } with kind liftoff / touchdown / crash among others). A hour meter that goes back (new
@@ -89,12 +89,15 @@ export function createFlightTimer({ minAirS, t = 0, onGround = true, hobbs_h = n
     S.pending = false; S.done = true;
     return times();
   }
+  // the flight as if it ended at `at`, the clock left as it is: what is written while the flight may still go on (the cockpit
+  // hidden, the page closed, the logbook opened)
+  function asOf(at) { const keep = JSON.stringify(S), x = finish(at); S = JSON.parse(keep); return x; }
   function times() {
     const air = S.air_s + (!S.ground && S.seg != null ? Math.max(0, S.t - S.seg) : 0);
     return { hobbs_h: r3(S.hobbs_h), air_h: r3(air / 3600), air_s: Math.round(air * 10) / 10, landings: S.landings,
       pending: S.pending, crashed: S.crashed, airborne: !S.ground, done: S.done, segments: S.segments };
   }
-  return { update, finish, times, serialize: () => JSON.parse(JSON.stringify(S)), restore(o) { if (isObj(o)) S = { ...S, ...JSON.parse(JSON.stringify(o)) }; } };
+  return { update, finish, asOf, times, serialize: () => JSON.parse(JSON.stringify(S)), restore(o) { if (isObj(o)) S = { ...S, ...JSON.parse(JSON.stringify(o)) }; } };
 }
 
 // ---- one flight → one detailed entry ----
@@ -125,20 +128,27 @@ export function buildEntry({ date, mission, dep = null, arr = null, times, resul
 // ---- the summary (birjis-v2-progress.flight) ----
 export function emptySummary() { return { v: LOG_V, missions: {}, total: { n: 0, hobbs_h: 0, air_h: 0, landings: 0 }, last: [] }; }
 const lastOf = (e) => ({ date: dayOf(e.date), mission: e.mission, grade: e.grade, hobbs_h: e.hobbs_h, air_h: e.air_h, landings: e.landings, ...(e.stamp ? { stamp: true } : {}), ...(e.crashed ? { crashed: true } : {}) });
-// addFlight(summary, entry) → a new summary (the old one is not changed); null summary = a new one
-export function addFlight(summary, entry) {
+// addFlight(summary, entry, prev) → a new summary (the old one is not changed); null summary = a new one
+//   prev: the entry the same flight was written with before it went on (a free flight; a graded one is over when it is written):
+//   its row in `last` is replaced and the sums take the difference, the flight not counted again. No such row there = a new flight
+export function addFlight(summary, entry, prev = null) {
   const s = JSON.parse(JSON.stringify(summary && checkSummary(summary) ? summary : emptySummary()));
-  const e = entry;
-  s.total.n += 1; s.total.hobbs_h = r3(s.total.hobbs_h + e.hobbs_h); s.total.air_h = r3(s.total.air_h + e.air_h); s.total.landings += e.landings;
+  const e = entry, row = prev ? JSON.stringify(lastOf(prev)) : null, at = row ? s.last.findIndex((l) => JSON.stringify(l) === row) : -1;
+  const was = at < 0 ? { n: 0, hobbs_h: 0, air_h: 0, landings: 0 } : { ...prev, n: 1 };
+  const sum = (o) => {
+    o.n += 1 - was.n; o.landings = Math.max(0, o.landings + e.landings - was.landings);
+    for (const k of ["hobbs_h", "air_h"]) o[k] = Math.max(0, r3(o[k] + e[k] - was[k]));
+  };
+  sum(s.total);
   let m = s.missions[e.mission];
   if (!m && Object.keys(s.missions).length < MISSIONS_MAX) m = s.missions[e.mission] = { best: null, points: null, n: 0, hobbs_h: 0, air_h: 0, landings: 0 };
   if (m) {
-    m.n += 1; m.hobbs_h = r3(m.hobbs_h + e.hobbs_h); m.air_h = r3(m.air_h + e.air_h); m.landings += e.landings;
+    sum(m);
     const b = better({ grade: m.best, points: m.points }, { grade: e.grade, points: e.points });
     m.best = b.grade ?? null; m.points = b.grade != null && isNum(b.points) ? b.points : null;
     if (e.stamp && !m.stamp) m.stamp = dayOf(e.date);
   }
-  s.last = [lastOf(e), ...s.last].slice(0, LAST_N);
+  if (at < 0) s.last = [lastOf(e), ...s.last].slice(0, LAST_N); else s.last[at] = lastOf(e);
   while (JSON.stringify(s).length > SUMMARY_MAX && s.last.length > 1) s.last.pop();
   return s;
 }
@@ -174,9 +184,11 @@ export function checkEntry(e) {
     && Array.isArray(e.criteria) && e.criteria.length <= CRIT_MAX && e.criteria.every((c) => isObj(c) && typeof c.id === "string");
 }
 export function checkLog(o) { return isObj(o) && o.v === LOG_V && Array.isArray(o.entries) && o.entries.length <= LOG_MAX && o.entries.every(checkEntry); }
-export function addEntry(log, entry) {
+// addEntry(log, entry, prev): prev as for addFlight, the same flight's entry replaced in its place
+export function addEntry(log, entry, prev = null) {
   const l = log && checkLog(log) ? log : emptyLog();
-  return { v: LOG_V, entries: [...l.entries, entry].slice(-LOG_MAX) };
+  const row = prev ? JSON.stringify(prev) : null, at = row ? l.entries.findIndex((x) => JSON.stringify(x) === row) : -1;
+  return { v: LOG_V, entries: at < 0 ? [...l.entries, entry].slice(-LOG_MAX) : l.entries.map((x, i) => (i === at ? entry : x)) };
 }
 
 // ---- reading a stored string ----

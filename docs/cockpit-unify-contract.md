@@ -19,7 +19,7 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 | call | what |
 |---|---|
 | `show(route)` | shows the cockpit there and starts drawing. The scene, the switches, the levers and the aircraft are kept: a route changes only what it names |
-| `hide()` | stops drawing and the sounds, pauses a flight (as a hidden browser tab does); nothing is freed |
+| `hide()` | stops drawing and the sounds, pauses a flight (as a hidden browser tab does) and writes a free flight into the logbook; nothing is freed. A route still waiting for the sign-in answer is dropped: nothing starts out of sight |
 | `theme("dark"\|"light")`, `lang("ar"\|"en")` | the app's theme and language |
 | `state()` | `{ view, start, mission, held, paused, ready }` |
 

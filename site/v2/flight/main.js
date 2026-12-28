@@ -973,6 +973,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function openOver(name, arg = null) {
     if (!S.over) { S.overFrom = document.activeElement; endHold(); S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); S.ctl.closeSheet(); hushToasts(); if (S.radioPtt) radioRelease(); }
     if (name === "brief" && !isOpen(arg)) { name = "missions"; arg = null; }   // a locked mission: the ladder says what opens it
+    S.logBad = notSavedText(freeLogSave());   // the lists read the book: the flight under them is in it, or the book says why not
     S.over = { name, arg };
     syncHold(); syncCtl(); syncInert();
     paintOver();
@@ -987,7 +988,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     overEl.dataset.name = name; overEl.setAttribute("aria-label", t);
     h2.textContent = t; h2.dataset.en = en;
     body.innerHTML = name === "lock" ? lockHTML(arg)
-      : listHTML(name === "scenarios" ? "start" : name, { id: arg, up: OVER_AR.scenarios, again: () => { if (C === S && S.over && S.over.name === "brief" && S.over.arg === arg) paintOver(); } });
+      : (name === "logbook" && S.logBad ? `<p class="fl-log-warn" role="alert">${S.logBad}</p>` : "") + listHTML(name === "scenarios" ? "start" : name, { id: arg, up: OVER_AR.scenarios, again: () => { if (C === S && S.over && S.over.name === "brief" && S.over.arg === arg) paintOver(); } });
     // a list's own way up stands in the box's head, beside «رجوع للقمرة»
     const upEl = overEl.querySelector("[data-over-up]"), upA = body.querySelector(".fl-sub-nav a");
     upEl.replaceChildren(...(upA ? [upA] : [])); if (upA) body.querySelector(".fl-sub-nav").remove();
@@ -1087,6 +1088,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     cancelAnimationFrame(S.raf); S.raf = 0;
     endHold(); if (S.radioPtt) radioRelease();
     if (S.view === "fly" && !loop.paused) setPaused(true);
+    freeLogSave();
     syncCtl(); quietAudio(true); S.slow.reset();
   };
   S.wake = () => {
@@ -1604,17 +1606,24 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.attempt = Number.isInteger(attempt) && attempt > 0 ? attempt : attemptOf(def.id);
     if (!GAME.texts || !GAME.mfd) gameTexts().then(() => { if (C === S) { S.mTopSig = ""; S.mPanelSig = ""; S.coachSig = null; if (S.db) dbPaint(); } });
   }
-  // free flight's logbook entry (ق176): the flight's clock from its start, written when the place changes, at «أعد» and at the way out, when the engine ran or the
-  // aircraft flew (nothing for a start that did neither)
+  // free flight's logbook entry (ق176): the flight's clock from its start, when the engine ran or the aircraft flew (nothing for a
+  // start that did neither). freeLogSave: whenever the student may not come back to this flight (the cockpit out of sight, the page
+  // closed) or reads the book; one flight is one entry, and gone on since it is that entry changed. freeLogEnd: the flight is over
+  // (another place, «أعد», the way out)
   const hobbsNow = () => { const e = sys.out.eng; return e && Number.isFinite(e.hobbs_h) ? e.hobbs_h : null; };
-  function freeLogEnd() {
-    const tm0 = S.ftimer;
-    if (!tm0) return null;
-    S.ftimer = null;
-    const tm = tm0.finish(loop.t), E = loop.env || {};
+  function freeLogSave() {
+    if (!S.ftimer) return null;
+    const tm = S.ftimer.asOf(loop.t), E = loop.env || {};
     if (!(tm.hobbs_h > 0 || tm.air_s > 0)) return null;
-    try { return BOOK.record({ date: new Date().toISOString(), mission: "free", dep: S.fdep, arr: aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0), times: tm, result: null, stamp: false }); } catch { return { summary: {}, log: {} }; }
+    const f = { mission: "free", dep: S.fdep, arr: aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0), times: tm, result: null, stamp: false }, sig = JSON.stringify(f), was = S.flog;
+    if (was && was.sig === sig && !notSavedText(was.r)) return was.r;   // nothing flown since: not written again
+    let r;
+    try { r = BOOK.record({ date: new Date().toISOString(), ...f }, was && was.r); } catch { r = { summary: {}, log: {} }; }
+    S.flog = { sig, r };
+    return r;
   }
+  function freeLogEnd() { const r = freeLogSave(); S.ftimer = S.flog = null; return r; }
+  on(window, "pagehide", freeLogSave);
   {
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer, time: S.time });
     setTimeOfDay(S.time);
@@ -1744,7 +1753,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (!loop.paused) setPaused(true); S.slow.reset(); }   // in flight: paused, the player resumes (ق147)
+    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (!loop.paused) setPaused(true); S.slow.reset(); freeLogSave(); }   // in flight: paused, the player resumes (ق147); a phone may close a hidden page without a word
     else if (S.hidden) quietAudio(true);   // the tab is back, the app's frame is not
     else if (!S.raf && C === S) { S.last = performance.now(); S.drewLast = false; S.raf = requestAnimationFrame(frame); }
   });
@@ -2107,7 +2116,7 @@ function leave({ fromHistory = false, lost = false } = {}) {
 // ---------------------------------------------------------------- the app's side of the frame (docs/cockpit-unify-contract.md §2)
 window.__ck = {
   show: (r) => show(r),
-  hide() { if (C) C.sleep(); },
+  hide() { WISH = null; if (C) C.sleep(); },   // a flight still waiting for the sign-in answer does not start out of sight
   theme(t) { document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; },
   // the cockpit is written in Arabic only: the page keeps its language and says so (an English one needs its texts first)
   lang: () => "ar",

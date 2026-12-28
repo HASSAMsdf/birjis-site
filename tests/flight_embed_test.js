@@ -10,8 +10,10 @@
 //     gives one short line and no card; the drawer left open on a wide desktop is open again after a reload
 //   - a visitor: «طيران» opens the code's box over the held scene; its link is the app's to follow (go)
 //   - no WebGL, and WebGL lost while the cockpit is open: a plain message, «أعد المحاولة» and the lessons' link; the app hears lost
+//   - the logbook: a free flight is in it as soon as the app hides the cockpit, the page goes away or the list opens, once, and it is the
+//     same entry when it goes on after; a cockpit that never flew writes nothing; hidden before the sign-in answer, no flight starts
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
-// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost)
+// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { PAID_ME } = require('./lib/ck_page.cjs'), { views, targets } = require('./lib/ck_drive.cjs');
@@ -39,13 +41,13 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
   const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
-  async function open(w, h, touch, { paid = true, init = null } = {}) {
+  async function open(w, h, touch, { paid = true, init = null, signIn = null } = {}) {   // signIn: a promise the sign-in answer waits for
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const pg = await ctx.newPage(); pg._errs = []; pg._touch = touch; pg._tag = `${w}x${h}`;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
     const json = (body, status = 200) => (r) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
-    await pg.route('**/api/auth/me', json(paid ? PAID_ME : { user: null, config: {} }));
+    await pg.route('**/api/auth/me', async (r) => { if (signIn) await signIn; return json(paid ? PAID_ME : { user: null, config: {} })(r); });
     await pg.route('**/api/progress', json({ lessons: {}, parts: [], badges: [], days: [] }));
     await pg.route('**/api/cockpit/1', paid ? json({ modes: null, facts: {} }) : json({ error: 'signin' }, 401));
     if (init) await pg.addInitScript(init);
@@ -233,6 +235,58 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(!(await msgs(pg, 'view')).length, `${t}: the app's tab is not marked «طيران»`);
     ok(!pg._errs.filter((x) => !/401/.test(x)).length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
     await pg.context().close();
+  }
+
+  // ---------------------------------------------------------------- the free flight's way into the logbook, whatever way the student goes
+  if (runs('log')) {
+    const pg = await open(844, 390, true), t = 'logbook';
+    const book = () => E(pg, () => { const l = window.__flight.mission.logbook(), f = l.summary.missions.free || {}; return { n: l.summary.total.n, free: f.n || 0, air: l.summary.total.air_h, hobbs: l.summary.total.hobbs_h, land: l.summary.total.landings, rows: l.entries.length, last: l.entries.length ? l.entries[l.entries.length - 1].air_h : null }; });
+    const hide = () => E(pg, () => { window.__ck.hide(); });
+    // s seconds of flight at once (the steps the frames would make), then a frame that sees them
+    const flyOn = async (s) => { await E(pg, (n) => { window.__sim.pause(); window.__sim.step(120 * n); window.__sim.resume(); window.__t0 = window.__sim.state().t; }, s); await until(pg, () => window.__sim.state().t > window.__t0, null, 15000); };
+    const same = (a, b) => a.n === b.n && a.rows === b.rows && a.air === b.air && a.hobbs === b.hobbs;
+    const say = (b) => `${b.n} flight(s), ${b.rows} row(s), ${b.air} h in the air, ${b.hobbs} h of the meter`;
+    await show(pg, { view: 'explore' }); await pg.waitForTimeout(1500); await hide();
+    ok((await book()).n === 0, `${t}: a cockpit looked at and left writes nothing`);
+
+    await show(pg, { view: 'fly', start: 'cruise' }); await flyOn(60); await hide();
+    const b1 = await book();
+    ok(b1.n === 1 && b1.free === 1 && b1.rows === 1 && b1.air >= 0.016 && b1.hobbs >= 0.016, `${t}: hide() in a free flight: ${say(b1)}`);
+    await show(pg, { view: 'explore' }); await pg.waitForTimeout(400); await hide();
+    const b2 = await book();
+    ok(same(b1, b2), `${t}: back in «استكشاف» and hidden again: the same (${say(b2)})`);
+
+    await show(pg, { view: 'fly' }); await until(pg, () => window.__ck.state().paused, null, 3000); await press(pg, '[data-pause]'); await until(pg, () => !window.__ck.state().paused, null, 5000);
+    await flyOn(120);
+    await show(pg, { screen: 'logbook' }); await until(pg, () => window.__flight.over() === 'logbook', null, 5000);
+    const b3 = await book(), seen = await E(pg, () => (document.querySelector('.fl-over-body').innerText || '').replace(/\s+/g, ' '));
+    ok(b3.n === 1 && b3.free === 1 && b3.rows === 1 && b3.air >= b1.air + 0.033 && b3.last === b3.air, `${t}: it goes on after, and the list opened over it has it whole, still one flight: ${say(b3)}`);
+    ok(!/لم تطر بعد/.test(seen) && /طيران حر/.test(seen), `${t}: the list shows it («${seen.slice(0, 90)}…»)`);
+    await pg.keyboard.press('Escape'); await until(pg, () => !window.__flight.over(), null, 5000);
+
+    // the page goes away in the middle of the flight (the app's own reload, a tab closed)
+    await flyOn(60);
+    await pg.evaluate(() => { window.__msg = []; document.getElementById('f').contentWindow.location.reload(); }); await pg.waitForTimeout(300); await attach(pg);
+    const b4 = await book();
+    ok(b4.n === 1 && b4.rows === 1 && b4.air >= b3.air + 0.016, `${t}: the page closed in flight: ${say(b4)}`);
+    // a new flight is a second one; another start ends it, once
+    await show(pg, { view: 'fly', start: 'cruise' }); await flyOn(30); await hide();
+    const b5 = await book();
+    await show(pg, { view: 'fly', start: 'final' }); const b6 = await book();
+    ok(b5.n === 2 && b5.rows === 2 && same(b5, b6), `${t}: the next flight is its own row, and a new start after it was written adds nothing (${say(b6)})`);
+    ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    await pg.context().close();
+
+    // left before the sign-in answer: the flight that waited for it does not start behind another section
+    let answer; const late = await open(844, 390, true, { signIn: new Promise((f) => { answer = f; }) });
+    await E(late, () => { window.__ck.show({ view: 'fly' }); }); await until(late, () => window.__ck.state().ready, null, 60000);
+    const l0 = await state(late); await E(late, () => { window.__ck.hide(); }); const f0 = await frames(late);
+    answer(); await until(late, () => window.__flight.paid, null, 10000); await late.waitForTimeout(1200);
+    const l1 = await state(late), f1 = await frames(late);
+    ok(l0.view === 'explore' && l1.view === 'explore' && l1.held && f1 === f0, `hidden before the sign-in answer: no flight starts out of sight (${l1.view}, held ${l1.held}, ${f1 - f0} frames)`);
+    ok(await show(late, { view: 'fly' }) && !(await state(late)).held, 'asked again after it: the flight opens');
+    ok(!late._errs.length, `the late answer: no console or page error ${late._errs.slice(0, 3).join(' | ')}`);
+    await late.context().close();
   }
 
   // ---------------------------------------------------------------- no WebGL, and WebGL lost

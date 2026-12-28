@@ -140,6 +140,54 @@ test("the detailed log keeps the newest 200 entries", () => {
   assert.equal(checkLog({ v: 1, entries: [{ date: "x" }] }), false);
 });
 
+// the cockpit written to the logbook while its flight may still go on (hidden by the app, the page closed, the list opened)
+test("asOf: the flight as if it ended now, the clock going on: a landing is counted once and an air stretch is not cut", () => {
+  const k = createFlightTimer({ minAirS: MIN_AIR, hobbs_h: 1250 });
+  k.update({ t: 40, hobbs_h: 1250.01, events: [lo(40)] });
+  const half = k.asOf(40 + MIN_AIR / 2);
+  assert.deepEqual([half.air_s, half.landings, half.done], [MIN_AIR / 2, 0, true]);
+  assert.deepEqual([k.times().airborne, k.times().done], [true, false], "the clock is as it was");
+  k.update({ t: 400, hobbs_h: 1250.1, events: [td(400)] });
+  assert.equal(k.asOf(400).landings, 1); assert.equal(k.asOf(401).landings, 1);
+  assert.deepEqual([k.times().landings, k.times().pending], [0, true], "asked twice, still the one landing that waits");
+  k.update({ t: 700, hobbs_h: 1250.2, events: [lo(420), td(700)] });
+  const end = k.finish(710);
+  assert.deepEqual([end.landings, end.air_s, end.hobbs_h], [2, 360 + 280, 0.2]);
+  assert.deepEqual(k.asOf(900), end, "ended is ended");
+});
+
+test("one flight written again as it goes on: one entry with its newest numbers, never counted twice", () => {
+  const st = fakeStorage(), lb = createLogbook({ storage: st, P });
+  const free = (hobbs_h, air_h, landings, min = 0, crashed = false) => ({ date: `2026-12-21T10:${String(min).padStart(2, "0")}:00.000Z`, mission: "free", dep: "XSDR", arr: "XSDR", times: { hobbs_h, air_h, landings, crashed }, result: null, stamp: false });
+  lb.record(flightOf());
+  const r1 = lb.record(free(0.1, 0.05, 0, 1)), r2 = lb.record(free(0.3, 0.2, 1, 9), r1);
+  let b = lb.read();
+  assert.deepEqual([b.summary.total.n, b.summary.total.hobbs_h, b.summary.total.air_h, b.summary.total.landings], [2, 0.72, 0.5, 2]);
+  assert.deepEqual([b.summary.missions.free.n, b.summary.missions.free.hobbs_h, b.summary.missions.free.landings], [1, 0.3, 1]);
+  assert.deepEqual(b.summary.last.map((x) => [x.mission, x.hobbs_h]), [["free", 0.3], ["pattern", 0.42]]);
+  assert.deepEqual(b.entries.map((e) => [e.mission, e.hobbs_h, e.landings]), [["pattern", 0.42, 1], ["free", 0.3, 1]]);
+  // a crash after it was written: the landing that waited for its confirmation is taken back
+  const r3 = lb.record(free(0.31, 0.21, 0, 10, true), r2);
+  b = lb.read();
+  assert.deepEqual([b.summary.total.n, b.summary.total.landings, b.entries.length, b.entries[1].crashed], [2, 1, 2, true]);
+  // another flight in between (another tab): it stays, the first one is still the one changed
+  lb.record(free(0.05, 0, 0, 20));
+  lb.record(free(0.4, 0.3, 0, 30, true), r3);
+  b = lb.read();
+  assert.deepEqual(b.entries.map((e) => e.hobbs_h), [0.42, 0.4, 0.05]);
+  assert.deepEqual([b.summary.total.n, b.summary.total.hobbs_h], [3, 0.87]);
+  assert.ok(checkSummary(b.summary)); assert.ok(checkLog(JSON.parse(st.map.get(LOG_KEY))));
+  // what a place did not take the first time is a new flight there, not a change of an equal one; emptied since, it is written whole
+  const full = { summary: { ok: false, why: "storage" }, log: { ok: false, why: "storage" } };
+  const st2 = fakeStorage(), lb2 = createLogbook({ storage: st2, P });
+  const x = lb2.record(free(0.1, 0, 0));
+  assert.equal(lb2.record(free(0.1, 0, 0), { ...x, ...full }).summary.ok, true);
+  assert.deepEqual([lb2.read().summary.total.n, lb2.read().entries.length], [2, 2]);
+  st2.map.clear();
+  lb2.record(free(0.2, 0, 0), x);
+  assert.deepEqual([lb2.read().summary.total.n, lb2.read().summary.total.hobbs_h, lb2.read().entries.length], [1, 0.2, 1]);
+});
+
 test("storage: record writes the summary into the progress object and the log; other fields and old keys are untouched", () => {
   const prog = { lessons: { E001: { done: true, score: 80, at: 1 } }, parts: ["cowl"], badges: ["first_lesson"], days: ["2026-12-01"], extra: 7 };
   const st = fakeStorage({ [PROGRESS_KEY]: JSON.stringify(prog), [OLD_KEYS.flyBest]: '{"st":2,"sink":243.6}', [OLD_KEYS.xp]: JSON.stringify({ f: 40, l: 20, m: 30, aw: { "c7land:c172": 1, "land:1700000000000": 1, "land:1700000001000": 1, "lesson:E001": 1 } }) });
