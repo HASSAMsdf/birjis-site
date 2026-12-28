@@ -2061,7 +2061,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   S.last = 0;
   if (!document.hidden) S.raf = requestAnimationFrame(frame);
   startMsg = logMsg = "";
-  try { app.querySelector(`.fl-views [data-view="${view}"]`).focus({ preventScroll: true }); } catch {}
+  // a page opened by a link inside the app's frame has had no touch yet: the browser refuses it the focus there and logs an error
+  if (navigator.userActivation?.hasBeenActive ?? true) try { app.querySelector(`.fl-views [data-view="${view}"]`).focus({ preventScroll: true }); } catch {}
   S.ready = true;
 }
 
