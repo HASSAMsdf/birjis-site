@@ -42,7 +42,10 @@ test("the autopilot's disconnect switch is on the pilot's wheel with the trim ha
   const L = createLayout(P, CONTROLS, { variant: "2023+" }), byId = new Map(CONTROLS.controls.map((c) => [c.id, c])), d = byId.get("ap_disc"), f = L.frame(d), hub = P.v("ck.yoke_hub"), at = L.yoke(0).hub;
   assert.equal(L.mountOf(d).yoke, 0); assert.equal(d.group, "wheel_left"); assert.ok(!d.also_at, "one switch, no copy on the right wheel");
   for (const id of ["met_trim_a", "met_trim_b", "cws", "ptt_left"]) assert.equal(L.mountOf(byId.get(id)).yoke, 0, id);
-  const apart = (a, b) => Math.abs(a.p[0] - b.p[0]) >= (a.w + b.w) / 2 || Math.abs(a.p[1] - b.p[1]) >= (a.h + b.h) / 2;
+  // seen from the pilot's side: the switches' faces are turned and lean with the grip, so two of them are apart when a line along an
+  // edge of one of them separates their corners (they used to stand upright side by side)
+  const corners = (q) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [0, 1].map((x) => q.p[x] + (q.right ? i * q.right[x] * q.w + j * q.up[x] * q.h : [i * q.w, j * q.h][x]) / 2));
+  const apart = (a, b) => { const A = corners(a), B = corners(b); return [A, B].some((Q) => [0, 1].some((k) => { const n = [Q[k][1] - Q[k + 1][1], Q[k + 1][0] - Q[k][0]], on = (R) => R.map((p) => p[0] * n[0] + p[1] * n[1]), x = on(A), y = on(B); return Math.min(...x) >= Math.max(...y) - 1e-12 || Math.min(...y) >= Math.max(...x) - 1e-12; })); };
   for (const c of CONTROLS.controls) if (c !== d && (L.mountOf(c) || {}).yoke === 0) assert.ok(apart(f, L.frame(c)), `it lies over ${c.id}`);
   assert.ok(apart(f, { p: at, w: hub[0], h: hub[1] }), "it lies over the hub");
 });
@@ -198,7 +201,9 @@ test("a zoom never mixes a wheel with the panel behind it (decision ق56): one z
         assert.equal(hidden, false, `${variant} ${w}x${h}: a wheel's zoom shows it`);
         assert.deepEqual(rig.focusIds, z[k].ids, "the buttons: the keys and the wheel");
         const hub = L.yoke(z[k].wheel).hub;
-        assert.ok(cam.position.z > hub[2] + 0.05, `${variant} ${w}x${h} wheel ${z[k].wheel}: the camera is in front of the wheel (${cam.position.z.toFixed(3)} vs ${hub[2].toFixed(3)})`);
+        assert.ok(cam.position.z > hub[2], `${variant} ${w}x${h} wheel ${z[k].wheel}: the camera is in front of the wheel (${cam.position.z.toFixed(3)} vs ${hub[2].toFixed(3)})`);
+        // the thumb's switches look up from the head of the grip (cockpit-real, the photograph), so the camera comes over them: what counts is that it stands before their faces
+        for (const id of z[k].frame) { const f = L.frame(L.byId.get(id)), off = [0, 1, 2].reduce((a, i) => a + (cam.position.getComponent(i) - f.p[i]) * f.n[i], 0); assert.ok(off > 0.03, `${variant} ${w}x${h}: the camera is ${off.toFixed(3)} m before the face of ${id}`); }
         const px = z[k].frame.map((id) => { const v = new THREE.Vector3(...L.frame(L.byId.get(id)).p).project(cam); return { id, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, ok: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 }; });
         for (const p of px) assert.ok(p.ok, `${variant} ${w}x${h}: ${p.id} in view`);
         for (let i = 0; i < px.length; i++) for (let j = i + 1; j < px.length; j++) {

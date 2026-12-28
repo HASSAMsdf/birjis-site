@@ -5,7 +5,8 @@
 //   layer     an element laid exactly over the canvas. It gets pointer-events:none and dir="ltr" (the cockpit is never mirrored);
 //             every target is a <button> inside it with pointer-events:auto.
 //   controls  data/cockpit-controls.json (the whole object: its "groups" names label the group targets) or its controls array.
-//   layout(rects) takes cockpit.screenRects(camera, cssW, cssH) = [{ id, x, y, w, h, visible }] in CSS px of the layer, and puts one
+//   layout(rects) takes cockpit.screenRects(camera, cssW, cssH) = [{ id, x, y, w, h, visible, aim? }] in CSS px of the layer (aim: the
+//             point a finger aims at, where it is not the rect's middle: the knob at the end of a pulled shaft), and puts one
 //             button per visible element (displays too, so explore and the quiz can tap an instrument). Call it only when the camera
 //             or the viewport changes. Buttons are reused between layouts, so a focused button keeps its focus.
 //   Optional extras (all may be left out): onDown(id, ev) / onUp(id, ev) on a pointer press of a one-element target (to hold PTT or
@@ -118,7 +119,7 @@ export function planTargets(rects, controls, min = MIN_TARGET, view = null, clea
   (Array.isArray(rects) ? rects : []).forEach((r, order) => {
     if (!r || r.id == null || r.visible === false || !finite(r) || !onScreen(r, v)) return;
     const c = byId.get(r.id);
-    items.push({ id: r.id, group: (c && c.group) || null, r, box: fit(grow(r, min), v, min), c: { x: r.x + r.w / 2, y: r.y + r.h / 2 }, order });
+    items.push({ id: r.id, group: (c && c.group) || null, r, box: fit(grow(r, min), v, min), c: r.aim ? { x: r.aim[0], y: r.aim[1] } : { x: r.x + r.w / 2, y: r.y + r.h / 2 }, order });
   });
   const visibleOf = new Map();   // designated group -> its visible element ids
   for (const it of items) if (it.group) { if (!visibleOf.has(it.group)) visibleOf.set(it.group, new Set()); visibleOf.get(it.group).add(it.id); }

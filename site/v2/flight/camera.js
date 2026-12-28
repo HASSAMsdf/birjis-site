@@ -123,7 +123,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     const target = new THREE.Vector3(...pr.target);
     const ranges = (t) => { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const p of pts) { const q = p.clone().sub(t); const x = q.dot(B.r), y = q.dot(B.u); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return [a, b, c, d]; };
     for (let i = 0; i < 2; i++) { const [a, b, c, d] = ranges(target); target.addScaledVector(B.r, (a + b) / 2).addScaledVector(B.u, (c + d) / 2); }
-    let D = 0.12;
+    let D = 0.1;   // no nearer than this (m); the halves of the trim switch on the wheel are 13 mm apart, which is 44 px from here on the lowest stage
     for (const p of pts) { const q = p.clone().sub(target), x = q.dot(B.r), y = q.dot(B.u), z = q.dot(B.f); D = Math.max(D, Math.abs(x) / (L.tanH * L.mg) - z, Math.abs(y) / (L.tanV * L.mg) - z); }
     const [a, b, c, d] = ranges(target);
     return { target, D, pxm: vh / 2 / (D * L.tanV), wide: (b - a) / L.tanH >= (d - c) / L.tanV };

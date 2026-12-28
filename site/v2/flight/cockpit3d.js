@@ -23,36 +23,40 @@ import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import { createLayout, BEZELS, COL } from "./layout.js";
 import { lightLevels } from "./lights.js";
-import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
-import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
+import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM, linkM } from "./geo3d.js";
+import { KIND_GEO, ROCK, capGeometry, rockerGeometry, yokeGeometry, yokeParts, cordGeometry, pedalGeometry, pedalParts, selectorGeometry, keyGeometry, fixedGeometry, partMatrix, posOnly } from "./parts3d.js";
+import { wheelOf } from "./yokegeo.js";
+import { isToggle } from "./toggles.js";
 import { CAB, buildCabin, cabinLights } from "./cabin3d.js";
 
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
 export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce35a", no: "#ff3434" };
 const LAMP_ON = "#63f58a", LAMP_BAR_OFF = "#26292d", LAMP_TEST_OFF = "#1d3324", LAMP_ELT_ON = "#ff4b3a", LAMP_ELT_OFF = "#3a1c1a";
 
-// which instanced parts an element is made of: [kind, role]. "cap" becomes capUp or capLo by the canvas its paint is on.
+// which instanced parts an element is made of: [kind, role]. "cap" becomes capUp or capLo by the canvas its paint is on, "rock" (a
+// rocker's paddle) capLo on the lower one.
 function rolesOf(c) {
   const a = c.art || "", pos = c.positions;
   if (a === "key" || a === "key_red") return [["cap", "key"], ["lamp", "glow"]];
   if (a === "key_lit") return [["cap", "key"], ["lamp", "bar"]];
-  if (a === "rocker" || a === "rocker_red" || a === "rocker3") {
-    const r = [["cap", "rocker"]]; if (c.at && c.at[3] >= 40) r.push(["mark", "flip"]); if (c.id === "stby_batt") r.push(["lamp", "test"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
+  if (isToggle(c)) return c.id === "stby_batt" ? [["toggle", "bat"], ["lamp", "test"]] : [["toggle", "bat"]];
+  if (a.startsWith("rocker")) {
+    const big = c.at && c.at[3] >= 40, r = [[big ? "rock" : "cap", "rocker"]]; if (big) r.push(["mark", "flip"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
   }
   if (a === "pullhandle") return [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
-  if (a.startsWith("pullknob")) return c.at && Math.abs(c.at[2] - c.at[3]) < 1e-6 ? [["knob", "pullRound"], ["shaft", "pullShaft"]] : [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
+  if (a.startsWith("pullknob")) return [[a === "pullknob_red" && pos && pos.push_pull ? "mixture" : "throttle", "pullRound"], ["shaft", "pullShaft"]];   // cabin heat and air, alternate static, fuel shutoff: small round knobs
   if (a === "knob" || a === "knob_small" || a === "knob_inner") return c.type === "momentary" ? [["knob", "knob"]] : [["knob", "knob"], ["mark", "pointer"]];
   if (a === "knob_outer") return [["knob", "outer"], ["mark", "outerMark"]];
   if (a === "breaker") return [["breaker", "breaker"]];
   if (a === "met_half") return [["cap", "rocker"]];   // one half of the manual electric trim switch on the wheel: a small rocker
-  if (a === "key_switch") return [["knob", "barrel"], ["mark", "keyBlade"]];
+  if (a === "key_switch") return [["key", "keyBlade"]];
   if (a === "outlet" || a === "jack") return [["knob", "plug"]];
-  if (a === "flap_lever") return [["mark", "flapStem"], ["mark", "flapHandle"], ["mark", "flapInd"]];
+  if (a === "flap_lever") return [["mark", "flapStem"], ["paddle", "flapHandle"], ["mark", "flapInd"]];
   if (a === "trim_wheel") return [["wheel", "trim"], ["mark", "trimInd"]];
-  if (a === "fuel_selector") return [["mark", "fsHandle"], ["mark", "fsTip"]];
-  if (a === "yoke") return [["yoke", "yoke"], ["shaft", "yokeShaft"]];
-  if (a === "pedals") return [["pedal", "pedL"], ["pedal", "pedR"]];
-  if (a === "mic") return [["mark", "micBody"], ["mark", "micKey"]];
+  if (a === "fuel_selector") return [["fsel", "fsHandle"]];
+  if (a === "yoke") return [["yoke", "yoke"], ["shaft", "yokeShaft"], ["cord", "yokeCord"]];
+  if (a === "pedals") return [["pedal", "pedL"], ["pedal", "pedR"], ["shaft", "armL"], ["shaft", "armR"]];
+  if (a === "mic") return [["mic", "micBody"], ["mark", "micKey"]];
   void pos; return [];
 }
 
@@ -73,7 +77,9 @@ export function createCockpit(opts = {}) {
   const [knobH, outerH] = v("ck.knob_h"), clickRad = v("ck.knob_click_deg") * D2R, rangeRad = v("ck.knob_range_deg") * D2R;
   const cbPop = v("ck.breaker_pop_m"), ignDeg = v("ck.ignition_deg"), fsDeg = v("ck.fuel_selector_deg");
   const trimTurns = v("ck.trim_wheel_turns"), bezelDepth = v("ck.bezel_depth");
-  const yokeHub = v("ck.yoke_hub"), yokeShaftD = v("ck.yoke_shaft_d"), pedalArm = v("ck.pedal_arm"), [capDepth, roundH] = v("ck.pull_cap"), pullShaftD = v("ck.pull_shaft_d"), [flapT, flapZ] = v("ck.flap_handle");
+  const wheel = wheelOf(P), yokeShaftD = v("ck.yoke_shaft_d"), rudderBar = v("ck.pedal_arm"), [capDepth] = v("ck.pull_cap"), pullShaftD = v("ck.pull_shaft_d"), [flapT, flapZ] = v("ck.flap_handle");
+  const pushKnob = v("ck.push_knob"), lock = v("ck.friction_lock"), toggleSize = v("ck.toggle"), trimOut = v("ck.trim_out");
+  const hi = (opts.detail || opts.quality) !== "low";   // the drawing's detail: fewer sides on a phone
   const minV = has("sys.device_min_v") ? v("sys.device_min_v") : 0;
 
   // ---- the static paint as textures
@@ -183,17 +189,29 @@ export function createCockpit(opts = {}) {
     m.customProgramCacheKey = () => "ck-uvrect";
     return m;
   };
-  const yokeInfo = L.yoke(0), pedInfo = L.pedals(0);
+  const pedInfo = L.pedals(0);
+  // what a part is made of: satin plastic, rubber, bare or chromed metal (a phone draws them all matt)
+  const LOOKS = { satin: [0.42, 0], matt: [0.75, 0], metal: [0.35, 0.55] };
+  const solid = (look) => () => MT(hi ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: LOOKS[look][0], metalness: LOOKS[look][1] }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
   const kindDefs = {
     capUp: { geo: () => capGeometry(), mat: () => uvMat(texUp), uv: true },
     capLo: { geo: () => capGeometry(), mat: () => uvMat(texLo), uv: true },
-    knob: { geo: KIND_GEO.knob, mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    shaft: { geo: KIND_GEO.shaft, mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    mark: { geo: KIND_GEO.mark, mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    breaker: { geo: KIND_GEO.breaker, mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    wheel: { geo: KIND_GEO.wheel, mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    yoke: { geo: () => partsGeometry(yokeParts(yokeInfo.width, yokeInfo.horn, yokeInfo.grip, yokeHub)), mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
-    pedal: { geo: () => partsGeometry(pedalParts(pedInfo.w, pedInfo.h, pedalArm)), mat: () => MT(new THREE.MeshLambertMaterial({ vertexColors: true })) },
+    rock: { geo: () => rockerGeometry(), mat: () => uvMat(texUp), uv: true },
+    knob: { geo: () => KIND_GEO.knob(hi), mat: solid("satin") },
+    throttle: { geo: () => KIND_GEO.throttle(hi), mat: solid("satin") },
+    mixture: { geo: () => KIND_GEO.mixture(hi), mat: solid("satin") },
+    shaft: { geo: () => KIND_GEO.shaft(hi), mat: solid("metal") },
+    mark: { geo: KIND_GEO.mark, mat: solid("matt") },
+    breaker: { geo: () => KIND_GEO.breaker(hi), mat: solid("satin") },
+    toggle: { geo: () => KIND_GEO.toggle(hi, toggleSize), mat: solid("satin") },
+    wheel: { geo: () => KIND_GEO.wheel(hi), mat: solid("matt") },
+    paddle: { geo: () => KIND_GEO.paddle(hi), mat: solid("satin") },
+    fsel: { geo: () => selectorGeometry(hi), mat: solid("satin") },
+    key: { geo: () => keyGeometry(rectOf("ignition") ? rectOf("ignition")[2] * s : 0.026, hi), mat: solid("metal") },
+    mic: { geo: () => KIND_GEO.mic(hi), mat: solid("satin") },
+    yoke: { geo: () => yokeGeometry(wheel, hi), mat: solid("satin") },
+    cord: { geo: () => cordGeometry(v("ck.yoke_cord_d"), hi), mat: solid("matt") },
+    pedal: { geo: () => pedalGeometry(pedInfo.w, pedInfo.h, hi), mat: solid("satin") },
     lamp: { geo: KIND_GEO.lamp, mat: () => MT(new THREE.MeshBasicMaterial({ toneMapped: false })) },
   };
 
@@ -204,8 +222,8 @@ export function createCockpit(opts = {}) {
     if (!c.at && c.art !== "pedals") continue;
     const e = { c, id: c.id, copies: L.copies(c), slots: [], frames: [], baseM: [], boxes: [], sig: null, pulse: 0, last: undefined, mount: L.mountOf(c), ok: L.inVariant(c) };
     for (let k = 0; k < e.copies; k++) { const f = L.frame(c, k); e.frames.push(f); e.baseM.push(f ? basisM(f) : M()); }
-    const capKind = () => ((L.uvRect(c) || {}).canvas === "lower" ? "capLo" : "capUp");
-    for (let k = 0; k < e.copies; k++) for (const [kind, role] of rolesOf(c)) e.slots.push({ kind: kind === "cap" ? capKind() : kind, role, copy: k, i: -1, matrix: M(), hidden: false });
+    const capKind = (k) => ((L.uvRect(c) || {}).canvas === "lower" ? "capLo" : k === "rock" ? "rock" : "capUp");
+    for (let k = 0; k < e.copies; k++) for (const [kind, role] of rolesOf(c)) e.slots.push({ kind: kind === "cap" || kind === "rock" ? capKind(kind) : kind, role, copy: k, i: -1, matrix: M(), hidden: false });
     if (c.art === "knob_inner") { const o = outerAt.get(L.rect(c).slice(0, 2).join(",")); e.zOff = o ? outerH : 0; }
     elements.push(e); els.set(c.id, e);
   }
@@ -219,13 +237,16 @@ export function createCockpit(opts = {}) {
     group.add(k.mesh);
   }
   for (const e of elements) for (const sl of e.slots) if (kindDefs[sl.kind].uv) { const r = L.uvRect(e.c); kinds[sl.kind].geo.attributes.uvRect.setXYZW(sl.i, ...(r ? r.uv : [0, 0, 0, 0])); }
-  const COLOURS = { knob: "#2b2e33", knob_small: "#2b2e33", knob_inner: "#2e3136", outer: "#24272c", pullknob_black: "#111214", pullknob_red: "#9c1c17", pullknob: "#2b2e33", pullknob_blue: "#1d3f6b",
-    barrel: "#8d9199", plug: "#18191b", socket: "#0c0d0f", pointer: "#f2f2f2", outerMark: "#d0d0d0", keyBlade: "#b9bcc2", flapStem: "#2a2c30", flapHandle: "#e9e9e9", flapInd: "#ff9b2e", trimInd: "#ff9b2e",
-    trim: "#6d7076", fsHandle: "#1d1e21", fsTip: "#f4f4f4", micBody: "#1c1d20", micKey: "#6a6d73", pullShaft: "#b5b9bf", yokeShaft: "#8d9198" };
+  const COLOURS = { knob: "#2b2e33", knob_small: "#2b2e33", knob_inner: "#2e3136", outer: "#24272c", pullknob_black: "#17181a",
+    plug: "#18191b", socket: "#0c0d0f", pointer: "#f2f2f2", outerMark: "#d0d0d0", flapStem: "#2a2c30", flapInd: "#ff9b2e", trimInd: "#ff9b2e",
+    trim: "#303237", micKey: "#6a6d73", pullShaft: "#b5b9bf", yokeShaft: "#8d9198", armL: "#4a4d53", armR: "#4a4d53" };   // the other parts carry their colours in their geometry
   for (const e of elements) for (const sl of e.slots) {
-    const art = e.c.art, hex = sl.role === "knob" ? COLOURS[art] : sl.role === "pullRound" ? COLOURS[art] : sl.role === "flip" ? (art === "rocker_red" ? COL.redFlip : COL.rockerFlip) : COLOURS[sl.role];
+    const art = e.c.art, hex = sl.role === "knob" ? COLOURS[art] : sl.role === "pullRound" ? (sl.kind === "mixture" ? null : e.id === "fuel_shutoff" ? "#a3201a" : COLOURS.pullknob_black) : sl.role === "flip" ? (art === "rocker_red" ? COL.redFlip : art === "rocker_white" ? "#f4f4f0" : COL.rockerFlip) : COLOURS[sl.role];
     if (hex) kinds[sl.kind].mesh.setColorAt(sl.i, new THREE.Color(hex));
   }
+
+  // ---- the still pieces round them: collars, frames, rings, the rudder bars, the microphone's bracket and cord (parts3d.js)
+  { const m = new THREE.Mesh(G(fixedGeometry({ L, rows: L.rows, hi, size: { collar: v("ck.yoke_collar"), lock, knob: pushKnob, toggle: toggleSize, bar: rudderBar } })), solid("satin")()); m.name = "ck-fixed"; group.add(m); }
 
   // ---- state → matrices
   let T0 = 0, yokesHidden = false;
@@ -256,7 +277,7 @@ export function createCockpit(opts = {}) {
     if (a === "trim_wheel") st.trimInd = Math.round(num(out && typeof out.trim === "number" ? out.trim : val) * 500) / 500;
     if (a === "yoke") { const y = Array.isArray(val) ? val : [0, 0]; st.p = clamp(num(y[0]), -1, 1); st.r = clamp(num(y[1]), -1, 1); }
     if (a === "pedals") { const q = Array.isArray(val) ? val : [0, 0, 0]; st.rud = clamp(num(q[0]), -1, 1); st.bl = clamp(num(q[1]), 0, 1); st.br = clamp(num(q[2]), 0, 1); }
-    st.sig = JSON.stringify([val, st.pressed, st.flaps, st.trimInd, e.mount ? yokeState[0] : 0, e.ok]);
+    st.sig = JSON.stringify([val, st.pressed, st.flaps, st.trimInd, e.mount || a === "yoke" ? yokeState[0] : 0, e.ok]);
     return st;
   }
   // a rocker's tilt about its x axis: + = the top out. Two positions: ON = the top pressed in. Three: the default sits in the
@@ -268,7 +289,13 @@ export function createCockpit(opts = {}) {
     return 0;
   }
   // how far a push-pull knob stands off its hole now (m): the drawing, the pick box and the hit area read the same (review eyes3)
+  const isPush = (c) => !!(c.positions && c.positions.push_pull), rockH = keyDepth * 2.2, _p = new THREE.Vector3();
+  // a push-pull knob's size and where it stands when it is pushed in: against the friction lock, or its own collar; [diameter, depth, off the panel]
+  const knobOf = (c, f) => (!isPush(c) ? [Math.min(f.w, f.h), capDepth * 1.6, 0.0012] : c.art === "pullknob_red" ? [pushKnob[2], pushKnob[3], lock[1] * 0.7] : [pushKnob[0], pushKnob[1], lock[1]]);
+  // the parking brake's handle: pulled aft and turned 90 degrees down when it is set (IM 7-39)
+  const turnOf = (c, st) => (c.art === "pullhandle" && st && st.idx === 1 ? -Math.PI / 2 : 0);
   const pullOf = (c, st) => L.travel(c) * (c.positions && c.positions.push_pull ? 1 - (st.frac ?? 0) : st.frac !== undefined ? st.frac : st.idx === 1 ? 1 : 0);
+  const FAR_END = { idx: 1 };   // the other end of a two-position handle
   // a slot's matrix in its element's frame (or, for the yoke and the pedals, in the cockpit frame)
   function localOf(e, sl, st) {
     const c = e.c, f = e.frames[sl.copy] || e.frames[0], w = f.w, h = f.h, k = f.k, role = sl.role;
@@ -279,18 +306,19 @@ export function createCockpit(opts = {}) {
       case "glow": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.5, h * 0.13, 1));
       case "bar": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.42, h * 0.15, 1));
       case "test": return mul(T(0, h / 2 + 12 * k, 0.0004), S(10 * k, 10 * k, 1));
-      case "elt": return mul(RX(rockerAngle(c, st)), T(w * 0.31, 0, keyDepth * 2 + 0.0004), S(8 * k, 8 * k, 1));   // the annunciator in the rocker, beside its name
-      case "rocker": return mul(RX(rockerAngle(c, st)), S(w, h, keyDepth * 2));
-      case "flip": {   // the lighter half on the protruding end (the flat cockpit's .flip), none in a 3-position switch's middle
-        const a = rockerAngle(c, st); if (a === 0) return ZERO.clone();
-        return mul(RX(a), T(0, (a > 0 ? 1 : -1) * (h / 4 + 0.75 * k), keyDepth * 2 + 0.0002), S(w - 6 * k, h / 2 - 3 * k, 0.0003));
+      case "elt": return mul(RX(rockerAngle(c, st)), T(w * 0.31, 0, rockH + 0.0003), S(8 * k, 8 * k, 1));   // the annunciator in the rocker, beside its name
+      case "rocker": return mul(RX(rockerAngle(c, st)), S(w, h, rockH));
+      case "bat": return mul(T(0, 0, 0.0006), RX((rockerAngle(c, st) / tilt) * toggleSize[3] * D2R));
+      case "flip": {   // the lighter half on the protruding end (the flat cockpit's .flip), none in a 3-position switch's middle: it lies on that half of the face
+        const a = rockerAngle(c, st); if (a === 0) return ZERO.clone(); const sg = a > 0 ? 1 : -1, y = ROCK.y * h, rise = Math.atan2((ROCK.end - ROCK.mid) * rockH, y);
+        return mul(RX(a), T(0, (sg * y) / 2, ((ROCK.end + ROCK.mid) / 2) * rockH), RX(sg * rise), T(0, 0, 0.0002), S(w - 6 * k, y / Math.cos(rise) - 3 * k, 0.0003));
       }
       case "socket": return mul(T(0, 0, 0.0002), S(w * 0.94, h * 0.94, 0.0003));
       case "pull": case "pullRound": case "pullShaft": {
-        const pull = pullOf(c, st);
-        if (role === "pullShaft") return pull > 1e-4 ? S(pullShaftD, pullShaftD, pull + 0.002) : ZERO.clone();
-        if (role === "pullRound") return mul(T(0, 0, pull), S(w, w, roundH));
-        return mul(T(0, 0, pull), S(w, h, capDepth));
+        const pull = pullOf(c, st), [D, H, z0] = knobOf(c, f);
+        if (role === "pullShaft") return pull + z0 > 1e-4 ? S(pullShaftD, pullShaftD, pull + z0 + 0.002) : ZERO.clone();
+        if (role === "pullRound") return mul(T(0, 0, pull + z0), S(D, D, H));
+        return mul(T(0, 0, pull), RZ(turnOf(c, st)), S(w, h, capDepth));
       }
       case "knob": {
         const H = c.art === "knob_small" ? knobH * 0.8 : c.art === "knob_inner" ? knobH * 0.85 : knobH;
@@ -303,49 +331,55 @@ export function createCockpit(opts = {}) {
       case "outer": return mul(RZ(knobAngle()), S(w, w, outerH));
       case "outerMark": return mul(RZ(knobAngle()), T(0, w * 0.43, outerH + 0.0003), S(w * 0.06, w * 0.1, 0.0006));
       case "breaker": return mul(T(0, 0, st.idx === 1 ? cbPop : 0), S(w * 0.75, w * 0.75, cbPop * 2.5));
-      case "barrel": return S(w * 0.6, w * 0.6, 0.006);
-      case "keyBlade": return mul(RZ(-num(ignDeg[st.idx]) * D2R), T(0, 0, 0.006 + 0.011), S(0.0035, w * 0.5, 0.022));
+      case "keyBlade": return RZ(-num(ignDeg[st.idx]) * D2R);
       case "plug": return st.idx === 1 ? S(w * 0.8, w * 0.8, 0.025) : ZERO.clone();
       case "flapStem": case "flapHandle": {
         const r = L.rect(c), y = -(L.flapDetentV(c, st.idx) - r[1]) * k;
-        return role === "flapStem" ? mul(T(0, y, 0), S(flapT / 2, flapT / 2, flapZ - flapT / 2)) : mul(T(0, y, flapZ), S(w * 0.95, flapT, flapT));
+        return role === "flapStem" ? mul(T(0, y, flapZ * 0.34), S(flapT * 0.34, flapT * 0.5, flapZ * 0.68)) : mul(T(0, y, flapZ - flapT), S(w * 0.98, flapT * 0.42, flapT * 1.65));
       }
       case "flapInd": { const r = L.rect(c), y = -(L.flapIndicatorV(c, st.flaps) - r[1]) * k; return mul(T(w / 2 + 6 * k, y, 0.0015), S(8 * k, 3.5 * k, 0.003)); }
-      case "trim": { const R = h / 2; return mul(T(0, 0, -0.6 * R), RX(num(st.val) * trimTurns * 2 * Math.PI), S(w * 0.7, 2 * R, 2 * R)); }
+      case "trim": { const R = h / 2; return mul(T(0, 0, -(1 - trimOut) * R), RX(num(st.val) * trimTurns * 2 * Math.PI), S(w * 0.72, 2 * R, 2 * R)); }
       case "trimInd": return mul(T(w / 2 + 10 * k, -st.trimInd * 0.36 * h, 0.0015), S(8 * k, 3.5 * k, 0.003));
-      case "fsHandle": return mul(RZ(-num(fsDeg[st.idx]) * D2R), T(0, 0, 0.009), S(w * 0.22, w * 0.95, 0.018));
-      case "fsTip": return mul(RZ(-num(fsDeg[st.idx]) * D2R), T(0, w * 0.36, 0.0185), S(w * 0.12, w * 0.18, 0.0012));
-      case "micBody": return mul(T(0, -h * 0.1, 0.008), S(w, h * 0.8, 0.016));
-      case "micKey": return mul(T(-w / 2 - 0.0012 + (st.pressed ? 0.0012 : 0), h * 0.05, 0.008), S(0.003, h * 0.25, 0.008));
+      case "fsHandle": return mul(RZ(-num(fsDeg[st.idx]) * D2R), S(w, w, w));
+      case "micBody": return mul(T(0, 0, 0.0025), S(w, h, w * 0.55));
+      case "micKey": return mul(T(-w * 0.47 + (st.pressed ? 0.0012 : 0), h * 0.16, 0.0025 + w * 0.26), S(0.003, h * 0.22, w * 0.3));
       case "yoke": return yokeM(sl.copy);
-      case "yokeShaft": { const y = L.yoke(sl.copy); return mul(T(y.root[0], y.root[1], 0), S(yokeShaftD, yokeShaftD, y.hub[2] + yokeState[0].p * y.travel)); }
+      case "yokeShaft": { const y = L.yoke(sl.copy); return mul(T(y.root[0], y.root[1], 0), S(yokeShaftD, yokeShaftD, y.hub[2] + yokeState[0].p * y.travel + wheel.housing.back)); }
+      case "yokeCord": { const y = L.yoke(sl.copy), b = _p.set(0, wheel.housing.bottom * 0.9, wheel.housing.back * 0.5).applyMatrix4(yokeM(sl.copy)); return linkM([y.root[0], y.root[1] - 0.045, 0.001], [b.x, b.y, b.z], 1); }
       case "pedL": case "pedR": {
         const q = L.pedals(sl.copy), left = role === "pedL", p = left ? q.left : q.right, dz = (left ? 1 : -1) * st.rud * q.travel, toe = (left ? st.bl : st.br) * q.toeDeg;
         const tl = q.tiltDeg * D2R;
         return mul(T(p[0], p[1] - (q.h / 2) * Math.cos(tl), p[2] + dz), RX(-(tl + toe * D2R)));
       }
+      case "armL": case "armR": {   // from the rudder bar to the pedal's hinge
+        const q = L.pedals(sl.copy), left = role === "armL", p = left ? q.left : q.right;
+        return linkM([p[0], rudderBar[0], p[2] - rudderBar[1]], [p[0], p[1] - (q.h / 2) * Math.cos(q.tiltDeg * D2R), p[2] + (left ? 1 : -1) * st.rud * q.travel], 0.013);
+      }
     }
     return ZERO.clone();
   }
-  const baseOf = (e, copy) => (e.c.art === "yoke" || e.c.art === "pedals" ? M() : e.mount ? mul(yokeM(e.mount.yoke), T(e.frames[0].p[0] - L.yoke(e.mount.yoke).hub[0], e.frames[0].p[1] - L.yoke(e.mount.yoke).hub[1], e.frames[0].p[2] - L.yoke(e.mount.yoke).hub[2])) : e.baseM[copy]);
+  const baseOf = (e, copy) => (e.c.art === "yoke" || e.c.art === "pedals" ? M() : e.mount ? mul(yokeM(e.mount.yoke), T(...L.yoke(e.mount.yoke).hub.map((x) => -x)), e.baseM[0]) : e.baseM[copy]);
 
-  // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }
-  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
-    pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.025, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: 0.035, trim_wheel: 0.02, fuel_selector: 0.02, mic: 0.02,
+  // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }; a number = metres off the panel, a function = of the element's frame
+  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
+    pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.031, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: flapZ + flapT * 0.7, trim_wheel: (f) => (trimOut * f.h) / 2, fuel_selector: (f) => f.w * 0.58, mic: (f) => 0.003 + f.w * 0.56,
     screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });
+  const wheelBoxes = yokeParts(wheel).map((q) => ({ m: partMatrix(q), h: q.s.map((x) => x / 2) })), pedalBox = pedalParts(pedInfo.w, pedInfo.h)[0];
   function boxesOf(e, copy, st) {
     const c = e.c, f = e.frames[copy];
-    if (c.art === "yoke") { if (yokesHidden) return []; const ym = yokeM(copy); return yokeParts(yokeInfo.width, yokeInfo.horn, yokeInfo.grip, yokeHub).map((q) => mkBox(mul(ym, partMatrix(q)), q.s.map((x) => x / 2))); }
-    if (c.art === "pedals") return e.slots.filter((sl) => sl.copy === copy).map((sl) => mkBox(mul(sl.matrix, T(0, pedInfo.h / 2, 0)), [pedInfo.w / 2, pedInfo.h / 2, 0.01]));
+    if (c.art === "yoke") { if (yokesHidden) return []; const ym = yokeM(copy); return wheelBoxes.map((q) => mkBox(mul(ym, q.m), q.h)); }
+    if (c.art === "pedals") return e.slots.filter((sl) => sl.copy === copy && sl.kind === "pedal").map((sl) => mkBox(mul(sl.matrix, T(...pedalBox.c)), pedalBox.s.map((x) => x / 2)));
     if (!f) return [];
-    const pull = pullOf(c, st), knob = capBox(e, copy, pull);
-    return pull > 1e-4 ? [knob, mkBox(mul(baseOf(e, copy), T(0, 0, pull / 2)), [pullShaftD / 2, pullShaftD / 2, pull / 2])] : [knob];   // pulled out: the knob where it is, and its shaft
+    const pull = pullOf(c, st), knob = capBox(e, copy, pull, st), len = pull + knobOf(c, f)[2];
+    return pull > 1e-4 ? [knob, mkBox(mul(baseOf(e, copy), T(0, 0, len / 2)), [pullShaftD / 2, pullShaftD / 2, len / 2])] : [knob];   // pulled out: the knob where it is, and its shaft
   }
   // the box of an element's face, standing `out` metres off the panel
-  function capBox(e, copy, out) {
-    const c = e.c, f = e.frames[copy], d = c.art && c.art.startsWith("pullknob") ? 0.02 : DEPTH[c.art] ?? 0.006;
-    return mkBox(mul(baseOf(e, copy), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
+  function capBox(e, copy, out, st = null) {
+    const c = e.c, f = e.frames[copy];
+    if (isPush(c)) { const [D, H, z0] = knobOf(c, f), d = H + (out ? 0 : z0); return mkBox(mul(baseOf(e, copy), T(0, 0, out + z0 + H - d / 2)), [D / 2, D / 2, d / 2]); }   // pushed in: down to the panel
+    const D = DEPTH[c.art], d = typeof D === "function" ? D(f) : D ?? (isToggle(c) ? toggleSize[0] : c.art && c.art.startsWith("rocker") ? rockH + (f.h / 2) * Math.sin(tilt) : c.art && c.art.startsWith("pullknob") ? capDepth * 1.6 + 0.0012 : 0.006);
+    return mkBox(mul(baseOf(e, copy), RZ(turnOf(c, st)), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
   }
   const dirtyKinds = new Set();
   const onYoke = (e) => e.c.art === "yoke" || !!e.mount;
@@ -390,7 +424,7 @@ export function createCockpit(opts = {}) {
     const u = rs.reduce((a, r) => a + r[0], 0) / rs.length, vv = rs.reduce((a, r) => a + r[1], 0) / rs.length;
     stbyLight.position.set(...PU(u, vv).slice(0, 2), 0.12);
   }
-  const chart = new THREE.PointLight("#fff1dc", 0, 0.7, 2); { const y = L.yoke(0); chart.position.set(y.hub[0], y.hub[1] - 0.09, y.hub[2] + 0.05); } chart.name = "chart-light"; group.add(chart);
+  const chart = new THREE.PointLight("#fff1dc", 0, 0.7, 2); { const y = L.yoke(0); chart.position.set(y.hub[0], y.hub[1] + wheel.housing.bottom - 0.01, y.hub[2]); } chart.name = "chart-light"; group.add(chart);
   if (opts.lights !== false) cabinLights(group);
   let lightSig = "";
   // the display dimmer at or below its auto_at position (data/cockpit-controls.json) is the automatic mode: full brightness here
@@ -456,8 +490,9 @@ export function createCockpit(opts = {}) {
     const dt = num(o.dt, 1 / 60), held = typeof o.held === "function" ? o.held : null;
     T0 += dt; sw = sw || {}; lastSw = sw; lastOut = out;
     let changed = false;
-    const yv = Array.isArray(sw["ctl.yoke"]) ? sw["ctl.yoke"] : [0, 0];
-    yokeState[0] = { p: clamp(num(yv[0]), -1, 1), r: clamp(num(yv[1]), -1, 1) };
+    // the wheel stands where the elevator and the ailerons stand: the pilot's hand and, with the autopilot flying, its servos (sim/loop.js)
+    const yv = Array.isArray(sw["ctl.yoke"]) ? sw["ctl.yoke"] : [0, 0], sv = o.servo || {};
+    yokeState[0].p = clamp(num(yv[0]) + num(sv.elevator), -1, 1); yokeState[0].r = clamp(num(yv[1]) + num(sv.aileron), -1, 1);
     const moved = [];
     for (const e of elements) {
       const st = stateOf(e, sw, out, held);
@@ -531,6 +566,8 @@ export function createCockpit(opts = {}) {
     _vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(group.matrixWorld);
     _inv.copy(group.matrixWorld).invert();
     const cam = camera.getWorldPosition(new THREE.Vector3()).applyMatrix4(_inv), yb = yokeBoxes(), out = [];
+    // the middle of a box's face towards the pilot, on the screen: where a finger aims
+    const faceAt = (b) => { _v3.set(0, 0, b.h[2]).applyMatrix4(b.m); _v4.set(_v3.x, _v3.y, _v3.z, 1).applyMatrix4(_vp); return [((_v4.x / _v4.w + 1) / 2) * cssW, ((1 - _v4.y / _v4.w) / 2) * cssH]; };
     // where boxes are on the screen: what they span, and how many of their n corners lie behind the camera
     const extent = (list) => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = 0, n = 0;
@@ -560,7 +597,7 @@ export function createCockpit(opts = {}) {
         }
         const onScreen = x1 > 0 && y1 > 0 && x0 < cssW && y0 < cssH;
         const rec = { id: e.id, x: x0, y: y0, w: x1 - x0, h: y1 - y0, visible: behind === 0 && facing && !occluded && onScreen, copy: k }, far = L.travel(e.c);
-        if (far) { const q = extent([capBox(e, k, 0), capBox(e, k, far)]); if (!q.behind) rec.reach = { x: q.x0, y: q.y0, w: q.x1 - q.x0, h: q.y1 - q.y0 }; }
+        if (far) { const q = extent([capBox(e, k, 0), capBox(e, k, far), capBox(e, k, far, FAR_END), bx[0]]); if (rec.visible && bx.length > 1) rec.aim = faceAt(bx[0]); if (!q.behind) rec.reach = { x: q.x0, y: q.y0, w: q.x1 - q.x0, h: q.y1 - q.y0 }; }
         out.push(rec);
       }
     }
@@ -606,6 +643,7 @@ export function createCockpit(opts = {}) {
     lightLevels: () => ({ ...levels, lights: { stby: stbyLight.intensity, compass: compassLight.intensity, chart: chart.intensity } }),
     highlights: () => Object.fromEntries(HIGHLIGHT_KINDS.map((k) => [k, [...hl[k]]])),
     // for tests: the instance matrices (column-major arrays) and the lamp colours of an element's parts
+    boxes: (id) => { const e = els.get(id); return e ? e.boxes.flat().map((b) => ({ m: b.m.toArray(), h: b.h.slice() })) : null; },   // for tests: the pick boxes (centre and axes, half sizes)
     parts: (id) => { const e = els.get(id); return e ? e.slots.map((sl) => ({ kind: sl.kind, role: sl.role, copy: sl.copy, hidden: sl.hidden, m: sl.matrix.toArray().map((x) => +x.toFixed(6)),
       colour: sl.kind === "lamp" && kinds.lamp.mesh.instanceColor ? [0, 1, 2].map((j) => +kinds.lamp.mesh.instanceColor.getComponent(sl.i, j).toFixed(3)) : null })) : null; },
   };

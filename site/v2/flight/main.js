@@ -585,7 +585,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const fdm = createFdm(P, { ground: GROUND, world: WORLD, seed: SEED, wx: WX, state: { x_m: PARK.pos[0], z_m: PARK.pos[1], hdg_deg: PARK.hdg, onGround: true } });
   const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P), arrays: ARR });
   const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
-  const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
+  const cockpit = createCockpit({ P, controls: CONTROLS, variant, detail: quality, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
   cockpit.setScreens(displays);
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });

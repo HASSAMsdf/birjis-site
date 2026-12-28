@@ -23,9 +23,12 @@
 //
 // Arabic never goes into the canvases: every painted letter is Latin (instrument labels as on the flat panel).
 
+import { wheelOf } from "./yokegeo.js";
+import { isToggle } from "./toggles.js";
+
 export const PANEL_W = 1600, PANEL_H = 900;
-// UI (decision ق52): the keys on the control wheels (MET halves, PTT, CWS, AP/TRIM DISC) are drawn this many times their real size so a
-// finger finds them and their legends read in the 3D view; where they sit on the wheel is unchanged
+// UI (decision ق52): the paint of the keys on the control wheels (MET halves, PTT, CWS, AP/TRIM DISC) is made this many times the panel's
+// size, so their legends read in the 3D view; where they sit on the grips and how big they are there is yokegeo.js key()
 export const YOKE_KEY_SCALE = 1.8;
 export const AT_TOPLEFT = new Set(["master_alt", "master_bat", "stby_batt", "avn_bus1", "avn_bus2", "fuel_pump", "beacon", "land", "taxi", "nav_lights", "strobe", "pitot_heat"]);
 
@@ -133,7 +136,7 @@ export function createLayout(P, controls, opts = {}) {
 
   // yoke geometry: the shaft leaves the panel at (at.u, ck.yoke_v); the wheel sits ck.yoke_z towards the pilot
   const yokeV = v("ck.yoke_v"), yokeZ = v("ck.yoke_z"), [yokeW, yokeHorn, yokeGrip] = v("ck.yoke_size");
-  const yokeKeyZ = v("ck.yoke_hub")[2] / 2 + 0.001;   // the yoke-mounted keys stand on the hub's front face
+  const wheel = wheelOf(P), yokeKeyZ = wheel.housing.front + 0.004;   // the switches on the grips (yokegeo.js); any other key on a wheel stands on its pad
   function yoke(copy = 0) {
     const r = yokeRects[copy]; if (!r) return null;
     const root = toCockpit(r[0], yokeV, "upper").p;
@@ -149,12 +152,13 @@ export function createLayout(P, controls, opts = {}) {
 
   // an element's frame: where its face centre is, its basis and its size in metres (copy 1 = its also_at drawing)
   function frame(c, copy = 0) {
-    if (c.art === "yoke") { const y = yoke(copy); return y && { p: y.hub, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: y.horn + 2 * y.grip, region: "yoke", base: 0 }; }
+    if (c.art === "yoke") { const y = yoke(copy), b = wheel.box; return y && { p: add(y.hub, [0, (b[2] + b[3]) / 2, 0]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: b[3] - b[2], region: "yoke", base: 0 }; }
     if (c.art === "pedals") { const q = pedals(copy); return q && { p: q.centre, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: 2 * pedHalf + pedW, h: pedH, region: "floor", base: 0 }; }
     const r = rect(c, copy); if (!r) return null;
     const m = mountOf(c);
     if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), YOKE_KEY_SCALE x the panel keys
-      const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE;
+      const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE, g = wheel.key(c.id);
+      if (g) return { p: add(y.hub, g.p), n: g.n, up: g.up, right: g.right, k: g.w / r[2], w: g.w, h: g.h, region: "yoke", yoke: m.yoke, base: 0 };
       return { p: add(y.hub, [m.du * y.k, -m.dv * y.k, yokeKeyZ]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k, w: r[2] * k, h: r[3] * k, region: "yoke", yoke: m.yoke, base: 0 };
     }
     const t = toCockpit(r[0], r[1]), bz = t.region === "upper" && bezelOf(r[0], r[1]) ? bezelDepth : 0;
@@ -312,18 +316,21 @@ export function createLayout(P, controls, opts = {}) {
     if (art === "pullhandle") return keyCap(COL.key);
     if (art.startsWith("pullknob")) {
       if (ROUND(c)) { circ(ctx, 0, 0, w / 2 + 3, "#222326", "#55585e", 1.5); circ(ctx, 0, 0, w / 2 - 2, "#111214"); return; }
-      const fill = c.id === "fuel_shutoff" ? COL.shutoff : art === "pullknob_red" ? COL.heat : art === "pullknob_blue" ? COL.air : COL.key;
-      box(ctx, -w / 2 - 2, -h / 2 - 2, w + 4, h + 4, 5, "#18191c"); return keyCap(fill);
+      circ(ctx, 0, 0, Math.min(w, h) * 0.5, "#0c0d0f"); if (lab) txt(ctx, lab[0], 0, Math.min(w, h) / 2 + 9, lab[1], COL.label); return;   // a small round knob (3D): its hole and its name
     }
     if (art === "rocker" || art === "rocker_red" || art === "rocker3") {
       const red = art === "rocker_red";
+      if (isToggle(c)) {   // a small bat-handle switch: its ring and its handle are 3D (parts3d.js); here only its hole and its name
+        circ(ctx, 0, 0, 8, "#0c0d0f"); if (lab) txt(ctx, lab[0], 0, h / 2 + 12, lab[1], COL.label);
+        if (c.id === "stby_batt") circ(ctx, 0, -h / 2 - 12, 7, "#15161a", "#55585e", 1);   // the TEST lamp's socket (the lamp is a 3D light)
+        return;
+      }
       box(ctx, -w / 2 - 3, -h / 2 - 3, w + 6, h + 6, 6, "#15161a");
       box(ctx, -w / 2, -h / 2, w, h, 5, red ? COL.red : COL.rocker, COL.rockerStroke, 1);
       // the lighter half (the flat cockpit's .flip) is a 3D overlay on the paddles of the switch row (cockpit3d.js); a short
       // rocker (ELT) keeps it painted on its upper half, under its label
       if (h < 40) box(ctx, -w / 2 + 3, -h / 2 + 3, w - 6, h / 2 - 3, 3, COL.rockerFlip);
       if (lab) { if (h >= 40) txt(ctx, lab[0], 0, h / 2 + 12, lab[1], COL.label); else txt(ctx, lab[0], c.id === "elt" ? -w * 0.14 : 0, 1, lab[1], COL.keyText, w - 4); }
-      if (c.id === "stby_batt") circ(ctx, 0, -h / 2 - 12, 7, "#15161a", "#55585e", 1);   // the TEST lamp's socket (the lamp is a 3D light)
       return;
     }
     if (art === "knob" || art === "knob_inner" || art === "knob_small") { circ(ctx, 0, 0, w / 2, COL.knob, COL.knobRing, 2); circ(ctx, 0, 0, (w / 2) * 0.55, COL.knobIn, COL.knobRing, 1); if (lab) txt(ctx, lab[0], 0, w / 2 + (lab[2] || 7), lab[1], COL.label); return; }
