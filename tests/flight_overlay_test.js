@@ -241,7 +241,8 @@ const measure = () => {
     const fit = (a, what) => {
       ok(a.on && a.out && a.out.w > 12 && a.out.x >= 0 && a.out.y >= 0 && a.out.x + a.out.w <= a.W && a.out.y + a.out.h <= a.H, `${n}: ${what} is outlined whole on the stage ${J(a.out)}`);
       ok(a.out && a.line && cut(a.out, a.line) === 0, `${n}: ${what}: the line keeps clear of it`);
-      if (can === 'ck' && a.card) ok(cut(a.out, a.card) === 0, `${n}: ${what}: its card keeps clear of it ${J([a.out, a.card])}`);
+      // the card lies where the page puts it (spot.rect says what it must keep clear of)
+      if (can === 'ck' && a.card) ok(cut(a.out, a.card) === 0 && cut(a.line, a.card) === 0, `${n}: ${what}: its card keeps clear of it and of the line ${J([a.out, a.line, a.card])}`);
       ok(a.btns.length && a.btns.every((x) => x.w >= 44 && x.h >= 44), `${n}: ${what}: the line's buttons are 44 px`);
     };
     await show(['asi'], 'classic'); let a = await look();
@@ -249,6 +250,7 @@ const measure = () => {
     await pg.screenshot({ path: path.join(SHOTS, `overlay-${n.replace(/\W+/g, '-')}-spot.png`) });
     await pg.locator('[data-spot="next"]').click(); await pg.waitForFunction(() => !window.__flight.rig.moving); await frames(pg, 3); a = await look();
     fit(a, 'the standby instrument'); ok(a.step === '2 / 2', `${n}: the arrow goes to the second place`);
+    for (const [id, panel] of [['altimeter', 'classic'], ['hdg_knob', 'g1000']]) { await show([id], panel); fit(await look(), id); }
     await show(['throttle'], 'g1000'); a = await look(); fit(a, 'throttle');
     // a tap on the stage outside what is lit and outside the line and the card
     const H = await hand(pg, touch), at = await pg.evaluate(() => { const r = document.querySelector('.fl-stage').getBoundingClientRect(); return [r.left, r.top]; });

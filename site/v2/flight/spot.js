@@ -13,8 +13,9 @@
 //   spot.clear()           the outlines and the line go, the camera and the card stay. Also done by a tap on the stage outside what is
 //                          lit, by its close button, and when the camera goes to another view
 //   spot.on, spot.at       is something lit; which view of how many: [0, 2]
-//   spot.rect              { x, y, w, h } px of the stage round all that is lit, where the camera's move ends (null: nothing): the card
-//                          keeps clear of this, not of the control it names (a display is far bigger than its lit part)
+//   spot.rect              { x, y, w, h } px of the stage the card keeps clear of (null: nothing is lit): what is lit, where the camera's
+//                          move ends, the line, and the edges they keep to. Not the control the card names: a display is far bigger
+//                          than its lit part, and the room beside it may be the wrong side's
 //   spot.destroy()
 //
 // Every word here is a name of the page's own data or a note of hotmap.js. Colours are the page's; the outline is the dark theme's accent
@@ -164,7 +165,9 @@ export function createSpot({ layout, rig, stage, ui, hotspots = CK, onChange } =
     get at() { return [k, frames.length]; },
     get boxes() { return boxes.map(({ x, y, w, h }) => ({ x, y, w, h })); },
     get rect() {
-      const b = el.hidden ? [] : outlines(rig.pose(true)); if (!b.length) return null;
+      const lit = el.hidden ? [] : outlines(rig.pose(true)); if (!lit.length) return null;
+      const { w, h, side } = room(), b = [...lit, { x: line.offsetLeft, y: line.offsetTop, w: line.offsetWidth, h: line.offsetHeight }];
+      if (side) b.push({ x: w, y: 0, w: 0, h }); else if (h > w) b.push({ x: 0, y: 0, w, h: 0 });   // the card is at the left; at the foot
       const x = Math.min(...b.map((r) => r.x)), y = Math.min(...b.map((r) => r.y));
       return { x, y, w: Math.max(...b.map((r) => r.x + r.w)) - x, h: Math.max(...b.map((r) => r.y + r.h)) - y };
     },
