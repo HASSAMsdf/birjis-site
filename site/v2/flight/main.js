@@ -998,10 +998,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   function closeOver(focus = true) {
     if (!S.over) return;
+    const refused = focus && S.over.name === "lock" && !PAID;   // the app has marked the place that needs the code: it is told where the student is
     S.over = null; overEl.hidden = true; overEl.querySelector("[data-over-body]").innerHTML = "";
     syncHold(); syncCtl(); syncInert();
     if (focus) try { const el = S.crash ? crashEl.querySelector("[data-again]") : S.db ? dbEl.querySelector("button") : S.overFrom && S.overFrom.isConnected && S.overFrom.getClientRects().length ? S.overFrom : drawerBtn; el.focus({ preventScroll: true }); } catch {}
     S.dirty = true; flyChrome();
+    if (refused) post("view", { view: S.view });
   }
   on(overEl.querySelector("[data-over-x]"), "click", () => closeOver());
   // Escape closes what lies on top, one thing at a time: a list, a sheet or a card (ui.js), the settings, the radio, the drawer

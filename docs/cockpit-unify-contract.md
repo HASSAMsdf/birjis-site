@@ -31,13 +31,17 @@ App → frame (same origin, after `ready`): `frame.contentWindow.__ck`
 - `screen`: `"scenarios"` | `"missions"` | `"logbook"`: that list over the held scene.
 
 Frame → app: `parent.postMessage({ bj: "ck", ev, ... }, "*")`; the app checks `event.source`.
-`ready` · `view` `{ view }` (the switch was pressed inside: the app marks its tab) · `exit` (the way out was pressed) · `go` `{ to }` (a link to
+`ready` · `view` `{ view }` (the switch was pressed inside, or the student closed the lock card of a place that needs a code: then `view` is
+the one the scene really is in; the app marks its tab and its address) · `exit` (the way out was pressed) · `go` `{ to }` (a link to
 another page of the site: lessons, account, app) · `lost` (WebGL lost or missing: the message is shown inside the frame, nothing to do).
 
 ## 3. Addresses of the app
 `#c172-cockpit` explore · `#c172-fly` fly · `#c172-fly-<start>` · `#c172-mission-<id>` · `#c172-scenarios` · `#c172-logbook`; website also
 `/?ac=c172&tab=ckpt|fly` with `&hl=`, `&panel=`, `&start=`, `&mission=`. Old `flight.html#cockpit`, `#fly-<start>`, `#play-<id>`, `#mission-<id>`,
 `#missions`, `#logbook` go to these.
+
+What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
+- **Leaving** reads `state().view`: «القمرة» opens the view the scene was in, not a place that was only asked for and is locked.
 
 ## 4. The one scene (lane A)
 - `openCockpit()` builds the scene once, always with the world, the outside cameras, the controls, the sounds, the radio, the walk-around and

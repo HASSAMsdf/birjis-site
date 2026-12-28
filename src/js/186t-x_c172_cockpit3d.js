@@ -15,7 +15,7 @@
    - Put away, the host keeps its size and is only not visible: the page inside is not resized to nothing and back.
    - While it shows, the app's own 3D view is paused and gives its drawing buffer back (GL.rest, 052); on leaving the frame is told to stop
      drawing and the app's view goes on. */
-const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false};
+const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null};
 const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
@@ -35,10 +35,10 @@ const ck3Avail=()=>!!ck3Src();
 const ck3On=()=>!C7_FLAT&&S.ac==="c172"&&ck3Avail();
 
 /* ---- routes and addresses (contract, sections 2 and 3) ---- */
-const CK3_ID=/^[a-z0-9_]{1,60}$/;
+const CK3_ID=/^[a-z0-9_]{1,60}$/, CK3_V=["explore","fly","check"];
 function ck3Route(r){   /* only what the contract names, only ids */
   r=r||{}; const o={}, id=v=>{ v=String(v==null?"":v).trim(); return CK3_ID.test(v)?v:""; };
-  if(["explore","fly","check"].indexOf(r.view)>=0) o.view=r.view;
+  if(CK3_V.indexOf(r.view)>=0) o.view=r.view;
   ["start","mission"].forEach(k=>{ const v=id(r[k]); if(v) o[k]=v; });
   const hl=(Array.isArray(r.hl)?r.hl:String(r.hl||"").split(",")).map(id).filter(Boolean).slice(0,12); if(hl.length) o.hl=hl;
   if(r.panel==="classic") o.panel="classic";
@@ -145,7 +145,7 @@ function ck3Place(){
   el.style.inset=`${Math.round((top?top.bottom:0)+(wide?12:8))}px ${wide&&nav&&right?Math.round(W-nav.left+g):g}px ${wide?g+badge:nav?Math.round(nav.height):0}px ${wide&&nav&&!right?Math.round(nav.right+g):g}px`;
 }
 function ck3Show(){
-  const r=CK3.next||{view:S.tab==="fly"?"fly":"explore"}, first=!CK3.on; CK3.next=null; if(r.view) CK3.view=r.view; else if(r.mission||r.start) CK3.view="fly";
+  const r=CK3.next||{view:S.tab==="fly"?"fly":"explore"}, first=!CK3.on; CK3.next=null; CK3.route=r; if(r.view) CK3.view=r.view; else if(r.mission||r.start) CK3.view="fly";
   ck3Host();
   if(first){ CK3.on=true; CK3.n++; CK3.from=document.activeElement; document.documentElement.classList.add("ckOn"); try{ window.scrollTo(0,0); }catch(e){} CK3.el.classList.add("on"); ck3Gl(); }
   ck3NavMark(); ck3Place(); ck3Push(r);
@@ -154,6 +154,8 @@ function ck3Show(){
 }
 function ck3Hide(){
   const had=document.activeElement===CK3.fr||CK3.el.contains(document.activeElement);
+  /* where the page inside really is: a place that needs a code was only asked for, and «القمرة» must not put the lock up again */
+  if(!CK3.want) try{ const v=CK3.api.state().view; if(CK3_V.indexOf(v)>=0) CK3.view=v; }catch(e){}
   CK3.on=CK3.away=false; CK3.want=null; ck3Call("hide"); document.documentElement.classList.remove("ckOn"); CK3.el.classList.remove("on"); ck3Gl();
   const n=document.getElementById("g-ck"); if(n){ n.setAttribute("aria-pressed","false"); n.removeAttribute("aria-current"); }
   if(had){ const f=CK3.from&&CK3.from.isConnected&&CK3.from.getClientRects().length?CK3.from:document.querySelector('.tsub [aria-selected="true"]:not([hidden]),.tgs [aria-current]'); try{ f&&f.focus({preventScroll:true}); }catch(e){} }
@@ -216,10 +218,10 @@ addEventListener("message",e=>{
   if(d.ev==="ready"){ try{ CK3.api=f.contentWindow.__ck||null; }catch(x){ CK3.api=ck3Far(f); } if(!CK3.api){ ck3Sign("fail",true); return; }
     ck3Sign(""); ck3Call("theme",uiThemeNow()); ck3Call("lang",IL.lang==="en"?"en":"ar");
     const w=CK3.want; CK3.want=null; if(CK3.on&&!CK3.away){ ck3Call("show",w||{view:CK3.view}); ck3Focus(); } else ck3Call("hide"); }
-  else if(d.ev==="view"&&CK3.on&&["explore","fly","check"].indexOf(d.view)>=0){   /* the switch inside: the app marks its tab, nothing is drawn again */
-    const same=CK3.view===d.view; CK3.view=d.view; const t=d.view==="fly"?"fly":"ckpt"; if(S.tab!==t){ S.tab=t; (S.gtab=S.gtab||{}).train=t; $tp.setAttribute("aria-labelledby",TAB_ID[t]);
+  else if(d.ev==="view"&&CK3.on&&CK3_V.indexOf(d.view)>=0){   /* the switch inside, or the lock card closed: the app marks its tab, nothing is drawn again */
+    const same=CK3.view===d.view&&!(CK3.route&&CK3.route.screen); CK3.view=d.view; const t=d.view==="fly"?"fly":"ckpt"; if(S.tab!==t){ S.tab=t; (S.gtab=S.gtab||{}).train=t; $tp.setAttribute("aria-labelledby",TAB_ID[t]);
       document.querySelectorAll(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===t; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; }); }
-    if(!same) ck3Push({view:d.view}); }   /* same: the page inside answers a route of ours, whose address says more (#c172-fly-final) */
+    if(!same) ck3Push(CK3.route={view:d.view}); }   /* same: the page inside answers a route of ours, whose address says more (#c172-fly-final); a list's address goes with its lock */
   else if(d.ev==="exit"&&CK3.on) ck3Exit();
   else if(d.ev==="go"&&CK3.on) ck3Go(d.to);
   /* "lost" (no WebGL): the page inside says it on its own screen */

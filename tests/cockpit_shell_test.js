@@ -2,10 +2,11 @@
 // tests/lib/ck_stub.html in place of the heavy page, on dist/claude (under the viewer's rule: a frame may show a blob, not an address) and on
 // dist/site (the site's own headers, signed in and not). Every way in ends in the one frame with the right route; the frame is never made
 // again; leaving, back, theme, language, a phone on its side; nothing of the app over it; the old flat cockpit and flight only with ?flat=1.
-//   node tests/cockpit_shell_test.js [claude|site] [--shots DIR]      after npm run build and node tools/pages/review_book.mjs
+//   node tests/cockpit_shell_test.js [claude|site|places] [--shots DIR]      after npm run build and node tools/pages/review_book.mjs
+//   places: only what the app does about where the student is (the lock card, an account change, the sign-in screen, back to the lesson)
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const fs = require('fs'), path = require('path'), http = require('http'), { pathToFileURL } = require('url'), ROOT = path.join(__dirname, '..'), A = process.argv.slice(2), SI = A.indexOf('--shots'), OUT = SI >= 0 ? path.resolve(A[SI + 1]) : '';
-const ONLY = ['claude', 'site'].includes(A[0]) ? A[0] : '', STUB = fs.readFileSync(path.join(__dirname, 'lib/ck_stub.html'), 'utf8');
+const ONLY = ['claude', 'site', 'places'].includes(A[0]) ? A[0] : '', STUB = fs.readFileSync(path.join(__dirname, 'lib/ck_stub.html'), 'utf8');
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const SIZES = { phone: [390, 844, true], ipad: [1180, 820, true], desk: [1440, 900, false] };
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('  FAIL ' + m); } return !!c; };
@@ -133,8 +134,8 @@ async function claude(b) {
     const pg = await page(b, 'desk'); let ran = false; await pg.exposeFunction('__ran', () => { ran = true; }); await pg.addInitScript(() => { if (/flight/.test(location.pathname)) Object.defineProperty(window, '__flight', { set() { window.__ran(); }, configurable: true }); });
     await pg.route('**/index.html', (q) => q.fulfill({ contentType: 'text/html', body: '<title>app</title>' })); await pg.goto(`${s.url}flight.html${a}`, { waitUntil: 'commit' }); await pg.waitForURL(/index\.html/, { timeout: 15000 }).catch(() => {}); ok(pg.url() === `${s.url}index.html${r}` && !ran, `flight.html${a} goes to index.html${r}: ${pg.url()}, its own script ran: ${ran}`); await pg.end(); }
   { const pg = await page(b, 'desk'); await pg.goto(s.url + 'flight.html?solo=1', { waitUntil: 'domcontentloaded' }); await pg.waitForTimeout(500); ok(/flight\.html\?solo=1$/.test(pg.url()) && await pg.evaluate(() => !document.documentElement.classList.contains('emb') && !!document.querySelector('h1').getClientRects().length), 'flight.html?solo=1 stays a page of its own'); await pg.end(); }
-  // no page: a plain message and a retry that works
-  { s.flight = 'dead'; const pg = await page(b, 'phone'); await pg.goto(s.url); await up(pg); await pg.click('#g-ck'); await pg.waitForSelector('.ck3Sign [role="alert"]', { timeout: 10000 }).catch(() => {}); const m = await pg.evaluate(() => { const x = document.querySelector('.ck3Sign'); return x && x.innerText; }); ok(/تعذّر فتح القمرة/.test(m || '') && /أعد المحاولة/.test(m || '') && /رجوع/.test(m || ''), `claude: a dead page says so: ${m}`); if (OUT) await pg.screenshot({ path: `${OUT}/claude-phone-fail.png` });
+  // no page: a plain message and a retry that works. The account's first answer is let through before: it makes the app try again by itself
+  { s.flight = 'dead'; const pg = await page(b, 'phone'); await pg.goto(s.url); await up(pg); await pg.waitForTimeout(1500); await pg.click('#g-ck'); await pg.waitForSelector('.ck3Sign [role="alert"]', { timeout: 10000 }).catch(() => {}); const m = await pg.evaluate(() => { const x = document.querySelector('.ck3Sign'); return x && x.innerText; }); ok(/تعذّر فتح القمرة/.test(m || '') && /أعد المحاولة/.test(m || '') && /رجوع/.test(m || ''), `claude: a dead page says so: ${m}`); if (OUT) await pg.screenshot({ path: `${OUT}/claude-phone-fail.png` });
     s.flight = 'stub'; await pg.click('[data-ck3do="again"]'); await inFrame(pg, 'the retry'); ok(await pg.evaluate(() => !document.querySelector('.ck3Sign')), 'claude: the retry opens it'); await pg.end(); }
   await flat(b, s.url, 'claude', '?flat=1'); await flat(b, s.url, 'claude', '', () => { try { localStorage.setItem('birjis-flat', '1'); } catch (e) {} });
   s.close();
@@ -144,6 +145,36 @@ async function flat(b, url, name, q, init) {
   const pg = await page(b, 'desk', { init }), at = `${name} flat ${q || '(localStorage)'}`; await pg.goto(url + q); await up(pg); await pg.waitForTimeout(300);
   const x = await pg.evaluate(async () => { const w = (t) => new Promise((r) => setTimeout(r, t)), o = { nav: document.querySelectorAll('#uiNav .tg').length, card: document.querySelectorAll('.ck3Home,#g-ck').length }; setTab('ckpt'); await w(900); o.ck = document.getElementById('tp').children.length; const sh = document.querySelector('#ck7Host'); o.svg = sh && sh.shadowRoot ? sh.shadowRoot.querySelectorAll('svg').length : 0; c7Cockpit('', 'classic'); await w(500); o.tab = S.tab; setTab('fly'); await w(500); o.go = !!document.getElementById('flyGo'); o.scn = FLY.opts && FLY.opts.scn; o.on = CK3.on; o.fr = document.querySelectorAll('#ckLive').length; o.hash = location.hash; flyStart(); await w(2500); const f = document.getElementById('fly'); o.fly = !!(f && !f.hidden && FLY.on); flyStop(); return o; });
   ok(x.nav === 5 && !x.card && x.ck > 0 && x.svg > 0 && x.tab === 'ckpt' && x.go && x.fly && !x.on && !x.fr && !x.hash, `${at}: the old cockpit and the old flight are back: ${JSON.stringify(x)}`); ok(!pg.errs.length, `${at} console: ${pg.errs.slice(0, 2).join(' | ')}`); await pg.end();
+}
+// ---- where the student is: what the app says of it when the page inside refuses a place, when the account changes, behind the sign-in
+// screen, and what back means when a lesson's link brought the student here
+const frameOf = (pg) => pg.frames().find((f) => f.parentFrame() === pg.mainFrame());
+const spot = (pg) => pg.evaluate(() => ({ on: CK3.on, tab: S.tab, sel: (document.querySelector('.tsub [aria-selected="true"]') || {}).id, hash: location.hash, shows: CK3.api && CK3.api.log ? CK3.api.log.filter((x) => x[0] === 'show').length : -1, last: CK3.api && CK3.api.log ? CK3.api.log.filter((x) => x[0] === 'show' || x[0] === 'hide').pop() : null, on2: !!(CK3.api && CK3.api.state && CK3.api.state().on) }));
+const at_ = (x, tab, hash) => x.on && x.tab === tab && x.sel === 't-' + tab && x.hash === hash;
+const go = (pg, p) => pg.waitForFunction((q) => location.pathname.endsWith(q[0]) && location.hash === (q[1] || ''), p, { timeout: 15000 }).then(() => true, () => false);
+const LOCKED = () => { try { localStorage.setItem('stub-locked', '1'); } catch (e) {} };
+async function placesClaude(b) {
+  const s = await claudeServer(); let k;
+  { // a student without a code: the lock card, closed or left open
+    const pg = await page(b, 'desk', { init: LOCKED }); await pg.goto(s.url); await up(pg); await pg.click('#g-ck'); await inFrame(pg, 'locked'); const fr = frameOf(pg);
+    for (const [name, q, hash] of [['the tab «طيران»', () => pg.click('#t-fly'), '#c172-fly'], ['the pilot\'s logbook', () => pg.evaluate(() => ck3Open({ screen: 'logbook' })), '#c172-logbook']]) {
+      await q(); await pg.waitForTimeout(150); ok((await spot(pg)).hash === hash && await fr.isVisible('[data-l]'), `locked: ${name} puts the lock up at ${hash}`);
+      await fr.click('[data-l]'); await pg.waitForTimeout(150); k = await spot(pg); ok(at_(k, 'ckpt', '#c172-cockpit'), `locked: ${name}, the lock closed: the app says where the student really is: ${JSON.stringify(k)}`); }
+    await pg.click('#t-fly'); await pg.waitForTimeout(150); await pg.evaluate(() => setTab('gloss')); await pg.waitForTimeout(400); await pg.click('#g-ck'); await inFrame(pg, 'locked, again'); k = await look(pg);
+    ok(same(k.r, { view: 'explore' }) && k.tab === 'ckpt' && k.hash === '#c172-cockpit', `locked: left with the lock up, «القمرة» opens the free cockpit, not the lock again: ${JSON.stringify(k)}`); ok(!pg.errs.length, `locked console: ${pg.errs.slice(0, 2).join(' | ')}`); await pg.end(); }
+  s.close();
+}
+async function placesSite(b) {
+  const { serve } = await import(pathToFileURL(path.join(ROOT, 'scripts/site-server.mjs')).href), s = await serve(path.join(ROOT, 'dist/site')); let stub = true, asked = 0, k;
+  s.hook = (q, r, p) => { if (p === '/c172/flight/' && stub) { asked++; r.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'x-frame-options': 'SAMEORIGIN' }); r.end(STUB); return true; } return false; };
+  const U = (o) => (o === null ? null : { email: 't@example.com', name: '', paidUntil: 0, active: false, admin: false, google: false, password: true, ...o }), CODE = { ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } };
+  const open = async (size, p, user = {}) => { const pg = await page(b, size); pg.user = user; await pg.route('**/api/**', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"signin"}' })); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: U(pg.user), config: {} }) })); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' })); await pg.goto(s.url + p); return pg; };
+  const as = async (pg, user) => { pg.user = user; await pg.evaluate(() => acLoad()); await pg.waitForTimeout(400); }, quiet = (pg) => [...new Set(pg.errs)].filter((e) => !/status of 401/.test(e));
+  stub = false;   // the real page: a student without a code closes the lock card
+  { const pg = await open('desk', '/#c172-fly'); await up(pg); const fr = await pg.waitForFunction(() => CK3.api && CK3.api.state && CK3.api.state().ready, null, { timeout: 90000 }).then(() => frameOf(pg), () => null); ok(!!fr, 'the real page is up');
+    if (fr) { await fr.waitForSelector('.fl-over[data-name="lock"]:not([hidden])', { timeout: 20000 }).catch(() => {}); k = await spot(pg); ok(at_(k, 'fly', '#c172-fly'), `the lock over the asked place: ${JSON.stringify(k)}`); await fr.click('[data-over-x]'); await pg.waitForTimeout(600); k = await spot(pg); ok(at_(k, 'ckpt', '#c172-cockpit'), `the real page, the lock closed: the app says «استكشاف»: ${JSON.stringify(k)}`); if (OUT) await pg.screenshot({ path: `${OUT}/site-desk-lock-closed.png` }); }
+    await pg.end(); }
+  s.close();
 }
 const lessonHl = (id, panel) => { let r = []; const w = (o) => { if (Array.isArray(o)) o.forEach(w); else if (o && typeof o === 'object') { if (!r.length && o.type === 'cockpit' && (o.panel || 'nxi') === panel) r = o.hotspots; Object.values(o).forEach(w); } }; w(JSON.parse(fs.readFileSync(path.join(ROOT, `content/c172/lessons/${id[0] === 'E' ? 'engineer' : 'pilot'}/${id}.json`), 'utf8'))); return r; };
 
@@ -177,6 +208,6 @@ async function flatSite(open) { const pg = await open('desk', '/?flat=1&ac=c172&
 (async () => {
   for (const f of ['dist/claude/index.html', 'dist/site/index.html']) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`${f} is missing: npm run build, then node tools/pages/review_book.mjs`); process.exit(1); }
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  if (ONLY !== 'site') await claude(b); if (ONLY !== 'claude') await site(b); await b.close();
+  if (!ONLY || ONLY === 'claude') await claude(b); if (!ONLY || ONLY === 'site') await site(b); if (ONLY !== 'site') await placesClaude(b); if (ONLY !== 'claude') await placesSite(b); await b.close();
   console.log(bad ? `COCKPIT SHELL FAILED: ${bad} of ${n}` : `cockpit shell OK (${n} checks)`); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
