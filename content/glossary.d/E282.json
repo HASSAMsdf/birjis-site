@@ -1,0 +1,51 @@
+[
+ {
+  "id": "retractable_gear",
+  "en": "Retractable landing gear",
+  "ar": "جهاز الهبوط القابل للطي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 13-5; AFH p. 12-12"
+ },
+ {
+  "id": "fixed_gear",
+  "en": "Fixed landing gear",
+  "ar": "جهاز الهبوط الثابت",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 13-4"
+ },
+ {
+  "id": "gear_trunnion",
+  "en": "Trunnion (landing gear)",
+  "ar": "محور دوران الساق",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 13-16 and 13-17"
+ },
+ {
+  "id": "over_center_lock",
+  "en": "Over-center lock",
+  "ar": "القفل بعد الاستقامة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 13-17, 13-27 and 13-28"
+ },
+ {
+  "id": "squat_switch",
+  "en": "Squat switch (landing gear safety switch)",
+  "ar": "مفتاح الوزن على العجلات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 13-22; AFH p. 12-14"
+ },
+ {
+  "id": "emergency_gear_extension",
+  "en": "Emergency gear extension",
+  "ar": "الإنزال الاضطراري للعجلات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 13-21; AFH p. 12-14"
+ },
+ {
+  "id": "gear_warning_horn",
+  "en": "Gear warning horn",
+  "ar": "بوق تحذير العجلات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 13-23; AFH p. 12-12"
+ }
+]

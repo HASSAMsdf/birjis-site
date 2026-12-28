@@ -1,0 +1,30 @@
+[
+ {
+  "id": "fire_detector",
+  "en": "Fire detector",
+  "ar": "كاشف الحريق",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 17-1"
+ },
+ {
+  "id": "thermal_switch",
+  "en": "Thermal switch",
+  "ar": "المفتاح الحراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 17-2, Figure 17-1"
+ },
+ {
+  "id": "thermocouple",
+  "en": "Thermocouple",
+  "ar": "المزدوج الحراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 17-2 and 17-3"
+ },
+ {
+  "id": "continuous_loop",
+  "en": "Continuous-loop detector",
+  "ar": "الحلقة المستمرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF pp. 17-3 and 17-4"
+ }
+]

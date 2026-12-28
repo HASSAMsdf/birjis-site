@@ -1,0 +1,44 @@
+[
+ {
+  "id": "oxygen_regulator",
+  "en": "Oxygen regulator (reducer)",
+  "ar": "منظّم الأكسجين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يخفض ضغط الأسطوانة إلى ضغط الخرطوم. AF p. 16-7"
+ },
+ {
+  "id": "oxygen_flow_indicator",
+  "en": "Flow indicator (oxygen)",
+  "ar": "مبيّن الجريان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-10, Figure 16-23"
+ },
+ {
+  "id": "continuous_flow_oxygen",
+  "en": "Continuous-flow oxygen system",
+  "ar": "نظام الجريان المستمر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-7"
+ },
+ {
+  "id": "demand_flow_oxygen",
+  "en": "Demand-flow oxygen system",
+  "ar": "نظام الجريان عند الطلب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-9"
+ },
+ {
+  "id": "rebreather_bag",
+  "en": "Rebreather bag",
+  "ar": "كيس إعادة التنفس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-9, Figure 16-14"
+ },
+ {
+  "id": "pulse_oximeter",
+  "en": "Pulse oximeter",
+  "ar": "مقياس تشبع الدم بالأكسجين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AF p. 16-4, Figure 16-5; PHAK p. 7-39"
+ }
+]

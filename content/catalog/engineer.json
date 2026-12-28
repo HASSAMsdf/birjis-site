@@ -2788,5 +2788,55 @@
   "title_en": "How an autopilot servo moves a control",
   "title_ar": "كيف تحرك مؤازرة الطيار الآلي سطح التحكم",
   "sources_hint": "AF ch10 | مثال السيسنا: E047"
+ },
+ {
+  "id": "E280",
+  "track": "engineer",
+  "module": "E32",
+  "module_title_ar": "أنظمة لا توجد في سيسنا 172S",
+  "order": 280,
+  "title_en": "Supplemental oxygen: why this airplane has none built in",
+  "title_ar": "الأكسجين الإضافي: لماذا لا يوجد مدمجاً هنا",
+  "sources_hint": "AF ch16 | مثال السيسنا: E081"
+ },
+ {
+  "id": "E281",
+  "track": "engineer",
+  "module": "E32",
+  "module_title_ar": "أنظمة لا توجد في سيسنا 172S",
+  "order": 281,
+  "title_en": "Why some airplanes are pressurized",
+  "title_ar": "لماذا تُضغط مقصورة بعض الطائرات",
+  "sources_hint": "AF ch16 | مثال السيسنا: E081"
+ },
+ {
+  "id": "E282",
+  "track": "engineer",
+  "module": "E32",
+  "module_title_ar": "أنظمة لا توجد في سيسنا 172S",
+  "order": 282,
+  "title_en": "Retractable gear and what fixed gear saves",
+  "title_ar": "العجلات القابلة للطي وما توفره العجلات الثابتة",
+  "sources_hint": "AF ch13 | مثال السيسنا: E055"
+ },
+ {
+  "id": "E283",
+  "track": "engineer",
+  "module": "E32",
+  "module_title_ar": "أنظمة لا توجد في سيسنا 172S",
+  "order": 283,
+  "title_en": "Ice protection: anti-ice and deice",
+  "title_ar": "الحماية من الجليد: المنع والإزالة",
+  "sources_hint": "AF ch15 | مثال السيسنا: E094"
+ },
+ {
+  "id": "E284",
+  "track": "engineer",
+  "module": "E32",
+  "module_title_ar": "أنظمة لا توجد في سيسنا 172S",
+  "order": 284,
+  "title_en": "Fire and overheat detectors",
+  "title_ar": "كواشف الحريق والسخونة الزائدة",
+  "sources_hint": "AF ch17 | مثال السيسنا: E099"
  }
 ]

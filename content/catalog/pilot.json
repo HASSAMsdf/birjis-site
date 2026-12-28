@@ -2888,5 +2888,75 @@
   "title_en": "Carbon monoxide: signs and actions",
   "title_ar": "أول أكسيد الكربون: العلامات والتصرف",
   "sources_hint": "PHAK ch17 | مثال السيسنا: P027"
+ },
+ {
+  "id": "P290",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 290,
+  "title_en": "Cross-check: scanning the instruments",
+  "title_ar": "المسح المتقاطع للأجهزة",
+  "sources_hint": "IFH ch6 | مثال السيسنا: P092"
+ },
+ {
+  "id": "P291",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 291,
+  "title_en": "Scan errors: fixation, omission and emphasis",
+  "title_ar": "أخطاء المسح: التثبيت والإهمال والتركيز الزائد",
+  "sources_hint": "IFH ch6 | مثال السيسنا: P092"
+ },
+ {
+  "id": "P292",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 292,
+  "title_en": "Control and performance: set, check, adjust",
+  "title_ar": "التحكم والأداء: اضبط، تأكد، عدّل",
+  "sources_hint": "IFH ch6 | مثال السيسنا: P092"
+ },
+ {
+  "id": "P293",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 293,
+  "title_en": "The standard-rate turn",
+  "title_ar": "الدوران بالمعدل القياسي",
+  "sources_hint": "IFH ch7 | مثال السيسنا: P109"
+ },
+ {
+  "id": "P294",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 294,
+  "title_en": "Flying on the standby instruments",
+  "title_ar": "الطيران على الأجهزة الاحتياطية",
+  "sources_hint": "IFH ch7 | مثال السيسنا: P029"
+ },
+ {
+  "id": "P295",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 295,
+  "title_en": "The ILS: localizer and glide slope",
+  "title_ar": "نظام الهبوط بالأجهزة: محدد المدرج ومنحدر النزول",
+  "sources_hint": "IFH ch9 | مثال السيسنا: P056"
+ },
+ {
+  "id": "P296",
+  "track": "pilot",
+  "module": "P31",
+  "module_title_ar": "الأجهزة: البداية",
+  "order": 296,
+  "title_en": "The holding pattern: its shape",
+  "title_ar": "نمط الانتظار: شكله",
+  "sources_hint": "IFH ch10 | مثال السيسنا: P063"
  }
 ]

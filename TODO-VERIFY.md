@@ -1335,3 +1335,13 @@
 - `P286`: The drop to ROL is confirmed only for the separate autopilot of the early 172S with screens (Supplement 3). The later integrated autopilot has not been checked against its own supplement; the lesson says so and lists it in needs_review.
 - `P288`: No source in the library gives a waiting time after donating blood. A flight doctor should review this lesson, and the local authority's publication should be checked. The three new diving numbers still wait for human confirmation.
 - `P289`: CO LVL HIGH and its detector are optional equipment, so each airplane's own handbook must be checked. The advice to land even if the annunciation goes out is the lesson's own and goes further than the checklist; an instructor should confirm it. The 48 hr figure still waits for human confirmation.
+
+## دروس التوسعة E280–E284 وP290–P296: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E284`: That the 172S has no engine fire detector is an inference from the annunciation list (NAV3 p. 7-48) and both equipment lists; no page says it in words. It stays in needs_review.
+- `P293`: IFH p. 4-11 gives a different rule of thumb (speed divided by ten, plus seven). The lesson keeps the rule of pp. 7-20 and 7-51, which is closer to the computed bank at 100 and 120 kt. The 8 std.* facts stay needs_review until a person signs them off.
+- `P294`: site/v2/motion/scenes/stop_then_return.js (the writer's first picture, untracked) is no longer used by any lesson. I did not delete it: remove it before tools/motion/index.mjs runs, or it enters the scene list for nothing. The GI 275 text rests on the registry (CAP172S) only; the 172S book in the library is older. Handbook conflicts: NAV3-IM p. 7-60 puts the standby attitude indicator below the MFD, p. 7-11 below the audio panel (the lesson follows 7-11); IFH p. 11-6 gives 19 V and NAV3-IM 20 V for the standby battery (no voltage in the lesson).
+- `P295`: The key ils.gs_angle and the terms «محدد المدرج»، «ارتفاع القرار»، «قطع الاقتراب» wait for the owner's review. In the picture the localizer is cyan only to tell it from the glide slope; on the real display both are green (the text says green). Handbook conflict, not used in the lesson: IFH p. 9-37 and AIM give different side offsets for the glide slope transmitter (400 to 600 ft against 250 to 650 ft).
+- `P296`: No newer G1000 book is in the library, so whether newer software guides the whole pattern is not confirmed (the lesson only says it may do more). hold.leg_time and hold.min_ias wait for the owner's review. The entry names and leg names are proposed translations. IFH p. 10-12 refers to AIM 5-3-7 for holding; the current paragraph is 5-3-8.

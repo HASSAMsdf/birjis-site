@@ -1,0 +1,51 @@
+[
+ {
+  "id": "holding_pattern",
+  "en": "Holding pattern",
+  "ar": "نمط الانتظار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسار مغلق حول نقطة تنتظر فيه الطائرة التصريح التالي. IFH Chapter 10, p. 10-10"
+ },
+ {
+  "id": "holding_fix",
+  "en": "Holding fix",
+  "ar": "نقطة الانتظار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ النقطة التي يُبنى عليها نمط الانتظار. AIM 5-3-8, p. 5-3-28"
+ },
+ {
+  "id": "inbound_leg",
+  "en": "Inbound leg (holding)",
+  "ar": "الضلع المقترب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الضلع على خط محدد متجهاً إلى نقطة الانتظار. IFH Chapter 10, p. 10-10"
+ },
+ {
+  "id": "outbound_leg",
+  "en": "Outbound leg (holding)",
+  "ar": "الضلع المبتعد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الضلع الموازي في الجهة المعاكسة. IFH Chapter 10, p. 10-10"
+ },
+ {
+  "id": "direct_entry",
+  "en": "Direct entry (holding)",
+  "ar": "الدخول المباشر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AIM 5-3-8 j 3 (c), p. 5-3-33"
+ },
+ {
+  "id": "parallel_entry",
+  "en": "Parallel entry (holding)",
+  "ar": "الدخول الموازي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AIM 5-3-8 j 3 (a), p. 5-3-32"
+ },
+ {
+  "id": "teardrop_entry",
+  "en": "Teardrop entry (holding)",
+  "ar": "دخول الدمعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ AIM 5-3-8 j 3 (b), pp. 5-3-32 و5-3-33"
+ }
+]

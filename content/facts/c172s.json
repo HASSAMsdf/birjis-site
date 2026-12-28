@@ -9954,5 +9954,149 @@
   "loc": "Chapter 17, Carbon Monoxide (CO) Poisoning, p. 17-12",
   "status": "verified",
   "note": "أطول مدة يذكرها النص ليتخلص الجسم من أول أكسيد الكربون؛ مقروءة من الصفحة"
+ },
+ {
+  "key": "press.cabin_alt_typ",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 16, Pressurization Issues, p. 16-23",
+  "note": "ارتفاع المقصورة المطلوب تقريباً أو أقل؛ وكذلك PHAK p. 7-35",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_alt",
+  "value": 24000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24",
+  "note": "ارتفاع الطائرة في المثال المرسوم",
+  "status": "verified"
+ },
+ {
+  "key": "press.cabin_psi",
+  "value": 10.92,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24; Figure 16-40, p. 16-23",
+  "note": "الضغط المطلق عند ارتفاع مقصورة 8,000 ft",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_ambient",
+  "value": 5.7,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24; Figure 16-40, p. 16-23",
+  "note": "الضغط المطلق خارج الطائرة عند ارتفاع المثال",
+  "status": "verified"
+ },
+ {
+  "key": "press.ex_diff",
+  "value": 5.22,
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 16, Figure 16-41, p. 16-24",
+  "note": "10.92 - 5.70 = 5.22 كما في الشكل",
+  "status": "verified"
+ },
+ {
+  "key": "std.full_turn_time",
+  "value": 2,
+  "unit": "min",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-19; Section II, p. 7-51",
+  "status": "verified",
+  "note": "زمن الدورة الكاملة بالمعدل القياسي كما يذكره الدليل في الصفحتين"
+ },
+ {
+  "key": "std.ex_tas1",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل لقاعدة الميلان: السرعة الأولى"
+ },
+ {
+  "key": "std.ex_bank1",
+  "value": 15,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل: 100 ÷ 10 = 10، و10 + 5 = 15"
+ },
+ {
+  "key": "std.ex_tas2",
+  "value": 120,
+  "unit": "kt",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل لقاعدة الميلان: السرعة الثانية"
+ },
+ {
+  "key": "std.ex_bank2",
+  "value": 18,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Standard Rate Turns, p. 7-20",
+  "status": "verified",
+  "note": "مثال الدليل: 120 ÷ 10 = 12، و12 + 6 = 18"
+ },
+ {
+  "key": "std.ex_turn",
+  "value": 45,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل للدوران بالوقت: مقدار الدوران"
+ },
+ {
+  "key": "std.ex_time",
+  "value": 15,
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل: زمن الدوران بالمعدل القياسي (45 ÷ 3)"
+ },
+ {
+  "key": "std.ex_time_half",
+  "value": 30,
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Section I, Timed Turns, p. 7-21",
+  "status": "verified",
+  "note": "مثال الدليل: زمن الدوران نفسه بنصف المعدل القياسي"
+ },
+ {
+  "key": "ils.gs_angle",
+  "value": 3,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "1-1-9 d 3, p. 1-1-16",
+  "status": "verified",
+  "note": "زاوية منحدر النزول المعتادة فوق الأفق: normally adjusted to 3 degrees above horizontal. ومثلها IFH Chapter 9, p. 9-35"
+ },
+ {
+  "key": "hold.leg_time",
+  "value": 1,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "5-3-8 j 4 (a) (1), p. 5-3-33",
+  "status": "verified",
+  "note": "زمن الضلع المقترب في نمط الانتظار عند 14,000 ft MSL وتحته (فوقه دقيقة ونصف). ومثله IFH Chapter 10, pp. 10-10 و10-12. سقف 172S لا يتجاوز هذا الارتفاع"
+ },
+ {
+  "key": "hold.min_ias",
+  "value": 90,
+  "unit": "KIAS",
+  "source_id": "AIM",
+  "loc": "5-3-8 j 8 (a) (1) [a], p. 5-3-38",
+  "status": "verified",
+  "note": "أقل سرعة توصي بها AIM لكل الطائرات ثابتة الجناح في نمط الانتظار، لتقليل أثر الريح: at or above 90 KIAS. توصية، وليست حداً في دليل 172S"
  }
 ]
