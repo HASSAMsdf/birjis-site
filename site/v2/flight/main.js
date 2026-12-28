@@ -891,7 +891,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const syncInert = () => { const top = S.over ? overEl : S.crash ? crashEl : S.db ? dbEl : null; for (const c of app.children) c.inert = !!top && c !== top; };
   // only in «طيران» does the aircraft move, and not under a list: else it is held where it is, its systems running (sim/loop.js hold)
   const syncHold = () => loop.hold(S.view !== "fly" || !!S.over);
-  const syncCtl = () => S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !(S.walkUI && S.walkUI.isOpen));
+  const syncCtl = () => { S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !(S.walkUI && S.walkUI.isOpen)); S.ctl.setCrowded(S.drawer); };
   const syncHash = () => {
     S.hash = S.mis ? `#play-${S.mis.id}` : S.view === "fly" || (S.view === "check" && S.fly.id === COLD) ? hashOf(S.fly.id) : "#cockpit";
     S.back = S.mis ? `#mission-${S.mis.id}` : "";
@@ -942,7 +942,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (open && S.radioOpen && small()) radioClose(false);
     S.drawer = open; app.dataset.drawer = open ? "open" : "closed"; panelEl.hidden = !open;
     drawerBtn.setAttribute("aria-expanded", String(open));
-    placeDock();
+    syncCtl(); placeDock();   // on a phone the drawer leaves no room for the touch controls: they step aside until it closes
     S.relayout = true; S.dirty = true;
   }
   // The dock holds a tapped element's card, its sheet, the settings and the mixture's sheet. Over the open drawer it covers the
@@ -1030,7 +1030,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.lit = []; litNow();
     if (S.crash) { S.crash = null; crashEl.hidden = true; }
     if (S.db) { S.db = null; dbEl.hidden = true; }
-    toSeat(); radioClose(false); closeSettings(); S.ctl.closeSheet(); S.ui.closeSheet(); S.ui.closeCard();
+    toSeat(); radioClose(false); closeSettings(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
     syncInert();
     if (S.mis && S.hook.mission.runner) try { S.hook.mission.end(); } catch {}
     const def = mission ? misById.get(mission) : null;
@@ -1164,6 +1164,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.mis) S.attempt++;
     S.start();
     S.snd = null;
+    S.ctl.reset();
     S.extcam.resetLook({ instant: true });
     S.playerPause = false; loop.resume();
     syncHold(); syncCtl();
@@ -1636,10 +1637,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.ctl = createControls({ root: stage, dock: dockEl, rig, P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
       onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) { closeSettings(); S.ui.closeCard(); } placeDock(); },
-      onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
+      onTuck: () => syncCtlBtn(), onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
     on(app.querySelector("[data-pause]"), "click", togglePause);
-    const ctlBtn = app.querySelector("[data-ctl]"), syncCtlBtn = () => { const v = String(store2.get().overlay !== false); if (ctlBtn.getAttribute("aria-pressed") !== v) ctlBtn.setAttribute("aria-pressed", v); };
-    on(ctlBtn, "click", () => { const v = store2.get().overlay === false; if (S.ctl.setShown) S.ctl.setShown(v); store2.set({ overlay: v }); syncCtlBtn(); });
+    const ctlBtn = app.querySelector("[data-ctl]"), syncCtlBtn = () => { const v = String(store2.get().overlay !== false && !S.ctl.tucked); if (ctlBtn.getAttribute("aria-pressed") !== v) ctlBtn.setAttribute("aria-pressed", v); };
+    on(ctlBtn, "click", () => { if (S.ctl.tucked) { setDrawer(false); if (S.ctl.shown) return; } const v = store2.get().overlay === false; if (S.ctl.setShown) S.ctl.setShown(v); store2.set({ overlay: v }); syncCtlBtn(); });
     syncCtlBtn();
     // the cameras (ق141): the cockpit's eye and its presets, then the chase camera, then the tower's (extcam.js); the outside model
     // (exterior.js, 180–320 ms to build) is made the first time a camera leaves the seat
