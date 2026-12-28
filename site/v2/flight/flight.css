@@ -245,6 +245,9 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 @media (orientation:landscape){.fl-dock .fl-sheet{border-block-start:0;border-inline-end:1px solid var(--line)}}
 /* the sheet of a pad (yoke, pedals, map joystick) on a short stage: the pad takes the height left under its name, so its whole travel is
    under the finger (ق192) */
+/* in a phone's narrow drawer a slider between its two buttons was 54 px long, shorter than a finger's first move: it takes a line of its own */
+.fl-dock .fl-sheet:has(.fl-range){container-type:inline-size}
+@container (max-width:280px){.fl-dock .fl-row:has(> .fl-range){flex-wrap:wrap;justify-content:space-between}.fl-dock .fl-row > .fl-range{order:-1;flex:1 0 100%}}
 @media (orientation:landscape) and (max-height:480px){.fl-dock .fl-sheet:has(.fl-pad){container-type:inline-size}.fl-dock .fl-pad{inline-size:min(200px,100cqi)}}
 /* the crash screen over the stage (ق148): the cause and two buttons; the bar stays in reach */
 .fl-crash{grid-area:stage;position:relative;z-index:6;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
