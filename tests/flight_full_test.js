@@ -153,11 +153,11 @@ let LAST_ERRS = [];
     }
     if (r.phase === 'install') {
       // the securing from the mission panel: the chocks and the pitot cover back on
-      await pg.waitForSelector('.fl-mpanel [data-install="chocks"]', { timeout: 15000 });
+      await pg.waitForSelector('.fl-mpanel [data-install="chocks"]', { timeout: 15000, state: 'attached' });   // there, though the drawer may be shut
       await reveal(pg, '.fl-mpanel [data-install="chocks"]');
       if (SHOTS) await shot('09-secure');
       for (const it of ['chocks', 'pitot_cover']) {
-        await pg.waitForSelector(`.fl-mpanel [data-install="${it}"]`, { timeout: 15000 });
+        await pg.waitForSelector(`.fl-mpanel [data-install="${it}"]`, { timeout: 15000, state: 'attached' });
         await reveal(pg, `.fl-mpanel [data-install="${it}"]`);
         await pg.click(`.fl-mpanel [data-install="${it}"]`);
       }

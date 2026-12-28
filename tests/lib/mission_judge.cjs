@@ -91,8 +91,9 @@ exports.judge = function judge({ flight, def, events, S, end, P, world }) {
   }
   // ---- the failures, as the systems have them at the end
   if (def.id === 'm7_electrical') {
-    const fired = ms.find((e) => e.kind === 'failure_fired'), h = !!flight.plan.emergency;
-    ok(fired && Math.abs(fired.t - P.v('game.mission.elec_fail_s')) < 0.1 && end.sw['cb.alt_field'] === (h ? 'IN' : 'OUT'), `the alternator's breaker opened at ${fired && r1(fired.t)} s; at the end it is ${end.sw['cb.alt_field']}`);
+    // the times are the flight's clock, which goes on from one mission to the next in the one scene: counted from the mission's own start
+    const fired = ms.find((e) => e.kind === 'failure_fired'), at0 = fired && ph[0] ? fired.t - ph[0].t : NaN, h = !!flight.plan.emergency;
+    ok(Math.abs(at0 - P.v('game.mission.elec_fail_s')) < 0.1 && end.sw['cb.alt_field'] === (h ? 'IN' : 'OUT'), `the alternator's breaker opened ${r1(at0)} s after the start; at the end it is ${end.sw['cb.alt_field']}`);
     // handled: seen at once on the annunciator, the volts back in the air (at idle on the runway LOW VOLTS lights again, ق162)
     const em = S.samples.em;
     if (h) ok(em && em.seen_t - fired.t < 1 && em.volts >= P.v('elec.min_after_reset') && !em.low && td && em.done_t < td.t, `LOW VOLTS lit ${r1(em.seen_t - fired.t)} s after it, the list done at ${em.done_t} s: ${em.volts} V, LOW VOLTS ${em.low}, before the touchdown at ${td && r1(td.t)} s`);
