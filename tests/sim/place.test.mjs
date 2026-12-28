@@ -45,7 +45,7 @@ test("no control (a sheet of the flight controls): on the stage, at its start si
 test("the mixture's sheet in flight: on the stage, under the windshield, never on a display, the brakes, the rudder or the yoke; the levers are its last resort", () => {
   for (const [w, h] of FLY) for (const hand of ["right", "left"]) {
     const f = flyFrame({ w, h, top: 0, lens: true, geom }), z = handZones(f, hand), b = sheetRoom(f, z), n = `${w}x${h} ${hand} ${JSON.stringify(b)}`;
-    assert.ok(b.ok && b.w >= 130 && b.h >= 96, "big enough " + n);
+    assert.ok(b.ok && b.w >= 130 && b.h >= 94, "big enough " + n);   // two rows of 44 px keys with their gap, padding and border (flight.css "snug")
     assert.ok(b.x >= 0 && b.x + b.w <= w && b.y >= f.glare && b.y + b.h <= h, "under the windshield, on the stage " + n);
     for (const k of ["pfd", "mfd"]) assert.ok(!over(b, f[k]), `on the ${k} ${n}`);
     const on = Object.keys(z).filter((k) => over(b, z[k]));

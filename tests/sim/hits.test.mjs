@@ -12,7 +12,10 @@ const ROWS = CONTROLS.controls;
 const byId = new Map(ROWS.map((c) => [c.id, c]));
 
 // the panel drawn flat at s CSS px per panel unit (a stand-in for cockpit.screenRects at a straight-on camera)
-const rectOf = (c, s) => ({ id: c.id, x: (c.at[0] - c.at[2] / 2) * s, y: (c.at[1] - c.at[3] / 2) * s, w: c.at[2] * s, h: c.at[3] * s, visible: true });
+// the sheet: the panel as wide as the cabin and the pedestal under it (u from -160 to 1720, v from 0 to 1620; before the layout of the
+// manual's Figure 7-2 the panel was 1600 x 900 with every control right of u 0)
+const U0 = -160, SHEET = [1880, 1620];
+const rectOf = (c, s) => ({ id: c.id, x: (c.at[0] - c.at[2] / 2 - U0) * s, y: (c.at[1] - c.at[3] / 2) * s, w: c.at[2] * s, h: c.at[3] * s, visible: true });
 const panel = (s, variant = "2017-2022") => ROWS.filter((c) => Array.isArray(c.at) && (!c.variant || c.variant === variant)).map((c) => rectOf(c, s));
 const ctl = (id, group, type = "momentary") => ({ id, group, type, name_ar: id });
 const centreOf = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
@@ -156,7 +159,7 @@ test("elements of different groups that crowd: the upper box lists the one under
 
 test("the reviewer's case: two ungrouped switches side by side (MASTER ALT and BAT): when they crowd one keeps its own button and the other lists both; two buttons when they do not; one shared when the lower would be a sliver", () => {
   const ids = ["master_alt", "master_bat"];
-  const rects = ids.map((id) => rectOf(byId.get(id), 0.8)), view = { w: 1280, h: 720 };   // centres 30 px apart
+  const rects = ids.map((id) => rectOf(byId.get(id), 1.5)), view = { w: 1280, h: 720 };   // centres 30 px apart (the halves of one split rocker, 20 units: Figure 7-2)
   const small = planTargets(rects, CONTROLS, 44, view);
   assert.equal(small.length, 2);
   const near = small.find((x) => x.group === "near"), one = small.find((x) => x.kind === "one");
@@ -165,10 +168,10 @@ test("the reviewer's case: two ungrouped switches side by side (MASTER ALT and B
   assert.equal(targetLabel(near, byId, CONTROLS.groups), near.ids.map((id) => byId.get(id).name_ar).join("، "));
   checkPlan("alt|bat", rects, CONTROLS, small, view);
   // centres 19 px apart: the lower box would keep 19 px, less than CLEAR_MIN, so one target holds both (ق58)
-  const tiny = ids.map((id) => rectOf(byId.get(id), 0.5)), shared = planTargets(tiny, CONTROLS, 44, { w: 800, h: 450 });
+  const tiny = ids.map((id) => rectOf(byId.get(id), 0.95)), shared = planTargets(tiny, CONTROLS, 44, { w: 800, h: 450 });
   assert.deepEqual(shared.map((x) => [x.kind, [...x.home].sort()]), [["group", [...ids].sort()]]);
-  checkPlan("alt|bat 0.5", tiny, CONTROLS, shared, { w: 800, h: 450 });
-  const big = planTargets(ids.map((id) => rectOf(byId.get(id), 2)), CONTROLS);
+  checkPlan("alt|bat 0.95", tiny, CONTROLS, shared, { w: 800, h: 450 });
+  const big = planTargets(ids.map((id) => rectOf(byId.get(id), 2.5)), CONTROLS);
   assert.deepEqual(big.map((x) => x.kind), ["one", "one"]);
   assert.equal(targetLabel(big[0], byId, CONTROLS.groups), byId.get(big[0].ids[0]).name_ar);
 });
@@ -252,7 +255,7 @@ test("a slanted row merged into one group target does not swallow the row beside
 test("a big display keeps its own target next to a row of small keys under it; each key keeps its group", () => {
   const ids = ["pfd", ...ROWS.filter((c) => c.group === "softkeys").map((c) => c.id)];
   for (const s of [0.5, 1, 2]) {
-    const rects = ids.map((id) => rectOf(byId.get(id), s)), view = { w: 1600 * s, h: 900 * s };
+    const rects = ids.map((id) => rectOf(byId.get(id), s)), view = { w: SHEET[0] * s, h: SHEET[1] * s };
     const t = planTargets(rects, CONTROLS, 44, view);
     assert.ok(t.some((x) => x.kind === "one" && x.ids[0] === "pfd"), `scale ${s}: the PFD is its own target`);
     assert.ok(!t.some((x) => x.group === "near"), `scale ${s}: nothing mixed`);
@@ -297,7 +300,7 @@ test("real panel: a concentric pair (COM outer and inner knob) is always one gro
 test("real panel at several scales: every target >= 44 px and inside the view, every element once, groups pure, a tap at every centre reaches its element", () => {
   for (const variant of ["2017-2022", "2023+"]) {
     for (const s of [0.25, 0.4, 0.6, 0.8, 1, 1.6, 2.5]) {
-      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const rects = panel(s, variant), view = { w: SHEET[0] * s, h: SHEET[1] * s };
       const t = planTargets(rects, CONTROLS, 44, view);
       checkPlan(`${variant} ${s}`, rects, CONTROLS, t, view);
       // designated groups: two homes of one group never hold members that crowd (those were merged first)
@@ -312,7 +315,8 @@ test("real panel at several scales: every target >= 44 px and inside the view, e
 
 // The rows phase 3b added to the file (step B1, docs/flight-decisions.md ق31): the MFD's right bezel = the PFD's right bezel at
 // x + MFD_DX, twelve MFD softkeys under the MFD, HDG and ALT SEL knobs on the PFD's left bezel, the electric trim's two halves,
-// a second PTT and the CWS button on the left wheel, and thirty breakers in one row at y 800, 22 units apart.
+// a second PTT and the CWS button on the left wheel, and thirty breakers: three rows left of the wheel's column and three right of it, 38.8
+// units apart, one row per bus (IM 172S NAV III Figure 7-2 items 31, 33-38; they stood in one row until the layout of that figure).
 test("the rows phase 3b added (MFD bezel and softkeys, PFD HDG/ALT SEL, MET halves, PTT and CWS on the left wheel, 30 breakers) plan with no code change", () => {
   for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer", "met_trim_a", "met_trim_b", "ptt_left", "cws", "afcs_bc", "aud_play"]) assert.ok(byId.has(id), id);
   assert.equal(ROWS.filter((c) => c.group === "mfd_right").length, ROWS.filter((c) => c.group === "pfd_right").length, "the MFD's right bezel is the PFD's");
@@ -330,10 +334,11 @@ test("the rows phase 3b added (MFD bezel and softkeys, PFD HDG/ALT SEL, MET halv
   assert.deepEqual(small.map((x) => [x.kind, x.group, x.ids.length]), [["group", "mfd_softkeys", 12]]);
   const cbs = ROWS.filter((c) => c.group === "breakers");
   assert.equal(cbs.length, 30);
-  assert.equal(new Set(cbs.map((c) => c.at[1])).size, 1, "one row");
-  assert.equal(planTargets(cbs.map((c) => rectOf(c, 2.5)), CONTROLS).length, 30, "22 units apart at 2.5 px/unit: 55 px, one target each");
-  const row = planTargets(cbs.map((c) => rectOf(c, 1)), CONTROLS);
-  assert.deepEqual(row.map((x) => [x.group, x.whole]), [["breakers", true]], "22 px apart: one breakers target");
+  for (const b of CONTROLS.cb_rows) assert.equal(new Set(cbs.filter((c) => c.id.startsWith(`cb_${b.bus}_`)).map((c) => c.at[1])).size, 1, `${b.label}: one row`);
+  assert.equal(new Set(cbs.map((c) => c.at[1])).size, 6, "three rows on each side of the wheel's column");
+  assert.equal(planTargets(cbs.map((c) => rectOf(c, 1.2)), CONTROLS).length, 30, "38.8 units apart at 1.2 px/unit: 46 px, one target each");
+  assert.deepEqual(planTargets(cbs.map((c) => rectOf(c, 1)), CONTROLS).map((x) => x.ids.length).sort(), [2, 4, 6, 6, 6, 6], "38.8 px apart in rows 50 px apart: one target per bus");
+  assert.deepEqual(planTargets(cbs.map((c) => rectOf(c, 0.5)), CONTROLS).map((x) => [x.group, x.whole]), [["breakers", true]], "19 px apart: one breakers target");
   // the keys on the left wheel: at 1 px per unit one wheel target, at 1.6 the MET halves (18 apart) are one group target and the PTT
   // and CWS beside them their own; at 2.5 each is its own
   const wheel = (s) => planTargets(["met_trim_a", "met_trim_b", "ptt_left", "cws"].map((id) => rectOf(byId.get(id), s)), CONTROLS).map((x) => x.ids.join(",")).sort();
@@ -368,7 +373,7 @@ test("real panel: a tap at the centre of any element of an ad hoc cluster lists 
   let big = 0;
   for (const variant of ["2017-2022", "2023+"]) {
     for (const s of [0.25, 0.4, 0.6]) {   // the scales the plan test above checks
-      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const rects = panel(s, variant), view = { w: SHEET[0] * s, h: SHEET[1] * s };
       const plan = planTargets(rects, CONTROLS, 44, view);
       for (const r of rects) {
         const p = centreOf(r), t = topAt(plan, p);
@@ -390,7 +395,7 @@ test("no target is a sliver: every box keeps a clear CLEAR_MIN square on the rea
   const lacks = (plan) => plan.filter((x) => !holdsSquare(x.boxes[0], plan.filter((y) => y.z > x.z).map((y) => y.boxes[0]), CLEAR_MIN));
   for (const variant of ["2017-2022", "2023+"]) {
     for (const s of [0.25, 0.4, 0.6, 0.8, 1, 1.6, 2.5]) {
-      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const rects = panel(s, variant), view = { w: SHEET[0] * s, h: SHEET[1] * s };
       const old = planTargets(rects, CONTROLS, 44, view, 0), plan = planTargets(rects, CONTROLS, 44, view);
       before += lacks(old).length;
       folded += old.length - plan.length;

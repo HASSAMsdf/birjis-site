@@ -585,7 +585,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const fdm = createFdm(P, { ground: GROUND, world: WORLD, seed: SEED, wx: WX, state: { x_m: PARK.pos[0], z_m: PARK.pos[1], hdg_deg: PARK.hdg, onGround: true } });
   const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P), arrays: ARR });
   const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
-  const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
+  const cockpit = createCockpit({ P, controls: CONTROLS, variant, quality, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
   cockpit.setScreens(displays);
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });
@@ -1790,7 +1790,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     else if (!S.raf && C === S) { S.last = performance.now(); S.drewLast = false; S.raf = requestAnimationFrame(frame); }
   });
   on(canvas, "webglcontextlost", (e) => { e.preventDefault(); if (C === S) leave({ lost: true }); });
-  try { document.fonts?.load('500 16px "IBM Plex Mono"').then(() => { if (C === S) { cockpit.repaint(); S.dirty = true; } }, () => {}); } catch {}
+  try { Promise.all([document.fonts?.load('500 16px "IBM Plex Mono"'), document.fonts?.load('600 16px "IBM Plex Sans Arabic"', "PFD 1")]).then(() => { if (C === S) { cockpit.repaint(); S.dirty = true; } }, () => {}); } catch {}   // the panel's words (panelpaint.js FONT)
 
   // ---- variant: the systems keep their state (serialize → a new sys of the other variant → restore)
   function setVariant(v) {

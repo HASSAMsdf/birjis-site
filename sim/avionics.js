@@ -2235,7 +2235,7 @@ export function createGdu(P, opts = {}) {
       hdgBox: S.boxes.hdg > 0 && !S.ua, crsBox: S.boxes.crs > 0 && !S.ua,
       baro: baroView(), navCrs: { NAV1: P0.crs.NAV1, NAV2: P0.crs.NAV2 },
       // CRG p110: also removed in unusual attitudes (and their softkeys disabled)
-      xpdrBox: { shown: !S.ua }, oat: { c: isNum(S.last.oat) ? S.last.oat : null, shown: !S.ua }, time: { shown: !S.ua },
+      xpdrBox: { shown: !S.ua }, oat: { c: isNum(S.last.oat) ? S.last.oat : null, shown: !S.ua }, time: { shown: !S.ua, t_s: isNum(S.last.t) ? Math.floor(S.last.t) : null },   // the clock of the MFD's DEPARTURE TIME
       vdi: { shown: !S.ua }, trafficAnn: { shown: !S.ua, on: !S.ua && (S.prev.ta || 0) > 0 },
     };
     const mfdWin = winView("mfd");

@@ -33,7 +33,8 @@ const PFD = {
   oat: [6, 694, 136, 34],
   navFreq: [2, 2, 296, 54],
   comFreq: [726, 2, 296, 54],
-  xpdr: [768, 698, 254, 34],
+  xpdr: [714, 698, 180, 34],
+  time: [892, 698, 130, 34],
 };
 // the engine strip: the bars are 48 px apart; without the vacuum bar (2023+) what is under it moves up by one
 const STRIP_X = 6, STRIP_W = 224;
@@ -59,14 +60,14 @@ const MAP = {
   vsi: { pfd: ["vsi"], note: DIAL },
   ammeter_vacuum: { mfd: ["amps", "vacuum"], note: DIAL, note23: [
     "طائرات 2023 وما بعدها بلا نظام فاكيوم، فهنا تيار البطارية فقط.", "Aircraft from 2023 on have no vacuum system, so only the battery current shows here."] },
-  clock_oat_voltmeter: { pfd: ["oat"], mfd: ["volts"], ids: ["softkey_10"], note: [
-    "الحرارة والفولت هنا. بالطائرة يظهر الوقت أسفل شاشة PFD، وهذه القمرة لا ترسمه بعد. المؤقت يفتحه مفتاح TMR/REF.",
-    "Temperature and volts are here. In the aircraft the time shows on the lower edge of the PFD; this cockpit does not draw it yet. The TMR/REF key opens the timer."] },
+  clock_oat_voltmeter: { pfd: ["oat", "time"], mfd: ["volts"], ids: ["softkey_10"], note: [
+    "الحرارة والوقت أسفل شاشة PFD، والفولت بشريط المحرك على شاشة MFD. الوقت هنا ساعة المحاكي من بداية الطيران، وبالطائرة هو من وقت GPS. المؤقت يفتحه مفتاح TMR/REF.",
+    "Temperature and time are on the lower edge of the PFD, volts in the engine strip of the MFD. The time here is the simulator's clock from the start of the flight; in the aircraft it is based on GPS time. The TMR/REF key opens the timer."] },
   annunciators: { pfd: ["annun"], note: [
     "باللوحة الكلاسيكية هذه أضواء صغيرة، وبهذه القمرة تُكتب التنبيهات هنا عند حدوثها.", "On the classic panel these are small lights; this cockpit writes the alerts here when they occur."] },
   tach: { mfd: ["rpm"], note: DIAL }, oil_temp_press: { mfd: ["oil"], note: DIAL }, fuel_qty_l_r: { mfd: ["fuel"], note: DIAL }, egt: { mfd: ["egt"], note: DIAL },
   light_switches_breakers: { ids: ["beacon", "land", "taxi", "nav_lights", "strobe", "cb_bus1_bcn_lt", "cb_bus1_land_lt", "cb_bus2_nav_lts", "cb_bus2_taxi_lt", "cb_bus2_strobe_lts"], note: [
-    "باللوحة الكلاسيكية المفتاح وقاطعه قطعة واحدة، وبهذه القمرة المفاتيح بصف والقواطع بصف.", "On the classic panel a switch and its breaker are one piece; in this cockpit the switches are in one row and the breakers in another."] },
+    "باللوحة الكلاسيكية المفتاح وقاطعه قطعة واحدة، وبهذه القمرة المفاتيح على لوحة والقواطع على لوحة تحتها.", "On the classic panel a switch and its breaker are one piece; in this cockpit the switches are on one plate and the breakers on another under it."] },
   pitot_heat: { ids: ["pitot_heat"], note: SWITCH }, alt_static: { ids: ["alt_static"], note: SWITCH },
   dimmers: { ids: ["dim_displays", "dim_panel", "dim_pedestal", "dim_flood"], note: [
     "أسماء بعض المقابض باللوحة الكلاسيكية تختلف، وهذه مقابض الإضاءة بهذه القمرة.", "Some of the knobs have other names on the classic panel; these are the lighting knobs of this cockpit."] },
@@ -107,7 +108,9 @@ export function resolveHot(id, { variant = "2017-2022", controls } = {}) {
 // ---------------------------------------------------------------------------------------------------- what to show of them
 const NEAR_M = 0.08;      // UI: one frame holds the parts of a hotspot that lie this near each other
 const TOUCH_M = 0.025;    // UI: one outline goes round the parts that lie this near each other
+const UNIT_M = { audio_panel: 0.06 };   // UI: a unit whose keys stand in blocks, with keys between them that the simulator does not have: still one outline
 const SEEN_PX = 24;       // UI: a lit thing is at least this big when a frame takes in a second hotspot
+const LOST_PX = 16;       // UI: a key smaller than this beside a whole display has a view of its own (a softkey is 12 mm wide)
 const READ_PX_M = 1000;   // UI: and a display's reading at this many px per metre (a display 240 px wide)
 const FILL = 0.75;        // the part of the stage a frame fills (camera.js focus, its margin)
 const SPAN_M = [0.12, 0.34], STRIP_SPAN_M = 0.14;   // UI: how much of the panel shows around a control; around a gauge of the engine strip
@@ -157,7 +160,10 @@ export function spotFrames(items, { w, h }) {
   const size = (i) => { const b = boxOf([i.pts]); return Math.max(wide(b), high(b)); };
   // is it seen at k px per metre
   const seen = (i, k) => size(i) * k >= SEEN_PX && (!i.region || k >= READ_PX_M);
-  const groups = [...new Set(items.map((i) => i.hot))].flatMap((hot) => near(items.filter((i) => i.hot === hot), NEAR_M, (i) => i.frame));
+  const groups = [...new Set(items.map((i) => i.hot))].flatMap((hot) => near(items.filter((i) => i.hot === hot), NEAR_M, (i) => i.frame)).flatMap((g) => {
+    const k = scale(g.items), lost = g.items.some((i) => i.region) ? g.items.filter((i) => !i.region && size(i) * k < LOST_PX) : [];
+    return lost.length ? [{ wheel: g.wheel, items: g.items.filter((i) => !lost.includes(i)) }, ...near(lost, NEAR_M, (i) => i.frame)] : [g];
+  });
   const frames = [];
   for (const g of groups) {
     const s = scale(g.items);
@@ -167,7 +173,7 @@ export function spotFrames(items, { w, h }) {
   return frames.map((f) => {
     const hots = [...new Set(f.items.map((i) => i.hot))];
     // a part of a display has its own outline, controls that touch share one
-    const outlines = hots.flatMap((hot) => { const own = f.items.filter((i) => i.hot === hot); return [...own.filter((i) => i.region).map((i) => [i]), ...near(own.filter((i) => !i.region), TOUCH_M, (i) => i.pts).map((g) => g.items)]; })
+    const outlines = hots.flatMap((hot) => { const own = f.items.filter((i) => i.hot === hot); return [...own.filter((i) => i.region).map((i) => [i]), ...near(own.filter((i) => !i.region), UNIT_M[hot] || TOUCH_M, (i) => i.pts).map((g) => g.items)]; })
       .map((list) => ({ hot: list[0].hot, region: !!list[0].region, pts: list.flatMap((i) => i.pts) }));
     // the smallest control lit says how much of the panel may show around it
     const least = Math.min(...f.items.filter((i) => !i.region).map(size));

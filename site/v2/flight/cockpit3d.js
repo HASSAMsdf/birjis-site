@@ -1,8 +1,8 @@
-// Cessna 172S live cockpit in three.js (docs/flight-contract.md): the panel faces with the flat cockpit's paint, every control
+// Cessna 172S live cockpit in three.js (docs/flight-contract.md): the panel's painted faces (panelpaint.js), every control
 // of data/cockpit-controls.json as an instanced 3D part that moves with sys.sw, the yokes and the pedals, the screens fed by
 // displays.js, the cabin shell, and the highlight copies. WebGLRenderer, plain ES module, no DOM besides canvases.
 //
-//   const cp = createCockpit({ P, controls, variant, quality, lights })
+//   const cp = createCockpit({ P, controls, variant, quality, lights })   quality: "high" (2048 px panel paint) | "low" (1024 px: phones)
 //   scene.add(cp.group)                     the cockpit frame (layout.js): +x right, +y up from the cabin floor, +z towards the pilot
 //   cp.update(sys.sw, sys.out, { dt, held }) → true when something moved or lit (held = sys.held: a key held down stays pressed)
 //   cp.setScreens(displays)                 { pfd, mfd, gi275, standby, compass, aoa } canvases (createDisplays() returns them)
@@ -21,7 +21,7 @@
 
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
-import { createLayout, BEZELS, COL } from "./layout.js";
+import { createLayout, BEZELS, COL, TEST_LAMP_DU, TRIM_IND } from "./layout.js";
 import { lightLevels } from "./lights.js";
 import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
 import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
@@ -36,8 +36,9 @@ function rolesOf(c) {
   const a = c.art || "", pos = c.positions;
   if (a === "key" || a === "key_red") return [["cap", "key"], ["lamp", "glow"]];
   if (a === "key_lit") return [["cap", "key"], ["lamp", "bar"]];
-  if (a === "rocker" || a === "rocker_red" || a === "rocker3") {
-    const r = [["cap", "rocker"]]; if (c.at && c.at[3] >= 40) r.push(["mark", "flip"]); if (c.id === "stby_batt") r.push(["lamp", "test"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
+  if (a === "toggle") { const r = [["knob", "toggleNut"], ["shaft", "toggleBat"], ["shaft", "toggleTip"]]; if (c.id === "stby_batt") r.push(["lamp", "test"]); return r; }   // a bat-handle switch
+  if (a.startsWith("rocker")) {
+    const r = [["cap", "rocker"]]; if (c.at && c.at[3] >= 40) r.push(["mark", "flip"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
   }
   if (a === "pullhandle") return [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
   if (a.startsWith("pullknob")) return c.at && Math.abs(c.at[2] - c.at[3]) < 1e-6 ? [["knob", "pullRound"], ["shaft", "pullShaft"]] : [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
@@ -73,13 +74,13 @@ export function createCockpit(opts = {}) {
   const [knobH, outerH] = v("ck.knob_h"), clickRad = v("ck.knob_click_deg") * D2R, rangeRad = v("ck.knob_range_deg") * D2R;
   const cbPop = v("ck.breaker_pop_m"), ignDeg = v("ck.ignition_deg"), fsDeg = v("ck.fuel_selector_deg");
   const trimTurns = v("ck.trim_wheel_turns"), bezelDepth = v("ck.bezel_depth");
-  const yokeHub = v("ck.yoke_hub"), yokeShaftD = v("ck.yoke_shaft_d"), pedalArm = v("ck.pedal_arm"), [capDepth, roundH] = v("ck.pull_cap"), pullShaftD = v("ck.pull_shaft_d"), [flapT, flapZ] = v("ck.flap_handle");
+  const yokeHub = v("ck.yoke_hub"), yokeShaftD = v("ck.yoke_shaft_d"), pedalArm = v("ck.pedal_arm"), [capDepth, roundH] = v("ck.pull_cap"), pullShaftD = v("ck.pull_shaft_d"), [flapT, flapZ] = v("ck.flap_handle"), [batL, batD, batDeg] = v("ck.toggle_lever");
   const minV = has("sys.device_min_v") ? v("sys.device_min_v") : 0;
 
   // ---- the static paint as textures
-  const Q = opts.quality || 1.6, ps = L.paintState;
+  const Q = opts.quality || "high", ps = L.paintState;
   const paint = ps && ps.upperCanvas && ps.Q === Q ? ps : L.paint(Q);   // a layout painted at this quality is reused
-  const mkTex = (canvas) => { const t = TX(new THREE.CanvasTexture(canvas)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = opts.anisotropy || 4; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
+  const mkTex = (canvas) => { const t = TX(new THREE.CanvasTexture(canvas)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = opts.anisotropy || (Q === "low" ? 4 : 8); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
   const texUp = paint.upperCanvas ? mkTex(paint.upperCanvas) : null, texLo = paint.lowerCanvas ? mkTex(paint.lowerCanvas) : null;
   const faceMat = (tex) => MT(new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0x000000 }));
   const matUp = faceMat(texUp), matLo = faceMat(texLo);
@@ -92,19 +93,12 @@ export function createCockpit(opts = {}) {
     return out;
   }
 
-  // ---- the panel faces (textured)
-  {
-    const gb = new GB({ uv: true, color: false }), vb = C.vb;
-    const cols = [[C.uL, 0], [0, L.PANEL_W], [L.PANEL_W, C.uR]];
-    for (const [u0, u1] of cols) gb.quad(PU(u0, vb), PU(u1, vb), PU(u1, 0), PU(u0, 0), null, [L.uvUpper(u0, vb), L.uvUpper(u1, vb), L.uvUpper(u1, 0), L.uvUpper(u0, 0)]);
-    for (const bz of BEZELS) if (!bz.variant) { const [x, y, w, h] = bz.r, pts = roundRect(x, y, w, h, bz.rx); gb.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), null, pts.map(([u, vv]) => L.uvUpper(u, vv))); }
-    const m = new THREE.Mesh(G(gb.geometry()), matUp); m.name = "panel-upper"; group.add(m);
-  }
-  {
-    const gb = new GB({ uv: true, color: false }), vb = C.vb, H = L.PANEL_H, B = (u, vv) => L.toCockpit(u, vv, "band").p, Pd = (u, vv) => L.toCockpit(u, vv).p;
-    for (const [u0, u1] of [[C.uL, 0], [0, C.pu0], [C.pu1, L.PANEL_W], [L.PANEL_W, C.uR]]) gb.quad(B(u0, H), B(u1, H), B(u1, vb), B(u0, vb), null, [L.uvBand(u0, H), L.uvBand(u1, H), L.uvBand(u1, vb), L.uvBand(u0, vb)]);
-    for (const [v0, v1] of [[vb, C.vf], [C.vf, H]]) gb.quad(Pd(C.pu0, v1), Pd(C.pu1, v1), Pd(C.pu1, v0), Pd(C.pu0, v0), null, [L.uvPed(C.pu0, v1), L.uvPed(C.pu1, v1), L.uvPed(C.pu1, v0), L.uvPed(C.pu0, v0)]);
-    const m = new THREE.Mesh(G(gb.geometry()), matLo); m.name = "panel-lower"; group.add(m);
+  // ---- the panel faces (textured): the pieces of layout.js's paint, each on its plane and `lift` off it; two meshes, one per canvas
+  const onPlane = (reg, u, vv, z) => { const t = L.toCockpit(u, vv, reg); return [t.p[0], t.p[1] + t.n[1] * z, t.p[2] + t.n[2] * z]; };
+  for (const [canvas, mat] of [["upper", matUp], ["lower", matLo]]) {
+    const gb = new GB({ uv: true, color: false });
+    for (const f of L.faces) if (f.canvas === canvas) gb.poly(f.pts.map(([u, vv]) => onPlane(f.region, u, vv, f.lift)).reverse(), null, f.pts.map(([u, vv]) => L.uvAt(f.cell, u, vv)).reverse());
+    const m = new THREE.Mesh(G(gb.geometry()), mat); m.name = "panel-" + canvas; group.add(m);
   }
 
   // ---- the cabin shell and the glass (cabin3d.js)
@@ -120,7 +114,8 @@ export function createCockpit(opts = {}) {
   const housing = { magnetic_compass: 0.03, aoa: 0.015, hour_meter: 0.003 };
   {
     const gb = new GB();
-    for (const bz of BEZELS) if (!bz.variant) bezelSides(gb, bz.r, bz.rx, bezelDepth, lin(CAB.bezelSide));
+    for (const e of L.edges) e.pts.forEach((a, i) => { const b = e.pts[(i + 1) % e.pts.length], at = (q, z) => onPlane(e.region, q[0], q[1], z); gb.quad(at(a, 0), at(b, 0), at(b, e.lift), at(a, e.lift), lin(e.bezel ? CAB.bezelSide : COL.panel)); });
+    { const r = rectOf("parking_brake"); if (r) for (const du of [-0.3, 0.3]) { const a = onPlane("band", r[0] + r[2] * du, r[1] - r[3], -0.004), b = onPlane("band", r[0] + r[2] * du, r[1], -0.004); gb.beam(a, b, 0.008, lin(CAB.housing)); } }   // what the parking brake's handle hangs from
     for (const [id, d] of Object.entries(housing)) { const r = rectOf(id); if (r) gb.box([...PU(r[0], r[1]).slice(0, 2), d / 2], [r[2] * s, r[3] * s, d], lin(id === "hour_meter" ? CAB.hourBox : CAB.housing)); }
     const m = new THREE.Mesh(G(gb.geometry()), matPlain); m.name = "hardware"; group.add(m);
   }
@@ -219,11 +214,11 @@ export function createCockpit(opts = {}) {
     group.add(k.mesh);
   }
   for (const e of elements) for (const sl of e.slots) if (kindDefs[sl.kind].uv) { const r = L.uvRect(e.c); kinds[sl.kind].geo.attributes.uvRect.setXYZW(sl.i, ...(r ? r.uv : [0, 0, 0, 0])); }
-  const COLOURS = { knob: "#2b2e33", knob_small: "#2b2e33", knob_inner: "#2e3136", outer: "#24272c", pullknob_black: "#111214", pullknob_red: "#9c1c17", pullknob: "#2b2e33", pullknob_blue: "#1d3f6b",
+  const COLOURS = { knob: "#2b2e33", knob_small: "#2b2e33", knob_inner: "#2e3136", outer: "#24272c", pullknob_black: "#111214", pullknob_red: "#9c1c17", pullknob: "#2b2e33", toggleNut: "#8f949b", toggleBat: "#a7abb1", toggleTip: "#f1f2ee",
     barrel: "#8d9199", plug: "#18191b", socket: "#0c0d0f", pointer: "#f2f2f2", outerMark: "#d0d0d0", keyBlade: "#b9bcc2", flapStem: "#2a2c30", flapHandle: "#e9e9e9", flapInd: "#ff9b2e", trimInd: "#ff9b2e",
     trim: "#6d7076", fsHandle: "#1d1e21", fsTip: "#f4f4f4", micBody: "#1c1d20", micKey: "#6a6d73", pullShaft: "#b5b9bf", yokeShaft: "#8d9198" };
   for (const e of elements) for (const sl of e.slots) {
-    const art = e.c.art, hex = sl.role === "knob" ? COLOURS[art] : sl.role === "pullRound" ? COLOURS[art] : sl.role === "flip" ? (art === "rocker_red" ? COL.redFlip : COL.rockerFlip) : COLOURS[sl.role];
+    const art = e.c.art, hex = sl.role === "knob" ? COLOURS[art] : sl.role === "pullRound" ? COLOURS[art] : sl.role === "flip" ? (art === "rocker_red" ? COL.redFlip : art === "rocker_white" ? COL.whiteFlip : COL.rockerFlip) : COLOURS[sl.role];
     if (hex) kinds[sl.kind].mesh.setColorAt(sl.i, new THREE.Color(hex));
   }
 
@@ -259,7 +254,7 @@ export function createCockpit(opts = {}) {
     st.sig = JSON.stringify([val, st.pressed, st.flaps, st.trimInd, e.mount ? yokeState[0] : 0, e.ok]);
     return st;
   }
-  // a rocker's tilt about its x axis: + = the top out. Two positions: ON = the top pressed in. Three: the default sits in the
+  // a rocker's (and a toggle's) tilt about its x axis: + = the top out. Two positions: ON = the top pressed in. Three: the default sits in the
   // middle, the spring-loaded end (momentary_to) at the bottom, the other end at the top.
   function rockerAngle(c, st) {
     const n = (c.positions || []).length;
@@ -277,19 +272,23 @@ export function createCockpit(opts = {}) {
     switch (role) {
       case "key": return mul(T(0, 0, -press), S(w, h, keyDepth));
       case "glow": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.5, h * 0.13, 1));
-      case "bar": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.42, h * 0.15, 1));
-      case "test": return mul(T(0, h / 2 + 12 * k, 0.0004), S(10 * k, 10 * k, 1));
-      case "elt": return mul(RX(rockerAngle(c, st)), T(w * 0.31, 0, keyDepth * 2 + 0.0004), S(8 * k, 8 * k, 1));   // the annunciator in the rocker, beside its name
+      case "bar": return mul(T(0, h / 2 + 4 * k, 0.0004), S(w * 0.36, 2.6 * k, 1));   // on the audio panel just above its key, so the key keeps its words
+      case "test": return mul(T(TEST_LAMP_DU * k, 0, 0.0004), S(10 * k, 10 * k, 1));
+      case "elt": return mul(RX(rockerAngle(c, st)), T(0, 0, keyDepth * 2 + 0.0006), S(9 * k, 9 * k, 1));   // the annunciator in the middle of the rocker
       case "rocker": return mul(RX(rockerAngle(c, st)), S(w, h, keyDepth * 2));
       case "flip": {   // the lighter half on the protruding end (the flat cockpit's .flip), none in a 3-position switch's middle
         const a = rockerAngle(c, st); if (a === 0) return ZERO.clone();
         return mul(RX(a), T(0, (a > 0 ? 1 : -1) * (h / 4 + 0.75 * k), keyDepth * 2 + 0.0002), S(w - 6 * k, h / 2 - 3 * k, 0.0003));
       }
+      case "toggleNut": return S(w * 0.75, w * 0.75, 0.003);
+      case "toggleBat": case "toggleTip": {   // the bat handle: up = ON; the standby battery's: ARM up, OFF in the middle, TEST down
+        const a = (rockerAngle(c, st) / tilt) * batDeg * D2R; return role === "toggleBat" ? mul(RX(a), S(batD * 0.7, batD * 0.7, batL * 0.6)) : mul(RX(a), T(0, 0, batL * 0.55), S(batD, batD, batL * 0.45));
+      }
       case "socket": return mul(T(0, 0, 0.0002), S(w * 0.94, h * 0.94, 0.0003));
       case "pull": case "pullRound": case "pullShaft": {
         const pull = pullOf(c, st);
         if (role === "pullShaft") return pull > 1e-4 ? S(pullShaftD, pullShaftD, pull + 0.002) : ZERO.clone();
-        if (role === "pullRound") return mul(T(0, 0, pull), S(w, w, roundH));
+        if (role === "pullRound") return mul(T(0, 0, pull), S(w, w, Math.min(roundH, 0.55 * w)));
         return mul(T(0, 0, pull), S(w, h, capDepth));
       }
       case "knob": {
@@ -310,9 +309,9 @@ export function createCockpit(opts = {}) {
         const r = L.rect(c), y = -(L.flapDetentV(c, st.idx) - r[1]) * k;
         return role === "flapStem" ? mul(T(0, y, 0), S(flapT / 2, flapT / 2, flapZ - flapT / 2)) : mul(T(0, y, flapZ), S(w * 0.95, flapT, flapT));
       }
-      case "flapInd": { const r = L.rect(c), y = -(L.flapIndicatorV(c, st.flaps) - r[1]) * k; return mul(T(w / 2 + 6 * k, y, 0.0015), S(8 * k, 3.5 * k, 0.003)); }
+      case "flapInd": { const r = L.rect(c), y = -(L.flapIndicatorV(c, st.flaps) - r[1]) * k; return mul(T(-w / 2 - 38 * k, y, 0.0015), S(9 * k, 4 * k, 0.003)); }
       case "trim": { const R = h / 2; return mul(T(0, 0, -0.6 * R), RX(num(st.val) * trimTurns * 2 * Math.PI), S(w * 0.7, 2 * R, 2 * R)); }
-      case "trimInd": return mul(T(w / 2 + 10 * k, -st.trimInd * 0.36 * h, 0.0015), S(8 * k, 3.5 * k, 0.003));
+      case "trimInd": return mul(T(-w / 2 - TRIM_IND.du * k, -(TRIM_IND.dv + st.trimInd * (TRIM_IND.half - 4)) * k, 0.0015), S(8 * k, 3.5 * k, 0.003));
       case "fsHandle": return mul(RZ(-num(fsDeg[st.idx]) * D2R), T(0, 0, 0.009), S(w * 0.22, w * 0.95, 0.018));
       case "fsTip": return mul(RZ(-num(fsDeg[st.idx]) * D2R), T(0, w * 0.36, 0.0185), S(w * 0.12, w * 0.18, 0.0012));
       case "micBody": return mul(T(0, -h * 0.1, 0.008), S(w, h * 0.8, 0.016));
@@ -330,7 +329,7 @@ export function createCockpit(opts = {}) {
   const baseOf = (e, copy) => (e.c.art === "yoke" || e.c.art === "pedals" ? M() : e.mount ? mul(yokeM(e.mount.yoke), T(e.frames[0].p[0] - L.yoke(e.mount.yoke).hub[0], e.frames[0].p[1] - L.yoke(e.mount.yoke).hub[1], e.frames[0].p[2] - L.yoke(e.mount.yoke).hub[2])) : e.baseM[copy]);
 
   // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }
-  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
+  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, rocker_white: 0.01, toggle: batL, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
     pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.025, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: 0.035, trim_wheel: 0.02, fuel_selector: 0.02, mic: 0.02,
     screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });

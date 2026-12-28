@@ -30,7 +30,8 @@
 | `site/v2/flight/draw2d.js` | the shared canvas kit of the displays: colours, primitives, panels, the FMS cursor field, the softkey strip (step B3) | Node + browser |
 | `site/v2/flight/pfd_av.js` | the PFD overlays that read `view.av`: top bar, AFCS box, HSI, boxes, windows, inset map, boot screen (step B3) | Node + browser |
 | `site/v2/flight/mfd_av.js` | the MFD page area that reads `view.av`: title, page group indicator, navigation map, traffic/terrain, WPT, AUX, NRST, FPL and catalog pages, power-up and checklist pages, windows, menus, notices (step B4) | Node + browser |
-| `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
+| `site/v2/flight/layout.js` | panel units → cockpit metres (five faces), the frames of the displays, camera presets | Node + browser |
+| `site/v2/flight/panelpaint.js` | the static paint of the panel: plates, seams, screws, frames, labels, packed into two canvases (see «The panel as the manual shows it») | Node + browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
 | `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
 | `site/v2/flight/camera.js` | camera presets, 0.5 s tween (instant under reduced motion), head look by drag around the eye | browser |
@@ -106,7 +107,8 @@ its own battery. Every load in amperes and every model constant is a `sys.*` or 
 
 ## Control positions (`data/cockpit-controls.json`)
 Each row: `id`, `name_ar`, `name_en`, `type` (toggle, momentary, rotary, knob, lever, display), `positions`, `state_key`,
-`default`, `art` (the 3D shape kind), `at` = `[cx, cy, w, h]` in the flat cockpit's panel units (1600×900), `camera` (preset),
+`default`, `art` (the 3D shape kind), `at` = `[cx, cy, w, h]` in panel units (u 800 = the aircraft's middle, v 0 = the
+panel's top; the panel's face runs past u 0 and 1600, to the cabin's walls), `camera` (preset),
 `hotspot` (the `content/c172/cockpit.json` id whose name and description the card shows), optional `group`, `variant`,
 `added`, `momentary_to`, `drives`, `counter`, `value`, `screen`, `bus`, `sheet`, `also_at`, `floor`, `unit`, `twin`, `loads`, `label`,
 `labels`, `legacy`, `auto_at`, and the Phase 3b texts `fn_ar`, `fn_en`, `src`, `confirmed`, `confirm_why`, `note_ar`. Top level:
@@ -122,7 +124,7 @@ B1 (decision 31). No row is `simplified` any more (decision 23): the field is go
 - Numbers inside the texts are `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json`; the card shows the value and
   unit (digits in `<bdi>`).
 - The generator refuses a `hotspot` that is not in `content/c172/cockpit.json` (the MFD softkeys have none of their own: they point
-  at `mfd`) and a breaker that reaches the pedestal (`ck.pedestal_u`): the row runs x 75 to 768, 22 apart, 33 between buses.
+  at `mfd`) and a breaker that reaches the pedestal (`ck.pedestal_u`): three rows left of the wheel's column and three right of it, 38.8 apart.
 
 ### What the page does with the rows of step B1
 - `ui.js` `factTxt(text, facts, values)`: `{{v:id}}` / `{{v:id[i]}}` → `<bdi class="fact" dir="ltr">value unit</bdi>` (Western digits,
@@ -171,9 +173,30 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
 
 ## Coordinates
 - Cockpit frame (metres, three.js): +x to the pilot's right, +y up, +z towards the pilot (out of the panel). Panel point (u, v) in
-  panel units: `x = (u - 800) * s`, `y = top - v * s`, `z = 0` on the upper face; `s = P.v("ck.scale")`. The lower band and the
-  pedestal (fuel selector, trim, shutoff, parking brake) bend towards the floor; `layout.js` owns that mapping (`toCockpit(u, v)`).
+  panel units: `x = (u - 800) * s`, `y = top - v * s`, `z = 0` on the upper face; `s = P.v("ck.scale")`. The faces under it (the lower
+  plates, the pedestal, the fuel selector's face) lean towards the pilot; `layout.js` owns that mapping (`toCockpit(u, v)`).
 - World frame (Phase 5): x east, y up, z south; heading clockwise from north. The aircraft stays near the origin and the world moves.
+
+### The panel as the manual shows it (phase 2 of the cockpit)
+The places are measured on the photograph of IM 172S NAV III Figure 7-2 (p. 7-13, PDF 207; the words p. 7-9 to 7-12, PDF 203 to 206), at 2.4 panel
+units a pixel of it at 150 dpi; the scale (`ck.scale`) was checked against the bezels and the cabin's width at the window line (Figure 6-6). Every
+`ck.*` row that comes from the picture says so and is `verified: false`. What is still open: `TODO-VERIFY.md` «المرحلة 2 من القمرة».
+- **Faces** (`L.faces`, built by `cockpit3d.js`): `upper` (v < `ck.lower_bend[0]`, upright), `band` (the lower plates, leaning by `ck.lower_bend[1]`°, down
+  to `ck.panel_bottom_v`; the parking brake hangs under it in the same plane), `ped` (the pedestal, `ck.pedestal_u` wide, `ck.pedestal_deg`), `foot`
+  (the fuel selector's face, `ck.pedestal_foot`). `toCockpit(u, v)` → `{ p, n, up, right, k, region }`.
+- **Outline**: `L.cabin.outline` = `[[x, y], …]` of the right half (`ck.panel_outline`): the round shoulders under the hood. The face itself goes on to the
+  walls and is painted near black outside the outline. `L.cabin.pedSide` = the pedestal's outline from the side,
+  `[[z, y], …]`, for the cabin's walls of it.
+- **Paint** (`panelpaint.js`): one drawing in panel units, painted into the cells of two square canvases (`L.paint(quality)`: 2048 px on `high`, 1024 on
+  `low`; `L.repaint()` after a change of variant or once the font has loaded). `L.uvRect(c)`, `L.uvAt(cell, u, v)` give the meshes their piece of it.
+  Plates, seams, screws, frames, labels and placards are lists at the top of the file; only Latin letters, the manual's label words, no maker's name.
+- **2023+**: the plate of the three round standby instruments is blank there; the electronic standby display stands at the right of the MFD until an official
+  picture of that panel is found.
+- **Views split by plates** (`camera.js`): a cut never goes through a `group` or between the two halves of one switch; when one cut gains nothing the
+  other axis is tried, and two cuts ahead. The breakers are one group on two plates (`L.plateOf`), and in their own view each counts by itself, so a phone
+  held upright shows one plate at a time, every name readable and every breaker with its own button. `zoomSets`: a wheel brings the keys that belong to a group; the chart light's knob only when it is asked for.
+- **PFD time window** (`pfd_av.js` `drawTimeBox`, `av.pfd.time = { shown, t_s }`): right of the transponder, `TIME hh:mm:ss`, the simulator's clock (the aircraft
+  shows GPS time, IM 7-62); gone in an unusual attitude with the other boxes.
 
 ## Interaction
 - Every operable element has a transparent HTML button over it, at least 44×44 CSS px, `aria-label` = its Arabic name. Where
@@ -183,7 +206,9 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   and the mixture open the bottom sheet (big slider or − / + buttons); a vertical drag on a knob turns it. `touch-action: none` and
   `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
-- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, mfd (since B5), switches, pedestal, fuel, and the derived yoke view; a
+- Drag on empty space turns the head around the eye point within limits. Presets, in the order of `cameras` in the data: eye, panel, pfd, mfd,
+  switches (STBY BATT, MASTER, AVIONICS, DIMMING, ELECTRICAL), breakers (the breakers, the magneto switch, the parking brake), pedestal (the throttle, the
+  mixture, the flaps, the cabin's heat and air), fuel (the pedestal itself: trim, microphone, jacks, shutoff, selector), and the derived yoke view; a
   0.5 s tween, a cut under `prefers-reduced-motion`.
 - The view bar (`.fl-presets`) is one row that scrolls sideways in portrait; in landscape its buttons wrap in the side column and
   the box scrolls up and down past 45% of the screen height (a phone on its side with presets split in parts: since step B1 the

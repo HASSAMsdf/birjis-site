@@ -131,11 +131,14 @@ function build(cls, w, h, top, geom, lens) {
   }
   let pfd = boxOf(cam, w, h, geom.pfd), mfd = boxOf(cam, w, h, geom.mfd);
   // an upright stage too low for the trim, «lock», «more» and the pad one over the other
-  const tight = !both && h - EDGE - glareOf(cam, w, h, geom) < pad + 2 * GAP + 5 * MIN + 4;
-  if (tight || (!both && mfd.x < w)) {   // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out,
+  const low1 = () => !both && h - EDGE - glareOf(cam, w, h, geom) < pad + 2 * GAP + 5 * MIN + 5;   // + 1: the boxes are rounded to whole px
+  let tight = low1();
+  for (let i = 0; i < 2 && (tight || (!both && mfd.x < w)); i++) {   // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out,
     const room = tight ? EDGE + 3 * MIN + 8 + GAP - pfd.x : 0;   // and on a low stage until the three columns stand left of the PFD
     cam = aim(pos, w, h, horizonOf(cam, h), foot, w / 2 + Math.min(w - (tight ? 2 : side) - pfd.x - pfd.w, Math.max(w - mfd.x + 2, room)), frameOf, low, lens);
     pfd = boxOf(cam, w, h, geom.pfd); mfd = boxOf(cam, w, h, geom.mfd);
+    if (tight || !low1()) break;   // a turned head (no lens) lifts the panel's edge a little: it may be tight only now
+    tight = true;
   }
   const horizon = horizonOf(cam, h);
   const glare = glareOf(cam, w, h, geom);

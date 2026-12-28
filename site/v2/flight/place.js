@@ -43,13 +43,13 @@ export function stripRoom(f, boxes = {}) {
   for (const z of Object.values(boxes)) if (z.y < foot && z.y + z.h > y) { if (z.x + z.w / 2 < f.w / 2) a = Math.max(a, z.x + z.w); else b = Math.min(b, z.x); }
   return { x: a, y, w: b - a, h: foot - y };
 }
-const SHEET_H = { row: 96, col: 116, stack: 164 }, EASY = 28;   // UI: the sheet's bare height in each shape, and what its usual spaces add
+const SHEET_H = { row: 94, col: 116, stack: 164 }, EASY = 28;   // UI: the sheet's bare height in each shape, and what its usual spaces add
 const KEEP = ["yoke", "rudder", "brakeL", "brakes", "brakeR"];   // what the sheet never covers: at the moment the parking brake is let go the feet are on the brakes
 export function sheetRoom(f, boxes = {}) {
   const s = stripRoom(f, boxes), right = !boxes.more || boxes.more.x + boxes.more.w / 2 > f.w / 2;
   const shape = (w) => (w >= 320 ? "row" : w >= 196 ? "col" : "stack");
   const fit = (r, dx) => {   // r = a room, dx = the space kept at its sides
-    const w = Math.min(CARD_W, r.w - 2 * dx), k = shape(w), m = Math.max(1, Math.min(GAP, (r.h - SHEET_H[k]) / 2)), h = r.h - 2 * m;
+    const w = Math.min(CARD_W, r.w - 2 * dx), k = shape(w), m = Math.max(0.5, Math.min(GAP, (r.h - SHEET_H[k]) / 2)), h = r.h - 2 * m;
     return { x: right ? r.x + r.w - dx - w : r.x + dx, y: r.y + m, w, h, at: "top", room: k + (w < 250 ? " lean" : "") + (h < SHEET_H[k] + EASY ? " snug" : ""), ok: w >= 130 && h >= SHEET_H[k] };
   };
   const strip = fit(s, 6);
@@ -59,7 +59,8 @@ export function sheetRoom(f, boxes = {}) {
     const under = KEEP.map((k) => boxes[k]).filter((z) => z && z.x < x1 - 6 && z.x + z.w > x0 + 6), y1 = Math.min(f.h, ...under.map((z) => z.y));
     return { x: x0 + 2, y: f.glare, w: x1 - x0 - 4, h: Math.max(0, y1 - f.glare) };
   });
-  return fit(beside[0].w * beside[0].h >= beside[1].w * beside[1].h ? beside[0] : beside[1], 6);
+  const best = beside[0].w * beside[0].h >= beside[1].w * beside[1].h ? beside[0] : beside[1], easy = fit(best, 6);
+  return easy.ok ? easy : fit(best, 1);   // a few px short of a shape: it takes the space kept at its sides
 }
 
 export function latinParts(text) {

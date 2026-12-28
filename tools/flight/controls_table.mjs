@@ -29,11 +29,12 @@ const AREAS = [
   ["cam:pfd", "الشاشة الرئيسية <bdi>PFD</bdi>"], ["pfd_left"], ["pfd_right"], ["softkeys"],
   ["audio"],
   ["cam:mfd", "الشاشة متعددة الوظائف <bdi>MFD</bdi> وشريط المحرك"], ["mfd_left"], ["afcs"], ["mfd_right"], ["mfd_softkeys"],
-  ["cam:panel", "اللوحة الرئيسية: العدادات الاحتياطية والبوصلة وزر الشاشة الاحتياطية"],
-  ["cam:switches", "لوحة المفاتيح: المفاتيح الرئيسية والإشعال والمقابس والهواء"], ["lights"], ["dimmers"], ["breakers"],
-  ["cam:pedestal", "القاعدة الوسطى: الخانق والخليط والقلابات والموازنة وفرامل الوقوف"],
-  ["cam:fuel", "الوقود: المحدِّد وصمام القطع"],
-  ["cam:eye", "المقودان والدواسات والميكروفون"], ["wheel_left"], ["wheel_right"],
+  ["cam:panel", "اللوحة الرئيسية: العدادات الاحتياطية والبوصلة وزر الشاشة الاحتياطية وجهاز <bdi>ELT</bdi> وعدّاد الساعات"],
+  ["cam:switches", "لوحة المفاتيح: البطارية الاحتياطية والمفتاح الرئيسي ومفتاح الإلكترونيات"], ["lights"], ["dimmers"],
+  ["cam:breakers", "الإشعال وفرامل الوقوف مع القواطع"], ["breakers"],
+  ["cam:pedestal", "الخانق والخليط والقلابات والهواء ومصدر الضغط الساكن البديل"],
+  ["cam:fuel", "القاعدة الوسطى: الموازنة والميكروفون والمقابس وصمام القطع ومحدِّد الوقود"],
+  ["cam:eye", "المقودان وضوء الخريطة والدواسات"], ["wheel_left"], ["wheel_right"],
 ];
 // why a row is read, not operated (the 10 display rows): in our words, from the check's English "why"
 const READ_ONLY_AR = {

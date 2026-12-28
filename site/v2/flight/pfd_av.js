@@ -51,7 +51,7 @@ export function avView(view) {
       wind: { on: false }, dmeWin: { on: false }, altMeters: false, baro: { text: isNum(n.baro_inhg) ? n.baro_inhg.toFixed(2) + "IN" : "--.--IN", shown: true },
       cdi: { source: "NAV1", label: "VOR1" }, obs: { on: false, susp: false }, minimums: { mode: "OFF", shown: false },
       refs: {}, alerts: { list: [], softkeyLabel: "" }, markers: null, hdgBox: true, crsBox: true, legacyBoxes: true,
-      xpdrBox: { shown: false }, oat: { shown: true }, vdi: { shown: false }, trafficAnn: { shown: false, on: false },
+      xpdrBox: { shown: false }, oat: { shown: true }, time: { shown: true, t_s: isNum(view && view.t) ? Math.floor(view.t) : null }, vdi: { shown: false }, trafficAnn: { shown: false, on: false },
       afcs: { ap: ap.on ? "AP" : "", ap_color: ap.on ? "green" : null, lat_active: fd ? ap.lmode || "ROL" : "", lat_armed: fd && ap.armed_l ? String(ap.armed_l) : "",
         vert_active: fd ? ap.vmode || "PIT" : "", vert_ref: fd ? ref : "", vert_armed: fd && ap.armed_v ? String(ap.armed_v) : "", alerts: [], shown: true },
       fd: { on: fd, pitch_deg: ap.cmd_pitch_deg, roll_deg: ap.cmd_roll_deg, shown: fd },
@@ -106,14 +106,16 @@ export function extLayout(L) {
   return {
     ...L,
     win: { x: winX, y: 512, w: winW, h: 184 },
-    xpdr: { x: winX, y: 700, w: winW, h: 30 },
+    // the lower edge, right: the transponder and the time side by side, from the photograph (IM 172S NAV III Figure 7-2; p. 7-62: "along
+    // the lower edge of the PFD")
+    xpdr: { x: 716, y: 700, w: 176, h: 30 }, time: { x: 894, y: 700, w: 126, h: 30 },
     // the inset map: lower left; in reversion (engine strip on the left) it takes the lower-right window place and an
     // open window covers it (decision ق40)
     inset: rev ? { x: winX, y: 512, w: winW, h: 184 } : { x: 6, y: 512, w: 244, h: 178 },
     oat: rev ? { x: asi.x, y: asi.y + asi.h + 30, w: asi.w, h: 28 } : { x: L.x0 + 8, y: 696, w: 132, h: 30 },
     hdgBox: { x: cx - r - 132, y: hsi.cy - r + 30, w: 114, h: 28 }, crsBox: { x: cx + r + 18, y: hsi.cy - r + 30, w: 114, h: 28 },
     wind: { x: lx, y: 558, w: colW, h: 46 }, dme: { x: lx, y: 608, w: colW, h: 48 },
-    brg1: { x: lx, y: 660, w: colW, h: 70 }, brg2: { x: rx, y: 660, w: colW, h: 70 },
+    brg1: { x: lx, y: 660, w: colW, h: 70 }, brg2: { x: rx, y: 626, w: colW, h: 70 },   // brg2 stands over the transponder's bar
     mins: { x: alt.x - 104, y: alt.y + alt.h - 34, w: 100, h: 32 },
     gs: { x: alt.x - 24, y: L.cy - 84, w: 18, h: 168 },
     mkr: { x: alt.x - 46, y: alt.y + 4, w: 36, h: 30 },
@@ -530,6 +532,17 @@ export function drawXpdrBox(ctx, L, A) {
   const ident = num(x.ident_s) > 0;
   text(ctx, ident ? "IDNT" : String(x.mode || ""), cx + 66, y, 17, ident ? C.green : reply ? C.green : C.white, "left", 700, 54);
   if (x.reply) { box(ctx, r.x + r.w - 26, r.y + 5, 20, r.h - 10, null, C.white, 1.5, 2); text(ctx, "R", r.x + r.w - 16, y + 1, 15, C.white, "center"); }
+}
+
+// the time (IM 172S NAV III p. 7-62; it leaves the screen in an unusual attitude, CRG p110): here the simulator's own clock, the seconds
+// since the flight began, the same as the MFD's DEPARTURE TIME. The aircraft shows GPS time: the word is TIME, not a time zone's
+export function drawTimeBox(ctx, L, A) {
+  const t = A.pfd.time;
+  if (!t || !t.shown) return;
+  const r = L.time, y = r.y + r.h / 2;
+  box(ctx, r.x, r.y, r.w, r.h, C.black, C.dim, 1.5);
+  text(ctx, "TIME", r.x + 6, y, 13, C.white);
+  text(ctx, isNum(t.t_s) ? hms(t.t_s).join(":") : "--:--:--", r.x + r.w - 6, y, 18, C.white, "right");
 }
 
 // ---------------------------------------------------------------------------------------------------- lower-right windows
