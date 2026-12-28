@@ -53,9 +53,12 @@ const FK = new Map(FACTS.map((f) => [f.key, f])), SID = new Map(SOURCES.map((s) 
 for (const f of FACTS) if (!SID.has(f.source_id)) err("facts", `${f.key}: unknown source ${f.source_id}`);
 // a value we work out (calc: a sum over the keys of other facts) is verified only as long as the sum, done again here, gives it to its last printed
 // decimal, and every number that goes into it is itself verified; a quantity chosen for an example (example: true) is no printed number, and its note says so
+const sumKeys = (c) => String(c).match(/[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+/g) || [], ring = (k, on = []) => on.includes(k) || sumKeys(FK.get(k)?.calc || "").some((q) => ring(q, [...on, k]));   // a sum that comes back to itself
 for (const f of FACTS) { if (f.example && !/للمثال/.test(f.note)) err("facts", `${f.key}: the note of a chosen example must say «للمثال»`);
   if (!f.calc) { if (f.status === "verified" && /^(محسوب|حساب)/.test(f.note)) err("facts", `${f.key}: a calculated fact carries its sum (calc)`); continue; }
-  if (f.status !== "verified" || !f.note.startsWith("محسوب")) err("facts", `${f.key}: a calculated fact is verified and its note starts with «محسوب»`);
+  if (typeof f.calc !== "string") continue;   // the schema has named it
+  if (ring(f.key)) { err("facts", `${f.key}: its sum comes back to itself: every calculated fact starts from printed numbers`); continue; }
+  if (f.status !== "verified" || !String(f.note || "").startsWith("محسوب")) err("facts", `${f.key}: a calculated fact is verified and its note starts with «محسوب»`);
   const bad = []; let keys = 0, r = NaN; const sum = f.calc.replace(/[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+/g, (k) => { keys++; const g = FK.get(k), v = g && g.status === "verified" && k !== f.key && String(g.value).trim() ? Number(g.value) : NaN; if (!Number.isFinite(v)) bad.push(k); return `(${v})`; });
   if (bad.length || !keys || !/^[\d.+*/() -]+$/.test(sum)) { err("facts", `${f.key}: its sum uses ${bad.join(", ") || (keys ? "something else than numbers and facts" : "no fact")}: only verified numbers go into a calculated fact`); continue; }
   try { r = Function(`"use strict";return (${sum});`)(); } catch (e) { err("facts", `${f.key}: its sum cannot be read: ${f.calc}`); continue; }
