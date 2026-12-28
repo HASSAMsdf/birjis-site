@@ -3006,6 +3006,7 @@ pattern altitude of its airport and its cruise altitude.
 - Each frame with steps: `hook.mission.drive(fdmEvents)`; `missionFrame(now)` drains the events (`S.mlog`, at most 500),
   repaints the bar and panel at most every 250 ms when changed, opens the walk-around in the preflight phase.
 - «خذني إليه» = `hook.mission.takeMe()` (counts one aid) + cockpit camera + zoom on its control + its card.
+  While the loop is held («استكشاف», «قائمة الفحص») the hook's `takeMe()` is null and counts nothing: the page says the mission stands still.
 - Walk-around bridge: `walk_mark` of an area not yet seen → `mission.walk(area)`; `walk_act` → `mission.fix(item)`; closing
   the walk-around complete in preflight → `mission.board()`. The mission plants its items (`walk.setItems(covers +
   defect)`) and applies their effects itself (`walkOwn = false`).
