@@ -30,6 +30,7 @@ const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
 const r1 = (x, k = 10) => Math.round(x * k) / k;
 let LAST_ERRS = [];   // the console errors of the page open when something throws (printed with the stack)
+const { SOLO, PAID_ME, go, cold } = require('./lib/ck_page.cjs');
 const imp = (f) => import(pathToFileURL(path.join(ROOT, f)).href);
 
 // Node's twin of the page's loop (the parts site/v2/flight/main.js builds, without the DOM): the same sim modules, the same data
@@ -61,9 +62,10 @@ async function nodeTwin(variant) {
     pg._errs = []; LAST_ERRS = pg._errs;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
-    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
-    await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-    await pg.goto(U + '/c172/flight/');
+    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PAID_ME) }));   // the loop flies in «طيران», which needs the code
+    await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
+    await pg.route('**/api/cockpit/1', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"modes":null,"facts":{}}' }));
+    await pg.goto(U + SOLO);
     await pg.waitForFunction('window.__flight && window.__sim && document.querySelector("[data-enter]")', null, { timeout: 30000 });
     return pg;
   }
@@ -82,13 +84,20 @@ async function nodeTwin(variant) {
 
     await pg.click('[data-enter]');
     await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    // ---- the first opening holds the aircraft: its systems live, its flight model stands (sim/loop.js hold)
+    const h0 = await ev(pg, () => ({ ck: window.__ck.state(), s: window.__sim.state(), sys: window.__flight.sys.out.t }));
+    await pg.waitForTimeout(700);
+    const h1 = await ev(pg, () => ({ s: window.__sim.state(), sys: window.__flight.sys.out.t }));
+    ok(h0.ck.view === 'explore' && h0.ck.start === 'lineup' && h0.ck.held && h1.s.t === h0.s.t && h1.s.x_m === h0.s.x_m && h1.sys > h0.sys,
+      `${tag} first opening: ${JSON.stringify(h0.ck)}; in 0.7 s the flight model stands (t ${r1(h1.s.t, 100)}) and the systems run (${r1(h0.sys, 100)} -> ${r1(h1.sys, 100)} s)`);
+    await cold(pg, 'fly');
     await pg.waitForTimeout(400);
     // ---- the live aircraft on the ramp, stepped in real time
     const s0 = await ev(pg, () => window.__sim.state());
     await pg.waitForTimeout(700);
     const s1 = await ev(pg, () => window.__sim.state());
-    ok(Math.abs(s0.x_m - PK.pos[0]) < 0.05 && Math.abs(s0.z_m - PK.pos[1]) < 0.05 && s0.onGround && s0.chocks === true && s0.paused === false && s0.seed === 1 && !s0.crashed,
-      `${tag} cockpit: the aircraft at ${PK.id} (${r1(s0.x_m, 100)}, ${r1(s0.z_m, 100)}) on the ground, the chocks in, running, seed ${s0.seed}`);
+    ok(Math.abs(s0.x_m - PK.pos[0]) < 0.05 && Math.abs(s0.z_m - PK.pos[1]) < 0.05 && s0.onGround && s0.chocks === false && s0.paused === false && s0.seed === 1 && !s0.crashed,
+      `${tag} cockpit: the aircraft at ${PK.id} (${r1(s0.x_m, 100)}, ${r1(s0.z_m, 100)}) on the ground, the chocks out, running, seed ${s0.seed}`);
     ok(s1.steps > s0.steps && s1.t > s0.t, `${tag} cockpit: the loop steps in real time (${s0.steps} -> ${s1.steps} steps in 0.7 s of wall time)`);
     ok(Math.abs(s0.hdg - PK.hdg) < 0.5 || Math.abs(s0.hdg - PK.hdg) > 359.5, `${tag} cockpit: heading ${r1(s0.hdg, 100)} at the spot's ${PK.hdg}`);
     ok(s0.wheels.length === 3 && s0.wheels.every((w) => w.load_n > 0), `${tag} cockpit: three wheels carrying the weight ${JSON.stringify(s0.wheels.map((w) => [w.id, Math.round(w.load_n)]))}`);
@@ -293,12 +302,12 @@ async function nodeTwin(variant) {
 
     // ---- a cold start through the cockpit's controls, then the run-up against the chocks (the parking brake off)
     await pg.evaluate(() => { window.__flight.leave(); });
-    await pg.click('[data-enter]');
-    await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await cold(pg, 'fly');
     const cs = await ev(pg, () => {
       const S = window.__sim, P = window.__flight.P, sys = () => window.__flight.sys, o = () => sys().out;
       S.pause();
       const go = (sec) => S.step(Math.max(1, Math.round(sec * 120)));
+      S.chocks(true);   // the page's starts stand without them
       const c0 = { running: o().eng.running, chocks: S.state().chocks, park: sys().sw['ctl.park'] };
       S.input({ throttle: P.v('start.throttle_open_in') / P.v('eng.throttle_travel_in'), mixture: 0 });
       sys().set('elec.stby', 'TEST'); go(P.v('start.stby_test_s')); sys().release('elec.stby'); sys().set('elec.stby', 'ARM'); go(1);
@@ -352,8 +361,7 @@ async function nodeTwin(variant) {
   {
     const tag = '390x844';
     const pg = await open({ w: 390, h: 844, touch: true });
-    await pg.click('[data-enter]');
-    await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await go(pg, { view: 'fly' });
     const a = await ev(pg, () => { const r = window.__sim.airStart(); return { ok: r.ok, s: window.__sim.state() }; });
     await pg.waitForTimeout(3000);
     const b2 = await ev(pg, () => ({ s: window.__sim.state(), air: window.__flight.view().air }));
