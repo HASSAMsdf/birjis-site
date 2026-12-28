@@ -54,7 +54,7 @@ step pool    15 'node tests/codes_test.mjs'   # activation codes (config/access.
 step pool    60 'node tests/acct_page_test.js'
 step pool   100 'node tests/codes_page_test.mjs'   # the codes from end to end in a browser with the real server functions: the owner makes one, a student signs up, wrong / right / used / revoked code, the tries limit, a batch
 step pool    90 'node tests/c172_test.js'
-step pool   150 'node tests/cockpit_shell_test.js'   # the Cessna's one 3D cockpit inside the app: every way in ends in the one frame with the right route, kept while the sections change, back, theme, language, nothing over it, the old one only with ?flat=1 (dist/claude and dist/site, a stub in the frame)
+step pool   400 'node tests/cockpit_shell_test.js'   # the Cessna's one 3D cockpit inside the app: every way in ends in the one frame with the right route, kept while the sections change, back, theme, language, nothing over it, the old one only with ?flat=1, the place kept through the lock card, a code, the sign-in screen, and back to the lesson (dist/claude and dist/site, a stub in the frame)
 step pool   170 'node tests/cockpit_unify_test.js phone'   # the one cockpit as a student meets it, in the published copy: every way in, both screens on from the first look, one scene for explore, fly and checklist, no button over another in the six states, a whole circuit flown inside the app
 step pool   170 'node tests/cockpit_unify_test.js ipad'
 step pool   170 'node tests/cockpit_unify_test.js desk'

@@ -1114,9 +1114,9 @@
   },
   {
    "id": "ap_disc",
-   "fn_en": "Red A/P DISC / TRIM INTERRUPT switch on the control wheel: pressing disconnects the autopilot; holding it also cuts power to the trim motor and the servos.",
-   "fn_ar": "مفتاح فصل الطيار الآلي وقطع الموازنة الأحمر على المقود: الضغط يفصل الطيار الآلي، والاستمرار بالضغط يقطع الكهرباء عن محرك الموازنة والمحركات المؤازرة أيضاً.",
-   "src": "CRG 190-00384-13B p.113 (PDF 131); IM 172S NAV III r3 p.7-14 (PDF 208); Supplement 3 p.S3-11 (PDF 323); p.S3-15 (PDF 327)",
+   "fn_en": "Red A/P DISC / TRIM INTERRUPT switch on the pilot's (left) control wheel: pressing disconnects the autopilot; holding it also cuts power to the trim motor and the servos.",
+   "fn_ar": "مفتاح فصل الطيار الآلي وقطع الموازنة الأحمر على مقود الطيار (الأيسر): الضغط يفصل الطيار الآلي، والاستمرار بالضغط يقطع الكهرباء عن محرك الموازنة والمحركات المؤازرة أيضاً.",
+   "src": "CRG 190-00384-13B p.113 (PDF 131); IM 172S NAV III r3 p.7-14 (PDF 208); Supplement 3 p.S3-6 (PDF 318); p.S3-11 (PDF 323); p.S3-15 (PDF 327)",
    "confirmed": true,
    "behaviour": "Press: ap.on = false, disconnect alert (visual + tone). Hold: trim and servo power removed (no AP, no auto/electric trim) while held. Press again: silences the disconnect tone [NC]. Same parked and in flight.",
    "confirm_why": "Partly: silencing the tone with a second press is assumed.",

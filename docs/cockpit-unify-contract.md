@@ -35,13 +35,26 @@ it. A held view, or `hl` / `panel`, without a place of its own takes the aircraf
 `hl` / `panel` are seen from the seat: an open walk-around, settings or mixture sheet closes for them.
 
 Frame → app: `parent.postMessage({ bj: "ck", ev, ... }, "*")`; the app checks `event.source`.
-`ready` · `view` `{ view }` (the switch was pressed inside: the app marks its tab) · `exit` (the way out was pressed) · `go` `{ to }` (a link to
+`ready` · `view` `{ view }` (the switch was pressed inside, or the student closed the lock card of a place that needs a code: then `view` is
+the one the scene really is in; the app marks its tab and its address) · `exit` (the way out was pressed) · `go` `{ to }` (a link to
 another page of the site: lessons, account, app) · `lost` (WebGL lost or missing: the message is shown inside the frame, nothing to do).
 
 ## 3. Addresses of the app
 `#c172-cockpit` explore · `#c172-fly` fly · `#c172-fly-<start>` · `#c172-mission-<id>` · `#c172-scenarios` · `#c172-logbook`; website also
 `/?ac=c172&tab=ckpt|fly` with `&hl=`, `&panel=`, `&start=`, `&mission=`. Old `flight.html#cockpit`, `#fly-<start>`, `#play-<id>`, `#mission-<id>`,
 `#missions`, `#logbook` go to these.
+
+What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
+- **The place asked for** (`CK3.route`: start, mission, list, `hl`) is the address until a `view` event or another way in. The same tab drawn again
+  (a language change) calls nothing and leaves the address. When what is open to the student changes (a code, sign-out), the page inside
+  starts again at that place.
+- **Leaving** reads `state().view`: «القمرة» opens the view the scene was in, not a place that was only asked for and is locked.
+- **Behind the sign-in screen**, and under a part opened from the search, the page inside gets `hide()`; what is asked meanwhile waits and
+  goes with the next `show()`.
+- **Back.** Opening adds one entry, leaving takes it back. When a link of the section's own pages opened the app (`document.referrer`: `/c172/…`
+  or, in the Claude copy, `lessons.html` / `c172.html`, and there is a page before), the page's own entry is the cockpit's (`history.state.ext`):
+  back and «رجوع» go to that page, another tab of the app stays in the app. A shared address, a new browser tab and the two old cockpit
+  pages (they replace their own entry) keep the entry to Home.
 
 ## 4. The one scene (lane A)
 - `openCockpit()` builds the scene once, always with the world, the outside cameras, the controls, the sounds, the radio, the walk-around and
@@ -91,5 +104,5 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
 
 ## 7. The flag
 `C7_FLAT` (`src/js/000-visible.js`): `?flat=1` or `localStorage["birjis-flat"]="1"`. On: the old flat cockpit, the old Cessna flight and its strip, as
-before this branch (their tests run with it). Off (default): no way to them. The website's `/c172/cockpit/` goes to the app unless `?flat=1`.
+before this branch (their tests run with it); the `#c172-…` addresses then open these two, at the start and typed. Off (default): no way to them. The website's `/c172/cockpit/` goes to the app unless `?flat=1`.
 Copies of the app without the flight page (`dist/app`, `dist/review`) have no 3D cockpit: they keep the old one.

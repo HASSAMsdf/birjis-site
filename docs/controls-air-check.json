@@ -155,9 +155,7 @@
   },
   "ap_disc": {
    "variants": [
-    "2017-2022 1280x800",
-    "2023+ 1280x800",
-    "2017-2022 844x390 touch"
+    "2017-2022 1280x800"
    ],
    "ok": true,
    "how": "AP DISC: autopilot disconnected (tone); AP DISC released: trim interrupt ends; AP DISC held: trim interrupt (manual electric trim and AP blocked)",
@@ -1194,7 +1192,9 @@
   },
   "ptt": {
    "variants": [
-    "2017-2022 1280x800"
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
    ],
    "ok": true,
    "how": "talk switch held: COM1 transmits on # MHz; talk switch released: transmission ends"

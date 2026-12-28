@@ -11,11 +11,13 @@
    - Everything that opened the Cessna's cockpit or flight comes here: the Cockpit and Flight tabs (renderTab below), c7Cockpit (lessons,
      part cards, links), flyStart / flyStartSoft, the «القمرة» button of the navigation, the card on Home, the addresses (ck3Hash, ck3Query).
      ck3Open(route) takes a route of the contract: { view, start, mission, hl, panel, screen }.
-   - The browser's back: opening adds one entry (#c172-…), leaving takes it back, back leaves to the tab before.
+   - The browser's back: opening adds one entry (#c172-…), leaving takes it back, back leaves to the tab before. Opened by a link of the
+     section's own pages (a lesson), the page's entry is the cockpit's: back goes to the lesson (ck3Came).
+   - The place asked for stays in CK3.route (its start, mission or list): the address, and a page inside that starts again, go by it.
    - Put away, the host keeps its size and is only not visible: the page inside is not resized to nothing and back.
    - While it shows, the app's own 3D view is paused and gives its drawing buffer back (GL.rest, 052); on leaving the frame is told to stop
-     drawing and the app's view goes on. */
-const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false};
+     drawing and the app's view goes on. It is told so too behind the sign-in screen and under a part opened from the search (ck3Front). */
+const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false,gate:false,ext:false,out:0};
 const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
@@ -35,10 +37,10 @@ const ck3Avail=()=>!!ck3Src();
 const ck3On=()=>!C7_FLAT&&S.ac==="c172"&&ck3Avail();
 
 /* ---- routes and addresses (contract, sections 2 and 3) ---- */
-const CK3_ID=/^[a-z0-9_]{1,60}$/;
+const CK3_ID=/^[a-z0-9_]{1,60}$/, CK3_V=["explore","fly","check"];
 function ck3Route(r){   /* only what the contract names, only ids */
   r=r||{}; const o={}, id=v=>{ v=String(v==null?"":v).trim(); return CK3_ID.test(v)?v:""; };
-  if(["explore","fly","check"].indexOf(r.view)>=0) o.view=r.view;
+  if(CK3_V.indexOf(r.view)>=0) o.view=r.view;
   ["start","mission"].forEach(k=>{ const v=id(r[k]); if(v) o[k]=v; });
   const hl=(Array.isArray(r.hl)?r.hl:String(r.hl||"").split(",")).map(id).filter(Boolean).slice(0,12); if(hl.length) o.hl=hl;
   if(r.panel==="classic") o.panel="classic";
@@ -73,7 +75,7 @@ function ck3Open(route){
    other tab puts it away. Declared in 188, wrapped here before anything calls it */
 (function(){
   const st=setTab, rt=renderTab, ck=c7Cockpit, fs=flyStart, fss=flyStartSoft, pOn=uiPeekOn, pOff=uiPeekOff;
-  setTab=function(){ if(!CK3.on) CK3.y=window.scrollY||0; return st.apply(this,arguments); };   /* where the reader was: back returns there */
+  setTab=function(){ if(!CK3.on) CK3.y=window.scrollY||0; CK3.tap=true; try{ return st.apply(this,arguments); }finally{ CK3.tap=false; } };   /* y: where the reader was, back returns there */
   renderTab=function(){
     if((S.tab==="ckpt"||S.tab==="fly")&&ck3On()){
       labStop(); lrnStop(); ckStop(); camStop(); uiHomeStop(); if(typeof nbLeave==="function") nbLeave();
@@ -144,23 +146,31 @@ function ck3Place(){
   const badge=wide&&parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nl-badge-h"))||0, right=nav&&nav.left>W/2;
   el.style.inset=`${Math.round((top?top.bottom:0)+(wide?12:8))}px ${wide&&nav&&right?Math.round(W-nav.left+g):g}px ${wide?g+badge:nav?Math.round(nav.height):0}px ${wide&&nav&&!right?Math.round(nav.right+g):g}px`;
 }
+/* the page inside draws only while it is in front: not behind the sign-in screen, nor under a part the header's search opened. What was
+   asked of it meanwhile waits in CK3.want */
+const ck3Front=()=>CK3.on&&!CK3.away&&!ck3Gate();
+function ck3Wake(){ if(!CK3.api||!ck3Front()) return; const w=CK3.want||{}; CK3.want=null; ck3Call("show",w); }
 function ck3Show(){
-  const r=CK3.next||{view:S.tab==="fly"?"fly":"explore"}, first=!CK3.on; CK3.next=null; if(r.view) CK3.view=r.view; else if(r.mission||r.start) CK3.view="fly";
+  /* the same tab drawn again (renderTab after a language change), nobody asked for a place: the one inside and its address stay */
+  if(CK3.on&&!CK3.next&&!CK3.tap&&(S.tab==="fly")===(CK3.view==="fly")){ ck3NavMark(); ck3Place(); ck3Load(); return; }
+  const r=CK3.next||{view:S.tab==="fly"?"fly":"explore"}, first=!CK3.on; CK3.next=null; CK3.route=r; if(r.view) CK3.view=r.view; else if(r.mission||r.start) CK3.view="fly";
   ck3Host();
   if(first){ CK3.on=true; CK3.n++; CK3.from=document.activeElement; document.documentElement.classList.add("ckOn"); try{ window.scrollTo(0,0); }catch(e){} CK3.el.classList.add("on"); ck3Gl(); }
   ck3NavMark(); ck3Place(); ck3Push(r);
-  if(CK3.api) ck3Call("show",r); else CK3.want=Object.assign(CK3.want||{},r);
+  if(CK3.api&&ck3Front()) ck3Call("show",r); else CK3.want=Object.assign(CK3.want||{},r);
   ck3Load(); if(CK3.api) ck3Focus();
 }
 function ck3Hide(){
   const had=document.activeElement===CK3.fr||CK3.el.contains(document.activeElement);
+  /* where the page inside really is: a place that needs a code was only asked for, and «القمرة» must not put the lock up again */
+  if(!CK3.want) try{ const v=CK3.api.state().view; if(CK3_V.indexOf(v)>=0) CK3.view=v; }catch(e){}
   CK3.on=CK3.away=false; CK3.want=null; ck3Call("hide"); document.documentElement.classList.remove("ckOn"); CK3.el.classList.remove("on"); ck3Gl();
   const n=document.getElementById("g-ck"); if(n){ n.setAttribute("aria-pressed","false"); n.removeAttribute("aria-current"); }
   if(had){ const f=CK3.from&&CK3.from.isConnected&&CK3.from.getClientRects().length?CK3.from:document.querySelector('.tsub [aria-selected="true"]:not([hidden]),.tgs [aria-current]'); try{ f&&f.focus({preventScroll:true}); }catch(e){} }
   ck3Pop();
 }
 /* something of the app's own is over the whole screen (the 3D view over a section): the cockpit stops drawing until it goes */
-function ck3Away(on){ if(CK3.away===on||(on&&!CK3.on)) return; CK3.away=on; if(on) ck3Call("hide"); else if(CK3.on) ck3Call("show",{}); ck3Gl(); }
+function ck3Away(on){ if(CK3.away===on||(on&&!CK3.on)) return; CK3.away=on; if(on) ck3Call("hide"); else ck3Wake(); ck3Gl(); }
 /* the app's own renderer: paused while the cockpit is on screen, whoever else pauses it or lets it go (the welcome layer, the sign-in
    screen and the one-file copy call GL.setPaused too: their last word is kept for later) */
 function ck3Gl(){ try{ const p=CK3.on&&!CK3.away; CK3.glSet(p||CK3.glWant); if(p) GL.rest(); else if(!$view.clientWidth) GL.hide(); }catch(e){} }   /* hide: the section the reader goes to has no 3D view */
@@ -181,24 +191,34 @@ function ck3NavMark(){ document.querySelectorAll(".tgs .tg").forEach(b=>{ const 
 })();
 
 /* ---- the browser's history: one entry while the cockpit shows. Addresses typed or followed while it is open add entries of their own (the
-   browser does): each entry's state says how deep it is (deep), so leaving goes under all of them ---- */
+   browser does): each entry's state says how deep it is (deep), so leaving goes under all of them. ext: the first of them is the page's own, the entry
+   before it is the lesson the student came from; then back and «رجوع» go there, and another tab keeps this page, its address bare again ---- */
+const ck3Bare=()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} };
+/* a link of the section's own pages opened this page: only then is the page before really that one. Not: a shared address, a link opened in a
+   browser tab of its own, the two old cockpit pages (they put this page in their own entry's place, cockpit_head.mjs) */
+const ck3Came=()=>{ try{ const r=new URL(document.referrer); return history.length>1&&r.origin===location.origin&&(window.BIRJIS_C172?/\/(?:lessons|c172)\.html$/:/^\/c172\/(?!(?:flight|cockpit)\/)/).test(r.pathname); }catch(e){ return false; } };
 function ck3Push(r){
   const url=location.pathname+location.search+ck3Addr(r.view||r.screen||r.mission||r.start?r:{view:CK3.view});
   if(CK3.popping) return;   /* the entry of the last visit is still being taken back: popstate comes here again */
-  try{ const st=history.state, mine=CK3.pushed||(st&&(st.ck3||st.bj)); try{ if(!mine) CK3.deep=1; history[mine?"replaceState":"pushState"]({ck3:CK3.deep},"",url); }catch(e){ if(!mine) history.pushState({ck3:1},""); } CK3.pushed=true; }catch(e){}
+  try{ const st=history.state, mine=CK3.pushed||(st&&(st.ck3||st.bj)); if(!mine){ CK3.deep=1; CK3.ext=false; } const s=CK3.ext?{ck3:CK3.deep,ext:1}:{ck3:CK3.deep};
+    try{ history[mine?"replaceState":"pushState"](s,"",url); }catch(e){ if(!mine) history.pushState(s,""); } CK3.pushed=true; }catch(e){}
 }
-function ck3Pop(){ if(!CK3.pushed) return; CK3.pushed=false; const t=CK3.popping=Date.now(); try{ history.go(-CK3.deep); }catch(e){ CK3.popping=0; }
-  setTimeout(()=>{ if(CK3.popping===t){ CK3.popping=0; if(CK3.on) ck3Push({view:CK3.view}); } },700); }
-function ck3Leave(){ const y=CK3.y; CK3.pushed=false; setTab(CK3.prev||"home"); if(y) requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} }); }
-/* the way out in the cockpit's own bar */
-function ck3Exit(){ if(CK3.pushed&&!CK3.popping) try{ const k=CK3.n; history.go(-CK3.deep); setTimeout(()=>{ if(CK3.on&&CK3.n===k) ck3Leave(); },400); return; }catch(e){} ck3Leave(); }
+function ck3Pop(){ if(!CK3.pushed) return; CK3.pushed=false; const k=CK3.deep-(CK3.ext?1:0); if(!k){ CK3.ext=false; ck3Bare(); return; }
+  const t=CK3.popping=Date.now(); try{ history.go(-k); }catch(e){ CK3.popping=0; }
+  setTimeout(()=>{ if(CK3.popping===t){ CK3.popping=0; if(CK3.on) ck3Push(CK3.route); } },700); }
+function ck3Leave(){ const y=CK3.y; if(CK3.ext){ CK3.ext=false; ck3Bare(); } CK3.pushed=false; setTab(CK3.prev||"home"); if(y) requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} }); }
+/* the way out in the cockpit's own bar. The lesson's page takes its time to come: Home only if it never does */
+function ck3Exit(){ if(CK3.pushed&&!CK3.popping) try{ const k=CK3.n; history.go(-CK3.deep); clearTimeout(CK3.out); CK3.out=setTimeout(()=>{ if(CK3.on&&CK3.n===k) ck3Leave(); },CK3.ext?3000:400); return; }catch(e){} ck3Leave(); }
+addEventListener("pagehide",()=>clearTimeout(CK3.out));
 addEventListener("popstate",()=>{
   if(document.getElementById("bjOver")) return;   /* a page of the one-file copy is over the app: the entry is its own */
-  const r=ck3Hash(location.hash);
-  if(CK3.popping){ CK3.popping=0; if(CK3.on) ck3Push({view:CK3.view}); return; }
-  if(r&&!C7_FLAT&&ck3Avail()){ const d=history.state&&history.state.ck3; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
+  const r=ck3Hash(location.hash), st=history.state, d=st&&st.ck3;
+  if(CK3.popping){ CK3.popping=0; if(CK3.ext){ CK3.deep=1; if(!CK3.on){ CK3.ext=false; ck3Bare(); } } if(CK3.on) ck3Push(CK3.route); return; }
+  if(r&&!C7_FLAT&&ck3Avail()){ CK3.ext=d?!!st.ext:CK3.on&&CK3.ext; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
   else if(!r&&CK3.on) ck3Leave();
 });
+/* without the 3D cockpit (the flag, a copy that has no page for it) the same addresses, typed in the open app, open the old ones */
+addEventListener("hashchange",()=>{ const r=(C7_FLAT||!ck3Avail())&&ck3Hash(location.hash); if(r) ck3Open(r); });
 
 /* ---- what the frame says ---- */
 function ck3Go(to){   /* a link inside the cockpit to another page of the site */
@@ -215,18 +235,21 @@ addEventListener("message",e=>{
   const f=CK3.fr, d=e.data; if(!f||e.source!==f.contentWindow||!d||d.bj!=="ck") return;
   if(d.ev==="ready"){ try{ CK3.api=f.contentWindow.__ck||null; }catch(x){ CK3.api=ck3Far(f); } if(!CK3.api){ ck3Sign("fail",true); return; }
     ck3Sign(""); ck3Call("theme",uiThemeNow()); ck3Call("lang",IL.lang==="en"?"en":"ar");
-    const w=CK3.want; CK3.want=null; if(CK3.on&&!CK3.away){ ck3Call("show",w||{view:CK3.view}); ck3Focus(); } else ck3Call("hide"); }
-  else if(d.ev==="view"&&CK3.on&&["explore","fly","check"].indexOf(d.view)>=0){   /* the switch inside: the app marks its tab, nothing is drawn again */
-    const same=CK3.view===d.view; CK3.view=d.view; const t=d.view==="fly"?"fly":"ckpt"; if(S.tab!==t){ S.tab=t; (S.gtab=S.gtab||{}).train=t; $tp.setAttribute("aria-labelledby",TAB_ID[t]);
+    if(ck3Front()){ const w=CK3.want; CK3.want=null; ck3Call("show",w||{view:CK3.view}); ck3Focus(); } else ck3Call("hide"); }
+  else if(d.ev==="view"&&CK3.on&&CK3_V.indexOf(d.view)>=0){   /* the switch inside, or the lock card closed: the app marks its tab, nothing is drawn again */
+    const same=CK3.view===d.view&&!(CK3.route&&CK3.route.screen); CK3.view=d.view; const t=d.view==="fly"?"fly":"ckpt"; if(S.tab!==t){ S.tab=t; (S.gtab=S.gtab||{}).train=t; $tp.setAttribute("aria-labelledby",TAB_ID[t]);
       document.querySelectorAll(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===t; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; }); }
-    if(!same) ck3Push({view:d.view}); }   /* same: the page inside answers a route of ours, whose address says more (#c172-fly-final) */
+    if(!same) ck3Push(CK3.route={view:d.view}); }   /* same: the page inside answers a route of ours, whose address says more (#c172-fly-final); a list's address goes with its lock */
   else if(d.ev==="exit"&&CK3.on) ck3Exit();
   else if(d.ev==="go"&&CK3.on) ck3Go(d.to);
   /* "lost" (no WebGL): the page inside says it on its own screen */
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar"); ck3Place(); });
-document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key; if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want={view:CK3.view}; ck3Load(); } },0));   /* a code entered, signed in or out */
+/* a code entered, signed in or out: the page inside stops behind the sign-in screen, and starts again where it was asked to be when what is
+   open to the student changed */
+document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key, g=ck3Gate(); if(g!==CK3.gate){ CK3.gate=g; if(g&&CK3.on) ck3Call("hide"); else ck3Wake(); }
+  if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ CK3.want=Object.assign({view:CK3.view},CK3.route); ck3Load(); } },0));
 
 /* ---- the card on Home: a picture and the two ways in ---- */
 function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-pic");
@@ -237,10 +260,12 @@ function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-p
 })();
 
 /* ---- an address that asks for the cockpit: opened as soon as the page's scripts have run (the other deep links wait, 186e) ---- */
-function ck3Boot(){
-  if(CK3.booted||C7_FLAT||!ck3Avail()) return CK3.booted; const h=ck3Hash(location.hash), r=h||ck3Query(); if(!r) return false; CK3.booted=true;
-  /* a reload keeps its own entry; a fresh visit first becomes the app itself, so back leaves to Home and not out of the site */
-  if(h) try{ if(history.state&&history.state.ck3){ CK3.pushed=true; CK3.deep=history.state.ck3; } else history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+function ck3Boot(early){
+  if(CK3.booted) return true; const h=ck3Hash(location.hash);
+  if(C7_FLAT||!ck3Avail()){ if(!h||early) return false; CK3.booted=true; ck3Open(h); return true; }   /* the old cockpit and flight, once the app's first screen is there (186e, which has the query's links too) */
+  const r=h||ck3Query(); if(!r) return false; CK3.booted=true;
+  /* a reload keeps its own entry, and so does a page that a lesson's link opened; any other visit first becomes the app itself, so back leaves to Home and not out of the site */
+  try{ const st=history.state; if(h&&st&&st.ck3){ CK3.pushed=true; CK3.deep=st.ck3; CK3.ext=!!st.ext; } else if(ck3Came()){ CK3.pushed=CK3.ext=true; CK3.deep=1; } else if(h) ck3Bare(); }catch(e){}
   ck3Open(r); return true;
 }
-document.addEventListener("DOMContentLoaded",()=>{ try{ ck3Boot(); }catch(e){ console.error(e); } });
+document.addEventListener("DOMContentLoaded",()=>{ try{ ck3Boot(true); }catch(e){ console.error(e); } });
