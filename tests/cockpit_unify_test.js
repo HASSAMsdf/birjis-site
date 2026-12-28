@@ -62,7 +62,7 @@ function screensOf() {
     const t0 = Date.now(), ctx = await b.newContext({ viewport: { width: Z.width, height: Z.height }, isMobile: Z.touch, hasTouch: Z.touch, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: 'reduce' }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', (e) => errs.push('page: ' + String(e.stack || e).slice(0, 300))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)); });
     const press = async (loc) => { await loc.scrollIntoViewIfNeeded(); if (Z.touch) await loc.tap(); else await loc.click(); };
-    const shot = async (n) => { if (!SHOTS) return; if (!Z.touch) await pg.mouse.move(5, 5); await pg.waitForTimeout(100); await pg.screenshot({ path: path.join(SHOTS, `${size}-${n}.jpg`), type: 'jpeg', quality: 84, timeout: 120000 }); };
+    const shot = async (n) => { if (!SHOTS) return; if (!Z.touch) await pg.mouse.move(5, 5); await pg.waitForTimeout(800); await pg.screenshot({ path: path.join(SHOTS, `${size}-${n}.jpg`), type: 'jpeg', quality: 84, timeout: 120000 }); };
     await pg.goto(U); await pg.waitForFunction('window.birjisUp===1&&document.readyState==="complete"', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
     await pg.evaluate(() => setTab('home')); await pg.waitForSelector('.ck3Home', { timeout: 20000 });
     // ---- 1: in by Home's card

@@ -160,6 +160,10 @@ let LAST_ERRS = [];
       {
         const g = await ev(pg, () => window.__flight.perf());
         ok(g.cap === 1.5 && g.dprNow === 1 && g.gov.drops >= 1, `${dev.tag} ${start}: the adaptive pixel ratio ${g.cap} → ${g.dprNow} after frames over 22 ms (${g.gov.drops} drop(s), interval p50 ${r1(g.interval.p50)} ms)`);
+        // at rest the picture is as sharp as the screen (ق246), and the flight's own ratio comes back with it
+        const rest = await ev(pg, async () => { const F = window.__flight, wait = (ms) => new Promise((r) => setTimeout(r, ms)), at = async (want) => { for (let i = 0; i < 60 && F.perf().dprNow !== want; i++) await wait(100); return F.perf().dprNow; };
+          for (let i = 0; i < 4 && F.flight.extcam.mode !== 'cockpit'; i++) F.flight.cycleCamera(); window.__sim.pause(); const still = await at(2); window.__sim.resume(); return [still, await at(1)]; });
+        ok(rest[0] === 2 && rest[1] === 1, `${dev.tag} ${start}: paused, the picture is drawn at ${rest[0]} pixels per point, and at ${rest[1]} when the flight goes on`);
       }
       await ev(pg, () => window.__flight.leave());
       await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 15000 });

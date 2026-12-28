@@ -149,8 +149,9 @@ const WALK_GS_KT = 1, WALK_RPM = 50, WALK_FAILS = ["pitot_blocked"], WALK_SEED_K
 const dprCap = () => Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, DPR_CAP);
 const dprOf = (setting) => (setting === "low" ? 1 : dprCap());
 // at rest (the flight held or paused, the head still and no control in the hand for REST_MS) the scene is drawn as sharp as the screen, up to REST_DPR: the
-// panel's small words are read then, and a frame may take its time
-const REST_DPR = 2, REST_MS = 350;
+// panel's small words are read then, and a frame may take its time; a device that needs more than REST_SLOW_MS for each of several
+// frames in a row (the screens go on changing while the engine runs) stays at the flight's own ratio
+const REST_DPR = 2, REST_MS = 350, REST_SLOW_MS = 60, REST_SLOW_N = 6;
 const dprRest = (setting) => (setting === "low" ? 1 : Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, REST_DPR));
 // ---- the missions (Phase 6, core 1: docs/flight-contract.md «Phase 6, core (mission screens)», decisions ق170–ق176)
 const MIS = MISSIONS.missions.filter((m) => m.graded !== false);   // the ladder, in the file's order
@@ -1753,7 +1754,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (box && box.checked !== !!st.muted) box.checked = !!st.muted;
       const q = qualityOf(st.quality);
       const cap = dprOf(st.quality);
-      if (cap !== S.gov.state().cap) { S.gov.reset(cap); setDpr(S.gov.dpr); }
+      if (cap !== S.gov.state().cap) { S.gov.reset(cap); setDpr(S.gov.dpr); S.restOff = false; S.restSlow = 0; }
       if (q !== S.quality) setQuality(q);
       if (st.time !== S.time) setTimeOfDay(st.time);
     }));
@@ -2083,7 +2084,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const moving = rig.update(dt);
     const v = flyView(dt);
     if (still && !moving && v.tween == null && !S.grab.active) S.stillAt = S.stillAt || now; else S.stillAt = 0;
-    S.rest = S.sharp || (!!S.stillAt && now - S.stillAt >= REST_MS);
+    S.rest = S.sharp || (!S.restOff && !!S.stillAt && now - S.stillAt >= REST_MS);
     setDpr(S.rest ? dprRest(S.settings.get().quality) : S.gov.dpr);
     lap("camera");
     // the displays and the 3D cockpit only while the camera is in the seat or on its way there (W10): outside, nothing of the
@@ -2118,7 +2119,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function frameDone(drew, n, intervalMs, now) {
     S.stats.add({ stages: S.clock.stages, steps: n, interval: S.drewLast && drew ? intervalMs : null, calls: drew && S.draw ? S.draw.calls : null,
       triangles: drew && S.draw ? S.draw.triangles : null, dpr: renderer.getPixelRatio(), rendered: drew });
-    if (drew && S.drewLast && intervalMs > 0 && !S.rest) setDpr(S.gov.update(intervalMs, intervalMs / 1000));
+    if (drew && S.drewLast && intervalMs > 0) {
+      if (!S.rest) setDpr(S.gov.update(intervalMs, intervalMs / 1000));
+      else if (!S.sharp) { S.restSlow = intervalMs > REST_SLOW_MS ? (S.restSlow || 0) + 1 : 0; if (S.restSlow >= REST_SLOW_N) S.restOff = true; }
+    }
     S.drewLast = drew;
     if (S.hud && now - S.hudAt >= PERF_HUD_MS) {
       S.hudAt = now;
