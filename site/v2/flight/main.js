@@ -71,7 +71,7 @@ import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
 import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
 import { createSpot } from "./spot.js";
-import { floatBox, latinParts } from "./place.js";
+import { floatBox, stripRoom, sheetRoom, latinParts } from "./place.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -896,7 +896,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const syncInert = () => { const top = S.over ? overEl : S.crash ? crashEl : S.db ? dbEl : null; for (const c of app.children) c.inert = !!top && c !== top; };
   // only in «طيران» does the aircraft move, and not under a list: else it is held where it is, its systems running (sim/loop.js hold)
   const syncHold = () => loop.hold(S.view !== "fly" || !!S.over);
-  const syncCtl = () => S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !(S.walkUI && S.walkUI.isOpen));
+  const syncCtl = () => { S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !(S.walkUI && S.walkUI.isOpen)); S.ctl.setCrowded(S.drawer); };
   const syncHash = () => {
     S.hash = S.mis ? `#play-${S.mis.id}` : S.view === "fly" || (S.view === "check" && S.fly.id === COLD) ? hashOf(S.fly.id) : "#cockpit";
     S.back = S.mis ? `#mission-${S.mis.id}` : "";
@@ -954,7 +954,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (open && S.radioOpen && small()) radioClose(false);
     S.drawer = open; app.dataset.drawer = open ? "open" : "closed"; panelEl.hidden = !open;
     drawerBtn.setAttribute("aria-expanded", String(open));
-    placeDock();
+    syncCtl(); placeDock();   // on a phone the drawer leaves no room for the touch controls: they step aside until it closes
     S.relayout = true; S.dirty = true;
   }
   // The dock holds a tapped element's card, its sheet, the settings and the mixture's sheet. Over the open drawer it covers the
@@ -964,19 +964,21 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const dockBusy = () => !!dockEl.querySelector(":is(.fl-card,.fl-sheet,.fl-ctl-sheet,.fl-set):not([hidden])");
   function placeDock() {
     const st = dockEl.style;
-    if (S.drawer || !dockBusy()) { if (dockAt) { dockAt = null; for (const k of ["--dx", "--dy", "--dw", "--dh"]) st.removeProperty(k); delete dockEl.dataset.at; } return; }
+    if (S.drawer || !dockBusy()) { if (dockAt) { dockAt = null; for (const k of ["--dx", "--dy", "--dw", "--dh"]) st.removeProperty(k); delete dockEl.dataset.at; delete dockEl.dataset.room; } return; }
+    const mix = S.view === "fly" && S.ctl.sheet && rig.fly;   // the mixture's sheet in flight: clear of the runway, the displays and the brakes
     const ids = S.ui.sheetIds || (S.ui.cardId != null ? [S.ui.cardId] : []);
     const spot = S.spotter && S.spotter.on ? S.spotter.rect : null;   // a lesson's lit elements and their line, where the camera leaves them
     const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false) : [];
     const x0 = Math.max(0, Math.min(...rs.map((r) => r.x))), y0 = Math.max(0, Math.min(...rs.map((r) => r.y)));
     const rect = spot || (rs.length ? { x: x0, y: y0, w: Math.min(w, Math.max(...rs.map((r) => r.x + r.w))) - x0, h: Math.min(h, Math.max(...rs.map((r) => r.y + r.h))) - y0 } : null);
-    const key = `${ids.join(" ")}${spot ? ` spot ${S.spotter.at}` : ""}`, over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
-    if (dockAt && dockAt.key === key && dockAt.vw === w && dockAt.vh === h && !over(dockAt)) return;
-    const b = floatBox({ w, h, rect });
+    const key = mix ? `mix ${S.ctl.el.dataset.hand}` : `${ids.join(" ")}${spot ? ` spot ${S.spotter.at}` : ""}`, over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
+    if (dockAt && dockAt.key === key && dockAt.vw === w && dockAt.vh === h && (mix || !over(dockAt))) return;
+    const b = mix ? sheetRoom(mix, S.ctl.boxes()) : floatBox({ w, h, rect });
     dockAt = { ...b, key, vw: w, vh: h };
     // the stage is never mirrored, the page is: the box's right edge is the inline start
     st.setProperty("--dx", `${Math.round(w - b.x - b.w)}px`); st.setProperty("--dy", `${Math.round(b.y)}px`); st.setProperty("--dw", `${Math.round(b.w)}px`); st.setProperty("--dh", `${Math.round(b.h)}px`);
     dockEl.dataset.at = b.at;
+    if (b.room) dockEl.dataset.room = b.room; else delete dockEl.dataset.room;
   }
   // ---- the lists over the held scene: «السيناريوهات» (the cards of the start page), the missions, a briefing, the logbook, and the
   // lock of what needs a code. «رجوع للقمرة» and Escape close them, and the scene is as it was
@@ -1043,7 +1045,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.lit = []; litNow();
     if (S.crash) { S.crash = null; crashEl.hidden = true; }
     if (S.db) { S.db = null; dbEl.hidden = true; }
-    toSeat(); radioClose(false); closeSettings(); S.ctl.closeSheet(); S.ui.closeSheet(); S.ui.closeCard();
+    toSeat(); radioClose(false); closeSettings(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
     syncInert();
     if (S.mis && S.hook.mission.runner) try { S.hook.mission.end(); } catch {}
     const def = mission ? misById.get(mission) : null;
@@ -1179,6 +1181,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.db) { S.db = null; dbEl.hidden = true; }
     syncInert();
     if (S.mis) S.attempt++;
+    S.ctl.reset();
     S.start();
     S.snd = null;
     S.extcam.resetLook({ instant: true });
@@ -1660,10 +1663,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.ctl = createControls({ root: stage, dock: dockEl, rig, P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
       onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) { closeSettings(); S.ui.closeCard(); } placeDock(); },
-      onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
+      onTuck: () => syncCtlBtn(), onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
     on(app.querySelector("[data-pause]"), "click", togglePause);
-    const ctlBtn = app.querySelector("[data-ctl]"), syncCtlBtn = () => { const v = String(store2.get().overlay !== false); if (ctlBtn.getAttribute("aria-pressed") !== v) ctlBtn.setAttribute("aria-pressed", v); };
-    on(ctlBtn, "click", () => { const v = store2.get().overlay === false; if (S.ctl.setShown) S.ctl.setShown(v); store2.set({ overlay: v }); syncCtlBtn(); });
+    const ctlBtn = app.querySelector("[data-ctl]"), syncCtlBtn = () => { const v = String(store2.get().overlay !== false && !S.ctl.tucked); if (ctlBtn.getAttribute("aria-pressed") !== v) ctlBtn.setAttribute("aria-pressed", v); };
+    on(ctlBtn, "click", () => { if (S.ctl.tucked) { setDrawer(false); if (S.ctl.shown) return; } const v = store2.get().overlay === false; if (S.ctl.setShown) S.ctl.setShown(v); store2.set({ overlay: v }); syncCtlBtn(); });
     syncCtlBtn();
     // the cameras (ق141): the cockpit's eye and its presets, then the chase camera, then the tower's (extcam.js); the outside model
     // (exterior.js, 180–320 ms to build) is made the first time a camera leaves the seat
@@ -1942,18 +1945,39 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     return v;
   }
   // the words over the scene never lie on the runway (ق201): in the pilot's eye they take the taller of its two empty rooms,
-  // the sky over the horizon (an upright phone) or the glareshield under the windshield (a stage lying down), there between the touch
-  // controls beside it; elsewhere the top
+  // the sky over the horizon or the glareshield under the windshield (place.js stripRoom), there between the touch controls beside it;
+  // elsewhere the top. Nor on a display: words too tall for their room are made smaller step by step, the least needed first (flight.css
+  // [data-fit]); they are measured only when they or their room changed
+  const wordsEl = app.querySelector(".fl-mstack");
+  const wordsRo = new ResizeObserver(() => { S.wordsOld = true; });
+  wordsRo.observe(wordsEl); S.off.push(() => wordsRo.disconnect());
   function placeWords() {
     const f = S.view === "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye" && rig.fly;
-    const y = f && f.pfd && f.pfd.y - f.glare > f.horizon ? Math.round(f.glare) + (h > 480 ? 6 : 2) : null;
-    let half = w / 2;
-    if (y != null) for (const z of Object.values(f.zones || {})) if (z.y < f.pfd.y && z.y + z.h > y) half = Math.min(half, z.x + z.w / 2 < w / 2 ? w / 2 - z.x - z.w : z.x - w / 2);
-    const sig = y == null ? "" : `${y}px ${Math.round(2 * half) - 16}px`;
-    if (sig === S.wordsAt) return;
-    S.wordsAt = sig;
-    const st = app.querySelector(".fl-mstack").style, [top, wide] = sig.split(" ");
-    for (const [k, v] of [["--words", top], ["--words-w", wide]]) if (v) st.setProperty(k, v); else st.removeProperty(k);
+    const s = f && f.pfd ? stripRoom(f, S.ctl.boxes()) : null, y = s && s.h > f.horizon ? Math.round(f.glare) + (h > 480 ? 6 : 2) : null;
+    // the middle of the stage, as wide as the controls on both sides leave it; between controls of one side only, or beside the
+    // mixture's open sheet, what is left of the strip (nothing of them when that is too narrow to read: they come back with its close)
+    let a = 8, b = 8, off = false;
+    if (y != null) {
+      const d = dockAt && dockAt.room && dockAt.y < s.y + s.h && dockAt.x < s.x + s.w && dockAt.x + dockAt.w > s.x ? dockAt : null;
+      let l = s.x, r = w - s.x - s.w;
+      if (d) { if (d.x - l > w - r - d.x - d.w) r = w - d.x; else l = d.x + d.w; off = w - r - l < 180; }
+      if (!d && !f.tight) l = r = Math.max(l, r);
+      a = l + 8; b = r + 8;
+    }
+    wordsEl.classList.toggle("off", off);
+    const sig = y == null ? "" : `${y}px ${Math.round(b)}px ${Math.round(a)}px`, room = y != null ? s.y + s.h - y : f ? f.horizon - 8 : null;
+    if (sig !== S.wordsAt) {
+      S.wordsAt = sig; S.wordsOld = true;
+      const [top, start, end] = sig.split(" ");
+      for (const [k, v] of [["--words", top], ["--words-a", start], ["--words-b", end]]) if (v) wordsEl.style.setProperty(k, v); else wordsEl.style.removeProperty(k);
+    }
+    if (room !== S.wordsH) { S.wordsH = room; S.wordsOld = true; }
+    if (!S.wordsOld) return;
+    S.wordsOld = false;
+    for (const v of room == null ? [""] : ["", "chip", "chip snug", "chip snug slow", "chip snug slow alone"]) {
+      if (v) wordsEl.dataset.fit = v; else delete wordsEl.dataset.fit;
+      if (room == null || wordsEl.offsetHeight <= room) break;
+    }
   }
   // the small HTML over the scene, written only when it changes: the walk-around's button, the hint, the state chip, the pause button
   function flyChrome() {

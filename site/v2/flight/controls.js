@@ -14,7 +14,10 @@
 //   the rudder strip low in the middle (on a phone on its side under the levers, where the displays leave room), relative drag,
 //   springs to the centre; the brakes «يسار», «فرامل» (both), «يمين», on the ground only.
 // The hand setting mirrors it all (settings.hand). One button of the page's bar hides or shows it: setShown(on), kept in
-// settings.overlay; the keyboard and a gamepad fly on with it hidden.
+// settings.overlay; the keyboard and a gamepad fly on with it hidden. While the page's drawer leaves the stage too low for it
+// (flyframe.js tight) it steps aside and comes back by itself: setCrowded(on). What is off the screen holds nothing, the lock neither.
+// A second finger: a browser makes a click of a touch only when it is the only one, so with the yoke held no other button of the page
+// answered. secondTap() gives such a tap its click, on every button of the page: the overlay's, the bar's, the panel's, a sheet's.
 // Keyboard (event.code, so it works with an Arabic layout too): arrows / WASD yoke (up = push), Z X or , . rudder, B brakes
 // (held), Shift+B parking brake, PageUp/PageDown or F3/F2 throttle, F5 flaps up, F6 one up, F7 one down, F8 full, Home / End trim
 // nose down / nose up, P pause and C camera (the page's callbacks). Keys are ignored with Ctrl/Alt/Meta, and while the focus is in
@@ -315,6 +318,15 @@ export function createInputModel({ P, controls, settings = {} }) {
       st.thr = null; st.trim = null; st.trimHeld = { dir: 0, ms: 0 };
       return flush();
     },
+    /** the yoke, the rudder and the brakes at their rest at once, the lock off: a new start («أعد» too), or the controls gone from the
+     *  screen where no tick() runs the springs. keepLock: a locked pad stays as the player left it (another view of the cockpit) */
+    reset({ keepLock = false } = {}) {
+      model.releaseAll();
+      if (!(keepLock && st.lock)) { st.lock = false; st.pad = [0, 0]; }
+      st.keyAx = [0, 0]; st.rud = 0; st.keyRud = 0; st.gp = null;
+      st.hand = { yoke: [0, 0], pedals: [0, 0, 0] };
+      return flush();
+    },
     /** the frame (before the fixed steps): dt s; air = { onGround, slip } (the air data's ball); gp = readGamepad() or null; sw =
      *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action, acted } (action: a gamepad's
      *  pause / camera press, or null; acted: the pad was used this frame, a stick past its dead zone, a trigger or a button). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
@@ -385,15 +397,42 @@ const AR = {
 };
 const pct = (x) => `${Math.round(clamp(num(x), 0, 1) * 100)}%`;
 
+/** secondTap(win) → off(). A tap of one finger while another is on the screen gets the click the browser does not make: a touch that
+ *  goes down and up on the same button, and shared the screen with another touch meanwhile, clicks it. Everything that listens to a
+ *  click then works with the yoke held. A click the browser makes of that touch after all is dropped (never twice). */
+export function secondTap(win) {
+  const touches = new Map(), MS = 500;   // UI: how close a browser's own click follows its touch
+  let last = null;   // the click made here: { b, t }
+  const inside = (b, e) => { const r = b.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  const down = (e) => {
+    if (e.pointerType !== "touch") return;
+    if (e.isPrimary) touches.clear();   // the first finger down: whatever was left here is gone
+    for (const t of touches.values()) t.shared = true;
+    touches.set(e.pointerId, { b: e.target && e.target.closest ? e.target.closest("button, a[href]") : null, shared: touches.size > 0 });
+  };
+  const up = (e) => {   // after the button's own handlers (the bubble): a button that holds has let go
+    const t = touches.get(e.pointerId);
+    touches.delete(e.pointerId);
+    if (!t || e.type !== "pointerup" || !t.shared || !t.b || !t.b.isConnected || t.b.disabled || !inside(t.b, e)) return;
+    last = { b: t.b, t: e.timeStamp };
+    t.b.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true, view: win, detail: 1, clientX: e.clientX, clientY: e.clientY }));
+  };
+  const own = (e) => { if (e.isTrusted && last && last.b.contains(e.target) && e.detail > 0 && e.timeStamp - last.t < MS) { e.preventDefault(); e.stopImmediatePropagation(); last = null; } };
+  win.addEventListener("pointerdown", down, true); win.addEventListener("click", own, true);
+  for (const t of ["pointerup", "pointercancel"]) win.addEventListener(t, up);
+  return () => { win.removeEventListener("pointerdown", down, true); win.removeEventListener("click", own, true); for (const t of ["pointerup", "pointercancel"]) win.removeEventListener(t, up); };
+}
+
 /** createControls(opts) → the flight controls on the page.
  *  opts = { root (the stage: position relative), dock (where the mixture sheet opens: .fl-dock; default root), P, controls (the
  *  cockpit-controls.json object), sys: () => the systems in use, settings (a createSettings store, or a plain settings object),
  *  set(id, v) (default sys().set; the page passes its input("set", ...) so that its cards follow), onPause(), onCamera(),
- *  onSheet(open) (the page closes its card when the sheet opens), onActed() (a frame the gamepad was used: the page's quiet
+ *  onSheet(open) (the page closes its card when the sheet opens), onTuck(tucked) (they stepped aside or came back), onActed() (a frame the gamepad was used: the page's quiet
  *  start ends, review B-2), rig (createCameraRig: the controls lie where rig.fly puts them, beside the displays its camera shows;
  *  without it they are placed for the stage's size alone), keyTarget (window), gamepads (() => navigator.getGamepads()) }
- *  → { el, model, tick(dt, air), enable(on), enabled, setShown(on) (kept in settings.overlay), shown, setSettings(s), openSheet(), closeSheet(), zones(),
- *      state(), hand(id, v), destroy() } */
+ *  → { el, model, tick(dt, air), enable(on), enabled, setShown(on) (kept in settings.overlay), shown, setCrowded(on) (the page's drawer is
+ *      open: hidden while the stage is too low for them), tucked, reset() (a new start), setSettings(s), openSheet(), closeSheet(), zones(),
+ *      boxes(), state(), hand(id, v), destroy() } */
 export function createControls(opts) {
   const { root, P, controls } = opts;
   const dock = opts.dock || root;
@@ -469,11 +508,13 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     // the knob's way from the pad's middle
     padEl.style.setProperty("--tx", `${z.yoke.w / 2 - 24}px`); padEl.style.setProperty("--ty", `${z.yoke.h / 2 - 24}px`);
     rudEl.style.setProperty("--tx", `${z.rudder.w / 2 - 18}px`);
+    tuck();
   }
-  place();
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => place()) : null;
   if (ro) ro.observe(root);
   if (opts.rig && opts.rig.onChange) off.push(opts.rig.onChange(() => place()));
+
+  off.push(secondTap(window));
 
   // ---- drags on the zones: each zone follows its own pointer (two thumbs at once)
   const zoneSize = (z, elz) => (z === "rudder" ? elz.clientWidth : z === "yoke" ? Math.min(elz.clientWidth, elz.clientHeight) : elz.clientHeight);
@@ -625,13 +666,23 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     }
   }
 
-  // ---- show / hide (settings.overlay), enable (the flight screen)
-  let shown = true;
+  // ---- show / hide (settings.overlay), step aside (the drawer), enable (the flight screen)
+  // off the screen nothing is held, and the lock is off: in flight the springs take the yoke back, elsewhere (no tick) it goes at once
+  const drop = () => { closeSheet(); model.lock(false); apply(enabled ? model.releaseAll() : model.reset()); };
+  let shown = true, crowded = false, tucked = false;
   function show(v) {
     shown = !!v;
-    body.hidden = !shown;
-    if (!shown) { closeSheet(); apply(model.releaseAll()); }
+    body.hidden = !shown || tucked;
+    if (!shown) drop();
   }
+  function tuck() {
+    const v = crowded && !!placed && !!placed.tight;
+    if (v === tucked) return;
+    tucked = v; body.hidden = !shown || tucked;
+    if (tucked) drop();
+    if (opts.onTuck) opts.onTuck(tucked);
+  }
+  place();
   /** the bar's button: shows or hides every control, and the choice is kept (settings.overlay) */
   function setShown(v) { if (!!v !== shown) show(v); if (store && (store.get().overlay !== false) !== shown) store.set({ overlay: shown }); }
   function setSettings(s) {
@@ -667,10 +718,14 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
       render();
       return sets;
     },
-    enable(v) { enabled = !!v; el.hidden = !enabled; if (!enabled) { closeSheet(); apply(model.releaseAll()); } },
+    enable(v) { enabled = !!v; el.hidden = !enabled; if (!enabled) { closeSheet(); apply(model.reset({ keepLock: true })); } },
     get enabled() { return enabled; },
     setShown, show: setShown,
     get shown() { return shown; },
+    setCrowded(v) { crowded = !!v; place(); tuck(); },
+    get tucked() { return tucked; },
+    /** a new start (and «أعد»): nothing held, nothing locked, the sheet closed */
+    reset() { closeSheet(); apply(model.reset()); render(); },
     setSettings,
     openSheet, closeSheet,
     get sheet() { return sheet; },
@@ -679,6 +734,9 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
       const R0 = root.getBoundingClientRect();
       return [...el.querySelectorAll("[data-box]")].filter((x) => x.getClientRects().length).map((x) => { const r = x.getBoundingClientRect(); return { zone: x.dataset.box, x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height }; });
     },
+    /** the frame's own boxes of the controls for this hand ({ name: { x, y, w, h } }, flyframe.js), the brakes too while they do not
+     *  show; none while the controls are hidden: what else lies on the stage keeps clear of these (place.js) */
+    boxes() { place(); return shown && !tucked && placed ? handZones(placed, placedHand) : {}; },
     state: () => model.state(),
     /** the yoke or the pedals held on the cockpit's own sheet (ق191); false for any other control (the page sets it itself) */
     hand(id, v) { const sets = model.hand(id, v, swNow()); if (!sets) return false; apply(sets); return true; },

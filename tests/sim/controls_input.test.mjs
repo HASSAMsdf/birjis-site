@@ -541,6 +541,31 @@ test("a frame without time (dt 0: the page's frames while the flight is paused, 
   assert.ok(sys.sw["eng.throttle"] < 0.5 && sys.sw["ctl.trim"] > 0 && sys.sw["ctl.yoke"][1] < 0, `${sys.sw["eng.throttle"]} ${sys.sw["ctl.trim"]} ${sys.sw["ctl.yoke"]}`);
 });
 
+test("reset(): a new start finds the wheel and the pedals at rest and the lock off, with no frame run (panel3, core4); the first touch does not jump", () => {
+  const sys = sysRunning(), m = createInputModel({ P, controls: CONTROLS, settings: {} });
+  const hold = () => {   // the yoke locked away from the middle, a rudder and a brake held, a key down
+    apply(sys, m.pointer("yoke", "start", { size: 200 }, sys.sw)); apply(sys, m.pointer("yoke", "move", { dx: 50, dy: 60, size: 200 }, sys.sw));
+    apply(sys, m.lock(true)); apply(sys, m.pointer("yoke", "end", {}, sys.sw));
+    apply(sys, m.pointer("rudder", "start", { size: 300 }, sys.sw)); apply(sys, m.pointer("rudder", "move", { dx: 60, size: 300 }, sys.sw));
+    apply(sys, m.button("brakeL", true, sys.sw)); apply(sys, m.key("KeyD", true, {}, sys.sw).sets); ticks(m, sys, 6, { onGround: true });
+    assert.ok(sys.sw["ctl.yoke"][1] > 0.4 && sys.sw["ctl.pedals"][0] > 0.2 && sys.sw["ctl.pedals"][1] === 1, JSON.stringify([sys.sw["ctl.yoke"], sys.sw["ctl.pedals"]]));
+  };
+  hold();
+  apply(sys, m.reset());
+  assert.deepEqual([sys.sw["ctl.yoke"], sys.sw["ctl.pedals"], m.state().lock], [[0, 0], [0, 0, 0], false], "at rest at once");
+  assert.equal(ticks(m, sys, 60, { onGround: true }).length, 0, "and nothing comes back: no key, no lock");
+  apply(sys, m.pointer("yoke", "start", { size: 200 }, sys.sw)); apply(sys, m.pointer("yoke", "move", { dx: 1, dy: 0, size: 200 }, sys.sw));
+  assert.ok(Math.abs(sys.sw["ctl.yoke"][1]) < 0.03 && sys.sw["ctl.yoke"][0] === 0, `a touch of 1 px: ${sys.sw["ctl.yoke"]}`);
+  apply(sys, m.pointer("yoke", "end", {}, sys.sw)); ticks(m, sys, 60, { onGround: true });
+  // another view of the cockpit runs no frame of the controls: what is not locked centres at once (panel9), the locked wheel stays
+  hold();
+  apply(sys, m.reset({ keepLock: true }));
+  assert.ok(m.state().lock && sys.sw["ctl.yoke"][1] > 0.4, "the lock keeps the wheel where the player left it"); assert.deepEqual(sys.sw["ctl.pedals"], [0, 0, 0]);
+  apply(sys, m.lock(false)); apply(sys, m.reset({ keepLock: true }));
+  assert.deepEqual(sys.sw["ctl.yoke"], [0, 0]);
+  assert.deepEqual(m.reset(), [], "at rest it writes nothing");
+});
+
 test("efficiency: a model at rest writes nothing; a held control writes once per OUT_EPS of movement", () => {
   const sys = sysRunning();
   const m = createInputModel({ P, controls: CONTROLS, settings: {} });

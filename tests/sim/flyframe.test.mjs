@@ -42,11 +42,30 @@ test("the page's frames: the runway over the glareshield, the PFD whole and as b
   assert.ok(wide(844, 390) >= 165, `a phone on its side: ${wide(844, 390).toFixed(0)} px`);
 });
 
+// the stages inside the app, which keeps about 139 px of an upright phone for its own bars, under the page's bar in one row: phones of
+// 390x844, 390x664, 375x667, 360x640, 375x553 and 360x568; then on their side (667x375, 740x360, 844x390 and its drawer);
+// a tablet and a desktop
+const APP = [[390, 646], [390, 466], [375, 469], [360, 442], [375, 355], [360, 370], [667, 324], [740, 309], [844, 339], [633, 339], [1180, 643], [885, 643], [1440, 743], [1100, 743]];
+
 test("no control covers a display, the windshield or another control, every target is at least 44 px, on every stage and with both hands", () => {
   // under a bar that covers the stage's top, and under one that is a row of its own (top 0: the stage is then that much lower)
   const all = [...PHONE, ...SIDE, ...IPAD, ...DESK, ...sweep].flatMap(([w, h]) => [[w, h, FLY_TOP], [w, h - FLY_TOP, 0]]);
-  for (const lens of [true, false]) for (const [w, h, top] of all) for (const hand of ["right", "left"]) {
-    const f = flyFrame({ w, h, top, hand, lens, geom }), n = `${w}x${h} top ${top} ${hand} ${f.cls}${lens ? "" : " (no lens)"}`, z = Object.entries(f.zones);
+  all.push(...APP.map(([w, h]) => [w, h, 0]));
+  for (const lens of [true, false]) judge(all, lens);
+});
+
+test("low stages too, down to 320 px high: with the lens (the page always has it) the same holds between the named sizes", () => {
+  const all = [];
+  for (let w = 320; w < 560; w += 13) for (let h = 320; h < 520; h += 11) all.push([w, h, 0]);
+  judge(all, true);
+  for (const [w, h] of [[390, 466], [390, 646], [844, 339], [1180, 643]]) assert.ok(!flyFrame({ w, h, top: 0, lens: true, geom }).tight, `${w}x${h} keeps the controls round the displays`);
+  // «tight» is what makes the controls step aside while the page's drawer is open (controls.js setCrowded): every upright phone's stage over it, a small phone's beside it
+  for (const [w, h] of [[390, 336], [390, 235], [375, 173], [360, 222], [500, 324], [555, 309]]) assert.ok(flyFrame({ w, h, top: 0, lens: true, geom }).tight, `${w}x${h} over the drawer is too small for them`);
+});
+
+function judge(all, lens) {
+  for (const [w, h, top] of all) for (const hand of ["right", "left"]) {
+    const f = flyFrame({ w, h, top, hand, lens, geom }), n = `${w}x${h} top ${top} ${hand} ${f.cls}${f.tight ? " tight" : ""}${lens ? "" : " (no lens)"}`, z = Object.entries(f.zones);
     assert.deepEqual(z.map(([k]) => k).sort(), NAMES.slice().sort(), n);
     for (const [k, b] of z) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.w <= w && b.y + b.h <= h, `${n}: ${k} is on the stage ${JSON.stringify(b)}`);
@@ -62,7 +81,7 @@ test("no control covers a display, the windshield or another control, every targ
     assert.equal(mid(f.zones.yoke), hand === "right", n); assert.equal(mid(f.zones.throttle), hand !== "right", n);
     assert.ok(f.zones.brakeL.x < f.zones.brakes.x && f.zones.brakes.x < f.zones.brakeR.x, `${n}: the left brake is on the left`);
   }
-});
+}
 
 test("the camera is the same for both hands, and handZones mirrors twice to where it was", () => {
   const f = flyFrame({ w: 1180, h: 700, lens: true, geom }), g = flyFrame({ w: 1180, h: 700, lens: true, hand: "left", geom });

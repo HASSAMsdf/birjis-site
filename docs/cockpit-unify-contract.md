@@ -76,6 +76,18 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   windshield above the glareshield, on the three sizes, in `fly`, camera `eye`.
 - `eye` in `fly` shows both the runway (above the glareshield) and the PFD whole on every size; in landscape the MFD too.
 - Portrait works: no «أدر الهاتف» screen anywhere.
+- A low upright stage (`rig.fly.tight`, `flyframe.js`: under about 443 px at the phones' widths) has its own places: the throttle, the flaps
+  and the trim in three columns left of the PFD, the rudder and the brakes in rows at the foot, «ثبّت» over «الخليط» beside the pad. Held
+  down to 320 px of stage height. The page's bar is one row from 344 px of width inside the app, in every view.
+- With the drawer open on such a stage they step aside, hold nothing (the lock is let go too) and come back with its close:
+  `S.ctl.setCrowded(open)`, `S.ctl.tucked`. Their button in the bar then closes the drawer. The flight goes on.
+- What is off the screen holds nothing: `S.ctl.setShown(false)` lets go of the lock; another view of the cockpit (`enable(false)`) centres
+  the wheel at once unless it is locked. A new start and «أعد» call `S.ctl.reset()`: the lock off, everything at rest.
+- A tap of a second finger clicks any button of the page (`controls.js secondTap`): browsers make no click of it while the first holds the yoke.
+- The panel between the windshield and the displays is `stripRoom(rig.fly, S.ctl.boxes())` (`place.js`). The mixture's sheet opens there
+  (`sheetRoom`, its shape in `.fl-dock[data-room]`), on the lowest stages over the levers; never on the runway, a display, the yoke, the rudder
+  or a brake. The words over the scene (`.fl-mstack`) stand there too; too tall for it they shrink step by step (`data-fit`): the state chip goes,
+  the mission's bar in small, the «slower» notice goes, and while the coach speaks the bar goes.
 
 ## 7. The flag
 `C7_FLAT` (`src/js/000-visible.js`): `?flat=1` or `localStorage["birjis-flat"]="1"`. On: the old flat cockpit, the old Cessna flight and its strip, as
