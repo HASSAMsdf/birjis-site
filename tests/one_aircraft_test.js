@@ -50,10 +50,11 @@ const OLDSTATE = { 'atlas-fly-opts': JSON.stringify({ ac: 'a380', scn: 'approach
       await pg.waitForFunction((x) => UIP.q === x && /نتيجة|لا نتائج|results?/i.test((document.querySelector('#tp .uiHd') || {}).innerText || ''), q, { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(150);
       const r = await pg.evaluate(() => [...document.querySelectorAll('#tp .uiList [data-pick]')].map((e) => e.dataset.pick)), none = await pg.evaluate(() => /لا نتائج|No results/i.test(document.getElementById('tp').innerText)); await pg.fill('#uiPq', '');
       ok((want ? r.length > 0 : !r.length && none) && r.every((id) => /^c7_/.test(id)), `${T}: the search «${q}» lists ${want ? 'only Cessna parts' : 'nothing'} (${r.length})`); }
-    // the flight form
-    await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300);
-    ok(await pg.evaluate(() => FLY.opts.ac === 'c172' && !document.querySelector('[data-fo="ac"]') && !lvMissions().some((m) => m.jet) && lvMissions().length > 0), `${T}: the flight form is the Cessna's, with no aircraft to choose and no airliner mission`);
-    ok(!asked.some((u) => /b737|a380|b747/i.test(u)), `${T}: nothing of an airliner is asked for`); ok(!errs.length, `${T}: no error ${JSON.stringify(errs.slice(0, 3))}`); await c.close(); };
+    // the drawn cockpit and the app's old flight, behind ?flat=1: their words, and the flight form
+    const fl = await page(srv, w, lang, '?flat=1'), fbad = []; for (const t of ['ckpt', 'fly']) { await fl.pg.evaluate((x) => setTab(x), t); await fl.pg.waitForTimeout(400); (await scan(fl.pg)).forEach((h) => fbad.push(t + ': ' + h)); }
+    ok(!fbad.length && await fl.pg.evaluate(() => S.tab === 'fly' && document.getElementById('tp').innerText.length > 200), `${T}: no airliner in the drawn cockpit and the old flight ${JSON.stringify([...new Set(fbad)].slice(0, 5))}`);
+    ok(await fl.pg.evaluate(() => FLY.opts.ac === 'c172' && !document.querySelector('[data-fo="ac"]') && !lvMissions().some((m) => m.jet) && lvMissions().length > 0), `${T}: the flight form is the Cessna's, with no aircraft to choose and no airliner mission`);
+    ok(!asked.concat(fl.asked).some((u) => /b737|a380|b747/i.test(u)), `${T}: nothing of an airliner is asked for`); ok(!errs.length && !fl.errs.length, `${T}: no error ${JSON.stringify(errs.concat(fl.errs).slice(0, 3))}`); await fl.c.close(); await c.close(); };
 
   // old links and an old student's saved work: the Cessna opens, nothing saved is changed, and a note on an airliner part is still readable
   const old = async (srv, name) => { for (const q of ['?ac=a380', '?ac=b737&tab=ctl', '?ac=b747&tab=mat', '?ac=b737&tab=fly']) { const { c, pg, errs } = await page(srv, 390, 'ar', q); const r = await pg.evaluate('({ac:S.ac,tab:S.tab})');
@@ -66,8 +67,9 @@ const OLDSTATE = { 'atlas-fly-opts': JSON.stringify({ ac: 'a380', scn: 'approach
     ok(r.ac === 'c172' && r.note && !r.open, `${name}: the old note keeps its text, with no door to the hidden part ${JSON.stringify([r.ac, r.note, r.open])}`);
     ok(['atlas-fav', 'atlas-notes', 'atlas-fly-best'].every((k) => r.st[k] === OLDSTATE[k]) && ['landac:b737', 'land:1'].every((k) => JSON.parse(r.st['birjis-xp']).aw[k]), `${name}: the saved work is as it was ${JSON.stringify(r.st)}`); ok(!errs.length, `${name}: old state, no error ${errs}`);
     // the first tap in the flight form keeps the saved aircraft and its start beside the Cessna's, and they come back if it is shown again
-    await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300); await pg.evaluate(() => document.querySelector('#tp [data-fo="time"][aria-pressed="false"]').click());
-    const kept = await pg.evaluate('localStorage.getItem("atlas-fly-opts")'), K = JSON.parse(kept); await c.close();
+    // (that form is behind ?flat=1; the page above has shown that the 3D cockpit leaves the saved flight alone)
+    const ff = await page(srv, 390, 'ar', '?flat=1', OLDSTATE), fp = ff.pg; await fp.evaluate('setTab("fly")'); await fp.waitForTimeout(300); await fp.evaluate(() => document.querySelector('#tp [data-fo="time"][aria-pressed="false"]').click());
+    const kept = await fp.evaluate('localStorage.getItem("atlas-fly-opts")'), K = JSON.parse(kept); await ff.c.close(); await c.close();
     ok(K.ac === 'c172' && K.was && K.was.ac === 'a380' && K.was.scn === 'approach', `${name}: a tap in the flight form keeps the saved aircraft ${kept}`);
     const z = await page(srv, 390, 'ar', '', { 'atlas-fly-opts': kept }, null, ['a380', 'b747', 'b737', 'c172']), Z = await z.pg.evaluate('({ac:FLY.opts.ac,scn:FLY.opts.scn,was:FLY.opts.was})'); await z.c.close();
     ok(Z.ac === 'a380' && Z.scn === 'approach' && !Z.was, `${name}: and it is back when the airliners are shown again ${JSON.stringify(Z)}`); };
@@ -85,7 +87,7 @@ const OLDSTATE = { 'atlas-fly-opts': JSON.stringify({ ac: 'a380', scn: 'approach
       ok(r.j.replace(/\s+/g, ' ').includes('/ ' + r.all), `/account/: the parts found are out of the parts shown ${r.all}`); await c.close(); } };
 
   // the site's own pages: the menu, the words, the hub at both sizes
-  const pages = async () => { for (const [w, list] of [[390, ['/c172/', '/c172/lessons/', '/account/', '/about/']], [1280, ['/c172/parts/', '/c172/cockpit/', '/credits/', '/contact/', '/404.html']]]) for (const p of list) { const c = await b.newContext({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce' }), pg = await c.newPage();
+  const pages = async () => { for (const [w, list] of [[390, ['/c172/', '/c172/lessons/', '/account/', '/about/']], [1280, ['/c172/parts/', '/c172/cockpit/?flat=1', '/c172/flight/?solo=1', '/credits/', '/contact/', '/404.html']]]) for (const p of list) { const c = await b.newContext({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce' }), pg = await c.newPage();
       await pg.route('**/api/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: null }) })); await pg.goto(`http://127.0.0.1:${S1.address().port}${p}`); await pg.waitForTimeout(900);
       const bad = await scan(pg), nav = await pg.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => a.getAttribute('href')).join()), ds = await pg.evaluate(() => [...document.querySelectorAll('meta[name=description],meta[property^="og:"]')].map((m) => m.content).join(' '));
       ok(!bad.length && nav === '/,/c172/' && !new RegExp(JET + '|' + OLD, 'i').test(ds), `site ${p} ${w}px: the Cessna alone, to aviation students ${JSON.stringify(bad.slice(0, 3))} ${nav}`); await c.close(); } };

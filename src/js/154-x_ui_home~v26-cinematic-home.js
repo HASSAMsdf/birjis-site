@@ -21,6 +21,10 @@ const UIS_CH={
   cock:{xray:false,focus:"cock"},
   fly:{xray:false,env:"sky",view:"front"}
 };
+/* what the two chapters say when the Cessna's 3D cockpit opens from them (186t) */
+const UIS_CK3=[["كل زر ومفتاح بمكانه ويعمل. تعلّم شنو يسوي كل جهاز قدامك، والطائرة واقفة على المدرج.","Every button and switch in its place, and working. Learn what each instrument in front of you does, with the aircraft standing on the runway."],
+  ["اقلع من المدرج واهبط بيدك من المقعد نفسه: مهمات بدرجات، وطيران حر، بريح وليل ونهار.","Take off from the runway and land by hand from the same seat: graded missions and free flight, with wind, by day and by night."]];
+ilExtra(UIS_CK3); ilExtra([["الراديو","Radio"],["المهمات","Missions"],["الطيران الحر","Free flight"],["الريح","Wind"]]);
 const UIS_LIST=[["hero","البداية"],["out","من الخارج"],["in","من الداخل"],["eng","المحرك"],["cock","قمرة القيادة"],["fly","الطيران"]];
 const uiSPhone=()=>matchMedia("(max-width:700px)").matches;
 /* software rendering (SwiftShader, llvmpipe, ...) would make a full-screen scene crawl, so the plain dashboard Home is used there.
@@ -46,6 +50,7 @@ function uiStageHTML(){
   const last=uiLastLesson(), L=last&&LESSONS[last.b]&&LESSONS[last.b][last.i];
   const cont=L?`<button type="button" class="idCont" data-uih="lesson:${last.b}:${last.i}"><span><small>${last.cont?"تابع الدرس":"ابدأ درسك الأول"}</small><b>${esc(L.ar)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:"";
   const card=(k,no,t,p,tags,btns)=>`<section class="idCh" data-ch="${k}" aria-label="${t}"><div class="idCard"><span class="idNo">${no}</span><h3>${t}</h3><p>${p}</p><div class="idTags">${tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="idCta">${btns}</div></div></section>`;
+  const ck3=ck3On();
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
@@ -64,8 +69,8 @@ function uiStageHTML(){
   ${card("out","01","من الخارج","دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحرك والعجلات. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.",["الأجنحة","الذيل","المحرك","العجلات"],go("go:parts","افتح المجسّم",true))}
   ${card("in","02","من الداخل","بضغطة وحدة تختفي الجلدة وتبين الهياكل والأنظمة تحتها: الأضلاع والخزانات والأنابيب والأسلاك. فكّك القطع وشوف مكان كل شي.",["الهيكل","الوقود","أسلاك التحكم","الكهرباء"],go("xray","داخل الطائرة",true))}
   ${card("eng","03","المحرك","قلب الطائرة: الأسطوانات والمكابس وعمود المرفق والمروحة. شغّل الحركات وتابع كيف يتحرك كل جزء ويشتغل مع غيره.",["الأسطوانات","المكابس","عمود المرفق","مروحة الطائرة"],go("eng","قطع المحرك",true))}
-  ${card("cock","04","قمرة القيادة","كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.",["الشاشات","الأجهزة الكلاسيكية","الطيار الآلي","قوائم الفحص"],go("go:ckpt","ادخل القمرة",true))}
-  ${card("fly","05","حلّق بها","اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
+  ${card("cock","04","قمرة القيادة",ck3?UIS_CK3[0][0]:"كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.",["الشاشات",ck3?"الراديو":"الأجهزة الكلاسيكية","الطيار الآلي","قوائم الفحص"],go("go:ckpt","ادخل القمرة",true))}
+  ${card("fly","05","حلّق بها",ck3?UIS_CK3[1][0]:"اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",ck3?["المهمات","الطيران الحر","الريح","الليل"]:["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
   </div>
   <nav class="idRail" aria-label="فصول الصفحة">${UIS_LIST.map(([k,t])=>`<button type="button" data-idgo="${k}" aria-label="${t}"><i></i></button>`).join("")}</nav>
   <div class="idDashTop" id="idDashTop"><span>لوحتك</span></div>`;

@@ -1,14 +1,15 @@
 // dist/claude/ (tools/pages/review_book.mjs): the owner's full copy, opened as a Claude artifact shows it: inside a sandboxed
 // frame, under a content security policy that lets the page load its own files and nothing else (three.js and the fonts are files of this copy: when they
 // came from outside and did not arrive, the first thing a visitor saw was the «العرض ثلاثي الأبعاد غير متاح الآن» card). Home's card opens
-// flight.html; there the subscriber's screens are open with their texts and no server: the ladder, a briefing, the cockpit (a switch
-// moved by a real click), a free flight that flies; the way back opens the app's Cessna cockpit; every link of every page exists.
+// the cockpit inside the app (flight.html as a blob in the app's own frame: the rule allows a frame no address); there the subscriber's
+// screens are open with their texts and no server: a switch moved by a real click, a free flight that flies and stops when the reader goes
+// to another section, the ladder, a briefing; flight.html opened alone goes to the app; every link of every page exists.
 // Real paid texts are on these pages, so this test prints none of them and its pictures are for the owner only.
 // Not in check.sh: dist/claude is built by hand.   usage: node tests/claude_copy_test.js [--shots DIR]
 const http = require('http'), fs = require('fs'), path = require('path'); let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const ROOT = path.dirname(__dirname), DIR = path.join(ROOT, 'dist/claude');
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : ''; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const CSP = "default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; form-action 'none'";
+const CSP = "default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src blob: data:; form-action 'none'";
 const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock';
 const ck = require('./lib/ck_drive.cjs'), CJ = JSON.parse(fs.readFileSync(ROOT + '/data/cockpit-controls.json', 'utf8')), CONTROLS = Array.isArray(CJ) ? CJ : CJ.controls;
 const fails = [], oks = []; const ok = (c, m) => { (c ? oks : fails).push(m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
@@ -97,7 +98,6 @@ const JS = ['three', 'data', 'app', 'lessons'];
     pg.on('request', (q) => { const u = q.url(); if (/^https?:/.test(u) && !u.startsWith(URL0 + '/') ? true : /\/api\//.test(u)) net.push(u); });
     await pg.route(/cdnjs|fonts\.(googleapis|gstatic)/, (r) => r.abort());
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    // (the message left out above is the browser's own, for a page in a frame that moves the focus before the first touch; the page goes on)
     const fr = () => pg.frame({ url: (u) => !u.pathname.startsWith('/viewer') && u.href.startsWith(URL0) }), file = () => new URL(fr().url()).pathname.slice(1);
     const shot = async (n) => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `${n}-${at}.png`) }); };
     const press = async (loc) => { await loc.scrollIntoViewIfNeeded(); touch ? await loc.tap() : await loc.click(); };
@@ -111,45 +111,41 @@ const JS = ['three', 'data', 'app', 'lessons'];
     ok(!open.gate && !open.inert && !open.on && !open.lessons && !open.parts && !open.cockpit, `${at} the app opens at once: no sign-in screen, none of its ${open.n} lessons, parts or cockpit modes locked ${JSON.stringify(open)}`);
     await shot('1-first');
     await fr().evaluate(() => setTab('home')); await pg.waitForTimeout(700); await shot('1-home');
-    const home = await fr().evaluate(() => { const c = document.querySelector('#tp [data-game], [data-game]'), a = c && c.querySelector('a[href="flight.html"]'); return { n: document.querySelectorAll('[data-game]').length, href: a && a.getAttribute('href'), boxes: c ? c.querySelectorAll('.gmBox').length : 0, ac: S.ac + '/' + [...document.querySelectorAll('.top .seg button[aria-pressed="true"]')].map((b) => b.textContent.replace(/\D/g, '')).join(), bar: !!document.querySelector('#gmNav[href="flight.html"]'), over: document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('[role=dialog],dialog')?.id || '' }; });
-    ok(home.n === 1 && home.href === 'flight.html' && home.boxes === 2 && home.bar && home.ac === 'c172/172', `${at} Home has one card to the game (${JSON.stringify(home)})`);
-    const other = await fr().evaluate(() => { const r = {}; for (const [ac, t] of [['c172', 'fly'], ['c172', 'ckpt'], ['b737', 'fly'], ['b737', 'ckpt']]) { setAc(ac); setTab(t); r[ac + t] = document.querySelectorAll('[data-game]').length; } setTab('home'); return r; });
-    ok(JSON.stringify(other) === '{"c172fly":1,"c172ckpt":1,"b737fly":1,"b737ckpt":1}', `${at} the card is over the Cockpit and Flight tabs whatever the aircraft ${JSON.stringify(other)}`);
-    await fr().evaluate(() => document.querySelector('[data-game] a[href="flight.html"]').click());
-    // ---- the game: a subscriber's screens with no server
-    ok(await until(() => !!(window.__flight && window.__sim && window.__flight.paid)) && file() === 'flight.html', `${at} the card opens flight.html, open as for a subscriber`);
-    ok(await until(() => document.querySelectorAll('[data-fly]').length === 7 && !document.querySelector('.locked')), `${at} the start screen: seven free starts, no lock`);
-    await shot('2-start');
-    await press(fr().locator('a[href="#missions"][data-nav]').first());
-    const lad = await until(() => { const n = document.querySelectorAll('.fl-mis').length; return n > 5 && { n, sub: document.querySelector('.fl-start').dataset.sub }; });
-    ok(lad && lad.sub === 'missions', `${at} the ladder shows ${lad && lad.n} missions`); await shot('3-missions');
-    await press(fr().locator('a.fl-mis[href]').first());
-    const words = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')).flight_game, probe = []; (function dig(o) { if (typeof o === 'string') { if (/[\u0600-\u06ff]/.test(o) && !/\{/.test(o) && o.length > 40) probe.push(o); } else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { if (!/_en$/.test(k)) dig(v); }); })(words);
-    const brief = await until((list) => { const t = document.querySelector('.fl-start[data-sub="brief"]')?.textContent || ''; const n = list.filter((x) => t.includes(x)).length; return n && { n }; }, probe);
-    ok(brief, `${at} the first mission's briefing shows the subscriber's own words (${brief ? brief.n : 0} of the texts on it)`); await shot('4-briefing');
-    // ---- the cockpit: a switch by a real click
-    await fr().evaluate(() => { location.hash = ''; }); await pg.waitForTimeout(500);
-    await press(fr().locator('[data-enter]'));
-    ok(await until(() => window.__flight.ready && (typeof window.__flight.ready === 'function' ? window.__flight.ready() : true) && document.querySelector('.fl-stage canvas'), null, 90000), `${at} the live cockpit opens`);
+    const home = await fr().evaluate(() => { const c = document.querySelector('#tp .ck3Home'); return { n: document.querySelectorAll('.ck3Home').length, old: document.querySelectorAll('[data-game],.gmBox,#gmNav,a[href*="flight.html"]').length, btn: c ? [...c.querySelectorAll('button')].map((b) => b.dataset.ck3).join() : '', ac: S.ac + '/' + [...document.querySelectorAll('.top .seg button[aria-pressed="true"]')].map((b) => b.textContent.replace(/\D/g, '')).join(), bar: document.querySelectorAll('#uiNav #g-ck').length }; });
+    ok(home.n === 1 && !home.old && home.btn === 'explore,fly' && home.bar === 1 && home.ac === 'c172/172', `${at} Home has one card to the cockpit and one button in the navigation (${JSON.stringify(home)})`);
+    // ---- the cockpit, in the app: a subscriber's, with no server
+    const box = () => pg.frames().find((f) => f.parentFrame() === fr() && f.url().startsWith('blob:')), inn = async (fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { try { const v = await box().evaluate(fn, arg); if (v) return v; } catch {} if (Date.now() - t0 > ms) return null; await pg.waitForTimeout(150); } };
+    await press(fr().locator('[data-ck3="explore"]'));
+    ok(await inn(() => !!(window.__flight && window.__flight.paid && window.__ck && window.__ck.state().ready)) && file() === 'index.html', `${at} the card opens the live cockpit inside the app, open as for a subscriber`);
+    ok(await fr().evaluate(() => { const r = CK3.el.getBoundingClientRect(), d = CK3.fr.contentDocument, s = (q) => [...d.querySelectorAll(q)].some((x) => x.getClientRects().length); return d.documentElement.classList.contains('emb') && !s('header.rv-top') && !s('main h1') && !s('.disclaimer') && !s('.toolbar.ckOut') && r.height > innerHeight * 0.6; }), `${at} its own header, title and notice are not shown there`);
     await pg.waitForTimeout(2500);
-    const F = fr(), drv = { evaluate: (f, x) => F.evaluate(f, x), click: (q) => F.click(q), locator: (q) => F.locator(q), waitForFunction: (f, x, o) => F.waitForFunction(f, x, o), waitForTimeout: (n) => pg.waitForTimeout(n), keyboard: pg.keyboard, mouse: pg.mouse, touchscreen: pg.touchscreen };   // the frame fills the viewer, so its points are the page's
-    await shot('5-cockpit');
+    const F = box(), off = await fr().evaluate(() => { const r = CK3.fr.getBoundingClientRect(); return { x: r.left, y: r.top }; });   // the points of the page inside, on the screen: the app's bars are around it
+    const drawer = async (open) => { if (await F.evaluate(() => { const p = document.querySelector('.fl-panel'); return !!p && !p.hidden; }) !== open) { await press(F.locator('[data-panel]')); await pg.waitForTimeout(350); } };
+    // the views of the cockpit are in its drawer («اللوحة»): opened for the choice and closed again, as a student does
+    const drv = { evaluate: (f, x) => F.evaluate(f, x), click: async (q) => { const d = q.startsWith('.fl-presets'); if (d) await drawer(true); await press(F.locator(q)); if (d) await drawer(false); }, locator: (q) => F.locator(q), waitForFunction: (f, x, o) => F.waitForFunction(f, x, o), waitForTimeout: (n) => pg.waitForTimeout(n), keyboard: pg.keyboard, mouse: { click: (x, y) => pg.mouse.click(x + off.x, y + off.y), move: (x, y) => pg.mouse.move(x + off.x, y + off.y), down: () => pg.mouse.down(), up: () => pg.mouse.up() }, touchscreen: { tap: (x, y) => pg.touchscreen.tap(x + off.x, y + off.y) } };
+    await shot('2-cockpit');
     const bat = CONTROLS.find((c) => c.id === 'master_bat'), t = await ck.findTarget(drv, bat), s0 = await ck.sw(drv, bat.state_key);
     if (t) { await ck.tap(drv, { touch }, t); if (await ck.sw(drv, bat.state_key) === s0) { await ck.throughChooser(drv, bat); const tile = await ck.tileOf(drv, bat); if (tile) await tile.click(); else { const o = F.locator(`.fl-sheet .fl-sec[data-id="master_bat"] button:not([aria-pressed="true"])`); if (await o.count()) await o.first().click(); } } await pg.waitForTimeout(1500); }
-    const s1 = await ck.sw(drv, bat.state_key); ok(t && s0 !== null && s1 !== s0, `${at} a real ${touch ? 'tap' : 'click'} moves the battery master switch (${s0} → ${s1})`); await ck.closeAll(drv); await shot('6-switch');
-    await fr().evaluate(() => history.back()); await until(() => document.querySelector('.fl-start'));
-    // ---- a free flight: in the air, the time runs, the page flies
-    await press(fr().locator('[data-fly]').nth(await fr().evaluate(() => { const l = [...document.querySelectorAll('[data-fly]')]; const i = l.findIndex((x) => /air|cruise|final|downwind/.test(x.dataset.fly)); return i < 0 ? l.length - 1 : i; })));
-    const fl0 = await until(() => { try { const s = window.__sim.state(); return document.querySelector('.fl-stage canvas') && s && s.t > 0 && { t: s.t }; } catch { return null; } }, null, 90000);
-    await pg.waitForTimeout(4000); const fl1 = await fr().evaluate(() => { const s = window.__sim.state(); return { t: s.t, keys: Object.keys(s).slice(0, 12), alt: s.alt_ft ?? s.alt ?? null }; });
-    ok(fl0 && fl1.t - fl0.t > 0.5, `${at} free flight runs in the frame (${fl0 && (fl1.t - fl0.t).toFixed(1)} s flown in 4 s on this software-drawn host)`); await shot('7-flight');
-    await fr().evaluate(() => history.back()); await until(() => document.querySelector('.fl-start'));
-    // ---- back to the app: its Cessna cockpit
-    await fr().evaluate(() => { const a = document.querySelector('.fl-start a[href="index.html#c172-cockpit"]'); a.click(); });
-    const back = await until(() => typeof S === 'object' && S.ac === 'c172' && S.tab === 'ckpt' && { card: document.querySelectorAll('[data-game]').length });
-    ok(back && back.card === 1 && file() === 'index.html', `${at} «القمرة المسطّحة» opens the app's Cessna cockpit`); await shot('8-app-cockpit');
+    const s1 = await ck.sw(drv, bat.state_key); ok(t && s0 !== null && s1 !== s0, `${at} a real ${touch ? 'tap' : 'click'} moves the battery master switch (${s0} → ${s1})`); await ck.closeAll(drv); await shot('3-switch');
+    // ---- away and back: the same cockpit, that switch as it was left
+    await fr().evaluate(() => setTab('learn')); await pg.waitForTimeout(600); await fr().evaluate(() => ck3Open({ view: 'explore' })); await pg.waitForTimeout(600);
+    ok(box() === F && await ck.sw(drv, bat.state_key) === s1, `${at} after another section the cockpit is as it was left`);
+    // ---- a free flight: in the air, the time runs; in another section it waits
+    await fr().evaluate(() => ck3Open({ view: 'fly', start: 'final' })); const now = () => F.evaluate(() => window.__sim.state().t), fl0 = await inn(() => { const c = window.__ck.state(), s = window.__sim.state(); return c.view === 'fly' && c.start === 'final' && s && s.t > 0 && { t: s.t }; });
+    await pg.waitForTimeout(4000); const fl1 = await now(); ok(fl0 && fl1 - fl0.t > 0.5 && await fr().evaluate(() => S.tab === 'fly' && location.hash === '#c172-fly-final'), `${at} free flight runs in the frame (${fl0 && (fl1 - fl0.t).toFixed(1)} s flown in 4 s on this software-drawn host)`); await shot('4-flight');
+    await fr().evaluate(() => setTab('home')); await pg.waitForTimeout(500); const w0 = await now(); await pg.waitForTimeout(1500); ok(await now() === w0, `${at} the flight waits while the reader is in another section`);
+    // ---- the ladder and a briefing with the subscriber's own words
+    await fr().evaluate(() => ck3Open({ screen: 'missions' })); const lad = await inn(() => { const n = [...document.querySelectorAll('.fl-mis')].filter((x) => x.getClientRects().length).length; return n > 5 && { n }; }, null, 20000); ok(lad, `${at} the ladder shows ${lad && lad.n} missions`); await shot('5-missions');
+    if (lad) await press(F.locator('.fl-mis[href]').first());
+    const words = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')).flight_game, probe = []; (function dig(o) { if (typeof o === 'string') { if (/[\u0600-\u06ff]/.test(o) && !/\{/.test(o) && o.length > 40) probe.push(o); } else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { if (!/_en$/.test(k)) dig(v); }); })(words);
+    const brief = await inn((list) => { const t = document.body.innerText.replace(/\s+/g, ' '), n = list.filter((x) => t.includes(x.replace(/\s+/g, ' '))).length; return n && { n }; }, probe, 20000);
+    ok(brief, `${at} the first mission's briefing shows the subscriber's own words (${brief ? brief.n : 0} of the texts on it)`); await shot('6-briefing');
+    // ---- the way out
+    await pg.goBack().catch(() => {}); const back = await until(() => !CK3.on && S.tab === 'home', null, 5000); ok(back && file() === 'index.html', `${at} back leaves to the section before`); await shot('7-back');
+    // ---- the page alone: to the app at the same place, before its own scripts run
+    await pg.goto(`${URL0}/viewer?to=${encodeURIComponent('flight.html#fly-final')}`); ok(await until(() => typeof CK3 === 'object' && CK3.on && location.hash === '#c172-fly-final') && await inn(() => { const s = window.__ck && window.__ck.state(); return s && s.view === 'fly' && s.start === 'final'; }), `${at} flight.html#fly-final opens the app with that flight`);
     // ---- the other two pages
-    for (const [f, sel] of [['c172.html', '#v3d canvas'], ['lessons.html', '.rv-list a']]) { await pg.goto(`${URL0}/viewer?to=${f}`); ok(await until((q) => document.querySelector(q), sel) && await fr().evaluate(() => !!document.querySelector('a[href="flight.html"]')), `${at} ${f} opens, with the way to the game`); if (f === 'c172.html') await pg.waitForTimeout(1500); await shot(`9-${f.slice(0, -5)}`); }
+    for (const [f, sel] of [['c172.html', '#v3d canvas'], ['lessons.html', '.rv-list a']]) { await pg.goto(`${URL0}/viewer?to=${f}`); ok(await until((q) => document.querySelector(q), sel) && await fr().evaluate(() => !!document.querySelector('a[href="index.html#c172-cockpit"]') && !document.querySelector('a[href^="flight.html"]')), `${at} ${f} opens, with the way to the cockpit in the app`); if (f === 'c172.html') await pg.waitForTimeout(1500); await shot(`9-${f.slice(0, -5)}`); }
     const out = net;
     ok(!out.length, `${at} nothing asked from another host or a server ${out.slice(0, 3).join(' ')}`);
     ok(!errs.length, `${at} no console error ${[...new Set(errs)].slice(0, 5).join(' | ')}`);

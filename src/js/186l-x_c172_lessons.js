@@ -325,8 +325,8 @@ function c7lPartsView(l){
   return {P,ar:v.ar};
 }
 /* ---- links inside a lesson: render.mjs writes the /c172/ site addresses (show3d: /c172/?parts=a,b&mode=m#viewer; cockpit:
-   /c172/cockpit/?hl=a,b&panel=p). In the app they act here: data-c7parts (+ data-c7mode) → c7ShowParts (186j: the Cessna, the Parts tab,
-   the part selected), data-c7hl (+ data-c7panel) → c7Cockpit (186k: the Cessna's Cockpit tab, those hotspots lit). The address that
+   /?ac=c172&tab=ckpt&hl=a,b&panel=p). In the app they act here: data-c7parts (+ data-c7mode) → c7ShowParts (186j: the Cessna, the Parts tab,
+   the part selected), data-c7hl (+ data-c7panel) → c7Cockpit (186k, 186t: the Cessna's cockpit, those hotspots lit). The address that
    stays on the link is this copy's own page for a new tab: the website keeps /c172/…; a Claude copy with Cessna pages (window.BIRJIS_C172,
    c7Where 191) gets its viewer, <hub>#parts=…, and no cockpit page (it has none); the plain copy has no page, so href="#". */
 function c7lLinks(h){

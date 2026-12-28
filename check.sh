@@ -54,6 +54,7 @@ step pool    15 'node tests/codes_test.mjs'   # activation codes (config/access.
 step pool    60 'node tests/acct_page_test.js'
 step pool   100 'node tests/codes_page_test.mjs'   # the codes from end to end in a browser with the real server functions: the owner makes one, a student signs up, wrong / right / used / revoked code, the tries limit, a batch
 step pool    90 'node tests/c172_test.js'
+step pool   150 'node tests/cockpit_shell_test.js'   # the Cessna's one 3D cockpit inside the app: every way in ends in the one frame with the right route, kept while the sections change, back, theme, language, nothing over it, the old one only with ?flat=1 (dist/claude and dist/site, a stub in the frame)
 step pool   300 'node tests/c172_app_test.js'   # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
 step first   10 'node tools/pages/review_book.mjs'   # the owner's private review copy (local only, never deployed): the labs test opens its app
 step pool    40 'node tests/cessna_lessons_test.js'   # every library lesson rewritten for the Cessna (done in lesson-class.json): no airliner, no bad reading at any slider's end, no cut or crowded text in the drawing, English complete, its button shows Cessna parts

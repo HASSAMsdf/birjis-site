@@ -59,8 +59,8 @@ async function browser(first) {
   const b = await pw.chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   async function open(w, p, { signed = false, wait, what, status = 200 } = {}) {
     const mob = w < 1000, ctx = await b.newContext({ viewport: { width: w, height: mob ? 844 : 800 }, isMobile: mob, hasTouch: mob, deviceScaleFactor: SHOTS ? 2 : 1 }), pg = await ctx.newPage(), errs = [], tag = `${p} at ${w}`; let navs = 0;
-    pg.on("pageerror", (e) => errs.push("error: " + String(e).slice(0, 160))); pg.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text().slice(0, 160) + " " + (m.location().url || "").slice(0, 90)); }); pg.on("framenavigated", (f) => { if (f === pg.mainFrame()) navs++; });
-    if (local) { await pg.route("**/api/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"error":"signin"}' })); await pg.route("**/api/auth/me", (r) => r.fulfill({ status: 200, contentType: "application/json", body: signed ? IN : ME })); await pg.route("**/api/progress", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" })); }
+    pg.on("pageerror", (e) => errs.push("error: " + String(e).slice(0, 160))); pg.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text().slice(0, 160) + " " + (m.location().url || "").slice(0, 90)); }); pg.on("request", (q) => { if (q.isNavigationRequest() && q.frame() === pg.mainFrame()) navs++; });   // pages asked for: a changed hash inside the app is not one
+    if (local) { await pg.route("**/api/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"error":"signin"}' })); await pg.route("**/api/auth/me", (r) => r.fulfill({ status: 200, contentType: "application/json", body: signed ? IN : ME })); await pg.route("**/api/progress", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); }
     try {
       const r = await pg.goto(U + p, { waitUntil: "load", timeout: 60000 }); ok(r && r.status() === status, `${tag}: the answer is ${r && r.status()}, not ${status}`);
       if (wait && r && r.status() === status) await pg.waitForFunction(wait, null, { timeout: 45000 }).catch(() => ok(false, `${tag}: ${what} did not appear in 45 s`)); await pg.waitForTimeout(400);
@@ -87,7 +87,10 @@ async function browser(first) {
     for (const p of [lesson, part]) if (p) jobs.push([w, p.replace(/index\.html$/, "")]);
     jobs.push([w, "/no-such-page/", { status: 404 }]);
   }
-  for (const p of BASE.slice(1)) jobs.push([390, p, p === "/c172/flight/" ? { wait: "document.body.innerText.length>80", what: "the flight page" } : {}]);
+  // the two cockpit pages open inside the app (tools/pages/cockpit_head.mjs); ?solo=1 and ?flat=1 keep them pages of their own
+  const CK = /cockpit|flight/, inApp = { signed: true, wait: 'location.pathname==="/"&&!!document.querySelector("#ckLive.on iframe")', what: "the cockpit inside the app" };
+  for (const p of BASE.slice(1)) if (!CK.test(p)) jobs.push([390, p]); else if (local) jobs.push([390, p, inApp]);
+  jobs.push([390, "/c172/flight/?solo=1", { wait: "document.body.innerText.length>80", what: "the flight page" }], [390, "/c172/cockpit/?flat=1"]);
   const heavy = jobs.filter((j) => j[2]?.wait), light = jobs.filter((j) => !j[2]?.wait), run = async (q) => { for (let j; (j = q.shift());) await open(...j); };
   await Promise.all([run(heavy), run(light)]);   // two pages at a time: the 3D ones one after the other
   await b.close(); srv?.close(); console.log(`browser: ${U}: ${2 + BASE.length} addresses opened, the main ones at 390 and 1280 px`);

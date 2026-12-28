@@ -11,6 +11,7 @@ import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, factOut, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
 import { viewerValues } from "../legacy/c172_gen.mjs";   // the /c172/ viewer gets only its own rows of data/c172s-training-values.json
+import { flightHead, flatHead, unlessGone } from "./cockpit_head.mjs";   // the two cockpit pages open inside the app
 import { flightData } from "./flight_data.mjs";   // the live cockpit gets data/*.json without the source notes no page code reads (ق207)
 // PAGES_OUT (tests only: security_test builds the pages with drafts into a temporary folder) replaces dist/site; it must hold an index.html and
 // a _headers file, and the assets are bundled in a folder next to it instead of build/v2
@@ -68,15 +69,17 @@ const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [50
   f.push("@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}"); return f.join(""); };
 // the error card's buttons and the service worker's registration (tools/rescue/rescue.js), inline in every page of the site
 const RESCUE = esbuild.transformSync(fs.readFileSync(path.join(ROOT, "tools/rescue/rescue.js"), "utf8"), { minify: true, target: "es5", charset: "utf8", legalComments: "none" }).code.trim();
-function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs }) {
-  const canon = URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
+// head: the first script of a page that opens inside the app instead (cockpit_head.mjs): its canonical address is then the app's, and its own
+// scripts wait for that script's word
+function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs, head = "" }) {
+  const canon = head ? URL0 : URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(t)}</title>
+${head ? head + "\n" : ""}<title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${esc(canon)}">`}
 <meta name="theme-color" content="#09090B">
@@ -92,7 +95,7 @@ ${styles.map((c) => `<link rel="stylesheet" href="${ASSET}${c}">\n`).join("")}${
 <script>${RESCUE}</script>
 <script src="${ASSET}site-data.js" defer></script>
 <script type="module" src="${ASSET}common.js"></script>
-${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}
+${scripts.map((s) => (head ? unlessGone(ASSET + s) : `<script type="module" src="${ASSET}${s}"></script>`)).join("\n")}
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -113,7 +116,7 @@ ${SOCIAL.length ? `<div><strong>تابعنا</strong><ul>${SOCIAL.map(([n, u]) =
 }
 const write = (p, html) => { const f = path.join(OUT, p.replace(/^\//, ""), p.endsWith(".html") ? "" : "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const PUBLIC = [];   // sitemap
-const add = (p, html, prio = "0.6") => { write(p, html); PUBLIC.push([p, prio]); };
+const add = (p, html, prio = "0.6") => { write(p, html); if (prio) PUBLIC.push([p, prio]); };   // prio null: a page that sends its visitors on, not in the sitemap
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
 // lesson pages live at lowercase paths (/c172/lessons/engineer/e001/): Netlify answers an uppercase path with a 301 to the lowercase one,
 // so the canonical, og:url, sitemap and every link use it (the JSON-LD names no lesson URL). Ids stay uppercase in the APIs, the content and data-lesson.
@@ -134,20 +137,19 @@ const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم 
 <p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
 <details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items">${PCAT.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
 <p class="muted" style="font-size:13px">المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم.</p></section>`;
-add("/c172/", page({ title: `سيسنا 172 لطلبة الطيران: ${lessonsN(["engineer", "pilot"])} و${PARTS_N} تفاعلية`, desc: `سيسنا 172 في بيرجس لطلبة الطيران: ${lessonsN(["engineer", "pilot"])} بمسارَي المهندس والطيار، و${PARTS_N} على مجسّم ثلاثي الأبعاد، وقمرة G1000 NXi-style وكلاسيكية تفاعلية.`, p: "/c172/",
+add("/c172/", page({ title: `سيسنا 172 لطلبة الطيران: ${lessonsN(["engineer", "pilot"])} و${PARTS_N} تفاعلية`, desc: `سيسنا 172 في بيرجس لطلبة الطيران: ${lessonsN(["engineer", "pilot"])} بمسارَي المهندس والطيار، و${PARTS_N} على مجسّم ثلاثي الأبعاد، وقمرة G1000 NXi-style تفاعلية.`, p: "/c172/",
   scripts: entries.includes("viewer/main.js") ? ["viewer/main.js"] : [],
   jsonld: { "@context": "https://schema.org", "@type": "Course", name: "سيسنا 172 — بيرجس", description: c172.summary_ar, inLanguage: "ar", provider: { "@type": "Organization", name: "بيرجس", url: URL0 },
     hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "P1Y" } },
   body: `<section class="hero">${SECTIONS.length > 1 ? '<span class="eyebrow rv">القسم 1</span>' : ""}<h1 class="rv" style="--i:1">سيسنا 172 من الداخل والخارج</h1>
 <p class="lead rv" style="--i:2">لطلبة الطيران: مجسّم ثلاثي الأبعاد عليه ${PARTS_N} مسمّاة، و${lessonsN(["engineer", "pilot"])} بمسارَي المهندس والطيار، وقمرة تتعلم فيها كل زر. الدروس وتفاصيل القطع تنفتح بكود تفعيل.</p>
-<div class="toolbar rv" style="--i:3"><a class="btn" href="#viewer">شغّل المجسّم ثلاثي الأبعاد</a><a class="btn ghost" href="/?ac=c172">افتح في التطبيق</a><a class="btn ghost" href="/c172/lessons/#engineer">دروس المهندس (${CAT.engineer.length})</a><a class="btn ghost" href="/c172/lessons/#pilot">دروس الطيار (${CAT.pilot.length})</a><a class="btn ghost" href="/c172/cockpit/">القمرة</a><a class="btn ghost" href="/c172/parts/">القطع</a></div>
+<div class="toolbar rv" style="--i:3"><a class="btn" href="#viewer">شغّل المجسّم ثلاثي الأبعاد</a><a class="btn ghost" href="/?ac=c172">افتح في التطبيق</a><a class="btn ghost" href="/c172/lessons/#engineer">دروس المهندس (${CAT.engineer.length})</a><a class="btn ghost" href="/c172/lessons/#pilot">دروس الطيار (${CAT.pilot.length})</a><a class="btn ghost" href="/#c172-cockpit">القمرة</a><a class="btn ghost" href="/c172/parts/">القطع</a></div>
 ${Object.keys(LESSONS).some(lessonVisible) ? "" : '<p class="muted">الدروس قيد المراجعة: عناوينها ظاهرة الآن، وتُفتح بعد أن يراجعها مهندس أو طيار مؤهل.</p>'}</section>
 ${viewerBlock}
 <h2>مساراتك</h2><div class="grid">
 <a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">${lessonsN(["engineer"])} في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">${modsN("engineer")}</span></a>
 <a class="card rv" style="--i:2;text-decoration:none;color:inherit" href="/c172/lessons/#pilot"><h3>مسار الطيار</h3><p class="muted">${lessonsN(["pilot"])} من الديناميكا الهوائية إلى الطوارئ، مرتبة على مهام ACS للطيار الخاص.</p><span class="chip">${modsN("pilot")}</span></a>
-<a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/c172/cockpit/"><h3>القمرة التفاعلية</h3><p class="muted">لوحة G1000 NXi-style بنسختيها، ولوحة كلاسيكية، واستكشاف واختبار وقائمة فحص ومحاكاة وأعطال.</p></a>
-${entries.includes("flight/main.js") ? '<a class="card rv" style="--i:4;text-decoration:none;color:inherit" href="/c172/flight/"><h3>القمرة الحيّة (تجريبي)</h3><p class="muted">قمرة ثلاثية الأبعاد تعمل فيها المفاتيح والمقابض والراديو والطيار الآلي الأساسي ومفاتيح الشاشتين وصفحاتهما. بداية لعبة الطيران.</p><span class="chip">تجريبي</span></a>\n' : ""}</div>
+<a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/#c172-cockpit"><h3>القمرة والطيران</h3><p class="muted">قمرة واحدة ثلاثية الأبعاد بشاشتَي G1000 NXi-style، تعمل فيها المفاتيح والمقابض والراديو والطيار الآلي: استكشاف واختبار وقائمة فحص ومحاكاة وأعطال، ومنها تطير.</p></a></div>
 <h2>عندك كود؟</h2><div class="grid">${secCard(c172, 0)}</div>` }), "0.9");
 
 // ---------- lessons catalog + pages
@@ -205,13 +207,15 @@ ${fn ? `<p class="lead">${fn}</p>` : ""}
 <section id="askBox" class="card" data-ctx="${esc(`قطعة سيسنا 172: ${c.name_ar} (${c.name_en})`)}" style="margin-top:24px"><h2 style="margin-top:0">اسأل ميسلون عن هذه القطعة</h2><form><textarea name="q" rows="3" maxlength="600" dir="auto" class="search" style="max-width:100%;width:100%" aria-label="سؤالك"></textarea><div class="toolbar"><button class="btn">اسأل</button></div></form><p class="ans" aria-live="polite"></p></section>
 <p class="disclaimer">${esc(DISCLAIMER)}</p></article>` }), "0.5"); }
 
-// ---------- cockpit page
-add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/",
+// ---------- the cockpit's two pages: the cockpit itself is inside the app (/#c172-cockpit). /c172/flight/ is the page the app shows in its frame
+// (?embed=1), /c172/cockpit/ the old flat cockpit (?flat=1); opened alone, both go to the app (cockpit_head.mjs), so neither is in the sitemap
+const TO_APP = '<noscript><p class="err">القمرة تحتاج JavaScript وتفتح داخل التطبيق: <a href="/#c172-cockpit">افتح القمرة</a>.</p></noscript>';
+add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/", head: flatHead(),
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
-  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${entries.includes("flight/main.js") ? '<p><a class="btn ghost" href="/c172/flight/">القمرة الحيّة (تجريبي)</a></p>' : ""}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
-if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والطيران الحر ينفتح بكود.", p: "/c172/flight/",
+  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${TO_APP}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), null);
+if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والطيران الحر ينفتح بكود.", p: "/c172/flight/", head: flightHead("/"),
   scripts: ["flight/main.js"], styles: ["flight/flight.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
-  body: `<h1>القمرة الحيّة ولعبة الطيران</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app"><noscript><p class="err">القمرة الحيّة تحتاج JavaScript. جرّب <a href="/c172/cockpit/">القمرة المسطّحة</a>.</p></noscript></div>` }), "0.7");
+  body: `<h1>القمرة الحيّة ولعبة الطيران</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
 function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";
