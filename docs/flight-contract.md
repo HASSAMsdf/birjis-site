@@ -180,7 +180,8 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   neighbours would overlap at the current camera, their group gets one target that opens the bottom sheet with a big button per
   element. Positions are recomputed only when the camera or the viewport changes.
 - A tap on a toggle, rotary step or momentary key acts at once and shows the card (name and live state). Knobs, levers, the throttle
-  and the mixture open the bottom sheet (big slider or − / + buttons); a vertical drag on a knob turns it. `touch-action: none` and
+  and the mixture open the bottom sheet (big slider or − / + buttons). A press on a control in the scene and a drag moves it (`drag3d.js`, the section «The hand on
+  the 3D controls» at the end). `touch-action: none` and
   `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
 - Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, mfd (since B5), switches, pedestal, fuel, and the derived yoke view; a
@@ -3422,3 +3423,20 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
 - m8: the time at a checkpoint passed outside its ring is the last time it came abeam of the first leg (`S.cp.ab`), not the closest approach.
 - A takeoff given up in the air (phase `climb`, the heading never more than `game.mission.leg_align_deg` off the departure runway's, down and
   slow on that runway, same heading) goes back to the phase `takeoff`; its touchdown is not kept. `S.away` marks a turn away: then it is a landing.
+
+## The hand on the 3D controls, and what drives the drawn parts (cockpit-real, lane R2)
+- `site/v2/flight/drag3d.js`: `grabKind(c)` says which rows a drag moves (`wheel`, `pedals`, `pull`, `latch`, `lever`, `rim`, `knob`; null = a tap only:
+  the ignition key, the fuel selector, the switches, the keys, the breakers). `mover(kind, c, G, v)` and `knobTurn(G)` turn pixels into a value (pure, Node:
+  `tests/sim/drag3d.test.mjs`); `G = cockpit.grip(id, camera, w, h, x, y)` is where the part's travel lies on the screen now.
+- The wheel: down = pull, up = push, sideways = roll, as the touch pad's, and it springs back with `input.spring_tau_s`. A pedal pushed up on the screen goes
+  forward; its upper 40 % is its toe brake when the whole pedal is in sight and at least 64 px high. The trim wheel's near side goes with the finger (up = forward =
+  nose down). Knobs: 12 px a click up or down, or round the knob after a third of a turn. A handle with two places changes over at half its way.
+- `createHits(..., { onGrab(ids, ev) → bool })` replaces `onDrag`: asked at the press; true = this press belongs to a control, so the head look does not start.
+  The scene itself asks the same for a control without a button (`S.grab.down(null, e)`). A press that moves 10 px or less is a tap, as before.
+- Where the values go: the wheel and the pedals through `S.ctl.hand` (as the touch controls, so the keyboard, the pads and the hand never fight), the levers through
+  `sys.set`, a knob's clicks through `input("turn")`. Limits, detents, the checklist and the logbook see them as they see the page's own controls.
+- Let go by a lifted finger, `pointercancel`, a lost window, a hidden page, a new place or a new panel. Not in the quiz, nor under a panel or the crash card.
+- `cockpit.update(sw, out, { servo })`: the drawn wheel stands at the pilot's hand plus the autopilot's servos (`loop.servo`), within ±1. `parts3d.js` draws the parts,
+  `yokegeo.js` has the wheel's outline (rows `ck.yoke_*`) for the drawing, the pick boxes and the keys on its grips. `tests/sim/moving_parts.test.mjs` drives the
+  six moving controls from `sys.set` to the drawn part's place, and checks that the pick boxes cover what is drawn.
+- `__flight.spot(id, role, point, copy)` → the page place of a point of a drawn part and what a press there is on; `__flight.hand()` → the controls held now.

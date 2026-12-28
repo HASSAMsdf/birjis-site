@@ -2,9 +2,10 @@
 // of data/cockpit-controls.json as an instanced 3D part that moves with sys.sw, the yokes and the pedals, the screens fed by
 // displays.js, the cabin shell, and the highlight copies. WebGLRenderer, plain ES module, no DOM besides canvases.
 //
-//   const cp = createCockpit({ P, controls, variant, quality, lights })
+//   const cp = createCockpit({ P, controls, variant, quality, detail, lights })     detail "low" = fewer sides on the drawn controls (a phone)
 //   scene.add(cp.group)                     the cockpit frame (layout.js): +x right, +y up from the cabin floor, +z towards the pilot
-//   cp.update(sys.sw, sys.out, { dt, held }) → true when something moved or lit (held = sys.held: a key held down stays pressed)
+//   cp.update(sys.sw, sys.out, { dt, held, servo }) → true when something moved or lit (held = sys.held: a key held down stays pressed;
+//                                           servo = the autopilot's { elevator, aileron } shares: the drawn wheel follows them)
 //   cp.setScreens(displays)                 { pfd, mfd, gi275, standby, compass, aoa } canvases (createDisplays() returns them)
 //   cp.markDirty(displays.tick(now, view))  uploads only the screens that were redrawn
 //   cp.setVariant("2017-2022" | "2023+")    the standby instruments of each variant (repaints the panel)
@@ -615,6 +616,38 @@ export function createCockpit(opts = {}) {
     return hits.filter((h) => h.t <= tMin + 0.003).sort((a, b) => a.a - b.a)[0].id;
   }
 
+  // where a control's travel lies on the screen, for the hand that drags it from x, y (drag3d.js): in CSS px of the scene
+  //   the wheel { span } its width · a pedal { side, h, t, heel } which one (−1 left), its height, where along it the hand took it (0 hinge,
+  //   1 toe), whether its foot is in sight
+  //   a push-pull knob, the flap lever { a, b } its two ends (pushed in → pulled out, 0 → FULL) · the trim wheel { a, b } the way of its
+  //   near side for +1 of trim · a knob { c, clickDeg } its centre. null = not to be seen
+  function grip(id, camera, cssW, cssH, x, y) {
+    const e = els.get(id); if (!e || !e.ok || !e.boxes.some((b) => b.length)) return null;
+    group.updateWorldMatrix(true, false); camera.updateMatrixWorld();
+    _vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(group.matrixWorld);
+    const px = (m, a, b, z) => { _v3.set(a, b, z).applyMatrix4(m); _v4.set(_v3.x, _v3.y, _v3.z, 1).applyMatrix4(_vp); return _v4.w > 1e-6 ? [((_v4.x / _v4.w + 1) / 2) * cssW, ((1 - _v4.y / _v4.w) / 2) * cssH] : null; };
+    const far = (p) => (p ? Math.hypot(p[0] - x, p[1] - y) : Infinity), c = e.c, least = (list, f) => list.reduce((a, b) => (f(b) < f(a) ? b : a));
+    if (c.art === "yoke") {
+      const both = e.boxes.map((_, k) => { const m = yokeM(k), h = L.yoke(k).width / 2; return { c: px(m, 0, 0, 0), l: px(m, -h, 0, 0), r: px(m, h, 0, 0) }; }).filter((q) => q.c && q.l && q.r);
+      if (!both.length) return null;
+      const q = least(both, (w) => far(w.c)); return { span: Math.hypot(q.r[0] - q.l[0], q.r[1] - q.l[1]) };
+    }
+    if (c.art === "pedals") {
+      const all = e.slots.filter((s) => s.kind === "pedal").map((s) => { const a = px(s.matrix, 0, 0, 0), b = px(s.matrix, 0, pedInfo.h, 0); return a && b ? { side: s.role === "pedL" ? -1 : 1, a, b, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] } : null; }).filter(Boolean);
+      if (!all.length) return null;
+      const q = least(all, (w) => far(w.m)), u = [q.b[0] - q.a[0], q.b[1] - q.a[1]], h = Math.hypot(...u) || 1;
+      return { side: q.side, h, heel: q.a[1] < cssH - 8 && q.a[1] > 0, t: ((x - q.a[0]) * u[0] + (y - q.a[1]) * u[1]) / (h * h) };
+    }
+    const k = least(e.frames.map((_, i) => i), (i) => far(px(baseOf(e, i), 0, 0, 0))), m = baseOf(e, k), f = e.frames[k], ends = (a, b) => (a && b ? { a, b } : null);
+    if (c.art === "flap_lever") { const r = L.rect(c), at = (i) => px(m, 0, -(L.flapDetentV(c, i) - r[1]) * f.k, flapZ); return ends(at(0), at(c.positions.length - 1)); }
+    if (c.art === "trim_wheel") {
+      const R = f.h / 2, z = trimOut * R, a = px(m, 0, 0, z), b = px(m, 0, -0.005, z); if (!a || !b) return null;
+      const s = (trimTurns * 2 * Math.PI * R) / 0.005; return { a, b: [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s] };
+    }
+    const far1 = L.travel(c); if (far1) { const z = knobOf(c, f)[2]; return ends(px(m, 0, 0, z), px(m, 0, 0, z + far1)); }
+    const o = px(m, 0, 0, knobH); return o ? { c: o, clickDeg: clickRad / D2R } : null;
+  }
+
   // the camera presets that look at the panel hide both yokes (and the keys on them), as the eye preset shows them
   function setYokesHidden(on) {
     on = !!on; if (on === yokesHidden) return false; yokesHidden = on;
@@ -640,7 +673,7 @@ export function createCockpit(opts = {}) {
     group, layout: L, ids: elements.map((e) => e.id),
     get variant() { return L.variant; },
     get yokesHidden() { return yokesHidden; },
-    update, setScreens, markDirty, setVariant, setHighlight, setYokesHidden, screenRects, pick, repaint, stats, dispose,
+    update, setScreens, markDirty, setVariant, setHighlight, setYokesHidden, screenRects, pick, grip, repaint, stats, dispose,
     lightLevels: () => ({ ...levels, lights: { stby: stbyLight.intensity, compass: compassLight.intensity, chart: chart.intensity } }),
     highlights: () => Object.fromEntries(HIGHLIGHT_KINDS.map((k) => [k, [...hl[k]]])),
     // for tests: the instance matrices (column-major arrays) and the lamp colours of an element's parts

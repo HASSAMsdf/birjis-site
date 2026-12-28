@@ -11,11 +11,11 @@
 //             or the viewport changes. Buttons are reused between layouts, so a focused button keeps its focus.
 //   Optional extras (all may be left out): onDown(id, ev) / onUp(id, ev) on a pointer press of a one-element target (to hold PTT or
 //   START from the scene); onHover(id | null, ev) when the mouse or the keyboard focus enters or leaves a one-element target (to light
-//   its emissive: the contract lights the element itself, never an overlay); onDrag(id, { dx, dy, phase: "start"|"move"|"end" }, ev)
-//   for a knob ("a vertical drag on a knob turns it"): with onDrag a press on a knob target does not bubble, so the head look does
-//   not start from a knob. Without it every pointer event bubbles to the layer's ancestors (the camera rig can listen there).
+//   its emissive: the contract lights the element itself, never an overlay); onGrab(ids, ev) → bool is asked at a
+//   pointer press: true = a drag from here moves one of these controls (drag3d.js takes the pointer from the window), so the press does
+//   not bubble and the head look does not start from it. Without it every pointer event bubbles to the layer's ancestors.
 //   A press that moves more than DRAG_PX before it is released is a drag, not a tap: it activates nothing; onSlide(id | null, ev) is
-//   told the moment it becomes one (not on a knob being turned), so a pending long press can be dropped.
+//   told the moment it becomes one, so a pending long press can be dropped.
 //
 // planTargets(rects, controls, min = 44, view, clear = CLEAR_MIN) -> [{ kind: "one"|"group", ids, x, y, w, h, boxes, z, group?, whole?,
 //   groups?, home? }] (pure)
@@ -253,7 +253,7 @@ function ensureCss() {
 
 export function createHits(layer, opts = {}) {
   if (!layer) throw new Error("hits: a layer element is required");
-  const { controls, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide } = opts;
+  const { controls, onActivate, onGroup, onDown, onUp, onHover, onGrab, onSlide } = opts;
   const min = Number.isFinite(opts.min) ? opts.min : MIN_TARGET;
   const byId = new Map(controlRows(controls).map((c) => [c.id, c]));
   const GROUPS = groupNames(controls);
@@ -265,7 +265,6 @@ export function createHits(layer, opts = {}) {
   let dead = false;
 
   const labelOf = (t) => targetLabel(t, byId, GROUPS);
-  const isKnob = (t) => t.kind === "one" && byId.get(t.ids[0]) && byId.get(t.ids[0]).type === "knob";
 
   function make(rec) {
     const b = document.createElement("button");
@@ -274,12 +273,11 @@ export function createHits(layer, opts = {}) {
     let ptr = null, dragged = false;
     const t = () => rec.t;
     const single = () => (t().kind === "one" ? t().ids[0] : null);
-    const knobDrag = () => !!onDrag && isKnob(t());
     b.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button > 0) return;
-      ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, dragging: false, id0: single() };
+      ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false, id0: single() };
       dragged = false;
-      if (knobDrag()) { e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch {} }
+      if (onGrab && onGrab(t().ids.slice(), e)) e.stopPropagation();   // a hand on a control, not on the empty scene
       const id = single();
       if (id != null && onDown) onDown(id, e);
       // the press ends where the finger lifts, not only over this button: a held key's button leaves the mouse when what carries it
@@ -288,13 +286,7 @@ export function createHits(layer, opts = {}) {
     });
     b.addEventListener("pointermove", (e) => {
       if (!ptr || e.pointerId !== ptr.id) return;
-      if (!ptr.moved && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) > DRAG_PX) { ptr.moved = true; if (onSlide && !knobDrag()) onSlide(single(), e); }
-      if (ptr.moved && knobDrag()) {
-        e.stopPropagation();
-        onDrag(single(), { dx: e.clientX - ptr.lx, dy: e.clientY - ptr.ly, phase: ptr.dragging ? "move" : "start" }, e);
-        ptr.dragging = true;
-        ptr.lx = e.clientX; ptr.ly = e.clientY;
-      }
+      if (!ptr.moved && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) > DRAG_PX) { ptr.moved = true; if (onSlide) onSlide(single(), e); }
     });
     const end = (e) => {
       if (!ptr || e.pointerId !== ptr.id) return;
@@ -302,15 +294,13 @@ export function createHits(layer, opts = {}) {
       ptr = null;
       for (const ev of ["pointerup", "pointercancel"]) window.removeEventListener(ev, lift, true);
       dragged = p.moved;
-      const id = single();
-      if (p.dragging) { e.stopPropagation(); onDrag(id, { dx: 0, dy: 0, phase: "end" }, e); }
       if (p.id0 != null && onUp) onUp(p.id0, e);   // the element pressed: the button may stand for a group by now
     };
     const lift = (e) => { if (!b.contains(e.target)) end(e); };
     b.addEventListener("pointerup", end);
     b.addEventListener("pointercancel", (e) => { end(e); dragged = false; });   // no click follows a cancelled press
     b.addEventListener("click", (e) => {
-      if (dragged) { dragged = false; return; }   // the end of a drag (head look or knob turn), not a tap
+      if (dragged) { dragged = false; if (e.detail) return; }   // the end of a drag (the head's look, or a control moved), not a tap; a key's click (detail 0) is never that
       const cur = t();
       if (cur.kind === "one") { if (onActivate) onActivate(cur.ids[0], e); }
       else if (onGroup) onGroup(cur.group, cur.ids.slice(), e);

@@ -89,6 +89,9 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-app[data-view="check"] .fl-mtabs,.fl-app .fl-mtabs [data-m="check"]{display:none}
 /* ---- the scene */
 .fl-stage{grid-area:stage;position:relative;overflow:hidden;min-block-size:0;background:var(--bg2);touch-action:none;user-select:none;-webkit-user-select:none}
+/* a control under the mouse that a drag moves (drag3d.js), and one held */
+.fl-stage[data-grab="grab"] .fl-hits,.fl-stage[data-grab="grab"] .fl-hit,.fl-stage[data-grab="grab"] .fl-canvas{cursor:grab}
+.fl-stage[data-grab="grabbing"],.fl-stage[data-grab="grabbing"] *{cursor:grabbing}
 .fl-canvas{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%}
 .fl-hitlayer{position:absolute;inset:0;z-index:1}
 .fl-panel .tabs{margin:0 0 8px}

@@ -191,7 +191,7 @@ let LAST_ERRS = [];
     await ev(pg, () => window.__flight.camera('eye')); await pg.waitForTimeout(300);
 
     // ---- the keyboard throttle: the systems' throttle and the 3D lever
-    const pull = () => ev(pg, () => { const p = window.__flight.cockpit.parts('throttle') || []; const s = p.find((q) => q.role === 'pull') || p[0]; return s ? s.m.slice(12, 15) : null; });
+    const pull = () => ev(pg, () => { const p = window.__flight.cockpit.parts('throttle') || []; const s = p.find((q) => q.role === 'pullRound') || p[0]; return s ? s.m.slice(12, 15) : null; });
     await ev(pg, () => document.querySelector('[data-pause]').focus());
     const th0 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']), m0 = await pull();
     await pg.keyboard.down('PageUp'); await pg.waitForTimeout(700); await pg.keyboard.up('PageUp'); await pg.waitForTimeout(200);

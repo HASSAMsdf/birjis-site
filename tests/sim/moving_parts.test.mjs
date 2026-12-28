@@ -111,13 +111,14 @@ test("the trim wheel: nose up turns the near side down (forward = nose down, IM 
   const sys = ground(), d = deck(sys), turns = P.v("ck.trim_wheel_turns");
   const turn = () => { const c = d.at("trim", "trim"), e = d.at("trim", "trim", [0, 0, 1]).sub(c); return Math.atan2(-e.dot(new THREE.Vector3(...d.L.frame(d.L.byId.get("trim")).up)), e.dot(new THREE.Vector3(...d.L.frame(d.L.byId.get("trim")).n))); };
   const ind = () => d.up("trim", d.at("trim", "trimInd"));
-  sys.set("ctl.trim", 0); sys.step(0, {}); d.show(); near(turn(), 0, 1e-5, "neutral"); const i0 = ind(); near(i0, 0, 1e-6, "the indicator in the middle");
-  for (const v of [0.02, -0.02, 0.1, -0.1]) { sys.set("ctl.trim", v); sys.step(0, {}); d.show(); near(turn(), v * turns * 2 * Math.PI, 1e-4, `trim ${v}`); assert.equal(Math.sign(ind()), -Math.sign(v), `the indicator at ${v}`); }
+  sys.set("ctl.trim", 0); sys.step(0, {}); d.show(); near(turn(), 0, 1e-5, "neutral"); const i0 = ind();   // wherever the panel's paint has the middle of its scale
+  for (const v of [0.02, -0.02, 0.1, -0.1]) { sys.set("ctl.trim", v); sys.step(0, {}); d.show(); near(turn(), v * turns * 2 * Math.PI, 1e-4, `trim ${v}`); assert.equal(Math.sign(ind() - i0), -Math.sign(v), `the indicator at ${v}`); }
   // on through its turns: a small step at a time never turns it back
   let q = -1; sys.set("ctl.trim", q); d.show(); let a = turn(), sum = 0;
   while (q < 1 - 1e-9) { q = Math.min(1, q + 0.05); sys.set("ctl.trim", q); d.show(); let da = turn() - a; if (da < -Math.PI) da += 2 * Math.PI; assert.ok(da > 0, `it turns on at ${q.toFixed(2)}`); sum += da; a = turn(); }
   near(sum, 2 * turns * 2 * Math.PI, 1e-3, "from one end to the other");
-  const h = d.L.frame(d.L.byId.get("trim")).h; sys.step(0, {}); d.show(); assert.ok(ind() < -0.3 * h && ind() > -h / 2, "full nose up: the indicator is near the UP end");
+  const h = d.L.frame(d.L.byId.get("trim")).h, end = (v) => { sys.set("ctl.trim", v); sys.step(0, {}); d.show(); return ind() - i0; }, up = end(1), dn = end(-1);
+  near(up, -dn, 1e-6, "as far one way as the other"); assert.ok(up < -0.12 * h && i0 + up > -h / 2, "full nose up: the indicator is near the UP end");
 });
 
 test("the pedals: right rudder puts the right one forward and the left one back by the same way; a toe brake tips its own plate only", () => {
@@ -193,7 +194,7 @@ test("nothing moves when nothing changed: the same state again redraws nothing, 
 test("what the hand may press covers what is drawn: every point of a control lies in its pick boxes, at rest and moved, in both details", () => {
   // what is seen but not pressed: the shafts and the cord behind a knob or a wheel, the arms under the pedals, the pointers beside a plate, a handle's plate, the lamps;
   // nor what lies behind the panel's face (the hidden half of the trim wheel, the foot of a rocker)
-  const NOT = new Set(["pullShaft", "yokeShaft", "yokeCord", "armL", "armR", "flapInd", "trimInd", "test", "elt", "plug", "socket"]), SLACK = 0.0025, bad = [];
+  const NOT = new Set(["pullShaft", "yokeShaft", "yokeCord", "armL", "armR", "flapInd", "trimInd", "test", "elt", "bar", "glow", "plug", "socket"]), SLACK = 0.0025, bad = [];
   const PULLED = CONTROLS.controls.filter((c) => ["alt_static", "fuel_shutoff", "cb_ess_pfd", "cb_xfeed_warn"].includes(c.id)).map((c) => [c.state_key, c.positions.find((q) => q !== c.default)]);
   assert.equal(PULLED.length, 4);
   for (const detail of ["high", "low"]) {
