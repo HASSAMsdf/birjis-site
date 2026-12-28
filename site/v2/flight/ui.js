@@ -992,6 +992,8 @@ export function createUI(opts = {}) {
       }
     }
     for (const s of sections) sheetEl.append(s.el);
+    // a sheet of one element has its name in the head: not said twice in the small card over the scene
+    if (sections.length === 1) { const h = sections[0].el.querySelector(".fl-sec-t"); if (h && h.textContent === sheetEl.querySelector(".fl-sheet-t").textContent) h.hidden = true; }
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
     S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0, zooms };
