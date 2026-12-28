@@ -32,8 +32,8 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* ---- the one bar: the way out, the views' switch at the start side, the buttons at the end side */
 .fl-bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-block:6px;padding-inline:12px;background:var(--panel);border-block-end:1px solid var(--line)}
 .fl-back{min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:12px}
-.fl-out{justify-self:start;min-block-size:44px;min-inline-size:96px}   /* the same way out in the crash screen and the debrief, over an inert bar */
-html.emb :is(.fl-back,.fl-out){display:none}   /* the app's own bars are there; on a short frame they are not (below) */
+.fl-wayout{justify-self:start;min-block-size:44px;min-inline-size:96px}   /* the same way out in the crash screen and the debrief, over an inert bar */
+html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are there; on a short frame they are not (below) */
 .fl-views{display:flex;min-inline-size:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
 .fl-views button{min-block-size:44px;min-inline-size:44px;padding-block:2px;padding-inline:16px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer;touch-action:manipulation}
 .fl-views button:first-child{border-inline-start:0}
@@ -53,7 +53,7 @@ html.emb :is(.fl-back,.fl-out){display:none}   /* the app's own bars are there; 
   .fl-fbtns{gap:3px}
 }
 @media (orientation:landscape) and (max-height:480px){
-  html.emb :is(.fl-back,.fl-out){display:inline-flex}
+  html.emb :is(.fl-back,.fl-wayout){display:inline-flex}
   .fl-bar{padding-block:3px}
   .fl-views button{font-size:14px;padding-inline:12px}
 }

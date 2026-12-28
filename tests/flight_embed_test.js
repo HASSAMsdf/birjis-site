@@ -326,6 +326,14 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const x1 = (await msgs(pg, 'exit')).length;
     ok(cbs.join() === 'OUT,IN' && x1 === x0, `${t}: a breaker pulled and pushed in on its tile (${cbs.join(', ')}): no exit said (${x1 - x0})`);
 
+    // the read-out of a knob's sheet is seen on a tall frame too, where the box's button is not: the two are not to share a class
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(600);
+    await show(pg, { view: 'explore' }); const kn = await own(pg, 'pfd', ['pfd_hdg'], true), sec = '.fl-sheet .fl-sec[data-id="pfd_hdg"] output';
+    if (kn) { await pg.touchscreen.tap(kn.x, kn.y); await until(pg, (q) => document.querySelector(q), sec, 5000); }
+    const vo = await E(pg, (q) => { const e = document.querySelector(q), r = e && e.getBoundingClientRect(); return e && { text: e.textContent, w: Math.round(r.width), h: Math.round(r.height) }; }, sec);
+    ok(vo && vo.w > 0 && vo.h > 0 && !!vo.text, `390x844: the value on a knob's sheet is seen ${JSON.stringify(vo)}`);
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(600);
+
     // ---- a mission's walk-around: a look at «استكشاف» and back; then its debrief
     const walk = (on) => until(pg, (o) => !!(window.__flight.walk && window.__flight.walk.isOpen) === o, on, 15000);
     await show(pg, { view: 'fly', mission: 'm0_walkaround' }); ok(await walk(true), `${t}: the walk-around mission opens outside`);

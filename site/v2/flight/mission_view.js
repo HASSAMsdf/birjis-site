@@ -295,7 +295,7 @@ function measuredHTML(c, P) {
 export function debriefHTML({ def, result, step = "self", self = null, texts = null, P, saved = null, next = null, mfd = null }) {
   const [nmAr, nmEn] = missionName(P, def), nx = next ? missionName(P, next) : null;
   const head = `<h2 id="flDbT"${en("Debrief: " + nmEn)}>التقييم: ${nmAr}</h2>`;
-  const out = `<button type="button" class="btn ghost fl-out" data-wayout${en("Back")}>رجوع</button>`;   // the bar's way out, under this dialog (flight.css shows it where the bar has one)
+  const out = `<button type="button" class="btn ghost fl-wayout" data-wayout${en("Back")}>رجوع</button>`;   // the bar's way out, under this dialog (flight.css shows it where the bar has one)
   if (step === "self") {
     return `${head}<p id="flDbD"${en("Before the grade: how did you fly?")}>قبل الدرجة: كيف كان طيرانك برأيك؟</p><div class="fl-db-self" role="group" aria-labelledby="flDbD">${SELF.map(([k, ar, e]) => `<button type="button" class="btn ghost" data-self="${k}"${en(e)}>${esc(ar)}</button>`).join("")}</div>${out}`;
   }
