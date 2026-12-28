@@ -11,12 +11,13 @@
    - Everything that opened the Cessna's cockpit or flight comes here: the Cockpit and Flight tabs (renderTab below), c7Cockpit (lessons,
      part cards, links), flyStart / flyStartSoft, the «القمرة» button of the navigation, the card on Home, the addresses (ck3Hash, ck3Query).
      ck3Open(route) takes a route of the contract: { view, start, mission, hl, panel, screen }.
-   - The browser's back: opening adds one entry (#c172-…), leaving takes it back, back leaves to the tab before.
+   - The browser's back: opening adds one entry (#c172-…), leaving takes it back, back leaves to the tab before. Opened by a link of the
+     section's own pages (a lesson), the page's entry is the cockpit's: back goes to the lesson (ck3Came).
    - The place asked for stays in CK3.route (its start, mission or list): the address, and a page inside that starts again, go by it.
    - Put away, the host keeps its size and is only not visible: the page inside is not resized to nothing and back.
    - While it shows, the app's own 3D view is paused and gives its drawing buffer back (GL.rest, 052); on leaving the frame is told to stop
      drawing and the app's view goes on. It is told so too behind the sign-in screen and under a part opened from the search (ck3Front). */
-const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false,gate:false};
+const CK3={el:null,fr:null,api:null,on:false,want:null,next:null,view:"explore",prev:"home",y:0,train:"",n:0,pushed:false,deep:1,popping:0,glWant:false,away:false,key:"",t:0,booted:false,route:null,tap:false,gate:false,ext:false,out:0};
 const CK3_TXT={
   t:["قمرة سيسنا 172","Cessna 172 cockpit"],
   wait:["جارٍ تجهيز القمرة…","Getting the cockpit ready…"],
@@ -190,22 +191,30 @@ function ck3NavMark(){ document.querySelectorAll(".tgs .tg").forEach(b=>{ const 
 })();
 
 /* ---- the browser's history: one entry while the cockpit shows. Addresses typed or followed while it is open add entries of their own (the
-   browser does): each entry's state says how deep it is (deep), so leaving goes under all of them ---- */
+   browser does): each entry's state says how deep it is (deep), so leaving goes under all of them. ext: the first of them is the page's own, the entry
+   before it is the lesson the student came from; then back and «رجوع» go there, and another tab keeps this page, its address bare again ---- */
+const ck3Bare=()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} };
+/* a link of the section's own pages opened this page: only then is the page before really that one. Not: a shared address, a link opened in a
+   browser tab of its own, the two old cockpit pages (they put this page in their own entry's place, cockpit_head.mjs) */
+const ck3Came=()=>{ try{ const r=new URL(document.referrer); return history.length>1&&r.origin===location.origin&&(window.BIRJIS_C172?/\/(?:lessons|c172)\.html$/:/^\/c172\/(?!(?:flight|cockpit)\/)/).test(r.pathname); }catch(e){ return false; } };
 function ck3Push(r){
   const url=location.pathname+location.search+ck3Addr(r.view||r.screen||r.mission||r.start?r:{view:CK3.view});
   if(CK3.popping) return;   /* the entry of the last visit is still being taken back: popstate comes here again */
-  try{ const st=history.state, mine=CK3.pushed||(st&&(st.ck3||st.bj)); try{ if(!mine) CK3.deep=1; history[mine?"replaceState":"pushState"]({ck3:CK3.deep},"",url); }catch(e){ if(!mine) history.pushState({ck3:1},""); } CK3.pushed=true; }catch(e){}
+  try{ const st=history.state, mine=CK3.pushed||(st&&(st.ck3||st.bj)); if(!mine){ CK3.deep=1; CK3.ext=false; } const s=CK3.ext?{ck3:CK3.deep,ext:1}:{ck3:CK3.deep};
+    try{ history[mine?"replaceState":"pushState"](s,"",url); }catch(e){ if(!mine) history.pushState(s,""); } CK3.pushed=true; }catch(e){}
 }
-function ck3Pop(){ if(!CK3.pushed) return; CK3.pushed=false; const t=CK3.popping=Date.now(); try{ history.go(-CK3.deep); }catch(e){ CK3.popping=0; }
+function ck3Pop(){ if(!CK3.pushed) return; CK3.pushed=false; const k=CK3.deep-(CK3.ext?1:0); if(!k){ CK3.ext=false; ck3Bare(); return; }
+  const t=CK3.popping=Date.now(); try{ history.go(-k); }catch(e){ CK3.popping=0; }
   setTimeout(()=>{ if(CK3.popping===t){ CK3.popping=0; if(CK3.on) ck3Push(CK3.route); } },700); }
-function ck3Leave(){ const y=CK3.y; CK3.pushed=false; setTab(CK3.prev||"home"); if(y) requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} }); }
-/* the way out in the cockpit's own bar */
-function ck3Exit(){ if(CK3.pushed&&!CK3.popping) try{ const k=CK3.n; history.go(-CK3.deep); setTimeout(()=>{ if(CK3.on&&CK3.n===k) ck3Leave(); },400); return; }catch(e){} ck3Leave(); }
+function ck3Leave(){ const y=CK3.y; if(CK3.ext){ CK3.ext=false; ck3Bare(); } CK3.pushed=false; setTab(CK3.prev||"home"); if(y) requestAnimationFrame(()=>{ try{ window.scrollTo(0,y); }catch(e){} }); }
+/* the way out in the cockpit's own bar. The lesson's page takes its time to come: Home only if it never does */
+function ck3Exit(){ if(CK3.pushed&&!CK3.popping) try{ const k=CK3.n; history.go(-CK3.deep); clearTimeout(CK3.out); CK3.out=setTimeout(()=>{ if(CK3.on&&CK3.n===k) ck3Leave(); },CK3.ext?3000:400); return; }catch(e){} ck3Leave(); }
+addEventListener("pagehide",()=>clearTimeout(CK3.out));
 addEventListener("popstate",()=>{
   if(document.getElementById("bjOver")) return;   /* a page of the one-file copy is over the app: the entry is its own */
-  const r=ck3Hash(location.hash);
-  if(CK3.popping){ CK3.popping=0; if(CK3.on) ck3Push(CK3.route); return; }
-  if(r&&!C7_FLAT&&ck3Avail()){ const d=history.state&&history.state.ck3; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
+  const r=ck3Hash(location.hash), st=history.state, d=st&&st.ck3;
+  if(CK3.popping){ CK3.popping=0; if(CK3.ext){ CK3.deep=1; if(!CK3.on){ CK3.ext=false; ck3Bare(); } } if(CK3.on) ck3Push(CK3.route); return; }
+  if(r&&!C7_FLAT&&ck3Avail()){ CK3.ext=d?!!st.ext:CK3.on&&CK3.ext; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
   else if(!r&&CK3.on) ck3Leave();
 });
 /* without the 3D cockpit (the flag, a copy that has no page for it) the same addresses, typed in the open app, open the old ones */
@@ -255,8 +264,8 @@ function ck3Boot(early){
   if(CK3.booted) return true; const h=ck3Hash(location.hash);
   if(C7_FLAT||!ck3Avail()){ if(!h||early) return false; CK3.booted=true; ck3Open(h); return true; }   /* the old cockpit and flight, once the app's first screen is there (186e, which has the query's links too) */
   const r=h||ck3Query(); if(!r) return false; CK3.booted=true;
-  /* a reload keeps its own entry; a fresh visit first becomes the app itself, so back leaves to Home and not out of the site */
-  if(h) try{ if(history.state&&history.state.ck3){ CK3.pushed=true; CK3.deep=history.state.ck3; } else history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  /* a reload keeps its own entry, and so does a page that a lesson's link opened; any other visit first becomes the app itself, so back leaves to Home and not out of the site */
+  try{ const st=history.state; if(h&&st&&st.ck3){ CK3.pushed=true; CK3.deep=st.ck3; CK3.ext=!!st.ext; } else if(ck3Came()){ CK3.pushed=CK3.ext=true; CK3.deep=1; } else if(h) ck3Bare(); }catch(e){}
   ck3Open(r); return true;
 }
 document.addEventListener("DOMContentLoaded",()=>{ try{ ck3Boot(true); }catch(e){ console.error(e); } });

@@ -47,6 +47,10 @@ What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
 - **Leaving** reads `state().view`: «القمرة» opens the view the scene was in, not a place that was only asked for and is locked.
 - **Behind the sign-in screen**, and under a part opened from the search, the page inside gets `hide()`; what is asked meanwhile waits and
   goes with the next `show()`.
+- **Back.** Opening adds one entry, leaving takes it back. When a link of the section's own pages opened the app (`document.referrer`: `/c172/…`
+  or, in the Claude copy, `lessons.html` / `c172.html`, and there is a page before), the page's own entry is the cockpit's (`history.state.ext`):
+  back and «رجوع» go to that page, another tab of the app stays in the app. A shared address, a new browser tab and the two old cockpit
+  pages (they replace their own entry) keep the entry to Home.
 
 ## 4. The one scene (lane A)
 - `openCockpit()` builds the scene once, always with the world, the outside cameras, the controls, the sounds, the radio, the walk-around and
