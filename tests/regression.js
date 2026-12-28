@@ -94,7 +94,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate('setTab("gloss")'); await pg.waitForTimeout(800);
       const gl = await pg.evaluate('(()=>{const i=document.querySelector("#tp input[type=search],#tp input"); if(!i) return -1; i.value="flap"; i.dispatchEvent(new Event("input",{bubbles:true})); return 1})()'); ok(gl === 1, `${T}: glossary search box`);
       await pg.waitForTimeout(400); await shot('06-glossary');
-      for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
+      for (const t of ['ckpt', 'fly', 'amm', 'lab', 'sim', 'notes', 'ask', 'dash', 'review', 'books']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(700); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&!CK3.on`), `${T}: section ${t} opens`); if (['ckpt', 'fly', 'ask', 'notes'].includes(t)) await shot('07-' + t); }
       // Cessna 172: the fourth aircraft of the app's own selector (no separate «Cessna 172» button, no jump to another page); the
       // v2 section pages /c172/ (the new viewer with the 100 named parts, the engineer and pilot lessons) stay one link away on the
       // section-1 Home card
@@ -105,7 +105,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       const c7 = await pg.evaluate('({path:location.pathname, pressed:[...document.querySelectorAll(".top .seg [aria-pressed=true]")].map(b=>b.dataset.ac), vis:Object.keys(PARTS).filter(partVisible).length, other:Object.keys(PARTS).filter(partVisible).some(k=>!k.startsWith("c7_")), key:typeof GL!=="undefined"&&GL.dbg()?GL.dbg().key:null})');
       ok(c7.path === '/' && JSON.stringify(c7.pressed) === '["c172"]' && c7.vis === CNT.PARTS && !c7.other && (c7.key === null || c7.key === 'c172'), `${T}: the 172 button picks the Cessna inside the app, with its ${CNT.PARTS} parts ${JSON.stringify(c7)}`);
       await shot('08-c172-app');
-      for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `${T}: with the Cessna picked, section ${t} opens`); }
+      for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"&&CK3.on===${t === 'ckpt' || t === 'fly'}`), `${T}: with the Cessna picked, section ${t} opens${t === 'ckpt' || t === 'fly' ? ' in the 3D cockpit' : ''}`); }
       await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate('S.ac==="a380"'), `${T}: back to the A380`);
       // the Home cards: «افتح في التطبيق» first on each card picks its aircraft in the app and opens Parts (card 3 the A380); the
       // section pages stay as a secondary link
@@ -129,7 +129,8 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===' + CNT.PARTS), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
         await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
-        // the cockpit deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's
+        // the drawn cockpit stays behind ?flat=1 (the same link without it opens the 3D cockpit: tests/cockpit_shell_test.js), and so does its
+        // deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's
         // card open (the altimeter is on the classic panel only); then the same hook from an airliner, on the NXi panel
         const CKN = Object.fromEntries(JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.map((h) => [h.id, h.name_ar]));
         const ckLit = (ids) => pg.evaluate((ids) => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot; if (!sr) return null; const c = sr.querySelector('#ckCard'), sel = (p) => (sr.querySelector(`[data-p="${p}"]`) || {}).getAttribute?.('aria-selected');
@@ -137,12 +138,12 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             card: c && !c.hidden ? (c.querySelector('h3') || {}).textContent : '', seen: (() => { const k = sr.querySelector(`.hs[data-id="${ids[0]}"]`), w = sr.querySelector('.ck-svgwrap'); if (!k || !w) return null;
               const q = k.getBoundingClientRect(), r = w.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2;   // the lit hotspot is inside the (zoomed) panel and the window, under no bar
               return x > r.left && x < r.right && y > r.top && y < r.bottom && x > 0 && x < innerWidth && y > 0 && y < innerHeight && document.elementFromPoint(x, y) === h; })() }; }, ids);
-        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        await pg.goto(URL + '?flat=1&ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
         let dl = await ckLit(['altimeter', 'fuel_selector']);
-        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open, the altimeter in view ${JSON.stringify(dl)}`);
-        await pg.goto(URL + '?ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
+        ok(!!dl && dl.classic === 'true' && dl.nxi === 'false' && dl.lit.every((x) => x === true) && dl.first && dl.card === CKN.altimeter && dl.seen, `${T}: /?flat=1&ac=c172&tab=ckpt&hl=altimeter,fuel_selector&panel=classic opens the Cessna cockpit on the classic panel, both lit, the altimeter's card open, the altimeter in view ${JSON.stringify(dl)}`);
+        await pg.goto(URL + '?flat=1&ac=c172&tab=ckpt&hl=fuel_selector', { waitUntil: 'load' }); await pg.waitForFunction('typeof S!=="undefined"&&S.ac==="c172"&&S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(800);
         dl = await ckLit(['fuel_selector']);   // the lowest device of the panel: the phone's zoomed panel pans to it and the page scrolls to it
-        ok(!!dl && dl.lit[0] === true && dl.card === CKN.fuel_selector && dl.seen, `${T}: /?ac=c172&tab=ckpt&hl=fuel_selector lands on the fuel selector: lit, its card open, inside the panel and the window ${JSON.stringify(dl)}`);
+        ok(!!dl && dl.lit[0] === true && dl.card === CKN.fuel_selector && dl.seen, `${T}: /?flat=1&ac=c172&tab=ckpt&hl=fuel_selector lands on the fuel selector: lit, its card open, inside the panel and the window ${JSON.stringify(dl)}`);
         await shot('08c-c172-cockpit');
         await pg.evaluate('setAc("a380"); setTab("parts")'); await pg.waitForTimeout(800);
         await pg.evaluate('c7Cockpit("fuel_selector,../x","nxi")'); await pg.waitForTimeout(1200); dl = await ckLit(['fuel_selector']);
@@ -384,7 +385,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         const box = () => pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, m = sr && sr.querySelector('#ckMode'), l = document.getElementById('ck7Lock'), s = sr && sr.querySelector('#ckMode slot[name="lock"]'), a = l && l.querySelector('.acLock');
           return { mode: m ? m.innerText.replace(/\s+/g, ' ') : '', slotted: !!(s && s.assignedElements().includes(l)), lock: a ? { t: a.textContent.replace(/\s+/g, ' '), code: !!a.querySelector('[data-accode]'), h: a.getBoundingClientRect().height } : null }; });
         try {
-          await pg.goto(URL); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+          await pg.goto(URL + '?flat=1'); await pg.waitForFunction('typeof c7State==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
           await pg.evaluate('setAc("c172"); setTab("ckpt")'); await pg.waitForTimeout(1200);
           const c = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, w = sr && sr.querySelector('.ck-svgwrap');
             return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
@@ -530,7 +531,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           const T = `c7 lessons ${who}`, open = async (i, also) => { await pg.evaluate((k) => lrnOpen('c7e', k, false), i); await settle(also); return pg.evaluate(read, i); };
           const body = (x, id) => x.st === 'fetch' && x.h3 === x.want && x.body > 300 && x.q === x.nq && x.nq >= 3 && x.badge && !x.lock && !x.retry && x.terms === Object.keys(ans(id).glossary).length && x.src === Object.keys(ans(id).sources).length && x.src > 0 && x.fx.ver > 0 && !x.fx.bad.length && !x.rev && x.cv && x.lcv;   // (no «قيد التحقق» list of reviewer notes for a student: review copy only; the lab with the text)
           try {
-            await pg.goto(URL); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+            const HERE = who === 'section 1' ? '/?flat=1' : '/'; await pg.goto(URL + HERE.slice(1)); await pg.waitForFunction('typeof c7lGet==="function"&&typeof S!=="undefined"&&ACCT.loaded', null, { timeout: 30000 }); await pg.waitForTimeout(800);
             await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600);
             if (who === 'free user') {
               // this deploy publishes E001 and E002: they may be the lesson of the day and are in the plan; no other Cessna lesson is (C7)
@@ -554,23 +555,23 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
               await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
               // C6: the lesson's links act inside the app (186l c7lLinks + the one click listener): E001's «اعرض على الطائرة» (engine and
               // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»
-              // opens the Cessna's Cockpit tab with the airspeed tape lit on the NXi panel. The links keep the site's own pages for a new tab.
+              // opens the Cessna's Cockpit tab with the airspeed tape lit on the NXi panel (the drawn one, ?flat=1; the 3D one: tests/cockpit_shell_test.js). The links keep the site's own pages for a new tab.
               await open(0);
               const L0 = await pg.evaluate(() => [...document.querySelectorAll('#lArt .c7l a.cta')].map((a) => ({ k: a.classList.contains('show3d') ? 's' : 'c', parts: a.dataset.c7parts, mode: a.dataset.c7mode, hl: a.dataset.c7hl, panel: a.dataset.c7panel, href: a.getAttribute('href'), small: (a.querySelector('small') || {}).textContent || '' })));
               const s3 = L0.find((a) => a.k === 's'), ck = L0.find((a) => a.k === 'c'), tape = await pg.evaluate('C7D.hotspots.airspeed_tape');
               ok(!!ck && !!tape && ck.small === tape && !/airspeed_tape/.test(ck.small), `${T}: E001's cockpit link names the instrument it lights («${tape}»), not its id: ${ck && ck.small}`);
-              ok(!!s3 && s3.parts === 'engine_io360,propeller' && s3.mode === 'focus' && s3.href === '/c172/?parts=engine_io360,propeller&mode=focus#viewer' && !!ck && ck.hl === 'airspeed_tape' && ck.panel === 'nxi' && ck.href === '/c172/cockpit/?hl=airspeed_tape&panel=nxi',
-                `${T}: E001's links name the parts and the hotspot for the app and keep the site's pages as their address ${JSON.stringify(L0)}`);
+              ok(!!s3 && s3.parts === 'engine_io360,propeller' && s3.mode === 'focus' && s3.href === '/c172/?parts=engine_io360,propeller&mode=focus#viewer' && !!ck && ck.hl === 'airspeed_tape' && ck.panel === 'nxi' && ck.href === '/?ac=c172&tab=ckpt&hl=airspeed_tape&panel=nxi',
+                `${T}: E001's links name the parts and the hotspot for the app and keep an address for a new tab (the model's page, the app's cockpit) ${JSON.stringify(L0)}`);
               const ac0 = await pg.evaluate('S.ac'); await pg.click('#lArt .c7l a.show3d');
               await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"&&S.sel==="c7_engine_io360"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(500);
               const sp = await pg.evaluate(() => ({ ac: S.ac, tab: S.tab, sel: S.sel, card: !document.getElementById('card').hidden, path: location.pathname + location.search + location.hash }));
-              ok(ac0 !== 'c172' && sp.ac === 'c172' && sp.tab === 'parts' && sp.sel === 'c7_engine_io360' && sp.card && sp.path === '/', `${T}: «اعرض على الطائرة» from the ${ac0} picks the Cessna, opens Parts and selects the engine with its card, inside the app ${JSON.stringify(sp)}`);
+              ok(ac0 !== 'c172' && sp.ac === 'c172' && sp.tab === 'parts' && sp.sel === 'c7_engine_io360' && sp.card && sp.path === HERE, `${T}: «اعرض على الطائرة» from the ${ac0} picks the Cessna, opens Parts and selects the engine with its card, inside the app ${JSON.stringify(sp)}`);
               await pg.evaluate('setTab("learn")'); await settle('LRN.book==="c7e"&&LRN.i===0&&!!document.querySelector("#lArt .c7l a.cockpit")');
               await pg.click('#lArt .c7l a.cockpit');
               await pg.waitForFunction('S.tab==="ckpt"&&typeof CK7!=="undefined"&&!!CK7.m', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(900);
               const cp = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, k = sr && sr.querySelector('.hs[data-id="airspeed_tape"]'), sel = (q) => sr && (sr.querySelector(`[data-p="${q}"]`) || {}).getAttribute?.('aria-selected');
                 return { ac: S.ac, tab: S.tab, path: location.pathname + location.search + location.hash, lit: !!(k && k.classList.contains('hl')), first: !!(k && k.classList.contains('sel')), nxi: sel('nxi') }; });
-              ok(cp.ac === 'c172' && cp.tab === 'ckpt' && cp.lit && cp.first && cp.nxi === 'true' && cp.path === '/', `${T}: «اعرض في القمرة» opens the Cessna's Cockpit tab on the NXi panel with the airspeed tape lit and selected, inside the app ${JSON.stringify(cp)}`);
+              ok(cp.ac === 'c172' && cp.tab === 'ckpt' && cp.lit && cp.first && cp.nxi === 'true' && cp.path === HERE, `${T}: «اعرض في القمرة» opens the Cessna's Cockpit tab on the NXi panel with the airspeed tape lit and selected, inside the app ${JSON.stringify(cp)}`);
               await pg.evaluate('setTab("learn")'); await settle();
               // C8: one journey with the /c172/ pages (site/v2/common.js birjis-v2-progress, same origin): E002 finished here (every answer
               // right) is there as done with score 100 and today's date; back the other way, a lesson finished on the v2 pages with every
@@ -710,7 +711,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
   // tappable, without it the page must be as before, and when the badge goes away the navigation goes back down.
   const { NLFAKE } = require('./lib/nl_badge.cjs');
   for (const [w, h] of [[390, 844], [360, 640], [360, 576]]) { const T = `Netlify badge ${w}x${h}`;
-    const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
+    const navAt = (pg) => pg.evaluate(() => [...document.querySelectorAll('.uiNav .tg')].filter((x) => x.offsetWidth).map((x) => { const r = x.getBoundingClientRect(); return { g: x.dataset.g || x.id, t: x.textContent.trim(), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }));
     const covered = (pg) => pg.evaluate(() => { const f = document.getElementById('nl-badge-frame'); if (!f) return ['no badge']; const fr = f.getBoundingClientRect(), out = [];
       for (const e of document.querySelectorAll('button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.fth')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
         const l = Math.max(r.left, fr.left), t = Math.max(r.top, fr.top), rr = Math.min(r.right, fr.right), bb = Math.min(r.bottom, fr.bottom); if (rr - l < 1 || bb - t < 1) continue;
@@ -728,11 +729,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         const st = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), v: document.documentElement.style.getPropertyValue('--nl-badge-h'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom,
           f: (() => { const f = document.getElementById('nl-badge-frame'); if (!f) return null; const r = f.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })() }));
         const nav = await navAt(pg);
-        if (!badge) { ok(!st.cls && !st.v && st.pb === '0px' && !st.f && nav.length === 5 && nav.every((n) => n.r[3] === h), `${TB}: no html.nlBadge, no --nl-badge-h, the navigation's five buttons sit on the bottom edge as before ${JSON.stringify({ st, nav })}`); }
+        if (!badge) { ok(!st.cls && !st.v && st.pb === '0px' && !st.f && nav.length === 6 && nav.every((n) => n.r[3] === h), `${TB}: no html.nlBadge, no --nl-badge-h, the navigation's six buttons sit on the bottom edge as before ${JSON.stringify({ st, nav })}`); }
         else {
           ok(st.cls && st.v === '64px' && st.pb === '64px' && JSON.stringify(st.f) === JSON.stringify([w - 201, h - 64, w, h]), `${TB}: the page measured the badge (html.nlBadge, --nl-badge-h 64px) and the navigation reserves its height ${JSON.stringify(st)}`);
-          const hits = await pg.evaluate((nav) => nav.map((n) => { const x = (n.r[0] + n.r[2]) / 2, y = (n.r[1] + n.r[3]) / 2, e = document.elementFromPoint(x, y), btn = e && e.closest('.uiNav .tg'); return btn ? btn.dataset.g : (e ? e.tagName + '#' + e.id : 'none'); }), nav);
-          ok(nav.length === 5 && hits.join() === nav.map((n) => n.g).join() && nav.every((n) => n.r[3] <= h - 64), `${TB}: the centre of every navigation button hits that button, all above the badge ${JSON.stringify({ hits, nav: nav.map((n) => n.t + ' ' + n.r.join(',')) })}`);
+          const hits = await pg.evaluate((nav) => nav.map((n) => { const x = (n.r[0] + n.r[2]) / 2, y = (n.r[1] + n.r[3]) / 2, e = document.elementFromPoint(x, y), btn = e && e.closest('.uiNav .tg'); return btn ? btn.dataset.g || btn.id : (e ? e.tagName + '#' + e.id : 'none'); }), nav);
+          ok(nav.length === 6 && hits.join() === nav.map((n) => n.g).join() && nav.every((n) => n.r[3] <= h - 64), `${TB}: the centre of every navigation button hits that button, all above the badge ${JSON.stringify({ hits, nav: nav.map((n) => n.t + ' ' + n.r.join(',')) })}`);
           const tapped = [];
           for (const g of ['plane', 'learn', 'home']) { const n = nav.find((x) => x.g === g); await pg.touchscreen.tap((n.r[0] + n.r[2]) / 2, (n.r[1] + n.r[3]) / 2); await pg.waitForTimeout(900); tapped.push([g, await pg.evaluate('document.body.dataset.dest')]); }
           ok(tapped.every(([g, d]) => g === d), `${TB}: tapping «الطائرة», «تعلّم» and «الرئيسية» switches the tab ${JSON.stringify(tapped)}`);
@@ -749,20 +750,25 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           await pg.evaluate('clearSel()'); await pg.waitForTimeout(300);
           ok(dk.open && dk.out.length >= 5 && dk.out.every((x) => x[1]), `${TB}: a part's card open (the collapsed sheet), every button of the 3D view's dock takes a tap at its centre ${JSON.stringify(dk)}`);
           await pg.evaluate('setTab("learn"); uiPeekOn()'); await pg.waitForTimeout(1200); const c2 = await covered(pg);
-          await pg.evaluate('uiPeekOff(); FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pg.waitForTimeout(4500); const c3 = await covered(pg);
+          await pg.evaluate('uiPeekOff(); setAc("c172"); setTab("ckpt")'); await pg.waitForTimeout(1500); const c4 = await covered(pg), ck = await pg.evaluate('({ on: CK3.on, bottom: Math.round(CK3.el.getBoundingClientRect().bottom) })'); await pg.evaluate('setTab("home")'); await pg.waitForTimeout(500);
+          ok(ck.on && ck.bottom <= h - 64 && !c4.length, `${TB}: the 3D cockpit ends above the badge ${JSON.stringify([ck, c4])}`);
+          // the app's own flight of the Cessna, behind ?flat=1, on a page of its own
+          const pf = await ctx.newPage(); pf.on('pageerror', (e) => errs.push('page error (flat): ' + String(e).slice(0, 200))); await pf.route('**/api/**', (r) => r.request().url().includes('/api/auth/me') ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ME) }) : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' })); await pf.addInitScript(NLFAKE);
+          await pf.goto(URL + '?flat=1', { waitUntil: 'load' }); await pf.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pf.waitForTimeout(1500);
+          await pf.evaluate('FLY.opts.ac="c172"; FLY.opts.scn="approach"; FLY.opts.hints=false; setTab("fly"); document.querySelector("#flyGo").click()'); await pf.waitForTimeout(4500); const c3 = await covered(pf);
           // the Cessna panel's flap switch (186n c7GaLay): both tap zones lie above the throttle slider, and a tap at their centre moves
           // the flaps one detent, never the throttle (until 2026-12-06 the badge's strip put the throttle over the "+" half at 360x640,
           // and a tap there set the throttle to 97%)
           const fl = [];
           for (const want of [-1, 1]) {
-            const z = await pg.evaluate((want) => { const e = [...document.querySelectorAll('#fdLay .fdz')].find((x) => !x.hidden && x.offsetWidth && x.dataset.k === (want < 0 ? 'a:flapup' : 'a:flapdn')); if (!e) return null;
+            const z = await pf.evaluate((want) => { const e = [...document.querySelectorAll('#fdLay .fdz')].find((x) => !x.hidden && x.offsetWidth && x.dataset.k === (want < 0 ? 'a:flapup' : 'a:flapdn')); if (!e) return null;
               const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, hit = document.elementFromPoint(x, y), t = document.getElementById('fThr').getBoundingClientRect();
               return { x, y, self: hit === e, hit: hit ? hit.tagName + '#' + hit.id : null, clear: r.bottom <= t.top || r.right <= t.left, lever: FLY.s.lever, f: FLY.s.flapsT }; }, want);
             if (!z) { fl.push('no zone ' + want); continue; }
-            await pg.touchscreen.tap(z.x, z.y); await pg.waitForTimeout(400); const a = await pg.evaluate('({ lever: FLY.s.lever, f: FLY.s.flapsT })');
+            await pf.touchscreen.tap(z.x, z.y); await pf.waitForTimeout(400); const a = await pf.evaluate('({ lever: FLY.s.lever, f: FLY.s.flapsT })');
             fl.push({ want, self: z.self, hit: z.hit, clear: z.clear, lever: [z.lever, a.lever], f: [z.f, a.f] }); }
           ok(fl.length === 2 && fl.every((x) => x.self && x.clear && x.lever[0] === x.lever[1] && x.f[1] === x.f[0] + x.want), `${TB}: the Cessna panel's flap switch: both tap zones sit above the throttle, and a tap at their centre moves the flaps one detent (− then +), not the throttle ${JSON.stringify(fl)}`);
-          await pg.evaluate('flyStop()'); await pg.waitForTimeout(500);
+          await pf.close();
           ok(!c0.length && !c1.length && !c2.length && !c3.length, `${TB}: nothing of ours under the badge on Home, the 3D view, the full-screen 3D layer or in flight ${JSON.stringify({ c0, c1, c2, c3 })}`);
           await pg.evaluate('setTab("home"); document.getElementById("nl-badge-frame").remove()'); await pg.waitForTimeout(600);
           const back = await pg.evaluate(() => ({ cls: document.documentElement.classList.contains('nlBadge'), pb: getComputedStyle(document.querySelector('.uiNav')).paddingBottom }));
