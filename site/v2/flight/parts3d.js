@@ -7,9 +7,10 @@
 import * as THREE from "three";
 import { GB, SB, prim, lin, M, T, S, RX, RZ, mul, basisM, D2R, softPoly } from "./geo3d.js";
 import { isToggle } from "./toggles.js";
+import { CORNER } from "./yokegeo.js";
 
 const TAU = 2 * Math.PI, grey = (k) => [k, k, k];
-const PAINT = { wheel: "#1a1b1d", pad: "#37383c", cap: "#26272a", chrome: "#aeb2b8", black: "#101113", line: "#dfe0dc", bezel: "#141518", steel: "#6f737a", bar: "#3d4046", pedal: "#4b4e54", rib: "#7d8188",
+const PAINT = { wheel: "#1a1b1d", pad: "#45464a", cap: "#26272a", chrome: "#aeb2b8", black: "#101113", line: "#dfe0dc", bezel: "#141518", steel: "#6f737a", bar: "#3d4046", pedal: "#4b4e54", rib: "#7d8188",
   tip: "#ecece8", red: "#a81d17", redDark: "#6d110e", redTop: "#c2382f", paddle: "#d3d4d0", rubber: "#16171a", mic: "#17181a", grille: "#8f9296", cord: "#131417", handle: "#dcdcd7" };
 const C = Object.fromEntries(Object.entries(PAINT).map(([k, h]) => [k, lin(h)]));
 
@@ -35,7 +36,7 @@ export const KIND_GEO = {
   // the bat handle of a small switch, from its ball joint at z = 0 (metres; L long, D its end)
   toggle: (hi = true, [L, D]) => { const b = new SB(), r = D / 2, z = L - r; b.lathe([[0.0021, 0], [0.0021, L * 0.3], [r * 0.78, z - r * 0.7], ...sphere(r, z, hi ? 5 : 3, -0.7)], (i) => (i >= 2 ? C.tip : C.chrome), { seg: hi ? 12 : 8, crease: 200 }); return b.geometry(); },
   // the throttle: a smooth round knob on a neck; the mixture: a red knob with raised points round its rim and the lock button in its end
-  throttle: (hi = true) => new SB().lathe([[0.2, 0], [0.2, 0.2], [0.3, 0.3], [0.45, 0.38], [0.5, 0.5], [0.5, 0.72], [0.465, 0.88], [0.38, 0.965], [0.2, 0.995], [0, 1]], grey(1), { seg: hi ? 28 : 14, crease: 200 }).geometry(),
+  throttle: (hi = true) => new SB().lathe([[0.2, 0], [0.2, 0.2], [0.3, 0.3], [0.43, 0.4], [0.49, 0.5], [0.5, 0.6], [0.495, 0.76], [0.455, 0.88], [0.37, 0.95], [0.2, 0.99], [0, 1]], grey(1), { seg: hi ? 32 : 22, crease: 200 }).geometry(),
   mixture: (hi = true) => {
     const pts = 14, per = hi ? 4 : 2, b = new SB(), wave = (j) => (hi ? [1, 0.985, 0.94, 0.985][j % 4] : j % 2 ? 0.95 : 1), n = pts * per;
     b.lathe([[0.18, 0], [0.18, 0.22], [0.42, 0.28], [0.5, 0.36], [0.5, 0.62], [0.45, 0.7], [0.37, 0.72]], (i, j) => (i < 2 ? C.black : i > 1 && i < 5 && wave(j) < 0.96 ? C.redDark : C.red), { seg: n, crease: 50, ripple: (j, i) => (i > 1 && i < 6 ? wave(j) : 1) });
@@ -76,11 +77,18 @@ const mir = (s) => (p) => [p[0] * s, p[1], p[2]];
 const capM = (w, s) => { const f = mir(s), c = f(w.cap.c), n = f(w.cap.n), u = f(w.cap.u), r = [u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]]; return basisM({ p: c, right: r, up: u, n }); };
 const rowM = (w, s) => mul(capM(w, s), T(0, w.cap.h / 2 - 0.0012 * w.k, 0), RX(-45 * D2R), T(0, 0.0058 * w.k, -0.0072 * w.k)), rowSize = (w) => [w.cap.w - 0.001 * w.k, 0.0128 * w.k, 0.0146 * w.k];   // behind the cap's upper edge, where the thumb and the finger switches sit
 const lipPath = (w) => { const { c, r } = w.hook, e = w.path[0].p, m = w.path[1].p, q = (x, y, a) => ({ p: [x, y, c[2]], a, b: a * 0.92 }); return [q(e[0] - r * 0.15, e[1] - r * 0.1, r), q(c[0] + r * 0.12, c[1] + r * 0.3, r * 0.98), q(c[0] - r * 0.05, c[1] - r * 0.35, r * 0.82), q((c[0] + m[0]) / 2, m[1] - r * 0.35, r * 0.72), q(m[0] + r * 0.2, m[1] - r * 0.7, r * 0.6)]; };
+// the bar's sections from the right corner to the housing: { x, top, bot, z, b, in } (the grip's foot stands in the first ones)
+function barRows(w) {
+  const e = w.path[CORNER], k = w.k, X = e.p[0] + e.a, at = (x, up, dn, i) => ({ x, top: e.p[1] + e.a * up, bot: e.p[1] - e.a * dn, z: e.p[2], b: e.b, in: i * k });
+  return [at(X, 0.55, 0.45, 0.003), at(X - 0.0011 * k, 0.6, 0.56, 0.0012), at(X - 0.0042 * k, 0.6, 0.72, 0), ...w.path.slice(CORNER + 1).map((q) => ({ x: q.p[0], top: q.p[1] + q.a, bot: q.p[1] - q.a, z: q.p[2], b: q.b, in: 0 }))];
+}
+// the points of a curve through the stations, `n` for each step between them
+const smooth = (pts, n) => { const at = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))], out = []; for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < n; j++) { const t = j / n; out.push([0, 1].map((k) => { const [a, b, c, d] = [at(i - 1)[k], at(i)[k], at(i + 1)[k], at(i + 2)[k]]; return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); })); } out.push(pts.at(-1)); return out; };
 export function yokeGeometry(w, hi = true) {
   const b = new SB(), k = w.k, H = w.housing, q = hi ? 3 : 1;
   for (const s of [1, -1]) {
     const f = mir(s);
-    b.tube(w.path.map((q2, i) => ({ ...q2, p: f(q2.p), e: i < 3 ? 2.3 : i < 5 ? 2.5 : 3 })), C.wheel, { seg: hi ? 14 : 8, steps: hi ? 3 : 2, caps: [false, false] });
+    b.tube(w.path.slice(0, CORNER + 1).map((q2, i) => ({ ...q2, p: f(q2.p), e: i < 3 ? 2.3 : i < 5 ? 2.5 : 3 })), C.wheel, { seg: hi ? 14 : 8, steps: hi ? 3 : 2, caps: [false, false] });
     // the head of the grip: it widens to the flat cap that looks at the pilot, a rim round the cap
     const cw = w.cap.w, ch = w.cap.h, o = softPoly([[-cw / 2, -ch / 2], [cw / 2, -ch / 2], [cw / 2, ch / 2], [-cw / 2, ch / 2]], 0.0045 * k, hi ? 4 : 2);
     b.at(capM(w, s), (g) => {
@@ -92,12 +100,21 @@ export function yokeGeometry(w, hi = true) {
     // the finger rest under the cap: a lip that leaves the head on the inner side and comes back to the grip
     b.tube(lipPath(w).map((p) => ({ ...p, p: f(p.p) })), C.wheel, { seg: hi ? 12 : 8, steps: hi ? 4 : 2, caps: [false, false] });
   }
+  // the bar: a flat blade from corner to corner, its lower edge a shallow bow, its outer corners short and firm
+  const half = barRows(w), right = half.slice().reverse(), rows = [...half.map((r) => ({ ...r, x: -r.x })), ...right], cut = (r) => softPoly([[r.bot, r.z - r.b], [r.top, r.z - r.b], [r.top, r.z + r.b], [r.bot, r.z + r.b]], 0.0042 * k, hi ? 3 : 1)(r.in).map(([y, z]) => [r.x, y, z]);
+  const pole = (r) => { const c = [r.x, (r.top + r.bot) / 2, r.z]; return cut(r).map(() => c); };
+  b.grid(rows.map(cut), C.wheel); b.grid([pole(rows[0]), cut(rows[0])], C.wheel); b.grid([cut(rows.at(-1)), pole(rows.at(-1))], C.wheel);
+  // the body round the padded centre, widening down into the bar
+  const web = (hi ? smooth(w.web, 3) : w.web).slice().reverse(), z0 = H.back + 0.003 * k, z1 = H.front - 0.01 * k, slab = ([x, y]) => softPoly([[z0, -x], [z1, -x], [z1, x], [z0, x]], 0.005 * k, hi ? 3 : 1)(0).map(([z, u]) => [u, y, z]);
+  b.grid(web.map(slab), C.wheel); { const t = web.at(-1); b.grid([slab(t), slab(t).map(() => [0, t[1], (z0 + z1) / 2])], C.wheel); }
   // the padded centre: a bevelled body, a rim, a groove and the raised pad
   const L = softPoly([[-H.wBottom / 2, H.bottom], [H.wBottom / 2, H.bottom], [H.wLow / 2, H.low], [H.wTop / 2, H.top], [-H.wTop / 2, H.top], [-H.wLow / 2, H.low]], [0.005, 0.005, 0.012, 0.008, 0.008, 0.012].map((r) => r * k), q);
   const F = H.front, d = (x) => x * k;
   b.layers(L, [{ z: H.back, in: d(0.009) }, { z: H.back + d(0.004), in: d(0.0035) }, { z: H.back + d(0.014), in: d(0.0006) }, { z: F - d(0.005), in: 0 }, { z: F - d(0.0012), in: d(0.0004) }, { z: F, in: d(0.0014) }, { z: F - d(0.0002), in: d(0.0026) }, { z: F - d(0.0022), in: d(0.0032) }], C.wheel, { caps: [true, false] });
   // the pad stands in the rim with soft edges, dark where it meets it
   b.layers(L, [{ z: F - d(0.0022), in: d(0.0032) }, { z: F + d(0.0006), in: d(0.0042) }, { z: F + d(0.0022), in: d(0.0066) }, { z: F + d(0.003), in: d(0.0115) }, { z: F + d(0.0034), in: d(0.018) }], (i) => (i ? C.pad : C.black), { caps: [false, true] });
+  // the oval plate on the pad: a bright rim round a dark face, nothing written on it
+  b.at(mul(T(0, w.plate.y, F + d(0.0036)), S(w.plate.w, w.plate.h, 1)), (g) => { g.lathe([[0.5, d(-0.003)], [0.5, d(0.0004)], [0.485, d(0.0011)], [0.455, d(0.0012)], [0.435, d(0.0005)]], C.chrome, { seg: hi ? 36 : 18, crease: 60 }); g.lathe([[0.435, d(0.0005)], [0.25, d(0.0009)], [0, d(0.001)]], C.bar, { seg: hi ? 36 : 18 }); });
   // the boss the shaft enters
   b.at(T(0, 0, H.back), (g) => g.lathe([[0.0155 * k, -0.014 * k], [0.0175 * k, -0.012 * k], [0.0185 * k, 0.004 * k]], C.black, { seg: hi ? 22 : 12, crease: 200 }));
   return b.geometry();
@@ -112,6 +129,8 @@ function beamPart(a, b, t, tz = t) {
 export function yokeParts(w) {
   const H = w.housing, k = w.k, out = [{ c: [0, (H.top + H.bottom) / 2, (H.back - 0.014 * k + H.front + 0.004 * k) / 2], s: [Math.max(H.wTop, H.wLow), H.top - H.bottom, H.front - H.back + 0.018 * k], ax: AX }];
   const at = (i) => w.path[Math.min(w.path.length - 1, i)], spans = [[0, 2], [2, 4], [4, 5], [5, 7], [7, w.path.length - 1]];
+  // the body round the padded centre: down to where it flares, and its feet on the bar
+  { const e = w.web, z0 = H.back + 0.003 * k, z1 = H.front - 0.01 * k, box = (x0, x1, y0, y1) => out.push({ c: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], s: [x1 - x0, y1 - y0, z1 - z0], ax: AX }), f = e[e.length - 3]; box(-f[0], f[0], f[1], e[0][1]); for (const s of [1, -1]) { const a = s * f[0] * 0.8, c = s * e.at(-1)[0]; box(Math.min(a, c), Math.max(a, c), e.at(-1)[1], f[1]); } }
   for (const s of [1, -1]) {
     const f = mir(s), m = capM(w, s), e = m.elements, u = [e[4], e[5], e[6]], n = [e[8], e[9], e[10]], r = [e[0], e[1], e[2]];
     for (const [i, j] of spans) {

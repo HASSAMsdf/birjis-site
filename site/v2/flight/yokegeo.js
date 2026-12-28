@@ -2,19 +2,23 @@
 // controls out (layout.js frame()). Pure maths, no three.js. Every size is an estimate row of data/c172s-training-values.json, measured
 // on the photograph of the panel (172S NAV III information manual, Figure 7-2, p.7-13) against the PFD's frame; ck.yoke_size is the scale.
 //   wheelOf(P) → {
-//     path      the right half's body as stations { p, a, b }: from the top of the grip down, round the corner and along the bar into the
-//               housing (metres from the shaft's axis: x right, y up, z towards the pilot; a, b = half the section across and along z)
+//     path      the right half's body as stations { p, a, b }: from the top of the grip down to the corner (CORNER) and along the bar into
+//               the housing (metres from the shaft's axis: x right, y up, z towards the pilot; a, b = half the section across and along z)
+//     web       the body round the padded centre, widening down into the bar: [half its width, y] from the top
+//     plate     { w, h, y } the oval plate on the padded centre (blank)
 //     housing   { top, low, bottom, wTop, wLow, wBottom, back, front }: the padded centre's outline and depth
 //     cap       the flat top of a grip: { c, r, u, n, w, h } (centre, its right, up and outward axes, its size); mirror x for the left one
 //     hook      the finger rest under the cap: { c, r } (centre and radii)
 //     box       [x0, x1, y0, y1] of the whole wheel
 //     key(id)   a switch on a grip: { p, n, up, right, w, h } from the shaft's axis, or null when it is not on a grip }
 const D2R = Math.PI / 180;
+export const CORNER = 5;   // the station of ck.yoke_body where the grip meets the bar
 
 export function wheelOf(P) {
   const v = (id) => P.v(id), [W] = v("ck.yoke_size"), k = W / 0.3;   // the outline was measured on a wheel 0.3 m wide
   const path = v("ck.yoke_body").map(([x, y, z, a, b]) => ({ p: [x * k, y * k, z * k], a: a * k, b: b * k }));
   const [top, low, bottom, wTop, wLow, wBottom, back, front] = v("ck.yoke_housing").map((q) => q * k);
+  const web = v("ck.yoke_web").map((q) => q.map((x) => x * k)), [pw, ph, py] = v("ck.yoke_plate").map((q) => q * k);
   const [cw, ch, tilt, lean] = v("ck.yoke_cap"), ct = Math.cos(tilt * D2R), st = Math.sin(tilt * D2R), cl = Math.cos(lean * D2R), sl = Math.sin(lean * D2R), end = path[0];
   // the cap: its outward axis is raised by `tilt` from the pilot's direction, and it leans inwards with the grip by `lean`
   const n = [0, st, ct], r = [cl, sl * ct, -sl * st], u = [n[1] * r[2] - n[2] * r[1], n[2] * r[0] - n[0] * r[2], n[0] * r[1] - n[1] * r[0]];
@@ -32,5 +36,5 @@ export function wheelOf(P) {
     const right = m < 0 ? [cap.r[0], -cap.r[1], -cap.r[2]] : cap.r;
     return { p: f(p), n: f(kn), up: f(ku), right, w: w * k, h: h * k };
   }
-  return { k, path, housing: { top, low, bottom, wTop, wLow, wBottom, back, front }, cap, hook, box, key };
+  return { k, path, web, plate: { w: pw, h: ph, y: py }, housing: { top, low, bottom, wTop, wLow, wBottom, back, front }, cap, hook, box, key };
 }
