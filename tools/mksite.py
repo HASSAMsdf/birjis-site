@@ -7,7 +7,7 @@
 
 The production address comes from ONE place: "site_url" in site.config.json (or the first argument, for a one-off build).
 usage: python3 tools/mksite.py [site_url]"""
-import sys, os, json, datetime, shutil, re
+import sys, os, json, datetime, hashlib, shutil, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))
 URL = (sys.argv[1] if len(sys.argv) > 1 else CFG["site_url"]).rstrip("/") + "/"
@@ -21,6 +21,9 @@ AI = CFG.get("ai_endpoint", "")   # Meyslon's server tier (x_ai~tiers.js reads t
 assert not AI or (AI.startswith("/") and '"' not in AI), "ai_endpoint must be a path on the site, e.g. /api/ask"
 AI_META = f'<meta name="birjis-ai" content="{AI}">\n' if AI else ""
 AI_META += f'<meta name="birjis-acct" content="{("login" if CFG.get("login_first") else "on") if CFG.get("accounts") else "off"}">\n'   # no tag at all = the Claude copy (a preview)   # the account button and the activation code (x_acct.js); the Claude artifact copy has none: a demo
+# the Cessna's one 3D cockpit: the page the app shows in its frame, and the picture of its card on Home (src/js/186t-x_c172_cockpit3d.js reads both)
+PIC = open(ROOT + "/tools/pages/game-cockpit.jpg", "rb").read(); PIC_AT = f"/vendor/cockpit-{hashlib.sha256(PIC).hexdigest()[:10]}.jpg"
+if os.path.exists(ROOT + "/site/v2/flight/main.js"): AI_META += f'<meta name="birjis-cockpit" content="/c172/flight/">\n<meta name="birjis-cockpit-pic" content="{PIC_AT}">\n'
 esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 src = open(ROOT + "/dist/aircraft-atlas.html", encoding="utf-8").read()
 assert src.startswith(APP_TITLE_LINE), "src/app.html must start with the app <title> line"
@@ -64,7 +67,7 @@ VEND = out + "/vendor"; shutil.rmtree(VEND, ignore_errors=True); os.makedirs(VEN
 THREE_CDN = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'
 THREE_NPM = ROOT + "/node_modules/three/build/three.min.js"
 assert json.load(open(ROOT + "/node_modules/three/package.json"))["version"] == "0.128.0", "three.js must stay r128 (npm 0.128.0) until the upgrade step"
-shutil.copy(THREE_NPM, VEND + "/three-r128.min.js")
+shutil.copy(THREE_NPM, VEND + "/three-r128.min.js"); open(out + PIC_AT, "wb").write(PIC)
 assert body.count(THREE_CDN) == 1; body = body.replace(THREE_CDN, '<script src="/vendor/three-r128.min.js"></script>')
 GF = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">\n')

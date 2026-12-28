@@ -87,7 +87,10 @@ async function browser(first) {
     for (const p of [lesson, part]) if (p) jobs.push([w, p.replace(/index\.html$/, "")]);
     jobs.push([w, "/no-such-page/", { status: 404 }]);
   }
-  for (const p of BASE.slice(1)) jobs.push([390, p, p === "/c172/flight/" ? { wait: "document.body.innerText.length>80", what: "the flight page" } : {}]);
+  // the two cockpit pages open inside the app (tools/pages/cockpit_head.mjs); ?solo=1 and ?flat=1 keep them pages of their own
+  const CK = /cockpit|flight/, inApp = { signed: true, wait: 'location.pathname==="/"&&!!document.querySelector("#ckLive.on iframe")', what: "the cockpit inside the app" };
+  for (const p of BASE.slice(1)) if (!CK.test(p)) jobs.push([390, p]); else if (local) jobs.push([390, p, inApp]);
+  jobs.push([390, "/c172/flight/?solo=1", { wait: "document.body.innerText.length>80", what: "the flight page" }], [390, "/c172/cockpit/?flat=1"]);
   const heavy = jobs.filter((j) => j[2]?.wait), light = jobs.filter((j) => !j[2]?.wait), run = async (q) => { for (let j; (j = q.shift());) await open(...j); };
   await Promise.all([run(heavy), run(light)]);   // two pages at a time: the 3D ones one after the other
   await b.close(); srv?.close(); console.log(`browser: ${U}: ${2 + BASE.length} addresses opened, the main ones at 390 and 1280 px`);
