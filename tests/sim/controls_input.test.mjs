@@ -35,7 +35,10 @@ const ticks = (m, sys, n, air = {}) => { const all = []; for (let i = 0; i < n; 
 test("controls.js: the page module has a pure part (no DOM, three.js, JSON, time or Math.random at import or in the model)", () => {
   const code = fs.readFileSync(ROOT + "site/v2/flight/controls.js", "utf8");
   const pure = code.slice(0, code.indexOf("// ---------------------------------------------------------------- browser part")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
-  for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "navigator.", "THREE", "import ", "JSON."]) assert.ok(!pure.includes(bad), bad);
+  for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "navigator.", "THREE", "JSON."]) assert.ok(!pure.includes(bad), bad);
+  // its only imports are the two pure modules that say where the overlay's controls lie
+  assert.deepEqual([...pure.matchAll(/^import .* from "(.+)";$/gm)].map((m) => m[1]), ["./layout.js", "./flyframe.js"]);
+  assert.equal((pure.match(/import /g) || []).length, 2);
   // every id it drives is a row of data/cockpit-controls.json with the state key the systems read
   const T = controlTravel(CONTROLS);
   assert.deepEqual(T.key, { yoke: "ctl.yoke", pedals: "ctl.pedals", throttle: "eng.throttle", mixture: "eng.mixture", trim: "ctl.trim", flaps: "ctl.flaps_cmd", park: "ctl.park" });
