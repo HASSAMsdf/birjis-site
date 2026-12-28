@@ -43,8 +43,10 @@ test("the page's frames: the runway over the glareshield, the PFD whole and as b
 });
 
 test("no control covers a display, the windshield or another control, every target is at least 44 px, on every stage and with both hands", () => {
-  for (const lens of [true, false]) for (const [w, h] of [...PHONE, ...SIDE, ...IPAD, ...DESK, ...sweep]) for (const hand of ["right", "left"]) {
-    const f = flyFrame({ w, h, hand, lens, geom }), n = `${w}x${h} ${hand} ${f.cls}${lens ? "" : " (no lens)"}`, z = Object.entries(f.zones);
+  // under a bar that covers the stage's top, and under one that is a row of its own (top 0: the stage is then that much lower)
+  const all = [...PHONE, ...SIDE, ...IPAD, ...DESK, ...sweep].flatMap(([w, h]) => [[w, h, FLY_TOP], [w, h - FLY_TOP, 0]]);
+  for (const lens of [true, false]) for (const [w, h, top] of all) for (const hand of ["right", "left"]) {
+    const f = flyFrame({ w, h, top, hand, lens, geom }), n = `${w}x${h} top ${top} ${hand} ${f.cls}${lens ? "" : " (no lens)"}`, z = Object.entries(f.zones);
     assert.deepEqual(z.map(([k]) => k).sort(), NAMES.slice().sort(), n);
     for (const [k, b] of z) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.w <= w && b.y + b.h <= h, `${n}: ${k} is on the stage ${JSON.stringify(b)}`);
@@ -54,7 +56,7 @@ test("no control covers a display, the windshield or another control, every targ
       assert.ok(!over(b, f.mfd), `${n}: ${k} covers the MFD ${JSON.stringify([b, f.mfd])}`);
       for (const [j, c] of z) if (j > k) assert.ok(!over(b, c), `${n}: ${k} and ${j} overlap`);
     }
-    assert.ok(Math.min(f.zones.yoke.w, f.zones.yoke.h) >= (h < 370 ? 85 : 96), `${n}: the pad ${f.zones.yoke.w}x${f.zones.yoke.h}`);
+    assert.ok(Math.min(f.zones.yoke.w, f.zones.yoke.h) >= (h - top < 296 ? 85 : 96), `${n}: the pad ${f.zones.yoke.w}x${f.zones.yoke.h}`);
     // the thumbs: the pad on the hand's side, the throttle on the other
     const mid = (b) => b.x + b.w / 2 > w / 2;
     assert.equal(mid(f.zones.yoke), hand === "right", n); assert.equal(mid(f.zones.throttle), hand !== "right", n);

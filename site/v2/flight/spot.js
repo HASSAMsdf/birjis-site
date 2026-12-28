@@ -13,6 +13,8 @@
 //   spot.clear()           the outlines and the line go, the camera and the card stay. Also done by a tap on the stage outside what is
 //                          lit, by its close button, and when the camera goes to another view
 //   spot.on, spot.at       is something lit; which view of how many: [0, 2]
+//   spot.rect              { x, y, w, h } px of the stage round all that is lit, where the camera's move ends (null: nothing): the card
+//                          keeps clear of this, not of the control it names (a display is far bigger than its lit part)
 //   spot.destroy()
 //
 // Every word here is a name of the page's own data or a note of hotmap.js. Colours are the page's; the outline is the dark theme's accent
@@ -70,21 +72,25 @@ export function createSpot({ layout, rig, stage, ui, hotspots = CK, onChange } =
     return { w, h, side, x0: side || 0.125 * w, x1: 0.875 * w, y0: Math.min(rig.top + 8 + lineH + 12, 0.45 * h), y1: (h > w ? 0.62 : 0.875) * h };
   };
   const split = () => { const r = room(); return spotFrames(items, { w: r.x1 - r.x0, h: r.y1 - r.y0 }); };
-  // ---- the outlines, where the camera shows their corners now
-  function draw() {
-    const { w, h } = size(), cam = rig.pose(), f = frames[k];
-    boxes = [];
-    let d = "";
-    for (const o of (f && f.outlines) || []) {
+  // ---- the outlines, where a camera shows their corners: [{ region, p (the corners, px), x, y, w, h }]
+  function outlines(cam) {
+    const { w, h } = size(), out = [];
+    for (const o of (frames[k] && frames[k].outlines) || []) {
       const p = o.pts.map((v) => project(cam, w, h, v));
       if (p.some((v) => !v)) continue;
       if (o.region) { const cx = p.reduce((a, v) => a + v[0], 0) / p.length, cy = p.reduce((a, v) => a + v[1], 0) / p.length; for (const v of p) { v[0] += 3 * Math.sign(v[0] - cx); v[1] += 3 * Math.sign(v[1] - cy); } }
       const xs = p.map((v) => v[0]), ys = p.map((v) => v[1]), pad = o.region ? 0 : PAD;
-      const b = { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad };
-      boxes.push(b);
+      out.push({ region: o.region, p, x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad });
+    }
+    return out;
+  }
+  function draw() {
+    boxes = outlines(rig.pose());
+    let d = "";
+    for (const b of boxes) {
       const r = Math.min(8, b.w / 2, b.h / 2), n = (v) => v.toFixed(1);
       // a part of a display follows the display's slant; a control gets a round box
-      d += o.region ? `M${p.map((v) => v.map(n).join(" ")).join("L")}Z`
+      d += b.region ? `M${b.p.map((v) => v.map(n).join(" ")).join("L")}Z`
         : `M${n(b.x + r)} ${n(b.y)}h${n(b.w - 2 * r)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(r)}v${n(b.h - 2 * r)}a${n(r)} ${n(r)} 0 0 1 ${n(-r)} ${n(r)}h${n(2 * r - b.w)}a${n(r)} ${n(r)} 0 0 1 ${n(-r)} ${n(-r)}v${n(2 * r - b.h)}a${n(r)} ${n(r)} 0 0 1 ${n(r)} ${n(-r)}Z`;
     }
     svg.innerHTML = d ? `<path class="d" d="${d}"/><path class="a" d="${d}"/>` : "";
@@ -156,7 +162,12 @@ export function createSpot({ layout, rig, stage, ui, hotspots = CK, onChange } =
     show, clear, el,
     get on() { return !el.hidden; },
     get at() { return [k, frames.length]; },
-    get boxes() { return boxes.map((b) => ({ ...b })); },
+    get boxes() { return boxes.map(({ x, y, w, h }) => ({ x, y, w, h })); },
+    get rect() {
+      const b = el.hidden ? [] : outlines(rig.pose(true)); if (!b.length) return null;
+      const x = Math.min(...b.map((r) => r.x)), y = Math.min(...b.map((r) => r.y));
+      return { x, y, w: Math.max(...b.map((r) => r.x + r.w)) - x, h: Math.max(...b.map((r) => r.y + r.h)) - y };
+    },
     destroy() { clear(); off(); stage.removeEventListener("pointerdown", down, true); stage.removeEventListener("pointerup", up, true); el.remove(); },
   };
 }

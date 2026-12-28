@@ -33,7 +33,8 @@
 //                                      while an outside camera draws (extcam's view.drawCockpit). Until the first call the flight
 //                                      view turns the head instead
 //   rig.view, rig.top, rig.fly         → the view; the px the bar covers; the frame of the flight view at this viewport (flyFrame())
-//   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
+//   rig.preset, rig.part, rig.presets, rig.dispose()
+//   rig.pose(end)                      → { pos, yaw, pitch, fov, shift, look } now; end = true: where the move under way ends
 //
 // The camera lives in the cockpit frame (layout.js): add it to cockpit.group, or keep the group at the scene origin.
 // Presets come from layout.presets(): "eye" = the left seat looking at the PFD; a fit preset frames ALL its elements' corners seen
@@ -322,7 +323,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get view() { return view; }, get top() { return top; },
     get fly() { return fly(); },
     setPreset, setView, lens: worldLens, look, resetLook, update, setViewport, focus,
-    pose: () => ({ pos: cur.pos.toArray(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, shift: cur.shift, look: [lookY, lookP] }),
+    pose(end) { const c = end && tw ? tw.to : cur; return { pos: c.pos.toArray(), yaw: c.yaw, pitch: c.pitch, fov: c.fov, shift: c.shift, look: [lookY, lookP] }; },
     onChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     dispose() { listeners.clear(); tw = null; },
   };

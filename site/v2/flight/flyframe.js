@@ -36,6 +36,7 @@ export const FLY_TOP = 56;     // the page's bar over the stage (contract §5), 
 export const MIN = 44;         // a touch target
 const EDGE = 8, GAP = 6;       // from the stage's edge, between two controls
 const PAD_MIN = 96;            // the yoke pad's smallest side
+const COLUMN = 2 * MIN + 8 + PAD_MIN;   // what the controls of a phone on its side need under the windshield: the yoke pad under its two rows of buttons
 const LEAN = [0, -0.04, -0.1]; // the lean of a pilot who reads the display on a small screen: 4 cm down, 10 cm forward
 const SMALL = 520;             // a stage with a side under this is a phone's: the lean
 const SHORT = 480;             // a stage lower than this is a phone on its side
@@ -100,6 +101,7 @@ export function handZones(frame, hand) {
   return z;
 }
 
+const glareOf = (cam, w, h, geom) => Math.max(...geom.base.map((p) => project(cam, w, h, p)).filter((q) => q && q[0] >= 0 && q[0] <= w).map((q) => q[1]));
 const horizonOf = (cam, h) => h / 2 - (h / 2 / Math.tan((cam.fov * D2R) / 2)) * Math.tan(-cam.pitch);
 function build(cls, w, h, top, geom, lens) {
   const small = Math.min(w, h) < SMALL, pos = geom.eye.map((v, i) => v + (small ? LEAN[i] : 0));
@@ -117,9 +119,11 @@ function build(cls, w, h, top, geom, lens) {
   if (b.w > span) {
     // the width decides: the same foot with a lower horizon, down to a third of the stage; then the whole picture moves up
     const at = (hy, ft) => { cam = aim(pos, w, h, hy, ft, cx, frameOf, low, lens); b = boxOf(cam, w, h, frameOf); return b.w - span; };
-    const hyMax = Math.max(sky0 + 1, h * HORIZON_MAX[cls]);
-    if (at(hyMax, foot) > 0) at(hyMax, bisect((ft) => at(hyMax, ft), hyMax + 40, foot, 24));
-    else at(bisect((hy) => at(hy, foot), sky0, hyMax, 24), foot);
+    const fit = (hyMax) => { if (at(hyMax, foot) > 0) at(hyMax, bisect((ft) => at(hyMax, ft), hyMax + 40, foot, 24)); else at(bisect((hy) => at(hy, foot), sky0, hyMax, 24), foot); };
+    fit(Math.max(sky0 + 1, h * HORIZON_MAX[cls]));
+    // a small phone on its side: the controls want COLUMN px under the windshield, so the picture goes up by what they lack
+    const lack = cls === "side" ? glareOf(cam, w, h, geom) + GAP + COLUMN - (h - EDGE) : 0;
+    if (lack > 0) fit(Math.max(sky0 + 1, horizonOf(cam, h) - lack - 4));
   }
   let pfd = boxOf(cam, w, h, geom.pfd), mfd = boxOf(cam, w, h, geom.mfd);
   if (!both && mfd.x < w) {   // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out
@@ -127,7 +131,7 @@ function build(cls, w, h, top, geom, lens) {
     pfd = boxOf(cam, w, h, geom.pfd); mfd = boxOf(cam, w, h, geom.mfd);
   }
   const horizon = horizonOf(cam, h);
-  const glare = Math.max(...geom.base.map((p) => project(cam, w, h, p)).filter((q) => q && q[0] >= 0 && q[0] <= w).map((q) => q[1]));
+  const glare = glareOf(cam, w, h, geom);
   const z = ZONES[cls]({ w, h, pad, pfd, mfd, glare: glare + GAP, left: b.x, right: w - b.x - b.w });
   return { cls, w, h, ...cam, horizon, glare, pfd, mfd, mfdWhole: mfd.x >= 0 && mfd.x + mfd.w <= w, zones: round(z) };
 }
@@ -144,7 +148,7 @@ const row = (names, x, y, w, h, g = 0) => { const c = (w - g * (names.length - 1
 const ZONES = {
   side({ w, h, glare, left, right }) {
     const lw = Math.min(left - EDGE - GAP, 176), rw = Math.min(right - EDGE - GAP, 176), y1 = h - EDGE;
-    const tall = Math.min(y1 - glare, 252), y0 = y1 - tall, lev = tall - MIN - GAP;
+    const tall = Math.min(y1 - glare, 252), y0 = y1 - tall, lev = tall - MIN - 4;
     const c = (lw - 8) / 3, rx = w - EDGE - rw, btn = clamp(0.3 * lev, MIN, 56);
     return { throttle: [EDGE, y0, c, lev], ...column(FLAPS, EDGE + c + 4, y0, c, lev, btn), ...column(TRIM, EDGE + 2 * c + 8, y0, c, lev, btn), rudder: [EDGE, y1 - MIN, lw, MIN],
       ...row(["brakeL", "brakes", "brakeR"], rx, y0, rw, MIN), ...row(["lock", "more"], rx, y0 + MIN + 4, rw, MIN, 4), yoke: [rx, y0 + 2 * MIN + 8, rw, tall - 2 * MIN - 8] };
