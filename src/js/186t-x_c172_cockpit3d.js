@@ -208,6 +208,8 @@ addEventListener("popstate",()=>{
   if(r&&!C7_FLAT&&ck3Avail()){ const d=history.state&&history.state.ck3; CK3.deep=d||(CK3.on?CK3.deep+1:1); CK3.pushed=true; ck3Open(r); }   /* forward, one address back, or an address typed by hand */
   else if(!r&&CK3.on) ck3Leave();
 });
+/* without the 3D cockpit (the flag, a copy that has no page for it) the same addresses, typed in the open app, open the old ones */
+addEventListener("hashchange",()=>{ const r=(C7_FLAT||!ck3Avail())&&ck3Hash(location.hash); if(r) ck3Open(r); });
 
 /* ---- what the frame says ---- */
 function ck3Go(to){   /* a link inside the cockpit to another page of the site */
@@ -249,10 +251,12 @@ function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-p
 })();
 
 /* ---- an address that asks for the cockpit: opened as soon as the page's scripts have run (the other deep links wait, 186e) ---- */
-function ck3Boot(){
-  if(CK3.booted||C7_FLAT||!ck3Avail()) return CK3.booted; const h=ck3Hash(location.hash), r=h||ck3Query(); if(!r) return false; CK3.booted=true;
+function ck3Boot(early){
+  if(CK3.booted) return true; const h=ck3Hash(location.hash);
+  if(C7_FLAT||!ck3Avail()){ if(!h||early) return false; CK3.booted=true; ck3Open(h); return true; }   /* the old cockpit and flight, once the app's first screen is there (186e, which has the query's links too) */
+  const r=h||ck3Query(); if(!r) return false; CK3.booted=true;
   /* a reload keeps its own entry; a fresh visit first becomes the app itself, so back leaves to Home and not out of the site */
   if(h) try{ if(history.state&&history.state.ck3){ CK3.pushed=true; CK3.deep=history.state.ck3; } else history.replaceState(null,"",location.pathname+location.search); }catch(e){}
   ck3Open(r); return true;
 }
-document.addEventListener("DOMContentLoaded",()=>{ try{ ck3Boot(); }catch(e){ console.error(e); } });
+document.addEventListener("DOMContentLoaded",()=>{ try{ ck3Boot(true); }catch(e){ console.error(e); } });

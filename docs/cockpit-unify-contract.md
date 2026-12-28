@@ -80,5 +80,5 @@ What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
 
 ## 7. The flag
 `C7_FLAT` (`src/js/000-visible.js`): `?flat=1` or `localStorage["birjis-flat"]="1"`. On: the old flat cockpit, the old Cessna flight and its strip, as
-before this branch (their tests run with it). Off (default): no way to them. The website's `/c172/cockpit/` goes to the app unless `?flat=1`.
+before this branch (their tests run with it); the `#c172-…` addresses then open these two, at the start and typed. Off (default): no way to them. The website's `/c172/cockpit/` goes to the app unless `?flat=1`.
 Copies of the app without the flight page (`dist/app`, `dist/review`) have no 3D cockpit: they keep the old one.
