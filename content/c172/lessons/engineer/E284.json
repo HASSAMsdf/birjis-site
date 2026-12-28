@@ -1,0 +1,329 @@
+{
+ "id": "E284",
+ "track": "engineer",
+ "section": 1,
+ "module": "E32",
+ "order": 284,
+ "title_ar": "كواشف الحريق والسخونة الزائدة",
+ "title_en": "Fire and overheat detectors",
+ "ata": [
+  "26"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر ما يُطلب من كاشف الحريق حتى يثق به الطيار.",
+  "أن يشرح عمل المفتاح الحراري والمزدوج الحراري والحلقة المستمرة.",
+  "أن يتوقع أي كاشف يستجيب للسخونة البطيئة وأيها للحريق المفاجئ.",
+  "أن يحدد ما يملكه طيار 172S بدلاً من كاشف الحريق.",
+  "أن يشرح ما يفحصه الفني في سلك الكاشف ومصباحه ودائرة اختباره."
+ ],
+ "objectives_en": [
+  "State what is required of a fire detector before a pilot can trust it.",
+  "Explain how a thermal switch, a thermocouple and a continuous loop work.",
+  "Predict which detector responds to slow overheating and which to a sudden fire.",
+  "Identify what the pilot of a 172S has instead of a fire detector.",
+  "Explain what a technician checks in the detector's wire, its light and its test circuit."
+ ],
+ "summary_ar": "لا يوجد في سيسنا 172S كاشف حريق للمحرك. يقارن الدرس ثلاثة كواشف في طائرات أخرى: مفتاح حراري يغلق عند حرارة محددة، ومزدوج حراري يحس بسرعة ارتفاعها، وحلقة مستمرة تحرس المكان كله. ثم يبيّن ما يقوم مقامها في 172S: الأنف والعين ومؤشرات المحرك.",
+ "summary_en": "The Cessna 172S has no fire detector for its engine. The lesson compares three detectors used on other airplanes: a thermal switch that closes at a set temperature, a thermocouple that senses how fast it rises, and a continuous loop that guards the whole area. Then it shows what stands in for them on the 172S: the nose, the eyes and the engine indications.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "لا يوجد في سيسنا 172S كاشف حريق للمحرك. قائمة التنبيهات في دليل طراز الشاشات فيها ضغط الزيت والوقود والكهرباء، وليس فيها كلمة حريق. في 172S المحرك أمامك مباشرة، وقد تشم رائحة الحريق أو ترى دخانه بنفسك.\n\nلكن تخيل محركاً على جناح بعيد خلفك، أو حجرة عجلات لا يراها أحد. هناك يحتاج الطاقم إلى حاسة إضافية: كاشف حريق (Fire detector) يخبره أن المكان سخن، وأي مكان هو. وفهم هذه الكواشف يعلمك أيضاً كيف تقرأ حرارة محركك أنت.",
+   "text_en": "The Cessna 172S has no fire detector for its engine. The list of alerts in the handbook of the model with screens has oil pressure, fuel and electricity in it, and not the word fire. On the 172S the engine is right in front of you, and you may smell a fire or see its smoke yourself.\n\nBut picture an engine on a wing far behind you, or a wheel well that nobody can see. There the crew needs one more sense: a fire detector, which tells them that a place has become hot, and which place it is. Understanding these detectors also teaches you how to read the temperature of your own engine."
+  },
+  {
+   "type": "text",
+   "heading": "ما الكاشف الجيد؟",
+   "heading_en": "What is a good detector?",
+   "text": "كاشف يسكت وقت الحريق خطر. وكاشف يصرخ بلا حريق خطر أيضاً، لأن الطاقم قد يطفئ محركاً سليماً، أو يتعلم أن يتجاهله. لذلك يُطلب منه ألا يعطي إنذاراً كاذباً، وأن ينذر بسرعة ويحدد المكان، وأن يقول إن النار انطفأت أو عادت، وأن يمكن اختباره من القمرة، وأن يتحمل الزيت والماء والاهتزاز والحرارة.\n\nويوضع في الأماكن التي يكبر فيها احتمال الحريق. وفي الدرس E099 عرفت أن حجرة المحرك تُعامل كمنطقة حريق.",
+   "text_en": "A detector that stays silent in a fire is dangerous. A detector that cries out without a fire is dangerous too, because the crew may shut down a healthy engine, or learn to ignore it. So it is required to give no false warnings, to warn quickly and show the place, to say when the fire is out or has come back, to be testable from the flight deck, and to stand oil, water, vibration and heat.\n\nIt is put in the places where a fire is more likely. In lesson E099 you learned that the engine compartment is treated as a fire zone."
+  },
+  {
+   "type": "text",
+   "heading": "المفتاح الحراري: هل بلغت الحد؟",
+   "heading_en": "Thermal switch: have you reached the limit?",
+   "text": "المفتاح الحراري (Thermal switch) أبسطها. يبقى مفتوحاً، أي لا يمر فيه تيار، ما دام المكان بارداً. فإذا بلغت حرارته حداً محدداً أغلق الدائرة فأضاء مصباح التحذير.\n\nتُركّب مفاتيح عدة على التوازي (Parallel) بعضها مع بعض، وكلها على التوالي مع المصباح. فأي مفتاح واحد يكفي لإضاءته. وهو لا يهتم كيف وصلت الحرارة، بسرعة أو ببطء. وضعفه أنه يحس بنقطة واحدة: نار بعيدة عن المفاتيح لا تُرى حتى تصل حرارتها إليها.",
+   "text_en": "The thermal switch is the simplest. It stays open, that is, no current passes through it, as long as its place is cool. When its temperature reaches a set limit it closes the circuit, and the warning light comes on.\n\nSeveral switches are fitted in parallel with one another, and all of them in series with the light. So any single switch is enough to light it. It does not care how the heat arrived, fast or slowly. Its weakness is that it senses one spot: a fire far from the switches is not seen until its heat reaches them."
+  },
+  {
+   "type": "text",
+   "heading": "المزدوج الحراري: هل ترتفع بسرعة؟",
+   "heading_en": "Thermocouple: is it rising fast?",
+   "text": "المزدوج الحراري (Thermocouple) سلكان من معدنين مختلفين، موصولان في موضعين. إذا اختلفت حرارة الموضعين تولّد جهد كهربائي صغير.\n\nفي كاشف الحريق وصلة مكشوفة للهواء تسمى الوصلة الساخنة، ووصلة مخبأة بين عازلين تسمى الوصلة المرجعية. حين يسخن المحرك ببطء كعادته تسخن الوصلتان معاً، فلا فرق ولا إنذار. وحين تشتعل نار تسبق المكشوفة المخبأة، فيتولد جهد يشغّل مرحّلاً (Relay) حساساً، وهو مفتاح يغلقه تيار صغير. وهذا يشغّل مرحّلاً ثانياً يضيء المصباح.\n\nفهو يحس بسرعة الارتفاع لا بالحرارة نفسها. وثمن ذلك أنه لا ينذر بسخونة زائدة تأتي ببطء.",
+   "text_en": "A thermocouple is two wires of different metals, joined at two places. If the two places are at different temperatures, a small voltage appears.\n\nIn a fire detector one junction, called the hot junction, is open to the air, and the other, called the reference junction, is hidden between two insulators. When the engine warms up slowly, as it normally does, both junctions warm together, so there is no difference and no warning. When a fire starts, the open junction runs ahead of the hidden one, and the voltage works a sensitive relay, a switch that a small current closes. This works a second relay, which lights the lamp.\n\nSo it senses how fast the temperature rises, not the temperature itself. The price is that it gives no warning of overheating that comes slowly."
+  },
+  {
+   "type": "text",
+   "heading": "الحلقة المستمرة: حارس على طول الطريق",
+   "heading_en": "Continuous loop: a guard all along the way",
+   "text": "الحلقة المستمرة (Continuous loop) أنبوب معدني رفيع يلف حول المكان كله. في داخله سلك، وحوله مادة مقاومتها الكهربائية كبيرة وهي باردة. إذا سخن أي جزء من طوله هبطت المقاومة هناك، فمر تيار، ورأته وحدة التحكم.\n\nميزته أنه لا يترك فراغاً بين نقطة وأخرى، وأنه يعود إلى الاستعداد حين يبرد. وبعض الوحدات تعطي مستويين: سخونة زائدة أولاً، ثم حريق. وفي الطائرات الكبيرة قد تُمد حلقتان متجاورتان، ولا يُعلن الحريق إلا إذا قالته الاثنتان، فيقل الإنذار الكاذب.",
+   "text_en": "A continuous loop is a slender metal tube that runs around the whole area. It has a wire inside, and around the wire a material whose electrical resistance is high when it is cold. If any part of its length gets hot, the resistance drops there, a current flows, and the control unit sees it.\n\nIts advantage is that it leaves no gap between one spot and the next, and that it goes back to standby when it cools. Some units give two levels: overheat first, then fire. On large airplanes two loops may run side by side, and a fire is announced only if both of them say so, which reduces false warnings."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_detectors",
+   "caption": "ثلاثة كواشف مفتوحة في مكان واحد، ولكل منها مصباح. المنحنى حرارة المكان، والمتقطع حرارة الوصلة المرجعية.",
+   "caption_en": "Three detectors cut open in one place, each with its own light. The curve is the temperature of the place, the dashed one that of the reference junction.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "المحرك يسخن كعادته. تحت الحد لا يغلق المفتاح، والوصلتان تسخنان معاً، والحلقة لا يمر فيها تيار.",
+     "text_en": "The engine warms up as usual. Below the limit the switch does not close, the two junctions warm together, and no current passes in the loop."
+    },
+    {
+     "at": 0.17,
+     "show": 0.345,
+     "text": "سخونة زائدة بطيئة تتجاوز الحد. أضاء مصباح المفتاح، وأعطت الحلقة مستواها الأول، وبقي المزدوج الحراري صامتاً لأن حرارة وصلتيه متقاربة.",
+     "text_en": "Slow overheating passes the limit. The light of the switch is on, the loop gives its first level, and the thermocouple stays silent because its two junctions are close in temperature."
+    },
+    {
+     "at": 0.375,
+     "show": 0.5,
+     "text": "برد المكان. انفتح المفتاح وارتفعت مقاومة الحلقة من جديد، فعاد الاثنان إلى الاستعداد.",
+     "text_en": "The place has cooled. The switch has opened and the resistance of the loop has risen again, so both are back on standby."
+    },
+    {
+     "at": 0.515,
+     "show": 0.56,
+     "text": "حريق مفاجئ. سبقت الوصلة الساخنة المرجعية المخبأة، فظهر الجهد وأضاءت الثلاثة.",
+     "text_en": "A sudden fire. The hot junction has run ahead of the hidden reference junction, so the voltage has appeared and all three are lit."
+    },
+    {
+     "at": 0.635,
+     "show": 0.8,
+     "text": "حريق في ركن بعيد. المفتاح والمزدوج لا يصلهما شيء، والحلقة تمر من هناك فتنذر وحدها.",
+     "text_en": "A fire in a far corner. Nothing reaches the switch and the thermocouple, and the loop passes there, so it warns alone."
+    },
+    {
+     "at": 0.845,
+     "show": 0.98,
+     "text": "172S بلا كاشف من هذه. عندك الرائحة والدخان، وأرقام تصعد على مؤشرات المحرك.",
+     "text_en": "The 172S has none of these detectors. You have smell and smoke, and numbers climbing on the engine indications."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يملك طيار 172S؟",
+   "heading_en": "What does the 172S pilot have?",
+   "text": "حواسه أولاً: رائحة، ودخان، ولهب من غطاء المحرك. ثم مؤشرات المحرك. في طراز الشاشات ترى حرارة رؤوس الأسطوانات والعادم والزيت، وفي طراز العدادات حرارة العادم والزيت فقط. ومجسات الرؤوس والعادم مزدوجات حرارية أيضاً، لكنها هنا تقيس الحرارة ليقرأها الطيار، ولا تعطي إنذار حريق. والرقم الذي يصعد ببطء خبر مهم، وهو ما يسكت عنه المزدوج الحراري في نظام الحريق.\n\nوإن اشتعل المحرك في الجو فقائمة الدليل: قطع الوقود عن المحرك، وإطفاء الكهرباء، وإغلاق التدفئة والهواء، ثم هبوط اضطراري بلا محاولة إعادة تشغيل (الدرس P096). أما مطفأة المقصورة فلحريق صغير في المقصورة، ولا تصل إلى المحرك.",
+   "text_en": "First his senses: a smell, smoke, flame from the cowling. Then the engine indications. In the model with screens you see the temperatures of the cylinder heads, the exhaust and the oil, and in the model with gauges only those of the exhaust and the oil. The probes for the heads and the exhaust are thermocouples too, but here they measure a temperature for the pilot to read, and they give no fire warning. A number that climbs slowly is important news, and it is what the thermocouple in a fire system keeps silent about.\n\nIf the engine catches fire in flight, there is the handbook's checklist: cut the fuel to the engine, switch off the electricity, close the heat and the air, then a forced landing without trying to restart (lesson P096). The cabin extinguisher is for a small fire in the cabin, and does not reach the engine."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مجسا حرارة الرؤوس والعادم، ومطفأة المقصورة، والجدار الناري بين المحرك وقدميك",
+   "label_en": "Show on the airplane: the head and exhaust temperature probes, the cabin extinguisher, and the firewall between the engine and your feet",
+   "parts": [
+    "cht_probe",
+    "egt_probe",
+    "fire_extinguisher",
+    "firewall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "شريط المحرك حيث ترى الحرارة، ثم الخليط وصمام قطع الوقود: أول ما تمد يدك إليه في حريق المحرك",
+   "label_en": "The engine strip, where you see the temperature, then the mixture and the fuel shutoff valve: the first things your hand goes to in an engine fire",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "mixture",
+    "fuel_shutoff_valve"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "الكاشف يُختبر أيضاً",
+   "title_en": "A detector is tested too",
+   "text": "مفتاح الاختبار في القمرة يقلد الحريق كهربائياً: إن أضاء المصباح فالسلك متصل والمصباح سليم. وعلى الفني أن يبحث عن أنبوب حلقة مكسور أو محكوك، ومشبك مرتخٍ، وسلك يلامس معدناً قريباً. السلك الذي يلامس أحياناً ينذر أحياناً بلا حريق، والسلك المقطوع قد يُسكت الكاشف. ولا يعدّل انبعاجاً بيده، وحدود المقبول منه مكانها دليل الصانع.",
+   "text_en": "The test switch in the flight deck imitates a fire electrically: if the light comes on, the wire is unbroken and the bulb is good. The technician looks for a loop tube that is broken or chafed, a loose clamp, and a wire that touches metal nearby. A wire that touches now and then warns now and then without a fire, and a broken wire may silence the detector. He does not straighten a dent by hand, and the limits of what is acceptable have their place in the manufacturer's manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن كل كاشف يقيس الحرارة. المزدوج الحراري في نظام الحريق يحس بسرعة تغيرها.\n\nثانياً: الظن أن انطفاء المصباح يعني أن المكان سليم. قد يكون السلك مقطوعاً، ولذلك يُختبر.\n\nثالثاً: الظن أن شاشات 172S ستكتب «حريق». لا تنبيه كهذا فيها.\n\nرابعاً: انتظار تأكيد ثانٍ حين ترى دخاناً من غطاء المحرك. عينك هي الكاشف.",
+   "text_en": "First: thinking that every detector measures temperature. The thermocouple in a fire system senses how fast it changes.\n\nSecond: thinking that no light means the place is safe. The wire may be broken, and that is why it is tested.\n\nThird: thinking that the screens of the 172S will write “fire”. They have no such alert.\n\nFourth: waiting for a second confirmation when you see smoke from the cowling. Your eye is the detector."
+  },
+  {
+   "type": "check",
+   "q_ar": "وصلة عادم تسرّب قليلاً، وحجرة المحرك تسخن ببطء طوال نصف ساعة حتى تتجاوز الحد. أي الكواشف الثلاثة قد يسكت؟",
+   "q_en": "An exhaust joint leaks a little, and the engine compartment warms slowly over half an hour until it passes the limit. Which of the three detectors may stay silent?",
+   "a_ar": "المزدوج الحراري، لأن وصلتيه تسخنان معاً. المفتاح الحراري يغلق إذا بلغت الحرارة مكانه، والحلقة تنذر من أي جزء منها.",
+   "a_en": "The thermocouple, because both of its junctions warm together. The thermal switch closes if the heat reaches its spot, and the loop warns from any part of its length."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاثة أسئلة لثلاثة كواشف. المفتاح الحراري: هل بلغت الحد هنا؟ المزدوج الحراري: هل ترتفع بسرعة هنا؟ الحلقة المستمرة: هل سخن أي مكان على الطريق؟ وكل واحد منها يُختبر قبل أن يُوثق به. و172S لا تحمل أياً منها كنظام حريق. فيها طيار يشم ويرى ويقرأ المؤشرات، ويحفظ قائمة الحريق.",
+   "text_en": "Three questions for three detectors. The thermal switch: have you reached the limit here? The thermocouple: are you rising fast here? The continuous loop: has any place along the way become hot? Each of them is tested before it is trusted. The 172S carries none of them as a fire system. It has a pilot who smells, sees and reads the indications, and who knows the fire checklist by heart."
+  }
+ ],
+ "key_terms": [
+  "fire_detector",
+  "thermal_switch",
+  "thermocouple",
+  "continuous_loop",
+  "fire_zone",
+  "relay",
+  "parallel_circuit",
+  "electrical_resistance",
+  "cylinder_head_temperature",
+  "engine_fire",
+  "fire_extinguisher"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cht_probe",
+  "egt_probe",
+  "fire_extinguisher",
+  "firewall"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture",
+  "fuel_shutoff_valve"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي كاشف يحس بسرعة ارتفاع الحرارة لا بالحرارة نفسها؟",
+   "q_en": "Which detector senses how fast the temperature rises, not the temperature itself?",
+   "choices_ar": [
+    "المفتاح الحراري",
+    "المطفأة",
+    "المزدوج الحراري في نظام الحريق",
+    "مجس حرارة الزيت"
+   ],
+   "choices_en": [
+    "The thermal switch",
+    "The extinguisher",
+    "The thermocouple in a fire system",
+    "The oil temperature probe"
+   ],
+   "answer": 2,
+   "explain_ar": "يقارن وصلة مكشوفة بوصلة مخبأة. لا يظهر الجهد إلا إذا سبقت الأولى الثانية، أي في الارتفاع السريع.",
+   "explain_en": "It compares an open junction with a hidden one. The voltage appears only if the first runs ahead of the second, that is, in a fast rise."
+  },
+  {
+   "q_ar": "لماذا تُركّب المفاتيح الحرارية على التوازي بعضها مع بعض؟",
+   "q_en": "Why are thermal switches wired in parallel with one another?",
+   "choices_ar": [
+    "حتى يكفي مفتاح واحد ليضيء المصباح",
+    "حتى لا يضيء المصباح أبداً",
+    "لتوفير الوقود",
+    "لأن المصباح يحتاج إليها كلها مغلقة"
+   ],
+   "choices_en": [
+    "So that a single switch is enough to light the lamp",
+    "So that the lamp never lights",
+    "To save fuel",
+    "Because the lamp needs all of them closed"
+   ],
+   "answer": 0,
+   "explain_ar": "على التوازي كل مفتاح طريق مستقل للتيار. ولو كانت على التوالي لاحتاج المصباح إلى أن تغلق كلها.",
+   "explain_en": "In parallel each switch is its own path for the current. If they were in series, the lamp would need all of them to close."
+  },
+  {
+   "q_ar": "ما ميزة الحلقة المستمرة على المفاتيح المتفرقة؟",
+   "q_en": "What advantage does a continuous loop have over separate switches?",
+   "choices_ar": [
+    "أنها لا تحتاج إلى كهرباء",
+    "أنها تطفئ النار بنفسها",
+    "أنها تعمل في الهواء البارد فقط",
+    "أنها تحس بالسخونة في أي نقطة على طولها"
+   ],
+   "choices_en": [
+    "It needs no electricity",
+    "It puts out the fire by itself",
+    "It works only in cold air",
+    "It senses heat at any point along its length"
+   ],
+   "answer": 3,
+   "explain_ar": "المقاومة تهبط حيث يسخن الأنبوب، أينما كان. فتغطي المكان كله، ثم تعود إلى الاستعداد حين تبرد.",
+   "explain_en": "The resistance drops where the tube gets hot, wherever that is. So it covers the whole area, and goes back to standby when it cools."
+  },
+  {
+   "q_ar": "كيف يعرف طيار 172S أن في المحرك حريقاً؟",
+   "q_en": "How does the pilot of a 172S know that there is a fire in the engine?",
+   "choices_ar": [
+    "تظهر كلمة حريق على الشاشة",
+    "بالرائحة والدخان واللهب ومؤشرات المحرك",
+    "يعمل بوق الانهيار",
+    "تنطلق المطفأة وحدها"
+   ],
+   "choices_en": [
+    "The word fire appears on the screen",
+    "By smell, smoke, flame and the engine indications",
+    "The stall horn sounds",
+    "The extinguisher goes off by itself"
+   ],
+   "answer": 1,
+   "explain_ar": "لا نظام كشف حريق فيها. لذلك تُحفظ قائمة حريق المحرك، ويبدأ الطيار بقطع الوقود.",
+   "explain_en": "It has no fire detection system. So the engine fire checklist is learned by heart, and the pilot begins by cutting the fuel."
+  },
+  {
+   "q_ar": "ضغط الطاقم مفتاح اختبار الكاشف فلم يضئ المصباح. ماذا يعني ذلك؟",
+   "q_en": "The crew pressed the detector's test switch and the light did not come on. What does that mean?",
+   "choices_ar": [
+    "لا حريق، فالنظام سليم",
+    "الحريق انطفأ",
+    "في السلك أو المصباح أو الوحدة عطل، ولا يُعتمد على الكاشف حتى يُصلح",
+    "المحرك بارد"
+   ],
+   "choices_en": [
+    "There is no fire, so the system is good",
+    "The fire is out",
+    "There is a fault in the wire, the bulb or the unit, and the detector is not to be relied on until it is repaired",
+    "The engine is cold"
+   ],
+   "answer": 2,
+   "explain_ar": "الاختبار يقلد الحريق. الصمت فيه يعني أن الكاشف قد يصمت في حريق حقيقي أيضاً.",
+   "explain_en": "The test imitates a fire. Silence in it means that the detector may stay silent in a real fire too."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 17, pp. 17-1 and 17-2, Figure 17-1 (requirements of a detector, thermal switch system)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 17, pp. 17-2 to 17-5, Figures 17-2 to 17-5 (thermocouple system, continuous-loop systems, overheat and fire levels, system test, dual loops)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 17, pp. 17-18 and 17-19 (inspection and troubleshooting of detectors)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 9, Engine Fire Detection Systems, pp. 9-2 to 9-6, Figures 9-1, 9-2 and 9-6 (the same systems on the engine)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-48 (list of annunciations), pp. 7-32 and 7-33 (oil, cylinder head and exhaust temperature, thermocouples), p. 7-71 (cabin fire extinguisher); Section 3, pp. 3-10 and 3-25 (engine fire in flight)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Engine Fire In Flight, p. 3-7; Section 7, Engine Instruments, pp. 7-19 to 7-21 (oil temperature, exhaust gas temperature thermocouple)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لا يوجد في 172S كاشف حريق للمحرك.",
+   "reason": "The annunciation list on NAV3 p. 7-48 has no fire alert, and neither manual's equipment list nor Section 7 describes a detector. No page says so in words."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

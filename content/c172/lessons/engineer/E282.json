@@ -1,0 +1,328 @@
+{
+ "id": "E282",
+ "track": "engineer",
+ "section": 1,
+ "module": "E32",
+ "order": 282,
+ "title_ar": "العجلات القابلة للطي وما توفره العجلات الثابتة",
+ "title_en": "Retractable gear and what fixed gear saves",
+ "ata": [
+  "32"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا تطوي بعض الطائرات عجلاتها، ولماذا لا تفعل 172S ذلك.",
+  "أن يصف كيف تدور الساق حول محورها، وكيف تقفلها دعامة تنطوي من وسطها.",
+  "أن يتتبع عمل النظام من المقبض إلى المضخة إلى الأسطوانة إلى المصباح.",
+  "أن يذكر ما يمنع طي العجلات على الأرض وما ينزلها إذا تعطلت المضخة.",
+  "أن يعدد ما توفره العجلات الثابتة من وزن وصيانة وأخطاء."
+ ],
+ "objectives_en": [
+  "Explain why some airplanes retract their wheels, and why the 172S does not.",
+  "Describe how the leg turns on its trunnion, and how a brace that folds in the middle locks it.",
+  "Follow the system from the handle to the pump, to the actuator, to the light.",
+  "State what prevents retraction on the ground, and what lowers the wheels if the pump fails.",
+  "List what fixed gear saves in weight, maintenance and mistakes."
+ ],
+ "summary_ar": "عجلات سيسنا 172S ثابتة لا تنطوي. يشرح الدرس كيف تطوي طائرات أخرى عجلاتها: ساق تدور حول محور، ودعامة تقفلها، ومضخة ومصابيح ومفتاح يمنع الطي على الأرض. ثم يقارن الثمن: مقاومة أقل في السرعة العالية مقابل وزن وصيانة وخطأ لا تعرفه العجلات الثابتة.",
+ "summary_en": "The wheels of the Cessna 172S are fixed and do not retract. The lesson explains how other airplanes fold theirs: a leg that turns on a trunnion, a brace that locks it, a pump, lights, and a switch that prevents retraction on the ground. Then it compares the price: less drag at high speed against weight, maintenance and a mistake that fixed gear does not know.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "عجلات سيسنا 172S لا تنطوي: جهاز هبوطها ثابت (Fixed landing gear)، يبقى ممدوداً من أول الرحلة إلى آخرها. وعرفت في الدرس E055 ساقي عجلتيها الرئيسيتين: نابض فولاذي بلا زيت ولا أجزاء منزلقة.\n\nوطائرات كثيرة لها جهاز هبوط قابل للطي (Retractable landing gear). تطويه بعد الإقلاع، وتنزله قبل الهبوط. ستلتقي به حين تنتقل إلى طائرة أسرع، ومعه نظام كامل يجب أن تفهمه وتفحصه، وخطأ جديد يمكن أن تقع فيه.",
+   "text_en": "The wheels of the Cessna 172S do not retract: its landing gear is fixed, and stays extended from the beginning of the flight to the end. In lesson E055 you met the legs of its two main wheels: a steel spring with no oil in it and no sliding parts.\n\nMany airplanes have retractable landing gear. They fold it after takeoff and lower it before landing. You will meet it when you move on to a faster airplane, and with it comes a whole system to understand and inspect, and a new mistake you can make."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تُطوى أصلاً؟",
+   "heading_en": "Why fold it at all?",
+   "text": "العجلة المكشوفة تصنع مقاومة طفيلية (Parasite drag)، وهذه تصير أربعة أضعاف إذا تضاعفت السرعة (راجع الدرس P116). فإذا دخلت العجلة في تجويفها وأُغلق عليها الباب ذهبت مقاومتها.\n\nلكن آلية الطي لها وزن. والوزن الزائد يحتاج رفعاً زائداً، والرفع الزائد يصنع مقاومة أيضاً. فالسؤال أيهما أكبر: مقاومة العجلات أم ثمن وزن الآلية؟ في الطائرة البطيئة ثمن الوزن أكبر، فتبقى العجلات ثابتة. ومع زيادة السرعة تأتي نقطة تنقلب فيها الكفة، ويصبح الطي أربح.",
+   "text_en": "An exposed wheel makes parasite drag, and this becomes four times as large when the speed doubles (see lesson P116). If the wheel goes into its well and the door closes over it, its drag is gone.\n\nBut the retraction mechanism has weight. The extra weight needs extra lift, and extra lift makes drag too. So the question is which is larger: the drag of the wheels, or the price of the weight of the mechanism? In a slow airplane the price of the weight is larger, so the wheels stay fixed. As speed grows there comes a point where the balance tips, and folding wins."
+  },
+  {
+   "type": "text",
+   "heading": "ساق تدور ودعامة تقفل",
+   "heading_en": "A leg that turns and a brace that locks",
+   "text": "أعلى الساق محور دوران (Trunnion) مثبت في هيكل الطائرة، تدور عليه الساق من وضعها القائم إلى داخل التجويف. وساق تدور بحرية لا تحمل طائرة، بل تنهار تحتها.\n\nلذلك تُسند بدعامة من قطعتين بينهما مفصلة. عند الطي تنثني الدعامة عند المفصلة. وعند النزول تستقيم، ثم تتجاوز الاستقامة قليلاً حتى تستقر على مصدّ. بعدها كلما ضغط عليها الوزن زاد ثباتها. جرّب ركبتك: إذا فردتها تماماً حملتك بلا جهد، وإذا ثنيتها قليلاً احتاجت إلى قوة. ويسمى هذا القفل بعد الاستقامة (Over-center lock).",
+   "text_en": "At the top of the leg is a trunnion fixed in the airplane's structure, on which the leg turns from its upright position into the well. A leg that turns freely does not carry an airplane; it collapses under it.\n\nSo it is held by a brace in two pieces with a hinge between them. For retraction the brace bends at the hinge. On extension it straightens, and then goes a little past straight until it rests on a stop. After that, the more the weight presses on it, the firmer it holds. Try your knee: fully straightened it carries you without effort, and slightly bent it needs force. This is called an over-center lock."
+  },
+  {
+   "type": "steps",
+   "title": "من المقبض إلى المصباح",
+   "title_en": "From the handle to the light",
+   "items": [
+    "يرفع الطيار المقبض. ورأس المقبض في معظم الطائرات على شكل عجلة حتى لا يختلط بغيره.",
+    "في نظام شائع بالطائرات الخفيفة يدير محرك كهربائي مضخة هيدروليكية صغيرة، فتدفع السائل إلى أسطوانة عند كل ساق.",
+    "يفتح المكبس القفل أولاً، ثم يجرّ الساق إلى التجويف. ويضيء مصباح «في الطريق» في بعض الطائرات.",
+    "تصل الساق إلى نهايتها فيوقف مفتاح أو ضغط المضخة، وتنطفئ المصابيح.",
+    "عند إنزال المقبض تدور المضخة بالعكس. وضوء أخضر لكل ساق يعني: نزلت وأُقفلت."
+   ],
+   "items_en": [
+    "The pilot raises the handle, which in most airplanes has a knob shaped like a wheel so that it is not confused with another.",
+    "In a system common on light airplanes an electric motor drives a small hydraulic pump, which pushes fluid to an actuator at each leg.",
+    "The piston first opens the lock, then pulls the leg into the well. In some airplanes an “in transit” light comes on.",
+    "The leg reaches the end, a switch or the pressure stops the pump, and the lights go out.",
+    "When the handle is lowered the pump turns the other way. One green light for each leg means: down and locked."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "gear_fold",
+   "caption": "ساق تنطوي، مفتوحة من الجنب، وبجانبها ساق 172S الثابتة. المقدمة إلى اليسار. رسم للفكرة بلا مقاس.",
+   "caption_en": "A leg that folds, cut open from the side, and next to it the fixed leg of the 172S. The nose is to the left. A drawing of the idea, not to scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "على الأرض. الدعامة تجاوزت الاستقامة وأُقفلت، فحملت الساق الوزن. الضوء أخضر.",
+     "text_en": "On the ground. The brace has gone past straight and is locked, so the leg carries the weight. The light is green."
+    },
+    {
+     "at": 0.165,
+     "show": 0.28,
+     "text": "يحاول أحدهم رفع المقبض. الساق مضغوطة، ومفتاح الوزن يمنع الطي، فلا يتحرك شيء.",
+     "text_en": "Someone tries to raise the handle. The leg is compressed, and the squat switch prevents retraction, so nothing moves."
+    },
+    {
+     "at": 0.315,
+     "show": 0.46,
+     "text": "أقلعت الطائرة فتمددت الساق. الآن يسحب السائل المكبس، فتنثني الدعامة وتدور الساق حول محورها.",
+     "text_en": "The airplane has taken off, so the leg extends. Now the fluid pulls the piston, the brace bends and the leg turns on its trunnion."
+    },
+    {
+     "at": 0.525,
+     "show": 0.645,
+     "text": "العجلة في التجويف والباب مغلق والضوء منطفئ. كلما زادت السرعة كبرت مقاومة الساق الثابتة وربح الطي.",
+     "text_en": "The wheel is in the well, the door is closed and the light is out. As speed grows, the drag of the fixed leg grows, and folding wins."
+    },
+    {
+     "at": 0.66,
+     "show": 0.76,
+     "text": "تعطلت المضخة قبل الهبوط. فُتح صمام السقوط الحر، فأنزل الوزن الساق وساعدها الهواء.",
+     "text_en": "The pump has failed before landing. The free-fall valve is opened, so the weight lowers the leg and the air helps it."
+    },
+    {
+     "at": 0.8,
+     "show": 0.98,
+     "text": "استقامت الدعامة وأُقفلت، وعاد الأخضر. أما ساق 172S فبقيت ممدودة طوال الرحلة، ولا شيء فيها يُنسى.",
+     "text_en": "The brace is straight and locked, and the green light is back. The leg of the 172S has stayed down all flight, and there is nothing on it to forget."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على الأرض، وعند العطل",
+   "heading_en": "On the ground, and in a failure",
+   "text": "ماذا لو رُفع المقبض والطائرة واقفة؟ يمنع ذلك مفتاح الوزن على العجلات (Squat switch): حين تنضغط الساق تحت الوزن يقطع دائرة الطي، فلا تنطوي. ومع ذلك يضع الفني قبل عمله دبابيس أمان بشرائط حمراء، ولا يعتمد على المفتاح وحده.\n\nوماذا لو تعطلت المضخة في الجو؟ لكل طائرة طريقة إنزال اضطراري (Emergency extension) يصفها دليلها. في بعضها يُفتح صمام يترك السائل يمر، فتسقط الساق بوزنها ويساعدها الهواء حتى تُقفل. وفي غيرها مقبض يحرر الأقفال أو ذراع تُدار باليد.",
+   "text_en": "What if the handle is raised while the airplane is standing? A squat switch prevents it: when the leg is compressed under the weight, the switch opens the retraction circuit, and the leg does not fold. Even so, a technician fits safety pins with red streamers before working, and does not rely on the switch alone.\n\nAnd what if the pump fails in the air? Every airplane has a way of emergency extension, described in its handbook. In some a valve is opened that lets the fluid pass, so the leg falls by its own weight and the air helps it until it locks. Others have a handle that releases the locks, or a crank turned by hand."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الخطأ الذي لا تعرفه عجلاتك الثابتة",
+   "title_en": "The mistake your fixed wheels do not know",
+   "text": "أشهر أخطاء هذه الطائرات نسيان إنزال العجلات، ورفع المقبض الخطأ أثناء الدرج بعد الهبوط. لذلك يوجد بوق تحذير (Gear warning horn) إذا تهيأت الطائرة للهبوط وعجلاتها غير مقفلة. والحماية الحقيقية عادة: قائمة التحقق في كل مرة، والنظر إلى الأضواء بعينك، وترك المقابض حتى تخرج من المدرج. تعلّم هذه العادة من الآن على 172S.",
+   "text_en": "The best-known mistakes in these airplanes are forgetting to lower the wheels, and raising the wrong handle during the landing roll. So there is a gear warning horn that sounds if the airplane is set up for landing and its wheels are not locked. The real protection is a habit: the checklist every time, looking at the lights with your own eyes, and leaving the handles alone until you have cleared the runway. Learn this habit now on the 172S."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا توفر العجلات الثابتة في 172S؟",
+   "heading_en": "What does fixed gear save on the 172S?",
+   "text": "لا مضخة تطوي العجلات، ولا أسطوانات ترفعها، ولا أقفال ولا أبواب ولا مصابيح تخبرك أين هي. وزن أقل، وأعطال أقل، وصيانة أقل. في الطائرة ذات العجلات القابلة للطي يرفع الفنيون الطائرة على روافع ويجربون الطي والإنزال في الفحص السنوي وبعد استبدال القطع. أما هنا فتفحص الساق النابضية ومثبتاتها والعجلة والمكبح.\n\nوالثمن مقاومة دائمة في الهواء. يخفف منها الشكل الانسيابي: غطاء للساق وغطاء لكل عجلة. ويذكر كتاب معلومات 172S أن الأغطية الانسيابية تزيد السرعة نحو {{fact:im.fairings_gain}}. مكسب صغير بلا قطعة متحركة واحدة.",
+   "text_en": "There is no pump to fold the wheels, there are no actuators to raise them, and there are no locks, no doors and no lights to tell you where they are. Less weight, fewer faults and less maintenance. On an airplane with retractable gear, technicians lift the airplane on jacks and try the retraction and extension at the annual inspection and after parts are replaced. Here you inspect the spring leg and its attachments, the wheel and the brake.\n\nThe price is drag in the air at all times. A streamlined shape reduces it: a fairing for the leg and one for each wheel. The 172S information manual states that the fairings increase the speed by about {{fact:im.fairings_gain}}. It is a small gain, with not a single moving part."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الساق النابضية الثابتة وعجلتها والأغطية التي تقلل مقاومتها",
+   "label_en": "Show on the airplane: the fixed spring leg, its wheel, and the fairings that reduce their drag",
+   "parts": [
+    "main_gear_strut",
+    "main_wheel_tire",
+    "wheel_fairing",
+    "gear_leg_fairing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن الطي أفضل دائماً. هو أفضل حين تكون الطائرة سريعة بما يكفي لتعويض وزنه.\n\nثانياً: الظن أن الأسطوانة وحدها تحمل الطائرة على الأرض. في كثير من الأنظمة يحملها القفل بعد الاستقامة.\n\nثالثاً: الظن أن انطفاء الأضواء يعني أن العجلات نزلت. الأخضر هو الذي يعني ذلك، وانطفاؤه يعني عادة أنها مرفوعة، أو أن المصباح نفسه محترق.\n\nرابعاً: الظن أن سرعة إنزال العجلات حرة. لكل طائرة منها حدّ مكتوب في دليلها، لأن الهواء السريع قد يضر الأبواب والساق.",
+   "text_en": "First: thinking that folding is always better. It is better when the airplane is fast enough to make up for its weight.\n\nSecond: thinking that the actuator alone carries the airplane on the ground. In many systems the over-center lock carries it.\n\nThird: thinking that the lights going out means the wheels are down. Green means that, and no light usually means they are up, or that the bulb itself has burned out.\n\nFourth: thinking that the wheels may be lowered at any speed. Each of these airplanes has a limit written in its handbook, because fast air can damage the doors and the leg."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على الأرض في طائرة عجلاتها قابلة للطي، والساق مضغوطة بالوزن. رفع أحدهم المقبض. لماذا لا تنطوي العجلات؟",
+   "q_en": "You are on the ground in an airplane with retractable gear, and the leg is compressed by the weight. Someone raises the handle. Why do the wheels not fold?",
+   "a_ar": "لأن مفتاح الوزن على العجلات قطع دائرة الطي ما دامت الساق مضغوطة. ومع ذلك أعد المقبض فوراً، فالمفتاح قد يتسخ أو يتعطل.",
+   "a_en": "Because the squat switch has opened the retraction circuit as long as the leg is compressed. Even so, put the handle back at once, because the switch can get dirty or fail."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطي يشتري مقاومة أقل بوزن ونظام كامل: محور دوران، ودعامة تُقفل بعد الاستقامة، ومضخة وأسطوانات، ومفتاح يمنع الطي على الأرض، وأضواء وبوق، وطريقة إنزال اضطراري. يربح حين تكون الطائرة سريعة. و172S اختارت العكس: ساق ثابتة بسيطة، وأغطية انسيابية تخفف ثمنها، ولا شيء يُنسى قبل الهبوط.",
+   "text_en": "Folding buys less drag with weight and a whole system: a trunnion, a brace that locks past straight, a pump and actuators, a switch that prevents retraction on the ground, lights and a horn, and a way of emergency extension. It wins when the airplane is fast. The 172S chose the opposite: a simple fixed leg, fairings that reduce its price, and nothing to forget before landing."
+  }
+ ],
+ "key_terms": [
+  "retractable_gear",
+  "fixed_gear",
+  "gear_trunnion",
+  "over_center_lock",
+  "squat_switch",
+  "emergency_gear_extension",
+  "gear_warning_horn",
+  "parasite_drag",
+  "spring_steel_gear",
+  "fairing",
+  "hydraulic_fluid"
+ ],
+ "facts_used": [
+  "im.fairings_gain"
+ ],
+ "parts": [
+  "main_gear_strut",
+  "main_wheel_tire",
+  "wheel_fairing",
+  "gear_leg_fairing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "متى يصبح طي العجلات أربح من تثبيتها؟",
+   "q_en": "When does folding the wheels pay better than leaving them fixed?",
+   "choices_ar": [
+    "حين تكون الطائرة بطيئة وخفيفة",
+    "حين تزيد مقاومة العجلات على ثمن وزن آلية الطي، أي في السرعات العالية",
+    "دائماً، في كل طائرة",
+    "حين يكون المدرج طويلاً"
+   ],
+   "choices_en": [
+    "When the airplane is slow and light",
+    "When the drag of the wheels exceeds the price of the weight of the mechanism, that is, at high speeds",
+    "Always, in every airplane",
+    "When the runway is long"
+   ],
+   "answer": 1,
+   "explain_ar": "المقاومة الطفيلية تزيد بمربع السرعة، ووزن الآلية ثابت. لذلك توجد سرعة ينقلب عندها الحساب.",
+   "explain_en": "Parasite drag grows with the square of the speed, and the weight of the mechanism is constant. So there is a speed at which the result changes over."
+  },
+  {
+   "q_ar": "ما الذي يبقي الساق قائمة تحت وزن الطائرة في التصميم الشائع؟",
+   "q_en": "What keeps the leg upright under the weight of the airplane in the common design?",
+   "choices_ar": [
+    "وزن العجلة",
+    "باب التجويف",
+    "ضوء أخضر",
+    "دعامة من قطعتين تجاوزت الاستقامة واستقرت على مصدّ"
+   ],
+   "choices_en": [
+    "The weight of the wheel",
+    "The door of the well",
+    "A green light",
+    "A brace in two pieces that has gone past straight and rests on a stop"
+   ],
+   "answer": 3,
+   "explain_ar": "محور الدوران وحده لا يمنع انهيار الساق. الدعامة المستقيمة المقفلة هي التي تثبتها.",
+   "explain_en": "The trunnion alone does not keep the leg from collapsing. The straight, locked brace holds it firm."
+  },
+  {
+   "q_ar": "ما عمل مفتاح الوزن على العجلات؟",
+   "q_en": "What does the squat switch do?",
+   "choices_ar": [
+    "يقطع دائرة الطي ما دامت الساق مضغوطة على الأرض",
+    "يقيس وزن الركاب",
+    "يشغل المكابح عند الملامسة",
+    "ينفخ الإطار"
+   ],
+   "choices_en": [
+    "It opens the retraction circuit as long as the leg is compressed on the ground",
+    "It measures the weight of the passengers",
+    "It applies the brakes at touchdown",
+    "It inflates the tire"
+   ],
+   "answer": 0,
+   "explain_ar": "الساق المضغوطة علامة على أن الطائرة على الأرض. عند الإقلاع تتمدد فيسمح المفتاح بالطي.",
+   "explain_en": "A compressed leg is a sign that the airplane is on the ground. On takeoff it extends, and the switch allows retraction."
+  },
+  {
+   "q_ar": "تعطلت المضخة وفتح الطيار صمام السقوط الحر. ما الذي ينزل العجلات؟",
+   "q_en": "The pump has failed and the pilot has opened the free-fall valve. What lowers the wheels?",
+   "choices_ar": [
+    "الشاحن التوربيني",
+    "ضغط المكابح",
+    "وزنها، ويساعد الهواء على دفعها حتى تُقفل",
+    "حرارة المحرك"
+   ],
+   "choices_en": [
+    "The turbocharger",
+    "The pressure of the brakes",
+    "Their weight, and the air helps push them until they lock",
+    "The heat of the engine"
+   ],
+   "answer": 2,
+   "explain_ar": "الصمام يترك السائل يمر من جهة إلى أخرى فلا يقاوم. لكل طائرة طريقتها، ودليلها هو المرجع.",
+   "explain_en": "The valve lets the fluid pass from one side to the other so that it does not resist. Each airplane has its own way, and its handbook is the reference."
+  },
+  {
+   "q_ar": "ماذا توفر العجلات الثابتة في 172S؟",
+   "q_en": "What does the fixed gear of the 172S save?",
+   "choices_ar": [
+    "كل المقاومة",
+    "الحاجة إلى فحص العجلات",
+    "وزن آلية الطي وصيانتها، وخطأ نسيان الإنزال",
+    "الحاجة إلى المكابح"
+   ],
+   "choices_en": [
+    "All of the drag",
+    "The need to inspect the wheels",
+    "The weight and maintenance of the mechanism, and the mistake of forgetting to lower it",
+    "The need for brakes"
+   ],
+   "answer": 2,
+   "explain_ar": "تبقى المقاومة، وتخففها الأغطية الانسيابية. ويبقى فحص الساق والعجلة والمكبح في كل مرة.",
+   "explain_en": "The drag remains, and the fairings reduce it. So does the inspection of the leg, the wheel and the brake every time."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-4 to 13-6 (fixed and retractable gear, drag against weight, fairings)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-16 to 13-19, Figures 13-32 to 13-36 (trunnion, hinged brace, power pack system)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-21 to 13-23, Figure 13-40 (emergency extension, safety switch, ground locks, lights and horn); pp. 13-27 to 13-29 (over-center lock, retraction test)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 12, Retractable Landing Gear, pp. 12-12 to 12-18 (controls, indicators, safety devices, speeds, common errors)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Landing Gear, p. 7-34 (fixed and retractable gear)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Landing Gear System, p. 7-14; front pages, Performance - Specifications, p. iii (speed fairings)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "{{fact:im.fairings_gain}} للأغطية الانسيابية كلها.",
+   "reason": "The manual gives the figure for the speed fairings together, not for the landing gear alone. The lesson says so in the same way."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

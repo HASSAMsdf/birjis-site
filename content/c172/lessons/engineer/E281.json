@@ -1,0 +1,320 @@
+{
+ "id": "E281",
+ "track": "engineer",
+ "section": 1,
+ "module": "E32",
+ "order": 281,
+ "title_ar": "لماذا تُضغط مقصورة بعض الطائرات",
+ "title_en": "Why some airplanes are pressurized",
+ "ata": [
+  "21"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا تحتاج الطائرات التي تطير عالياً إلى مقصورة مضغوطة أو أكسجين لكل من فيها.",
+  "أن يصف كيف يُضبط ضغط المقصورة بكمية الهواء الذي يخرج منها، لا الذي يدخلها.",
+  "أن يفرّق بين ارتفاع الطائرة وارتفاع المقصورة وفرق الضغط بينهما.",
+  "أن يبيّن عمل صمام الأمان وصمام الضغط السالب في حماية الهيكل.",
+  "أن يقارن ذلك كله بمقصورة 172S التي يتساوى ضغطها مع الخارج تقريباً."
+ ],
+ "objectives_en": [
+  "Explain why airplanes that fly high need a pressurized cabin or oxygen for everyone aboard.",
+  "Describe how cabin pressure is controlled by the air that goes out, not by the air that comes in.",
+  "Tell apart the airplane's altitude, the cabin altitude and the pressure difference between them.",
+  "Show how the safety valve and the negative pressure relief valve protect the structure.",
+  "Compare all of this with the cabin of the 172S, whose pressure is about the same as outside."
+ ],
+ "summary_ar": "مقصورة سيسنا 172S غير مضغوطة، فارتفاعها هو ارتفاع الطائرة. يشرح الدرس لماذا تُضغط مقصورات طائرات أخرى، وكيف تعمل المقصورة مثل بالون يتسرب: هواء يدخل بمقدار ثابت، وصمام يضبط ما يخرج، وصمام أمان يحرس الهيكل.",
+ "summary_en": "The cabin of the Cessna 172S is not pressurized, so its altitude is that of the airplane. The lesson explains why the cabins of other airplanes are pressurized, and how such a cabin works like a leaking balloon: air enters at a constant rate, one valve sets what leaves, and a safety valve guards the structure.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "مقصورة سيسنا 172S غير مضغوطة: ضغط الهواء فيها هو ضغط الهواء خارجها تقريباً. لذلك تشعر أذناك بكل صعود ونزول، وتقرأ قاعدة الأكسجين من مقياس الارتفاع مباشرة (الدرس P100).\n\nلكن طائرات كثيرة تطير أعلى بكثير، لسببين: تستهلك هناك وقوداً أقل للسرعة نفسها، وتبقى فوق الطقس السيئ واضطرابه. والهواء هناك لا يكفي للتنفس. فإما أكسجين لكل من في الطائرة (الدرس E280)، وإما مقصورة مضغوطة (Pressurized cabin). هذا الدرس عن الحل الثاني، وعن ثمنه.",
+   "text_en": "The cabin of the Cessna 172S is not pressurized: the air pressure in it is about the same as the pressure outside. That is why your ears feel every climb and descent, and why you read the oxygen rule straight from the altimeter (lesson P100).\n\nBut many airplanes fly much higher, for two reasons: they burn less fuel there for the same speed, and they stay above bad weather and its turbulence. The air there is not enough to breathe. So either there is oxygen for everyone aboard (lesson E280), or there is a pressurized cabin. This lesson is about the second solution, and about its price."
+  },
+  {
+   "type": "text",
+   "heading": "بالون يتسرب",
+   "heading_en": "A leaking balloon",
+   "text": "تخيل بالوناً فيه ثقب، وأنت تنفخ فيه دون توقف. إن ضيّقت الثقب انتفخ أكثر، وإن وسّعته انكمش. المقصورة المضغوطة تعمل بالفكرة نفسها.\n\nيُحكم إغلاق المقصورة وقمرة القيادة وحجرات الأمتعة، فتصير حيزاً مضغوطاً (Pressure vessel) واحداً. ثم يُدفع إليه هواء بمقدار ثابت، أكثر قليلاً مما يلزم. ولا يُضبط الضغط بتغيير ما يدخل، بل بتغيير ما يخرج. هذا عمل صمام خروج الهواء (Outflow valve)، ومكانه المعتاد في مؤخرة الحيز: يضيق فيرتفع الضغط، أو يتسع فينخفض. وهذا الجريان الدائم يحمل معه الروائح والهواء الفاسد أيضاً.",
+   "text_en": "Picture a balloon with a hole in it, while you blow into it without stopping. If you narrow the hole it swells more, and if you widen it, it shrinks. A pressurized cabin works on the same idea.\n\nThe cabin, the flight deck and the baggage compartments are sealed, so they become one pressure vessel. Then air is pumped into it at a constant rate, a little more than is needed. The pressure is not controlled by changing what comes in, but by changing what goes out: the outflow valve, usually at the rear of the vessel, narrows and the pressure rises, or widens and it falls. This constant flow also carries away odors and stale air."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "leaking_cabin",
+   "caption": "طائرة خفيفة مضغوطة مفتوحة من الجنب، وتحتها الارتفاعان مع الوقت. ثم سيسنا 172S للمقارنة. رسم للفكرة بلا مقاس.",
+   "caption_en": "A light pressurized airplane cut open from the side, and with it the two altitudes in time. Then the Cessna 172S for comparison. A drawing of the idea, not to scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "على الأرض. يدفع الضاغط الهواء إلى الداخل، وصمام الخروج مفتوح كله، فيخرج مثل ما يدخل. لا فرق في الضغط.",
+     "text_en": "On the ground. The compressor pushes air in, and the outflow valve is fully open, so as much leaves as enters. There is no pressure difference."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "تصعد الطائرة ويقل الهواء خارجها. يضيق الصمام فيبقى الهواء في الداخل، ولا يصعد ارتفاع المقصورة إلا قليلاً.",
+     "text_en": "The airplane climbs and the air outside gets thinner. The valve narrows, so the air stays inside, and the cabin altitude climbs only a little."
+    },
+    {
+     "at": 0.345,
+     "show": 0.46,
+     "text": "طيران مستوٍ. يخرج مثل ما يدخل، فيثبت الارتفاعان. والفرق بينهما يدفع الجدار إلى الخارج.",
+     "text_en": "Level flight. As much leaves as enters, so both altitudes hold. The difference between them pushes the wall outwards."
+    },
+    {
+     "at": 0.485,
+     "show": 0.635,
+     "text": "صعود جديد. اقترب الفرق من الحد، فاتسع الصمام قليلاً ليثبّته. الآن تصعد المقصورة مع الطائرة.",
+     "text_en": "A new climb. The difference is near the limit, so the valve widens a little to hold it. Now the cabin climbs with the airplane."
+    },
+    {
+     "at": 0.65,
+     "show": 0.83,
+     "text": "علق صمام الخروج مغلقاً. زاد الفرق حتى الخط الأحمر، ففتح صمام الأمان وحده وأخرج الزائد.",
+     "text_en": "The outflow valve has stuck closed. The difference grew to the red line, and the safety valve opened by itself and let the excess out."
+    },
+    {
+     "at": 0.855,
+     "show": 0.98,
+     "text": "مقصورة 172S. يدخل الهواء من فتحة الجناح ويخرج بحرية. لا فرق، وللطائرة والمقصورة ارتفاع واحد.",
+     "text_en": "The cabin of the 172S. Air enters from the wing vent and leaves freely. There is no difference, and the airplane and the cabin have one altitude."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ارتفاعان وفرق بينهما",
+   "heading_en": "Two altitudes and a difference",
+   "text": "في الطائرة المضغوطة ارتفاعان. ارتفاع الطائرة، وارتفاع المقصورة (Cabin altitude)، أي الارتفاع الذي يكون ضغط الجو عنده مثل ضغط المقصورة. ويُحفظ ارتفاع المقصورة عادة عند نحو {{fact:press.cabin_alt_typ}} أو أقل، حيث لا يحتاج الركاب إلى كمامات.\n\nوالضغط التفاضلي (Differential pressure) هو ضغط الداخل ناقص ضغط الخارج. مثال من كتاب فنيي صيانة الهيكل: طائرة على ارتفاع {{fact:press.ex_alt}}، والضغط خارجها {{fact:press.ex_ambient}}. وفي مقصورتها {{fact:press.cabin_psi}}. الفرق {{fact:press.ex_diff}}، وهو يدفع كل بوصة مربعة من جدار المقصورة إلى الخارج.\n\nلذلك يعمل النظام بنمطين. في الأول يثبّت ارتفاع المقصورة مهما تغيّر ارتفاع الطائرة. فإذا اقترب الفرق من حد الهيكل انتقل إلى الثاني: يثبّت الفرق نفسه. عندها إذا صعدت الطائرة أكثر صعد ارتفاع المقصورة معها.",
+   "text_en": "A pressurized airplane has two altitudes. There is the airplane's altitude, and there is the cabin altitude: the altitude at which the atmosphere has the same pressure as the cabin. The cabin altitude is usually kept at about {{fact:press.cabin_alt_typ}} or lower, where the passengers need no masks.\n\nThe differential pressure is the pressure inside minus the pressure outside. An example from the airframe technicians' handbook: an airplane is at {{fact:press.ex_alt}}, and the pressure outside it is {{fact:press.ex_ambient}}. In its cabin it is {{fact:press.cabin_psi}}. The difference is {{fact:press.ex_diff}}, and it pushes every square inch of the cabin wall outwards.\n\nSo the system works in two modes. In the first it holds the cabin altitude, whatever the airplane's altitude does. When the difference comes near the limit of the structure it changes to the second: it holds the difference itself. From then on, if the airplane climbs further, the cabin altitude climbs with it."
+  },
+  {
+   "type": "text",
+   "heading": "صمامات تحرس الهيكل",
+   "heading_en": "Valves that guard the structure",
+   "text": "ماذا لو علق صمام الخروج مغلقاً والهواء ما زال يدخل؟ ينتفخ البالون. لذلك يوجد صمام أمان (Safety valve) مستقل، يفتح وحده عند فرق محدد فيخرج الزائد.\n\nوالخطر المعاكس أن يصير ضغط الخارج أعلى من الداخل، كما في نزول سريع. جدار المقصورة مصنوع ليُدفع إلى الخارج لا إلى الداخل. فيفتح صمام الضغط السالب (Negative pressure relief valve) إلى الداخل ويسمح للهواء بالدخول.\n\nوعلى الأرض يجب ألا يبقى فرق، وإلا صعب فتح الباب. في أنظمة كثيرة يعرف مفتاح على جهاز الهبوط أن الطائرة على الأرض، فيُبقي طريق الخروج مفتوحاً.",
+   "text_en": "What if the outflow valve sticks closed while the air is still coming in? The balloon swells. So there is a separate safety valve, which opens by itself at a set difference and lets the excess out.\n\nThe opposite danger is that the outside pressure becomes higher than the inside, as in a fast descent. The cabin wall is made to be pushed outwards, not inwards. The negative pressure relief valve then opens inwards and lets air in.\n\nOn the ground no difference may remain, or the door is hard to open. In many systems a switch on the landing gear knows that the airplane is on the ground, and it keeps the way out open."
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الهواء، وما الثمن؟",
+   "heading_en": "Where does the air come from, and at what price?",
+   "text": "في الطائرات المكبسية الحديثة المضغوطة يأتي الهواء غالباً من الشاحن التوربيني (Turbocharger)، وهو ضاغط تديره غازات العادم. وفي الطائرات التوربينية يُؤخذ من ضاغط المحرك، ويسمى هواء الاستنزاف (Bleed air). والهواء المضغوط ساخن، فيُبرَّد قبل أن يدخل.\n\nوالثمن كبير. جسم أقوى يعني وزناً أكثر، ولذلك يقتصر الضغط عادة على الطائرات الخفيفة عالية الأداء وما هو أكبر منها. وكل رحلة تنفخ الجسم ثم تتركه، فيتكرر الشد ويأتي التعب المعدني (Metal fatigue). لذلك تُفحص هذه الأجسام بعناية خاصة مع العمر.",
+   "text_en": "In modern pressurized piston airplanes the air usually comes from the turbocharger, a compressor driven by the exhaust gases. In turbine airplanes it is taken from the compressor of the engine, and is called bleed air. Compressed air is hot, so it is cooled before it enters.\n\nThe price is high. A stronger body means more weight, so pressurization is usually limited to high-performance light airplanes and larger ones. And every flight inflates the body and then lets it go, so the pull is repeated and metal fatigue comes. That is why these bodies are inspected with special care as they age."
+  },
+  {
+   "type": "text",
+   "heading": "وماذا عن 172S؟",
+   "heading_en": "And the 172S?",
+   "text": "محرك 172S بلا شاحن توربيني، ومقصورتها مفتوحة على الخارج: مدخلان في الجناحين يغذيان فتحات التهوية (الدرس E081)، ونافذة الباب تُفتح. وحشوة الباب تمنع المطر والتيار والضجيج، ولا تحفظ ضغطاً. فلا صمامات ولا ضاغط ولا جسم يُنفخ ويُترك في كل رحلة. ومقياس الارتفاع فيها يخبرك بالارتفاعين معاً، لأنهما واحد.",
+   "text_en": "The engine of the 172S has no turbocharger, and its cabin is open to the outside: two inlets in the wings feed the fresh-air vents (lesson E081), and the door window opens. The door seal keeps out rain, draft and noise, and holds no pressure. So there are no valves, no compressor, and no body that is inflated and let go on every flight. Its altimeter tells you both altitudes at once, because they are one."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الباب وحشوته، ومداخل الهواء وفتحات التهوية التي تجعل ضغط المقصورة مثل الخارج",
+   "label_en": "Show on the airplane: the door and its seal, and the air inlets and vents that make the cabin pressure the same as outside",
+   "parts": [
+    "cabin_door",
+    "door_seal",
+    "cabin_air_inlet",
+    "overhead_vent"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "إذا ضاع الضغط",
+   "title_en": "If the pressure is lost",
+   "text": "عطل في النظام أو ضرر في الجسم يُخرج الهواء بسرعة، فيصير ارتفاع المقصورة مثل ارتفاع الطائرة. الخطر الأول نقص الأكسجين (Hypoxia)، وقد يأتي خلال وقت قصير جداً. لذلك تُلبس كمامات الأكسجين أولاً، ثم تنزل الطائرة بسرعة إلى ارتفاع آمن. وهذا سبب وجود الأكسجين في الطائرات المضغوطة أيضاً: هو الاحتياط.",
+   "text_en": "A fault in the system or damage to the body lets the air out quickly, and the cabin altitude becomes that of the airplane. The first danger is hypoxia, and it may come within a very short time. So the oxygen masks go on first, and then the airplane descends quickly to a safe altitude. This is why pressurized airplanes carry oxygen too: it is the reserve."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن المقصورة المضغوطة على ضغط سطح البحر دائماً. ارتفاعها يصعد في الرحلة، لكن أقل بكثير من ارتفاع الطائرة.\n\nثانياً: الظن أن النظام يزيد الهواء الداخل ليرفع الضغط. ما يدخل ثابت تقريباً، والصمام يغيّر ما يخرج.\n\nثالثاً: الظن أن نسبة الأكسجين ترتفع. النسبة كما هي، والضغط هو الذي ارتفع.\n\nرابعاً: الظن أن سد فتحات 172S يضغطها. لا ضاغط يدفع إليها هواء، ولا هي محكمة، ولا جسمها محسوب لهذا الحمل.",
+   "text_en": "First: thinking that a pressurized cabin is always at sea-level pressure. Its altitude climbs during the flight, but much less than the airplane's.\n\nSecond: thinking that the system adds more air to raise the pressure. What comes in is nearly constant, and the valve changes what goes out.\n\nThird: thinking that the share of oxygen rises. The share is the same, and it is the pressure that has risen.\n\nFourth: thinking that blocking the vents of a 172S pressurizes it. No compressor pushes air into it, it is not sealed, and its body was not designed for this load."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرة مضغوطة تطير على ارتفاع ثابت، وارتفاع مقصورتها ثابت. هل صمام خروج الهواء مغلق؟",
+   "q_en": "A pressurized airplane flies at a constant altitude, and its cabin altitude is constant. Is the outflow valve closed?",
+   "a_ar": "لا. هو مفتوح بقدر يُخرج مثل ما يدخل. لو أُغلق لاستمر الضغط بالارتفاع حتى يفتح صمام الأمان.",
+   "a_en": "No. It is open just enough to let out as much as comes in. If it closed, the pressure would go on rising until the safety valve opened."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المقصورة المضغوطة بالون يتسرب بحساب: هواء يدخل بمقدار ثابت، وصمام خروج يضبط الضغط. لها ارتفاعها الخاص، وفرق الضغط بينها وبين الخارج يحمله الهيكل. صمام الأمان يمنع الزيادة، وصمام الضغط السالب يمنع العكس. والثمن وزن وتعب معدني وصيانة. ومقصورة 172S مفتوحة على الهواء من حولها، فارتفاعها ارتفاع الطائرة، وحين تصعد بها عالياً فالأكسجين عدة تحملها معك.",
+   "text_en": "A pressurized cabin is a balloon that leaks by calculation: air enters at a constant rate, and an outflow valve sets the pressure. It has its own altitude, and the structure carries the difference between inside and outside. The safety valve prevents too much, and the negative pressure relief valve prevents the opposite. The price is weight, metal fatigue and maintenance. The cabin of the 172S is open to the air around it, so its altitude is the airplane's, and when you climb high in it, oxygen is a kit you carry with you."
+  }
+ ],
+ "key_terms": [
+  "pressurized_cabin",
+  "pressure_vessel",
+  "outflow_valve",
+  "cabin_altitude",
+  "differential_pressure",
+  "cabin_safety_valve",
+  "negative_pressure_valve",
+  "turbocharger",
+  "bleed_air",
+  "metal_fatigue",
+  "hypoxia"
+ ],
+ "facts_used": [
+  "press.cabin_alt_typ",
+  "press.cabin_psi",
+  "press.ex_alt",
+  "press.ex_ambient",
+  "press.ex_diff"
+ ],
+ "parts": [
+  "cabin_door",
+  "door_seal",
+  "cabin_air_inlet",
+  "overhead_vent"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "كيف يُرفع ضغط المقصورة في النظام المعتاد؟",
+   "q_en": "How is the cabin pressure raised in the usual system?",
+   "choices_ar": [
+    "بزيادة نسبة الأكسجين في الهواء الداخل",
+    "بفتح صمام الأمان قليلاً",
+    "بتسخين هواء المقصورة",
+    "بتضييق صمام خروج الهواء مع بقاء ما يدخل ثابتاً"
+   ],
+   "choices_en": [
+    "By raising the share of oxygen in the incoming air",
+    "By opening the safety valve a little",
+    "By heating the cabin air",
+    "By narrowing the outflow valve while the inflow stays constant"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء يدخل بمقدار ثابت. إذا قل ما يخرج تجمع الهواء وارتفع الضغط، كبالون ضاق ثقبه.",
+   "explain_en": "Air comes in at a constant rate. If less goes out, the air builds up and the pressure rises, like a balloon whose hole has narrowed."
+  },
+  {
+   "q_ar": "ما معنى أن ارتفاع المقصورة أقل من ارتفاع الطائرة؟",
+   "q_en": "What does it mean that the cabin altitude is lower than the airplane's altitude?",
+   "choices_ar": [
+    "أن مقياس الارتفاع معطل",
+    "أن ضغط المقصورة يساوي ضغط الجو عند ارتفاع أدنى",
+    "أن المقصورة أسفل الجناح",
+    "أن نسبة الأكسجين في المقصورة أقل"
+   ],
+   "choices_en": [
+    "That the altimeter is faulty",
+    "That the cabin pressure equals the pressure of the atmosphere at a lower altitude",
+    "That the cabin is below the wing",
+    "That the share of oxygen in the cabin is smaller"
+   ],
+   "answer": 1,
+   "explain_ar": "ارتفاع المقصورة طريقة للتعبير عن ضغطها. كلما كان أدنى كان الضغط أعلى والتنفس أسهل.",
+   "explain_en": "Cabin altitude is a way of stating its pressure. The lower it is, the higher the pressure and the easier the breathing."
+  },
+  {
+   "q_ar": "علق صمام خروج الهواء مغلقاً في الطيران. ما الذي يحمي الجسم من الانتفاخ الزائد؟",
+   "q_en": "The outflow valve sticks closed in flight. What protects the body from being inflated too much?",
+   "choices_ar": [
+    "صمام الأمان الذي يفتح وحده عند فرق ضغط محدد",
+    "صمام الضغط السالب",
+    "حشوة الباب",
+    "الشاحن التوربيني"
+   ],
+   "choices_en": [
+    "The safety valve, which opens by itself at a set pressure difference",
+    "The negative pressure relief valve",
+    "The door seal",
+    "The turbocharger"
+   ],
+   "answer": 0,
+   "explain_ar": "صمام الأمان صمام تنفيس مستقل. صمام الضغط السالب يعمل في الحالة المعاكسة، حين يعلو ضغط الخارج.",
+   "explain_en": "The safety valve is a separate relief valve. The negative pressure relief valve works in the opposite case, when the outside pressure is higher."
+  },
+  {
+   "q_ar": "اقترب فرق الضغط من حد الهيكل، والطائرة تصعد أكثر. ماذا يحدث لارتفاع المقصورة؟",
+   "q_en": "The pressure difference has come near the limit of the structure, and the airplane climbs further. What happens to the cabin altitude?",
+   "choices_ar": [
+    "يبقى ثابتاً مهما صعدت الطائرة",
+    "ينزل إلى مستوى سطح البحر",
+    "يصعد مع الطائرة، لأن النظام يثبّت الفرق",
+    "يصير مساوياً لارتفاع الطائرة فوراً"
+   ],
+   "choices_en": [
+    "It stays constant however high the airplane climbs",
+    "It goes down to sea level",
+    "It climbs with the airplane, because the system now holds the difference",
+    "It becomes equal to the airplane's altitude at once"
+   ],
+   "answer": 2,
+   "explain_ar": "قرب الحد ينتقل النظام إلى تثبيت الفرق. ضغط الخارج يقل، فيجب أن يقل ضغط المقصورة بالقدر نفسه.",
+   "explain_en": "Near the limit the system changes to holding the difference. The outside pressure falls, so the cabin pressure must fall by the same amount."
+  },
+  {
+   "q_ar": "لماذا لا تحتاج مقصورة 172S إلى صمام خروج هواء؟",
+   "q_en": "Why does the cabin of the 172S need no outflow valve?",
+   "choices_ar": [
+    "لأن محركها يبرد بالهواء",
+    "لأنها مفتوحة على الخارج ولا يُدفع إليها هواء مضغوط",
+    "لأن بابها محكم تماماً",
+    "لأنها لا تصعد أبداً"
+   ],
+   "choices_en": [
+    "Because its engine is air cooled",
+    "Because it is open to the outside and no compressed air is pumped into it",
+    "Because its door is perfectly sealed",
+    "Because it never climbs"
+   ],
+   "answer": 1,
+   "explain_ar": "لا ضاغط ولا حيز محكم، فضغطها يتبع الخارج، وارتفاع المقصورة هو ارتفاع الطائرة.",
+   "explain_en": "There is no compressor and no sealed vessel, so its pressure follows the outside, and the cabin altitude is the airplane's altitude."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-21 to 16-24, Figures 16-40 and 16-41 (why airplanes fly high, cabin altitude, differential pressure, weight and fatigue)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-24 to 16-26 (sources of pressurized air); pp. 16-27 and 16-28 (isobaric and constant differential modes)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-29 to 16-33, Figure 16-54 (controller, outflow valve, safety valve, negative pressure relief valve, ground operation)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Pressurized Aircraft, pp. 7-34 to 7-37, Figures 7-40 to 7-42"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, p. 7-39, and cabin doors and windows, pp. 7-17 and 7-18; Section 1, Descriptive Data, Engine, p. 1-4 (normally aspirated)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "{{fact:press.cabin_alt_typ}}، {{fact:press.ex_alt}}، {{fact:press.cabin_psi}}، {{fact:press.ex_ambient}}، {{fact:press.ex_diff}}",
+   "reason": "New facts, read in AF Figure 16-41, p. 16-24 and in the text of p. 16-23; the subtraction printed there is right."
+  },
+  {
+   "claim_ar": "ضغط مقصورة 172S مثل الخارج تقريباً.",
+   "reason": "The manuals describe no pressurization and no sealed cabin (Section 7). Lesson E094 notes that the pressure in the cabin is a little lower than outside in flight."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

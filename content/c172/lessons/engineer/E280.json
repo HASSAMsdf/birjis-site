@@ -1,0 +1,349 @@
+{
+ "id": "E280",
+ "track": "engineer",
+ "section": 1,
+ "module": "E32",
+ "order": 280,
+ "title_ar": "الأكسجين الإضافي: لماذا لا يوجد مدمجاً هنا",
+ "title_en": "Supplemental oxygen: why this airplane has none built in",
+ "ata": [
+  "35"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا يقل الأكسجين الواصل إلى الدم مع الارتفاع رغم أن نسبته في الهواء ثابتة.",
+  "أن يتتبع الأكسجين في عدة محمولة من الأسطوانة إلى الكمامة، ويسمي عمل كل قطعة.",
+  "أن يقارن بين الجريان المستمر والجريان عند الطلب من جهة الهدر.",
+  "أن يطبّق قواعد التعامل الآمن مع الأكسجين قبل حمله إلى الطائرة.",
+  "أن يبيّن لماذا تكفي عدة محمولة طائرة مثل 172S في الرحلات القليلة التي تحتاجها."
+ ],
+ "objectives_en": [
+  "Explain why less oxygen reaches the blood with altitude although its share of the air is constant.",
+  "Trace the oxygen in a portable kit from the cylinder to the mask, and name the job of each part.",
+  "Compare continuous flow with demand flow as to waste.",
+  "Apply the rules of safe handling of oxygen before it is carried to the airplane.",
+  "Show why a portable kit is enough for an airplane like the 172S on the few flights that need it."
+ ],
+ "summary_ar": "لا نظام أكسجين مدمجاً في سيسنا 172S، مع أن سقف خدمتها يبلغ ارتفاعات يحتاج فيها الطيار إلى أكسجين إضافي. يشرح الدرس ما ينقص مع الارتفاع، ويفتح عدة محمولة قطعة قطعة، ثم يبيّن قواعد السلامة وسبب الاكتفاء بالعدة المحمولة.",
+ "summary_en": "The Cessna 172S has no built-in oxygen system, although its service ceiling reaches altitudes where the pilot needs supplemental oxygen. The lesson explains what is lost with altitude, opens a portable kit part by part, then gives the safety rules and the reason why a portable kit is enough.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "لا يوجد في سيسنا 172S نظام أكسجين مدمج: لا أسطوانة ولا أنابيب ولا كمامات في قائمة معداتها. ومع ذلك يصل سقف خدمتها (Service ceiling) إلى {{fact:perf.service_ceiling}}. وهذا فوق {{fact:reg.o2_lower_alt}}، الارتفاع الذي تبدأ عنده قاعدة الأكسجين في نموذج FAA (الدرس P100). فالطائرة تستطيع أن تصعد إلى هواء لا يكفي من فيها.\n\nمن يسد هذا الفرق؟ عدة محمولة تدخل الطائرة يوم الحاجة وتخرج بعده. تتعلم هنا كيف تعمل، ولماذا تكفي طائرة كهذه، وكيف تتعامل مع غاز لا يشتعل وحده لكنه يجعل غيره يشتعل بسهولة.",
+   "text_en": "The Cessna 172S has no built-in oxygen system: there is no cylinder, no tubing and no mask in its equipment list. Yet its service ceiling is {{fact:perf.service_ceiling}}. That is above {{fact:reg.o2_lower_alt}}, the altitude at which the oxygen rule begins in the FAA model (lesson P100). So the airplane can climb into air that is not enough for the people in it.\n\nWho fills this gap? A portable kit that comes aboard on the day it is needed and leaves afterwards. Here you learn how it works, why it is enough for an airplane like this, and how to handle a gas that does not burn by itself but makes other things burn easily."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي ينقص مع الارتفاع؟",
+   "heading_en": "What is lost with altitude?",
+   "text": "نسبة الأكسجين في الهواء لا تتغير حين تصعد: نحو خُمس الهواء عند البحر وفوق الجبال. الذي ينخفض هو ضغط الهواء كله، ومعه الضغط الجزئي (Partial pressure) للأكسجين، وهو الذي يدفعه من الرئة إلى الدم. شرح الدرس P180 هذه السلسلة، ونقص الأكسجين (Hypoxia) الذي تنتهي إليه.\n\nوللعلاج طريقان. الأول رفع ضغط هواء المقصورة كله، وتبقى نسبة الأكسجين كما هي. هذا عمل الطائرات المضغوطة (الدرس E281). والثاني ترك الضغط كما هو، ورفع نسبة الأكسجين في ما تتنفسه. هذا هو الأكسجين الإضافي (Supplemental oxygen)، وهو موضوعنا.",
+   "text_en": "The share of oxygen in the air does not change as you climb: about one fifth of the air at the sea and above the mountains. What falls is the pressure of all the air, and with it the partial pressure of the oxygen, which is what pushes it from the lungs into the blood. Lesson P180 explained this chain, and the hypoxia it ends in.\n\nThere are two cures. The first is to raise the pressure of all the cabin air, and the share of oxygen stays as it is. This is what pressurized airplanes do (lesson E281). The second is to leave the pressure as it is, and raise the share of oxygen in what you breathe. This is supplemental oxygen, and it is our subject."
+  },
+  {
+   "type": "text",
+   "heading": "العدة المحمولة قطعة قطعة",
+   "heading_en": "The portable kit, part by part",
+   "text": "في العدة المألوفة أسطوانة صغيرة فيها أكسجين بضغط عالٍ، ولونها أخضر في الغالب. على رأسها صمام يُفتح باليد، ومقياس يبيّن الضغط الباقي، ثم منظّم الأكسجين (Oxygen regulator) الذي ينزل بالضغط العالي إلى ضغط يصلح للخرطوم. وفي الخرطوم مبيّن الجريان (Flow indicator): قطعة خفيفة يحركها الغاز فتعرف أنه يجري، ومعها غالباً صمام إبري يضبط الكمية. وفي آخره كمامة، أو أنبوب صغير تحت الأنف (Cannula).\n\nهذا نظام الجريان المستمر (Continuous-flow oxygen system). ما دام الصمام مفتوحاً يجري الأكسجين بالمقدار نفسه، شهقت أو زفرت، وحتى لو كانت الكمامة على ركبتك. ولتقليل الهدر يُعلَّق بالكمامة كيس إعادة التنفس (Rebreather bag). يجمع الكيس الأكسجين الجاري وبعض الزفير، فتتنفسه في الشهيق التالي. أما آخر الزفير فهو الأفقر بالأكسجين، ويخرج من فتحات الكمامة.",
+   "text_en": "In the familiar kit there is a small cylinder of oxygen at high pressure, usually green. On its head are a valve opened by hand, a gauge that shows the pressure left, and then the oxygen regulator, which brings the high pressure down to one that suits the hose. In the hose is the flow indicator: a light piece that the gas moves, so you know it is flowing, often with a needle valve that sets the amount. At the end is a mask, or a small tube under the nose (cannula).\n\nThis is a continuous-flow oxygen system. As long as the valve is open the oxygen flows at the same rate, whether you breathe in or out, and even if the mask is on your knee. To cut the waste, a rebreather bag hangs from the mask. The bag collects the flowing oxygen and some of the exhaled breath, and you breathe it in with the next breath. The last of the exhaled breath is the poorest in oxygen, and it leaves through the vents of the mask."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "oxygen_kit",
+   "caption": "عدة محمولة مفتوحة للنظر، مربوطة بظهر مقعد. النقاط الخضراء أكسجين. رسم للفكرة بلا مقاس.",
+   "caption_en": "A portable kit cut open for the eye, strapped to the back of a seat. The green dots are oxygen. A drawing of the idea, not to scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "الصمام مغلق. الأكسجين مضغوط في الأسطوانة، والمقياس يبيّن ضغطها، ولا شيء في الخرطوم.",
+     "text_en": "The valve is closed. The oxygen is squeezed in the cylinder, the gauge shows its pressure, and there is nothing in the hose."
+    },
+    {
+     "at": 0.15,
+     "show": 0.3,
+     "text": "يُفتح الصمام ببطء. ينزل المنظّم بالضغط، فيسير الأكسجين هادئاً في الخرطوم ويرفع قطعة المبيّن.",
+     "text_en": "The valve is opened slowly. The regulator lowers the pressure, so the oxygen moves gently through the hose and lifts the piece in the indicator."
+    },
+    {
+     "at": 0.325,
+     "show": 0.455,
+     "text": "زفير. لا يتوقف الجريان، فيمتلئ الكيس بالأكسجين وبعض الزفير، ويخرج آخر الزفير من فتحات الكمامة.",
+     "text_en": "Breathing out. The flow does not stop, so the bag fills with oxygen and some of the breath, and the last of the breath leaves through the vents of the mask."
+    },
+    {
+     "at": 0.49,
+     "show": 0.6,
+     "text": "شهيق. يفرغ الكيس في الرئة أولاً، ثم يكمل هواء المقصورة ما نقص.",
+     "text_en": "Breathing in. The bag empties into the lungs first, and then cabin air makes up the rest."
+    },
+    {
+     "at": 0.64,
+     "show": 0.79,
+     "text": "صعدت الطائرة وقلّ الهواء حولها. يُدار مقبض المنظّم، فيزيد الجريان ويرتفع المبيّن.",
+     "text_en": "The airplane has climbed and the air around it is thinner. The knob of the regulator is turned, the flow grows and the indicator rises."
+    },
+    {
+     "at": 0.82,
+     "show": 0.97,
+     "text": "نُزعت الكمامة والصمام مفتوح. يضيع الأكسجين في المقصورة، وينزل المقياس. أغلق الصمام أولاً.",
+     "text_en": "The mask is off and the valve is open. The oxygen is lost in the cabin, and the gauge falls. Close the valve first."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كلما صعدت احتجت أكثر",
+   "heading_en": "The higher you go, the more you need",
+   "text": "كلما ارتفعت الطائرة قلّ ما يعطيه الهواء حولك، فيلزم جريان أكبر. في بعض الأنظمة يدير الطيار مقبض المنظّم حتى يطابق مقياسه ارتفاع الطيران. وفي أخرى علبة مغلقة تتمدد مع الارتفاع، فتزيد الجريان وحدها.\n\nوالارتفاع المقصود هنا هو ارتفاع المقصورة. ومقصورة 172S غير مضغوطة، فارتفاعها هو ارتفاع الطائرة نفسه.\n\nويوجد نظام أوفر هو نظام الجريان عند الطلب (Demand-flow oxygen system): يفتح مع الشهيق ويغلق مع الزفير، فتدوم الأسطوانة أطول. ومقياس تشبع الدم بالأكسجين (Pulse oximeter)، الذي يوضع على الإصبع، يساعدك أن تعرف هل يكفيك الجريان.",
+   "text_en": "The higher the airplane is, the less the air around you gives, so a greater flow is needed. In some systems the pilot turns the knob of the regulator until its gauge matches the flight altitude. In others a sealed capsule expands with altitude and increases the flow by itself.\n\nThe altitude meant here is the cabin altitude. The cabin of the 172S is not pressurized, so its altitude is that of the airplane itself.\n\nA more thrifty kind is the demand-flow oxygen system: it opens as you breathe in and closes as you breathe out, so the cylinder lasts longer. A pulse oximeter, placed on a finger, helps you know whether the flow is enough for you."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع. في مقصورة غير مضغوطة هو الذي يخبرك متى تلبس الكمامة",
+   "label_en": "Show in the cockpit: the altitude tape. In an unpressurized cabin it is what tells you when to put the mask on",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يوجد مدمجاً هنا؟",
+   "heading_en": "Why is none built in here?",
+   "text": "يذكر كتاب فنيي صيانة الهيكل أن الأنظمة المدمجة معتادة في الطائرات عالية الأداء وذات المحركين الخفيفة، وأن العدة المحمولة هي المألوفة في الطائرات الخفيفة. ودليل 172S لا يشرح سبب خلوها من الأكسجين، لكن الموازنة سهلة الفهم.\n\nالنظام المدمج أسطوانة وأنابيب وصمامات ومنافذ، تُحمل في كل رحلة ولو كانت منخفضة. ووزنها كله يُخصم من الحمولة المفيدة (Useful load). ثم إنه يحتاج تعبئة وفحصاً دورياً. والرحلات التي يحتاج فيها طيار 172S إلى الأكسجين قليلة. أما العدة المحمولة فتحمل وزنها يوم تحتاجها فقط.\n\nوحين تحملها تُربط حقيبتها بظهر مقعد، في مكان تصل إليه اليد. ويدخل وزنها في حساب الوزن والاتزان (Weight and balance) مثل أي حمولة.",
+   "text_en": "The airframe technicians' handbook says that built-in systems are usual in high-performance and light twin-engine airplanes, and that the portable kit is the common one in light aircraft. The manual of the 172S does not explain why it has no oxygen, but the trade is easy to understand.\n\nA built-in system is a cylinder, tubing, valves and outlets, carried on every flight even when it is low. All of its weight is taken from the useful load. It also needs filling and regular inspection. The flights on which a 172S pilot needs oxygen are few. The portable kit brings its weight only on the day you need it.\n\nWhen you do carry it, its bag is strapped to the back of a seat, in a place the hand can reach. Its weight goes into the weight and balance like any other load."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ظهر المقعد الأمامي حيث تُربط العدة، والمقعد الخلفي، وحجرة الأمتعة",
+   "label_en": "Show on the airplane: the back of the front seat, where the kit is strapped, the rear seat and the baggage compartment",
+   "parts": [
+    "front_passenger_seat",
+    "rear_seat",
+    "baggage_compartment"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الأكسجين والزيت لا يلتقيان",
+   "title_en": "Oxygen and oil must never meet",
+   "text": "الأكسجين نفسه لا يشتعل، لكنه يتحد بعنف مع الزيت والشحم والوقود. لذلك تعمل بيدين نظيفتين من الشحم، حتى من مرهم الشفاه، وبعدد وملابس نظيفة، خارج الحظيرة، ولا تدخين قريباً منه أبداً.\n\nوافتح كل صمام أكسجين ببطء. إذا اندفع الغاز فجأة ثم انضغط عند عائق سخن بشدة، وقد يشتعل ما في طريقه، حتى الفولاذ المقاوم للصدأ.",
+   "text_en": "Oxygen itself does not burn, but it combines violently with oil, grease and fuel. So you work with hands free of grease, even of lip balm, with clean tools and clothes, outside the hangar, and there is never any smoking near it.\n\nOpen every oxygen valve slowly. If the gas rushes and is then squeezed against an obstacle it becomes very hot, and what is in its way may ignite, even stainless steel."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تحمل العدة إلى الطائرة",
+   "title_en": "Before you carry the kit to the airplane",
+   "items": [
+    "اقرأ على الأسطوانة عبارة Aviator's Breathing Oxygen. هذا الأكسجين مفحوص من الماء، لأن قليلاً من الجليد قد يسد ممراً ضيقاً في الصمام أو المنظّم.",
+    "ابحث قرب العنق، أو على اللاصقة، عن تاريخ آخر اختبار هيدروستاتيكي (Hydrostatic test)، وتأكد أن مدته لم تنتهِ.",
+    "اقرأ المقياس. البرد ينزل القراءة من غير أن ينقص الأكسجين. والأسطوانة التي كادت تفرغ تُسحب من الاستعمال، لأن الهواء الرطب قد يدخلها فيصدأ داخلها.",
+    "افحص الكمامة والخرطوم والمنظّم: لا تمزق ولا شق ولا تيبس.",
+    "افتح الصمام ببطء، والبس الكمامة، وتأكد أن مبيّن الجريان يتحرك. ثم أغلق الصمام.",
+    "اربط الحقيبة بظهر المقعد، وأخبر الركاب: كيف تُلبس الكمامة، ولا تدخين."
+   ],
+   "items_en": [
+    "Read the words Aviator's Breathing Oxygen on the cylinder. This oxygen is tested for water, because a little ice can block a narrow passage in the valve or the regulator.",
+    "Look near the neck, or on the placard, for the date of the last hydrostatic test, and make sure that its period has not ended.",
+    "Read the gauge. Cold lowers the reading although no oxygen is lost. A cylinder that is almost empty is taken out of use, because moist air may get in and corrode its inside.",
+    "Examine the mask, the hose and the regulator: no tear, no crack, no stiffening.",
+    "Open the valve slowly, put the mask on, and make sure that the flow indicator moves. Then close the valve.",
+    "Strap the bag to the back of the seat, and tell the passengers how the mask is worn, and that there is no smoking."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: القول إن نسبة الأكسجين تقل مع الارتفاع. النسبة ثابتة، والضغط هو الذي يقل.\n\nثانياً: انتظار الأعراض قبل لبس الكمامة. نقص الأكسجين يضعف حكمك قبل أن تشعر به، فاعمل بالارتفاع لا بالإحساس.\n\nثالثاً: ترك الصمام مفتوحاً والكمامة جانباً. الجريان المستمر لا يتوقف وحده، فتجد الأسطوانة فارغة حين تحتاجها.\n\nرابعاً: تعبئة العدة من أي أكسجين متوفر. الأكسجين في الأسطوانات ليس كله واحداً.",
+   "text_en": "First: saying that the share of oxygen falls with altitude. The share is constant; the pressure is what falls.\n\nSecond: waiting for symptoms before putting the mask on. Hypoxia weakens your judgment before you feel it, so act on the altitude and not on the feeling.\n\nThird: leaving the valve open with the mask set aside. A continuous flow does not stop by itself, and you find the cylinder empty when you need it.\n\nFourth: filling the kit with whatever oxygen is at hand. The oxygen in cylinders is not all the same."
+  },
+  {
+   "type": "check",
+   "q_ar": "تطير على ارتفاع ثابت بنظام جريان مستمر. زفرت الآن. أين يذهب الأكسجين الجاري في هذه اللحظة؟",
+   "q_en": "You are flying at a constant altitude with a continuous-flow system. You are breathing out now. Where does the oxygen that is flowing go at this moment?",
+   "a_ar": "إلى كيس إعادة التنفس. الجريان لا يتوقف مع الزفير، فيجمعه الكيس مع بعض الزفير، وتأخذه في الشهيق التالي. ومن دون الكيس يضيع في المقصورة.",
+   "a_en": "Into the rebreather bag. The flow does not stop as you breathe out, so the bag collects it with some of the exhaled breath, and you take it with the next breath. Without the bag it is lost in the cabin."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "172S بلا أكسجين مدمج، وسقفها فوق ارتفاع القاعدة، فالفرق تسده عدة محمولة. الأسطوانة تخزن، والمنظّم يخفض الضغط، والمبيّن يريك الجريان، والكيس يقلل الهدر. وكلما صعدت زاد ما تحتاجه. أبعد عنها الزيت والنار، وافتح صمامها ببطء، وأغلقه حين تنتهي. ومقدار الجريان ومدة الأسطوانة من تعليمات صانع العدة، لا من هذا الدرس.",
+   "text_en": "The 172S has no built-in oxygen, and its ceiling is above the altitude of the rule, so a portable kit fills the gap. The cylinder stores, the regulator lowers the pressure, the indicator shows you the flow, and the bag cuts the waste. The higher you go, the more you need. Keep oil and fire away from it, open its valve slowly, and close it when you finish. The rate of flow and how long the cylinder lasts come from the instructions of the maker of the kit, not from this lesson."
+  }
+ ],
+ "key_terms": [
+  "supplemental_oxygen",
+  "partial_pressure",
+  "hypoxia",
+  "oxygen_regulator",
+  "oxygen_flow_indicator",
+  "continuous_flow_oxygen",
+  "demand_flow_oxygen",
+  "rebreather_bag",
+  "pulse_oximeter",
+  "hydrostatic_test",
+  "useful_load",
+  "service_ceiling"
+ ],
+ "facts_used": [
+  "perf.service_ceiling",
+  "reg.o2_lower_alt"
+ ],
+ "parts": [
+  "front_passenger_seat",
+  "rear_seat",
+  "baggage_compartment"
+ ],
+ "cockpit": [
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يقل فعلاً حين تصعد الطائرة، فينقص الأكسجين الواصل إلى الدم؟",
+   "q_en": "What really falls as the airplane climbs, so that less oxygen reaches the blood?",
+   "choices_ar": [
+    "نسبة الأكسجين في الهواء",
+    "قدرة الرئة على التمدد",
+    "ضغط الهواء، ومعه الضغط الجزئي للأكسجين",
+    "كمية النيتروجين وحدها"
+   ],
+   "choices_en": [
+    "The share of oxygen in the air",
+    "The ability of the lungs to expand",
+    "The pressure of the air, and with it the partial pressure of the oxygen",
+    "The amount of nitrogen alone"
+   ],
+   "answer": 2,
+   "explain_ar": "النسبة ثابتة، نحو خُمس الهواء. الضغط الجزئي هو الذي يدفع الأكسجين إلى الدم، وهو ينخفض مع ضغط الهواء كله.",
+   "explain_en": "The share is constant, about one fifth of the air. The partial pressure is what pushes oxygen into the blood, and it falls with the pressure of all the air."
+  },
+  {
+   "q_ar": "في عدة بجريان مستمر، ما عمل كيس إعادة التنفس؟",
+   "q_en": "In a continuous-flow kit, what does the rebreather bag do?",
+   "choices_ar": [
+    "يجمع الأكسجين الجاري وقت الزفير لتأخذه في الشهيق التالي",
+    "يخفض ضغط الأسطوانة العالي",
+    "يوقف الجريان عند الزفير",
+    "يخزن آخر الزفير لأنه الأغنى بالأكسجين"
+   ],
+   "choices_en": [
+    "It collects the oxygen that flows while you breathe out, for you to take with the next breath",
+    "It lowers the high pressure of the cylinder",
+    "It stops the flow while you breathe out",
+    "It stores the last of the breath because it is the richest in oxygen"
+   ],
+   "answer": 0,
+   "explain_ar": "الجريان لا يتوقف مع الزفير، فيمنع الكيس ضياعه. خفض الضغط عمل المنظّم، وآخر الزفير هو الأفقر ويخرج من الفتحات.",
+   "explain_en": "The flow does not stop as you breathe out, and the bag keeps it from being lost. Lowering the pressure is the regulator's job, and the last of the breath is the poorest and leaves through the vents."
+  },
+  {
+   "q_ar": "لماذا يُفتح صمام الأكسجين ببطء؟",
+   "q_en": "Why is an oxygen valve opened slowly?",
+   "choices_ar": [
+    "حتى لا يبرد الخرطوم ويتصلب",
+    "لأن اندفاع الغاز ثم انضغاطه عند عائق يسخنه بشدة وقد يشعل ما حوله",
+    "حتى يقرأ المقياس ضغطاً أعلى",
+    "لأن الأكسجين غاز يشتعل وحده"
+   ],
+   "choices_en": [
+    "So that the hose does not cool and stiffen",
+    "Because gas that rushes and is then squeezed against an obstacle becomes very hot and may ignite what is around it",
+    "So that the gauge reads a higher pressure",
+    "Because oxygen is a gas that burns by itself"
+   ],
+   "answer": 1,
+   "explain_ar": "الأكسجين لا يشتعل وحده، لكن المواد تشتعل فيه بسهولة. الاندفاع السريع يولد حرارة عند أول عائق.",
+   "explain_en": "Oxygen does not burn by itself, but materials ignite in it easily. A fast rush makes heat at the first obstacle."
+  },
+  {
+   "q_ar": "وجدت عدة مؤشر مقياسها قرب الصفر منذ أسابيع. ما التصرف الصحيح؟",
+   "q_en": "You find a kit whose gauge has been near zero for weeks. What is the right action?",
+   "choices_ar": [
+    "تُعبأ فوراً من أي أكسجين في الورشة",
+    "تُستعمل لأن الباقي يكفي رحلة قصيرة",
+    "يُفتح الصمام كاملاً ليخرج الباقي",
+    "تُسحب من الاستعمال وتُرسل إلى جهة مختصة تفحصها"
+   ],
+   "choices_en": [
+    "Fill it at once from any oxygen in the shop",
+    "Use it, because what is left is enough for a short flight",
+    "Open the valve fully to let the rest out",
+    "Take it out of use and send it to a competent shop for inspection"
+   ],
+   "answer": 3,
+   "explain_ar": "الأسطوانة التي تفرغ قد يدخلها هواء رطب، فيصدأ داخلها أو يتجمد الماء في ممراتها. تُفحص قبل أن تُعبأ.",
+   "explain_en": "Moist air may enter a cylinder that runs empty, so its inside corrodes or water freezes in its passages. It is inspected before it is filled."
+  },
+  {
+   "q_ar": "أي سبب يفسر أن العدة المحمولة تكفي طائرة مثل 172S؟",
+   "q_en": "Which reason explains why a portable kit is enough for an airplane like the 172S?",
+   "choices_ar": [
+    "الطائرة لا تستطيع بلوغ ارتفاع يحتاج فيه الطيار أكسجيناً",
+    "مقصورتها مضغوطة",
+    "رحلاتها التي تحتاج الأكسجين قليلة، والنظام المدمج يأخذ من الحمولة في كل رحلة",
+    "الأكسجين ممنوع في الطائرات الخفيفة"
+   ],
+   "choices_en": [
+    "The airplane cannot reach an altitude where the pilot needs oxygen",
+    "Its cabin is pressurized",
+    "Its flights that need oxygen are few, and a built-in system takes from the load on every flight",
+    "Oxygen is forbidden in light airplanes"
+   ],
+   "answer": 2,
+   "explain_ar": "سقف خدمتها فوق الارتفاع الذي تبدأ عنده القاعدة، ومقصورتها غير مضغوطة. الموازنة هي في الوزن والصيانة مقابل قلة الحاجة.",
+   "explain_en": "Its service ceiling is above the altitude where the rule begins, and its cabin is not pressurized. The trade is weight and maintenance against a rare need."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-1 to 16-4, Figure 16-2 (pressure and oxygen, two ways to help, aviator's breathing oxygen, pulse oximeter)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-6 to 16-10, Figures 16-11 to 16-14 (cylinders, portable kit, continuous flow, rebreather bag, demand flow, flow indicators)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-14 and 16-15 (slow-opening valves); p. 16-20 (cleanliness, no smoking)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Oxygen Systems, pp. 7-37 to 7-39"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-2 a, pp. 8-1-4 and 8-1-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii (service ceiling); Section 6, equipment list"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list; Section 7 (no oxygen system described)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لا نظام أكسجين مدمجاً في 172S.",
+   "reason": "Neither information manual (IM, NAV3-IM) names an oxygen system in its equipment list (Section 6) or its systems description (Section 7). Only Supplement 8 of the NAV III manual (p. S8-12, a version for certain countries) speaks of oxygen provided for the occupants above its altitude limit."
+  },
+  {
+   "claim_ar": "سبب الاكتفاء بالعدة المحمولة: الوزن والصيانة مقابل قلة الحاجة.",
+   "reason": "Reasoning of the lesson. AF p. 16-6 only says where built-in and carry-on systems are typical; the manual of the airplane gives no reason."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
