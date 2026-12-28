@@ -2,17 +2,17 @@
 // The model's frame to the world frame (a rotation; the CG lands on pos_w; standing on the ramp of the real flight model,
 // the model's wheels touch the ground), the matrix elements with the floating origin, the control surfaces against the
 // mapping of sim/aero.js, the inputs from sys.out and the servos, the propeller's angle and disc, flashes that a slow frame
-// never skips, the lamps and their colours, the drawn textures, the module's purity, and the ext.* rows.
+// never skips, the lamps and their colours, the drawn texture, the shape and the pose of the shadow on the ground, the module's purity, and the ext.* rows.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   S_FROM_M, modelToWorld, poseElements, surfaceAngles, extInputs, propStep, propDisc, flashOn, lampStates, lampColours, LAMPS,
-  discPixels, blobPixels, blobAlpha, BLOB_ALPHA,
+  discPixels, shadowShape, shadowPose, FUS_N, CAP_N,
 } from "../../site/v2/flight/world_ext.js";
 import { makeParams } from "../../sim/params.js";
-import { qFromEuler } from "../../sim/vec.js";
+import { qFromEuler, qToMat } from "../../sim/vec.js";
 import { PROP_SPIN } from "../../sim/aero.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -173,20 +173,42 @@ test("lamps: the switches, flashing beacon and strobes; colours lit and dark", (
   for (const k of LAMPS) assert.ok(Math.max(...at(cl, k)) > 2 * Math.max(...at(c, k)), k + " brighter lit");
 });
 
-test("drawn textures and the shadow's fade", () => {
+test("the drawn texture of the turning propeller", () => {
   for (const n of [16, 64, 128]) {
-    const d = discPixels(n), b = blobPixels(n);
-    assert.equal(d.length, n * n * 4); assert.equal(b.length, n * n * 4);
-    assert.equal(d[3], 0, "disc: corner clear"); assert.equal(b[3], 0, "blob: corner clear");
-    const mid = ((n / 2) * n + n / 2) * 4;
-    assert.ok(b[mid + 3] > 200, "blob dark in the middle");
+    const d = discPixels(n);
+    assert.equal(d.length, n * n * 4);
+    assert.equal(d[3], 0, "disc: corner clear");
     const ring = ((n / 2) * n + Math.round(n * 0.75)) * 4;
     assert.ok(d[ring + 3] > 10 && d[ring + 3] < 128, "disc faint at half radius");
   }
-  const sp = 11;
-  near(blobAlpha(0, sp), BLOB_ALPHA, 1e-12, "on the ground"); near(blobAlpha(-1, sp), BLOB_ALPHA, 1e-12, "below 0 counts as 0");
-  assert.equal(blobAlpha(sp * 1.2, sp), 0); assert.equal(blobAlpha(1000, sp), 0);
-  assert.ok(blobAlpha(3, sp) < BLOB_ALPHA && blobAlpha(3, sp) > blobAlpha(6, sp), "fades with height");
+});
+
+// The soft dark ellipse under the model (blobPixels, blobAlpha: only from outside, only near the ground) is gone on purpose
+// (phase 2 of the one cockpit, lane R5): the shadow has the aircraft's outline and lies where the sun throws it (acshadow.js),
+// so these check that its shape is the measured rows and that its pose is the model's.
+test("the shadow's shape: the measured rows, the counts of the shader's arrays, one closed convex fin, wheels on the ground", () => {
+  const S = shadowShape(P);
+  assert.equal(S.fus.length, FUS_N); assert.equal(S.caps.length, CAP_N); assert.equal(S.wing.length, 8); assert.equal(S.tail.length, 5); assert.equal(S.fin.length, 6);
+  for (const L of [S.fus, S.caps, S.fin, [S.wing], [S.tail]]) for (const r of L) for (const v of r) assert.ok(Number.isFinite(v), "a number");
+  for (let i = 1; i < FUS_N; i++) assert.ok(S.fus[i][0] > S.fus[i - 1][0], "stations aft in order");
+  near(Math.max(...S.fus.map((f) => f[3])) * 2, P.v("fuselage.width_max"), 0.01, "the cabin's width");
+  assert.ok(Math.abs(S.wing[5] - P.v("wing.span") / 2) < 0.12, "half the span"); assert.equal(S.tail[1] * 2, P.v("tail.h_span"));
+  const turn = S.fin.map((a, i) => { const b = S.fin[(i + 1) % 6], c = S.fin[(i + 2) % 6]; return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]); });
+  assert.ok(turn.every((t) => t < 1e-9), `the fin's corners turn one way: ${turn.map((t) => t.toFixed(3))}`);
+  const low = Math.min(...S.caps.flatMap((c) => [c[1] - c[6], c[4] - c[6]]));
+  assert.ok(low > -0.02 && low < 0.12, `the tires reach the ground: ${low}`);
+});
+
+test("the shadow's pose is the model's (modelToWorld with its nose at 0), from R_bn or from q, with no new object", () => {
+  const out = new Float64Array(12);
+  for (const [psi, th, ph] of [[0, 0, 0], [270, 3, 0], [123, -11, 38], [10, 40, -170]]) {
+    const q = qFromEuler(psi * D2R, th * D2R, ph * D2R), kin = { pos_w: [512.5, 310.2, -77], q, cg_s: [0.05, 0.01, -1.1] };
+    const { A, b } = modelToWorld(P, kin, 0);
+    for (const k of [kin, { ...kin, R_bn: qToMat(q) }]) {
+      assert.equal(shadowPose(P, k, out), out);
+      for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) near(out[i * 3 + j], A[i][j], 1e-9, `A[${i}][${j}]`); near(out[9 + i], b[i], 1e-9, `b[${i}]`); }
+    }
+  }
 });
 
 test("purity: world_ext.js imports only sim/vec.js and sim/aero.js; no three, DOM, clock or randomness", () => {

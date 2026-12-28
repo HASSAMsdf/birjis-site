@@ -1,16 +1,22 @@
 // The outside world of the flight page in three.js (Phase 5, W3–W5; docs/flight-contract.md «Phase 5, lane 2»; decisions
 // ق128–ق134): terrain chunks around the eye, sky, sun and haze; the airports' pavement, markings and buildings; the PAPI
-// lights; the runway, threshold and taxiway lights at dusk and at night (Phase 6, ق164). Its own scene and camera with a floating origin, drawn under the cockpit (renderLayered). WebGLRenderer, plain ES
-// module; the arrays come from world_geom.js (pure, tested in Node).
+// lights; the runway, threshold and taxiway lights at dusk and at night (Phase 6, ق164). Its own scene and camera with a floating
+// origin, drawn under the cockpit (renderLayered). WebGLRenderer, plain ES module; the arrays come from world_geom.js (pure, tested
+// in Node). What it looks like (phase 2 of the one cockpit, lane R5) is in: land.js (the made-up countryside, pure), world_gl.js (the
+// shaders of the ground, the pavement and the paint, and the haze), sky3d.js (gradient, haze band, sun, clouds, stars),
+// scatter3d.js (trees, houses, villages' lights), airfield3d.js (buildings, their shadows, the wind socks, tufts), acshadow.js (the
+// aircraft's own shadow). All of it is only a picture: the flight model reads sim/ground.js and data/world.json as before.
 //
 //   const world = createWorld({ P, world: WORLD, ground, std?, quality?: "high" | "low", time?: "day" | "dusk" | "night" })
 //     P       sim/params.js (world.vis_km)       WORLD   data/world.json     ground  createGround(WORLD, createNav(WORLD))
-//     std     WORLD.standards (default)          quality "low" on phones: coarser chunks, no anisotropic filtering
+//     std     WORLD.standards (default)          quality "low" on phones: coarser chunks, fewer trees, a cheaper sky
 //   world.scene, world.camera                     its own THREE.Scene and PerspectiveCamera (do not add the cockpit here)
-//   world.update(eye, dt, { quat, fov, aspect, viewportH, near })   every frame, before render:
+//   world.update(eye, dt, { quat, fov, aspect, viewportH, near, kin, wind, t })   every frame, before render:
 //       eye  = the camera's position in the WORLD frame ([x east, y MSL, z south], m; world_frame.js cameraPose), never a
 //              rebased scene position; quat = its orientation [x, y, z, w] in the world frame; fov (deg, vertical) and
-//              aspect as the cockpit camera's; viewportH (CSS px) for the PAPI dots; near (m) for a chase or tower view.
+//              aspect as the cockpit camera's; viewportH (CSS px) for the PAPI dots; near (m) for a chase or tower view;
+//              kin = fdm.kin() for the aircraft's shadow (none: no shadow); wind = { dir_deg, kt } for the wind socks and t = the
+//              clock of their flutter (s; the same t: still).
 //       Rebases the floating origin when the eye is REBASE_M from it, picks the terrain chunks, builds at most one per
 //       call (BUILDS_PER_UPDATE; a base chunk that nothing covers yet goes first, and leaves a hole until it is built), merges
 //       the chunks of each size into one mesh, colours the PAPI from papiLights(eye, site, std). The first update (nothing
@@ -29,17 +35,19 @@
 //                                                 terrain reaches
 //   world.papi()                                  the last PAPI colours: [{ site, id, colour, white, intensity, dark }]
 //   world.papiSpread()                            the screen-only spread of each bar in range: [{ site, k, sepPx, gapPx }]
-//   world.stats()                                 { leaves, drawn, meshes, cached, pending, builds, forced, rebases,
+//   world.stats()                                 (pending = terrain chunks and sections of trees still to build)
+//                                                 { leaves, drawn, meshes, cached, pending, builds, forced, rebases,
 //                                                   origin, triangles, buildMs, time, papiMode, vis_km, eye, airports,
 //                                                   lamps: { n, on, lit, seen: { colour: count } } (the airfield lights:
 //                                                   how many, on now, drawn in the last update, by the colour each shows),
 //                                                   frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs } (the
 //                                                   last update's builds and merges, the most builds in one update
-//                                                   since the first, the last merge's and the last update's ms)
+//                                                   since the first, the last merge's and the last update's ms),
+//                                                   scatter: { sections, left, built, buildMs, trees, near, houses, … }
 //   world.sites, world.height(x, z), world.elevFt(x, z)   the PAPI sites; the terrain height (m MSL, ft MSL)
 //   world.dispose()                               frees every geometry, material and texture it made
 //
-// No shadow maps (phones and desktops alike), nothing fetched: the ground texture is computed here. Colours and lights are
+// No shadow maps (phones and desktops alike), nothing fetched: the one noise texture is computed (world_geom.noisePixels). Colours and lights are
 // UI constants; the visibility is a row of data/c172s-training-values.json (world.vis_km, a game value).
 
 import * as THREE from "three";
@@ -48,11 +56,14 @@ import { airfieldLights, lightColour } from "../../../sim/airfield_lights.js";
 import { FT } from "../../../sim/atmosphere.js";
 import {
   terrainLeaves, coverNodes, chunkArrays, mergeChunks, groundContext, groundBase, rebase, pavementArrays, markingArrays,
-  structureArrays, papiHousingArrays, papiLens, papiDots, papiSpread, dotPx, papiFade, fogDensity, fogReach, grainPixels, PAVE_COL,
-  lampPx, lampAlpha, LAMP_RGB,
-  DOT_PX, DOT_SEP_FILL, GROUND_COL, FIELD_M, FIELD_DEG, FIELD_OFF, FIELD_FADE_D, hexLinear,
-  T_SEGS, T_BASE_M, REBASE_M, REBASE_GRID_M,
+  structureArrays, sockSites, papiHousingArrays, papiLens, papiDots, papiSpread, dotPx, papiFade, fogDensity, fogReach, noisePixels, PAVE_COL,
+  lampPx, lampAlpha, LAMP_RGB, DOT_PX, DOT_SEP_FILL, T_SEGS, T_BASE_M, REBASE_M, REBASE_GRID_M,
 } from "./world_geom.js";
+import { createWorldGL } from "./world_gl.js";
+import { createSky } from "./sky3d.js";
+import { createScatter } from "./scatter3d.js";
+import { createAirfield } from "./airfield3d.js";
+import { createAircraftShadow } from "./acshadow.js";
 
 // ---------------------------------------------------------------------------------------------------- method constants
 // the world camera's near plane (m): the cockpit is drawn in its own pass, so the world's depth range starts here
@@ -76,16 +87,26 @@ const APT_MARGIN_M = 3000;
 // the PAPI dots are pulled this fraction of their distance towards the eye before the depth test: a lens half a metre over
 // flat ground is below a pixel above it beyond a few kilometres, and the ground in front would hide half the dot
 const DOT_PULL = 0.12;
-// the ground texture: size (px, a power of two)
-const GRAIN_PX = 256;
+// the noise texture of the shaders: size (px, a power of two)
+const NOISE_PX = 256;
+// trees and houses: the time a frame may give to building what came near (ms), in a frame that built no terrain chunk
+const THINGS_MS = 2.5;
+// tufts of grass are drawn with the eye this near to an airport's middle and this low over its field (m)
+const TUFT_FROM_M = [4000, 40];
 
 // ---------------------------------------------------------------------------------------------------- UI constants
-// the times of day: sky (zenith, horizon = the haze), the sun (colour, intensity, elevation and azimuth in degrees), the
-// ambient hemisphere (sky, ground, intensity), the PAPI intensity step (sim/papi.js modes)
+// the times of day: sky (zenith, horizon = the haze toward the sun, anti = the haze away from it, far = the share of the haze
+// that far ground keeps, so that the horizon is a line), the sun (colour, intensity, elevation and azimuth in degrees), the
+// ambient hemisphere (sky, ground, intensity), the PAPI intensity step (sim/papi.js modes); sky.*: the sun's or the moon's disc
+// and glow, the clouds (how much, from which density) and the stars (sky3d.js); shadow = how dark a shadow is, lit = how
+// bright the villages' windows and lamps are (0: off)
 export const TIMES = {
-  day: { zenith: "#4c82c3", horizon: "#c4d7e8", sun: ["#fff3df", 2.4, 52, 150], hemi: ["#d6e6ff", "#6e6650", 1.25], papi: "day" },
-  dusk: { zenith: "#2a3b68", horizon: "#e0a36e", sun: ["#ffc183", 1.5, 6, 255], hemi: ["#8a93b8", "#3a3328", 0.7], papi: "night_high" },
-  night: { zenith: "#04060c", horizon: "#131a28", sun: ["#9db0d6", 0.22, 40, 200], hemi: ["#2a3550", "#0b0c10", 0.28], papi: "night_high" },
+  day: { zenith: "#3f78be", horizon: "#cfdfeb", anti: "#bfd3e6", far: [0.925, 0.937, 0.952], sun: ["#fff3df", 2.4, 52, 150], hemi: ["#d6e6ff", "#6e6650", 1.25], papi: "day",
+    sky: { glow: "#fffaf0", glow_k: 0.5, disc: "#ffffff", disc_deg: 0.7, cloud: 0.62, cloud_from: 0.5 }, shadow: 0.5, lit: 0 },
+  dusk: { zenith: "#2b3f70", horizon: "#e9a56b", anti: "#8f86a0", far: [0.66, 0.66, 0.74], sun: ["#ffc183", 1.5, 6, 255], hemi: ["#8a93b8", "#3a3328", 0.7], papi: "night_high",
+    sky: { glow: "#ffb060", glow_k: 0.55, disc: "#fff0c8", disc_deg: 0.8, cloud: 0.5, cloud_from: 0.47 }, shadow: 0.42, lit: 0.75 },
+  night: { zenith: "#04060c", horizon: "#151d2d", anti: "#121929", far: [0.52, 0.52, 0.56], sun: ["#9db0d6", 0.22, 40, 200], hemi: ["#2a3550", "#0b0c10", 0.28], papi: "night_high",
+    sky: { glow: "#5a6a8c", glow_k: 0.16, disc: "#e4e8ee", disc_deg: 0.45, cloud: 0.1, cloud_from: 0.55, stars: true }, shadow: 0, lit: 1 },
 };
 // the paint: runway white and taxiway yellow (AC 150/5340-1M names the colours, not these shades)
 const PAINT = { white: "#e8e8e2", yellow: "#e0b52e" };
@@ -115,75 +136,38 @@ export function createWorld(opts = {}) {
   const own = { geo: new Set(), mat: new Set(), tex: new Set() };
   const G = (g) => (own.geo.add(g), g), M = (m) => (own.mat.add(m), m);
 
-  // ---- the ground texture: grain, computed (world_geom.grainPixels)
-  const grain = new THREE.DataTexture(grainPixels(GRAIN_PX), GRAIN_PX, GRAIN_PX, THREE.RGBAFormat);
-  grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
-  grain.magFilter = THREE.LinearFilter; grain.minFilter = THREE.LinearMipmapLinearFilter; grain.generateMipmaps = true;
-  grain.colorSpace = THREE.SRGBColorSpace;
-  grain.anisotropy = quality === "high" && opts.renderer ? Math.min(8, opts.renderer.capabilities.getMaxAnisotropy()) : 1;
-  grain.needsUpdate = true;
-  own.tex.add(grain);
+  // ---- the shaders' noise, computed (world_geom.noisePixels), and the shaders (world_gl.js)
+  const noise = new THREE.DataTexture(noisePixels(NOISE_PX), NOISE_PX, NOISE_PX, THREE.RGBAFormat);
+  noise.wrapS = noise.wrapT = THREE.RepeatWrapping;
+  noise.magFilter = THREE.LinearFilter; noise.minFilter = quality === "low" ? THREE.LinearMipmapNearestFilter : THREE.LinearMipmapLinearFilter; noise.generateMipmaps = true;
+  noise.anisotropy = 1;   // the shaders choose the level themselves (world_gl.js NOISE_GLSL)
+  noise.needsUpdate = true;
+  own.tex.add(noise);
+  const gl = createWorldGL({ quality, noise });
 
-  // ---- sky dome (follows the camera), sun, ambient
-  const skyGeo = G(new THREE.SphereGeometry(1, quality === "high" ? 32 : 20, quality === "high" ? 16 : 10));
-  skyGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(skyGeo.attributes.position.count * 3), 3));
-  const sky = new THREE.Mesh(skyGeo, M(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, depthTest: false })));
-  sky.name = "sky"; sky.renderOrder = -10; sky.frustumCulled = false;
-  scene.add(sky);
+  // ---- sky (follows the camera), sun, ambient
+  const sky = createSky({ quality, U: gl.U, own });
+  scene.add(sky.group);
   const sun = new THREE.DirectionalLight("#ffffff", 1); sun.name = "sun";
   const hemi = new THREE.HemisphereLight("#ffffff", "#444444", 1); hemi.name = "ambient";
   scene.add(sun, sun.target, hemi);
 
   // ---- materials
-  const terrainMat = M(new THREE.MeshLambertMaterial({ vertexColors: true, map: grain }));
-  // the fields, per pixel: the vertex colour is groundBase (the fields' average where they go) and the attribute fieldW how
-  // much a field's own colour shows there; the shader picks the field with world_geom's hash (fieldIndex) and fades it out
-  // with the distance (FIELD_FADE_D)
-  const fieldU = {
-    uOrigin: { value: new THREE.Vector2(0, 0) },
-    uFields: { value: GROUND_COL.fields.map((h) => new THREE.Vector3(...hexLinear(h))) },
-    uFieldAvg: { value: new THREE.Vector3(...hexLinear(GROUND_COL.field_avg)) },
-    uFieldRot: { value: new THREE.Vector2(Math.cos((FIELD_DEG * Math.PI) / 180), Math.sin((FIELD_DEG * Math.PI) / 180)) },
-    uFieldM: { value: new THREE.Vector2(FIELD_M[0], FIELD_M[1]) },
-    uFieldFade: { value: new THREE.Vector2(FIELD_FADE_D[0], FIELD_FADE_D[1]) },
-  };
-  const NF = GROUND_COL.fields.length;
-  terrainMat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, fieldU);
-    sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float fieldW; uniform vec2 uOrigin; varying float vFieldW; varying vec2 vWxz; varying float vFieldD;")
-      .replace("#include <project_vertex>", "#include <project_vertex>\nvFieldW = fieldW; vWxz = (modelMatrix * vec4(transformed, 1.0)).xz + uOrigin; vFieldD = length(mvPosition.xyz);");
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", `#include <common>
-uniform vec3 uFields[${NF}]; uniform vec3 uFieldAvg; uniform vec2 uFieldRot; uniform vec2 uFieldM; uniform vec2 uFieldFade;
-varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
-      .replace("#include <color_fragment>", `#include <color_fragment>
-{ float fade = 1.0 - smoothstep(uFieldFade.x, uFieldFade.y, vFieldD);
-  if (vFieldW * fade > 0.0) {
-    vec2 q = vec2(vWxz.x * uFieldRot.x - vWxz.y * uFieldRot.y, vWxz.x * uFieldRot.y + vWxz.y * uFieldRot.x);
-    ivec2 ci = ivec2(floor(q / uFieldM)) + ${FIELD_OFF};
-    uint h = uint(ci.x) * 374761393u + uint(ci.y) * 668265263u;
-    h = (h ^ (h >> 13u)) * 1274126177u; h ^= h >> 16u;
-    int k = min(${NF - 1}, int(float(h) / 4294967296.0 * ${NF}.0));
-    diffuseColor.rgb += vFieldW * fade * (uFields[k] - uFieldAvg);
-  } }`);
-  };
-  terrainMat.customProgramCacheKey = () => "birjis-terrain-fields-1";
-  const paveMat = M(new THREE.MeshLambertMaterial({ color: PAVE_COL, map: grain, polygonOffset: true, polygonOffsetFactor: OFF_PAVE[0], polygonOffsetUnits: OFF_PAVE[1] }));
-  const paintMat = {
-    white: M(new THREE.MeshLambertMaterial({ color: PAINT.white, polygonOffset: true, polygonOffsetFactor: OFF_MARK[0], polygonOffsetUnits: OFF_MARK[1] })),
-    yellow: M(new THREE.MeshLambertMaterial({ color: PAINT.yellow, polygonOffset: true, polygonOffsetFactor: OFF_MARK[0], polygonOffsetUnits: OFF_MARK[1] })),
-  };
-  const boxMat = M(new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const terrainMat = M(gl.terrain());
+  const paveMat = M(gl.pave({ color: PAVE_COL, polygonOffset: true, polygonOffsetFactor: OFF_PAVE[0], polygonOffsetUnits: OFF_PAVE[1] }));
+  const paint = (c) => M(gl.paint({ color: c, polygonOffset: true, polygonOffsetFactor: OFF_MARK[0], polygonOffsetUnits: OFF_MARK[1] }));
+  const paintMat = { white: paint(PAINT.white), yellow: paint(PAINT.yellow) };
+  const field3d = createAirfield({ gl, own }), boxMat = field3d.boxMat;
+  scene.add(field3d.sock); if (field3d.tufts) scene.add(field3d.tufts);
 
   // ---- the floating origin and the objects kept at world points
   let origin = [0, 0, 0];
   const placed = new Map();   // object3d → world point
   const setAt = (o, p) => o.position.set(p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]);
-  let rebases = 0;
+  let rebases = 0, fieldAt = null;
   function doRebase(o) {
     origin = o; rebases++;
-    fieldU.uOrigin.value.set(o[0], o[2]);
+    gl.U.uOrg.value.set(o[0], o[2]); fieldAt = null;
     for (const [obj, p] of placed) setAt(obj, p);
   }
 
@@ -208,7 +192,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     g.setAttribute("position", new THREE.BufferAttribute(a.pos, 3));
     if (a.nrm) g.setAttribute("normal", new THREE.BufferAttribute(a.nrm, 3));
     if (a.col) g.setAttribute("color", new THREE.BufferAttribute(a.col, 3));
-    if (a.uv) g.setAttribute("uv", new THREE.BufferAttribute(a.uv, 2));
+    if (a.lit) g.setAttribute("lit", new THREE.BufferAttribute(a.lit, 1));
     if (a.fw) g.setAttribute("fieldW", new THREE.BufferAttribute(a.fw, 1));
     if (a.idx) g.setIndex(new THREE.BufferAttribute(a.idx, 1));
     return G(g);
@@ -266,17 +250,36 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     const grp = new THREE.Group(); grp.name = `airport-${apt.ident}`;
     const pv = pavementArrays(apt, anchor, LIFT_PAVE);
     const up = (n) => { const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a[i * 3 + 1] = 1; return a; };
-    const pave = new THREE.Mesh(geometryOf({ pos: pv.pos, uv: pv.uv, nrm: up(pv.pos.length / 3) }), paveMat); pave.name = "pavement";
+    const pave = new THREE.Mesh(geometryOf({ pos: pv.pos, nrm: up(pv.pos.length / 3) }), paveMat); pave.name = "pavement"; pave.renderOrder = -1;   // before the ground: its pixels are then not shaded twice
     const mk = markingArrays(apt, std, anchor, LIFT_MARK);
     const white = new THREE.Mesh(geometryOf({ pos: mk.white, nrm: up(mk.white.length / 3) }), paintMat.white); white.name = "paint-white"; white.renderOrder = 1;
     const yellow = new THREE.Mesh(geometryOf({ pos: mk.yellow, nrm: up(mk.yellow.length / 3) }), paintMat.yellow); yellow.name = "paint-yellow"; yellow.renderOrder = 1;
-    const st = structureArrays(apt, anchor), hs = papiHousingArrays(sites.filter((s) => s.apt === apt.ident), anchor);
-    const bx = { pos: new Float32Array([...st.pos, ...hs.pos]), nrm: new Float32Array([...st.nrm, ...hs.nrm]), col: new Float32Array([...st.col, ...hs.col]) };
+    const st = structureArrays(apt, anchor, std), hs = papiHousingArrays(sites.filter((s) => s.apt === apt.ident), anchor);
+    const bx = { pos: new Float32Array([...st.pos, ...hs.pos]), nrm: new Float32Array([...st.nrm, ...hs.nrm]), col: new Float32Array([...st.col, ...hs.col]), lit: new Float32Array([...st.lit, ...hs.lit]) };
     const boxes = new THREE.Mesh(geometryOf(bx), boxMat); boxes.name = "structures";
-    grp.add(pave, white, yellow, boxes);
+    grp.add(pave, white, yellow, boxes, field3d.shadowMesh(apt, anchor));
     scene.add(grp); placed.set(grp, anchor); setAt(grp, anchor);
     airports.push({ ident: apt.ident, grp, x: p[0], z: p[1], rects: { white: mk.nWhite, yellow: mk.nYellow }, tris: pv.tris + mk.white.length / 9 + mk.yellow.length / 9 + bx.pos.length / 9 });
   }
+
+  // the shaders' airport: the nearest one (its runway's frame carries the seams, the rubber and the mown strips)
+  function nearField(eye) {
+    let k = 0, d = Infinity;
+    airports.forEach((a, i) => { const e = Math.hypot(eye[0] - a.x, eye[2] - a.z); if (e < d) { d = e; k = i; } });
+    const y = W.airports.length ? W.airports[k].elev_ft * FT : 0; field3d.setTufts(d < TUFT_FROM_M[0] && eye[1] - y < TUFT_FROM_M[1] ? y - origin[1] : null);
+    if (fieldAt === k) return;
+    fieldAt = k; gl.setField(W.airports[k], origin);
+    field3d.setSocks(sockSites(W.airports[k]), W.airports[k].elev_ft * FT, origin);
+  }
+
+  // ---- the countryside: trees, houses, their shadows and the villages' lights (land.js, scatter3d.js)
+  const things = createScatter({ gl, quality, world: W, height: hAt, own });
+  scene.add(things.group);
+  let thingsLeft = 0;
+
+  // ---- the aircraft's own shadow (acshadow.js), from the seat and from outside
+  const acShadow = createAircraftShadow({ P, gl, own, height: hAt });
+  scene.add(acShadow.mesh);
 
   // ---- the PAPI lights: one Points object for every unit of every site
   const lens = sites.flatMap((s) => papiLens(s));
@@ -377,20 +380,17 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
   }
 
   // ---- time of day and haze
-  let timeName = "day";
+  let timeName = "day", sunDir = [0, 1, 0];
+  const srgb = (hex) => { const n = new THREE.Color(hex).getHex(THREE.SRGBColorSpace); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+  function haze() {
+    const T = TIMES[timeName];
+    gl.setHaze({ sky: srgb(T.horizon), anti: srgb(T.anti), ground: T.far, zenith: srgb(T.zenith), sun: sunDir, density: fog.density, sunColour: new THREE.Color(T.sun[0]).multiplyScalar(T.sun[1] / 2).toArray() });
+  }
   function setTime(name, o = {}) {
     const T = TIMES[name];
     if (!T) throw new Error(`world: setTime("${name}"): day, dusk or night`);
     timeName = name;
-    const zen = new THREE.Color(T.zenith), hor = new THREE.Color(T.horizon);
-    const pos = skyGeo.attributes.position, col = skyGeo.attributes.color, c = new THREE.Color();
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i);   // unit sphere: sin(elevation)
-      const t = y <= 0 ? 0 : Math.pow(y, 0.45);
-      c.copy(hor).lerp(zen, t);
-      col.setXYZ(i, c.r, c.g, c.b);
-    }
-    col.needsUpdate = true;
+    const hor = new THREE.Color(T.horizon);
     fog.color.copy(hor);
     scene.background = hor.clone();
     const [sc, si, el, az] = T.sun, e = (el * Math.PI) / 180, a = (az * Math.PI) / 180;
@@ -398,19 +398,21 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     sun.position.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)).multiplyScalar(1000);
     sun.target.position.set(0, 0, 0);
     hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2];
+    sunDir = sun.position.clone().normalize().toArray();
+    haze(); sky.setTime(T, vis_m); things.setTime(T, sunDir); field3d.setTime(T, sunDir); acShadow.setTime(T, sunDir);
     papiMode = o.papi || T.papi;
     lampsOn = litTimes.includes(name);
   }
   function setVisibility(km) {
     if (!(km > 0)) throw new Error("world: setVisibility(km > 0)");
     vis_m = km * 1000; reach = fogReach(vis_m, TERRAIN_LEFT);
-    fog.density = fogDensity(vis_m);
+    fog.density = fogDensity(vis_m); haze(); sky.setVis(vis_m);
     camera.far = FAR_K * vis_m; camera.updateProjectionMatrix();
   }
   setTime(opts.time || "day");
 
   // ---- the frame
-  let viewH = 800, lastEye = null;
+  let viewH = 800, lastEye = null, dpr = 1;
   const q = new THREE.Quaternion();
   function update(eye, dt, o = {}) {
     if (!Array.isArray(eye) || eye.length !== 3 || !eye.every(isNum)) throw new Error("world: update(eye = [x, y, z] in the world frame, dt, opts)");
@@ -427,9 +429,12 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     if (near !== camera.near) { camera.near = near; proj = true; }
     if (proj) camera.updateProjectionMatrix();
     if (isNum(o.viewportH)) viewH = o.viewportH;
-    sky.position.copy(camera.position);
-    sky.scale.setScalar(camera.far * 0.9);
+    sky.follow(camera, eye, dpr);
+    const first = !firstDone;
     terrain(eye);
+    nearField(eye);
+    field3d.setWind(o.wind, o.t); acShadow.update(o.kin, origin);
+    thingsLeft = things.build(eye, first ? Infinity : frameBuilds ? 0 : THINGS_MS);
     for (const a of airports) a.grp.visible = Math.hypot(eye[0] - a.x, eye[2] - a.z) < reach + APT_MARGIN_M;
     papi(eye, viewH);
     airfield(eye, viewH);
@@ -438,17 +443,19 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     return true;
   }
   function render(renderer) {
-    dotMat.uniforms.dpr.value = renderer.getPixelRatio();
+    dpr = renderer.getPixelRatio();
+    dotMat.uniforms.dpr.value = dpr; things.setPx(dpr);
+    if (lastEye) things.compose(camera, lastEye, origin);   // here: the page shifts the lens after update() (camera.js rig.lens)
     renderer.render(scene, camera);
   }
   function stats() {
     let tris = 0, drawn = 0;
     for (const L of levels.values()) { tris += L.mesh.geometry.index ? L.mesh.geometry.index.count / 3 : 0; drawn += L.sig.split("|").length; }
     for (const a of airports) if (a.grp.visible) tris += a.tris;
-    return { leaves: leaves.length, drawn, meshes: levels.size, cached: cache.size, pending, builds, forced, rebases, origin: origin.slice(), triangles: tris,
+    return { leaves: leaves.length, drawn, meshes: levels.size, cached: cache.size, pending: pending + thingsLeft, builds, forced, rebases, origin: origin.slice(), triangles: tris,
       buildMs, time: timeName, papiMode, vis_km: vis_m / 1000, eye: lastEye, airports: airports.map((a) => ({ ident: a.ident, visible: a.grp.visible, rects: a.rects })),
       lamps: { n: nLamps, on: lampsOn, lit: lampLit, seen: { ...lampSeen } },
-      frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs };
+      scatter: things.stats(), frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs };
   }
   function dispose() {
     for (const g of own.geo) g.dispose();

@@ -1,9 +1,9 @@
 // node --test tests/sim/ : site/v2/flight/world_geom.js (Phase 5, W3–W5, decisions ق128–ق134): the pure parts of the world
 // renderer. The terrain quadtree (LOD by distance and height, a gap-free cover while chunks are built one a frame), the
-// chunk arrays (counts, up-facing tops, outward skirts), the ground colours (bands, airfield grass, slopes, the fields'
-// hash the shader repeats), the floating origin's rebase, the pavement against sim/ground.js, the paint against
+// chunk arrays (counts, up-facing tops, outward skirts), the ground colours (bands, airfield grass, slopes; the fields themselves are
+// land.js, tests/sim/land.test.mjs), the floating origin's rebase, the pavement against sim/ground.js, the paint against
 // sim/markings.js rectangle by rectangle, box faces against their normals, the PAPI (housings on base_w, colours from
-// papiLights at the real lenses, the UI spread), fog, the grain texture, the visibility row, and a pure module.
+// papiLights at the real lenses, the UI spread), the buildings' lamps and shadows, the hold signs and the wind socks, fog, the noise texture, the visibility row, and a pure module.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -174,8 +174,6 @@ test("ground colours: plains are the fields; airfield grass beside the pavement;
   const C = CTX.col, base = WORLD.terrain.base_ft * FT;
   const far = [9000, -6000];   // far from every airport and hill
   nearV(WG.groundBase(far[0], far[1], base, 1, 64, CTX), [...C.field_avg, 1], 1e-12, "plains: the fields' average, all of the field shows");
-  nearV(WG.groundColour(far[0], far[1], base, 1, 64, CTX, 1), C.fields[WG.fieldIndex(far[0], far[1])], 1e-12, "plains near: the field itself");
-  nearV(WG.groundColour(far[0], far[1], base, 1, 64, CTX, 0), C.field_avg, 1e-12, "plains far: the average");
   // XSDR: 30 m south of the runway centreline (x = 300, between the taxiway joins) is grass 18.55 m from the runway's edge:
   // airfield; 1500 m south of the field is fields
   nearV(WG.groundBase(300, 30, 600 * FT, 1, 32, CTX), [...C.airfield, 0], 1e-12, "the infield");
@@ -202,26 +200,15 @@ test("ground colours: plains are the fields; airfield grass beside the pavement;
   assert.throws(() => WG.hexLinear("nope"), /colour/);
 });
 
-test("the fields: one colour per turned rectangle; every colour used; the shader's unsigned 32-bit hash gives the same field", () => {
-  const n = WG.GROUND_COL.fields.length, seen = new Array(n).fill(0);
-  for (let i = -40; i < 40; i++) for (let j = -40; j < 40; j++) seen[WG.fieldIndex(i * 211.3, j * 287.9)]++;
-  assert.ok(seen.every((c) => c > 6400 / n / 2), `field colours used: ${seen}`);
-  // inside one field (the turned grid's cell) the index is the same; the next cell along u differs somewhere
-  const c = Math.cos(WG.FIELD_DEG * D2R), s = Math.sin(WG.FIELD_DEG * D2R);
-  const at = (u, v) => [u * c + v * s, -u * s + v * c];   // inverse of u = x c − z s, v = x s + z c
-  for (const [u0, v0] of [[10, 10], [-2600 + 5, 3400 + 5], [100000 + 3, -70000 + 3]]) {
-    const cu = Math.floor(u0 / WG.FIELD_M[0]) * WG.FIELD_M[0], cv = Math.floor(v0 / WG.FIELD_M[1]) * WG.FIELD_M[1];
-    const k0 = WG.fieldIndex(...at(cu + 1, cv + 1));
-    for (const [du, dv] of [[0.5, 0.5], [WG.FIELD_M[0] - 1, 1], [1, WG.FIELD_M[1] - 1], [WG.FIELD_M[0] - 1, WG.FIELD_M[1] - 1]]) assert.equal(WG.fieldIndex(...at(cu + du, cv + dv)), k0);
-  }
-  // the GLSL of world.js: h = uint(i)·374761393u + uint(j)·668265263u; h = (h ^ (h >> 13))·1274126177u; h ^= h >> 16 (mod 2³²)
-  const M32 = 2n ** 32n;
-  const glsl = (i, j) => { let h = (BigInt(i) * 374761393n + BigInt(j) * 668265263n) % M32; h = ((h ^ (h >> 13n)) * 1274126177n) % M32; h ^= h >> 16n; return Number(h) / 2 ** 32; };
-  for (const [i, j] of [[32768, 32768], [32768 - 400, 32768 + 250], [33000, 32000], [1, 2], [65535, 0]]) assert.equal(WG.hash2(i, j), glsl(i, j), `hash(${i}, ${j})`);
-  const wjs = fs.readFileSync(ROOT + "site/v2/flight/world.js", "utf8");
-  for (const s2 of ["374761393u", "668265263u", "(h ^ (h >> 13u)) * 1274126177u", "h ^= h >> 16u", "${FIELD_OFF}"]) assert.ok(wjs.includes(s2), `world.js shader: ${s2}`);
-  // the fade with distance
-  assert.equal(WG.fieldFade(0), 1); assert.equal(WG.fieldFade(WG.FIELD_FADE_D[0]), 1); assert.equal(WG.fieldFade(WG.FIELD_FADE_D[1]), 0);
+// The patchwork of equal turned rectangles (FIELD_M, fieldIndex, fieldFade, groundColour) is gone on purpose (phase 2 of the one
+// cockpit, lane R5: «today's chequerboard of equal squares must go»): the fields, roads, woods, river and villages are the layout of
+// land.js, drawn by the same hash in the shader, checked in tests/sim/land.test.mjs. What stays here is the average they vary round.
+test("the fields' average is about the mean of land.js's kinds, so that far fields melt into it without a step", async () => {
+  const { KINDS } = await import("../../site/v2/flight/land.js");
+  const m = [0, 1, 2].map((i) => KINDS.reduce((a, [h]) => a + WG.hexLinear(h)[i], 0) / KINDS.length);
+  nearV(CTX.col.field_avg, m, 0.045, "linear mean");
+  const M32 = 2n ** 32n, glsl = (i, j) => { let h = (BigInt(i) * 374761393n + BigInt(j) * 668265263n) % M32; h = ((h ^ (h >> 13n)) * 1274126177n) % M32; h ^= h >> 16n; return Number(h) / 2 ** 32; };
+  for (const [i, j] of [[32768, 32768], [33000, 32000], [1, 2], [65535, 0]]) assert.equal(WG.hash2(i, j), glsl(i, j), `hash(${i}, ${j})`);
 });
 
 // ------------------------------------------------------------------------------------------------------------ floating origin
@@ -249,7 +236,7 @@ test("pavement: every triangle on paved ground (sim/ground.js) and up-facing; ev
   for (const apt of WORLD.airports) {
     const anchor = [apt.pos[0] + 7, 0, apt.pos[1] - 3];
     const pv = WG.pavementArrays(apt, anchor, 0.03);
-    assert.equal(pv.pos.length, pv.tris * 9); assert.equal(pv.uv.length, pv.tris * 6);
+    assert.equal(pv.pos.length, pv.tris * 9);
     for (let t = 0; t < pv.tris; t++) assert.ok(triN(pv.pos, null, t)[1] > 0, `${apt.ident} pavement triangle ${t} faces down`);
     for (let i = 0; i < pv.pos.length / 3; i++) near(pv.pos[i * 3 + 1] + anchor[1], apt.elev_ft * FT + 0.03, 1e-3, "lift");
     const T = flatTriangles(pv.pos, anchor);
@@ -302,7 +289,7 @@ test("boxes: every face wound outward along its normal; buildings stand on the a
   const sites = papiSites(WORLD, STD);
   for (const apt of WORLD.airports) {
     const anchor = [apt.pos[0] + 1, 50, apt.pos[1] + 2];
-    for (const A of [WG.structureArrays(apt, anchor), WG.papiHousingArrays(sites.filter((s) => s.apt === apt.ident), anchor)]) {
+    for (const A of [WG.structureArrays(apt, anchor), WG.structureArrays(apt, anchor, STD), WG.papiHousingArrays(sites.filter((s) => s.apt === apt.ident), anchor)]) {
       assert.equal(A.pos.length, A.tris * 9); assert.equal(A.nrm.length, A.pos.length); assert.equal(A.col.length, A.pos.length);
       for (let t = 0; t < A.tris; t++) {
         const n = [A.nrm[t * 9], A.nrm[t * 9 + 1], A.nrm[t * 9 + 2]], w = triN(A.pos, null, t);
@@ -314,6 +301,8 @@ test("boxes: every face wound outward along its normal; buildings stand on the a
     }
     const S = WG.structureArrays(apt, anchor);
     assert.ok(S.tris >= 10 * (apt.structures || []).length, "a box (5 faces: no bottom, 10 triangles) at least per structure");
+    assert.equal(S.lit.length, S.pos.length / 3); assert.ok([...S.lit].every((v) => v >= 0 && v <= 1), "lamp light 0..1");
+    assert.ok(!(apt.structures || []).length || S.lit.some((v) => v > 0.4), "some window is lit at night");
   }
   for (const s of sites) {
     const anc = s.units[0].base_w, H = WG.papiHousingArrays([s], anc);   // near the site: float32 keeps millimetres
@@ -372,7 +361,25 @@ test("PAPI dots: colours are papiLights at the real units (2W2R on the path at 3
 });
 
 // ------------------------------------------------------------------------------------------------------------ fog, texture, values
-test("fog: exp² with 2 % contrast left at the visibility (Koschmieder 3.912); the terrain reaches to 1 %; the grain tile is seamless", () => {
+test("hold signs, wind socks and the buildings' shadows: beside the pavement, on the grass; the shadows start under the walls and point away from the sun", () => {
+  for (const apt of WORLD.airports) {
+    for (const h of apt.hold_short || []) {
+      const T = WG.signText(apt, h); assert.ok(T, `${apt.ident} ${h.twy} ${h.rwy}: a sign`);
+      assert.match(T.text, /^\d{1,2}(-\d{1,2})?$/); assert.ok(String(h.rwy).split("/").length === T.text.split("-").length, `${h.rwy} reads ${T.text}`);
+      const at = [h.pos[0] + T.left[0] * (T.half + WG.SIGN_M.off), h.pos[1] + T.left[1] * (T.half + WG.SIGN_M.off)];
+      assert.equal(GROUND.at(at[0], at[1]).surf, "grass", `${apt.ident}: the sign ${T.text} stands on the grass`);
+    }
+    const socks = WG.sockSites(apt); assert.equal(socks.length, 2);
+    for (const [x, z] of socks) { assert.equal(GROUND.at(x, z).surf, "grass", "a wind sock on the grass"); assert.ok(WG.paveDist(x, z, WG.groundContext(WORLD).flats.find((f) => f.x === apt.pos[0] && f.z === apt.pos[1]).inf) > 50, "50 m clear of the pavement"); }
+    const el = 40 * D2R, az = 150 * D2R, dir = [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)], H = WG.structureShadows(apt, dir);
+    assert.equal(H.length, (apt.structures || []).length + (apt.structures || []).filter((q) => q.kind === "tower" && q.cab_m).length, "one outline a building, two for a tower");
+    const mean = (L) => [L.reduce((a, p) => a + p[0], 0) / L.length, L.reduce((a, p) => a + p[1], 0) / L.length];
+    let k = 0; for (const q of apt.structures || []) { const m = mean(H[k]); assert.ok((m[0] - q.pos[0]) * -dir[0] + (m[1] - q.pos[1]) * -dir[2] > 0, `${q.kind}: away from the sun`); assert.ok(inHull(q.pos, H[k]), `${q.kind}: from its own foot`); k += q.kind === "tower" && q.cab_m ? 2 : 1; }
+  }
+  function inHull([x, z], L) { let sg = 0; return L.every((a, i) => { const b = L[(i + 1) % L.length], c = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); if (Math.abs(c) < 1e-6) return true; if (!sg) sg = Math.sign(c); return Math.sign(c) === sg; }); }
+});
+
+test("fog: exp² with 2 % contrast left at the visibility (Koschmieder 3.912); the terrain reaches to 1 %; the noise tile is seamless in all four channels", () => {
   for (const V of [5000, 40000]) {
     const d = WG.fogDensity(V);
     near(Math.exp(-((d * V) ** 2)), Math.exp(-3.912), 1e-12, "2 % at V");
@@ -380,16 +387,18 @@ test("fog: exp² with 2 % contrast left at the visibility (Koschmieder 3.912); t
     near(WG.fogReach(V) / V, Math.sqrt(Math.log(100) / 3.912), 1e-12, "reach / V");
   }
   assert.throws(() => WG.fogDensity(0), /vis_m/);
-  const N = 64, G = WG.grainPixels(N);
-  assert.equal(G.length, N * N * 4);
-  let sum = 0, edge = 0, inner = 0;
-  for (let i = 0; i < N * N; i++) { sum += G[i * 4]; assert.equal(G[i * 4], G[i * 4 + 1]); assert.equal(G[i * 4 + 3], 255); }
-  const mean = sum / (N * N) / 255;
-  assert.ok(mean > 0.85 && mean < 0.98, `mean ${mean}`);
-  const px = (x, y) => G[(((y + N) % N) * N + ((x + N) % N)) * 4];
-  for (let y = 0; y < N; y++) { edge += Math.abs(px(N - 1, y) - px(0, y)) + Math.abs(px(y, N - 1) - px(y, 0)); inner += Math.abs(px(N / 2 - 1, y) - px(N / 2, y)) + Math.abs(px(y, N / 2 - 1) - px(y, N / 2)); }
-  assert.ok(edge < inner * 1.6 + N, `the wrap is no sharper than the inside: ${edge} vs ${inner}`);
-  assert.throws(() => WG.grainPixels(100), /power of two/);
+  // four noises for the shaders in place of the one grey grain (on purpose, lane R5): each about 0.5 in the mean, seamless
+  const N = 64, G = WG.noisePixels(N);
+  assert.equal(G.length, N * N * 4); assert.deepEqual(WG.noisePixels(N), G, "the same every time");
+  for (let ch = 0; ch < 4; ch++) {
+    let sum = 0, edge = 0, inner = 0;
+    for (let i = 0; i < N * N; i++) sum += G[i * 4 + ch];
+    near(sum / (N * N) / 255, 0.5, 0.04, `mean of channel ${ch}`);
+    const px = (x, y) => G[(((y + N) % N) * N + ((x + N) % N)) * 4 + ch];
+    for (let y = 0; y < N; y++) { edge += Math.abs(px(N - 1, y) - px(0, y)) + Math.abs(px(y, N - 1) - px(y, 0)); inner += Math.abs(px(N / 2 - 1, y) - px(N / 2, y)) + Math.abs(px(y, N / 2 - 1) - px(y, N / 2)); }
+    assert.ok(edge < inner * 1.6 + N, `the wrap is no sharper than the inside: channel ${ch}, ${edge} vs ${inner}`);
+  }
+  assert.throws(() => WG.noisePixels(100), /power of two/);
 });
 
 test("the values file: world.vis_km is a game value (no source read), in the new block after the annunciators", () => {

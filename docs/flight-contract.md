@@ -2151,9 +2151,9 @@ const info = renderLayered(renderer, world, scene, camera);   // { calls, triang
 - Terrain: `terrainLeaves(eye, { far_m, agl_m, base_m = 32768, min_m = 1024, k = 1 })`, `ancestors`, `coverNodes(leaves,
   isBuilt)` → `{ draw, need, force }`, `chunkArrays(node, heightAt, colourAt, segs)` → `{ pos, nrm, col, fw, uv, idx }`
   (16 segments high, 8 low; skirts facing out), `mergeChunks(list, anchor)`, `rebase(origin, eye, 1024, 512)`.
-- Colours: `groundContext(world)`, `groundBase(x, z, h_m, ny, cell_m, ctx) → [r, g, b, fw]`, `groundColour(…, fade)`,
-  `fieldIndex(x, z)` (the shader repeats its hash: `uint` arithmetic, `FIELD_OFF` added), `fieldFade(dist_m)`,
-  `paveDist(x, z, inf)`, `hexLinear`, `srgbToLinear`, `grainPixels(size)`.
+- Colours: `groundContext(world)`, `groundBase(x, z, h_m, ny, cell_m, ctx) → [r, g, b, fw]`, `paveDist(x, z, inf)`, `hexLinear`,
+  `srgbToLinear`, `noisePixels(size)` (the patchwork of equal squares, its hash and `grainPixels` went with phase 2 of the one
+  cockpit: below).
 - Airports: `pavementArrays(apt, anchor, lift_m)`, `markingArrays(apt, std, anchor, lift_m)` (one quad per
   `sim/markings.js` rectangle; XSDR 62 white + 74 yellow), `structureArrays(apt, anchor)`, `earClip(pts)`.
 - PAPI: `papiHousingArrays(sites, anchor)` (a box on each `base_w`, front to `out`), `papiLens(site)` (on the front face,
@@ -2163,7 +2163,25 @@ const info = renderLayered(renderer, world, scene, camera);   // { calls, triang
 - Fog: `fogDensity(vis_m)`, `fogReach(vis_m, left = 0.01)`.
 
 #### Not drawn
-Holding-position signs (ق133: AC 150/5340-18 not read), runway and taxiway edge lights, curved taxiway fillets, shadows.
+Curved taxiway fillets.
+
+#### The look of the world (phase 2 of the one cockpit, lane R5)
+Only the picture changed: `ground()`, the elevations, the markings, the PAPI and the runway data are as they were. New files, all of
+them called by `world.js` only (`exterior.js` lost its ellipse shadow, `gnd_h` with it):
+- `land.js` (pure): the made-up countryside as one function of the place, in JS and in GLSL (`LAND_GLSL`, the same hashes: tested):
+  bent section lines with roads, tracks or hedges on them, sections cut into fields of different sizes and kinds, woods, villages at
+  crossings, a river, a lake; `sectionThings(i, j, …)` = the trees and houses of a section. The flight model does not know them: the
+  ground under the river is grass at the same height as before.
+- `world_gl.js`: the shaders of the ground, the pavement and the paint, and the haze that the ground and the sky share. One 256 px
+  noise texture (`noisePixels`), computed; the shaders choose its level themselves.
+- `sky3d.js`: gradient with dither, haze band by the visibility, sun or moon at the place of `TIMES`, far hills, clouds, stars.
+- `scatter3d.js`: trees and houses in at most three instanced meshes, their shadows (`high`), the villages' lights.
+- `airfield3d.js`: the buildings' material and shadows, two wind socks that follow the wind of the flight model, tufts of grass (`high`).
+- `acshadow.js`: the aircraft's shadow, one quad whose shader sends a ray toward the sun through the wing, tail, fin, fuselage, struts
+  and wheels of the values file (`shadowShape`, `shadowPose` in `world_ext.js`): seen from the seat too.
+- `world.update(…, { kin, wind: { dir_deg, kt }, t })`: `kin` for the shadow, `wind` and the clock `t` for the socks.
+- `stats().pending` now counts terrain chunks and sections of trees still to build; `stats().scatter` = the things' own numbers.
+- `quality: "low"`: a third of the trees, no shadows of things, no tufts, no crop rows, no fine grain, one read for the clouds.
 
 ### W8–W9: the aircraft from outside, the outside cameras and the sounds as built (ق135–ق137)
 Files: `site/v2/flight/exterior.js` (three.js) with its pure numbers in `site/v2/flight/world_ext.js`;
@@ -2182,7 +2200,7 @@ ext.setTime("day");                             // with world.setTime: reflectio
 // every frame, after world.update:
 ext.update({ t: kin.t, dt, kin, origin: world.origin,
              inp: extInputs(sys.out, loop.servo, { nose_deg: fdm.detail().gear.nose_deg }),
-             wheels: fdm.detail().gear.wheels });   // gnd_h defaults to kin.gnd.h_m
+             wheels: fdm.detail().gear.wheels });
 ```
 - `kin = fdm.kin()`. The model sits where the flight model says: `modelToWorld(P, kin, noseX)` → `{ A, b }`,
   `poseElements(P, kin, noseX, origin)` (a Matrix4's elements, origin off). The CG of the model is `pos_w`.

@@ -1954,7 +1954,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const pose = cameraPose(P, kin, camera.position.toArray(), camera.quaternion.toArray());
     if (cockpit.setSun(kin)) S.dirty = true;   // the sun moves over the cabin as the aircraft turns
     const v = S.extcam.update(dt, { kin, cockpitPose: { eye: pose.eye, quat: pose.quat, fov: camera.fov }, viewport: { w, h } });
-    S.world.update(v.eye, dt, { quat: v.quat, fov: v.fov, aspect: w / h, viewportH: h, near: v.near });
+    const E = loop.env, W = S.skyWind || (S.skyWind = { dir_deg: 0, kt: 0 });   // the wind sock's wind, one object for every frame
+    W.dir_deg = Number.isFinite(E.wind_dir) ? E.wind_dir : 0; W.kt = Number.isFinite(E.wind_kt) ? E.wind_kt : 0;
+    S.world.update(v.eye, dt, { quat: v.quat, fov: v.fov, aspect: w / h, viewportH: h, near: v.near, kin, wind: W, t: RM && RM.matches ? 0 : kin.t });   // kin: the aircraft's shadow
     rig.lens?.(S.world.camera, !!v.drawCockpit);   // the outside through the same lens as the cockpit (camera.js)
     if (v.showExterior) ensureExt();
     if (S.ext) {
