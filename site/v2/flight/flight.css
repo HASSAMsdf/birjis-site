@@ -51,6 +51,11 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
   .fl-views button{inline-size:min-content;padding-inline:6px;font-size:13px;line-height:1.2}   /* «قائمة الفحص» on two lines: the flight's four buttons fit beside it */
   .fl-fbtns{gap:3px}
 }
+@media (max-width:389px){   /* a row more would take its height from the runway */
+  .fl-bar{padding-inline:4px}
+  .fl-views button{padding-inline:3px}
+  .fl-fbtns{gap:2px}
+}
 @media (orientation:landscape) and (max-height:480px){
   html.emb .fl-back{display:inline-flex}
   .fl-bar{padding-block:3px}
