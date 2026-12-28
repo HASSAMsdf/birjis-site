@@ -8,6 +8,11 @@
 //   - the controls move the aircraft's systems: the yoke pad (relative drag, springs back, the hold lock), the throttle strip, the
 //     flap and trim buttons, the trim strip, the rudder strip, the brakes, the sheet with the mixture and the parking brake; on the
 //     phones with real touches, two thumbs at once
+//   - a second finger's tap while the first holds the yoke or the throttle: the flaps, the lock, the sheet, the bar's pause (panel1)
+//   - a new start and «أعد» begin with the lock off and the wheel at rest, and «استكشاف» centres a wheel still held (panel3, panel9)
+//   - at the sizes the page has inside the app (STAGES: the app's own bars taken off), the page's bar is one row in every view; the
+//     mixture's sheet and a mission's words keep off the runway, the displays and the brakes (panel6, panel7, panel10); the drawer open
+//     on a phone puts the controls away, holding nothing, and its close brings them back (panel2)
 //   - the one button of the bar (or setShown) hides all of them and shows them again, and the choice is kept
 //   - a drag on the free windshield turns the head, and the eye's view comes back to its frame
 //   - a lesson's things (spot.js): outlined under the line and clear of it, the arrows step through the views, a tap outside clears.
@@ -16,7 +21,7 @@
 // Not here: how fast it draws (SwiftShader), the other cameras (flight_free_test.js), every stage size (tests/sim/flyframe.test.mjs).
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1 (no paid words).
 // usage: node tests/flight_overlay_test.js  (after the build; FLIGHT_SITE=<dir> tests another site folder, FLIGHT_SHOTS=<dir> keeps the
-// shots, OVERLAY_ONLY=390x640,1440x800 some frames; one browser test at a time)
+// shots, OVERLAY_ONLY=390x640,1440x800 some frames, OVERLAY_ONLY=app the sizes inside the app; one browser test at a time)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
@@ -25,6 +30,9 @@ const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
 const FRAMES = [[390, 640, true], [844, 390, true], [1180, 700, true], [1440, 800, false]];   // w, h, a touch screen
+// the page's frame inside the app, whose bars take 139 px of an upright phone: 360x640, 375x553, 390x664, 390x844, then those that keep
+// their whole height (a phone on its side, a tablet, a desktop)
+const STAGES = [[360, 501], [375, 414], [390, 525], [390, 705], [667, 375], [844, 390], [1180, 700], [1440, 800]];
 const ONLY = process.env.OVERLAY_ONLY ? process.env.OVERLAY_ONLY.split(',') : null;
 const TARGETS_AIR = ['yoke', 'lock', 'more', 'rudder', 'throttle', 'flapsUp', 'flapsDn', 'trimDn', 'trim', 'trimUp'], BRAKES = ['brakeL', 'brakes', 'brakeR'];
 const oks = [], fails = [], skipped = [];
@@ -149,7 +157,14 @@ const measure = () => {
       await frames(pg, 3); const v = hold ? await hold() : null;
       await send('touchEnd', []); return v;
     };
-    return { drag: (from, d, hold) => drags([[from, d]], hold), drags, tap: async (p) => { await send('touchStart', [p]); await send('touchEnd', []); } };
+    // the first finger down and dragged, the second taps and is lifted first; look() with the first still down
+    const second = async (from, d, tapAt, look) => {
+      const a = { x: from[0], y: from[1], id: 0 }, a2 = { x: from[0] + d[0], y: from[1] + d[1], id: 0 }, t = { x: tapAt[0], y: tapAt[1], id: 1 }, raw = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+      await raw('touchStart', [a]); await raw('touchMove', [a2]); await frames(pg, 2);
+      await raw('touchStart', [a2, t]); await raw('touchEnd', [t]); await frames(pg, 3);
+      const v = look ? await look() : null; await raw('touchEnd', []); await frames(pg, 2); return v;
+    };
+    return { second, drag: (from, d, hold) => drags([[from, d]], hold), drags, tap: async (p) => { await send('touchStart', [p]); await send('touchEnd', []); } };
   }
   const box = async (pg, k) => { const r = await pg.locator(`.fl-ctl [data-box="${k}"]`).boundingBox(); return { ...r, c: [r.x + r.width / 2, r.y + r.height / 2] }; };
   const near = (a, v, d = 0.03) => Math.abs(a - v) <= d;
@@ -194,6 +209,90 @@ const measure = () => {
     ok(m1 < m0 && (await sw(pg, 'mixture')) > m1, `${n}: the sheet leans and enriches the mixture (${m0} ${m1})`);
     ok(await pg.locator('.fl-ctl-sheet [data-park]').isVisible(), `${n}: the parking brake is in the sheet`);
     await pg.locator('.fl-ctl-sheet [data-close]').click(); ok((await pg.locator('.fl-ctl-sheet').count()) === 0, `${n}: the sheet closes`);
+  }
+
+  // ---- a second finger, while the first holds a control: no browser makes a click of it
+  async function twoFingers(pg, n) {
+    const H = await hand(pg, true), y = await box(pg, 'yoke'), t = await box(pg, 'throttle'), at = async (k) => (await box(pg, k)).c, fl = () => sw(pg, 'flaps');
+    const lock = () => pg.locator('.fl-ctl [data-box="lock"]').getAttribute('aria-pressed'), paused = () => pg.evaluate(() => window.__ck.state().paused), sheet = () => pg.locator('.fl-ctl-sheet').count();
+    const f0 = await fl(), dn = await H.second(y.c, [-20, 0], await at('flapsDn'), async () => [await fl(), (await sw(pg, 'yoke'))[1]]), up = await H.second(y.c, [-20, 0], await at('flapsUp'), fl);
+    ok(dn[0] === 10 && dn[1] < -0.1 && f0 === 0 && up === 0, `${n}: with the yoke held a second finger lowers the flaps one position and raises them (${f0} ${dn[0]} ${up}; the wheel ${r1(dn[1])})`);
+    const on = await H.second(t.c, [0, 0], await at('lock'), lock), off = await H.second(t.c, [0, 0], await at('lock'), lock);
+    ok(on === 'true' && off === 'false', `${n}: with the throttle held it puts the lock on and off (${on} ${off})`);
+    const p = await pg.locator('.fl-bar [data-pause]').boundingBox(), pc = [p.x + p.width / 2, p.y + p.height / 2], p1 = await H.second(y.c, [10, 0], pc, paused), p2 = await H.second(y.c, [10, 0], pc, paused);
+    ok(p1 === true && p2 === false, `${n}: and the bar's pause and go on (${p1} ${p2})`);
+    const s1 = await H.second(y.c, [10, 0], await at('more'), sheet), s2 = await H.second(y.c, [10, 0], await at('more'), sheet);
+    ok(s1 === 1 && s2 === 0, `${n}: and opens the mixture's sheet and closes it (${s1} ${s2})`);
+    // alone it still clicks once
+    await H.tap(await at('flapsDn')); await frames(pg, 3); const one = await fl(); await H.tap(await at('flapsUp')); await frames(pg, 3);
+    ok(one === 10 && (await fl()) === 0, `${n}: one finger alone clicks once (${one})`); await settle(pg, 'yoke', 1, 0);
+  }
+
+  // ---- a new start, another view: nothing held, nothing locked
+  async function letGo(pg, n, touch) {
+    const H = await hand(pg, touch), y = await box(pg, 'yoke'), locked = () => pg.locator('.fl-ctl [data-box="lock"]').getAttribute('aria-pressed'), knob = () => pg.evaluate(() => window.__flight.flight.controls.state().lock);
+    const lean = async () => { await H.tap((await box(pg, 'lock')).c); await H.drag(y.c, [30, 30]); await frames(pg, 4); return sw(pg, 'yoke'); };
+    for (const [how, go] of [['a new start', () => window.__ck.show({ view: 'fly', start: 'final' })], ['«أعد»', () => window.__flight.flight.again()]]) {
+      const v = await lean();
+      if (how === '«أعد»') { await pg.evaluate(() => window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 })); await pg.waitForFunction(() => window.__flight.flight.crash, null, { timeout: 60000 }); await frames(pg, 2); }
+      await pg.evaluate(go); await pg.waitForFunction(() => window.__flight.ready && !window.__flight.rig.moving); await frames(pg, 4);
+      const a = await sw(pg, 'yoke'), b = await H.drag(y.c, [2, 2], () => sw(pg, 'yoke'));
+      ok(v[1] > 0.1 && (await locked()) === 'false' && !(await knob()) && Math.abs(b[0] - a[0]) < 0.06 && Math.abs(b[1] - a[1]) < 0.06, `${n}: ${how} begins with the lock off, and a touch of 2 px moves the wheel by that much (${J([v, a, b].map((x) => x.map(r1)))})`);
+    }
+    const rest = await sw(pg, 'yoke');
+    const held = await H.drag(y.c, [30, 0], async () => { const v = await sw(pg, 'yoke'); await pg.evaluate(() => window.__ck.show({ view: 'explore' })); await frames(pg, 3); return v; }); await frames(pg, 3);
+    const ex = await sw(pg, 'yoke');
+    ok(held[1] > rest[1] + 0.1 && Math.abs(ex[1] - rest[1]) < 0.03, `${n}: «استكشاف» with the wheel held: it centres (${r1(held[1])} → ${ex[1].toFixed(3)})`);
+  }
+
+  // ---- the sizes inside the app: the bar, the mixture's sheet, a mission's words, the drawer
+  async function inApp(touch) {
+    const sizes = STAGES.filter(([w]) => (w < 1200) === touch), pg = await open(...sizes[0], touch, 'lineup');
+    await pg.evaluate(() => document.documentElement.classList.add('emb'));
+    const look = () => pg.evaluate(() => {
+      const st = document.querySelector('.fl-stage').getBoundingClientRect(), f = window.__flight.rig.fly, seen = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 1;
+      const r = (e) => { const b = e.getBoundingClientRect(); return { k: e.dataset.box || e.className.split(' ')[0], x: b.left - st.left, y: b.top - st.top, w: b.width, h: b.height, more: e.scrollHeight - e.clientHeight }; };
+      return { W: st.width, H: st.height, tight: f.tight, glare: f.glare, pfd: f.pfd, mfd: f.mfd, tucked: window.__flight.flight.controls.tucked, bar: document.querySelector('.fl-bar').offsetHeight, rows: new Set([...document.querySelectorAll('.fl-bar button')].filter(seen).map((e) => { const b = e.getBoundingClientRect(); return Math.round(b.top + b.height / 2); })).size,
+        ctl: [...document.querySelectorAll('.fl-ctl [data-box]')].filter(seen).map(r), sheet: [...document.querySelectorAll('.fl-dock .fl-ctl-sheet')].filter(seen).map(r)[0] || null, words: [...document.querySelectorAll('.fl-mstack > *')].filter(seen).map(r) };
+    });
+    const clear = (m, list) => list.flatMap((x) => [cut(x, m.pfd) > 1 && `${x.k} on the PFD`, cut(x, m.mfd) > 1 && `${x.k} on the MFD`, x.y < m.glare - 1 && `${x.k} on the windshield (${r1(x.y)})`, (x.x < -0.5 || x.x + x.w > m.W + 0.5 || x.y + x.h > m.H + 0.5) && `${x.k} off the stage`].filter(Boolean));
+    const size = async (w, h) => { await pg.setViewportSize({ width: w, height: h }); await frames(pg, 4); await pg.waitForFunction(() => !window.__flight.rig.moving); await frames(pg, 3); };
+    for (const [w, h] of sizes) {
+      const n = `${w}x${h} in the app`; await size(w, h);
+      let m = await look(); const bad = clear(m, m.ctl);
+      for (const x of m.ctl) for (const y of m.ctl) if (y.k > x.k && cut(x, y) > 1) bad.push(`${x.k} over ${y.k}`);
+      ok(m.ctl.length === TARGETS_AIR.length + 1 + BRAKES.length && !bad.length, `${n}: the controls (${m.ctl.length}) keep off the runway, the displays and each other ${bad.join('; ')}`);
+      // the sheet with the parking brake: the brakes, the rudder and the yoke stay under the thumbs
+      await pg.locator('.fl-ctl [data-box="more"]').click(); await frames(pg, 3); m = await look();
+      const on = m.sheet ? [...clear(m, [m.sheet]), ...m.ctl.filter((x) => (m.tight ? ['yoke', 'rudder', ...BRAKES].includes(x.k) : true) && cut(x, m.sheet) > 1).map((x) => `the sheet on ${x.k}`)] : ['no sheet'];
+      ok(!on.length && m.sheet.more <= 1, `${n}: the mixture's sheet ${m.sheet ? `${r1(m.sheet.w)}x${r1(m.sheet.h)}` : ''} keeps off the runway, the displays and the brakes, and shows whole ${on.join('; ')}`);
+      if (n.startsWith('360x') || n.startsWith('844x')) await pg.screenshot({ path: path.join(SHOTS, `overlay-app-${w}x${h}-sheet.png`) });
+      await pg.locator('.fl-ctl-sheet [data-close]').click();
+      // the drawer, with the wheel locked away from the middle
+      await pg.evaluate(() => { const c = window.__flight.flight.controls; for (const [id, v] of c.model.lock(true)) window.__flight.sys.set(id, v); c.model.pointer('yoke', 'start', { size: 100 }); for (const [id, v] of c.model.pointer('yoke', 'move', { dx: 30, dy: 0, size: 100 })) window.__flight.sys.set(id, v); });
+      const v0 = await sw(pg, 'yoke'); await pg.locator('.fl-bar [data-panel]').click(); await size(w, h); m = await look();
+      const phone = w < 800, b2 = clear(m, m.ctl); let v1 = null;
+      if (phone) { await settle(pg, 'yoke', 1, 0); v1 = await sw(pg, 'yoke'); }
+      ok(phone ? !m.ctl.length && m.tucked && v0[1] > 0.2 && Math.abs(v1[1]) < 0.05 : m.ctl.length && !b2.length, `${n}: the drawer open (stage ${m.W}x${m.H}): ${phone ? `the controls step aside and hold nothing (${J([v0, v1])})` : 'the controls stay, clear of the displays'} ${b2.join('; ')}`);
+      if (n.startsWith('390x705')) await pg.screenshot({ path: path.join(SHOTS, `overlay-app-${w}x${h}-drawer.png`) });
+      await pg.locator('.fl-bar [data-panel]').click(); await size(w, h); m = await look();
+      ok(m.ctl.length === TARGETS_AIR.length + 1 + BRAKES.length && !m.tucked, `${n}: its close brings them back (${m.ctl.length})`);
+      await pg.evaluate(() => window.__flight.flight.controls.reset());
+      const rows = [m.rows]; for (const v of ['explore', 'check', 'fly']) { await pg.evaluate((x) => window.__ck.show({ view: x }), v); await frames(pg, 2); rows.push((await look()).rows); }
+      await pg.evaluate(() => window.__flight.drawer(false)); await frames(pg, 2);
+      ok(rows.every((x) => x === 1), `${n}: the page's bar is one row in every view (${rows})`);
+    }
+    // a mission with its bar, the state, the «slower» notice and a line of the coach (a stand-in: his words are not in this test)
+    await pg.evaluate(() => window.__flight.mission.start('m2_taxi_runup')); await pg.waitForFunction(() => window.__flight.ready && document.querySelector('.fl-mtop').textContent, null, { timeout: 60000 });
+    for (const [w, h] of sizes) for (const coach of [false, true]) {
+      await size(w, h);
+      await pg.evaluate((on) => { document.querySelector('[data-slow]').hidden = false; const c = document.querySelector('.fl-coach'); c.innerHTML = '<span class="fl-co-k" aria-hidden="true">!</span><span class="fl-co-t">كلام بديل للفحص بطول سطر المدرّب: خفّف السرعة قبل الدوران وارفع رجلك عن الفرامل.</span>'; c.hidden = !on; }, coach);
+      await frames(pg, 4); const m = await look(), bad = clear(m, m.words), names = m.words.map((x) => x.k);
+      for (const x of m.words) for (const y of m.ctl) if (cut(x, y) > 1) bad.push(`${x.k} on ${y.k}`);
+      ok(!bad.length && names.includes(coach ? 'fl-coach' : 'fl-mtop') && (coach || names.includes('fl-slow')), `${w}x${h} in the app: a mission's words${coach ? ' with the coach' : ''} keep off the runway, the displays and the controls (${names.join(' ')}) ${bad.join('; ')}`);
+      if (coach && w === 375) await pg.screenshot({ path: path.join(SHOTS, `overlay-app-${w}x${h}-words.png`) });
+    }
+    ok(!pg._errs.length, `in the app: no error ${pg._errs.slice(0, 3).join(' | ')}`); await pg.context().close();
   }
 
   async function brakes(pg, n, touch) {   // on the runway
@@ -273,15 +372,17 @@ const measure = () => {
       await pg.evaluate(() => window.__flight.flight.settings.set({ hand: 'left' })); await frames(pg, 4);
       m = await judge(pg, `${n} air left`, false); await seen(pg, `${n} air left`, m);
       await pg.evaluate(() => window.__flight.flight.settings.set({ hand: 'right' })); await frames(pg, 4);
-      await flyIt(pg, n, touch); await headLook(pg, n, m, touch); await hide(pg, n);
+      await flyIt(pg, n, touch); if (touch) await twoFingers(pg, n); await headLook(pg, n, m, touch); await hide(pg, n);
       ok(!pg._errs.length, `${n} air: no error ${pg._errs.slice(0, 3).join(' | ')}`); await pg.context().close();
       pg = await open(w, h, touch, 'lineup');
       m = await judge(pg, `${n} runway right`, true); await seen(pg, `${n} runway right`, m); await brakes(pg, n, touch);
       await pg.evaluate(() => window.__flight.flight.settings.set({ hand: 'left' })); await frames(pg, 4); await judge(pg, `${n} runway left`, true);
       await spot(pg, n, touch);
+      if (w === 390 || !touch) { await pg.evaluate(() => { window.__flight.flight.settings.set({ hand: 'right' }); window.__ck.show({ view: 'fly', start: 'cruise' }); }); await pg.waitForFunction(() => window.__ck.state().view === 'fly' && !window.__flight.rig.moving); await frames(pg, 4); await letGo(pg, n, touch); }
       ok(!pg._errs.length, `${n} runway: no error ${pg._errs.slice(0, 3).join(' | ')}`); await pg.context().close();
     } catch (e) { ok(false, `${n}: ${String(e.stack || e).slice(0, 600)}`); }
   }
+  if (!ONLY || ONLY.includes('app')) for (const touch of [true, false]) { console.log(`in the app, ${touch ? 'touch' : 'mouse'}`); try { await inApp(touch); } catch (e) { ok(false, `in the app: ${String(e.stack || e).slice(0, 600)}`); } }
   await b.close(); srv.close();
   for (const s of skipped) console.log('  skipped: ' + s);
   console.log(`flight_overlay_test: ${oks.length} passed, ${fails.length} failed${skipped.length ? `, ${skipped.length} skipped` : ''} (shots: ${SHOTS})`);
