@@ -49,6 +49,7 @@ import { createModes, isaTempC, isaSigma } from "./modes.js";
 import { buildChecklists } from "../../../sim/checklists.js";
 import { checklistPanel, missionListsHTML, CHK_CSS } from "./chk_panel.js";
 import { createWorld, renderLayered } from "./world.js";
+import { createNose } from "./nose3d.js";
 import { cameraPose } from "./world_frame.js";
 import { createExterior } from "./exterior.js";
 import { extInputs } from "./world_ext.js";
@@ -587,10 +588,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
   const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
+  const nose = createNose({ P, quality, reducedMotion: !!(RM && RM.matches) });   // the cowling, the propeller, the wing and the wheels seen from the seat
+  scene.add(nose.group);
   cockpit.setScreens(displays);
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });
 
-  const S = { app, stage, renderer, scene, camera, cockpit, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
+  const S = { app, stage, renderer, scene, camera, cockpit, nose, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
     yokeSig: "", inerted, selected: null, lit: [], hover: null, longT: 0, holding: null, swallow: null, drag: null, knobAcc: new Map(), sheetSel: false, memStart, mem, off: [],
     view: "", fly: null, mis: null, hash: "#cockpit", back: "", hidden: false, drawer: false, over: null, crash: null, db: null, playerPause: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
   C = S;
@@ -1242,7 +1245,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // a quality change rebuilds the world (and the outside model, at its next use) at that quality
   function setQuality(q) {
     S.quality = q;
-    S.gov.reset(dprOf(q));
+    S.gov.reset(dprOf(q)); nose.setQuality(q);
     renderer.setPixelRatio(dprOf(q));
     renderer.setSize(w, h, false);
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
@@ -1256,7 +1259,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const ckLights = ["cockpit-ambient", "cockpit-sun"].map((n) => scene.getObjectByName(n)).filter(Boolean).map((l) => ({ l, base: l.intensity }));
   function setTimeOfDay(t) {
     S.time = t;
-    S.world.setTime(t);
+    S.world.setTime(t); nose.setTime(t);
     for (const c of ckLights) c.l.intensity = c.base * (COCKPIT_LIGHT[t] ?? 1);
     S.dirty = true;
   }
@@ -1954,6 +1957,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
         S.ext.update({ t: kin.t, dt, kin, origin: S.world.origin, inp: extInputs(sys.out, loop.servo, { nose_deg: g.nose_deg }), wheels: g.wheels });
       }
     }
+    S.noseMoved = v.drawCockpit && nose.update({ dt: loop.paused ? 0 : dt, kin, out: sys.out, servo: loop.servo });   // the aircraft seen from the seat
     if (S.walkUI && v.showExterior) S.walkUI.frame(v, kin, { w, h });   // the walk-around's markers and the covers on the model
     S.lastView = v;
     return v;
@@ -2068,7 +2072,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.snd = soundParams(sys.out, { ...loop.env, t: loop.clock, horn: fdm.sens().horn, crashed: !!fdm.crashed }, all, S.snd, S.sndK);
     S.audio.update(S.snd);
     lap("sound");
-    const draw = !still || S.dirty || changed || moving || v.tween != null || !v.drawCockpit || S.world.stats().pending > 0;
+    const draw = !still || S.dirty || changed || S.noseMoved || moving || v.tween != null || !v.drawCockpit || S.world.stats().pending > 0;
     if (draw) render();
     lap("render");
     if (n || S.ctlSet) { S.ctlSet = false; S.ui.update(sys); }
@@ -2145,6 +2149,7 @@ function leave({ fromHistory = false, lost = false } = {}) {
   try { S.modes.destroy(); } catch {}
   try { S.rig.dispose(); } catch {}
   try { S.cockpit.dispose(); } catch {}
+  try { S.nose.dispose(); } catch {}
   try { S.displays.dispose(); } catch {}
   try { S.ext?.dispose(); } catch {}
   try { S.world?.dispose(); } catch {}
@@ -2181,6 +2186,7 @@ window.__flight = {
   get sys() { return C ? C.sys : null; },
   controls: CONTROLS,
   get cockpit() { return C ? C.cockpit : null; },
+  get nose() { return C ? C.nose : null; },
   get rig() { return C ? C.rig : null; },
   get displays() { return C ? C.displays : null; },
   get renderer() { return C ? C.renderer : null; },
