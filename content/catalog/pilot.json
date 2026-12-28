@@ -2728,5 +2728,165 @@
   "title_en": "The airport entry in the Chart Supplement",
   "title_ar": "صفحة المطار في ملحق الخرائط",
   "sources_hint": "AIM 9-1-4 | مثال السيسنا: P058"
+ },
+ {
+  "id": "P274",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 274,
+  "title_en": "Cold weather: preheat and starting",
+  "title_ar": "الجو البارد: التسخين المسبق والتشغيل",
+  "sources_hint": "PHAK ch7 | مثال السيسنا: P072"
+ },
+ {
+  "id": "P275",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 275,
+  "title_en": "Hot weather: the engine and the people",
+  "title_ar": "الجو الحار: المحرك والناس",
+  "sources_hint": "PHAK ch17 | مثال السيسنا: P040"
+ },
+ {
+  "id": "P276",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 276,
+  "title_en": "Leaning the mixture as altitude changes",
+  "title_ar": "إفقار الخليط مع تغير الارتفاع",
+  "sources_hint": "PHAK ch7 | مثال السيسنا: P019"
+ },
+ {
+  "id": "P277",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 277,
+  "title_en": "Mountain flying: ridges, valleys and a way out",
+  "title_ar": "الطيران الجبلي: القمم والوديان وطريق الخروج",
+  "sources_hint": "AIM 7-6-7 | مثال السيسنا: P041"
+ },
+ {
+  "id": "P278",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 278,
+  "title_en": "Flying over water: distance from shore",
+  "title_ar": "الطيران فوق الماء: البعد عن الشاطئ",
+  "sources_hint": "AIM 6-3-3 | مثال السيسنا: P095"
+ },
+ {
+  "id": "P279",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 279,
+  "title_en": "Baggage: weight, tie-down and shifting",
+  "title_ar": "الأمتعة: الوزن والتثبيت والانزلاق",
+  "sources_hint": "PHAK ch10 | مثال السيسنا: P038"
+ },
+ {
+  "id": "P280",
+  "track": "pilot",
+  "module": "P29",
+  "module_title_ar": "البيئة والحمل",
+  "order": 280,
+  "title_en": "How fuel burn moves the center of gravity",
+  "title_ar": "كيف يحرك حرق الوقود مركز الثقل",
+  "sources_hint": "PHAK ch10 | مثال السيسنا: P039"
+ },
+ {
+  "id": "P281",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 281,
+  "title_en": "The DECIDE model",
+  "title_ar": "نموذج القرار من ست خطوات",
+  "sources_hint": "PHAK ch2 | مثال السيسنا: P099"
+ },
+ {
+  "id": "P282",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 282,
+  "title_en": "Perceive, process, perform",
+  "title_ar": "أدرك، حلّل، نفّذ",
+  "sources_hint": "RMH ch2 | مثال السيسنا: P099"
+ },
+ {
+  "id": "P283",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 283,
+  "title_en": "The flight risk assessment form",
+  "title_ar": "استمارة تقييم مخاطر الرحلة",
+  "sources_hint": "RMH ch4 | مثال السيسنا: P052"
+ },
+ {
+  "id": "P284",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 284,
+  "title_en": "Plan continuation bias",
+  "title_ar": "الإصرار على الخطة",
+  "sources_hint": "RMH ch6 | مثال السيسنا: P052"
+ },
+ {
+  "id": "P285",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 285,
+  "title_en": "Distraction and the sterile flight deck",
+  "title_ar": "التشتت والقمرة الهادئة",
+  "sources_hint": "AFH ch1 | مثال السيسنا: P071"
+ },
+ {
+  "id": "P286",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 286,
+  "title_en": "Watching the autopilot: automation management",
+  "title_ar": "مراقبة الطيار الآلي: إدارة الأتمتة",
+  "sources_hint": "PHAK ch2 | مثال السيسنا: P034"
+ },
+ {
+  "id": "P287",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 287,
+  "title_en": "Stress and performance",
+  "title_ar": "الضغط النفسي والأداء",
+  "sources_hint": "PHAK ch17 | مثال السيسنا: P100"
+ },
+ {
+  "id": "P288",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 288,
+  "title_en": "Flying after scuba diving or giving blood",
+  "title_ar": "الطيران بعد الغوص أو التبرع بالدم",
+  "sources_hint": "AIM 8-1-2 | مثال السيسنا: P100"
+ },
+ {
+  "id": "P289",
+  "track": "pilot",
+  "module": "P30",
+  "module_title_ar": "القرار والإنسان",
+  "order": 289,
+  "title_en": "Carbon monoxide: signs and actions",
+  "title_ar": "أول أكسيد الكربون: العلامات والتصرف",
+  "sources_hint": "PHAK ch17 | مثال السيسنا: P027"
  }
 ]

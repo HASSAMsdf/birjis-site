@@ -1,0 +1,16 @@
+[
+ {
+  "id": "confirmation_bias",
+  "en": "Confirmation bias",
+  "ar": "انحياز التأكيد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ميل الطيار إلى أخذ ما يؤيد خطته وإهمال المعلومة التي تخالفها. RMH 6-2"
+ },
+ {
+  "id": "expectation_bias",
+  "en": "Expectation bias",
+  "ar": "انحياز التوقع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بقاء تقدير خاطئ في ذهن الطيار لأنه يرى ما يتوقعه، مع وجود دليل يخالفه. RMH 6-2"
+ }
+]

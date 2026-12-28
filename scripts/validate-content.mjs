@@ -101,7 +101,7 @@ function common(doc, where, opts = {}) {
 // elt.freqs_im; a value ending a sentence, «… هي 1E10.», counts too), no number with a unit, no year. A fact's value is an error
 // everywhere (the cockpit, the lessons, the part cards). A number with a unit or a year is an error for content/c172/cockpit.json and a
 // warning (--warn) for the lessons and part cards, where such a year is mostly an edition or a designation («IM 2004», «2024-T3»).
-const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x));
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), valParts = (f) => String(f.value).split(/\s*\/\s*|\s*–\s*/).map((x) => x.trim()).filter((x) => x.length >= 3 && /\d/.test(x) && x !== "172");   // 172 in a claim is the airplane's name (a weight of 172 lb would still be caught as a number with a unit)
 const VERPARTS = new Set(FACTS.filter((f) => f.status === "verified").flatMap(valParts));
 const NVRE = FACTS.filter((f) => f.status !== "verified").map((f) => [f.key, valParts(f).filter((x) => !VERPARTS.has(x))])
   .filter(([, p]) => p.length).map(([k, p]) => [k, new RegExp(p.map((x) => `(?<![\\w]|\\d\\.)${reEsc(x)}(?![\\w]|\\.\\d)`).join("|"))]);

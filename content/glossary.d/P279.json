@@ -1,0 +1,25 @@
+[
+ {
+  "id": "baggage_net",
+  "en": "Baggage net",
+  "ar": "شبكة الأمتعة",
+  "ata": "25",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"
+ },
+ {
+  "id": "baggage_ring",
+  "en": "Tie-down ring (baggage)",
+  "ar": "حلقة تثبيت الأمتعة",
+  "ata": "25",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ التسمية من كتالوج القطع"
+ },
+ {
+  "id": "floor_loading",
+  "en": "Floor loading (load per unit of floor area)",
+  "ar": "حمل الأرضية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الوزن مقسوماً على المساحة التي يقف عليها"
+ }
+]

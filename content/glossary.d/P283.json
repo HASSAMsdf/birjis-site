@@ -1,0 +1,9 @@
+[
+ {
+  "id": "flight_risk_assessment_tool",
+  "en": "Flight risk assessment tool (FRAT)",
+  "ar": "استمارة تقييم مخاطر الرحلة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ورقة أو جدول يسجل فيه الطيار أخطار الرحلة ومخاطرها قبل الإقلاع، ومنها نوع رقمي بنقاط ونوع مكتوب. RMH 3-10 و3-11"
+ }
+]

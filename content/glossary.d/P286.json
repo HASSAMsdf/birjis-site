@@ -1,0 +1,37 @@
+[
+ {
+  "id": "active_mode",
+  "en": "Active (engaged) mode",
+  "ar": "النمط النشط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ النمط الذي يقود الطائرة الآن. PHAK p. 2-31؛ RMH Figure 7-3, p. 7-3"
+ },
+ {
+  "id": "armed_mode",
+  "en": "Armed mode",
+  "ar": "النمط المسلّح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نمط اخترته وينتظر شرطه ليصير نشطاً. PHAK p. 2-31؛ RMH Figure 7-3, p. 7-3"
+ },
+ {
+  "id": "mode_capture",
+  "en": "Capture (of a course or an altitude)",
+  "ar": "الالتقاط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ اللحظة التي يصير فيها النمط المسلّح نشطاً. PHAK p. 2-31"
+ },
+ {
+  "id": "roll_mode",
+  "en": "Roll mode (ROL, wings level)",
+  "ar": "نمط الجناحين المستويين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نمط جانبي أساسي يحفظ استواء الجناحين ولا يتبع اتجاهاً ولا مساراً. PHAK p. 2-31"
+ },
+ {
+  "id": "nav_source",
+  "en": "Navigation source",
+  "ar": "مصدر الملاحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الإشارة التي يعرضها مؤشر المسار ويتبعها الطيار الآلي. PHAK p. 2-31"
+ }
+]
