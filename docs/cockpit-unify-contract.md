@@ -66,9 +66,16 @@ What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
 - `ramp_cold` is the scenario «تشغيل من الصفر»: not among the free flights; opens in `check`. While both screens are dark in a scene without a
   mission, one short hint says which switches to turn on, in order, with «أرني» that frames them: in the three views, from the seat, not
   while a flight is paused (no switch lights anything then).
+- «قائمة الفحص» starts from a cold aircraft but the switch changes nothing of the aircraft: with the engine running (and not seen stopped
+  since the list began) one line over the list says so, with «ابدأ التشغيل من الصفر» (`S.apply({ view: "check", start: "ramp_cold" })`).
+  A new start, a scenario chosen again or a restart (a new systems object, `modes.setSys`) begins the list again at step 1 with no ticks.
+- A step ticks by the POSITION of its elements, never by their having moved: `CHECK_WANTS` in modes.js (ids, state keys and wanted values
+  only; the words are paid) for the list whose hotspots are in that order. Right as the step opened: «أكّد»; no single position to see
+  (look, check, test and then a position): «تمّ». Where the step stands: `mode.check.how` = `hand | set | wait | done`.
 - The bar's views and the checklist's steps are seen from the seat: they close the walk-around. A mission's walk-around not done yet opens
   again with «طيران».
-- `quiz`, `sim`, `fail` stay in the drawer's tabs. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
+- `quiz`, `sim`, `fail` stay in the drawer's tabs, after «شرح الأجهزة» (`explore`); the checklist is only on the bar, in every view: its tab in
+  the drawer is not shown, so no word of the bar stands active a second time. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
 
 ## 5. The screen (lane A: bar, drawer, cards; lane C: `.fl-ctl*`, camera)
 - The scene fills the frame. Over it one bar: the switch «استكشاف | طيران | قائمة الفحص» at the start side; at the end side icon buttons:
@@ -78,6 +85,11 @@ What the app keeps (`src/js/186t-x_c172_cockpit3d.js`):
   side, `min(25%, 340px)` wide, it pushes the scene (nothing under it). Portrait phone: a sheet from below, at most 45 % of the height.
 - A control's card with the drawer closed: a floating card on the half of the scene away from the control, never over it; in `fly` a simple
   switch shows only a short line (its name and new position), no card.
+- One thing at a time: a control's sheet takes the place of its card (one close closes all), and «ما هذا؟» in the head of a single control's
+  sheet brings the card, whose «تحكّم به بأزرار كبيرة» leads back.
+- A push-pull knob is tapped where it is drawn: `screenRects()` and `pick()` follow its pull, and `reach` (its whole travel) is what a card keeps
+  clear of.
+- A checklist step's camera frames its elements (`hotmap.aimAt`), whole in the stage; its buttons stay in sight at the foot of the upright drawer.
 - A short frame (height ≤ 480 px: a phone on its side): the app hides its own bars, so the bar has the way out («رجوع»). The crash screen and
   the debrief, which make the bar inert, have the same button (`.fl-wayout[data-wayout]`) wherever the bar has it.
 - Every button ≥ 44 px, no button over another, no cut text at 390×844, 1180×820, 1440×900 (frame = the space between the app's bars).

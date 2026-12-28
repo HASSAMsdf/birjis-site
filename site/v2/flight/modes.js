@@ -8,17 +8,24 @@
 //   root      the element the mode tabs and the mode box are drawn in (main.js places it)
 //   controls  data/cockpit-controls.json (or its array) · hotspots content/c172/cockpit.json (or its array)
 //   cockpit   { setHighlight(ids, kind "select"|"step"|"ok"|"no") }: an empty ids array clears that kind
-//   rig       { setPreset(name) }: a checklist step (and a wrong quiz answer) moves the camera to its element's "camera" preset
-//   sys       sim/systems.js: the fail mode acts on it (sys.set / sys.fail), the checklist watches sys.sw for a step's elements
+//   rig       { setPreset(name), focus(ids, o) }: a checklist step frames its own elements whole (hotmap.js aimAt over cockpit.layout), a
+//             wrong quiz answer moves the camera to the right element's "camera" preset
+//   sys       sim/systems.js: the fail mode acts on it (sys.set / sys.fail), the checklist watches sys.sw and sys.out for a step's wanted
+//             positions (CHECK_WANTS below)
 //   ui        site/v2/flight/ui.js: ui.card(id, sys) on a tap, ui.sheet(ids, { pick }) for the quiz's group targets, ui.feedback()
 //   paid      bool (decision 1): explore is free, the other four show the lock box of embed.js DEFAULT_LOCK while !paid
 //   loadModes () -> Promise<the paid texts | null>, asked once while paid · facts the "birjis:facts" map · store {get(k), set(k, v)}
 //   P         optional sim/params.js: with it the simulated airspeed goes through indicatedAirspeed() below, like the explore view
 //             of main.js: the published calibration of the static source in use (alternate while air.alt_static is ON), 0 while
 //             the pitot is blocked (sys.fail("pitot_blocked"))
+//   onCold    () => void: «ابدأ التشغيل من الصفر», the button over a checklist begun with the engine running; without it no button
 // onTap(id): call it first for every tap on an element; true = the mode used the tap (a quiz answer: do not act on the element),
 //   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys) (not for the current checklist step's own element:
-//   the step's tick line is its feedback): after acting, main.js calls ui.update(sys).
+//   the step's line is its feedback; the tap itself ticks nothing): after acting, main.js calls ui.update(sys).
+// The checklist ticks a step by what its elements are set TO, never by their having moved (review eyes1): a step whose wanted positions
+//   are known ticks itself when they come true; when they were right as it opened nobody set them, so the student confirms with «أكّد»
+//   (as in the missions' lists, sim/checklist.js); every other step (look at, check, more than one position) has «تمّ». A new systems
+//   object (setSys) is another aircraft: the list starts again at step 1.
 // onGroup(groupId, ids): call it for a group target; true = the mode opened its own chooser (the quiz), else open the sheet.
 // tick(dt): once a frame (sim view, VSI lag, checklist auto-tick, failure buttons). state().simView: in the sim and fail modes
 //   (paid) the values the displays should show instead of the flight state, while the systems keep running:
@@ -32,9 +39,11 @@
 import { esc, bidi, factHTML, controlsList, hotspotList, LOCK_SVG } from "./ui.js";
 import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
+import { evalExpect } from "../../../sim/checklists.js";
+import { aimAt } from "./hotmap.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
-export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
+export const MODE_AR = { explore: "شرح الأجهزة", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
 export const QUIZ_N = 10;
 export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
@@ -72,6 +81,55 @@ export function pickQuiz(pool, n = QUIZ_N, rand = Math.random) {
 export function stepsFor(T, panel = "nxi") {
   return (T && Array.isArray(T.checklist) ? T.checklist : []).filter((s) => s && Array.isArray(s.panels) && s.panels.includes(panel))
     .map((s) => ({ hs: (s.hotspots && s.hotspots[panel]) || "", phase: s.phase_ar, step: s.step_ar }));
+}
+// What each step of the NXi panel's list asks for, in the list's order (the steps' words are paid and stay on the server: here are only
+// ids and state keys). hs = the step's hotspot: another list, or another order, and no step ticks itself. want = a condition of
+// sim/checklists.js on the positions the step's own words name; without one the step has no single position to see (a look, a check, a
+// test and then a position, a value that is not given): the student ticks it. ids = the elements it speaks of, where they are fewer than
+// the hotspot's. The numbers are the data's (v:...).
+const at = (key, is) => ({ sw: key, is }), every = (is, ...keys) => ({ all: keys.map((k) => at(k, is)) });
+export const CHECK_WANTS = [
+  { hs: "" },
+  { hs: "parking_brake", want: at("ctl.park", "SET") },
+  { hs: "cb_ess_bus", want: at("cb.*", "IN") },
+  { hs: "electrical_switches", want: every("OFF", "lights.beacon", "lights.land", "lights.taxi", "lights.nav", "lights.strobe", "elec.pitot_heat") },
+  { hs: "avionics_switch", want: every("OFF", "elec.avn1", "elec.avn2") },
+  { hs: "fuel_selector", want: at("fuel.selector", "BOTH") },
+  { hs: "fuel_shutoff_valve", want: at("fuel.shutoff", "ON") },
+  { hs: "throttle" },
+  { hs: "mixture", want: { sw: "eng.mixture", max: "v:eng.mix_cutoff_pos" } },
+  { hs: "stby_batt_switch" },
+  { hs: "eis_strip" },
+  { hs: "" },
+  { hs: "master_switch", want: every("ON", "elec.bat", "elec.alt") },
+  { hs: "electrical_switches", ids: ["beacon"], want: at("lights.beacon", "ON") },
+  { hs: "ignition_switch", want: { all: [{ out: "eng.running", is: true }, at("eng.mags", "BOTH")] } },   // the key is back at BOTH and the engine runs: it was at START
+  { hs: "eis_strip" },
+  { hs: "avionics_switch", want: every("ON", "elec.avn1", "elec.avn2") },
+  { hs: "crs_baro", ids: ["baro"] },
+  { hs: "flap_lever_indicator", want: at("ctl.flaps_cmd", "v:flaps.positions[0]") },
+  { hs: "parking_brake", want: at("ctl.park", "OFF") },
+];
+// the rows of CHECK_WANTS for these steps, or bare hotspots (every step the student's own) when the list is not that one
+export const wantsFor = (steps) => (steps.length === CHECK_WANTS.length && steps.every((s, i) => s.hs === CHECK_WANTS[i].hs) ? CHECK_WANTS : steps.map((s) => ({ hs: s.hs })));
+// The list as it is worked through, without a picture. holds(want) → true / false / null (evalExpect on the systems). how = where the open
+// step stands: "done", "hand" (the student's own tick), "set" (right since it opened: to confirm), "wait" (not right yet: it ticks
+// itself). open(i), look() (→ true when how changed), confirm()
+export function checkRun(steps, holds) {
+  const wants = wantsFor(steps);
+  const R = {
+    steps, wants, i: 0, done: new Set(), how: "hand",
+    open(i) { R.i = i; const w = wants[i].want, r = w ? holds(w) : null; R.how = R.done.has(i) ? "done" : r === null ? "hand" : r ? "set" : "wait"; },
+    look() {
+      if (R.how !== "wait" && R.how !== "set") return false;
+      const r = holds(wants[R.i].want), was = R.how;
+      if (r === false) R.how = "wait"; else if (r && was === "wait") R.confirm();
+      return R.how !== was;
+    },
+    confirm() { R.done.add(R.i); R.how = "done"; },
+  };
+  R.open(0);
+  return R;
 }
 const verified = (facts, k) => { const f = facts && facts[k]; return f && f.status === "verified" ? f : null; };
 // the standard-rate turn (verified fact phak.standard_rate), or null: no chip without it
@@ -187,7 +245,13 @@ const CSS = `:where(.fl-modes){letter-spacing:0;line-height:1.6}
 :where(.fl-modebox) h3{margin:4px 0 8px;line-height:1.4}
 :where(.fl-modebox) .toolbar .btn{min-height:44px}
 :where(.fl-ckstep){font-size:18px;margin:0 0 6px}
-:where(.fl-tick){margin:0 0 6px;color:var(--ok,#52C28A)}
+:where(.fl-tick){margin:0 0 6px;color:var(--muted)}
+:where(.fl-tick[data-how="done"]){color:var(--ok,#52C28A)}
+:where(.fl-ckphase){margin:0 0 6px;font-size:14px;color:var(--muted)}
+:where(.fl-ckphase) strong{color:var(--ink)}
+:where(.fl-ckcold){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px;padding-block-end:8px;border-block-end:1px solid var(--line)}
+:where(.fl-ckcold[hidden]){display:none}
+:where(.fl-ckcold p){flex:1 1 160px;margin:0}
 .fl-modebox [data-f][aria-pressed="true"],.fl-modebox [data-f][aria-pressed="true"]:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}`;
 function ensureCss() {
   if (typeof document === "undefined" || document.getElementById("fl-modes-css")) return;
@@ -225,6 +289,12 @@ export function createModes(o = {}) {
   function light(kind, ids) { lit[kind] = ids.slice(); try { cockpit?.setHighlight?.(ids.slice(), kind); } catch {} }
   function clearLights() { for (const k of ["step", "ok", "no"]) if (lit[k].length) light(k, []); }
   function go(id) { const c = byId.get(id); if (c && c.camera) try { rig?.setPreset?.(c.camera); } catch {} }
+  // a step's elements, whole and near enough to press, with the panel round them (a preset split in parts may cut them, review eyes9);
+  // every element in sight keeps its button
+  function aim(ids) {
+    try { const a = rig && rig.focus && cockpit && cockpit.layout ? aimAt(ids, cockpit.layout, rig.viewport) : null; if (a && rig.focus(a.ids, { points: a.points, open: true })) return; } catch {}
+    if (ids[0]) go(ids[0]);
+  }
   const elsOf = (hs) => VR.filter((c) => c.hotspot === hs).map((c) => c.id);
   const fb = () => { try { ui?.feedback?.(); } catch {} };
 
@@ -290,40 +360,47 @@ export function createModes(o = {}) {
     later(() => { if (!QZ) return; QZ.wait = false; light("ok", []); light("no", []); quizAsk(); }, ok ? 700 : 1800);
   }
 
-  // checklist: the paid steps of the NXi panel; the step's elements light ("step"), the camera goes to them, and the step is ticked
-  // when the user operates one of them (a tap, or any change of their state in sys.sw); «السابق» and «التالي» stay
-  let CK = null;   // { steps, i, done: Set, ids, snap }
-  const snap = (ids) => { const sw = sys && sys.sw; return sw ? JSON.stringify(ids.map((id) => { const c = byId.get(id); return c && c.state_key ? sw[c.state_key] ?? null : null; })) : ""; };
-  const tickLine = (done, nIds) => (done ? "✓ تمّ هذا البند. اضغط «التالي»." : nIds ? "شغّل العنصر المضيء، فيُعلَّم البند وحده." : "");
+  // checklist: the paid steps of the NXi panel; the step's elements light ("step") and the camera frames them; how a step is ticked:
+  // CHECK_WANTS and checkRun above. «السابق» and «التالي» stay, ticked or not
+  let CK = null;   // checkRun's list, with ids = the open step's elements, cold = the engine was seen stopped since the list began
+  const TICK_AR = { done: "✓ تمّ هذا البند. اضغط «التالي».", hand: "نفّذه، ثم اضغط «تمّ».", set: "صحيح من البداية: أكّده.", wait: "اضبط المضيء كما يقول البند، فيُعلَّم وحده." };
+  const holds = (want) => (sys ? evalExpect(want, { sw: sys.sw, out: sys.out }, { P, controls: ROWS }) : null);
+  const engineOn = () => !!(sys && sys.out && sys.out.eng && sys.out.eng.running);
   function checkStart() {
     const T = texts();
     if (!T) { box.innerHTML = waitBox(); return; }
     const steps = stepsFor(T, "nxi");
     if (!steps.length) { box.innerHTML = noTexts(); return; }
-    if (!CK || CK.steps.length !== steps.length) CK = { steps, i: 0, done: new Set(), ids: [], snap: "" };
+    if (!CK || CK.steps.length !== steps.length) CK = Object.assign(checkRun(steps, holds), { ids: [], cold: false });
     else CK.steps = steps;
-    showStep();
+    showStep(CK.i);
   }
-  function showStep() {
-    const { steps } = CK, i = Math.min(CK.i, steps.length - 1), s = steps[i], ids = s.hs ? elsOf(s.hs) : [], done = CK.done.has(i);
-    CK.i = i; CK.ids = ids; CK.snap = snap(ids);
-    light("ok", done ? ids : []);
-    light("step", done ? [] : ids);
-    if (ids[0]) go(ids[0]);
-    box.innerHTML = `<p class="callout warn fl-flush"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>
-<p class="muted">${bidi(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count>${CK.done.size}</bdi></p>
-<p class="fl-ckstep">${factHTML(s.step, FA)}</p><p class="fl-tick" data-tick>${tickLine(done, ids.length)}</p>
-<div class="toolbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>`;
+  function showStep(i) {
+    const { steps } = CK, s = steps[i], w = CK.wants[i], ids = s.hs ? elsOf(s.hs).filter((id) => !w.ids || w.ids.includes(id)) : [];
+    CK.open(i); CK.ids = ids;
+    if (ids.length) aim(ids);
+    box.innerHTML = `<div class="fl-ckcold" data-ck-warm hidden><p>المحرك يعمل، وهذه القائمة تبدأ من طائرة مطفأة.</p><button type="button" class="btn ghost" data-ck-cold>ابدأ التشغيل من الصفر</button></div>
+<p class="fl-ckphase"><strong>للتعليم فقط</strong> · ${bidi(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count></bdi></p>
+<p class="fl-ckstep">${factHTML(s.step, FA)}</p>
+<p class="fl-tick" data-tick role="status"></p><div class="toolbar fl-ckbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-tick hidden></button><button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>
+<p class="muted">استخدم دائماً قائمة <bdi>POH</bdi> الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>`;
+    showHow(); showWarm();
   }
-  function tickStep() {
-    if (!CK || CK.done.has(CK.i)) return;
-    CK.done.add(CK.i);
-    light("step", []);
-    light("ok", CK.ids);
-    const t = box.querySelector("[data-tick]"), c = box.querySelector("[data-ck-count]");
-    if (t) t.textContent = tickLine(true, CK.ids.length);
-    if (c) c.textContent = String(CK.done.size);
+  // where the open step stands: its line, its lights, the student's own button, the count
+  function showHow() {
+    const how = CK.how, t = box.querySelector("[data-tick]"), k = box.querySelector("[data-ck-tick]"), nx = box.querySelector("[data-ck-next]"), own = how === "hand" || how === "set";
+    light("ok", how === "done" ? CK.ids : []);
+    light("step", how === "done" ? [] : CK.ids);
+    if (!t) return;
+    t.textContent = TICK_AR[how]; t.dataset.how = how;
+    if (!own && document.activeElement === k) nx.focus({ preventScroll: true });
+    k.hidden = !own; if (own) k.textContent = how === "set" ? "أكّد" : "تمّ";
+    nx.classList.toggle("ghost", own);
+    box.querySelector("[data-ck-count]").textContent = String(CK.done.size);
   }
+  // a list that began with the engine running (review eyes2): one line says so and offers the cold aircraft; the switch itself changes
+  // nothing of the aircraft. Not once the engine has stopped: from there the list is worked through as it is
+  function showWarm() { const e = box.querySelector("[data-ck-warm]"), on = !!o.onCold && !CK.cold && engineOn(); if (e && e.hidden === on) e.hidden = !on; }
 
   // simple simulation and failures: the six sliders of embed.js set what the displays show (state().simView) while the systems run
   const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, rate: 0 };
@@ -394,16 +471,19 @@ export function createModes(o = {}) {
     if (i < 0 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     e.preventDefault();
     const d = (e.key === "ArrowLeft") === (getComputedStyle(root.querySelector(".fl-mtabs")).direction === "rtl") ? 1 : -1;
-    tabs[(i + d + tabs.length) % tabs.length].focus();
+    const shown = tabs.filter((t) => t.offsetParent || t === tabs[i]);   // the page shows no tab for what the bar's switch holds (flight.css)
+    shown[(shown.indexOf(tabs[i]) + d + shown.length) % shown.length].focus();
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || dead) return;
     if (b.hasAttribute("data-ckretry")) { if (TEXTS === null) TEXTS = undefined; set(modeName); }
     else if (b.hasAttribute("data-qz-again")) quizStart();
-    else if (CK && b.hasAttribute("data-ck-prev")) { CK.i = Math.max(0, CK.i - 1); showStep(); }
-    else if (CK && b.hasAttribute("data-ck-next")) { CK.i = (CK.i + 1) % CK.steps.length; showStep(); }
-    else if (CK && b.hasAttribute("data-ck-goto")) { if (CK.ids[0]) go(CK.ids[0]); }
+    else if (b.hasAttribute("data-ck-cold")) o.onCold?.();
+    else if (CK && b.hasAttribute("data-ck-prev")) showStep(Math.max(0, CK.i - 1));
+    else if (CK && b.hasAttribute("data-ck-next")) showStep((CK.i + 1) % CK.steps.length);
+    else if (CK && b.hasAttribute("data-ck-goto")) aim(CK.ids);
+    else if (CK && b.hasAttribute("data-ck-tick")) { CK.confirm(); fb(); showHow(); }
     else if (b.dataset.f) toggleFail(b.dataset.f);
   });
   box.addEventListener("input", (e) => {
@@ -417,9 +497,9 @@ export function createModes(o = {}) {
   function onTap(id) {
     if (dead || !byId.has(id)) return false;
     if (modeName === "quiz" && PAID && QZ && QZ.i < QZ.ids.length) { quizAnswer(id); return true; }
-    // the checklist's own element: the tick line in the mode panel is its feedback, and the card (docked over that panel, ق57) would
+    // the checklist's own element: the step's line in the mode panel is its feedback, and the card (docked over that panel, ق57) would
     // hide it, so no card then (and an open one closes)
-    if (modeName === "check" && PAID && CK && CK.ids.includes(id)) { tickStep(); light("select", [id]); try { ui?.closeCard?.(); } catch {} return false; }
+    if (modeName === "check" && PAID && CK && CK.ids.includes(id)) { light("select", [id]); try { ui?.closeCard?.(); } catch {} return false; }
     light("select", [id]);
     try { ui?.card?.(id, sys); } catch {}
     return false;
@@ -432,7 +512,7 @@ export function createModes(o = {}) {
   }
   function tick(dt) {
     if (dead || !PAID) return;
-    if (modeName === "check" && CK && CK.ids.length) { const s = snap(CK.ids); if (s !== CK.snap) { CK.snap = s; tickStep(); } }
+    if (modeName === "check" && CK) { if (!engineOn()) CK.cold = true; if (CK.look()) showHow(); showWarm(); }
     if (modeName === "sim" || modeName === "fail") {
       const h = Math.min(0.25, Math.max(0, Number(dt) || 0));
       if (live) {   // free flight: the line reads the aircraft (the sliders' state stays as it was)
@@ -461,7 +541,7 @@ export function createModes(o = {}) {
         texts: TEXTS === undefined ? "none" : TEXTS === "loading" ? "loading" : TEXTS ? "ready" : "unavailable",
         simView: simView(),
         quiz: modeName === "quiz" && QZ ? { ids: QZ.ids.slice(), i: QZ.i, score: QZ.score } : null,
-        check: modeName === "check" && CK ? { i: CK.i, n: CK.steps.length, done: [...CK.done].sort((a, b) => a - b), ids: CK.ids.slice() } : null,
+        check: modeName === "check" && CK ? { i: CK.i, n: CK.steps.length, done: [...CK.done].sort((a, b) => a - b), ids: CK.ids.slice(), how: CK.how } : null,
         fail: { alt_static: failOn("alt_static"), vacuum: failOn("vac"), backup: failOn("backup") },
       };
     },
@@ -474,7 +554,7 @@ export function createModes(o = {}) {
       if (PAID && TEXTS === undefined && loadFn) loadTexts();
       if (was !== PAID) set(modeName);
     },
-    setSys(s) { if (dead) return; sys = s || null; if (CK) CK.snap = snap(CK.ids); if (modeName === "fail") syncFails(); },
+    setSys(s) { if (dead) return; if (s !== sys) CK = null; sys = s || null; if (modeName === "check" && PAID) checkStart(); if (modeName === "fail") syncFails(); },
     // free flight (review F1): fn() → { turn_dps, vsi_fpm, vs_fpm, lag } of the flying aircraft, or null for the cockpit screen
     setLive(fn) { if (dead) return; const was = !!live; live = typeof fn === "function" ? fn : null; if (was !== !!live && (modeName === "sim" || modeName === "fail")) set(modeName); },
     // a tick of the checklist was made on the other panel (its elements differ): the list starts again on this one (ق72)

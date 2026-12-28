@@ -12,7 +12,8 @@ import { createDisplays } from "../../site/v2/flight/displays.js";
 import { createLayout } from "../../site/v2/flight/layout.js";
 import { createCameraRig } from "../../site/v2/flight/camera.js";
 import { project } from "../../site/v2/flight/flyframe.js";
-import { resolveHot, spotItems, spotFrames, aimPoints, SCREEN_W, SCREEN_H } from "../../site/v2/flight/hotmap.js";
+import { CHECK_WANTS } from "../../site/v2/flight/modes.js";
+import { resolveHot, spotItems, spotFrames, aimPoints, aimAt, SCREEN_W, SCREEN_H } from "../../site/v2/flight/hotmap.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -164,4 +165,26 @@ test("the camera shows them: every outline in its room under the line and beside
       }
     }
   }
+});
+
+// review eyes9: the preset of an element's area left the parking brake in a corner and cut the flap lever
+test("aimAt: the elements of every checklist step, a knob pulled out as well, whole in the stage and big enough to press", () => {
+  const steps = CHECK_WANTS.filter((x) => x.hs);   // the list's hotspots (modes.test.mjs holds them to the subscriber file)
+  assert.ok(steps.length > 10);
+  // the stage beside or over the open drawer: 390x844, the app's frame on it, 1440x900, 1180x820, a phone on its side
+  for (const [w, h] of [[390, 414], [390, 306], [1100, 841], [840, 761], [634, 337]]) for (const variant of VARIANTS) for (const { hs, ids: only } of steps) {
+    const L = LAY[variant], ids = CT.controls.filter((c) => c.hotspot === hs && L.inVariant(c) && (!only || only.includes(c.id))).map((c) => c.id), n = `${w}x${h} ${variant} ${hs}`;
+    const rig = createCameraRig(new THREE.PerspectiveCamera(55, w / h, 0.01, 100), L, { viewport: { w, h }, reducedMotion: true }), a = aimAt(ids, L, rig.viewport);
+    assert.deepEqual(a.ids, ids, n);
+    assert.ok(rig.focus(a.ids, { points: a.points, open: true }), n);
+    for (const c of ids.map((x) => L.byId.get(x))) {
+      const pts = L.corners(c), far = L.travel(c), nrm = L.frame(c).n;
+      const p = pts.concat(far ? pts.map((q) => q.map((x, i) => x + nrm[i] * far)) : []).map((q) => project(rig.pose(), w, h, q));
+      assert.ok(p.every((q) => q && q[0] >= 4 && q[1] >= 4 && q[0] <= w - 4 && q[1] <= h - 4), `${n}: ${c.id} at ${p.map((q) => q && q.map(Math.round))} is whole in the stage`);
+      const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+      assert.ok(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) >= 20, `${n}: ${c.id} is too small`);
+    }
+  }
+  assert.equal(aimAt([], LAY["2023+"], { w: 390, h: 414 }), null);
+  assert.equal(aimAt(["sb_asi", "nothing"], LAY["2023+"], { w: 390, h: 414 }), null, "a control of the other variant");
 });

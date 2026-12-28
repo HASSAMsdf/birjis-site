@@ -124,6 +124,8 @@ const POWER_AFTER_ENGINE = new Set((CHECKLISTS.groups || []).flatMap((g) => g.li
 const isMet = (e, sw) => (e.all ? e.all.every((x) => isMet(x, sw)) : sw[e.sw] === e.is);
 const HOTS = new Map((CK.hotspots || []).map((h) => [h.id, h]));
 const FLY_HITS_MS = 100;    // UI: in flight the hit buttons follow the moving yoke at most this often (ms; ق144)
+// what moves in the picture with its own state: the wheels (and the keys on them) and the push-pull knobs, whose buttons move with them
+const MOVERS = ["ctl.yoke", ...ROWS.filter((c) => String(c.art).startsWith("pull")).map((c) => c.state_key)];
 const FLY_HEAD_UP_DEG = 8;  // UI: in flight the eye starts with the head raised this much from the PFD, to see out (ق142)
 // UI: the cockpit's two lights (cockpit3d.js) at each time of day, a share of their day intensity (ق164): dim enough at night
 // that the airfield lights and the displays stand out, light enough that the controls stay readable
@@ -642,22 +644,27 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function openSheet(ids, opener, extra = {}) {
     if (S.setForm) closeSettings();
     if (S.radioOpen && small()) radioClose(false);
+    // the sheet takes the place of its element's card, so that one close closes both; «ما هذا؟» in its head brings the card (review eyes5)
+    const one = ids.length === 1 ? ids[0] : null;
+    S.selected = null; S.ui.closeCard();
     ids = withMounted(ids);
     S.lit = [];
     try { cockpit.setHighlight(ids, "select"); } catch {}
     S.sheetSel = true;
     S.ui.sheet(ids, {
       ...extra,
+      about: one ? () => showCard(one) : null,
       sys,
       // in flight the yoke and the pedals of a sheet go through the flight controls (ق191): over the trimmed rest, with the auto-rudder off
       set: (id, v) => { if (S.ctl && S.ctl.hand(id, v)) after(); else input("set", id, v); },
       press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
       move: (id, d) => input("move", id, d),
-      returnFocus: opener || null,
+      returnFocus: opener || (one && hitLayer.querySelector(`button[data-ids="${one}"]`)) || null,
       onClose: () => { S.sheetSel = false; litNow(); placeDock(); S.dirty = true; },
     });
     placeDock();
   }
+  function showCard(id) { S.selected = id; S.ui.card(id, sys)?.querySelector("[data-close]")?.focus({ preventScroll: true }); litNow(); placeDock(); S.dirty = true; }
   // what is lit while no sheet is open: the element under the mouse, else the one whose card shows, else what «أرني» showed
   function litNow() { try { cockpit.setHighlight(S.hover ? [S.hover] : S.selected ? [S.selected] : S.lit, "select"); } catch {} }
   // the short line of a simple switch moved in flight with the drawer closed (contract §5): its name and its new position, no card over
@@ -777,8 +784,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // the modes open a tapped element's card, except where only the short line shows
   const modesUI = Object.create(S.ui, { card: { value: (id, sy) => (lineOnly(id) ? null : S.ui.card(id, sy)) } });
   // and what a mode brings near (a checklist's step) is seen from the seat, wherever the camera was
-  const seatRig = { setPreset: (...a) => { toSeat(); return rig.setPreset(...a); } };
-  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig: seatRig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  const seatRig = { setPreset: (...a) => { toSeat(); return rig.setPreset(...a); }, focus: (...a) => { toSeat(); return rig.focus(...a); }, get viewport() { return rig.viewport; } };
+  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig: seatRig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P,
+    onCold: () => S.apply({ view: "check", start: COLD }, { gesture: true, inside: true }) });
   // a mode chosen in a low drawer (a phone on its side) comes in sight: half the drawer at least, or all of it when it is shorter
   modesEl.addEventListener("click", (e) => {
     if (!e.target.closest("[data-m]")) return;
@@ -968,7 +976,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const mix = S.view === "fly" && S.ctl.sheet && rig.fly;   // the mixture's sheet in flight: clear of the runway, the displays and the brakes
     const ids = S.ui.sheetIds || (S.ui.cardId != null ? [S.ui.cardId] : []);
     const spot = S.spotter && S.spotter.on ? S.spotter.rect : null;   // a lesson's lit elements and their line, where the camera leaves them
-    const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false) : [];
+    const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false).map((r) => r.reach || r) : [];   // a push-pull knob: all of its travel
     const x0 = Math.max(0, Math.min(...rs.map((r) => r.x))), y0 = Math.max(0, Math.min(...rs.map((r) => r.y)));
     const rect = spot || (rs.length ? { x: x0, y: y0, w: Math.min(w, Math.max(...rs.map((r) => r.x + r.w))) - x0, h: Math.min(h, Math.max(...rs.map((r) => r.y + r.h))) - y0 } : null);
     const key = mix ? `mix ${S.ctl.el.dataset.hand}` : `${ids.join(" ")}${spot ? ` spot ${S.spotter.at}` : ""}`, over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
@@ -2047,8 +2055,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (Object.values(flags).some(Boolean)) changed = true;
     }
     lap("displays");
-    const ys = JSON.stringify(sys.sw["ctl.yoke"] || null);
-    if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke move with it
+    const ys = JSON.stringify(MOVERS.map((k) => sys.sw[k] ?? null));
+    if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke and the push-pull knobs move with it
     if (v.drawCockpit && (S.relayout || moving)) { relayoutHits(); S.hitsAt = now; }
     lap("hits");
     // (7) the sound: what each voice should do now (audio.js soundParams, the same drained events as the toasts); silent while paused

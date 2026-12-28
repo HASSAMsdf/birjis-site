@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows, failList, failIsOn, failToggle, failHints, simHints, simViewOf, FAIL_AR, engineOffHint } from "../../site/v2/flight/modes.js";
+import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows, failList, failIsOn, failToggle, failHints, simHints, simViewOf, FAIL_AR, engineOffHint, CHECK_WANTS, wantsFor, checkRun } from "../../site/v2/flight/modes.js";
 import { makeParams } from "../../sim/params.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -197,9 +197,9 @@ test("checklist on the new rows: every NXi step of the subscriber file has eleme
       const els = rows.filter((c) => c.hotspot === st.hs);
       assert.ok(els.length, `${v} step ${i + 1} (${st.hs}): elements to light`);
       for (const c of els) assert.ok(Array.isArray(c.at), `${v} step ${i + 1}: ${c.id} drawn on the panel (lit and tapped in 3D)`);
-      // operating one of them changes its state: the tick (a tap on a display element ticks it as well)
+      // operating one of them changes its state (what ticks the step: the next test)
       const op = els.find((c) => c.type !== "display" && c.state_key);
-      if (!op) { assert.ok(els.every((c) => c.type === "display"), `${v} step ${i + 1}: only displays, ticked by a tap`); return; }
+      if (!op) { assert.ok(els.every((c) => c.type === "display"), `${v} step ${i + 1}: only displays, ticked by «تمّ»`); return; }
       const s = sysOf(v), k = op.state_key, before = JSON.stringify(s.sw[k]);
       const pos = op.positions, other = Array.isArray(pos) ? pos.find((p) => p !== s.sw[k] && !(op.momentary_to && p in op.momentary_to)) : null;
       if (op.type === "momentary") { s.press(op.id); s.release(op.id); }
@@ -207,8 +207,71 @@ test("checklist on the new rows: every NXi step of the subscriber file has eleme
       else if (pos && pos.encoder) s.turn(op.id, 1);
       else if (pos && typeof pos.min === "number") s.set(op.id, Number(s.sw[k]) === pos.max ? pos.min : pos.max);
       else if (pos && Array.isArray(pos.axes)) s.set(op.id, pos.axes.map(() => 0.5));
-      assert.notEqual(JSON.stringify(s.sw[k]), before, `${v} step ${i + 1}: operating ${op.id} changes ${k} (the step ticks)`);
+      assert.notEqual(JSON.stringify(s.sw[k]), before, `${v} step ${i + 1}: operating ${op.id} changes ${k}`);
     });
+  }
+});
+
+// review eyes1: a step ticks when its elements stand as it asks, not when they have moved
+const stepsOfFile = () => { const T = JSON.parse(fs.readFileSync(ROOT + "content/c172/cockpit-modes.json", "utf8")); return stepsFor({ checklist: T.checklist.map((s) => ({ panels: s.panels, hotspots: s.hotspots })) }, "nxi"); };
+const { evalExpect } = await import("../../sim/checklists.js");
+const holdsOn = (s) => (want) => evalExpect(want, { sw: s.sw, out: s.out }, { P: CTX.P, controls: ROWS });
+// the steps of the list that tick themselves, by number, and the moves that make each true from the state before it
+const OWN = [2, 3, 4, 5, 6, 7, 9, 13, 14, 15, 17, 19, 20];
+
+test("checklist: the wanted positions belong to the subscriber file's own steps, name real elements and values, and another list has none", () => {
+  const steps = stepsOfFile();
+  assert.deepEqual(steps.map((x) => x.hs), CHECK_WANTS.map((x) => x.hs), "the hotspots of the file's steps, in order: a step moved, added or taken away must be read again");
+  assert.equal(wantsFor(steps), CHECK_WANTS);
+  assert.deepEqual(CHECK_WANTS.flatMap((x, i) => (x.want ? [i + 1] : [])), OWN);
+  for (const other of [steps.slice(1), steps.concat(steps[0]), steps.map((x, i) => (i === 5 ? { ...x, hs: "throttle" } : x))]) assert.ok(wantsFor(other).every((x) => !x.want), "another list: every step is the student's own");
+  for (const v of VARIANTS) {
+    const s = sysOf(v, "cold"), rows = variantRows(ROWS, v);
+    CHECK_WANTS.forEach((x, i) => {
+      for (const id of x.ids || []) assert.equal(rows.find((c) => c.id === id)?.hotspot, x.hs, `${v} step ${i + 1}: ${id} is of ${x.hs}`);
+      if (!x.want) return;
+      assert.notEqual(holdsOn(s)(x.want), null, `${v} step ${i + 1}: the systems can tell`);
+      const keys = (x.want.all || [x.want]).filter((q) => q.sw && !q.sw.endsWith("*"));
+      for (const q of keys) {   // the wanted position is one of its element's, and the element is lit for the step (its hotspot)
+        const c = rows.find((r) => r.state_key === q.sw);
+        assert.ok(c && c.hotspot === x.hs && (!x.ids || x.ids.includes(c.id)), `${v} step ${i + 1}: ${q.sw} is one of the step's own elements`);
+        if (typeof q.is === "string" && !q.is.startsWith("v:")) assert.ok(c.positions.includes(q.is) && !(c.momentary_to && q.is in c.momentary_to), `${v} step ${i + 1}: ${c.id} rests at ${q.is}`);
+      }
+      if (!x.ids && x.hs !== "cb_ess_bus" && x.hs !== "ignition_switch") assert.deepEqual(keys.map((q) => q.sw).sort(), rows.filter((c) => c.hotspot === x.hs).map((c) => c.state_key).sort(), `${v} step ${i + 1}: every lit element has its wanted position`);
+    });
+  }
+});
+
+test("checklist on the real systems: a wrong move ticks nothing, the wanted one does, and what was right from the start is confirmed", () => {
+  for (const v of VARIANTS) {
+    const s = sysOf(v, "cold"), R = checkRun(stepsOfFile(), holdsOn(s)), at = (n) => `${v} step ${n}`;
+    const go = (n) => { R.open(n - 1); return R.how; }, look = (sec = 0.1) => { run(s, sec); R.look(); return R.how; };
+    s.set("parking_brake", "SET"); run(s, 0.1);
+    assert.equal(go(1), "hand", at(1)); R.confirm(); assert.ok(R.done.has(0));
+    // right as it opened: moved away it waits, back it ticks; left alone it is only confirmed
+    assert.equal(go(2), "set", at(2)); assert.equal(look(), "set"); assert.ok(!R.done.has(1), "not ticked by itself");
+    s.set("parking_brake", "OFF"); assert.equal(look(), "wait", "the brake released ticks nothing"); assert.ok(!R.done.has(1));
+    s.set("parking_brake", "SET"); assert.equal(look(), "done"); assert.ok(R.done.has(1));
+    assert.equal(go(3), "set", at(3)); s.set("cb_ess_pfd", "OUT"); assert.equal(look(), "wait", "a breaker pulled out ticks nothing"); s.set("cb_ess_pfd", "IN"); assert.equal(look(), "done");
+    assert.equal(go(4), "set", at(4)); s.set("land", "ON"); assert.equal(look(), "wait"); s.set("land", "OFF"); assert.equal(look(), "done");
+    assert.equal(go(5), "set", at(5)); s.set("avn_bus1", "ON"); assert.equal(look(), "wait"); s.set("avn_bus1", "OFF"); assert.equal(look(), "done");
+    s.set("fuel_selector", "LEFT"); assert.equal(go(6), "wait", at(6)); s.set("fuel_selector", "RIGHT"); assert.equal(look(), "wait", "RIGHT is not BOTH"); s.set("fuel_selector", "BOTH"); assert.equal(look(), "done");
+    s.set("fuel_shutoff", "OFF"); assert.equal(go(7), "wait", at(7)); s.set("fuel_shutoff", "ON"); assert.equal(look(), "done");
+    assert.equal(go(8), "hand", at(8)); s.set("throttle", 1); assert.equal(look(), "hand", "the throttle wide open ticks nothing"); s.set("throttle", 0.05); R.confirm();
+    s.set("mixture", 0.6); assert.equal(go(9), "wait", at(9)); s.set("mixture", 0.4); assert.equal(look(), "wait", "a half-pulled mixture"); s.set("mixture", 0); assert.equal(look(), "done");
+    for (const n of [10, 11, 12, 16, 18]) assert.equal(go(n), "hand", at(n));
+    assert.equal(go(13), "wait", at(13)); s.set("master_bat", "ON"); assert.equal(look(), "wait", "the battery alone"); s.set("master_alt", "ON"); assert.equal(look(), "done");
+    assert.equal(go(14), "wait", at(14)); s.set("land", "ON"); assert.equal(look(), "wait", "another light is not the beacon"); s.set("land", "OFF"); s.set("beacon", "ON"); assert.equal(look(), "done");
+    assert.equal(go(15), "wait", at(15)); s.set("ignition", "BOTH"); assert.equal(look(), "wait", "BOTH with the engine stopped");
+    s.set("mixture", 1); s.set("throttle", 0.2); s.set("fuel_pump", "ON"); run(s, 4); s.set("fuel_pump", "OFF"); s.set("ignition", "START");
+    let t = 0; while (!s.out.eng.running && t < 20) { run(s, 0.25); t += 0.25; } assert.ok(s.out.eng.running, "the engine started"); assert.equal(look(), "wait", "still at START");
+    s.set("ignition", "BOTH"); assert.equal(look(), "done", `${at(15)}: the key back at BOTH, the engine running`);
+    assert.equal(go(17), "wait", at(17)); s.set("avn_bus1", "ON"); assert.equal(look(), "wait"); s.set("avn_bus2", "ON"); assert.equal(look(), "done");
+    s.set("flaps", 10); assert.equal(go(19), "wait", at(19)); s.set("flaps", 20); assert.equal(look(), "wait"); s.set("flaps", 0); assert.equal(look(), "done");
+    assert.equal(go(20), "wait", at(20)); s.set("parking_brake", "OFF"); assert.equal(look(), "done");
+    // a done step stays done whatever moves later, and says so when it is opened again
+    assert.equal(go(2), "done"); s.set("parking_brake", "SET"); assert.equal(look(), "done");
+    assert.deepEqual([...R.done].map((i) => i + 1).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 17, 19, 20]);
   }
 });
 

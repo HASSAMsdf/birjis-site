@@ -33,6 +33,7 @@
 //                                      while an outside camera draws (extcam's view.drawCockpit). Until the first call the flight
 //                                      view turns the head instead
 //   rig.view, rig.top, rig.fly         → the view; the px the bar covers; the frame of the flight view at this viewport (flyFrame())
+//   rig.viewport                       → { w, h }, the CSS px it was given last
 //   rig.preset, rig.part, rig.presets, rig.dispose()
 //   rig.pose(end)                      → { pos, yaw, pitch, fov, shift, look } now; end = true: where the move under way ends
 //
@@ -320,7 +321,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get presets() { return Object.keys(presets).filter((k) => k !== "focus"); },
     views,
     get moving() { return !!tw; },
-    get view() { return view; }, get top() { return top; },
+    get view() { return view; }, get top() { return top; }, get viewport() { return { w: vw, h: vh }; },
     get fly() { return fly(); },
     setPreset, setView, lens: worldLens, look, resetLook, update, setViewport, focus,
     pose(end) { const c = end && tw ? tw.to : cur; return { pos: c.pos.toArray(), yaw: c.yaw, pitch: c.pitch, fov: c.fov, shift: c.shift, look: [lookY, lookP] }; },
