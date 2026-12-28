@@ -164,8 +164,9 @@ function ck3Away(on){ if(CK3.away===on||(on&&!CK3.on)) return; CK3.away=on; if(o
    screen and the one-file copy call GL.setPaused too: their last word is kept for later) */
 function ck3Gl(){ try{ const p=CK3.on&&!CK3.away; CK3.glSet(p||CK3.glWant); if(p) GL.rest(); else if(!$view.clientWidth) GL.hide(); }catch(e){} }   /* hide: the section the reader goes to has no 3D view */
 (function(){ if(typeof GL==="undefined"||!GL||!GL.setPaused) return; const o=GL.setPaused; CK3.glSet=o; GL.setPaused=v=>{ CK3.glWant=!!v; o(CK3.glWant||(CK3.on&&!CK3.away)); }; })();
-/* the keyboard goes into the cockpit when it opens, unless a dialog is open or the reader is walking the tabs with the arrow keys */
-function ck3Focus(){ const a=document.activeElement; if(!CK3.on||!CK3.fr||document.querySelector("#acGate,.bwW,dialog[open]")) return;
+/* the keyboard goes into the cockpit when it opens, unless a dialog is open or the reader is walking the tabs with the arrow keys; before the
+   first touch of the page (opened by a link) the browser refuses it inside a frame, with an error in the console: left alone then */
+function ck3Focus(){ const a=document.activeElement, u=navigator.userActivation; if((u&&!u.hasBeenActive)||!CK3.on||!CK3.fr||document.querySelector("#acGate,.bwW,dialog[open]")) return;
   try{ if(a&&a.closest&&a.closest(".tsub")&&a.matches(":focus-visible")) return; CK3.fr.focus({preventScroll:true}); }catch(e){} }
 
 /* ---- the navigation: its own «القمرة» button; «تدريب» opens the group's other sections ---- */
