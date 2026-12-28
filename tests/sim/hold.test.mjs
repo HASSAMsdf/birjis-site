@@ -270,6 +270,19 @@ test("a mission stands while held: no time, no phase, no mark, no hint; and it g
   assert.notEqual(JSON.stringify(hook.mission.serialize()), s0, "it goes on");
 });
 
+test("«take me there» of a held mission does nothing and counts no aid", () => {
+  const { hook, loop } = rig({ missions: true });
+  hook.mission.start("m1_start", { seed: 1 });
+  hook.step(120);
+  assert.ok(hook.mission.current().control, "there is an element to be taken to");
+  loop.hold(true);
+  assert.equal(hook.mission.takeMe(), null);
+  assert.equal(hook.mission.state().aids, 0);
+  loop.hold(false);
+  assert.equal(hook.mission.takeMe().control, hook.mission.current().control);
+  assert.equal(hook.mission.state().aids, 1);
+});
+
 test("the still aircraft is quiet: the engine goes on, no wind, rumble, stall horn or marker", () => {
   const K = audioConsts(P), out = { eng: { rpm: 2400, power_hp: 120, running: true }, av: { audio: { markerTone: "O" } } };
   const env = { t: 1, tas_ms: 50, gs_kt: 60, onGround: true, horn: true };

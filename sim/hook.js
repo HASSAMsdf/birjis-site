@@ -49,6 +49,7 @@
 // hook.mission.drive(events?) → its events   one update of the mission now: the page calls it once per frame with the
 //   flight model's events it drained itself; without them the hook drains them and keeps them for hook.events()
 // hook.mission.state() / events() (drain) / result() / logbook() / current() / takeMe() / aid(kind)
+//   takeMe() is null, and counts no aid, while the aircraft is held (loop.hold): the mission stands still
 //   The coach (sim/assist.js, ق159) rides along at the mission's aid level: each drive() its lines join the mission's
 //   events as { src: "assist", kind: "coach", rule, cls, target?, ... }; a hint (aid: true) is counted (mission.aid)
 // hook.mission.coachShown(on?) → on   the page tells whether the coach's line can be seen (false while the walk-around's or
@@ -400,7 +401,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     result: () => need().result(),
     logbook: () => need().logbook(),
     current: () => need().current(),
-    takeMe: () => need().takeMe(),
+    takeMe: () => (loop.held ? (need(), null) : need().takeMe()),   // held: the help of a mission that stands still costs nothing and gives nothing
     aid: (k) => need().aid(k),
     walk: (p) => moving(() => need().walk(p)),
     fix: (i) => moving(() => need().fix(i)),

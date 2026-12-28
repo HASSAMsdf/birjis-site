@@ -1581,7 +1581,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const b = e.target.closest("button");
     if (!b || !mOn()) return;
     const M = S.hook.mission;
-    if (loop.held && (b.dataset.tick || b.dataset.install)) { S.ui.toast(["المهمة واقفة: اضغط «طيران» حتى تكمل"], TOAST_MS); return; }
+    if (loop.held && ("take" in b.dataset || b.dataset.tick || b.dataset.install)) { S.ui.toast(["المهمة واقفة: اضغط «طيران» حتى تكمل"], TOAST_MS); return; }
     if ("take" in b.dataset) missionTake();
     else if (b.dataset.tick) { if (M.active) M.tick(b.dataset.tick, "hand"); }
     else if (b.dataset.install) { if (M.active) M.install(b.dataset.install); }
