@@ -500,8 +500,8 @@ const GL = !HAS3D ? null : (()=>{
 
   function symR(list){ let r=false; B.root.traverse(m=>{ const u=m.userData; if(u&&u.id&&!u.child&&!u.mirror&&m.geometry&&m.visible&&list.indexOf(u.id)>=0) r=true; }); return r; }
   function focus(ids,xr,tight,ang,both){
-    if(!B) return; const list=[].concat(ids), sm=list.length===1&&B.c7Near&&B.c7Near[list[0]];
-    if(sm&&!xr){ goal.t.copy(sm[0]); goal.r=Math.max(0.5,sm[1]*2.6); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it */
+    if(!B) return; const list=[].concat(ids), sm=!xr&&list.length===1&&B.c7Near&&B.c7Near[list[0]], at=sm&&B.c7At(list[0]);
+    if(at){ goal.t.copy(at); goal.r=Math.max(0.5,sm[1]*2.6*(sm[2]?sm[2].matrixWorld.getMaxScaleOnAxis():1)); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it, where that piece is now (taken out, apart, or large in the engine lab) */
     const box=new THREE.Box3(); let n=0;
     B.root.updateMatrixWorld(true);
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */

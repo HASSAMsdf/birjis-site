@@ -12,7 +12,7 @@ function updateTag(){
   let ev=null;   /* (v32) a part with several instances (engines, gear legs): the name sits on the instance whose name chips are shown, not between them */
   if(!lv&&pm===S.sel&&typeof edHas==="function"&&edHas(S.sel)&&ED[S.sel].lab&&typeof edInstances==="function"){ const B=GL.dbg(), its=B.key==="b737"?null:edInstances(B,S.sel);
     if(its&&its.length>1&&typeof edLabelInst==="function"){ try{ const it=edLabelInst(B,S.sel,its), L=ED[S.sel].lab(it.K); if(L&&L.length){ const q=it.tp(L[0][2]); ev=edV(q[0],q[1]+0.25,q[2]); } }catch(e){} } }
-  if(!lv&&!ev&&!(S.ex>0.01||S.exT>0.01)){ const N=GL.dbg().c7Near, nr=N&&N[S.sel]; if(nr) ev=nr[0]; }   /* (c7) a small part with two pieces or more: the name stands on the piece the camera went to, not half way between them */
+  if(!lv&&!ev){ const f=GL.dbg().c7At; if(f) ev=f(S.sel); }   /* (c7) a small part with two pieces or more: the name stands on the piece the camera went to, not half way between them, and goes with it when it is taken out, spread apart or in the engine lab */
   const p=lv?GL.projectPoint(lv):ev?GL.projectPoint(ev):GL.project(pm==="engine"?ENG:(partGrp(pm)||pm));
   const W=$gl.clientWidth;
   if(!p||!p.ok||p.x<0||p.x>W||p.y<0||p.y>$gl.clientHeight){ $tag.hidden=true; return; }
