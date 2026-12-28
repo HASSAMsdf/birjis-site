@@ -631,6 +631,10 @@ const GL = !HAS3D ? null : (()=>{
     /* the Home intro drives the distance every frame from the scroll: no easing, the scroll itself is the animation */
     setZoomLive:k=>{ stK=k||1; if(!B) return; goal.t.set(0,B.c.H*0.22,0); tgt.copy(goal.t); goal.r=fitR(); sph.r=goal.r; goal.on=false; dirty=true; },
     setPaused:v=>{ paused=!!v; if(paused) running=false; else show(); },
+    /* (186t) the Cessna's cockpit draws in a page of its own: the hidden view gives its drawing buffer and its shadow map back, as paintTo takes
+       them for a lesson; show() sizes the buffer again and the next shadow pass makes the map. false: the view is on screen, nothing done */
+    rest:()=>{ if(!ready||failed||ctxLost||lent||host.clientWidth>0) return false; ren.setSize(1,1,false); stale=true;
+      if(key.shadow.map){ key.shadow.map.dispose(); key.shadow.map=null; } shDirty=true; return true; },
     get ready(){ return ready; }
   };
 })();

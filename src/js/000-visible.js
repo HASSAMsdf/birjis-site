@@ -12,6 +12,10 @@ const JETS=AC_VIS.some(ac=>ac!=="c172");   /* is any airliner on the site */
 /* the tabs whose whole content is an airliner's: the materials table, the control unit (MCDU) and the electrical simulator of a transport
    aircraft. Their data and code stay; the maintenance-manual tab keeps its general part and hides its airliner task cards (160) */
 const TAB_HIDE=JETS?[]:["mat","ctl","sim"];
+/* ---------- the old flat cockpit ----------
+   The Cessna has one cockpit, the 3D one (186t; docs/cockpit-unify-contract.md). The flat panel (186k) and the old Cessna flight with its strip
+   (186m, 186n, 186o) stay in the project and come back only with ?flat=1 in the address or localStorage birjis-flat = "1": their tests run so */
+const C7_FLAT=(()=>{ try{ return /[?&]flat=1\b/.test(location.search)||localStorage.getItem("birjis-flat")==="1"; }catch(e){ return false; } })();
 /* ---------- which library lessons the site shows ----------
    The owner's prompt 5 (2026-12-23): a library lesson whose subject belongs to other aircraft is hidden with the airliners, by a mark and
    never by deleting or moving it: a student's progress, notes, stars and review box are saved by the lesson's place in its book ("itf:8").

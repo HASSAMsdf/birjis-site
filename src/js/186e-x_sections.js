@@ -10,8 +10,8 @@
    &panel=classic|nxi: the Cessna's cockpit (186k c7Cockpit) with those hotspots lit, the first one's card open, on that panel. */
 const SEC_V2=[
   {id:1,ac:"c172",ar:"سيسنا 172",en:"Cessna 172",path:"/c172/",/* counted when drawn: the lessons this copy shows (c7lAll, 186l; without a number where it shows none) and the Cessna's parts */
-   get sumAr(){ const n=c7lAll().length; return `${n?arCount(n,"درس واحد","درسان","دروس","درساً"):"دروس"} بمسارَي المهندس والطيار، و${arCount(Object.keys(PARTS).filter(id=>PARTS[id].only==="c172").length,"قطعة واحدة","قطعتان","قطع","قطعة")} على المجسّم، وقمرة G1000 NXi-style وكلاسيكية.`; },
-   get sumEn(){ const n=c7lAll().length; return `${n?n+" lessons":"Lessons"} on an engineer track and a pilot track, ${Object.keys(PARTS).filter(id=>PARTS[id].only==="c172").length} parts on the model, a G1000 NXi-style and a classic cockpit.`; }},
+   get sumAr(){ const n=c7lAll().length; return `${n?arCount(n,"درس واحد","درسان","دروس","درساً"):"دروس"} بمسارَي المهندس والطيار، و${arCount(Object.keys(PARTS).filter(id=>PARTS[id].only==="c172").length,"قطعة واحدة","قطعتان","قطع","قطعة")} على المجسّم، وقمرة ${ck3On()?"G1000 NXi-style تستكشفها وتطير بها":"G1000 NXi-style وكلاسيكية"}.`; },
+   get sumEn(){ const n=c7lAll().length; return `${n?n+" lessons":"Lessons"} on an engineer track and a pilot track, ${Object.keys(PARTS).filter(id=>PARTS[id].only==="c172").length} parts on the model, ${ck3On()?"a G1000 NXi-style cockpit to explore and fly":"a G1000 NXi-style and a classic cockpit"}.`; }},
   {id:2,ac:"b737",ar:"بوينغ 737",en:"Boeing 737",path:"/b737/",sumAr:"مجسّم 737-800 بقطعه، ودروس المكتبة الهندسية، وقمرة على مستوى المناطق.",sumEn:"The 737-800 model and its parts, the engineering library, a zone-level cockpit."},
   {id:3,ac:"a380",ar:"إيرباص A380 وبوينغ 747",en:"Airbus A380 + Boeing 747",path:"/a380-b747/",sumAr:"مجسّما A380 و747-400 بقطعهما، ودروس المكتبة الهندسية، وقمرتان على مستوى المناطق.",sumEn:"The A380 and 747-400 models and their parts, the engineering library, two zone-level cockpits."}];
 /* the lock box's wording for one section (acLockHTML, 186c), in both languages, from the same list */
@@ -46,6 +46,7 @@ function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.
   ["acct","il-lang"].forEach(ev=>document.addEventListener(ev,()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } }));
   /* deep links from the section pages (/c172/ «افتح في التطبيق» is /?ac=c172): the aircraft, then Parts or the ?tab given with it */
   addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab"), t=tab&&document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)?tab:null;
+    if(typeof ck3Boot==="function"&&ck3Boot()) return;   /* the Cessna's 3D cockpit has its own addresses (186t) */
     if(ac==="c172"&&t==="ckpt"&&typeof c7Cockpit==="function") c7Cockpit(q.get("hl"),q.get("panel"));
     else if(ac&&["a380","b737","b747","c172"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab(t||"parts"); }
     else if(t) setTab(t); }catch(e){ console.error(e); } },400));
