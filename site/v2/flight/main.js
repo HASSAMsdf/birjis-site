@@ -1814,7 +1814,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.relayout = true; S.dirty = true;
   }
   S.setVariant = setVariant;
-  S.cycleCam = cycleCam; S.again = again;
+  S.cycleCam = cycleCam; S.setTimeOfDay = setTimeOfDay; S.again = again;
   S.openSettings = openSettings; S.closeSettings = closeSettings;
 
   // ---- the frame: fixed-step systems, then the view, the displays, the cockpit, the camera, the hit buttons, the render
@@ -2205,7 +2205,7 @@ window.__flight = {
     if (!S) return null;
     return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, audio: S.audio, sound: S.snd, view: S.lastView,
       openSettings() { S.openSettings(); return !!S.setForm; }, closeSettings() { S.closeSettings(); return !S.setForm; }, draw: S.draw, quality: S.quality, crash: S.crash || null,
-      cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
+      setTime(t) { S.setTimeOfDay(t); return S.time; }, cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
   },
   // the walk-around of the flight screen (Phase 6, M7, ق166; null elsewhere): open / close it, plant items (a mission's: the covers
   // and its defect; the page then applies their holds unless own(false)), its state, result and events (also on(fn) as they happen)

@@ -23,146 +23,13 @@ import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import { createLayout, BEZELS, COL } from "./layout.js";
 import { lightLevels } from "./lights.js";
+import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
+import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
+import { CAB, buildCabin, cabinLights } from "./cabin3d.js";
 
-const D2R = Math.PI / 180;
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
 export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce35a", no: "#ff3434" };
-// cabin and hardware colours (UI)
-const CAB = { floor: "#2a2b2e", firewall: "#1d1e21", under: "#232427", wall: "#4a4c51", wallLow: "#3d3f44", roof: "#8e9094", glare: "#151619",
-  post: "#2b2c30", seat: "#3a3c41", seatBack: "#34363b", tunnel: "#3c3f44", pedSide: "#393c41", bezelSide: "#1c1e22", housing: "#121314", rim: "#1b1d21",
-  hourBox: "#101113", glass: "#b9d3e6" };
 const LAMP_ON = "#63f58a", LAMP_BAR_OFF = "#26292d", LAMP_TEST_OFF = "#1d3324", LAMP_ELT_ON = "#ff4b3a", LAMP_ELT_OFF = "#3a1c1a";
-
-const lin = (hex) => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
-const num = (x, d = 0) => (typeof x === "number" && Number.isFinite(x) ? x : d);
-const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-
-// ---------------------------------------------------------------------------------------------------- geometry builder
-// Non-indexed triangles with flat normals from the winding; colour (linear) and uv optional. Polygons are triangulated in
-// their own plane, and every triangle is wound to agree with the polygon's normal (so DoubleSide lighting is right).
-class GB {
-  constructor({ uv = false, color = true } = {}) { this.P = []; this.N = []; this.C = color ? [] : null; this.U = uv ? [] : null; }
-  tri(a, b, c, col, ua, ub, uc) {
-    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], l = Math.hypot(n[0], n[1], n[2]);
-    if (l < 1e-14) return;
-    for (const p of [a, b, c]) { this.P.push(p[0], p[1], p[2]); this.N.push(n[0] / l, n[1] / l, n[2] / l); }
-    if (this.C) { const k = col || [1, 1, 1]; for (let i = 0; i < 3; i++) this.C.push(k[0], k[1], k[2]); }
-    if (this.U) this.U.push(ua[0], ua[1], ub[0], ub[1], uc[0], uc[1]);
-  }
-  quad(a, b, c, d, col, uv) { const u = uv || [[0, 0], [0, 0], [0, 0], [0, 0]]; this.tri(a, b, c, col, u[0], u[1], u[2]); this.tri(a, c, d, col, u[0], u[2], u[3]); }
-  poly(pts, col, uvs) {
-    const n = [0, 0, 0];
-    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]); }
-    const ax = Math.abs(n[0]) >= Math.abs(n[1]) && Math.abs(n[0]) >= Math.abs(n[2]) ? 0 : Math.abs(n[1]) >= Math.abs(n[2]) ? 1 : 2;
-    const [i0, i1] = ax === 0 ? [1, 2] : ax === 1 ? [2, 0] : [0, 1];
-    const tris = THREE.ShapeUtils.triangulateShape(pts.map((p) => new THREE.Vector2(p[i0], p[i1])), []);
-    for (const [i, j, k] of tris) {
-      const a = pts[i], b = pts[j], c = pts[k];
-      const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-      const d = (e1[1] * e2[2] - e1[2] * e2[1]) * n[0] + (e1[2] * e2[0] - e1[0] * e2[2]) * n[1] + (e1[0] * e2[1] - e1[1] * e2[0]) * n[2];
-      const uv = (q) => (uvs ? uvs[q] : [0, 0]);
-      if (d >= 0) this.tri(a, b, c, col, uv(i), uv(j), uv(k)); else this.tri(a, c, b, col, uv(i), uv(k), uv(j));
-    }
-  }
-  // a box: centre, size, colour, optional orientation (3 unit axes)
-  box(c, sz, col, ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
-    const P = (sx, sy, sz2) => [0, 1, 2].map((i) => c[i] + ax[0][i] * sx * sz[0] / 2 + ax[1][i] * sy * sz[1] / 2 + ax[2][i] * sz2 * sz[2] / 2);
-    const f = [[[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]], [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]],
-      [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]]];
-    for (const q of f) this.quad(...q.map((v) => P(...v)), col);
-  }
-  // a square beam from a to b
-  beam(a, b, t, col) {
-    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d), z = d.map((x) => x / L);
-    let x = Math.abs(z[1]) < 0.9 ? [z[2], 0, -z[0]] : [1, 0, 0]; const lx = Math.hypot(...x); x = x.map((q) => q / lx);
-    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
-    this.box([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], [t, t, L], col, [x, y, z]);
-  }
-  geometry() {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(this.P, 3));
-    g.setAttribute("normal", new THREE.Float32BufferAttribute(this.N, 3));
-    if (this.C) g.setAttribute("color", new THREE.Float32BufferAttribute(this.C, 3));
-    if (this.U) g.setAttribute("uv", new THREE.Float32BufferAttribute(this.U, 2));
-    return g;
-  }
-}
-
-// three's primitives as non-indexed, no uv, with a colour attribute painted by a function of (triangle centroid, normal)
-function prim(g, paint) {
-  const n = g.toNonIndexed(); g.dispose(); n.deleteAttribute("uv");
-  const p = n.attributes.position, nr = n.attributes.normal, col = new Float32Array(p.count * 3);
-  for (let t = 0; t < p.count; t += 3) {
-    const c = [0, 1, 2].map((i) => (p.getComponent(t, i) + p.getComponent(t + 1, i) + p.getComponent(t + 2, i)) / 3);
-    const nn = [0, 1, 2].map((i) => (nr.getComponent(t, i) + nr.getComponent(t + 1, i) + nr.getComponent(t + 2, i)) / 3);
-    const k = paint ? paint(c, nn, t / 3) : 1, kk = Array.isArray(k) ? k : [k, k, k];
-    for (let i = 0; i < 3; i++) col.set(kk, (t + i) * 3);
-  }
-  n.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  return n;
-}
-const sideRidge = (segs, lo, hi) => (c, nn) => { if (Math.abs(nn[2]) > 0.9) return nn[2] > 0 ? 1 : 0.45; const a = Math.atan2(c[1], c[0]); return Math.floor(((a + Math.PI) / (2 * Math.PI)) * segs) % 2 ? lo : hi; };
-// unit kinds: knob (z 0..1, r 0.5, ridged), wheel (axis x, ribbed), breaker (z −0.5..0.5, white collar below 0), shaft, box, lamp disc
-const KIND_GEO = {
-  knob: () => prim(new THREE.CylinderGeometry(0.5, 0.5, 1, 24, 1).rotateX(Math.PI / 2).translate(0, 0, 0.5), sideRidge(24, 0.8, 1)),
-  wheel: () => prim(new THREE.CylinderGeometry(0.5, 0.5, 1, 32, 1).rotateZ(-Math.PI / 2), (c, nn) => (Math.abs(nn[0]) > 0.9 ? 0.55 : Math.floor(((Math.atan2(c[2], c[1]) + Math.PI) / (2 * Math.PI)) * 32) % 2 ? 0.45 : 1)),
-  breaker: () => prim(new THREE.CylinderGeometry(0.5, 0.5, 1, 16, 2).rotateX(Math.PI / 2), (c, nn) => (Math.abs(nn[2]) > 0.9 ? (nn[2] > 0 ? 0.09 : 0.05) : c[2] < 0 ? 0.92 : 0.1)),
-  shaft: () => prim(new THREE.CylinderGeometry(0.5, 0.5, 1, 10, 1).rotateX(Math.PI / 2).translate(0, 0, 0.5)),
-  mark: () => prim(new THREE.BoxGeometry(1, 1, 1)),
-  lamp: () => new THREE.CircleGeometry(0.5, 20),
-};
-// the textured cap: unit box (x, y −0.5..0.5, z 0..1); top face uv 0..1 (instanced uvRect picks the painted rect), sides sample
-// just inside the top face's edge (the cap's rim colour) and are darker
-function capGeometry() {
-  const gb = new GB({ uv: true }), S = [0.62, 0.62, 0.62], e = 0.08, a = e, b = 1 - e;
-  const x0 = -0.5, x1 = 0.5, y0 = -0.5, y1 = 0.5;
-  gb.quad([x0, y0, 1], [x1, y0, 1], [x1, y1, 1], [x0, y1, 1], [1, 1, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]);
-  gb.quad([x0, y0, 0], [x1, y0, 0], [x1, y0, 1], [x0, y0, 1], S, [[a, a], [b, a], [b, a], [a, a]]);
-  gb.quad([x1, y0, 0], [x1, y1, 0], [x1, y1, 1], [x1, y0, 1], S, [[b, a], [b, b], [b, b], [b, a]]);
-  gb.quad([x1, y1, 0], [x0, y1, 0], [x0, y1, 1], [x1, y1, 1], S, [[b, b], [a, b], [a, b], [b, b]]);
-  gb.quad([x0, y1, 0], [x0, y0, 0], [x0, y0, 1], [x0, y1, 1], S, [[a, b], [a, a], [a, a], [a, b]]);
-  return gb.geometry();
-}
-// the yoke: hub, bar and two horns around the wheel's centre (x right, y up, z towards the pilot); its parts are also the pick
-// and occlusion boxes (the space between the horns stays open)
-const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-// a beam from a to b (square section t) as a part: centre, size along its own axes (z = along the beam)
-function beamPart(a, b, t, col) {
-  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d), z = d.map((x) => x / L);
-  let x = Math.abs(z[1]) < 0.9 ? [z[2], 0, -z[0]] : [1, 0, 0]; const lx = Math.hypot(...x); x = x.map((q) => q / lx);
-  const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
-  return { c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], s: [t, t, L], ax: [x, y, z], col };
-}
-function yokeParts(W, Hh, g, hub) {
-  const parts = [{ c: [0, 0, 0], s: hub, ax: AX, col: "#2e3035" }, beamPart([-(W / 2 - 1.6 * g), -0.012, -0.002], [W / 2 - 1.6 * g, -0.012, -0.002], g * 1.3, "#1b1c1f")];
-  for (const sx of [-1, 1]) {
-    parts.push(beamPart([sx * (W / 2 - 2.2 * g), -0.012, -0.002], [sx * (W / 2 - 0.6 * g), 0.012, -0.002], g * 1.4, "#1b1c1f"));
-    parts.push(beamPart([sx * (W / 2 - 0.8 * g), 0.004, -0.002], [sx * (W / 2 - 0.2 * g), Hh - 0.015, -0.006], g * 1.6, "#1b1c1f"));
-  }
-  return parts;
-}
-// a pedal: hinge at the plate's bottom (x right, y up the plate, z towards the pilot); the arm goes up and forward to its pivot
-function pedalParts(w, h, arm) {
-  return [
-    { c: [0, h / 2, 0], s: [w, h, 0.012], ax: AX, col: "#7c8087", pick: true },
-    ...[0.3, 0.5, 0.7].map((f) => ({ c: [0, h * f, 0.0065], s: [w * 0.8, 0.008, 0.002], ax: AX, col: "#2c2e32" })),
-    beamPart([0, h * 0.9, -0.004], [0, h + arm[0], -arm[1]], 0.016, "#2a2c30"),
-  ];
-}
-const partsGeometry = (parts) => { const gb = new GB(); for (const p of parts) gb.box(p.c, p.s, lin(p.col), p.ax || AX); return gb.geometry(); };
-const partMatrix = (p) => { const m = M().makeBasis(new THREE.Vector3(...p.ax[0]), new THREE.Vector3(...p.ax[1]), new THREE.Vector3(...p.ax[2])); m.setPosition(p.c[0], p.c[1], p.c[2]); return m; };
-const posOnly = (g) => { const n = new THREE.BufferGeometry(); n.setAttribute("position", (g.index ? g.toNonIndexed() : g).attributes.position.clone()); return n; };
-
-// matrices
-const M = () => new THREE.Matrix4();
-const T = (x, y, z) => M().makeTranslation(x, y, z);
-const S = (x, y, z) => M().makeScale(Math.max(x, 1e-6), Math.max(y, 1e-6), Math.max(z, 1e-6));
-const RX = (a) => M().makeRotationX(a);
-const RZ = (a) => M().makeRotationZ(a);
-const mul = (...ms) => ms.reduce((a, b) => a.multiply(b), M());
-const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
-const basisM = (f) => { const m = M().makeBasis(new THREE.Vector3(...f.right), new THREE.Vector3(...f.up), new THREE.Vector3(...f.n)); m.setPosition(f.p[0], f.p[1], f.p[2]); return m; };
 
 // which instanced parts an element is made of: [kind, role]. "cap" becomes capUp or capLo by the canvas its paint is on.
 function rolesOf(c) {
@@ -240,49 +107,9 @@ export function createCockpit(opts = {}) {
     const m = new THREE.Mesh(G(gb.geometry()), matLo); m.name = "panel-lower"; group.add(m);
   }
 
-  // ---- the cabin shell (one mesh) and the glass (one mesh)
+  // ---- the cabin shell and the glass (cabin3d.js)
   const matPlain = MT(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-  {
-    const gb = new GB(), k = (h) => lin(h), hw = C.halfW, fw = C.firewallZ, top = C.top;
-    const zBack = Math.max(C.seat.z + C.seat.depth + 0.25, C.doorZ[1] + 0.15), roofY = C.wsTop[1];
-    const [wbz, wby] = C.wsBase, [wtz] = C.wsTop, lipY = top + 0.012, lipLow = top + 0.003;
-    gb.quad([-hw, 0, fw], [hw, 0, fw], [hw, 0, zBack], [-hw, 0, zBack], k(CAB.floor));
-    gb.quad([-hw, 0, fw], [hw, 0, fw], [hw, C.yB, fw], [-hw, C.yB, fw], k(CAB.firewall));
-    gb.quad([-hw, C.yB, fw], [hw, C.yB, fw], [hw, C.yB, C.zB], [-hw, C.yB, C.zB], k(CAB.under));
-    gb.quad([-hw, 0, zBack], [hw, 0, zBack], [hw, roofY, zBack], [-hw, roofY, zBack], k(CAB.wall));
-    gb.quad([-hw, roofY, wtz], [hw, roofY, wtz], [hw, roofY, zBack], [-hw, roofY, zBack], k(CAB.roof));
-    // glareshield: top from the lip to the windshield's base, the lip's face and its underside
-    gb.quad([-hw, lipY, C.glareLip], [hw, lipY, C.glareLip], [hw, wby, wbz], [-hw, wby, wbz], k(CAB.glare));
-    gb.quad([-hw, lipLow, C.glareLip], [hw, lipLow, C.glareLip], [hw, lipY, C.glareLip], [-hw, lipY, C.glareLip], k(CAB.glare));
-    gb.quad([-hw, lipLow, 0], [hw, lipLow, 0], [hw, lipLow, C.glareLip], [-hw, lipLow, C.glareLip], k(CAB.glare));
-    for (const sx of [-1, 1]) {
-      const x = sx * hw, W = (z, y) => [x, y, z];
-      gb.poly([W(fw, 0), W(zBack, 0), W(zBack, roofY), W(C.doorZ[1], roofY), W(C.doorZ[1], C.sillY), W(0.06, C.sillY), W(C.glareLip, lipY), W(wbz, wby), W(fw, wby)], k(CAB.wallLow));
-      gb.beam([x - sx * 0.015, wby, wbz], [x - sx * 0.015, roofY, wtz], 0.03, k(CAB.post));                       // windshield post
-      gb.beam([x - sx * 0.012, C.sillY, C.doorZ[0]], [x - sx * 0.012, roofY, C.doorZ[0]], 0.024, k(CAB.post));   // door frame
-      gb.beam([x - sx * 0.012, C.sillY, 0.06], [x - sx * 0.012, C.sillY, C.doorZ[1]], 0.024, k(CAB.post));        // sill
-      // pedestal sides and seats
-      const px = sx < 0 ? C.pedX[0] : C.pedX[1], Q = (z, y) => [px, y, z];
-      gb.poly([Q(0, C.yb), Q(C.zf, C.tunnelH), Q(C.pedEndZ, C.tunnelH), Q(C.pedEndZ, 0), Q(fw, 0), Q(fw, C.yb)], k(CAB.pedSide));
-      const st = C.seat, cx = sx * st.x, cy = st.cushionY, ct = st.cushionT;
-      gb.box([cx, cy - ct / 2, st.z + st.depth / 2], [st.w, ct, st.depth], k(CAB.seat));
-      gb.box([cx, (cy - ct) / 2, st.z + st.depth / 2 + 0.03], [st.w * 0.7, cy - ct, st.depth * 0.7], k(CAB.seatBack));
-      gb.box([cx, (cy + st.backY) / 2, st.z + st.depth + 0.04], [st.w, st.backY - cy, 0.09], k(CAB.seatBack));
-      gb.box([cx, (st.backY + st.headY) / 2, st.z + st.depth + 0.04], [st.w * 0.55, st.headY - st.backY, 0.07], k(CAB.seat));
-    }
-    // the tunnel behind the pedestal's top
-    const [x0, x1] = C.pedX, tH = C.tunnelH, z0 = C.pedEndZ, z1 = C.seat.z + C.seat.depth;
-    gb.quad([x0, tH, z0], [x1, tH, z0], [x1, tH, z1], [x0, tH, z1], k(CAB.tunnel));
-    gb.quad([x0, 0, z0], [x1, 0, z0], [x1, tH, z0], [x0, tH, z0], k(CAB.tunnel));
-    for (const x of [x0, x1]) gb.quad([x, 0, z0], [x, 0, z1], [x, tH, z1], [x, tH, z0], k(CAB.tunnel));
-    const m = new THREE.Mesh(G(gb.geometry()), matPlain); m.name = "cabin"; group.add(m);
-
-    const gl = new GB({ color: false });
-    gl.quad([-hw, wby, wbz], [hw, wby, wbz], [hw, roofY, wtz], [-hw, roofY, wtz]);
-    for (const sx of [-1, 1]) { const x = sx * hw * 0.999, W = (z, y) => [x, y, z]; gl.poly([W(0.06, C.sillY), W(C.doorZ[1], C.sillY), W(C.doorZ[1], roofY), W(wtz, roofY), W(wbz, wby), W(C.glareLip, lipY)]); }
-    const glass = new THREE.Mesh(G(gl.geometry()), MT(new THREE.MeshBasicMaterial({ color: CAB.glass, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })));
-    glass.name = "glass"; glass.renderOrder = 2; group.add(glass);
-  }
+  buildCabin({ L, group, G, MT, matPlain });
 
   // ---- hardware: bezel sides, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
   const byId = L.byId, rectOf = (id) => (byId.get(id) ? L.rect(byId.get(id)) : null);
@@ -564,10 +391,7 @@ export function createCockpit(opts = {}) {
     stbyLight.position.set(...PU(u, vv).slice(0, 2), 0.12);
   }
   const chart = new THREE.PointLight("#fff1dc", 0, 0.7, 2); { const y = L.yoke(0); chart.position.set(y.hub[0], y.hub[1] - 0.09, y.hub[2] + 0.05); } chart.name = "chart-light"; group.add(chart);
-  if (opts.lights !== false) {
-    const hemi = new THREE.HemisphereLight("#f4f7fb", "#4a4540", 2.4); hemi.name = "cockpit-ambient"; group.add(hemi);
-    const sun = new THREE.DirectionalLight("#fff6ea", 1.4); sun.position.set(-0.6, 2.6, 1.2); sun.target.position.set(0, 0.5, 0); sun.name = "cockpit-sun"; group.add(sun, sun.target);
-  }
+  if (opts.lights !== false) cabinLights(group);
   let lightSig = "";
   // the display dimmer at or below its auto_at position (data/cockpit-controls.json) is the automatic mode: full brightness here
   const dispDim = byId.get("dim_displays"), dispAuto = dispDim && Number.isFinite(dispDim.auto_at) ? dispDim.auto_at : -Infinity;
