@@ -12,7 +12,7 @@
 //   d.standby      768×256 ATLAS of the three 2017–2022 mechanical dials: airspeed | attitude | altimeter, each a
 //                  256×256 cell. STANDBY_ATLAS (also d.standbyAtlas) gives the cells in pixels and as three.js UVs
 //                  [u0, v0, u1, v1] for the default flipY = true; the three meshes share one CanvasTexture.
-//   d.compass      256×200, the magnetic compass card seen through its window (the card reads reversed, as in the aircraft)
+//   d.compass      384×272, the magnetic compass: the card unrolled (it reads reversed, as in the aircraft) and the deviation card (COMPASS_ATLAS)
 //   d.aoa          128×196, the AoA chevrons
 //   d.tick(nowMs, view) → { pfd, mfd, gi275, standby, compass, aoa }: true for each canvas redrawn in this call, so the
 //                  caller sets texture.needsUpdate only for those. PFD at most 15 times a second, MFD at most 10, never
@@ -56,6 +56,7 @@
 // bars sit on the aircraft symbol), ap.armed_l / ap.armed_v, ap.alt_ref_ft (the ALT hold reference), nav.cdi_dots,
 // map.range_nm, power.aoa, radio.com2_active / com2_stby / nav2_active / nav2_stby (or arrays in com_active ...).
 
+import { COMPASS_ATLAS } from "./glaretop.js";
 import {
   C, D2R, TAU, clamp, num, isNum, wrap, sdiff, hdg3, text, rrect, box, seg, poly, polar, radial, arcStroke, needle, planeShape, redX,
   restore, makeCanvas, paintSoftStatic, drawSoftkeys, field,
@@ -66,7 +67,7 @@ import {
 } from "./pfd_av.js";
 import { createMfdPainter } from "./mfd_av.js";
 
-export const DISPLAY_SIZES = Object.freeze({ pfd: [1024, 768], mfd: [1024, 768], gi275: [512, 512], standby: [768, 256], compass: [256, 200], aoa: [128, 196] });
+export const DISPLAY_SIZES = Object.freeze({ pfd: [1024, 768], mfd: [1024, 768], gi275: [512, 512], standby: [768, 256], compass: [COMPASS_ATLAS.w, COMPASS_ATLAS.h], aoa: [128, 196] });
 export const STANDBY_ATLAS = Object.freeze({
   width: 768, height: 256,
   asi: Object.freeze({ x: 0, y: 0, w: 256, h: 256, uv: [0, 0, 1 / 3, 1] }),
@@ -751,36 +752,31 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
   }
 
   // ------------------------------------------------ magnetic compass card and AoA
-  const compassLayer = () => layer("compass", 256, 200, (g) => {
-    g.fillStyle = "#0a0b0d"; g.fillRect(0, 0, 256, 200);
-    box(g, 6, 8, 244, 184, "#1b1d21", "#2c2f35", 3, 18);
-    box(g, 24, 42, 208, 116, "#000", "#3a3d44", 2, 10);
+  // the deviation card under it: the headings every 30° and room for what to steer. The readings are written for each aircraft after its compass is
+  // swung, so they are left blank here
+  const compassLayer = () => layer("compass", 384, 272, (g) => {
+    const [x0, y0, x1, y1] = COMPASS_ATLAS.paper, w = x1 - x0, h = (y1 - y0) / 4;
+    g.fillStyle = "#0b0b0c"; g.fillRect(0, 0, 384, 272); g.fillStyle = "#e9e6da"; g.fillRect(x0, y0, w, y1 - y0);
+    [["N", "30", "60", "E", "120", "150"], ["S", "210", "240", "W", "300", "330"]].forEach((row, k) => {
+      text(g, "FOR", x0 + 24, y0 + h * (2 * k + 0.55), 13, "#1c1c1c", "center"); text(g, "STEER", x0 + 24, y0 + h * (2 * k + 1.5), 13, "#1c1c1c", "center");
+      row.forEach((t, i) => text(g, t, x0 + 64 + i * 32, y0 + h * (2 * k + 0.55), 15, "#1c1c1c", "center"));
+    });
+    for (let i = 1; i < 4; i++) seg(g, x0, y0 + h * i, x1, y0 + h * i, "#8b887e", 1);
+    for (let i = 0; i < 6; i++) seg(g, x0 + 48 + i * 32, y0, x0 + 48 + i * 32, y1, "#8b887e", 1);
   });
   function drawCompass(ctx, V) {
     ctx.drawImage(compassLayer(), 0, 0);
-    const hdg = V.hdg, R = 118, cx = 128;
-    ctx.save(); rrect(ctx, 26, 44, 204, 112, 9); ctx.clip();
-    ctx.fillStyle = "#16171a"; ctx.fillRect(26, 44, 204, 112);
-    const card = { 0: "N", 90: "E", 180: "S", 270: "W" };
+    const { w: W, card: H, half } = COMPASS_ATLAS, hdg = V.hdg, cx = W / 2, k = cx / half, name = { 0: "N", 90: "E", 180: "S", 270: "W" };
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.fillStyle = "#121315"; ctx.fillRect(0, 0, W, H);
     ctx.beginPath();
-    for (let d = Math.floor((hdg - 80) / 5) * 5; d <= hdg + 80; d += 5) {
-      const dd = sdiff(d, hdg); if (Math.abs(dd) > 78) continue;
-      const x = cx - R * Math.sin(dd * D2R), w = wrap(d), len = w % 30 === 0 ? 24 : w % 10 === 0 ? 17 : 10;
-      ctx.moveTo(x, 50); ctx.lineTo(x, 50 + len);
+    for (let d = Math.floor((hdg - half) / 5) * 5; d <= hdg + half + 5; d += 5) {
+      const x = cx - k * (d - hdg), w = wrap(d), len = w % 30 === 0 ? 40 : w % 10 === 0 ? 34 : 20;
+      ctx.moveTo(x, H - 18); ctx.lineTo(x, H - 18 - len);
     }
-    ctx.strokeStyle = C.white; ctx.lineWidth = 2; ctx.stroke();
-    for (let d = Math.ceil((hdg - 80) / 30) * 30; d <= hdg + 80; d += 30) {
-      const dd = sdiff(d, hdg); if (Math.abs(dd) > 75) continue;
-      const x = cx - R * Math.sin(dd * D2R), w = wrap(d);
-      ctx.save(); ctx.translate(x, 106); ctx.scale(Math.max(0.15, Math.cos(dd * D2R)), 1);
-      text(ctx, card[w] || String(w / 10), 0, 0, 30, C.white, "center");
-      restore(ctx);
-    }
-    const sh = ctx.createLinearGradient(26, 0, 230, 0);
-    sh.addColorStop(0, "rgba(0,0,0,0.75)"); sh.addColorStop(0.25, "rgba(0,0,0,0)"); sh.addColorStop(0.75, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,0.75)");
-    ctx.fillStyle = sh; ctx.fillRect(26, 44, 204, 112);
+    ctx.strokeStyle = C.white; ctx.lineWidth = 3; ctx.stroke();
+    for (let d = Math.floor((hdg - half) / 30) * 30; d <= hdg + half + 30; d += 30) { const w = wrap(d); text(ctx, name[w] || String(w / 10), cx - k * (d - hdg), 76, name[w] ? 58 : 48, C.white, "center"); }
     restore(ctx);
-    seg(ctx, cx, 36, cx, 164, C.orange, 3);   // lubber line
   }
   const AOA_SEG = [   // bottom to top: three green bars, the amber chevron, the red chevron; lit from this aoa (0..1, UI)
     { at: 0.1, col: C.green, pts: [34, 158, 94, 158, 94, 172, 34, 172] },

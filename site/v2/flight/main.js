@@ -72,7 +72,7 @@ import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
 import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
 import { createSpot } from "./spot.js";
-import { floatBox, stripRoom, sheetRoom, latinParts } from "./place.js";
+import { floatBox, stripRoom, standOf, besideStand, sheetRoom, latinParts } from "./place.js";
 import { createI18n } from "./i18n.js";
 
 const P = makeParams(VALUES);
@@ -1980,6 +1980,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       let l = s.x, r = w - s.x - s.w;
       if (d) { if (d.x - l > w - r - d.x - d.w) r = w - d.x; else l = d.x + d.w; off = w - r - l < 180; }
       if (!d && !f.tight) l = r = Math.max(l, r);
+      if (S.standFor !== f) { S.standFor = f; S.stand = standOf(f, cockpit.layout.onGlare); }   // and never on the compass
+      const q = besideStand({ x: l, w: w - r - l }, S.stand); l = q.x; r = w - q.x - q.w;
       a = l + 8; b = r + 8;
     }
     wordsEl.classList.toggle("off", off);

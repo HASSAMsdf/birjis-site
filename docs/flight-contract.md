@@ -33,6 +33,8 @@
 | `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
 | `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
+| `site/v2/flight/nose3d.js`, `nose_prop.js`, `nose_data.js` | the aircraft itself seen from the seat (cowling, propeller, high wing, struts, main wheels), cut out of the site's own model by `tools/flight/mk_nose.mjs` | browser (`nose_prop.js` pure) |
+| `site/v2/flight/glaretop.js`, `compass3d.js` | what stands on the glareshield: the places (pure, layout.js takes the frames from here) and the solids of the compass and the angle of attack indicator | Node + browser |
 | `site/v2/flight/camera.js` | camera presets, 0.5 s tween (instant under reduced motion), head look by drag around the eye | browser |
 | `site/v2/flight/hits.js` | transparent HTML buttons over the scene, at least 44×44 CSS px, group targets for dense clusters | browser |
 | `site/v2/flight/ui.js` | the element card, the bottom sheet (slider, ± buttons, positions, pad), toasts, click sound and vibration | browser |
@@ -3427,3 +3429,31 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
 - m8: the time at a checkpoint passed outside its ring is the last time it came abeam of the first leg (`S.cp.ab`), not the closest approach.
 - A takeoff given up in the air (phase `climb`, the heading never more than `game.mission.leg_align_deg` off the departure runway's, down and
   slow on that runway, same heading) goes back to the phase `takeoff`; its touchdown is not kept. `S.away` marks a turn away: then it is a landing.
+
+## The real cockpit, lane R4: the aircraft from the seat, the compass on the glareshield
+### `nose3d.js` (drawn with the cockpit, in its frame)
+- The shapes, stripes and colours come from `site/v2/viewer/model.js` through `node tools/flight/mk_nose.mjs` → `nose_data.js` (packed; `--check` says
+  when the model changed since). Nothing of the model is built or loaded in the flight page. Only what the seat can see is in it, for the head at
+  `ck.eye` and leaning; the left and right halves share one copy where they mirror.
+- `createNose({ P, quality, reducedMotion, time })` → `{ group, update({ dt, kin, out, servo }), setTime, setQuality, stats, dispose }`. `update` returns
+  true when the picture changed; `main.js` adds that to the reasons to draw a frame, so a held view sleeps while nothing moves (engine stopped, or
+  reduced motion). Two draw calls: one lit mesh, whose flaps and ailerons turn in the vertex shader with `surfaceAngles()` (world_ext.js, the same
+  angles as the outside view), and the propeller's blur (hidden at 0 RPM). The light is `TIMES` of world.js, turned with the aircraft's attitude.
+- The propeller (`nose_prop.js`): `propLook(rpm)` says how much of the blade itself and how much of its smear is drawn. The smear is what an eye keeps
+  of a turning blade over `MEMORY` seconds: a fan at low RPM, an even faint haze at idle and above, so nothing beats against the frame rate. The
+  angle is the integral of the RPM. Reduced motion: no fan, only the haze; the standing blade at 0 RPM is the same.
+- `tests/sim/nose3d.test.mjs`: sizes against the values, the horizon and the runway over the cowling from `ck.eye`, triangles, the propeller's looks,
+  the sleep.
+
+### `glaretop.js` and `compass3d.js`
+- `glareTop(P, cabin, size)` → `{ compass, aoa }`, each `{ x, y, z, w, h, d, low, base }`. Along the aircraft the compass is at its arm in the equipment
+  list (`compass.arm_in`), put into the cockpit frame with the nose wheel's arm and place; its foot is on `glareSurface()` whatever that file says.
+  The angle of attack indicator stands left of it at the same distance.
+- `layout.js` `frame()` returns these places for `magnetic_compass` and `aoa` (region `glare`); `corners()` gives the 8 corners of such a housing. So
+  the hit button, the highlight, `rig.focus` and the preset `panel` follow by themselves; `L.onGlare` is the same object. Nothing of them is painted
+  on the panel any more: its top middle is free.
+- The compass's canvas is `COMPASS_ATLAS` (glaretop.js): the card unrolled, `half` degrees each way of the heading, and under it the deviation card's
+  paper. `compassFace()` rolls the first round a drum behind the window. It is lit like the cabin and by its own lamp (`compass-light`, the standby
+  instruments' dimmer), not like a screen. The deviation card's readings are left empty: they are written for one airframe after a compass swing.
+- `place.js` `standOf(f, onGlare)`, `besideStand(strip, box)`: the words over the scene keep off the compass where the strip beside it is wide enough.
+- `tests/sim/glaretop.test.mjs`: place, sizes, sight lines, pick box, near view, lamp, drum, words.

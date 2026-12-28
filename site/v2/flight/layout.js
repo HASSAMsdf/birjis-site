@@ -23,6 +23,8 @@
 //
 // Arabic never goes into the canvases: every painted letter is Latin (instrument labels as on the flat panel).
 
+import { glareTop } from "./glaretop.js";
+
 export const PANEL_W = 1600, PANEL_H = 900;
 // UI (decision ق52): the keys on the control wheels (MET halves, PTT, CWS, AP/TRIM DISC) are drawn this many times their real size so a
 // finger finds them and their legends read in the 3D view; where they sit on the wheel is unchanged
@@ -147,11 +149,14 @@ export function createLayout(P, controls, opts = {}) {
     return { centre: [x, pedY, pedZ], left: [x - pedHalf, pedY, pedZ], right: [x + pedHalf, pedY, pedZ], w: pedW, h: pedH, tiltDeg: v("ck.pedal_tilt_deg"), travel: v("ck.pedal_travel_m"), toeDeg: v("ck.toe_brake_deg") };
   }
 
+  let onGlare = null; const glare = () => (onGlare ||= glareTop(P, cabin, (id) => { const c = byId.get(id), r = c ? rect(c) : [0, 0, 0, 0]; return [r[2] * s, r[3] * s]; }));
   // an element's frame: where its face centre is, its basis and its size in metres (copy 1 = its also_at drawing)
   function frame(c, copy = 0) {
     if (c.art === "yoke") { const y = yoke(copy); return y && { p: y.hub, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: y.k, w: y.width, h: y.horn + 2 * y.grip, region: "yoke", base: 0 }; }
     if (c.art === "pedals") { const q = pedals(copy); return q && { p: q.centre, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: 2 * pedHalf + pedW, h: pedH, region: "floor", base: 0 }; }
     const r = rect(c, copy); if (!r) return null;
+    const g = c.id === "magnetic_compass" ? glare().compass : c.id === "aoa" ? glare().aoa : null;   // these two stand on the glareshield (glaretop.js)
+    if (g) return { p: [g.x, g.y - g.low / 2, g.z - g.d], n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: g.w, h: g.h + g.low, region: "glare", base: g.d };
     const m = mountOf(c);
     if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), YOKE_KEY_SCALE x the panel keys
       const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE;
@@ -160,12 +165,13 @@ export function createLayout(P, controls, opts = {}) {
     const t = toCockpit(r[0], r[1]), bz = t.region === "upper" && bezelOf(r[0], r[1]) ? bezelDepth : 0;
     return { ...t, p: add(t.p, mul(t.n, bz)), w: r[2] * t.k, h: r[3] * t.k, base: bz };
   }
-  // the 4 face corners of an element (copy), plus one point out along the normal (what it occupies)
+  // the 4 face corners of an element (copy), plus one point out along the normal (what it occupies); the 8 of a housing on the glareshield
   function corners(c, copy = 0, depth = 0.01) {
     const f = frame(c, copy); if (!f) return [];
     const hw = f.w / 2, hh = f.h / 2, out = [];
     for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) out.push(add(add(f.p, mul(f.right, a * hw)), mul(f.up, b * hh)));
-    out.push(add(f.p, mul(f.n, depth)));
+    if (f.region === "glare") for (const q of out.slice()) out.push(add(q, mul(f.n, f.base)));   // a housing: its front face too
+    else out.push(add(f.p, mul(f.n, depth)));
     return out;
   }
 
@@ -381,7 +387,6 @@ export function createLayout(P, controls, opts = {}) {
     // -- upper face: the flat cockpit's backgrounds and frames
     a.setTransform(Q, 0, 0, Q, 0, 0);
     a.fillStyle = COL.panel; a.fillRect(0, 0, PANEL_W, vb); a.fillStyle = COL.top; a.fillRect(0, 0, PANEL_W, 66); a.fillStyle = COL.lower; a.fillRect(0, 545, PANEL_W, vb - 545);
-    for (const id of ["magnetic_compass", "aoa"]) { const c = byId.get(id); if (c) { const [x, y, w, h] = rect(c); box(a, x - w / 2, y - h / 2, w, h, id === "aoa" ? 5 : 8, COL.dark); } }
     for (const bz of BEZELS) if (!bz.variant || bz.variant === variant) { const [x, y, w, h] = bz.r; box(a, x, y, w, h, bz.rx, bz.fill, bz.stroke, bz.sw); }
     for (const c of rows) if (c.screen && inVariant(c)) { const [x, y, w, h] = c.screen; a.fillStyle = "#000"; a.fillRect(x, y, w, h); }
     if (variant === "2023+" && byId.get("gi275")) { const r = rect(byId.get("gi275")); txt(a, "STBY", r[0], r[1] + r[3] / 2 + 14, 10, "#a1a1aa"); }
@@ -421,7 +426,7 @@ export function createLayout(P, controls, opts = {}) {
     inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, travel, mountOf, yoke, pedals, bezelOf,
     flapDetentV(c, i) { const r = rect(c); return r[1] - r[3] / 2 + FLAP_TOP + i * FLAP_STEP; },
     flapIndicatorV(c, deg) { const r = rect(c), pos = Array.isArray(c.positions) ? c.positions : [0]; const lastDeg = Number(pos[pos.length - 1]) || 1, steps = pos.length - 1 || 1; return r[1] - r[3] / 2 + FLAP_TOP + (Math.max(0, Math.min(lastDeg, Number(deg) || 0)) / lastDeg) * steps * FLAP_STEP; },
-    presets,
+    presets, get onGlare() { return glare(); },   // what stands on the glareshield (glaretop.js)
     // the static paint: L.paint(Q) makes the two canvases (Q px per panel unit) and returns their layout; L.repaint() after a
     // variant change or once the font has loaded; L.uvRect(c), L.uvUpper(u, v), L.uvBand(u, v), L.uvPed(u, v) for the meshes
     paint, repaint, uvRect, uvUpper, uvBand, uvPed, pedArc,
