@@ -48,7 +48,14 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
 - First opening: start `lineup` (on the runway, engine running, battery and avionics on, both screens on), view as asked.
 - `ramp_cold` is the scenario «تشغيل من الصفر»: not among the free flights; opens in `check`. While both screens are dark in a scene without a
   mission, one short hint says which switches to turn on, in order, with «أرني» that frames them.
-- `quiz`, `sim`, `fail` stay in the drawer's tabs. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
+- «قائمة الفحص» starts from a cold aircraft but the switch changes nothing of the aircraft: with the engine running (and not seen stopped
+  since the list began) one line over the list says so, with «ابدأ التشغيل من الصفر» (`S.apply({ view: "check", start: "ramp_cold" })`).
+  A new start, a scenario chosen again or a restart (a new systems object, `modes.setSys`) begins the list again at step 1 with no ticks.
+- A step ticks by the POSITION of its elements, never by their having moved: `CHECK_WANTS` in modes.js (ids, state keys and wanted values
+  only; the words are paid) for the list whose hotspots are in that order. Right as the step opened: «أكّد»; no single position to see
+  (look, check, test and then a position): «تمّ». Where the step stands: `mode.check.how` = `hand | set | wait | done`.
+- `quiz`, `sim`, `fail` stay in the drawer's tabs, after «شرح الأجهزة» (`explore`); the checklist is only on the bar, in every view: its tab in
+  the drawer is not shown, so no word of the bar stands active a second time. On the ground and held, `sim` has its sliders as on the old cockpit screen; else live.
 
 ## 5. The screen (lane A: bar, drawer, cards; lane C: `.fl-ctl*`, camera)
 - The scene fills the frame. Over it one bar: the switch «استكشاف | طيران | قائمة الفحص» at the start side; at the end side icon buttons:
@@ -58,6 +65,9 @@ another page of the site: lessons, account, app) · `lost` (WebGL lost or missin
   side, `min(25%, 340px)` wide, it pushes the scene (nothing under it). Portrait phone: a sheet from below, at most 45 % of the height.
 - A control's card with the drawer closed: a floating card on the half of the scene away from the control, never over it; in `fly` a simple
   switch shows only a short line (its name and new position), no card.
+- A push-pull knob is tapped where it is drawn: `screenRects()` and `pick()` follow its pull, and `reach` (its whole travel) is what a card keeps
+  clear of.
+- A checklist step's camera frames its elements (`hotmap.aimAt`), whole in the stage; its buttons stay in sight at the foot of the upright drawer.
 - A short frame (height ≤ 480 px: a phone on its side): the app hides its own bars, so the bar has the way out («رجوع»).
 - Every button ≥ 44 px, no button over another, no cut text at 390×844, 1180×820, 1440×900 (frame = the space between the app's bars).
 - Styles use the tokens of `base.css`; no new colour, radius or font size outside them.

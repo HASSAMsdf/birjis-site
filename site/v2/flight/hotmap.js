@@ -13,6 +13,9 @@
 //     as a room of w × h px can show with every one of them big enough to see. ids = the controls whose cards tell about it, points = what the
 //     camera fits, span = how many metres of the panel to show at least, so that a small key is seen in its place
 //   aimPoints(frame, { w, h, x0, x1, y0, y1 }, layout) → the points for camera.js focus() that put the frame in that room of the stage
+//   aimAt(ids, layout, { w, h }) → { ids, points } for focus(): those controls whole on the stage in one view, a push-pull knob pulled out or
+//     in, with the panel round them (a checklist's step, modes.js); of controls that have different views, those of the first one's. null:
+//     none of them is in this cockpit
 //
 // A region is where site/v2/flight/displays.js and pfd_av.js draw it (px of the 1024 × 768 picture, the PFD without the engine strip,
 // the MFD's strip on its ENGINE page); tests/sim/hotmap.test.mjs draws the displays and finds each reading inside its region.
@@ -183,4 +186,19 @@ export function aimPoints(frame, { w, h, x0, x1, y0, y1 }, layout) {
   const down = (h / 2 - (y0 + y1) / 2) / s, back = (w / 2 - (x0 + x1) / 2) / s, hh = (FILL * h) / 2 / s, hw = (FILL * w) / 2 / s;
   const at = (dx, du) => [c[0] + dx, c[1] + du * up[1], c[2] + du * up[2]];
   return [...frame.points, at(back, hh - down), at(back, -hh - down), at(back - hw, -down), at(back + hw, -down)];
+}
+
+const CAP_M = 0.02;   // UI: a pulled-out knob's own depth, as its tap box has it (cockpit3d.js)
+const TAP_PX = 44;    // UI: and the narrow side of the smallest of them fills a tap target, where the panel shown round it is not too little
+export function aimAt(ids, layout, { w, h }) {
+  const all = (ids || []).map((id) => layout.byId.get(id)).filter((c) => c && c.at && layout.inVariant(c)), rows = all.filter((c) => c.camera === all[0].camera);
+  if (!rows.length) return null;
+  const points = [], sides = [], room = { w, h, x0: ((1 - FILL) / 2) * w, x1: ((1 + FILL) / 2) * w, y0: ((1 - FILL) / 2) * h, y1: ((1 + FILL) / 2) * h };
+  for (const c of rows) for (let k = 0; k < layout.copies(c); k++) {
+    const face = layout.corners(c, k).slice(0, 4), f = layout.frame(c, k), far = layout.travel(c);
+    points.push(...face); sides.push(Math.min(f.w, f.h));
+    if (far) points.push(...face.map((p) => p.map((v, i) => v + f.n[i] * (far + CAP_M))));
+  }
+  const span = Math.min(SPAN_M[1], Math.max(SPAN_M[0], (FILL * Math.min(w, h) * Math.min(...sides)) / TAP_PX));
+  return { ids: rows.map((c) => c.id), points: aimPoints({ ids: rows.map((c) => c.id), points, span }, room, layout) };
 }

@@ -62,13 +62,13 @@ const MODES_STUB = {
 const SIZES_ALL = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
 // FLIGHT_SIZES=1280x800[,390x844] runs the per-size part at those sizes only (a quicker look while working; the full run uses all four)
 const SIZES = process.env.FLIGHT_SIZES ? SIZES_ALL.filter((o) => process.env.FLIGHT_SIZES.split(',').includes(`${o.w}x${o.h}`)) : SIZES_ALL;
-// FLIGHT_ONLY=boards runs only the block of the picture boards' UI issues (step L1c; a quick look while working)
+// FLIGHT_ONLY=boards runs only the block of the picture boards' UI issues (step L1c; a quick look while working), modes only the five modes
 const ONLY = process.env.FLIGHT_ONLY || '';
 const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
 // how an element is found and tapped (the bar's views, its hit button, the sheet's chooser and tiles): shared with the flight test
-const { SOLO, cold, reveal, mode } = require('./lib/ck_page.cjs');
+const { SOLO, go, cold, reveal, mode } = require('./lib/ck_page.cjs');
 const { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf, BUSY } = require('./lib/ck_drive.cjs');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // step B6-A: the displays powered up on the navigation map, and the Latin words drawn on the MFD canvas (a spy on fillText; the
@@ -883,7 +883,7 @@ async function mfdChk(pg) {
   }
 
   // ---- the five modes (1280x800): a visitor sees the lock, a subscriber runs them
-  if (!ONLY) {
+  if (!ONLY || ONLY === 'modes') {
     const o = DESK;
     const pv = await open({ ...o, paid: false });
     await enter(pv);
@@ -937,17 +937,22 @@ async function mfdChk(pg) {
     const ck = await pp.evaluate(() => ({ s: window.__flight.state().mode.check, step: (document.querySelector('.fl-ckstep') || {}).textContent || '', lit: window.__flight.cockpit.highlights().step }));
     ok(ck.s && ck.s.n === 3 && ck.s.ids.length > 0 && /خطوة تجريبية 1/.test(ck.step) && same(ck.lit, ck.s.ids), `subscriber checklist: the stub's steps, the step's elements lit ${JSON.stringify(ck.s)}`);
     {
-      const cs = await pp.evaluate(() => { const e = document.querySelector('.fl-modebox .callout.fl-flush'); return { styled: document.querySelectorAll('.fl-modebox [style]').length, flush: e ? getComputedStyle(e).marginBlockStart : null }; });
-      ok(!cs.styled && cs.flush === '0px', `subscriber checklist: no style attribute in the mode box, the notice's top margin 0 from .fl-flush ${JSON.stringify(cs)}`);
+      const cs = await pp.evaluate(() => ({ styled: document.querySelectorAll('.fl-modebox [style]').length, words: document.querySelector('.fl-modebox').textContent }));
+      ok(!cs.styled && /للتعليم فقط/.test(cs.words) && /استخدم دائماً قائمة POH/.test(cs.words), 'subscriber checklist: no style attribute in the mode box, the training notice is there');
     }
     {
       // like a user: its hit button, or the sheet of the group button that holds it
       const c = byId.get(ck.s.ids[0]), why = await activate(pp, o, c, []);
       await pp.waitForTimeout(150);
       const s2 = await pp.evaluate(() => window.__flight.state().mode.check), card = (await st(pp)).card;
-      ok(!why && s2.done.includes(0), `subscriber checklist: operating ${c.id} from its hit button (or its group's sheet) ticks the step ${JSON.stringify(s2.done)} ${why}`);
-      // the card docks over the mode panel (ق57), so the step's own element opens none: the tick line stays in view
+      // the stub's three steps are not the real list: no wanted position is known, so nothing ticks but the student (review eyes1)
+      ok(!why && s2.how === 'hand' && !s2.done.length, `subscriber checklist: operating ${c.id} from its hit button (or its group's sheet) is not a tick ${JSON.stringify(s2)} ${why}`);
+      // the card docks over the mode panel (ق57), so the step's own element opens none: the step's line stays in view
       ok(card === null, `subscriber checklist: a tap on the step's element opens no card over the checklist (card ${card})`);
+      await closeAll(pp);
+      await pp.click('.fl-modebox [data-ck-tick]');
+      const s3 = await pp.evaluate(() => ({ ...window.__flight.state().mode.check, line: document.querySelector('.fl-tick').textContent, own: document.querySelector('[data-ck-tick]').hidden, at: !!document.activeElement.closest('[data-ck-next]') }));
+      ok(s3.done.includes(0) && s3.how === 'done' && /تمّ/.test(s3.line) && s3.own && s3.at, `subscriber checklist: «تمّ» ticks it, and gives its place and the focus to «التالي» ${JSON.stringify(s3)}`);
     }
     await closeAll(pp);
     await mode(pp, 'sim'); await pp.waitForTimeout(200);
@@ -1047,9 +1052,40 @@ async function mfdChk(pg) {
     await pp.context().close();
   }
 
+  // ---- the bar's «قائمة الفحص» from the first place (on the runway, the engine running), at the app's frame on a phone (the review of the
+  // one cockpit: eyes2, eyes6, eyes7, core7)
+  if (!ONLY || ONLY === 'modes') {
+    const o = { w: 390, h: 652, touch: true }, pc = await open({ ...o, paid: true });
+    await go(pc, { view: 'explore' }); await pc.waitForFunction('window.__flight.state().mode.texts === "ready"', null, { timeout: 20000 });
+    const look = () => pc.evaluate(() => { const F = window.__flight, q = (s) => document.querySelector(s), box = (s) => { const e = q(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; };
+      const P = box('.fl-panel'), n = box('.fl-modebox [data-ck-next]'), s = box('.fl-ckstep'), b = box('.fl-ckbar'), k = F.state().mode.check;
+      return { i: k && k.i, done: k && k.done.length, run: F.sys.out.eng.running, warm: !!box('[data-ck-warm]'), next: !!n && n.top >= P.top && n.bottom <= Math.min(P.bottom, innerHeight), words: !!s && s.bottom <= b.top + 4,
+        tabs: [...document.querySelectorAll('.fl-mtabs [role=tab]')].filter((t) => t.getClientRects().length).map((t) => t.textContent.trim()), bar: [...document.querySelectorAll('.fl-views [data-view]')].map((t) => t.textContent.trim()) }; });
+    for (const view of ['explore', 'fly']) {
+      if (view === 'fly') await go(pc, { view });
+      await reveal(pc, '.fl-modebox');
+      const x = await look();
+      ok(x.tabs.length >= 4 && x.tabs[0] === 'شرح الأجهزة' && !x.tabs.some((t) => x.bar.includes(t)), `the drawer's tabs in ${view} repeat no word of the bar ${JSON.stringify(x.tabs)}`);
+    }
+    const sw0 = await pc.evaluate(() => JSON.stringify(window.__flight.sys.sw));
+    await pc.click('.fl-views [data-view="check"]'); await pc.waitForFunction('window.__ck.state().view === "check"', null, { timeout: 20000 }); await pc.waitForTimeout(400);
+    const a = await look(), sw1 = await pc.evaluate(() => JSON.stringify(window.__flight.sys.sw));
+    ok(a.run && a.warm && sw0 === sw1 && a.i === 0, `checklist over a running engine: one line says so, the aircraft stays as it is ${JSON.stringify(a)}`);
+    ok(a.next && a.words, 'checklist on a phone: «التالي» is in sight as the list opens, and covers no word of the step');
+    await pc.click('[data-ck-next]'); await pc.click('[data-ck-next]'); await pc.click('[data-ck-cold]');
+    await pc.waitForFunction('!window.__flight.sys.out.eng.running', null, { timeout: 30000 }); await pc.waitForTimeout(300);
+    const b = await look();
+    ok(!b.run && !b.warm && b.i === 0 && b.done === 0 && b.next && b.words, `«ابدأ التشغيل من الصفر»: a cold aircraft, the list at step 1 ${JSON.stringify(b)}`);
+    for (let i = 0; i < 2; i++) { await pc.click('.fl-modebox [data-ck-tick]'); await pc.click('.fl-modebox [data-ck-next]'); }
+    const c = await look(); await go(pc, { view: 'check', start: 'ramp_cold' }); await pc.waitForTimeout(300); const d = await look();
+    ok(c.i === 2 && c.done === 2 && d.i === 0 && d.done === 0, `the same start chosen again: the list begins again at step 1 with no ticks (${JSON.stringify([c.i, c.done])} -> ${JSON.stringify([d.i, d.done])})`);
+    ok(!pc._errs.length, `checklist from the runway: no console or page error ${pc._errs.slice(0, 3).join(' | ')}`);
+    await pc.context().close();
+  }
+
   // ---- the five modes on the new data (step B6, decision ق72), both variants, a subscriber. The checklist stub carries the real
   // steps' hotspot ids, read here from content/c172/cockpit-modes.json (ids and panels only: its texts stay placeholders)
-  if (!ONLY) {
+  if (!ONLY || ONLY === 'modes') {
     const o = DESK, MD = await import(pathToFileURL(path.join(ROOT, 'site/v2/flight/modes.js')).href);
     const HSL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit.json'), 'utf8')).hotspots;
     const PAIDT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8'));
@@ -1133,36 +1169,40 @@ async function mfdChk(pg) {
         ok(r && r.picks === r.ids && !r.tiles && r.i === 1 && !r.sheet, `${v} quiz: a group button of ${r && r.ids} elements opens the chooser (${r && r.picks} picks, ${r && r.tiles} tiles), a pick answers and closes it ${JSON.stringify(r)}`);
       }
 
-      // checklist: the real steps; each step's elements are in the 3D cockpit and lit, and operating one ticks the step. After a
+      // checklist: the real steps; each step's elements are in the 3D cockpit and lit, whole in the stage after the camera's move (review
+      // eyes9), and a step ticks at the position it asks for and at no other (eyes1; every position: tests/sim/modes.test.mjs). After a
       // variant switch the list starts again (a tick made on the other panel is not one on this panel, ق72)
       await tab('check');
       { const c = (await M()).check; if (c.i !== 0 || c.done.length) ok(false, `${v} checklist: starts at step 1 with nothing done (${c.i + 1}, ${JSON.stringify(c.done)})`); }
-      const bad = [];
-      let ticked = 0;
+      const bad = [], hows = {}, last = async () => (await M()).check;
+      const put = (id, val) => pm.evaluate(([id, val]) => { window.__flight.set(id, val); }, [id, val]).then(() => pm.waitForTimeout(80));
       for (let i = 0; i < nxi.length; i++) {
-        const c0 = (await M()).check, hs = nxi[i].hs, want = hs ? rows.filter((c) => c.hotspot === hs).map((c) => c.id) : [];
+        const c0 = await last(), W = MD.CHECK_WANTS[i], hs = nxi[i].hs, want = hs ? rows.filter((c) => c.hotspot === hs && (!W.ids || W.ids.includes(c.id))).map((c) => c.id) : [], n = `step ${i + 1} ${hs}`;
         if (c0.i !== i) { bad.push(`step ${i + 1}: at ${c0.i + 1}`); break; }
         // in the 3D cockpit: a part of its own, or for a display drawn on a screen (the engine strip of the MFD) its frame there
         const lit = (await st(pm)).highlights.step, parts = (await pm.evaluate((ids) => ids.filter((id) => !(window.__flight.cockpit.parts(id) || []).length), c0.ids)).filter((id) => RB.get(id).type !== 'display');
-        if (!same([...c0.ids].sort(), [...want].sort()) || !same([...lit].sort(), [...want].sort()) || parts.length) bad.push(`step ${i + 1} ${hs}: ids ${JSON.stringify(c0.ids)} lit ${JSON.stringify(lit)} no 3D ${parts}`);
-        if (hs) {
-          const op = c0.ids.map((id) => RB.get(id)).find((c) => c.type !== 'display' && c.state_key);
-          if (op) await pm.evaluate((c) => {
-            const F = window.__flight, sw = F.sys.sw, p = c.positions, cur = sw[c.state_key];
-            if (c.type === 'momentary') return F.press(c.id);
-            if (Array.isArray(p)) return F.set(c.id, p.find((x) => x !== cur && !(c.momentary_to && x in c.momentary_to)));
-            if (p && p.encoder) return F.turn(c.id, 1);
-            if (p && typeof p.min === 'number') return F.set(c.id, Number(cur) === p.max ? p.min : p.max);
-          }, op);
-          else { const t = await findTarget(pm, RB.get(c0.ids[0])); if (t) { await tap(pm, o, t); if (t.kind !== 'one') await throughChooser(pm, RB.get(c0.ids[0])); } await closeAll(pm); }
-          await pm.waitForTimeout(120);
-          const c1 = (await M()).check, okLit = (await st(pm)).highlights.ok;
-          if (!c1.done.includes(i) || !same([...okLit].sort(), [...want].sort())) bad.push(`step ${i + 1} ${hs}: operating ${op ? op.id : `a tap on ${c0.ids[0]}`} did not tick it (${JSON.stringify(c1.done)}, ok lit ${JSON.stringify(okLit)})`);
-          else ticked++;
-        }
+        if (!same([...c0.ids].sort(), [...want].sort()) || !same([...lit].sort(), [...want].sort()) || parts.length) bad.push(`${n}: ids ${JSON.stringify(c0.ids)} lit ${JSON.stringify(lit)} no 3D ${parts}`);
+        const cut = await pm.evaluate((ids) => { const S = document.querySelector('.fl-stage').getBoundingClientRect(); return ids.filter((id) => { const r = window.__flight.rects().find((q) => q.id === id); return !r || !r.visible || r.x < 0 || r.y < 0 || r.x + r.w > S.width || r.y + r.h > S.height || r.w < 24 || r.h < 24; }); }, c0.ids);
+        if (cut.length) bad.push(`${n}: ${cut} not whole in the stage, or too small`);
+        if (!!W.want !== (c0.how !== 'hand')) bad.push(`${n}: ${c0.how}`);
+        if (W.want) {
+          // one of its elements away from the position it asks for: no tick; back to it: the tick
+          const q = (W.want.all || [W.want]).find((x) => x.sw), c = q.sw === 'cb.*' ? RB.get(c0.ids[0]) : rows.find((r) => r.state_key === q.sw);
+          const rest = async () => { for (const x of W.want.all || [W.want]) if (x.sw && x.sw !== q.sw) await put(rows.find((r) => r.state_key === x.sw).id, x.is); };
+          await rest();
+          const right = 'max' in q ? 0 : typeof q.is === 'string' && q.is.startsWith('v:') ? c.positions[0] : q.is;
+          await put(c.id, c.id === 'ignition' ? 'R' : Array.isArray(c.positions) ? c.positions.find((x) => x !== right && !(c.momentary_to && x in c.momentary_to)) : 1);   // R: the engine goes on
+          const c1 = await last(); if (c1.how !== 'wait' || c1.done.includes(i)) bad.push(`${n}: ${c.id} away from ${right} ticked it or did not open it (${c1.how})`);
+          await put(c.id, right); await rest();   // BAT off had taken ALT off with it
+          const c2 = await last(); if (c2.how !== 'done' || !c2.done.includes(i)) bad.push(`${n}: ${c.id} at ${right} did not tick it (${c2.how})`);
+        } else await pm.click('.fl-modebox [data-ck-tick]');
+        const okLit = (await st(pm)).highlights.ok; if (!same([...okLit].sort(), [...want].sort())) bad.push(`${n}: ok lit ${JSON.stringify(okLit)}`);
+        hows[c0.how] = (hows[c0.how] || 0) + 1;
+        if (nxi[i + 1]?.hs === 'ignition_switch') await running(pm);   // the mixture step stopped the engine: the key's step wants it to run
         await pm.click('.fl-modebox [data-ck-next]'); await pm.waitForTimeout(80);
       }
-      ok(!bad.length && ticked === nxi.filter((x) => x.hs).length, `${v} checklist: the ${nxi.length} steps of the real list; each one's elements exist in the 3D cockpit and light up, and operating one ticks it (${ticked} ticked) ${bad.join('; ')}`);
+      const end = await last();
+      ok(!bad.length && end.done.length === nxi.length, `${v} checklist: the ${nxi.length} steps of the real list; each one's elements exist in the 3D cockpit, light up and stand whole in the stage; ${MD.CHECK_WANTS.filter((x) => x.want).length} tick at the wanted position only ${JSON.stringify(hows)} ${bad.join('; ')}`);
 
       // simple simulation: the sliders drive the view handed to the displays, and the PFD, the MFD and the standby are redrawn
       await closeAll(pm); await running(pm); await tab('sim');
@@ -1411,7 +1451,7 @@ async function mfdChk(pg) {
 
   // ---- the picture boards' UI issues (step L1c: what the curators of the owner's picture boards found), a subscriber at 390x844, 844x390
   // and 1280x800: each check below failed before its fix
-  for (const o of [SIZES_ALL[1], SIZES_ALL[2], DESK]) {
+  for (const o of ONLY === 'modes' ? [] : [SIZES_ALL[1], SIZES_ALL[2], DESK]) {
     const tag = `${o.w}x${o.h} boards`, pu = await open({ ...o, paid: true });
     await enter(pu); await pu.waitForTimeout(300);
     // the card's «تحكّم به بأزرار كبيرة» button is a button of its own: the flight controls' overlay class (.fl-ctl, decision ق126)

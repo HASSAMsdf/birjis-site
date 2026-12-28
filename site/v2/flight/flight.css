@@ -105,6 +105,11 @@ html.emb .fl-back{display:none}   /* the app's own bars are there; on a short fr
 .fl-dock:has(.fl-sheet:not([hidden])) .fl-card{display:none}   /* one thing at a time in the floating room */
 /* the mode box (modes.js): classes, not style attributes, in the HTML it writes */
 .fl-modebox .fl-flush{margin-block-start:0}
+/* a checklist step's buttons: in one row, and on an upright screen at the foot of the low drawer, so that «التالي» is in sight whatever
+   the step's length (a phone on its side has the room for its words only: there they follow them) */
+.fl-modebox .fl-ckbar{margin:0;padding-block:6px;background:var(--panel)}
+.fl-modebox .fl-ckbar .btn{padding-inline:14px}
+@media (orientation:portrait){.fl-modebox .fl-ckbar{position:sticky;inset-block-end:-16px;z-index:1}}   /* the panel's own padding */
 .fl-modebox .fl-qz-en{text-align:end}
 /* a slider of «محاكاة»: its name with the unit and the value on one line, the slider under them (each was a line of its own) */
 .fl-modebox .sims .field{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}

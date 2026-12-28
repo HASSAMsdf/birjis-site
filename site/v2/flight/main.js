@@ -778,7 +778,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     onCardClose: () => { S.selected = null; if (!S.sheetSel) litNow(); placeDock(); S.dirty = true; } });
   // the modes open a tapped element's card, except where only the short line shows
   const modesUI = Object.create(S.ui, { card: { value: (id, sy) => (lineOnly(id) ? null : S.ui.card(id, sy)) } });
-  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P,
+    onCold: () => S.apply({ view: "check", start: COLD }, { gesture: true, inside: true }) });
   // a mode chosen in a low drawer (a phone on its side) comes in sight: half the drawer at least, or all of it when it is shorter
   modesEl.addEventListener("click", (e) => {
     if (!e.target.closest("[data-m]")) return;
