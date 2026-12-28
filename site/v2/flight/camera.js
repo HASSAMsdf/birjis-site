@@ -23,6 +23,15 @@
 //                                      sheet's elements so that a zoom never mixes the two)
 //   rig.focusIds                       → the ids that preset frames while it is the current one, else null (main.js then lays out
 //                                      the hit buttons of those elements only, decision ق53)
+//   rig.setView("fly" | "explore", { top, instant })   what the pilot's eye is for: "fly" = the runway over the glareshield and the
+//                                      displays whole between the touch controls (flyframe.js, for the stage's size; top = the px
+//                                      the page's bar covers); "explore" (the default) = the seat looking at the panel. Only the
+//                                      preset "eye" differs; a change while it is shown is a move like any other
+//   rig.lens(worldCamera, on)          every frame in flight, after world.update(): gives the world's camera the same shifted lens as
+//                                      the cockpit's (flyframe.js), so the outside stays where the windshield shows it; on = false
+//                                      while an outside camera draws (extcam's view.drawCockpit). Until the first call the flight
+//                                      view turns the head instead
+//   rig.view, rig.fly                  → the view; the frame of the flight view at this viewport (flyFrame())
 //   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
 //
 // The camera lives in the cockpit frame (layout.js): add it to cockpit.group, or keep the group at the scene origin.
@@ -34,6 +43,7 @@
 // longer helps (it gains under 5 %). Tween time, margins and MAX_PARTS are UI constants.
 
 import * as THREE from "three";
+import { flyFrame, flyGeom, FLY_TOP } from "./flyframe.js";
 
 const D2R = Math.PI / 180;
 const TWEEN_S = 0.5;
@@ -89,8 +99,9 @@ export function createCameraRig(camera, layout, opts = {}) {
   const mq = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   const reduced = () => (opts.reducedMotion !== undefined ? !!opts.reducedMotion : !!(mq && mq.matches));
 
+  let view = "explore", top = FLY_TOP, lensOn = false;   // the pilot's eye: what it is for, and the page's bar over the stage (setView)
   let name = null, base = null, lookY = 0, lookP = 0, tw = null, fresh = false;
-  const cur = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, fov: camera.fov };
+  const cur = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, fov: camera.fov, shift: 0 };
 
   const emit = (phase) => { for (const cb of [...listeners]) { try { cb({ preset: name, part: base ? base.part : 0, phase }); } catch (e) { setTimeout(() => { throw e; }); } } };
   const anglesOf = (f) => ({ yaw: Math.atan2(-f.x, -f.z), pitch: Math.asin(Math.max(-1, Math.min(1, f.y))) });
@@ -157,9 +168,21 @@ export function createCameraRig(camera, layout, opts = {}) {
     return out;
   }
 
+  // the frame of the flight view at this viewport (the geometry is the layout's: it changes with nothing but the data)
+  let geom = null, flyCache = null;
+  function fly() {
+    const key = `${vw}x${vh}|${top}|${lensOn}`;
+    if (!flyCache || flyCache.key !== key) flyCache = { key, f: flyFrame({ w: vw, h: vh, top, lens: lensOn, geom: geom || (geom = flyGeom(layout)) }) };
+    return flyCache.f;
+  }
+
   // the pose of a preset (and part) at the current aspect: { pos, yaw, pitch, fov, pr, part }
   function poseOf(pr, part = 0) {
     const L = lens(pr);
+    if (pr.type === "eye" && view === "fly") {
+      const f = fly();
+      return { pos: new THREE.Vector3(...f.pos), yaw: f.yaw, pitch: f.pitch, fov: f.fov, shift: f.shift, pr, part: 0 };
+    }
     if (pr.type === "eye") {
       const pos = new THREE.Vector3(...pr.pos), f = new THREE.Vector3(...pr.target).sub(pos).normalize();
       return { pos, ...anglesOf(f), fov: L.fov, pr, part: 0 };
@@ -175,16 +198,27 @@ export function createCameraRig(camera, layout, opts = {}) {
     lookP = Math.max(pr.pitch[0] * D2R, Math.min(pr.pitch[1] * D2R, lookP));
     const p = base.pitch + lookP, lim = 85 * D2R; if (p > lim) lookP = lim - base.pitch; if (p < -lim) lookP = -lim - base.pitch;
   };
+  // the picture's middle moved by px to the right (three.js: the window of a bigger picture, moved the other way)
+  function shiftOf(cam, px) {
+    const v = cam.view && cam.view.enabled ? cam.view : null;
+    if (v ? v.offsetX === -px && v.fullWidth === vw && v.fullHeight === vh : !px) return;
+    if (px) cam.setViewOffset(vw, vh, -px, 0, vw, vh); else cam.clearViewOffset();
+  }
+  function worldLens(worldCam, on = true) {
+    if (!lensOn) { lensOn = true; if (base && base.shift !== undefined) { base = poseOf(base.pr, base.part); startTo(true); emit("resize"); } }
+    if (worldCam) shiftOf(worldCam, on ? cur.shift : 0);
+  }
   function apply() {
     camera.position.copy(cur.pos); camera.rotation.set(cur.pitch, cur.yaw, 0, "YXZ");
     if (camera.fov !== cur.fov || camera.aspect !== vw / vh) { camera.fov = cur.fov; camera.aspect = vw / vh; camera.updateProjectionMatrix(); }
+    shiftOf(camera, cur.shift);
     camera.updateMatrixWorld();
   }
-  const goal = () => ({ pos: base.pos.clone(), yaw: base.yaw + lookY, pitch: base.pitch + lookP, fov: base.fov });
+  const goal = () => ({ pos: base.pos.clone(), yaw: base.yaw + lookY, pitch: base.pitch + lookP, fov: base.fov, shift: base.shift || 0 });
   function startTo(instant) {
     const g = goal();
-    if (instant || reduced() || !name) { tw = null; cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; apply(); fresh = true; return; }
-    tw = { t: 0, from: { pos: cur.pos.clone(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov }, to: g };
+    if (instant || reduced() || !name) { tw = null; cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; cur.shift = g.shift; apply(); fresh = true; return; }
+    tw = { t: 0, from: { pos: cur.pos.clone(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, shift: cur.shift }, to: g };
   }
 
   // which part of a split preset to show: o.part, else the one holding most of o.show (or of the lit elements), else the one shown
@@ -211,6 +245,14 @@ export function createCameraRig(camera, layout, opts = {}) {
     startTo(o.instant || !had); emit("start"); if (!tw) emit("end");
     return true;
   }
+  function setView(v, o = {}) {
+    const to = v === "fly" ? "fly" : "explore", t = o.top >= 0 ? o.top : top;
+    if (to === view && t === top) return;
+    view = to; top = t;
+    if (!base || base.pr.type !== "eye") return;
+    base = poseOf(base.pr, base.part); lookY = 0; lookP = 0;
+    startTo(!!o.instant); emit("start"); if (!tw) emit("end");
+  }
   function look(dx, dy) {
     if (!base || tw) return;
     const k = ((cur.fov * D2R) / vh);
@@ -223,7 +265,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     if (tw) {
       tw.t = Math.min(1, tw.t + num(dt) / TWEEN_S);
       const e = ease(tw.t), a = tw.from, b = tw.to;
-      cur.pos.lerpVectors(a.pos, b.pos, e); cur.yaw = a.yaw + wrap(b.yaw - a.yaw) * e; cur.pitch = a.pitch + (b.pitch - a.pitch) * e; cur.fov = a.fov + (b.fov - a.fov) * e;
+      cur.pos.lerpVectors(a.pos, b.pos, e); cur.yaw = a.yaw + wrap(b.yaw - a.yaw) * e; cur.pitch = a.pitch + (b.pitch - a.pitch) * e; cur.fov = a.fov + (b.fov - a.fov) * e; cur.shift = tw.t >= 1 ? b.shift : a.shift + (b.shift - a.shift) * e;
       apply();
       if (tw.t >= 1) { tw = null; emit("end"); }
       return true;
@@ -236,7 +278,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     vw = w; vh = h; camera.aspect = w / h; camera.updateProjectionMatrix();
     if (!base) return;
     base = poseOf(base.pr, base.part); clampLook();
-    if (tw) tw.to = goal(); else { const g = goal(); cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; apply(); fresh = true; }
+    if (tw) tw.to = goal(); else { const g = goal(); cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; cur.shift = g.shift; apply(); fresh = true; }
     emit("resize");
   }
   // a temporary preset framing some elements (seen from the eye's side, the way the other presets are)
@@ -275,8 +317,10 @@ export function createCameraRig(camera, layout, opts = {}) {
     get presets() { return Object.keys(presets).filter((k) => k !== "focus"); },
     views,
     get moving() { return !!tw; },
-    setPreset, look, resetLook, update, setViewport, focus,
-    pose: () => ({ pos: cur.pos.toArray(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, look: [lookY, lookP] }),
+    get view() { return view; },
+    get fly() { return fly(); },
+    setPreset, setView, lens: worldLens, look, resetLook, update, setViewport, focus,
+    pose: () => ({ pos: cur.pos.toArray(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, shift: cur.shift, look: [lookY, lookP] }),
     onChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     dispose() { listeners.clear(); tw = null; },
   };

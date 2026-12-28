@@ -1,0 +1,169 @@
+// The frame of the flight view (docs/cockpit-unify-contract.md §6): one answer to two questions that must agree, for a stage of any
+// size. Where does the pilot look, so that the runway shows over the glareshield and the displays are whole under it; and where do the
+// touch controls lie, so that none of them covers a display or the runway. camera.js takes the camera from it (rig.setView("fly")) and
+// controls.js the controls' boxes, so the two can never disagree. Pure: no DOM, no three.js (Node: tests/sim/flyframe.test.mjs).
+//
+//   flyGeom(layout)                                → the points of the cockpit it frames: { eye, pfd, mfd, keys, base }
+//   flyFrame({ w, h, top, hand, lens, geom })      → { cls, pos, yaw, pitch, fov, shift, horizon, glare, pfd, mfd, mfdWhole, zones }
+//     w, h    the stage in CSS px; top = the px the page's bar covers at its top; hand "right" | "left" (the yoke pad's side)
+//     lens    the page's cameras take a shifted lens (rig.lens() in camera.js). The pilot sits left of the middle, so the picture
+//             must go right to hold both displays. Turning the head there shows the panel askew, as if the aircraft were banked; a
+//             shifted lens (what an architect's camera does) moves the picture and keeps the panel level. Without it: the head turns
+//     cls     which of the four arrangements (below)
+//     pos, yaw, pitch, fov, shift   the camera in the cockpit frame, as three.js has them (radians; fov = the vertical one, degrees);
+//             shift = the px the lens moves the picture's middle, + to the right
+//     horizon, glare         px from the top: the level horizon, and the lowest point of the windshield's lower edge (what is under it is panel)
+//     pfd, mfd               { x, y, w, h } of the two screens as this camera shows them
+//     zones   { name: { x, y, w, h } } of every control: yoke, lock, more, brakeL, brakes, brakeR, rudder, throttle, flapsUp, flaps,
+//             flapsDn, trimDn, trim, trimUp
+//   handZones(frame, hand)                         → its zones for that hand (the camera is the same for both)
+//   project(cam, w, h, p)                          → [x, y] px of a cockpit point
+//
+// The camera stays in the pilot's seat: it only turns and zooms, so the displays and the runway keep the proportion the real cockpit
+// gives them: from the eye a display is about half as wide as the way from the horizon down to its foot. That is why a phone on its
+// side cannot have a wide PFD and a runway at once. On a phone the head leans LEAN forward and down, as a pilot reads a display.
+//
+// The four arrangements (which = classOf):
+//   side     a phone on its side: the displays go down to the stage's foot, the controls stand left and right of them
+//   wide     a tablet on its side, a desktop: the controls in the two lower corners, the rudder strip under the displays
+//   band     an upright tablet: both displays, and all the controls in one band under them
+//   upright  an upright phone: the PFD alone, the levers in a column beside it, the pad in the corner under it
+// The controls' sides swap with the hand; the left brake stays left.
+
+const D2R = Math.PI / 180;
+// UI constants (px, metres, parts; not aircraft numbers)
+export const FLY_TOP = 56;     // the page's bar over the stage (contract §5), unless the caller measured it
+export const MIN = 44;         // a touch target
+const EDGE = 8, GAP = 6;       // from the stage's edge, between two controls
+const PAD_MIN = 96;            // the yoke pad's smallest side
+const LEAN = [0, -0.04, -0.1]; // the lean of a pilot who reads the display on a small screen: 4 cm down, 10 cm forward
+const SMALL = 520;             // a stage with a side under this is a phone's: the lean
+const SHORT = 480;             // a stage lower than this is a phone on its side
+const SKY = { side: 26, wide: 0.13, band: 0.13, upright: 34 };   // the sky over the horizon under the bar: px, or a part of the stage under the bar
+const HORIZON_MAX = { side: 0.27, wide: 1 / 3, band: 1 / 3, upright: 1 / 3 };   // the lowest horizon where the width decides the size, a part of the stage
+
+/** The points the frame is built on, from layout.js: the eye, the corners of both screens, the foot of their key rows, the
+ *  windshield's lower edge. */
+export function flyGeom(layout) {
+  const four = (id) => layout.corners(layout.byId.get(id)).slice(0, 4);
+  const pfd = four("pfd"), mfd = four("mfd"), c = layout.cabin;
+  const keys = [...layout.byId.values()].filter((r) => /^(pfd|mfd)_softkey_/.test(r.id)).flatMap((r) => layout.corners(r).slice(0, 2));
+  const n = 9, base = Array.from({ length: n }, (_, i) => [-c.halfW + (2 * c.halfW * i) / (n - 1), c.wsBase[1], c.wsBase[0]]);
+  return { eye: layout.eye.slice(), pfd, mfd, keys, base };
+}
+
+/** A cockpit point on the stage ([x, y] px from its top left corner), for a camera { pos, yaw, pitch, fov, shift }. */
+export function project(cam, w, h, p) {
+  const f = h / 2 / Math.tan((cam.fov * D2R) / 2);
+  const dx = p[0] - cam.pos[0], dy = p[1] - cam.pos[1], dz = p[2] - cam.pos[2];
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const x = cy * dx - sy * dz, z1 = sy * dx + cy * dz, y = cp * dy + sp * z1, z = -sp * dy + cp * z1;
+  if (z > -1e-6) return null;
+  return [w / 2 + (cam.shift || 0) + (f * x) / -z, h / 2 - (f * y) / -z];
+}
+const boxOf = (cam, w, h, pts) => {
+  const q = pts.map((p) => project(cam, w, h, p)).filter(Boolean), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+};
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+function bisect(fn, lo, hi, n = 44) { const up = fn(hi) > fn(lo); for (let i = 0; i < n; i++) { const m = (lo + hi) / 2; if (fn(m) > 0 === up) hi = m; else lo = m; } return (lo + hi) / 2; }
+
+// The camera that puts the horizon `hy` px and the displays' foot `foot` px from the top, their middle at `cx`.
+// Unknown: the pitch, the zoom and the shift (or the yaw). The horizon gives the zoom for a pitch, the shift follows the middle, the
+// pitch the foot.
+function aim(pos, w, h, hy, foot, cx, wide, low, lens) {
+  const camAt = (p) => {
+    const fov = (2 * Math.atan((h / 2) / ((h / 2 - hy) / Math.tan(p)))) / D2R;
+    const cam = { pos, yaw: 0, pitch: -p, fov, shift: 0 };
+    if (lens) { const b = boxOf(cam, w, h, wide); cam.shift = cx - b.x - b.w / 2; return cam; }
+    cam.yaw = bisect((yaw) => { const b = boxOf({ ...cam, yaw }, w, h, wide); return b.x + b.w / 2 - cx; }, -0.9, 0.9, 30);
+    return cam;
+  };
+  const p = bisect((q) => { const b = boxOf(camAt(q), w, h, low); return b.y + b.h - foot; }, 0.02, 0.75);
+  return camAt(p);
+}
+
+const classOf = (w, h) => (h < SHORT && w >= 560 ? "side" : w < 620 ? "upright" : w >= h ? "wide" : "band");
+
+/** The camera and the controls' boxes for a stage of w × h px. */
+export function flyFrame({ w, h, top = FLY_TOP, hand = "right", lens = false, geom }) {
+  const list = w >= 620 && h >= SHORT ? ["wide", "band"] : [classOf(w, h)];   // both could hold a near-square stage: the bigger PFD wins
+  const all = list.map((cls) => build(cls, w, h, top, geom, lens));
+  const best = all.reduce((a, b) => (b.pfd.w > a.pfd.w + 1 ? b : a));
+  return { ...best, zones: handZones(best, hand) };
+}
+/** The controls' boxes of a frame for a hand: "left" mirrors them, and the left brake stays left. */
+export function handZones(frame, hand) {
+  const z = Object.fromEntries(Object.entries(frame.zones).map(([k, b]) => [k, hand === "left" ? { ...b, x: frame.w - b.x - b.w } : { ...b }]));
+  if (hand === "left") [z.brakeL, z.brakeR] = [z.brakeR, z.brakeL];
+  return z;
+}
+
+const horizonOf = (cam, h) => h / 2 - (h / 2 / Math.tan((cam.fov * D2R) / 2)) * Math.tan(-cam.pitch);
+function build(cls, w, h, top, geom, lens) {
+  const small = Math.min(w, h) < SMALL, pos = geom.eye.map((v, i) => v + (small ? LEAN[i] : 0));
+  const both = cls !== "upright", frameOf = both ? [...geom.pfd, ...geom.mfd] : geom.pfd;
+  // what the displays' foot is: the key rows too where there is room for them, else the screens (a phone: the keys work from the cards)
+  const low = cls === "wide" || cls === "band" ? [...frameOf, ...geom.keys] : frameOf;
+  const sky = SKY[cls], sky0 = top + (sky < 1 ? sky * (h - top) : sky);
+  const pad = cls === "upright" ? clamp(Math.min(0.28 * w, 0.19 * h), PAD_MIN, 124) : cls === "side" ? 0 : clamp(0.22 * Math.min(w, h), 140, 176);
+  const foot = cls === "side" ? h - 6 : cls === "wide" ? h - 2 * EDGE - MIN : h - pad - EDGE - 2 * GAP;
+  // the px left and right of the displays that the controls need
+  const side = cls === "side" ? EDGE + GAP + 144 : cls === "wide" ? 2 * EDGE + pad : cls === "band" ? EDGE : EDGE + GAP + 52;
+  const span = w - 2 * side, cx = w / 2;
+  let cam = aim(pos, w, h, sky0, foot, cx, frameOf, low, lens);
+  let b = boxOf(cam, w, h, frameOf);
+  if (b.w > span) {
+    // the width decides: the same foot with a lower horizon, down to a third of the stage; then the whole picture moves up
+    const at = (hy, ft) => { cam = aim(pos, w, h, hy, ft, cx, frameOf, low, lens); b = boxOf(cam, w, h, frameOf); return b.w - span; };
+    const hyMax = Math.max(sky0 + 1, h * HORIZON_MAX[cls]);
+    if (at(hyMax, foot) > 0) at(hyMax, bisect((ft) => at(hyMax, ft), hyMax + 40, foot, 24));
+    else at(bisect((hy) => at(hy, foot), sky0, hyMax, 24), foot);
+  }
+  let pfd = boxOf(cam, w, h, geom.pfd), mfd = boxOf(cam, w, h, geom.mfd);
+  if (!both && mfd.x < w) {   // a strip of the MFD at the picture's edge, under the buttons: the picture moves right until it is out
+    cam = aim(pos, w, h, horizonOf(cam, h), foot, w / 2 + Math.min(w - side - pfd.x - pfd.w, w - mfd.x + 2), frameOf, low, lens);
+    pfd = boxOf(cam, w, h, geom.pfd); mfd = boxOf(cam, w, h, geom.mfd);
+  }
+  const horizon = horizonOf(cam, h);
+  const glare = Math.max(...geom.base.map((p) => project(cam, w, h, p)).filter((q) => q && q[0] >= 0 && q[0] <= w).map((q) => q[1]));
+  const z = ZONES[cls]({ w, h, pad, pfd, mfd, glare: glare + GAP, left: b.x, right: w - b.x - b.w });
+  return { cls, w, h, ...cam, horizon, glare, pfd, mfd, mfdWhole: mfd.x >= 0 && mfd.x + mfd.w <= w, zones: round(z) };
+}
+const R = Math.round;   // the edges are rounded, not the sizes: two boxes that touch still touch
+const round = (z) => Object.fromEntries(Object.entries(z).map(([k, [x, y, w, h]]) => [k, { x: R(x), y: R(y), w: R(x + w) - R(x), h: R(y + h) - R(y) }]));
+
+// one lever's column: a button, its value or its strip, a button
+const column = (names, x, y, w, h, btn) => ({ [names[0]]: [x, y, w, btn], [names[1]]: [x, y + btn, w, h - 2 * btn], [names[2]]: [x, y + h - btn, w, btn] });
+const FLAPS = ["flapsUp", "flaps", "flapsDn"], TRIM = ["trimDn", "trim", "trimUp"];
+// n boxes side by side
+const row = (names, x, y, w, h, g = 0) => { const c = (w - g * (names.length - 1)) / names.length; return Object.fromEntries(names.map((n, i) => [n, [x + i * (c + g), y, c, h]])); };
+
+// the boxes for the right hand: the pad at the right, the levers at the left (flyFrame mirrors them)
+const ZONES = {
+  side({ w, h, glare, left, right }) {
+    const lw = Math.min(left - EDGE - GAP, 176), rw = Math.min(right - EDGE - GAP, 176), y1 = h - EDGE;
+    const tall = Math.min(y1 - glare, 252), y0 = y1 - tall, lev = tall - MIN - GAP;
+    const c = (lw - 8) / 3, rx = w - EDGE - rw, btn = clamp(0.3 * lev, MIN, 56);
+    return { throttle: [EDGE, y0, c, lev], ...column(FLAPS, EDGE + c + 4, y0, c, lev, btn), ...column(TRIM, EDGE + 2 * c + 8, y0, c, lev, btn), rudder: [EDGE, y1 - MIN, lw, MIN],
+      ...row(["brakeL", "brakes", "brakeR"], rx, y0, rw, MIN), ...row(["lock", "more"], rx, y0 + MIN + 4, rw, MIN, 4), yoke: [rx, y0 + 2 * MIN + 8, rw, tall - 2 * MIN - 8] };
+  },
+  wide({ w, h, pad, left, right }) {
+    const y1 = h - EDGE, rx = w - EDGE - pad, c = (pad - 8) / 3, ry = y1 - pad - GAP - 2 * MIN - 4, btn = clamp(0.3 * pad, MIN, 52);
+    const rl = Math.max(EDGE + pad + EDGE, left), rr = Math.min(w - 2 * EDGE - pad, w - right), rud = Math.min(rr - rl, 380);
+    return { throttle: [EDGE, y1 - pad, c, pad], ...column(FLAPS, EDGE + c + 4, y1 - pad, c, pad, btn), ...column(TRIM, EDGE + 2 * c + 8, y1 - pad, c, pad, btn), rudder: [(rl + rr - rud) / 2, y1 - MIN, rud, MIN],
+      ...row(["brakeL", "brakes", "brakeR"], rx, ry, pad, MIN), ...row(["lock", "more"], rx, ry + MIN + 4, pad, MIN, 4), yoke: [rx, y1 - pad, pad, pad] };
+  },
+  band({ w, h, pad }) {
+    const y1 = h - EDGE, y0 = y1 - pad, c = 52, rx = w - EDGE - pad, bx = rx - GAP - 56, lx = EDGE + 3 * c + 8 + 2 * GAP, mid = bx - 2 * GAP - lx, mw = Math.min(mid, 380), mx = lx + (mid - mw) / 2, btn = clamp(0.3 * pad, MIN, 52);
+    return { throttle: [EDGE, y0, c, pad], ...column(FLAPS, EDGE + c + 4, y0, c, pad, btn), ...column(TRIM, EDGE + 2 * c + 8, y0, c, pad, btn), rudder: [mx, y1 - MIN, mw, MIN],
+      ...row(["brakeL", "brakes", "brakeR"], mx, y1 - 2 * MIN - GAP, mw, MIN), lock: [bx, y1 - 2 * MIN - 4, 56, MIN], more: [bx, y1 - MIN, 56, MIN], yoke: [rx, y0, pad, pad] };
+  },
+  upright({ w, h, pad, glare }) {
+    const c = 52, y1 = h - EDGE, room = y1 - glare, px = w - EDGE - pad, rx = w - EDGE - c, mx = EDGE + c + GAP, mw = px - GAP - mx;
+    const col = clamp(room - pad - 2 * GAP - 2 * MIN - 4, 3 * MIN, 148), thr = clamp(room - col - GAP, 120, 210), ly = y1 - pad - GAP - 2 * MIN - 4;
+    return { throttle: [EDGE, y1 - thr, c, thr], ...column(FLAPS, EDGE, y1 - thr - GAP - col, c, col, MIN), rudder: [mx, y1 - MIN, mw, MIN], ...row(["brakeL", "brakes", "brakeR"], mx, y1 - 2 * MIN - GAP, mw, MIN),
+      ...column(TRIM, rx, ly - GAP - col, c, col, MIN), lock: [rx, ly, c, MIN], more: [rx, ly + MIN + 4, c, MIN], yoke: [px, y1 - pad, pad, pad] };
+  },
+};
