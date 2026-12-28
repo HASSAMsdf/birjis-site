@@ -128,6 +128,8 @@ export function createLayout(P, controls, opts = {}) {
     return null;
   }
   const copies = (c) => (c.art === "pedals" ? 2 : c.also_at ? 2 : 1);
+  // how far the knob of a push-pull element stands off its hole when it is pulled out (m); 0 for every other element
+  const travel = (c) => (!String(c.art).startsWith("pull") ? 0 : c.positions && c.positions.push_pull ? v("eng.throttle_travel_in") * 0.0254 : v("ck.pull_travel_m"));
 
   // yoke geometry: the shaft leaves the panel at (at.u, ck.yoke_v); the wheel sits ck.yoke_z towards the pilot
   const yokeV = v("ck.yoke_v"), yokeZ = v("ck.yoke_z"), [yokeW, yokeHorn, yokeGrip] = v("ck.yoke_size");
@@ -416,7 +418,7 @@ export function createLayout(P, controls, opts = {}) {
     P, s, top, eye, rows, byId, cabin, PANEL_W, PANEL_H,
     get variant() { return variant; },
     setVariant(vr) { const n = vr === "2023+" ? "2023+" : "2017-2022"; if (n === variant) return false; variant = n; repaint(); return true; },
-    inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, mountOf, yoke, pedals, bezelOf,
+    inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, travel, mountOf, yoke, pedals, bezelOf,
     flapDetentV(c, i) { const r = rect(c); return r[1] - r[3] / 2 + FLAP_TOP + i * FLAP_STEP; },
     flapIndicatorV(c, deg) { const r = rect(c), pos = Array.isArray(c.positions) ? c.positions : [0]; const lastDeg = Number(pos[pos.length - 1]) || 1, steps = pos.length - 1 || 1; return r[1] - r[3] / 2 + FLAP_TOP + (Math.max(0, Math.min(lastDeg, Number(deg) || 0)) / lastDeg) * steps * FLAP_STEP; },
     presets,

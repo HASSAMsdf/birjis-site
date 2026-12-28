@@ -124,6 +124,8 @@ const POWER_AFTER_ENGINE = new Set((CHECKLISTS.groups || []).flatMap((g) => g.li
 const isMet = (e, sw) => (e.all ? e.all.every((x) => isMet(x, sw)) : sw[e.sw] === e.is);
 const HOTS = new Map((CK.hotspots || []).map((h) => [h.id, h]));
 const FLY_HITS_MS = 100;    // UI: in flight the hit buttons follow the moving yoke at most this often (ms; ق144)
+// what moves in the picture with its own state: the wheels (and the keys on them) and the push-pull knobs, whose buttons move with them
+const MOVERS = ["ctl.yoke", ...ROWS.filter((c) => String(c.art).startsWith("pull")).map((c) => c.state_key)];
 const FLY_HEAD_UP_DEG = 8;  // UI: in flight the eye starts with the head raised this much from the PFD, to see out (ق142)
 // UI: the cockpit's two lights (cockpit3d.js) at each time of day, a share of their day intensity (ق164): dim enough at night
 // that the airfield lights and the displays stand out, light enough that the controls stay readable
@@ -955,7 +957,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.drawer || !dockBusy()) { if (dockAt) { dockAt = null; for (const k of ["--dx", "--dy", "--dw", "--dh"]) st.removeProperty(k); delete dockEl.dataset.at; } return; }
     const ids = S.ui.sheetIds || (S.ui.cardId != null ? [S.ui.cardId] : []);
     const spot = S.spotter && S.spotter.on ? S.spotter.rect : null;   // a lesson's lit elements and their line, where the camera leaves them
-    const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false) : [];
+    const rs = ids.length ? cockpit.screenRects(camera, w, h).filter((r) => ids.includes(r.id) && r.visible !== false).map((r) => r.reach || r) : [];   // a push-pull knob: all of its travel
     const x0 = Math.max(0, Math.min(...rs.map((r) => r.x))), y0 = Math.max(0, Math.min(...rs.map((r) => r.y)));
     const rect = spot || (rs.length ? { x: x0, y: y0, w: Math.min(w, Math.max(...rs.map((r) => r.x + r.w))) - x0, h: Math.min(h, Math.max(...rs.map((r) => r.y + r.h))) - y0 } : null);
     const key = `${ids.join(" ")}${spot ? ` spot ${S.spotter.at}` : ""}`, over = (b) => rect && rect.x < b.x + b.w && b.x < rect.x + rect.w && rect.y < b.y + b.h && b.y < rect.y + rect.h;
@@ -1997,8 +1999,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (Object.values(flags).some(Boolean)) changed = true;
     }
     lap("displays");
-    const ys = JSON.stringify(sys.sw["ctl.yoke"] || null);
-    if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke move with it
+    const ys = JSON.stringify(MOVERS.map((k) => sys.sw[k] ?? null));
+    if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke and the push-pull knobs move with it
     if (v.drawCockpit && (S.relayout || moving)) { relayoutHits(); S.hitsAt = now; }
     lap("hits");
     // (7) the sound: what each voice should do now (audio.js soundParams, the same drained events as the toasts); silent while paused

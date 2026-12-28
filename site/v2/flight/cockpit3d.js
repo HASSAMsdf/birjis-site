@@ -9,7 +9,8 @@
 //   cp.markDirty(displays.tick(now, view))  uploads only the screens that were redrawn
 //   cp.setVariant("2017-2022" | "2023+")    the standby instruments of each variant (repaints the panel)
 //   cp.setHighlight(ids, kind)              kind "select" | "step" | "ok" | "no"; [] clears that kind. Priority no > ok > select > step
-//   cp.screenRects(camera, cssW, cssH)      [{ id, x, y, w, h, visible, copy }] CSS px, one per drawn copy (yoke and pedals: 2)
+//   cp.screenRects(camera, cssW, cssH)      [{ id, x, y, w, h, visible, copy }] CSS px, one per drawn copy (yoke and pedals: 2); a push-pull
+//                                           knob where it stands now, with `reach` { x, y, w, h } = all of its travel (its card keeps clear of it)
 //   cp.pick(ndcX, ndcY, camera)             the id under that point, or null
 //   cp.repaint()                            after the canvas font has loaded
 //   cp.lightLevels()                        the levels of lights.js now (panel, ped, stby, chart, disp) and the point lights' intensities
@@ -203,10 +204,9 @@ export function createCockpit(opts = {}) {
   // ---- numbers
   const keyDepth = v("ck.key_depth"), keyTravel = v("ck.key_travel"), tilt = v("ck.rocker_tilt_deg") * D2R;
   const [knobH, outerH] = v("ck.knob_h"), clickRad = v("ck.knob_click_deg") * D2R, rangeRad = v("ck.knob_range_deg") * D2R;
-  const pullTravel = v("ck.pull_travel_m"), cbPop = v("ck.breaker_pop_m"), ignDeg = v("ck.ignition_deg"), fsDeg = v("ck.fuel_selector_deg");
+  const cbPop = v("ck.breaker_pop_m"), ignDeg = v("ck.ignition_deg"), fsDeg = v("ck.fuel_selector_deg");
   const trimTurns = v("ck.trim_wheel_turns"), bezelDepth = v("ck.bezel_depth");
   const yokeHub = v("ck.yoke_hub"), yokeShaftD = v("ck.yoke_shaft_d"), pedalArm = v("ck.pedal_arm"), [capDepth, roundH] = v("ck.pull_cap"), pullShaftD = v("ck.pull_shaft_d"), [flapT, flapZ] = v("ck.flap_handle");
-  const throttleTravel = v("eng.throttle_travel_in") * 0.0254;
   const minV = has("sys.device_min_v") ? v("sys.device_min_v") : 0;
 
   // ---- the static paint as textures
@@ -440,6 +440,8 @@ export function createCockpit(opts = {}) {
     if (n === 3) { const name = c.positions[st.idx], bottom = c.momentary_to ? Object.keys(c.momentary_to)[0] : c.positions[2]; return name === c.default ? 0 : name === bottom ? tilt : -tilt; }
     return 0;
   }
+  // how far a push-pull knob stands off its hole now (m): the drawing, the pick box and the hit area read the same (review eyes3)
+  const pullOf = (c, st) => L.travel(c) * (c.positions && c.positions.push_pull ? 1 - (st.frac ?? 0) : st.frac !== undefined ? st.frac : st.idx === 1 ? 1 : 0);
   // a slot's matrix in its element's frame (or, for the yoke and the pedals, in the cockpit frame)
   function localOf(e, sl, st) {
     const c = e.c, f = e.frames[sl.copy] || e.frames[0], w = f.w, h = f.h, k = f.k, role = sl.role;
@@ -458,10 +460,7 @@ export function createCockpit(opts = {}) {
       }
       case "socket": return mul(T(0, 0, 0.0002), S(w * 0.94, h * 0.94, 0.0003));
       case "pull": case "pullRound": case "pullShaft": {
-        let pull = 0;
-        if (c.positions && c.positions.push_pull) pull = (1 - (st.frac ?? 0)) * throttleTravel;
-        else if (st.frac !== undefined) pull = st.frac * pullTravel;
-        else if (Array.isArray(c.positions)) pull = st.idx === 1 ? pullTravel : 0;
+        const pull = pullOf(c, st);
         if (role === "pullShaft") return pull > 1e-4 ? S(pullShaftD, pullShaftD, pull + 0.002) : ZERO.clone();
         if (role === "pullRound") return mul(T(0, 0, pull), S(w, w, roundH));
         return mul(T(0, 0, pull), S(w, h, capDepth));
@@ -508,13 +507,18 @@ export function createCockpit(opts = {}) {
     pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.025, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: 0.035, trim_wheel: 0.02, fuel_selector: 0.02, mic: 0.02,
     screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });
-  function boxesOf(e, copy) {
+  function boxesOf(e, copy, st) {
     const c = e.c, f = e.frames[copy];
     if (c.art === "yoke") { if (yokesHidden) return []; const ym = yokeM(copy); return yokeParts(yokeInfo.width, yokeInfo.horn, yokeInfo.grip, yokeHub).map((q) => mkBox(mul(ym, partMatrix(q)), q.s.map((x) => x / 2))); }
     if (c.art === "pedals") return e.slots.filter((sl) => sl.copy === copy).map((sl) => mkBox(mul(sl.matrix, T(0, pedInfo.h / 2, 0)), [pedInfo.w / 2, pedInfo.h / 2, 0.01]));
     if (!f) return [];
-    const d = c.art && c.art.startsWith("pullknob") ? 0.02 : DEPTH[c.art] ?? 0.006;
-    return [mkBox(mul(baseOf(e, copy), T(0, 0, d / 2)), [f.w / 2, f.h / 2, d / 2])];
+    const pull = pullOf(c, st), knob = capBox(e, copy, pull);
+    return pull > 1e-4 ? [knob, mkBox(mul(baseOf(e, copy), T(0, 0, pull / 2)), [pullShaftD / 2, pullShaftD / 2, pull / 2])] : [knob];   // pulled out: the knob where it is, and its shaft
+  }
+  // the box of an element's face, standing `out` metres off the panel
+  function capBox(e, copy, out) {
+    const c = e.c, f = e.frames[copy], d = c.art && c.art.startsWith("pullknob") ? 0.02 : DEPTH[c.art] ?? 0.006;
+    return mkBox(mul(baseOf(e, copy), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
   }
   const dirtyKinds = new Set();
   const onYoke = (e) => e.c.art === "yoke" || !!e.mount;
@@ -524,7 +528,7 @@ export function createCockpit(opts = {}) {
       else { sl.matrix.multiplyMatrices(baseOf(e, sl.copy), localOf(e, sl, st)); sl.hidden = false; }
       kinds[sl.kind].mesh.setMatrixAt(sl.i, sl.role === "glow" && !lampState.get(e.id + "glow") ? ZERO : sl.matrix); dirtyKinds.add(sl.kind);
     }
-    for (let k = 0; k < e.copies; k++) e.boxes[k] = e.ok && !(yokesHidden && onYoke(e)) ? boxesOf(e, k) : [];
+    for (let k = 0; k < e.copies; k++) e.boxes[k] = e.ok && !(yokesHidden && onYoke(e)) ? boxesOf(e, k, st) : [];
   }
 
   // lamps: key bars always shown (dark when off), the other keys' lamps only when lit, the STBY BATT test lamp, the ELT annunciator
@@ -703,17 +707,22 @@ export function createCockpit(opts = {}) {
     _vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(group.matrixWorld);
     _inv.copy(group.matrixWorld).invert();
     const cam = camera.getWorldPosition(new THREE.Vector3()).applyMatrix4(_inv), yb = yokeBoxes(), out = [];
+    // where boxes are on the screen: what they span, and how many of their n corners lie behind the camera
+    const extent = (list) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = 0, n = 0;
+      for (const b of list) for (const q of CORNERS) {
+        _v3.set(q[0] * b.h[0], q[1] * b.h[1], q[2] * b.h[2]).applyMatrix4(b.m); _v4.set(_v3.x, _v3.y, _v3.z, 1).applyMatrix4(_vp); n++;
+        if (_v4.w <= 1e-6) { behind++; continue; }
+        const x = ((_v4.x / _v4.w + 1) / 2) * cssW, y = ((1 - _v4.y / _v4.w) / 2) * cssH;
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+      return { x0, y0, x1, y1, behind, n };
+    };
     for (const e of elements) {
       if (!e.ok) continue;
       for (let k = 0; k < e.copies; k++) {
         const bx = e.boxes[k] || []; if (!bx.length) continue;
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = 0, n = 0;
-        for (const b of bx) for (const q of CORNERS) {
-          _v3.set(q[0] * b.h[0], q[1] * b.h[1], q[2] * b.h[2]).applyMatrix4(b.m); _v4.set(_v3.x, _v3.y, _v3.z, 1).applyMatrix4(_vp); n++;
-          if (_v4.w <= 1e-6) { behind++; continue; }
-          const x = ((_v4.x / _v4.w + 1) / 2) * cssW, y = ((1 - _v4.y / _v4.w) / 2) * cssH;
-          x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
-        }
+        const { x0, y0, x1, y1, behind, n } = extent(bx);
         const cen = new THREE.Vector3().setFromMatrixPosition(bx[0].m);
         if (bx.length > 1) { cen.set(0, 0, 0); for (const b of bx) cen.add(new THREE.Vector3().setFromMatrixPosition(b.m)); cen.multiplyScalar(1 / bx.length); }
         if (behind === n) { out.push({ id: e.id, x: 0, y: 0, w: 0, h: 0, visible: false, copy: k }); continue; }
@@ -726,7 +735,9 @@ export function createCockpit(opts = {}) {
           for (const { k: yk, bx: ybx } of yb) { if (e.mount && e.mount.yoke === yk) continue; for (const b of ybx) if (rayBox(cam, d, b) < dist - 0.01) { occluded = true; break; } if (occluded) break; }
         }
         const onScreen = x1 > 0 && y1 > 0 && x0 < cssW && y0 < cssH;
-        out.push({ id: e.id, x: x0, y: y0, w: x1 - x0, h: y1 - y0, visible: behind === 0 && facing && !occluded && onScreen, copy: k });
+        const rec = { id: e.id, x: x0, y: y0, w: x1 - x0, h: y1 - y0, visible: behind === 0 && facing && !occluded && onScreen, copy: k }, far = L.travel(e.c);
+        if (far) { const q = extent([capBox(e, k, 0), capBox(e, k, far)]); if (!q.behind) rec.reach = { x: q.x0, y: q.y0, w: q.x1 - q.x0, h: q.y1 - q.y0 }; }
+        out.push(rec);
       }
     }
     return out;
