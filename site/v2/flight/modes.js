@@ -34,7 +34,7 @@ import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
-export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
+export const MODE_AR = { explore: "شرح الأجهزة", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
 export const QUIZ_N = 10;
 export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
@@ -394,7 +394,8 @@ export function createModes(o = {}) {
     if (i < 0 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     e.preventDefault();
     const d = (e.key === "ArrowLeft") === (getComputedStyle(root.querySelector(".fl-mtabs")).direction === "rtl") ? 1 : -1;
-    tabs[(i + d + tabs.length) % tabs.length].focus();
+    const shown = tabs.filter((t) => t.offsetParent || t === tabs[i]);   // the page shows no tab for what the bar's switch holds (flight.css)
+    shown[(shown.indexOf(tabs[i]) + d + shown.length) % shown.length].focus();
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button");
