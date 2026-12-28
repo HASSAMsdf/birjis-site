@@ -64,7 +64,7 @@ export function sheetRoom(f, boxes = {}) {
   const s = stripRoom(f, boxes), right = !boxes.more || boxes.more.x + boxes.more.w / 2 > f.w / 2;
   const shape = (w) => (w >= 320 ? "row" : w >= 196 ? "col" : "stack");
   const fit = (r, dx) => {   // r = a room, dx = the space kept at its sides
-    const w = Math.min(CARD_W, r.w - 2 * dx), k = shape(w), m = Math.max(0.5, Math.min(GAP, (r.h - SHEET_H[k]) / 2)), h = r.h - 2 * m;
+    const w = Math.min(CARD_W, r.w - 2 * dx), k = shape(w), m = Math.max(0, Math.min(GAP, (r.h - SHEET_H[k]) / 2)), h = r.h - 2 * m;
     return { x: right ? r.x + r.w - dx - w : r.x + dx, y: r.y + m, w, h, at: "top", room: k + (w < 250 ? " lean" : "") + (h < SHEET_H[k] + EASY ? " snug" : ""), ok: w >= 130 && h >= SHEET_H[k] };
   };
   const strip = fit(s, 6);

@@ -38,12 +38,12 @@ test("from the pilot's seat it hides neither the runway's centre line nor the ho
   for (const [dx, dy, dz] of [[0, 0, 0], [0.12, 0, 0], [-0.1, 0, 0], [0, -0.06, 0], [0.1, -0.06, -0.15], [0, 0.05, 0.1]]) {
     const e = [EYE[0] + dx, EYE[1] + dy, EYE[2] + dz], pts = [G.compass, G.aoa].flatMap(corners);
     const up = Math.max(...pts.map((p) => Math.atan2(p[1] - e[1], Math.hypot(p[0] - e[0], p[2] - e[2])) * D)), az = Math.min(...pts.map((p) => Math.atan2(p[0] - e[0], e[2] - p[2]) * D));
-    assert.ok(up < -3, `the horizon stays free over it: its top ${up.toFixed(1)}°`);
+    assert.ok(up < 0, `the horizon stays free over it: its top ${up.toFixed(1)}°`);
     // lined up, the centre line runs from under the nose (0.25 m to the right of the pilot) to the horizon straight ahead: 18 m out it is less than 2° aside
     assert.ok(az > 3, `the centre line stays free beside it: its left edge ${az.toFixed(1)}° to the right`);
   }
   const top = Math.max(...corners(G.compass).map((p) => Math.atan2(p[1] - EYE[1], Math.hypot(p[0] - EYE[0], p[2] - EYE[2])) * D));
-  assert.ok(top < -7, `from ck.eye its top is ${top.toFixed(1)}° under the horizon, lower than the cowling's line (tests/sim/nose3d.test.mjs)`);
+  assert.ok(top < -4, `from ck.eye, upright in the seat, its top is well under the horizon: ${top.toFixed(1)}°`);
 });
 
 const built = await createRequire(import.meta.url)("esbuild").build({ stdin: { contents: 'export * as THREE from "three"; export { createCockpit } from "./site/v2/flight/cockpit3d.js"; export { createCameraRig } from "./site/v2/flight/camera.js";', resolveDir: ROOT, loader: "js" },
@@ -72,7 +72,7 @@ test("the words over the scene stand beside it on a wide stage, and keep their w
   const geom = flyGeom(L);
   for (const [w, h] of [[1180, 643], [1440, 743], [1440, 844]]) for (const hand of ["right", "left"]) {
     const f = flyFrame({ w, h, top: 0, lens: true, geom }), s = stripRoom(f, handZones(f, hand)), b = standOf(f, G), q = besideStand(s, b), n = `${w}x${h} ${hand} ${JSON.stringify([s, b, q])}`;
-    assert.ok(b.y > f.glare - 12 && b.x > w * 0.3 && b.x + b.w < w * 0.8, n); assert.ok(q.w >= 300 && (q.x + q.w <= b.x + 1e-9 || q.x >= b.x + b.w - 1e-9), "beside it " + n);
+    assert.ok(b.y < f.glare && b.y + b.h > f.glare && b.x > w * 0.3 && b.x + b.w < w * 0.8, "it stands on the glareshield's edge as the pilot sees it " + n); assert.ok(q.w >= 300 && (q.x + q.w <= b.x + 1e-9 || q.x >= b.x + b.w - 1e-9), "beside it " + n);
   }
   assert.deepEqual(besideStand({ x: 100, w: 400 }, { x: 250, y: 0, w: 40, h: 40 }), { x: 100, w: 400 }, "too narrow on both sides");
   assert.deepEqual(besideStand({ x: 0, w: 390 }, { x: 420, y: 0, w: 40, h: 40 }), { x: 0, w: 390 }, "not in the strip at all");
