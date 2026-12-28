@@ -37,6 +37,16 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
   }
 });
 
+// IM 172S NAV III, Supplement 3 p.S3-6 and Figure 7-2 item 6: the A/P DISC / TRIM INT switch is on the pilot's (left) wheel, and only there
+test("the autopilot's disconnect switch is on the pilot's wheel with the trim halves and CWS, on none of them and not over the hub", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" }), byId = new Map(CONTROLS.controls.map((c) => [c.id, c])), d = byId.get("ap_disc"), f = L.frame(d), hub = P.v("ck.yoke_hub"), at = L.yoke(0).hub;
+  assert.equal(L.mountOf(d).yoke, 0); assert.equal(d.group, "wheel_left"); assert.ok(!d.also_at, "one switch, no copy on the right wheel");
+  for (const id of ["met_trim_a", "met_trim_b", "cws", "ptt_left"]) assert.equal(L.mountOf(byId.get(id)).yoke, 0, id);
+  const apart = (a, b) => Math.abs(a.p[0] - b.p[0]) >= (a.w + b.w) / 2 || Math.abs(a.p[1] - b.p[1]) >= (a.h + b.h) / 2;
+  for (const c of CONTROLS.controls) if (c !== d && (L.mountOf(c) || {}).yoke === 0) assert.ok(apart(f, L.frame(c)), `it lies over ${c.id}`);
+  assert.ok(apart(f, { p: at, w: hub[0], h: hub[1] }), "it lies over the hub");
+});
+
 test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys; the MFD view of B5)", () => {
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
@@ -163,7 +173,7 @@ test("a zoom never mixes a wheel with the panel behind it (decision ق56): one z
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant });
     const keysOn = (k) => CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && L.mountOf(c).yoke === k).map((c) => c.id);
-    assert.ok(keysOn(0).length >= 4 && keysOn(1).length >= 2, `${variant}: the wheel keys ${keysOn(0)} / ${keysOn(1)}`);
+    assert.ok(keysOn(0).length >= 5 && keysOn(1).length >= 1, `${variant}: the wheel keys ${keysOn(0)} / ${keysOn(1)}`);
     // the cluster a tap on the wheel gave at 360x800 in the review: the wheel, panel elements behind it and the keys
     const panel = ["hour_meter", "cb_avn1_pfd", "outlet_12v", "cb_ess_stby_batt", "aux_jack", "avn_bus2", "avn_bus1"].filter((id) => L.byId.get(id) && L.inVariant(L.byId.get(id)));
     const z = zoomSets(["yoke", ...panel, "ptt"], L);

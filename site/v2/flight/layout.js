@@ -119,7 +119,7 @@ export function createLayout(P, controls, opts = {}) {
   }
   const inRect = (r, u, vv) => u >= r[0] && u <= r[0] + r[2] && vv >= r[1] && vv <= r[1] + r[3];
   const bezelOf = (u, vv) => BEZELS.find((b) => (!b.variant || b.variant === variant) && inRect(b.r, u, vv));
-  // the yoke copies: elements whose centre lies in a yoke's flat rect are mounted on that yoke (AP/TRIM DISC, PTT)
+  // the yoke copies: elements whose centre lies in a yoke's flat rect are mounted on that yoke (the pilot's keys, the right wheel's PTT)
   const yokeRow = rows.find((c) => c.art === "yoke");
   const yokeRects = yokeRow ? [rect(yokeRow, 0), yokeRow.also_at ? rect(yokeRow, 1) : null].filter(Boolean) : [];
   function mountOf(c) {
