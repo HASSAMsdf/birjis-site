@@ -7,7 +7,7 @@
 //   - line: a text the server sends without its English stays Arabic, lang="ar" dir="rtl", and only then the drawer says so, once
 //   - look 390x844, 844x390, 1180x820, 1440x900: nothing of the page is wider than the screen, the bar's buttons are inside it and at
 //     least 44 px, the dock floats where it does in Arabic, the open drawer and the scene do not overlap
-//   - alone: the page alone reads the app's stored language; its start page and lists are English then
+//   - alone: the page alone reads the app's stored language; its start page and lists are English then, a visitor's locks too
 //   - cost: the observer's own time in five seconds of the takeoff run, per frame drawn, under 1 ms
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1 (tests/lib/flight_stubs.cjs: placeholder texts, never the subscriber's).
 // usage: node tests/flight_i18n_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, I18N_ONLY=words,fly,lists,line,look,alone,cost)
@@ -45,18 +45,18 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   // every mission with a grade, so every one is open
   const SEED = { lessons: {}, parts: [], badges: [], days: [], flight: { v: 1, missions: Object.fromEntries(J('data/missions.json').missions.map((m) => [m.id, { best: 'C', points: 70, n: 1, hobbs_h: 0, air_h: 0, landings: 0 }])), total: { n: 13, hobbs_h: 1.5, air_h: 1, landings: 2 }, last: [] } };
 
-  async function open(w, h, { touch = false, modes = MODES, seed = {}, init = null, motion = 'reduce' } = {}) {
+  async function open(w, h, { touch = false, modes = MODES, seed = {}, init = null, motion = 'reduce', me = PAID_ME } = {}) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch, deviceScaleFactor: 1, reducedMotion: motion });
     const pg = await ctx.newPage(); pg._errs = []; pg._tag = `${w}x${h}`;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
     const json = (body) => (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-    await pg.route('**/api/auth/me', json(PAID_ME)); await pg.route('**/api/progress', json({ lessons: {}, parts: [], badges: [], days: [] })); await pg.route('**/api/cockpit/1', json({ modes, facts: {} }));
+    await pg.route('**/api/auth/me', json(me)); await pg.route('**/api/progress', json({ lessons: {}, parts: [], badges: [], days: [] })); await pg.route('**/api/cockpit/1', json({ modes, facts: {} }));
     await pg.addInitScript((kv) => { for (const [k, v] of Object.entries(kv)) try { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch {} }, seed);
     await pg.addInitScript(LEFT);
     if (init) await pg.addInitScript(init);
     await pg.goto(U + SOLO);
-    await pg.waitForFunction(() => window.__ck && window.__flight && window.__flight.paid, null, { timeout: 30000 });
+    await pg.waitForFunction((paid) => window.__ck && window.__flight && (window.__flight.paid || !paid), me === PAID_ME, { timeout: 30000 });
     return pg;
   }
   // every Arabic text and label of the page that is not left alone on purpose: [text]
@@ -226,6 +226,11 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
     for (const s of ['#missions', '#logbook']) { await pg.evaluate((x) => { location.hash = x; }, s); await pg.waitForTimeout(300); await none(pg, `the page’s own ${s}`); }
     await go(pg, { view: 'explore' }); await none(pg, 'the scene opened from it');
     await closed(pg);
+    // a visitor: the scene, the modes that need a code, the lists
+    const pv = await open(1180, 820, { seed: { 'birjis-lang': 'en' }, me: { user: null, config: {} } }); await go(pv, { view: 'explore' }); await drawer(pv, true); await none(pv, 'a visitor’s «استكشاف»');
+    for (const m of ['quiz', 'sim', 'fail']) { await mode(pv, m); await none(pv, `a visitor’s ${m}`); } await shot(pv, 'visitor-en');
+    for (const o of ['scenarios', 'missions', 'logbook']) { await pv.evaluate((x) => window.__flight.over(x), o); await none(pv, `a visitor’s ${o}`); }
+    await pv.evaluate(() => window.__flight.over('lock', 'الراديو')); await none(pv, 'the lock over the scene'); await shot(pv, 'lock-en'); await closed(pv);
     const p2 = await open(1180, 820); ok(await lang(p2) === 'ar', '1180x820: alone with no stored language: Arabic'); await closed(p2);
   }
 
