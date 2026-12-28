@@ -776,7 +776,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     onCardClose: () => { S.selected = null; if (!S.sheetSel) litNow(); placeDock(); S.dirty = true; } });
   // the modes open a tapped element's card, except where only the short line shows
   const modesUI = Object.create(S.ui, { card: { value: (id, sy) => (lineOnly(id) ? null : S.ui.card(id, sy)) } });
-  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  // and what a mode brings near (a checklist's step) is seen from the seat, wherever the camera was
+  const seatRig = { setPreset: (...a) => { toSeat(); return rig.setPreset(...a); } };
+  S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig: seatRig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
   // a mode chosen in a low drawer (a phone on its side) comes in sight: half the drawer at least, or all of it when it is shorter
   modesEl.addEventListener("click", (e) => {
     if (!e.target.closest("[data-m]")) return;
@@ -909,7 +911,11 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function setView(v) {
     const was = S.view;
     if (v === was) return;
-    if (was === "fly") { S.playerPause = loop.paused; toSeat(); endHold(); }
+    // the bar's views are seen from the seat, the walk-around left too; a mission's, not done yet, opens again with «طيران» (missionFrame)
+    const walking = was === "fly" && S.mis && S.walkUI && S.walkUI.isOpen && !S.walk.result().complete;
+    if (was === "fly") { S.playerPause = loop.paused; endHold(); }
+    if (walking) { walkClose(false, false); S.wantWalk = true; }
+    toSeat();
     S.view = v; app.dataset.view = v;
     for (const b of app.querySelectorAll(".fl-views [data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
     if (!S.crash && !S.db) { if (v === "fly" && S.playerPause) loop.pause(); else loop.resume(); }
@@ -1070,7 +1076,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // a lesson's elements (contract §2 hl, panel): framed, outlined, the first one's card open (spot.js)
   S.spotter = null;
   S.spot = (ids, panel) => {
-    if (S.view === "fly" && ids.length) toSeat();
+    if (ids.length || panel) { toSeat(); closeSettings(); S.ctl.closeSheet(); if (S.radioOpen && small()) radioClose(false); }
     if (!S.spotter) S.spotter = createSpot({ layout: cockpit.layout, rig, hits: S.hits, displays, stage, ui: S.ui });
     let r = null;
     try { r = S.spotter.show(ids, panel); } catch (e) { console.error("flight: the lesson's elements could not be shown", e); }

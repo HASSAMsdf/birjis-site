@@ -12,8 +12,9 @@
 //   - no WebGL, and WebGL lost while the cockpit is open: a plain message, «أعد المحاولة» and the lessons' link; the app hears lost
 //   - the logbook: a free flight is in it as soon as the app hides the cockpit, the page goes away or the list opens, once, and it is the
 //     same entry when it goes on after; a cockpit that never flew writes nothing; hidden before the sign-in answer, no flight starts
+//   - what stands in the way of a route: the walk-around's camera comes back to the seat for a lesson's element, the checklist and its steps, and a mission's walk-around opens again in «طيران»
 // Stubs: /api/auth/me, /api/progress, /api/cockpit/1. Frame times under SwiftShader are not GPU numbers.
-// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log)
+// usage: node tests/flight_embed_test.js  (FLIGHT_SITE=<dist/site>, FLIGHT_SHOTS=<dir>, EMBED_ONLY=main,sizes,visitor,lost,log,routes)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { PAID_ME } = require('./lib/ck_page.cjs'), { views, targets } = require('./lib/ck_drive.cjs');
@@ -41,7 +42,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
   const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
-  async function open(w, h, touch, { paid = true, init = null, signIn = null } = {}) {   // signIn: a promise the sign-in answer waits for
+  async function open(w, h, touch, { paid = true, init = null, signIn = null, modes = null } = {}) {   // signIn: a promise the sign-in answer waits for
     const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const pg = await ctx.newPage(); pg._errs = []; pg._touch = touch; pg._tag = `${w}x${h}`;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
@@ -49,7 +50,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     const json = (body, status = 200) => (r) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     await pg.route('**/api/auth/me', async (r) => { if (signIn) await signIn; return json(paid ? PAID_ME : { user: null, config: {} })(r); });
     await pg.route('**/api/progress', json({ lessons: {}, parts: [], badges: [], days: [] }));
-    await pg.route('**/api/cockpit/1', paid ? json({ modes: null, facts: {} }) : json({ error: 'signin' }, 401));
+    await pg.route('**/api/cockpit/1', paid ? json({ modes, facts: {} }) : json({ error: 'signin' }, 401));
     if (init) await pg.addInitScript(init);
     await pg.goto(U + '/__host');
     await attach(pg);
@@ -287,6 +288,34 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(await show(late, { view: 'fly' }) && !(await state(late)).held, 'asked again after it: the flight opens');
     ok(!late._errs.length, `the late answer: no console or page error ${late._errs.slice(0, 3).join(' | ')}`);
     await late.context().close();
+  }
+
+  // ---------------------------------------------------------------- what is asked for is what shows
+  if (runs('routes')) {
+    const step = (id, i) => ({ panels: ['nxi', 'classic'], hotspots: { nxi: id, classic: id }, phase_ar: 'مرحلة تجريبية', step_ar: `خطوة تجريبية ${i + 1}`, step_en: `Placeholder step ${i + 1}` });   // no real words here
+    const pg = await open(844, 390, true, { modes: { checklist: ['fuel_selector', 'flap_lever_indicator', 'ignition_switch'].map(step) } }), t = pg._tag;
+    const now = () => E(pg, () => { const F = window.__flight, s = window.__ck.state(), on = (q) => { const e = document.querySelector(q); return !!e && !e.hidden && e.getClientRects().length > 0; };
+      return { view: s.view, start: s.start, mission: s.mission, held: s.held, paused: s.paused, crash: on('.fl-crash'), db: on('.fl-debrief'), bar: !document.querySelector('.fl-bar').inert, card: F.state().card, cam: F.state().fly.cam, walk: !!(F.walk && F.walk.isOpen), over: F.over(), drawer: F.drawer(), preset: F.state().preset, rpm: Math.round(F.sys.out.eng.rpm), hint: on('.fl-shint') ? document.querySelector('.fl-shint').textContent : '' }; });
+    // ---- a mission's walk-around: a look at «استكشاف» and back
+    const walk = (on) => until(pg, (o) => !!(window.__flight.walk && window.__flight.walk.isOpen) === o, on, 15000);
+    await show(pg, { view: 'fly', mission: 'm0_walkaround' }); ok(await walk(true), `${t}: the walk-around mission opens outside`);
+    await press(pg, '.fl-views [data-view="explore"]'); await pg.waitForTimeout(300); const w0 = await now(), w0t = await E(pg, () => { const e = document.querySelector('.fl-toast'); return e.hasAttribute('data-on') ? e.textContent : ''; });
+    await press(pg, '.fl-views [data-view="fly"]'); const back = await walk(true), w1 = await now();
+    ok(!w0.walk && w0.cam === 'cockpit' && !/لم تكتمل/.test(w0t) && back && w1.view === 'fly' && w1.cam === 'chase' && w1.mission === 'm0_walkaround', `${t}: «استكشاف» goes to the seat («${w0t}»), «طيران» back to the walk-around ${JSON.stringify(w1)}`);
+
+    // ---- the walk-around open, and something of the seat asked for
+    await show(pg, { view: 'explore', start: 'ramp_cold' });
+    const walkIn = async (v) => { await show(pg, { view: v }); await E(pg, () => window.__flight.walk.open()); await walk(true); };
+    await walkIn('explore'); await show(pg, { view: 'explore', hl: ['flap_lever_indicator'] }); await pg.waitForTimeout(500); const e0 = await now();
+    ok(!e0.walk && e0.cam === 'cockpit' && e0.card === 'flaps', `${t}: a lesson's element during the walk-around: from the seat ${JSON.stringify(e0)}`);
+    await walkIn('explore'); await press(pg, '.fl-views [data-view="check"]'); await pg.waitForTimeout(400); const e1 = await now();
+    ok(!e1.walk && e1.cam === 'cockpit' && e1.view === 'check', `${t}: «قائمة الفحص» during the walk-around: from the seat ${JSON.stringify(e1)}`);
+    await walkIn('check'); if (!(await now()).drawer) { await press(pg, '[data-panel]'); await until(pg, () => window.__flight.drawer(), null, 5000); }
+    await press(pg, '.fl-modebox [data-ck-next]'); await pg.waitForTimeout(400); const e2 = await now();
+    ok(!e2.walk && e2.cam === 'cockpit', `${t}: the checklist's next step during the walk-around: from the seat ${JSON.stringify(e2)}`);
+
+    ok(!pg._errs.length, `${t}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    await pg.context().close();
   }
 
   // ---------------------------------------------------------------- no WebGL, and WebGL lost
