@@ -323,7 +323,7 @@ const ok = (c, m) => { (c ? oks : fails).push(m); console.log(c ? 'ok  ' : 'FAIL
     ok(clear(k3) && k3.view === 'check' && k3.drawer, `${t}: the checklist after a crash: no box over it ${JSON.stringify(k3)}`);
 
     // a pulled breaker has a mark of its own on its tile: neither pulling it nor pushing it in there is the box's way out
-    const cb = await own(pg, 'breakers', ['cb_ess_pfd'], true), tile = '.fl-sheet .fl-tile[data-id="cb_ess_pfd"]', cbs = [], x0 = (await msgs(pg, 'exit')).length;
+    const cb = await own(pg, 'eye', ['cb_ess_pfd'], true), tile = '.fl-sheet .fl-tile[data-id="cb_ess_pfd"]', cbs = [], x0 = (await msgs(pg, 'exit')).length;
     if (cb) { await pg.touchscreen.tap(cb.x, cb.y); await until(pg, (q) => document.querySelector(q), tile, 5000); for (let i = 0; i < 2; i++) { await press(pg, tile); await pg.waitForTimeout(300); cbs.push(await E(pg, () => window.__flight.sys.sw['cb.ess_pfd'])); } }
     const x1 = (await msgs(pg, 'exit')).length;
     ok(cbs.join() === 'OUT,IN' && x1 === x0, `${t}: a breaker pulled and pushed in on its tile (${cbs.join(', ')}): no exit said (${x1 - x0})`);

@@ -164,13 +164,14 @@ export function createLayout(P, controls, opts = {}) {
     const ra = rect(a, ia), rb = rect(b, ib); return !!(ra && rb && a.art !== "pedals" && b.art !== "pedals" && Math.abs(rb[0] - ra[0]) <= ra[2] / 2 && Math.abs(rb[1] - ra[1]) <= ra[3] / 2);
   };
   const SPACING_Q = 0.1;   // UI: the share of a preset's controls allowed closer than a tap target before it is split
-  function spacingOf(els) {
+  // the controls of one group do not count (one button opens them all), but in the view named after the group they do: there each is to be read
+  function spacingOf(els, view) {
     const inst = els.filter((c) => c.type !== "display").flatMap((c) => Array.from({ length: copies(c) }, (_, i) => ({ c, i, p: centre(c, i) })));
     const d = [];
     for (const a of inst) {
       let best = Infinity;
       for (const b of inst) {
-        if (b.c === a.c || (a.c.group && b.c.group === a.c.group) || holds(a.c, b.c, a.i, b.i) || holds(b.c, a.c, b.i, a.i)) continue;
+        if (b.c === a.c || (a.c.group && a.c.group !== view && b.c.group === a.c.group) || holds(a.c, b.c, a.i, b.i) || holds(b.c, a.c, b.i, a.i)) continue;
         best = Math.min(best, len(sub(a.p, b.p)));
       }
       if (Number.isFinite(best)) d.push(best);
@@ -189,7 +190,7 @@ export function createLayout(P, controls, opts = {}) {
     const nAvg = norm(els.map((c) => frame(c).n).reduce(add, [0, 0, 0]));
     const dir = norm(add(mul(norm(sub(eye, cen)), 0.65), mul(nAvg, 0.35)));
     const yokes = els.some((c) => c.art === "yoke" || mountOf(c));
-    return { name, type: "fit", target: cen, dir, points: pts, els: list, spacing: spacingOf(els), ids: list.map((e) => e.id), fov: [40, 55], yaw: [-45, 45], pitch: [-40, 40], margin: 0.06, hideYokes: !yokes, ...extra };
+    return { name, type: "fit", target: cen, dir, points: pts, els: list, spacing: spacingOf(els, name), ids: list.map((e) => e.id), fov: [40, 55], yaw: [-45, 45], pitch: [-40, 40], margin: 0.06, hideYokes: !yokes, ...extra };
   }
   function presets() {
     const out = {}, pfd = byId.get("pfd"), pfdC = pfd ? frame(pfd).p : [eye[0], top - 0.15, 0];
@@ -220,6 +221,7 @@ export function createLayout(P, controls, opts = {}) {
     flapDetentV(c, i) { const r = rect(c); return r[1] - r[3] / 2 + FLAP_TOP + i * FLAP_STEP; },
     flapIndicatorV(c, deg) { const r = rect(c), pos = Array.isArray(c.positions) ? c.positions : [0]; const lastDeg = Number(pos[pos.length - 1]) || 1, steps = pos.length - 1 || 1; return r[1] - r[3] / 2 + FLAP_TOP + (Math.max(0, Math.min(lastDeg, Number(deg) || 0)) / lastDeg) * steps * FLAP_STEP; },
     presets,
+    plateOf: (c) => { const r = c.bus && cbRows.find((q) => q.bus === c.bus); return r ? r.from_x : null; },   // the breakers stand on two plates, left and right of the wheel's column
     // the static paint: L.paint(quality) makes the two canvases and says where each cell is; L.repaint() after a variant change or once the font has
     // loaded; L.uvRect(c) and L.uvAt(cell, u, v) for the meshes; L.faces and L.edges: the painted pieces cockpit3d.js builds
     paint: (q = opts.quality || "high") => painter.paint(q), repaint: painter.repaint, uvRect: painter.uvRect, uvAt: painter.uvAt, liftAt: painter.liftAt, faces: painter.faces, edges: painter.edges, cells: painter.cells,

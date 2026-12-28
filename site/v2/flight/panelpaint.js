@@ -321,7 +321,7 @@ export function createPanelPaint(L) {
     for (const [t, u, w, s, align, turn] of WORDS) txt(t, u, w, s, { align, turn });
     if (L.variant() === "2023+" && byId.get("gi275")) { const r = rect(byId.get("gi275")); txt("STBY", r[0], r[1] + r[3] / 2 + 10, 9); }
     // the breakers' buses: the name written up the side of its row, and a bracket (IM Figure 7-2 items 31, 33, 34, 36-38; Figure 7-7)
-    for (const r of L.cbRows) { const u = r.from_x - 6, y = r.y; txt(r.label, u - 9, y - 8, 6.8, { turn: -90, maxW: 47 }); x.strokeStyle = COL.ink; x.lineWidth = 1; path([[u, y - 31], [u - 4, y - 31], [u - 4, y + 13], [u, y + 13]], false); x.stroke(); }
+    for (const r of L.cbRows) { const u = r.from_x - 6, y = r.y, y0 = Math.max(y - 31, 698), h = y + 13 - y0; txt(r.label, u - 9, y0 + h / 2, 6.8, { turn: -90, maxW: h }); x.strokeStyle = COL.ink; x.lineWidth = 1; path([[u, y0], [u - 4, y0], [u - 4, y + 13], [u, y + 13]], false); x.stroke(); }
   }
   function repaint() {
     if (!S0 || !S0.upperCanvas) return;

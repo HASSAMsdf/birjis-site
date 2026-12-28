@@ -90,8 +90,10 @@ test("a preset is split only where it must be, into at most four parts that shar
         const sorted = parts.slice().sort((a, b) => posOf(a.path, "x") - posOf(b.path, "x"));
         // no cut goes through a group of controls or between the two halves of one switch (camera.js cutsOf)
         const partOf = new Map(parts.flatMap((v) => v.ids.map((id) => [id, v.part]))), holds = new Map(parts.map((v) => [v.part, v.ids.length]));
-        for (const g of new Set(CONTROLS.controls.map((c) => c.group || c.hotspot).filter(Boolean))) {
-          const at = [...new Set(CONTROLS.controls.filter((c) => (c.group || c.hotspot) === g && partOf.has(c.id)).map((c) => partOf.get(c.id)))];
+        // (the breakers are one group on two plates, left and right of the wheel's column: Figure 7-2 item 42; a cut may go between the plates)
+        const own = (c) => (c.group === "breakers" ? `breakers ${/^(bus|xfeed)/.test(c.bus) ? "left" : "right"}` : c.group || c.hotspot);
+        for (const g of new Set(CONTROLS.controls.map(own).filter(Boolean))) {
+          const at = [...new Set(CONTROLS.controls.filter((c) => own(c) === g && partOf.has(c.id)).map((c) => partOf.get(c.id)))];
           assert.ok(at.length < 2, `${tag}: ${g} is cut between the parts ${at} (${at.map((k) => holds.get(k))})`);
         }
         const xs = sorted.map((v) => { rig.setPreset(name, { part: v.part, instant: true }); return rig.pose().pos; });
@@ -104,6 +106,9 @@ test("a preset is split only where it must be, into at most four parts that shar
   const L = createLayout(P, CONTROLS, { variant: "2023+" });
   const sw = rigAt(L, ...SMALL).views().filter((v) => v.name === "switches");
   assert.ok(sw.length > 2, `the switch panel at 360x413: ${sw.length} parts`);
+  // the breakers' own view shows each of them big enough to read and press on a phone held upright: one plate a part
+  const cb = rigAt(L, ...PORTRAIT).views().filter((v) => v.name === "breakers"), plates = cb.filter((v) => v.ids.some((id) => id.startsWith("cb_")));
+  assert.deepEqual(plates.map((v) => v.ids.filter((id) => id.startsWith("cb_")).length), [14, 16], "the left plate, then the right one");
   const at = (id) => sw.findIndex((v) => v.ids.includes(id));
   assert.ok(at("master_bat") >= 0 && at("pitot_heat") > at("master_bat"), "MASTER BAT is above PITOT HEAT");
 });

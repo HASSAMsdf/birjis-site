@@ -193,7 +193,8 @@ units a pixel of it at 150 dpi; the scale (`ck.scale`) was checked against the b
 - **2023+**: the plate of the three round standby instruments is blank there; the electronic standby display stands at the right of the MFD until an official
   picture of that panel is found.
 - **Views split by plates** (`camera.js`): a cut never goes through a `group` or between the two halves of one switch; when one cut gains nothing the
-  other axis is tried, and two cuts ahead. `zoomSets`: a wheel brings the keys that belong to a group; the chart light's knob only when it is asked for.
+  other axis is tried, and two cuts ahead. The breakers are one group on two plates (`L.plateOf`), and in their own view each counts by itself, so a phone
+  held upright shows one plate at a time, every name readable and every breaker with its own button. `zoomSets`: a wheel brings the keys that belong to a group; the chart light's knob only when it is asked for.
 - **PFD time window** (`pfd_av.js` `drawTimeBox`, `av.pfd.time = { shown, t_s }`): right of the transponder, `TIME hh:mm:ss`, the simulator's clock (the aircraft
   shows GPS time, IM 7-62); gone in an unusual attitude with the other boxes.
 

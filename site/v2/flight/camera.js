@@ -149,9 +149,9 @@ export function createCameraRig(camera, layout, opts = {}) {
         for (const q of P) { const c = q.v.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / q.v.length); q.x = c.dot(B.r); q.y = -c.dot(B.u); }
         const fitOf = (list) => fitTo(list.flatMap((q) => q.v), pr, B, L);
         // the cuts of a part along an axis: between two elements that do not stand at the same place, and never through a designated
-        // group (its members read as one: a frame on the panel, one sheet) or the two halves of one switch (one card), unless the part
+        // group (its members read as one: a frame on the panel, one sheet; the breakers: each of their two plates) or the two halves of one switch (one card), unless the part
         // is that group alone
-        const groupOf = (q) => { const c = layout.byId.get(q.e.id) || {}; return c.group || c.hotspot || null; };
+        const groupOf = (q) => { const c = layout.byId.get(q.e.id) || {}; return c.group ? c.group + (layout.plateOf(c) ?? "") : c.hotspot || null; };
         function cutsOf(list, axis) {
           const s = list.slice().sort((a, b) => a[axis] - b[axis]), one = list.every((q) => groupOf(q) && groupOf(q) === groupOf(list[0])), out = [];
           for (let i = 1; i < s.length; i++) {
