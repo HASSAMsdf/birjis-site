@@ -216,7 +216,10 @@ function boot() {
         if (through === "pane" && !(g.userData.seen || g === P.g1000_displays_gi275)) return first;
         return hit; }
       return first || (mode.iso ? own1 : null) || null; }   // a sheet of the skin shown alone in the inside view: the skin is not there to click, but this one was asked for
-    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = ownBox(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
+    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = ownBox(g), c = b.getCenter(new THREE.Vector3()).setY(b.max.y);
+      // a part of several pieces (the grips of the two control wheels, the bolts of both wings): the name stands on the piece the camera goes to, not in the empty middle between them
+      const z = g.userData.at ? g.userData.focus[3] : 0; if (z && b.getSize(new THREE.Vector3()).length() > z * 1.5) { g.updateWorldMatrix(true, false); c.copy(g.userData.at).applyMatrix4(g.matrixWorld); c.y = Math.min(b.max.y, c.y + z * 0.3); }
+      labObj.position.copy(point || c); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       lookOff = false;   // another part: shown the way the reader chose
       selected = id ? P[id] : null; menu("pick", id || ""); if (outline) outline.selectedObjects = selected ? [selected] : [];

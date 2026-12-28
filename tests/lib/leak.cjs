@@ -56,7 +56,7 @@ function probeHits(texts, probes, W = 30) {
       if (i + W >= t.length) break; h = (Math.imul((h - Math.imul(t.charCodeAt(i), BW)) >>> 0, B) + t.charCodeAt(i + W)) >>> 0; } });
   return out;
 }
-// a coded weather report (METAR, TAF: capitals, figures and signs only, with a wind or a period group) stands in a lesson as the FAA's handbook prints it: a
+// a coded weather report (METAR, TAF: capitals, figures and signs only, with a wind or a period group) or a coded line of the Chart Supplement's sample airport (with its TPA) stands in a lesson as the FAA's handbook prints it: a
 // public example, not a text of ours, and the lesson's motion shows the same line. It is no trace of a leak
-const coded = (s) => !/[a-z\u0600-\u06ff]/.test(s) && /\b\d{5}(G\d{2,3})?KT\b|\b\d{4}\/\d{4}\b/.test(s);
+const coded = (s) => !/[a-z\u0600-\u06ff]/.test(s) && /\b\d{5}(G\d{2,3})?KT\b|\b\d{4}\/\d{4}\b|\bTPA—\d/.test(s);
 module.exports = { coded, PAID_FIELDS, TRIP, payloads, expandParts, expand, hitsIn, tripHits, unescapeJs, probeHits };
