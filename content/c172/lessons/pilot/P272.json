@@ -32,7 +32,7 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "علّمك الدرس P073 كيف تحرك الطائرة على الأرض: الدواسات والمكابح والريح. وعلّمك الدرس P066 كيف تتجنب التوغل على المدرج (Runway incursion). لكن المطار الكبير يطرح سؤالاً آخر: إلى أين؟ ممرات كثيرة تتشابه، ومدرجات تقطع طريقك، ومراقب يتكلم بسرعة.\n\nكثير من الأخطاء هنا لا يأتي من ضعف القيادة، بل من طيار لم يفهم الطريق وخجل أن يسأل. هذا الدرس يعطيك صيغة الطلب، وطريقة قراءة الجواب، وعبارة تنقذك في المطار الذي لا تعرفه. والقواعد والعبارات هنا أمريكية من دليل AIM، نأخذها مثالاً، وبلدك ينشر قواعده في نشرة معلومات الطيران (AIP).",
+   "text": "علّمك الدرس P073 كيف تحرك الطائرة على الأرض: الدواسات والمكابح والريح. وعلّمك الدرس P066 كيف تتجنب التوغل على المدرج (Runway incursion). لكن المطار الكبير يطرح سؤالاً آخر: إلى أين؟ ممرات كثيرة تتشابه، ومدرجات تقطع طريقك، ومراقب يتكلم بسرعة.\n\nكثير من الأخطاء هنا لا يأتي من ضعف القيادة، بل من طيار لم يفهم الطريق وخجل أن يسأل. هذا الدرس يعطيك صيغة الطلب، وطريقة قراءة الجواب، وعبارة تنقذك في المطار الذي لا تعرفه. والقواعد والعبارات هنا أمريكية من دليل AIM، نأخذها مثالاً، وبلدك ينشر قواعده في دليل معلومات الطيران (AIP).",
    "text_en": "Lesson P073 taught you how to move the airplane on the ground: pedals, brakes and wind. Lesson P066 taught you how to avoid a runway incursion. But a big airport asks another question: where to? Many taxiways look alike, runways cut across your way, and the controller speaks fast.\n\nMany mistakes here do not come from poor handling. They come from a pilot who did not understand the route and was too shy to ask. This lesson gives you the form of the request, the way to read the answer, and a phrase that saves you at an airport you do not know. The rules and phrases here are American, from the AIM, and serve as the example; your own country publishes its rules in its aeronautical information publication (AIP)."
   },
   {
@@ -337,7 +337,7 @@
   },
   {
    "claim_ar": "قواعد الدرج وعبارات المراقب في بلد الطالب.",
-   "reason": "الدرس يعرض النموذج الأمريكي مثالاً، ويحيل إلى نشرة معلومات الطيران في كل بلد."
+   "reason": "الدرس يعرض النموذج الأمريكي مثالاً، ويحيل إلى دليل معلومات الطيران (AIP) في كل بلد."
   },
   {
    "claim_ar": "إن وجدت نفسك على مدرج بلا إذن فأخبر المراقب في الحال.",

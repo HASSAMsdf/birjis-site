@@ -107,7 +107,7 @@
     "نطاقا LF وMF: جهاز ADF، ويستقبل منارات NDB في {{fact:aim.ndb_band}}. هو تجهيز اختياري (راجع الدرس P242).",
     "نطاق HF: لا ترد أجهزته في قائمة معدات دليل المعلومات الذي رجعنا إليه. مكانها طائرات تعبر المحيطات.",
     "نطاق VHF: منارة العلامة (Marker beacon) على {{fact:radio.marker_freq}}، ثم محطات VOR في {{fact:nav.vor_freq_band}}، ثم الاتصال في {{fact:radio.com_band}}، ومنه تردد الطوارئ {{fact:com.emergency_vhf}}.",
-    "نطاق UHF: مسار النزول (Glideslope) في {{fact:radio.gs_band}}، وجواب المرسل المجيب (Transponder) على {{fact:aim.adsb_1090}}، ونظام GPS على {{fact:radio.gps_l1}}، وجهاز DME إن كان مركّباً.",
+    "نطاق UHF: منحدر النزول (Glideslope) في {{fact:radio.gs_band}}، وجواب المرسل المجيب (Transponder) على {{fact:aim.adsb_1090}}، ونظام GPS على {{fact:radio.gps_l1}}، وجهاز DME إن كان مركّباً.",
     "وأخيراً جهاز ELT، ونطاقه يختلف باختلاف نوعه. في دليل طراز العدادات الدائرية يرسل على {{fact:elt.freqs_im}}، وكلا الترددين في VHF. والأجهزة الأحدث ترسل أيضاً على {{fact:elt.freq_406}}، وهو في UHF."
    ],
    "items_en": [
@@ -136,7 +136,7 @@
    "type": "text",
    "heading": "ما الذي تلاحظه؟",
    "heading_en": "What do you notice?",
-   "text": "كل ما في 172S تقريباً في VHF وUHF، أي أنه يعمل بخط النظر. لهذا قد يصمت الاتصال وVOR معاً حين تنزل وراء جبل.\n\nوهوائي الملاحة على المثبت العمودي يلتقط نطاقين معاً: VOR من VHF، ومسار النزول من UHF. فالنطاق يصف الموجة، لا علبة الجهاز.\n\nأما GPS فموجته من أقصر الموجات في الطائرة، ومحطته أبعدها. ومع ذلك تصل، لأن الطريق من القمر الصناعي إلى سقف المقصورة مفتوح. فالمهم هو الطريق.",
+   "text": "كل ما في 172S تقريباً في VHF وUHF، أي أنه يعمل بخط النظر. لهذا قد يصمت الاتصال وVOR معاً حين تنزل وراء جبل.\n\nوهوائي الملاحة على المثبت العمودي يلتقط نطاقين معاً: VOR من VHF، ومنحدر النزول من UHF. فالنطاق يصف الموجة، لا علبة الجهاز.\n\nأما GPS فموجته من أقصر الموجات في الطائرة، ومحطته أبعدها. ومع ذلك تصل، لأن الطريق من القمر الصناعي إلى سقف المقصورة مفتوح. فالمهم هو الطريق.",
    "text_en": "Almost everything in a 172S is in VHF and UHF, which means that it works by line of sight. That is why the com radio and the VOR may go silent together when you descend behind a mountain.\n\nThe navigation antenna on the vertical stabilizer picks up two bands at once: VOR from VHF, and the glideslope from UHF. So a band describes the wave, not the box.\n\nAs for GPS, its wave is among the shortest in the airplane, and its station is the farthest. It arrives all the same, because the road from the satellite to the cabin roof is open. What matters is the road."
   },
   {
@@ -382,7 +382,7 @@
    "reason": "Facts radio.vhf_range, radio.uhf_range and radio.marker_freq were read in AF Figure 11-75, p. 11-31 (the band limits also stand in the text of that page); they wait for a second check."
   },
   {
-   "claim_ar": "نطاق ترددات الاتصال المدني، ونطاق مسار النزول، وتردد GPS.",
+   "claim_ar": "نطاق ترددات الاتصال المدني، ونطاق منحدر النزول، وتردد GPS.",
    "reason": "Facts radio.com_band (IFH p. 2-2), radio.gs_band (AIM 1-1-9 d 1) and radio.gps_l1 (AIM 1-1-18 a 3) were read on those pages; they wait for a second check. AF Figure 11-75 prints rounded values for the same three."
   },
   {

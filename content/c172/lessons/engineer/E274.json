@@ -16,7 +16,7 @@
     "أن يحول عدداً ثنائياً من ثماني خانات إلى عدد عشري.",
     "أن يحول عدداً عشرياً إلى ثنائي بالطرح من أكبر قيمة.",
     "أن يبين لماذا لا يفسد التشويش الصغير إشارة رقمية.",
-    "أن يربط رقم الدوران ورمز المستجيب في 172S بعدد الخانات."
+    "أن يربط رقم الدوران ورمز المرسل المجيب في 172S بعدد الخانات."
   ],
   "objectives_en": [
     "Explain why a digital unit writes every number with zeros and ones.",
@@ -32,7 +32,7 @@
       "type": "text",
       "heading": "لماذا يهم؟",
       "heading_en": "Why it matters",
-      "text": "انظر إلى رقم دوران المحرك على الشاشة: يقفز {{fact:ex.rpm_step}} في كل مرة، ولا يعرض ما بينهما. والمؤشر في عداد دائري ينزلق بلا قفزات. واضبط رمز جهاز المستجيب (Transponder) فلن تجد فيه 8 ولا 9.\n\nللسؤالين جواب واحد. داخل الشاشة ووراءها لا توجد إبر ولا أرقام مكتوبة، بل مفاتيح صغيرة: يمرر أو لا يمرر. وكل عدد في هذه الأجهزة مصنوع منها. إذا عرفت كيف، فهمت لماذا يثق الفني بإشارة عبرت الطائرة كلها، ولماذا تفقدها الشاشة كاملة أو تعرضها كاملة.",
+      "text": "انظر إلى رقم دوران المحرك على الشاشة: يقفز {{fact:ex.rpm_step}} في كل مرة، ولا يعرض ما بينهما. والمؤشر في عداد دائري ينزلق بلا قفزات. واضبط رمز جهاز المرسل المجيب (Transponder) فلن تجد فيه 8 ولا 9.\n\nللسؤالين جواب واحد. داخل الشاشة ووراءها لا توجد إبر ولا أرقام مكتوبة، بل مفاتيح صغيرة: يمرر أو لا يمرر. وكل عدد في هذه الأجهزة مصنوع منها. إذا عرفت كيف، فهمت لماذا يثق الفني بإشارة عبرت الطائرة كلها، ولماذا تفقدها الشاشة كاملة أو تعرضها كاملة.",
       "text_en": "Look at the engine speed number on the display: it jumps {{fact:ex.rpm_step}} at a time and shows nothing between. The pointer of a round gauge slides with no jumps. And set a transponder code: you find no 8 and no 9 in it.\n\nBoth questions have one answer. Inside the display and behind it there are no needles and no written figures, only small switches: each conducts or does not. Every number in these units is made of them. Once you know how, you understand why a technician trusts a signal that has crossed the whole airplane, and why the display either loses it whole or shows it whole."
     },
     {
@@ -129,7 +129,7 @@
       "type": "text",
       "heading": "كم خانة تكفي؟",
       "heading_en": "How many bits are enough?",
-      "text": "ثماني خانات كلها 1 تساوي 255، ومع الصفر تعطي 256 حالة. وكل خانة تضيفها تضاعف عدد الحالات، لأن كل حالة قديمة تأتي الآن مع 0 ومرة أخرى مع 1. فبخانة واحدة زائدة يصير طول كل درجة نصف ما كان، والمدى نفسه.\n\nلكن العدد يبقى درجات. ما يقع بين درجتين لا يُكتب، بل يقرَّب إلى إحداهما. وكذلك تفعل الشاشة عندما تختار خطوة للعرض، فلا تظن أن الرقم الثابت يعني محركاً لا يتغير.\n\nوثلاث خانات فقط تعد من 0 إلى 7، فأكبر ما فيها 4 + 2 + 1. من هنا رمز المستجيب: كل رقم فيه ثلاث خانات ثنائية، فلا مكان لـ8. وأربعة أرقام تعني اثنتي عشرة خانة. ابدأ من 1 وضاعفه اثنتي عشرة مرة تصل إلى 4096، وهو عدد الرموز في الدرس P163.",
+      "text": "ثماني خانات كلها 1 تساوي 255، ومع الصفر تعطي 256 حالة. وكل خانة تضيفها تضاعف عدد الحالات، لأن كل حالة قديمة تأتي الآن مع 0 ومرة أخرى مع 1. فبخانة واحدة زائدة يصير طول كل درجة نصف ما كان، والمدى نفسه.\n\nلكن العدد يبقى درجات. ما يقع بين درجتين لا يُكتب، بل يقرَّب إلى إحداهما. وكذلك تفعل الشاشة عندما تختار خطوة للعرض، فلا تظن أن الرقم الثابت يعني محركاً لا يتغير.\n\nوثلاث خانات فقط تعد من 0 إلى 7، فأكبر ما فيها 4 + 2 + 1. من هنا رمز المرسل المجيب: كل رقم فيه ثلاث خانات ثنائية، فلا مكان لـ8. وأربعة أرقام تعني اثنتي عشرة خانة. ابدأ من 1 وضاعفه اثنتي عشرة مرة تصل إلى 4096، وهو عدد الرموز في الدرس P163.",
       "text_en": "Eight bits that are all 1 make 255, and with zero they give 256 states. Every bit that you add doubles the number of states, because every old state now comes once with a 0 and once with a 1. So one more bit makes every step half as long over the same range.\n\nBut the number is still made of steps. What lies between two steps cannot be written; it is rounded to one of them. The display does the same when it chooses a step to show, so do not think that a steady figure means an engine that does not change.\n\nAnd three bits alone count from 0 to 7, because the most they hold is 4 + 2 + 1. This is where the transponder code comes from: each of its digits is three bits, so there is no room for an 8. And four digits mean twelve bits. Start from 1 and double it twelve times and you reach 4096, the number of codes in lesson P163."
     },
     {
@@ -143,12 +143,12 @@
       "type": "text",
       "heading": "في 172S",
       "heading_en": "In the 172S",
-      "text": "في طائرات الشاشات يرسل حساس دوران المحرك وحساس تدفق الوقود إشارة رقمية إلى وحدة واجهة المحرك والهيكل (Engine/airframe unit)، وهي تعالجها وترسل القيمة إلى الشاشة. وجهاز المستجيب يحول الارتفاع إلى شيفرة رقمية ويرسلها إلى رادار المراقبة.\n\nوعملك مع هذه الإشارة مختلف: لا تقيس بالمالتيميتر (Multimeter) «كم» بل تسأل «هل تصل؟». فالمالتيميتر لا يرى خانات تتغير بسرعة. إذا غابت القيمة وضعت الشاشة علامة X حمراء مكانها، وتتبُّعها في الدرس E096. وكيف تتشارك الوحدات هذه الأعداد على أسلاك قليلة؟ هذا الدرس E275.",
+      "text": "في طائرات الشاشات يرسل حساس دوران المحرك وحساس تدفق الوقود إشارة رقمية إلى وحدة واجهة المحرك والهيكل (Engine/airframe unit)، وهي تعالجها وترسل القيمة إلى الشاشة. وجهاز المرسل المجيب يحول الارتفاع إلى شيفرة رقمية ويرسلها إلى رادار المراقبة.\n\nوعملك مع هذه الإشارة مختلف: لا تقيس بالمالتيميتر (Multimeter) «كم» بل تسأل «هل تصل؟». فالمالتيميتر لا يرى خانات تتغير بسرعة. إذا غابت القيمة وضعت الشاشة علامة X حمراء مكانها، وتتبُّعها في الدرس E096. وكيف تتشارك الوحدات هذه الأعداد على أسلاك قليلة؟ هذا الدرس E275.",
       "text_en": "In the airplanes with displays the engine speed sensor and the fuel flow sensor send a digital signal to the engine/airframe unit, which processes it and sends the value on to the display. And the transponder turns the altitude into a digital code and sends it to the controllers' radar.\n\nYour work with such a signal is different: you do not measure \"how much\" with a multimeter, you ask \"does it arrive?\". A multimeter cannot see bits that change quickly. If the value is missing, the display puts a red X in its place, and lesson E096 shows how to trace it. And how do the units share these numbers on a few wires? That is lesson E275."
     },
     {
       "type": "cockpit",
-      "label": "اعرض في القمرة: شريط المحرك وفيه الأعداد التي وصلت خانات، ومفاتيح المستجيب التي لا 8 فيها ولا 9",
+      "label": "اعرض في القمرة: شريط المحرك وفيه الأعداد التي وصلت خانات، ومفاتيح المرسل المجيب التي لا 8 فيها ولا 9",
       "label_en": "Show in the cockpit: the engine strip with the numbers that arrived as bits, and the transponder keys with no 8 and no 9",
       "panel": "nxi",
       "hotspots": [
@@ -158,7 +158,7 @@
     },
     {
       "type": "show3d",
-      "label": "اعرض على الطائرة: وحدة واجهة المحرك والهيكل التي تستقبل الإشارات، وحساس تدفق الوقود، والمستجيب",
+      "label": "اعرض على الطائرة: وحدة واجهة المحرك والهيكل التي تستقبل الإشارات، وحساس تدفق الوقود، والمرسل المجيب",
       "label_en": "Show on the airplane: the engine/airframe unit that takes in the signals, the fuel flow sensor and the transponder",
       "parts": [
         "engine_airframe_unit",
@@ -294,7 +294,7 @@
       "explain_en": "The receiver asks whether there is voltage or not and does not measure its exact amount. That is why small noise is ignored."
     },
     {
-      "q_ar": "لماذا لا يظهر الرقم 8 في رمز المستجيب؟",
+      "q_ar": "لماذا لا يظهر الرقم 8 في رمز المرسل المجيب؟",
       "q_en": "Why does the digit 8 never appear in a transponder code?",
       "choices_ar": [
         "لأنه محجوز للجيش",

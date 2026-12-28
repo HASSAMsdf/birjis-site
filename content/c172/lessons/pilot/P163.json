@@ -42,14 +42,14 @@
    "type": "text",
    "heading": "رمز الطيران بالرؤية",
    "heading_en": "The VFR code",
-   "text": "إذا كنت تطير بقواعد الطيران بالرؤية (VFR) ولم يعطك المراقب رمزاً خاصاً، تضبط رمزاً عاماً مشتركاً. في الولايات المتحدة هو {{fact:xpdr.vfr_code}}، على أي ارتفاع كنت. وهو يقول للمراقب: هذه طائرة تطير بالرؤية، وليس لها رمز خاص من المراقبة.\n\nلكن هذا الرقم ليس عالمياً. تختار كل دولة رمزها، وقد يكون لبلدك رمز آخر. خذه من نشرة معلومات الطيران في البلد الذي تطير فيه، وفي العراق من سلطة الطيران المدني العراقية، أو اسأل مدربك. لا تنقله من كتاب أو من جهاز ضبطه غيرك.",
+   "text": "إذا كنت تطير بقواعد الطيران بالرؤية (VFR) ولم يعطك المراقب رمزاً خاصاً، تضبط رمزاً عاماً مشتركاً. في الولايات المتحدة هو {{fact:xpdr.vfr_code}}، على أي ارتفاع كنت. وهو يقول للمراقب: هذه طائرة تطير بالرؤية، وليس لها رمز خاص من المراقبة.\n\nلكن هذا الرقم ليس عالمياً. تختار كل دولة رمزها، وقد يكون لبلدك رمز آخر. خذه من دليل معلومات الطيران (AIP) في البلد الذي تطير فيه، وفي العراق من سلطة الطيران المدني العراقية، أو اسأل مدربك. لا تنقله من كتاب أو من جهاز ضبطه غيرك.",
    "text_en": "If you fly under visual flight rules (VFR) and the controller has given you no code of your own, you set a common general code. In the United States it is {{fact:xpdr.vfr_code}}, at any altitude. It tells the controller: this aircraft flies visually and has no code of its own from a controller.\n\nBut this number is not worldwide. Each country chooses its own code, and yours may have another one. Take it from the aeronautical information publication of the country you fly in, in Iraq from the Iraqi Civil Aviation Authority, or ask your instructor. Do not copy it from a book or from a set that somebody else programmed."
   },
   {
    "type": "text",
    "heading": "ثلاثة رموز تطلق إنذاراً",
    "heading_en": "Three codes set off an alarm",
-   "text": "{{fact:xpdr.emergency_code}}: الطوارئ. تضبطه إذا كنت في خطر أو في حالة عاجلة ولم تستطع أن تكلم أحداً فوراً. أما إذا كنت تتكلم مع مراقب وعلى رمز أعطاك إياه، فابقَ على رمزك وأخبره بالكلام، إلا إذا طلب غير ذلك.\n\n{{fact:xpdr.lost_comm_code}}: فقدت الاتصال اللاسلكي، ولا خطر آخر على الطائرة. راجع الدرس P065.\n\n{{fact:xpdr.unlawful_code}}: تدخل غير مشروع، أي أن أحداً يستولي على الطائرة. لا يطلبه المراقب منك أبداً ما لم تخبره أنت أولاً، وحين يراه يسألك أن تؤكده. فإذا ضبطته بالخطأ فقل ذلك فوراً وصحّح الرمز.\n\nهذه الرموز ومعانيها هنا من دليل AIM الأمريكي. تأكد منها قبل الطيران في نشرة معلومات الطيران لبلدك، فهي التي تحدد ما تفعله.\n\nوالرمز لا يغني عن الراديو. قد تكون خارج تغطية الرادار فلا يراه أحد، فاضبط الرمز وتابع النداء.",
+   "text": "{{fact:xpdr.emergency_code}}: الطوارئ. تضبطه إذا كنت في خطر أو في حالة عاجلة ولم تستطع أن تكلم أحداً فوراً. أما إذا كنت تتكلم مع مراقب وعلى رمز أعطاك إياه، فابقَ على رمزك وأخبره بالكلام، إلا إذا طلب غير ذلك.\n\n{{fact:xpdr.lost_comm_code}}: فقدت الاتصال اللاسلكي، ولا خطر آخر على الطائرة. راجع الدرس P065.\n\n{{fact:xpdr.unlawful_code}}: تدخل غير مشروع، أي أن أحداً يستولي على الطائرة. لا يطلبه المراقب منك أبداً ما لم تخبره أنت أولاً، وحين يراه يسألك أن تؤكده. فإذا ضبطته بالخطأ فقل ذلك فوراً وصحّح الرمز.\n\nهذه الرموز ومعانيها هنا من دليل AIM الأمريكي. تأكد منها قبل الطيران في دليل معلومات الطيران (AIP) لبلدك، فهو الذي يحدد ما تفعله.\n\nوالرمز لا يغني عن الراديو. قد تكون خارج تغطية الرادار فلا يراه أحد، فاضبط الرمز وتابع النداء.",
    "text_en": "{{fact:xpdr.emergency_code}}: emergency. You set it when you are in distress or in an urgent situation and cannot talk to anyone at once. If you are already talking to a controller on a code given to you, stay on your code and tell the controller by voice, unless you are told otherwise.\n\n{{fact:xpdr.lost_comm_code}}: you have lost radio communication, and there is no other danger to the aircraft. See lesson P065.\n\n{{fact:xpdr.unlawful_code}}: unlawful interference, that is, somebody is taking over the aircraft. The controller never asks you for it unless you have told them first, and on seeing it asks you to confirm it. If you set it by mistake, say so at once and correct the code.\n\nThese codes and their meanings are taken here from the American AIM. Before you fly, check them in your country's aeronautical information publication, which decides what you do.\n\nThe code does not replace the radio. You may be outside radar coverage, where nobody sees it, so set the code and keep calling."
   },
   {
@@ -272,7 +272,7 @@
    "choices_ar": [
     "من زر VFR في الجهاز",
     "من كتاب أمريكي",
-    "من نشرة معلومات الطيران في ذلك البلد",
+    "من دليل معلومات الطيران (AIP) في ذلك البلد",
     "أختار أي رمز سهل"
    ],
    "choices_en": [

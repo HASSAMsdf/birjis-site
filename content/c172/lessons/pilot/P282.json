@@ -30,8 +30,8 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "قد تكتب قائمة بكل خطر في رحلتك، ثم تطير كأنك لم تكتبها. الإدراك وحده لا يحميك. ينقصك سؤالان بعده: كم يهمني هذا الخطر؟ وماذا أفعل به الآن؟\n\nعرّفك الدرس P099 بنموذج 3P (3P model)، وفصّل الدرس P190 قائمة PAVE. هنا تكمل الطريق: قائمتان قصيرتان، CARE للتحليل وTEAM للتنفيذ، على رحلة واحدة من أولها إلى آخرها. وكلمة «حلّل» هنا هي «عالج» في الدرس P099.",
-   "text_en": "You may write a list of every hazard on your flight and then fly as if you had never written it. Perceiving alone does not protect you. Two questions are missing after it: how much does this hazard matter to me? And what do I do about it now?\n\nLesson P099 introduced the 3P model, and lesson P190 went through the PAVE checklist. Here you go the rest of the way: two short lists, CARE for processing and TEAM for performing, on one flight from beginning to end. The word \"process\" here is the same step as in lesson P099."
+   "text": "قد تكتب قائمة بكل خطر في رحلتك، ثم تطير كأنك لم تكتبها. الإدراك وحده لا يحميك. ينقصك سؤالان بعده: كم يهمني هذا الخطر؟ وماذا أفعل به الآن؟\n\nعرّفك الدرس P099 بنموذج 3P (3P model)، وفصّل الدرس P190 قائمة PAVE. هنا تكمل الطريق: قائمتان قصيرتان، CARE للتحليل وTEAM للتنفيذ، على رحلة واحدة من أولها إلى آخرها.",
+   "text_en": "You may write a list of every hazard on your flight and then fly as if you had never written it. Perceiving alone does not protect you. Two questions are missing after it: how much does this hazard matter to me? And what do I do about it now?\n\nLesson P099 introduced the 3P model, and lesson P190 went through the PAVE checklist. Here you go the rest of the way: two short lists, CARE for processing and TEAM for performing, on one flight from beginning to end."
   },
   {
    "type": "steps",
@@ -58,7 +58,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أضواء الهبوط والدرج في الجناح الأيسر",
-   "label_en": "Show on the airplane: the landing and taxi lights in the left wing",
+   "label_en": "Show on the airplane: the landing light and the taxi light in the left wing",
    "parts": [
     "landing_taxi_lights"
    ],
@@ -311,7 +311,7 @@
   },
   {
    "claim_ar": "كلمة «حلّل» مقابل Process.",
-   "reason": "عنوان الدرس من الكتالوج، والدرس P099 يكتب «عالج». يلزم توحيدهما."
+   "reason": "ترجمة مقترحة لخطوة Process، موحّدة مع الدرس P099، وتنتظر مراجعاً بشرياً."
   }
  ],
  "reviewed_by": null,

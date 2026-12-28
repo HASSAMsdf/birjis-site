@@ -115,7 +115,7 @@
    "type": "text",
    "heading": "التغيّر الذي لم يحدث",
    "heading_en": "The change that did not happen",
-   "text": "أصعب ما تكتشفه شيء لا يلمع ولا يصدر صوتاً: كان يجب أن يتغير ولم يتغير. في 172S مثال واضح. قد يظهر تنبيه انخفاض الجهد (LOW VOLTS) والمحرك على دورات منخفضة والأحمال الكهربائية كثيرة، والمعتاد أن ينطفئ حين ترفع الدورات. فإن رفعتها وبقي التنبيه، فقد غاب تغيّر كنت تنتظره. هذا اكتشاف كامل، وبعده تفتح قائمة العطل في دليل الطائرة (راجع الدرس P097). ومثله معلم على الأرض حان وقته ولم يظهر تحتك.",
+   "text": "أصعب ما تكتشفه شيء لا يلمع ولا يصدر صوتاً: كان يجب أن يتغير ولم يتغير. في 172S مثال واضح. قد يظهر تنبيه الجهد المنخفض (LOW VOLTS) والمحرك على دورات منخفضة والأحمال الكهربائية كثيرة، والمعتاد أن ينطفئ حين ترفع الدورات. فإن رفعتها وبقي التنبيه، فقد غاب تغيّر كنت تنتظره. هذا اكتشاف كامل، وبعده تفتح قائمة العطل في دليل الطائرة (راجع الدرس P097). ومثله معلم على الأرض حان وقته ولم يظهر تحتك.",
    "text_en": "The hardest thing to detect neither flashes nor makes a sound: it should have changed and did not. The 172S gives a clear example. The LOW VOLTS annunciation may appear with the engine at low RPM and a heavy electrical load, and it usually goes off when you raise the RPM. If you raise the RPM and it stays on, a change you were waiting for is missing. That is a full detection, and after it you open the malfunction checklist in the airplane's handbook (see lesson P097). So is a landmark on the ground that is due and does not appear below you."
   },
   {

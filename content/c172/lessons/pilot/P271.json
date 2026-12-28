@@ -33,7 +33,7 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "في الدرس P094 يتوقف المحرك بعد الإقلاع بقليل، فتخفض الأنف وتختار أرضاً أمامك. وإن بقي لك وقت بعد ذلك، فعندك كلمة واحدة تغيّر ما حولك: يسكت غيرك على التردد كله، ويصير الدور لك.\n\nهذا الدرس عن تلك الكلمة وأختها: متى تقول كلاً منهما، وماذا تقول بعدها، وعلى أي تردد. القواعد هنا من دليل AIM الأمريكي، نأخذها مثالاً. أما بلدك فينشر إجراءاته في نشرة معلومات الطيران (AIP)، فتعلّمها منها.",
+   "text": "في الدرس P094 يتوقف المحرك بعد الإقلاع بقليل، فتخفض الأنف وتختار أرضاً أمامك. وإن بقي لك وقت بعد ذلك، فعندك كلمة واحدة تغيّر ما حولك: يسكت غيرك على التردد كله، ويصير الدور لك.\n\nهذا الدرس عن تلك الكلمة وأختها: متى تقول كلاً منهما، وماذا تقول بعدها، وعلى أي تردد. القواعد هنا من دليل AIM الأمريكي، نأخذها مثالاً. أما بلدك فينشر إجراءاته في دليل معلومات الطيران (AIP)، فتعلّمها منه.",
    "text_en": "In lesson P094 the engine stops shortly after takeoff, so you lower the nose and choose ground ahead of you. If you have time left after that, you have one word that changes everything around you: everyone else on the frequency falls silent, and the turn is yours.\n\nThis lesson is about that word and its sister: when to say each of them, what to say after it, and on which frequency. The rules here come from the American AIM and are used as the example. Your own country publishes its procedures in its aeronautical information publication (AIP), so learn them there."
   },
   {
@@ -145,7 +145,7 @@
    "type": "text",
    "heading": "الرمز والكهرباء في 172S",
    "heading_en": "The code and the electrics in the 172S",
-   "text": "رمز المرسل المجيب (Squawk code) يساعد صوتك ولا يغني عنه. إن كنت على اتصال بمراقب فابقَ على رمزك، ما لم يطلب غير ذلك. وإن لم تصل إلى أحد فوراً فاضبط {{fact:xpdr.emergency_code}} في جهاز المرسل المجيب (Transponder) وتابع النداء. راجع الدرس P163.\n\nودليل 172S يطلب نداء MAYDAY قبل الهبوط الاضطراري (Forced landing) بلا محرك، ويجعله البند الأول في قائمة الهبوط على الماء (راجع الدرس P255). ويطلب أن تذكر فيه موقعك ونيتك. وهو يكتب تردد الطوارئ ورمزها مباشرة، لأنه لا يعرف من يسمعك. فإن كان مراقب يسمعك الآن فابدأ به، كما يفضّل دليل AIM.\n\nوينبّه الدليل إلى شيء يسهل نسيانه: لا تطفئ المفتاح الرئيسي (Master switch) ولا مفتاح أجهزة الطيران حتى تضمن الهبوط. فإن أطفأتهما مبكراً سكت الراديو والمرسل المجيب معاً.\n\nوفي نمط G1000 NXi لا تحتاج إلى إدارة المقبض: ضغطة مطوّلة على مفتاح تبديل تردد الاتصال تضع الجهاز الأول على تردد الطوارئ، كما شرح الدرس P032.",
+   "text": "رمز المرسل المجيب (Squawk code) يساعد صوتك ولا يغني عنه. إن كنت على اتصال بمراقب فابقَ على رمزك، ما لم يطلب غير ذلك. وإن لم تصل إلى أحد فوراً فاضبط {{fact:xpdr.emergency_code}} في جهاز المرسل المجيب (Transponder) وتابع النداء. راجع الدرس P163.\n\nودليل 172S يطلب نداء MAYDAY قبل الهبوط الاضطراري (Forced landing) بلا محرك، ويجعله البند الأول في قائمة الهبوط على الماء (راجع الدرس P255). ويطلب أن تذكر فيه موقعك ونيتك. وهو يكتب تردد الطوارئ ورمزها مباشرة، لأنه لا يعرف من يسمعك. فإن كان مراقب يسمعك الآن فابدأ به، كما يفضّل دليل AIM.\n\nوينبّه الدليل إلى شيء يسهل نسيانه: لا تطفئ المفتاح الرئيسي (Master switch) ولا مفتاح الإلكترونيات (Avionics switch) حتى تضمن الهبوط. فإن أطفأتهما مبكراً سكت الراديو والمرسل المجيب معاً.\n\nوفي نمط G1000 NXi لا تحتاج إلى إدارة المقبض: ضغطة مطوّلة على مفتاح تبديل تردد الاتصال تضع الجهاز الأول على تردد الطوارئ، كما شرح الدرس P032.",
    "text_en": "The transponder code (squawk code) helps your voice and does not replace it. If you are in contact with a controller, stay on your code unless you are told otherwise. If you cannot reach anyone at once, set {{fact:xpdr.emergency_code}} on the transponder and keep calling. See lesson P163.\n\nThe 172S manual asks for a MAYDAY call before a forced landing without the engine, and makes it the first item in its ditching checklist (see lesson P255). It asks you to give your position and your intention. It writes the emergency frequency and code directly, because it cannot know who hears you. If a controller hears you now, begin with him, as the AIM prefers.\n\nThe manual also warns of something easy to forget: do not turn off the master switch or the avionics switch until the landing is assured. If you turn them off early, the radio and the transponder both go silent.\n\nIn the G1000 NXi version you need not turn a knob: a long press on the COM frequency transfer key puts the first radio on the emergency frequency, as lesson P032 explained."
   },
   {
@@ -360,7 +360,7 @@
  "needs_review": [
   {
    "claim_ar": "الكلمة الأولى والتردد والترتيب في بلد الطالب.",
-   "reason": "الدرس يعرض قواعد AIM الأمريكية مثالاً، ويحيل إلى نشرة معلومات الطيران في كل بلد."
+   "reason": "الدرس يعرض قواعد AIM الأمريكية مثالاً، ويحيل إلى دليل معلومات الطيران (AIP) في كل بلد."
   },
   {
    "claim_ar": "التردد والرمز في الهبوط الاضطراري.",
