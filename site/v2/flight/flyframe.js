@@ -33,6 +33,8 @@
 // The controls' sides swap with the hand; the left brake stays left. On the low upright stage the free side is the left one with either
 // hand, so there the left hand has boxes of its own (frame.left): the pad and the throttle swap corners, the other levers stay.
 
+import { glareSurface } from "./glare.js";
+
 const D2R = Math.PI / 180;
 // UI constants (px, metres, parts; not aircraft numbers)
 export const FLY_TOP = 56;     // the page's bar over the stage (contract §5), unless the caller measured it
@@ -47,12 +49,14 @@ const SKY = { side: 26, wide: 0.13, band: 0.13, upright: 34 };   // the sky over
 const HORIZON_MAX = { side: 0.27, wide: 1 / 3, band: 1 / 3, upright: 1 / 3 };   // the lowest horizon where the width decides the size, a part of the stage
 
 /** The points the frame is built on, from layout.js: the eye, the corners of both screens, the foot of their key rows, the
- *  windshield's lower edge. */
+ *  edge of the glareshield the pilot sees the outside over (glare.js). */
 export function flyGeom(layout) {
   const four = (id) => layout.corners(layout.byId.get(id)).slice(0, 4);
   const pfd = four("pfd"), mfd = four("mfd"), c = layout.cabin;
   const keys = [...layout.byId.values()].filter((r) => /^(pfd|mfd)_softkey_/.test(r.id)).flatMap((r) => layout.corners(r).slice(0, 2));
-  const n = 9, base = Array.from({ length: n }, (_, i) => [-c.halfW + (2 * c.halfW * i) / (n - 1), c.wsBase[1], c.wsBase[0]]);
+  // in the flat middle only: towards the walls the hood and the windshield's foot fall away (5 px at the pilot's side on a 900 px stage), which
+  // shows more outside, not less, and the nose stands there
+  const G = glareSurface(c), n = 9, flat = c.hood.half / 4, base = Array.from({ length: n }, (_, i) => G.edge(-flat + (2 * flat * i) / (n - 1), layout.eye));
   return { eye: layout.eye.slice(), pfd, mfd, keys, base };
 }
 

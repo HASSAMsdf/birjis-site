@@ -2,7 +2,7 @@
 // of data/cockpit-controls.json as an instanced 3D part that moves with sys.sw, the yokes and the pedals, the screens fed by
 // displays.js, the cabin shell, and the highlight copies. WebGLRenderer, plain ES module, no DOM besides canvases.
 //
-//   const cp = createCockpit({ P, controls, variant, quality, lights })
+//   const cp = createCockpit({ P, controls, variant, quality, level, lights })   quality: the paint's px a unit; level: "high" | "low" (materials)
 //   scene.add(cp.group)                     the cockpit frame (layout.js): +x right, +y up from the cabin floor, +z towards the pilot
 //   cp.update(sys.sw, sys.out, { dt, held }) → true when something moved or lit (held = sys.held: a key held down stays pressed)
 //   cp.setScreens(displays)                 { pfd, mfd, gi275, standby, compass, aoa } canvases (createDisplays() returns them)
@@ -14,6 +14,7 @@
 //   cp.pick(ndcX, ndcY, camera)             the id under that point, or null
 //   cp.repaint()                            after the canvas font has loaded
 //   cp.lightLevels()                        the levels of lights.js now (panel, ped, stby, chart, disp) and the point lights' intensities
+//   cp.setRenderer(r), cp.setTime("day" | "dusk" | "night"), cp.setSun(kin) → true when the light moved   the cabin's light (mats3d.js)
 //   cp.dispose()                            frees every geometry, material and texture it made (the displays' canvases are theirs)
 //
 // Numbers about the aircraft come from P (ck.*, eng.throttle_travel_in, sys.device_min_v; layout.js reads the rest). Colours,
@@ -23,9 +24,11 @@ import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import { createLayout, BEZELS, COL } from "./layout.js";
 import { lightLevels } from "./lights.js";
-import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
+import { D2R, num, clamp, GB, M, T, S, RX, RZ, mul, ZERO, basisM } from "./geo3d.js";
 import { KIND_GEO, capGeometry, yokeParts, pedalParts, partsGeometry, partMatrix, posOnly } from "./parts3d.js";
-import { CAB, buildCabin, cabinLights } from "./cabin3d.js";
+import { buildCabin } from "./cabin3d.js";
+import { buildHardware, bezelFace } from "./hardware3d.js";
+import { createMats } from "./mats3d.js";
 
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
 export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce35a", no: "#ff3434" };
@@ -67,6 +70,8 @@ export function createCockpit(opts = {}) {
   const owned = { geo: new Set(), mat: new Set(), tex: new Set() };
   const G = (g) => (owned.geo.add(g), g), MT = (m) => (owned.mat.add(m), m), TX = (t) => (owned.tex.add(t), t);
   const reduceMotion = !!opts.reducedMotion;
+  // the materials and the light of the cabin (mats3d.js); level "low" = a phone: plain materials, no reflections, no shadow map
+  const mats = createMats({ cabin: C, level: opts.level, wing: [v("wing.chord_line_h") - v("cabin.floor_h"), v("wing.root_le_x") - v("panel.x"), v("wing.root_le_x") - v("panel.x") + v("wing.chord_root"), v("wing.tip_end_y")], MT, TX });
 
   // ---- numbers
   const keyDepth = v("ck.key_depth"), keyTravel = v("ck.key_travel"), tilt = v("ck.rocker_tilt_deg") * D2R;
@@ -81,8 +86,7 @@ export function createCockpit(opts = {}) {
   const paint = ps && ps.upperCanvas && ps.Q === Q ? ps : L.paint(Q);   // a layout painted at this quality is reused
   const mkTex = (canvas) => { const t = TX(new THREE.CanvasTexture(canvas)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = opts.anisotropy || 4; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
   const texUp = paint.upperCanvas ? mkTex(paint.upperCanvas) : null, texLo = paint.lowerCanvas ? mkTex(paint.lowerCanvas) : null;
-  const faceMat = (tex) => MT(new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0x000000 }));
-  const matUp = faceMat(texUp), matLo = faceMat(texLo);
+  const matUp = mats.panel(texUp), matLo = mats.panel(texLo);
 
   // panel point in cockpit space (upper face) and the rounded outline of a bezel
   const PU = (u, vv, z = 0) => { const t = L.toCockpit(u, vv, "upper"); return [t.p[0], t.p[1], z]; };
@@ -97,7 +101,7 @@ export function createCockpit(opts = {}) {
     const gb = new GB({ uv: true, color: false }), vb = C.vb;
     const cols = [[C.uL, 0], [0, L.PANEL_W], [L.PANEL_W, C.uR]];
     for (const [u0, u1] of cols) gb.quad(PU(u0, vb), PU(u1, vb), PU(u1, 0), PU(u0, 0), null, [L.uvUpper(u0, vb), L.uvUpper(u1, vb), L.uvUpper(u1, 0), L.uvUpper(u0, 0)]);
-    for (const bz of BEZELS) if (!bz.variant) { const [x, y, w, h] = bz.r, pts = roundRect(x, y, w, h, bz.rx); gb.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), null, pts.map(([u, vv]) => L.uvUpper(u, vv))); }
+    for (const bz of BEZELS) if (!bz.variant) { const pts = roundRect(...bezelFace(bz.r, bz.rx)); gb.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), null, pts.map(([u, vv]) => L.uvUpper(u, vv))); }
     const m = new THREE.Mesh(G(gb.geometry()), matUp); m.name = "panel-upper"; group.add(m);
   }
   {
@@ -108,35 +112,18 @@ export function createCockpit(opts = {}) {
   }
 
   // ---- the cabin shell and the glass (cabin3d.js)
-  const matPlain = MT(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-  buildCabin({ L, group, G, MT, matPlain });
+  for (const m of group.children) m.receiveShadow = true;   // the panel faces
+  buildCabin({ L, group, G, mats });
 
-  // ---- hardware: bezel sides, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
+  // ---- hardware (hardware3d.js): bezel sides, screws, the compass and AoA housings, the hour meter box; per variant the standby gauge rims / GI 275 frame
   const byId = L.byId, rectOf = (id) => (byId.get(id) ? L.rect(byId.get(id)) : null);
-  function bezelSides(gb, r, rx, depth, col) {
-    const [x, y, w, h] = r, pts = roundRect(x, y, w, h, rx);
-    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; gb.quad(PU(a[0], a[1], 0), PU(b[0], b[1], 0), PU(b[0], b[1], depth), PU(a[0], a[1], depth), col); }
-  }
   const housing = { magnetic_compass: 0.03, aoa: 0.015, hour_meter: 0.003 };
-  {
-    const gb = new GB();
-    for (const bz of BEZELS) if (!bz.variant) bezelSides(gb, bz.r, bz.rx, bezelDepth, lin(CAB.bezelSide));
-    for (const [id, d] of Object.entries(housing)) { const r = rectOf(id); if (r) gb.box([...PU(r[0], r[1]).slice(0, 2), d / 2], [r[2] * s, r[3] * s, d], lin(id === "hour_meter" ? CAB.hourBox : CAB.housing)); }
-    const m = new THREE.Mesh(G(gb.geometry()), matPlain); m.name = "hardware"; group.add(m);
-  }
-  const hwVar = {};
-  {
-    const gA = new GB();
-    for (const c of L.rows) if (c.art === "gauge") { const [x, y, w] = L.rect(c), r = (w / 2 + 7) * s; const cyl = new THREE.CylinderGeometry(r, r, bezelDepth, 40, 1).rotateX(Math.PI / 2).translate(...PU(x, y).slice(0, 2), bezelDepth / 2); const n = prim(cyl, () => 1); const p = n.attributes.position, nn = n.attributes.normal, col = lin(CAB.rim); for (let i = 0; i < p.count; i += 3) gA.tri([p.getX(i), p.getY(i), p.getZ(i)], [p.getX(i + 1), p.getY(i + 1), p.getZ(i + 1)], [p.getX(i + 2), p.getY(i + 2), p.getZ(i + 2)], col); void nn; n.dispose(); }
-    const gBz = new GB(), g275 = BEZELS.find((b) => b.variant === "2023+");
-    if (g275) { const [x, y, w, h] = g275.r, pts = roundRect(x, y, w, h, g275.rx); bezelSides(gBz, g275.r, g275.rx, bezelDepth, lin(CAB.bezelSide)); gBz.poly(pts.map(([u, vv]) => PU(u, vv, bezelDepth)), lin(g275.fill)); }
-    hwVar["2017-2022"] = new THREE.Mesh(G(gA.geometry()), matPlain); hwVar["2023+"] = new THREE.Mesh(G(gBz.geometry()), matPlain);
-    for (const [k, m] of Object.entries(hwVar)) { m.name = "hardware-" + k; group.add(m); }
-  }
+  const hw = buildHardware({ L, G, mats, depth: bezelDepth, housing }), hwVar = hw.variants;
+  group.add(hw.common, ...Object.values(hwVar));
 
   // ---- screens (MeshBasic, the displays' canvases); the hour meter has its own small canvas
   const screens = {};
-  const scrMat = () => MT(new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false }));
+  const scrMat = () => mats.screen(MT(new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false })));
   function screenQuad(name, u, vv, w, h, z) {
     const g = G(new THREE.PlaneGeometry(w * s, h * s)); g.translate(...PU(u, vv).slice(0, 2), z);
     const m = new THREE.Mesh(g, scrMat()); m.name = "screen-" + name; group.add(m); screens[name] = { mesh: m, tex: null, electronic: false };
@@ -197,6 +184,7 @@ export function createCockpit(opts = {}) {
     lamp: { geo: KIND_GEO.lamp, mat: () => MT(new THREE.MeshBasicMaterial({ toneMapped: false })) },
   };
 
+  for (const [name, d] of Object.entries(kindDefs)) { const plain = d.mat; d.mat = () => mats.part(name, plain()); }   // the cabin's light on every kind of part
   // elements
   const elements = [], els = new Map();
   const outerAt = new Map(L.rows.filter((c) => c.art === "knob_outer").map((c) => [L.rect(c).slice(0, 2).join(","), c]));
@@ -213,7 +201,7 @@ export function createCockpit(opts = {}) {
   for (const [name, k] of Object.entries(kinds)) {
     const d = kindDefs[name]; k.geo = G(d.geo()); k.pos = G(posOnly(k.geo));
     if (d.uv) k.geo.setAttribute("uvRect", new THREE.InstancedBufferAttribute(new Float32Array(k.n * 4), 4));
-    k.mesh = new THREE.InstancedMesh(k.geo, d.mat(), k.n); k.mesh.name = "ck-" + name; k.mesh.frustumCulled = false;
+    k.mesh = new THREE.InstancedMesh(k.geo, d.mat(), k.n); k.mesh.name = "ck-" + name; k.mesh.frustumCulled = false; k.mesh.receiveShadow = true; k.mesh.castShadow = name === "yoke" || name === "pedal" || name === "shaft";
     k.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     for (let i = 0; i < k.n; i++) k.mesh.setColorAt(i, new THREE.Color(1, 1, 1));
     group.add(k.mesh);
@@ -391,7 +379,7 @@ export function createCockpit(opts = {}) {
     stbyLight.position.set(...PU(u, vv).slice(0, 2), 0.12);
   }
   const chart = new THREE.PointLight("#fff1dc", 0, 0.7, 2); { const y = L.yoke(0); chart.position.set(y.hub[0], y.hub[1] - 0.09, y.hub[2] + 0.05); } chart.name = "chart-light"; group.add(chart);
-  if (opts.lights !== false) cabinLights(group);
+  if (opts.lights !== false) mats.lights(group);
   let lightSig = "";
   // the display dimmer at or below its auto_at position (data/cockpit-controls.json) is the automatic mode: full brightness here
   const dispDim = byId.get("dim_displays"), dispAuto = dispDim && Number.isFinite(dispDim.auto_at) ? dispDim.auto_at : -Infinity;
@@ -467,7 +455,7 @@ export function createCockpit(opts = {}) {
     if (lamps(out)) changed = true;
     if (lighting(sw, out)) changed = true;
     if (out && out.eng && drawHours(out.eng.hobbs_h)) changed = true;
-    for (const k of dirtyKinds) kinds[k].mesh.instanceMatrix.needsUpdate = true;
+    for (const k of dirtyKinds) { kinds[k].mesh.instanceMatrix.needsUpdate = true; if (kinds[k].mesh.castShadow) mats.stale(); }
     dirtyKinds.clear();
     if (moved.length) for (const k of HIGHLIGHT_KINDS) if (hl[k].size && moved.some((id) => hl[k].has(id))) rebuildHighlight(k);
     if (hl.step.size && hlMesh.step.visible) { hlMesh.step.material.opacity = reduceMotion ? 0.55 : 0.3 + 0.35 * (0.5 + 0.5 * Math.sin(T0 * 2 * Math.PI * 1.2)); changed = true; }
@@ -493,6 +481,7 @@ export function createCockpit(opts = {}) {
     if (screens.gi275) screens.gi275.mesh.visible = vr === "2023+";
     if (screens.standby) screens.standby.mesh.visible = vr === "2017-2022";
     placeStbyLight();
+    mats.bezels(BEZELS.filter((b) => !b.variant || b.variant === vr).map((b) => [...PU(b.r[0] + b.r[2] / 2, b.r[1] + b.r[3] / 2).slice(0, 2), (b.r[2] / 2) * s, (b.r[3] / 2) * s]));   // the shade round them
     for (const e of elements) { e.ok = L.inVariant(e.c); e.sig = null; }
     lampState.clear();
   }
@@ -587,11 +576,12 @@ export function createCockpit(opts = {}) {
   function repaint() { L.repaint(); if (texUp) texUp.needsUpdate = true; if (texLo) texLo.needsUpdate = true; }
   function stats() {
     const inst = {}; for (const [k, q] of Object.entries(kinds)) inst[k] = q.n;
-    let meshes = 0; group.traverse((o) => { if (o.isMesh && o.visible) meshes++; });
-    return { meshes, instanced: inst, elements: elements.length, paint: { upper: paint.upper, lower: paint.lower, Q: paint.Q } };
+    let meshes = 0, triangles = 0; group.traverse((o) => { if (o.isMesh && o.visible) { meshes++; const g = o.geometry; triangles += ((g.index ? g.index.count : (g.attributes.position || {}).count || 0) / 3) * (o.isInstancedMesh ? o.count : 1); } });
+    return { meshes, triangles, level: mats.level, instanced: inst, elements: elements.length, paint: { upper: paint.upper, lower: paint.lower, Q: paint.Q } };
   }
   function dispose() {
     for (const k of Object.values(kinds)) k.mesh.dispose();
+    mats.dispose();
     for (const g of owned.geo) g.dispose(); for (const m of owned.mat) m.dispose(); for (const t of owned.tex) t.dispose();
     owned.geo.clear(); owned.mat.clear(); owned.tex.clear();
     if (group.parent) group.parent.remove(group);
@@ -602,6 +592,8 @@ export function createCockpit(opts = {}) {
     group, layout: L, ids: elements.map((e) => e.id),
     get variant() { return L.variant; },
     get yokesHidden() { return yokesHidden; },
+    // the cabin's light (mats3d.js): the renderer for the reflections, the time of day, the sun as the aircraft turns (true = draw again), the shadow map
+    setRenderer: mats.setRenderer, setTime: mats.setTime, setSun: mats.sun, setShadow: mats.shadow, level: mats.level,
     update, setScreens, markDirty, setVariant, setHighlight, setYokesHidden, screenRects, pick, repaint, stats, dispose,
     lightLevels: () => ({ ...levels, lights: { stby: stbyLight.intensity, compass: compassLight.intensity, chart: chart.intensity } }),
     highlights: () => Object.fromEntries(HIGHLIGHT_KINDS.map((k) => [k, [...hl[k]]])),

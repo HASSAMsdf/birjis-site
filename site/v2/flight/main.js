@@ -128,9 +128,6 @@ const FLY_HITS_MS = 100;    // UI: in flight the hit buttons follow the moving y
 // what moves in the picture with its own state: the wheels (and the keys on them) and the push-pull knobs, whose buttons move with them
 const MOVERS = ["ctl.yoke", ...ROWS.filter((c) => String(c.art).startsWith("pull")).map((c) => c.state_key)];
 const FLY_HEAD_UP_DEG = 8;  // UI: in flight the eye starts with the head raised this much from the PFD, to see out (ق142)
-// UI: the cockpit's two lights (cockpit3d.js) at each time of day, a share of their day intensity (ق164): dim enough at night
-// that the airfield lights and the displays stand out, light enough that the controls stay readable
-const COCKPIT_LIGHT = { day: 1, dusk: 0.6, night: 0.3 };
 const FDM_KEEP = 512;       // the flight model's events kept for window.__sim.events() in flight (as sim/loop.js MAX_EVENTS)
 const COARSE = typeof matchMedia === "function" ? matchMedia("(pointer: coarse)") : null;   // a touch screen: quality "auto" = low
 const qualityOf = (q) => (q === "low" || q === "high" ? q : COARSE && COARSE.matches ? "low" : "high");
@@ -585,7 +582,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const fdm = createFdm(P, { ground: GROUND, world: WORLD, seed: SEED, wx: WX, state: { x_m: PARK.pos[0], z_m: PARK.pos[1], hdg_deg: PARK.hdg, onGround: true } });
   const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P), arrays: ARR });
   const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
-  const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
+  const cockpit = createCockpit({ P, controls: CONTROLS, variant, level: quality, reducedMotion: !!(RM && RM.matches) });
+  cockpit.setRenderer(renderer);
   scene.add(cockpit.group);
   cockpit.setScreens(displays);
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });
@@ -1251,13 +1249,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     flyView(0);   // the new world's first update (its whole base cover) here, not in a frame (world.js: one chunk a frame after it)
     S.dirty = true;
   }
-  // the time of day (ق164, the settings' time): the world's sky, sun, haze and airfield lights, and the cockpit's own two lights
-  // dimmed with it (UI factors: this cockpit has no panel or flood lighting of its own yet, TODO-VERIFY)
-  const ckLights = ["cockpit-ambient", "cockpit-sun"].map((n) => scene.getObjectByName(n)).filter(Boolean).map((l) => ({ l, base: l.intensity }));
+  // the time of day (ق164, the settings' time): the world's sky, sun, haze and airfield lights, and the cabin's own light with them
+  // (mats3d.js CABIN_LIGHT, from the same sky and sun)
   function setTimeOfDay(t) {
     S.time = t;
     S.world.setTime(t);
-    for (const c of ckLights) c.l.intensity = c.base * (COCKPIT_LIGHT[t] ?? 1);
+    cockpit.setTime(t);
     S.dirty = true;
   }
   // the adaptive pixel ratio (perf.js): quality "high" drops to 1 on frames that stay slow, and comes back
@@ -1943,6 +1940,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function flyView(dt) {
     const kin = blendKin(loop.prevKin, fdm.kin(), loop.alpha);
     const pose = cameraPose(P, kin, camera.position.toArray(), camera.quaternion.toArray());
+    if (cockpit.setSun(kin)) S.dirty = true;   // the sun moves over the cabin as the aircraft turns
     const v = S.extcam.update(dt, { kin, cockpitPose: { eye: pose.eye, quat: pose.quat, fov: camera.fov }, viewport: { w, h } });
     S.world.update(v.eye, dt, { quat: v.quat, fov: v.fov, aspect: w / h, viewportH: h, near: v.near });
     rig.lens?.(S.world.camera, !!v.drawCockpit);   // the outside through the same lens as the cockpit (camera.js)

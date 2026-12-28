@@ -23,6 +23,8 @@
 //
 // Arabic never goes into the canvases: every painted letter is Latin (instrument labels as on the flat panel).
 
+import { cabinRows } from "./glare.js";
+
 export const PANEL_W = 1600, PANEL_H = 900;
 // UI (decision ق52): the keys on the control wheels (MET halves, PTT, CWS, AP/TRIM DISC) are drawn this many times their real size so a
 // finger finds them and their legends read in the 3D view; where they sit on the wheel is unchanged
@@ -176,7 +178,7 @@ export function createLayout(P, controls, opts = {}) {
   const cabin = {
     halfW, floorY: 0, s, top, vb, yb, yB, zB, bendDeg, pedDeg, tunnelH, zf, L1, L2, pu0, pu1, vf, ks, uL, uR,
     pedX: [(pu0 - 800) * s, (pu1 - 800) * s], pedEndZ: zf + L2,
-    glareLip: v("ck.glare_lip"), bezelDepth,
+    glareLip: v("ck.glare_lip"), bezelDepth, ...cabinRows(v),
     wsBase: [X(wbX), H(wbH)], wsTop: [X(wtX), H(wtH)], wsBaseHalf: v("windshield.base_half_y"), wsSideCornerY: H(v("windshield.side_corner_h")),
     doorZ: [X(dX0), X(dX1)], sillY: H(v("door.window_sill_h")),
     seat: { x: v("seat.front_y"), z: X(v("seat.front_x")), w: v("seat.width"), depth: v("ck.seat_depth"), cushionT: v("ck.seat_cushion_t"), cushionY: H(v("seat.cushion_top_h")), backY: H(v("seat.back_top_h")), headY: H(v("seat.headrest_top_h")) },
