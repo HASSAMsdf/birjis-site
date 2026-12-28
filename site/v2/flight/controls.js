@@ -4,18 +4,17 @@
 // move exactly as when those controls are tapped, and the flight model reads them through sys.out.ctl (ق67).
 //
 // The overlay (HTML over the scene, dir="ltr" like the stage; Arabic words in their own rtl spans; logical CSS in flight.css
-// «Flight controls»): EDGE ZONES ONLY, so the cockpit's hit buttons in the middle stay tappable —
-//   the yoke pad under one thumb (relative drag, 2 axes, springs to the centre, optional hold lock «ثبّت»), see-through in the
-//   top inline-end corner over the windshield for the right hand, «ثبّت» under «أدوات» (mirrored for the left: settings.hand;
-//   ق163: the panel's hit buttons start under the glareshield);
-//   the levers under the other thumb: the throttle (relative vertical drag), the trim wheel strip (vertical drag, nose-down /
-//   nose-up buttons that repeat while held), the flaps up/down one detent of flaps.positions, the both-brakes button (on the
-//   ground) and «الخليط» = a sheet with the mixture and the parking brake, opened in the dock (.fl-dock, ق57), never over the
-//   overlay;
-//   the rudder strip at the bottom (relative drag, springs to the centre) between the left and right toe-brake buttons (on the
-//   ground); on a short stage (a phone on its side) over the glareshield beside the levers (flight.css);
-//   a small «أدوات» button that hides / shows the whole overlay (settings.overlay), so that every cockpit button under it can be
-//   reached.
+// «Flight controls»): small, see-through, in the lower corners and along the lower edge, and never over a display or the runway
+// ahead (docs/cockpit-unify-contract.md §6). WHERE each control lies is computed, not written in CSS: flyframe.js gives a box to every
+// control for the stage's size, from the same frame that aims the pilot's camera —
+//   the yoke pad under one thumb (relative drag, 2 axes, springs to the centre), with the hold lock «ثبّت» and «الخليط» over it
+//   («الخليط» = a sheet with the mixture and the parking brake, opened in the dock, .fl-dock, ق57);
+//   the levers under the other thumb: the throttle (relative vertical drag), the flaps up/down one detent of flaps.positions, the
+//   trim wheel strip (vertical drag, nose-down / nose-up buttons that repeat while held);
+//   the rudder strip low in the middle (on a phone on its side under the levers, where the displays leave room), relative drag,
+//   springs to the centre; the brakes «يسار», «فرامل» (both), «يمين», on the ground only.
+// The hand setting mirrors it all (settings.hand). One button of the page's bar hides or shows it: setShown(on), kept in
+// settings.overlay; the keyboard and a gamepad fly on with it hidden.
 // Keyboard (event.code, so it works with an Arabic layout too): arrows / WASD yoke (up = push), Z X or , . rudder, B brakes
 // (held), Shift+B parking brake, PageUp/PageDown or F3/F2 throttle, F5 flaps up, F6 one up, F7 one down, F8 full, Home / End trim
 // nose down / nose up, P pause and C camera (the page's callbacks). Keys are ignored with Ctrl/Alt/Meta, and while the focus is in
@@ -30,6 +29,9 @@
 // a gamepad snapshot and the frame's time into the list of sys.set calls [[id, value], ...], and its helpers (curve, springTo,
 // keyAxis, padDeflect, dragTo, detentNext, repeatDue, autoRudder, keyAction, readGamepad, placement). No DOM, no time of its own.
 // BROWSER PART: createControls(opts) (the overlay, the listeners, the frame's tick).
+
+import { createLayout } from "./layout.js";
+import { flyFrame, flyGeom, handZones } from "./flyframe.js";
 
 export const CTL = Object.freeze({ yoke: "yoke", pedals: "pedals", throttle: "throttle", mixture: "mixture", flaps: "flaps", trim: "trim", park: "parking_brake" });
 // UI / method constants (not aircraft numbers; the rates and the curves are input.* rows)
@@ -370,7 +372,6 @@ export function createInputModel({ P, controls, settings = {} }) {
 // ---------------------------------------------------------------- browser part
 const AR = {
   group: "أدوات الطيران",
-  toggleHide: "أخفِ أدوات الطيران", toggleShow: "أظهر أدوات الطيران", toggle: "أدوات",
   yoke: "المقود", yokeHelp: "اسحب للأعلى لدفع المقود (المقدمة لتحت) وللأسفل لسحبه (المقدمة لفوق)، ولليمين واليسار للميلان. يرجع للوسط حين تتركه، إلا إذا ثبّته.",
   lock: "ثبّت", lockAria: "ثبّت المقود حيث تتركه",
   thr: "الخانق", thrHelp: "اسحب للأعلى لفتح الخانق وللأسفل لإغلاقه",
@@ -389,8 +390,9 @@ const pct = (x) => `${Math.round(clamp(num(x), 0, 1) * 100)}%`;
  *  cockpit-controls.json object), sys: () => the systems in use, settings (a createSettings store, or a plain settings object),
  *  set(id, v) (default sys().set; the page passes its input("set", ...) so that its cards follow), onPause(), onCamera(),
  *  onSheet(open) (the page closes its card when the sheet opens), onActed() (a frame the gamepad was used: the page's quiet
- *  start ends, review B-2), keyTarget (window), gamepads (() => navigator.getGamepads()) }
- *  → { el, model, tick(dt, air), enable(on), enabled, show(on), shown, setSettings(s), openSheet(), closeSheet(), zones(),
+ *  start ends, review B-2), rig (createCameraRig: the controls lie where rig.fly puts them, beside the displays its camera shows;
+ *  without it they are placed for the stage's size alone), keyTarget (window), gamepads (() => navigator.getGamepads()) }
+ *  → { el, model, tick(dt, air), enable(on), enabled, setShown(on) (kept in settings.overlay), shown, setSettings(s), openSheet(), closeSheet(), zones(),
  *      state(), hand(id, v), destroy() } */
 export function createControls(opts) {
   const { root, P, controls } = opts;
@@ -414,36 +416,64 @@ export function createControls(opts) {
   el.setAttribute("dir", "ltr");
   el.setAttribute("role", "group");
   el.setAttribute("aria-label", AR.group);
-  const place = () => { const pl = placement(S.hand); el.dataset.hand = S.hand === "left" ? "left" : "right"; el.dataset.yoke = pl.yoke; el.dataset.levers = pl.levers; };
-  place();
   el.dataset.ground = "";
   const ar = (t) => `<span dir="rtl" lang="ar">${t}</span>`;
-  el.innerHTML = `<button type="button" class="fl-ctl-toggle" data-act="toggle" aria-pressed="true" aria-label="${AR.toggleHide}">${ar(AR.toggle)}</button>
-<div class="fl-ctl-body">
-<div class="fl-ctl-yoke"><button type="button" class="fl-ctl-lock" data-act="lock" aria-pressed="false" aria-label="${AR.lockAria}">${ar(AR.lock)}</button>
-<div class="fl-ctl-pad" data-zone="yoke" tabindex="0" role="group" aria-label="${AR.yoke}" aria-describedby="flctl-yh"><span class="fl-ctl-cross" aria-hidden="true"></span><span class="fl-ctl-knob" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.yoke)}</span></div>
-<p class="fl-ctl-sr" id="flctl-yh" dir="rtl" lang="ar">${AR.yokeHelp}</p></div>
-<div class="fl-ctl-levers">
-<div class="fl-ctl-row"><button type="button" class="fl-ctl-btn" data-act="flapsUp" aria-label="${AR.flapsUp}"><span aria-hidden="true">▲</span></button><span class="fl-ctl-flaps" dir="rtl" lang="ar" aria-live="off"><span>${AR.flaps}</span><bdi dir="ltr" data-v="flaps">0°</bdi></span><button type="button" class="fl-ctl-btn" data-act="flapsDn" aria-label="${AR.flapsDn}"><span aria-hidden="true">▼</span></button></div>
-<div class="fl-ctl-row"><button type="button" class="fl-ctl-btn fl-ctl-brk" data-hold="brakes" aria-label="${AR.brakesAria}">${ar(AR.brakes)}</button><button type="button" class="fl-ctl-btn" data-act="more" aria-haspopup="dialog" aria-expanded="false" aria-label="${AR.moreAria}">${ar(AR.more)}</button></div>
-<div class="fl-ctl-cols">
-<div class="fl-ctl-thr" data-zone="throttle" tabindex="0" role="slider" aria-orientation="vertical" aria-label="${AR.thr}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%" title="${AR.thrHelp}"><span class="fl-ctl-fill" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.thr)}<bdi dir="ltr" data-v="thr">0%</bdi></span></div>
-<div class="fl-ctl-trimcol"><button type="button" class="fl-ctl-btn" data-hold="trimDn" aria-label="${AR.trimDn}"><span aria-hidden="true">▲</span></button>
-<div class="fl-ctl-trim" data-zone="trim" tabindex="0" role="slider" aria-orientation="vertical" aria-label="${AR.trimAria}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span class="fl-ctl-mark" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.trim)}</span></div>
-<button type="button" class="fl-ctl-btn" data-hold="trimUp" aria-label="${AR.trimUp}"><span aria-hidden="true">▼</span></button></div>
-</div></div>
-<div class="fl-ctl-rudrow"><button type="button" class="fl-ctl-btn fl-ctl-brk" data-hold="brakeL" aria-label="${AR.brakeLAria}">${ar(AR.brakeL)}</button>
-<div class="fl-ctl-rud" data-zone="rudder" tabindex="0" role="slider" aria-label="${AR.rudderAria}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span class="fl-ctl-knob" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.rudder)}</span></div>
-<button type="button" class="fl-ctl-btn fl-ctl-brk" data-hold="brakeR" aria-label="${AR.brakeRAria}">${ar(AR.brakeR)}</button></div>
+  const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d === "up" ? "M5 15l7-7 7 7" : "M5 9l7 7 7-7"}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // data-box = the control's name in flyframe.js zones; the class names of the three groups stay (yoke, levers, rudrow)
+  const btn = (box, cls, attr, label, inner) => `<button type="button" class="fl-ctl-btn ${cls}" data-box="${box}" ${attr} aria-label="${label}">${inner}</button>`;
+  el.innerHTML = `<div class="fl-ctl-body">
+<div class="fl-ctl-pad fl-ctl-yoke" data-box="yoke" data-zone="yoke" tabindex="0" role="group" aria-label="${AR.yoke}" aria-describedby="flctl-yh"><span class="fl-ctl-cross" aria-hidden="true"></span><span class="fl-ctl-knob" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.yoke)}</span></div>
+<p class="fl-ctl-sr" id="flctl-yh" dir="rtl" lang="ar">${AR.yokeHelp}</p>
+${btn("lock", "fl-ctl-lock fl-ctl-yoke", 'data-act="lock" aria-pressed="false"', AR.lockAria, ar(AR.lock))}
+${btn("more", "fl-ctl-yoke", 'data-act="more" aria-haspopup="dialog" aria-expanded="false"', AR.moreAria, ar(AR.more))}
+<div class="fl-ctl-thr fl-ctl-levers" data-box="throttle" data-zone="throttle" tabindex="0" role="slider" aria-orientation="vertical" aria-label="${AR.thr}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%" title="${AR.thrHelp}"><span class="fl-ctl-fill" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.thr)}<bdi dir="ltr" data-v="thr">0%</bdi></span></div>
+${btn("flapsUp", "fl-ctl-levers fl-ctl-top", 'data-act="flapsUp"', AR.flapsUp, chev("up"))}
+<span class="fl-ctl-flaps fl-ctl-levers" data-box="flaps" aria-live="off">${ar(AR.flaps)}<bdi dir="ltr" data-v="flaps">0°</bdi></span>
+${btn("flapsDn", "fl-ctl-levers fl-ctl-foot", 'data-act="flapsDn"', AR.flapsDn, chev("down"))}
+${btn("trimDn", "fl-ctl-levers fl-ctl-top", 'data-hold="trimDn"', AR.trimDn, chev("up"))}
+<div class="fl-ctl-trim fl-ctl-levers" data-box="trim" data-zone="trim" tabindex="0" role="slider" aria-orientation="vertical" aria-label="${AR.trimAria}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span class="fl-ctl-mark" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.trim)}</span></div>
+${btn("trimUp", "fl-ctl-levers fl-ctl-foot", 'data-hold="trimUp"', AR.trimUp, chev("down"))}
+<div class="fl-ctl-rud fl-ctl-rudrow" data-box="rudder" data-zone="rudder" tabindex="0" role="slider" aria-label="${AR.rudderAria}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span class="fl-ctl-knob" aria-hidden="true"></span><span class="fl-ctl-cap">${ar(AR.rudder)}</span></div>
+${btn("brakeL", "fl-ctl-brk fl-ctl-rudrow fl-ctl-first", 'data-hold="brakeL"', AR.brakeLAria, ar(AR.brakeL))}
+${btn("brakes", "fl-ctl-brk fl-ctl-rudrow fl-ctl-mid", 'data-hold="brakes"', AR.brakesAria, ar(AR.brakes))}
+${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR.brakeRAria, ar(AR.brakeR))}
 </div>`;
   root.append(el);
   const $ = (s) => el.querySelector(s);
-  const body = $(".fl-ctl-body"), toggle = $("[data-act=toggle]");
+  const body = $(".fl-ctl-body");
   const padEl = $("[data-zone=yoke]"), padKnob = padEl.querySelector(".fl-ctl-knob");
   const thrEl = $("[data-zone=throttle]"), thrFill = thrEl.querySelector(".fl-ctl-fill");
   const trimEl = $("[data-zone=trim]"), trimMark = trimEl.querySelector(".fl-ctl-mark");
   const rudEl = $("[data-zone=rudder]"), rudKnob = rudEl.querySelector(".fl-ctl-knob");
   const lockBtn = $("[data-act=lock]"), moreBtn = $("[data-act=more]");
+
+  // ---- where each control lies: the flight view's frame (flyframe.js), again whenever the stage, the bar or the hand changes
+  let geom = null, placed = null, placedHand = "";
+  function frameNow() {
+    if (opts.rig && opts.rig.fly) return opts.rig.fly;
+    const w = root.clientWidth, h = root.clientHeight;
+    if (placed && placed.w === w && placed.h === h) return placed;
+    return w > 0 && h > 0 ? flyFrame({ w, h, geom: geom || (geom = flyGeom(createLayout(P, controls))) }) : null;
+  }
+  function place() {
+    const f = frameNow(), hand = S.hand === "left" ? "left" : "right";
+    if (!f || (f === placed && hand === placedHand)) return;
+    placed = f; placedHand = hand;
+    const pl = placement(hand);
+    el.dataset.hand = hand; el.dataset.yoke = pl.yoke; el.dataset.levers = pl.levers; el.dataset.cls = f.cls;
+    const z = handZones(f, hand);
+    for (const b of el.querySelectorAll("[data-box]")) {
+      const r = z[b.dataset.box];
+      b.style.insetInlineStart = `${r.x}px`; b.style.insetBlockStart = `${r.y}px`; b.style.inlineSize = `${r.w}px`; b.style.blockSize = `${r.h}px`;
+    }
+    // the knob's way from the pad's middle
+    padEl.style.setProperty("--tx", `${z.yoke.w / 2 - 24}px`); padEl.style.setProperty("--ty", `${z.yoke.h / 2 - 24}px`);
+    rudEl.style.setProperty("--tx", `${z.rudder.w / 2 - 18}px`);
+  }
+  place();
+  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => place()) : null;
+  if (ro) ro.observe(root);
+  if (opts.rig && opts.rig.onChange) off.push(opts.rig.onChange(() => place()));
 
   // ---- drags on the zones: each zone follows its own pointer (two thumbs at once)
   const zoneSize = (z, elz) => (z === "rudder" ? elz.clientWidth : z === "yoke" ? Math.min(elz.clientWidth, elz.clientHeight) : elz.clientHeight);
@@ -478,12 +508,11 @@ export function createControls(opts) {
   viaKey(trimEl, { ArrowUp: "trimDn", ArrowDown: "trimUp" }, (k, d) => apply(model.button(k, d, swNow())));
   viaKey(rudEl, { ArrowLeft: "Comma", ArrowRight: "Period" }, (k, d) => apply(model.key(k, d, {}, swNow()).sets));
 
-  // ---- buttons: taps (flaps, lock, toggle, more) and holds (brakes, trim)
+  // ---- buttons: taps (flaps, lock, more) and holds (brakes, trim)
   on(el, "click", (e) => {
     const b = e.target.closest("[data-act]");
     if (!b || !el.contains(b)) return;
     const a = b.dataset.act;
-    if (a === "toggle") { setShown(!shown); if (store) store.set({ overlay: shown }); return; }
     if (!enabled) return;
     if (a === "lock") apply(model.lock(!model.locked));
     else if (a === "flapsUp" || a === "flapsDn") apply(model.button(a, true, swNow()));
@@ -598,20 +627,20 @@ export function createControls(opts) {
 
   // ---- show / hide (settings.overlay), enable (the flight screen)
   let shown = true;
-  function setShown(v) {
+  function show(v) {
     shown = !!v;
     body.hidden = !shown;
-    toggle.setAttribute("aria-pressed", String(shown));
-    toggle.setAttribute("aria-label", shown ? AR.toggleHide : AR.toggleShow);
     if (!shown) { closeSheet(); apply(model.releaseAll()); }
   }
+  /** the bar's button: shows or hides every control, and the choice is kept (settings.overlay) */
+  function setShown(v) { if (!!v !== shown) show(v); if (store && (store.get().overlay !== false) !== shown) store.set({ overlay: shown }); }
   function setSettings(s) {
     S = { ...S, ...s };
     place();
     apply(model.setSettings(S));
-    if (s && "overlay" in s && (s.overlay !== false) !== shown) setShown(s.overlay !== false);
+    if (s && "overlay" in s && (s.overlay !== false) !== shown) show(s.overlay !== false);
   }
-  setShown(S.overlay !== false);
+  show(S.overlay !== false);
   const unsub = store ? store.onChange((s) => setSettings(s)) : null;
 
   const pads = typeof opts.gamepads === "function" ? opts.gamepads : () => { try { return navigator.getGamepads ? navigator.getGamepads() : []; } catch { return []; } };
@@ -628,6 +657,7 @@ export function createControls(opts) {
     /** the frame, before the fixed steps: air = { onGround, slip } (loop.env.onGround, loop.ad.slip) */
     tick(dt, air = {}) {
       if (!alive || !enabled) return [];
+      place();   // the camera's frame may have changed (the drawer, the bar, a turned phone)
       // the keyboard and a gamepad fly with the touch overlay hidden too
       const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad(), flightDt: air.flightDt ?? null });
       apply(sets);
@@ -639,7 +669,7 @@ export function createControls(opts) {
     },
     enable(v) { enabled = !!v; el.hidden = !enabled; if (!enabled) { closeSheet(); apply(model.releaseAll()); } },
     get enabled() { return enabled; },
-    show: setShown,
+    setShown, show: setShown,
     get shown() { return shown; },
     setSettings,
     openSheet, closeSheet,
@@ -647,8 +677,7 @@ export function createControls(opts) {
     /** the overlay's controls' boxes in the root's CSS px: [{ zone, x, y, w, h }] (empty while hidden) */
     zones() {
       const R0 = root.getBoundingClientRect();
-      const list = [...el.querySelectorAll(".fl-ctl-toggle, .fl-ctl-body [data-zone], .fl-ctl-body .fl-ctl-btn, .fl-ctl-lock, .fl-ctl-flaps")].filter((x) => x.getClientRects().length);
-      return list.map((x) => { const r = x.getBoundingClientRect(); return { zone: x.dataset.zone || x.dataset.act || x.dataset.hold || x.className, x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height }; });
+      return [...el.querySelectorAll("[data-box]")].filter((x) => x.getClientRects().length).map((x) => { const r = x.getBoundingClientRect(); return { zone: x.dataset.box, x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height }; });
     },
     state: () => model.state(),
     /** the yoke or the pedals held on the cockpit's own sheet (ق191); false for any other control (the page sets it itself) */
@@ -658,6 +687,7 @@ export function createControls(opts) {
       try { apply(model.releaseAll()); } catch {}
       closeSheet();
       if (unsub) unsub();
+      if (ro) ro.disconnect();
       for (const f of off) try { f(); } catch {}
       el.remove();
     },
