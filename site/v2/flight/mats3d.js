@@ -26,7 +26,7 @@ import { glareSurface, lerpRow, RIM } from "./glare.js";
 const D2R = Math.PI / 180;
 // UI constants: the light's strength by the time of day [sky and ground through the windows, sun, reflections, display glass]: dim enough at
 // night that the airfield lights and the displays stand out, light enough that the controls stay readable (ق164)
-export const CABIN_LIGHT = { day: [4.1, 2.8, 0.9, 1], dusk: [2.6, 1.5, 0.6, 0.6], night: [1.5, 0.12, 0.25, 0] };
+export const CABIN_LIGHT = { day: [4.1, 2.8, 0.9, 1], dusk: [2.6, 1.5, 0.6, 0.6], night: [1.8, 0.12, 0.25, 0] };
 const SUN_DEG = 0.3, SHADOW_DEG = 1.5, SHADOW_PX = 1024;
 const GRID = [10, 12, 24, 48], GRID_LOW = [8, 10, 18, 32], B_MAX = 1.6;
 const TINT = 0.045;   // how much of the outside the windows take (a light tint, no veil)
@@ -155,7 +155,7 @@ const AMBIENT = /* glsl */`
 {
 	float k = ckSky( vCk, ckN );
 	#ifdef CK_PANEL
-		k *= ckEdge( vCk );
+		k *= 1.3 * ckEdge( vCk );   // the panel has to be read: a little more than the sky alone gives it
 	#endif
 	irradiance *= k; iblIrradiance *= k;
 	#if defined( RE_IndirectSpecular )
