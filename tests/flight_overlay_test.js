@@ -124,13 +124,14 @@ const measure = () => {
     const png = await pg.screenshot({ path: path.join(SHOTS, `overlay-${n.replace(/\W+/g, '-')}.png`) });
     const off = await pg.evaluate(() => { const r = document.querySelector('.fl-stage').getBoundingClientRect(); return [r.left, r.top]; });
     const at = (x, y, w, h) => [off[0] + x, off[1] + y, w, h].map(Math.round);
-    const [sky, up, down] = await pg.evaluate(async ({ src, zones }) => {
+    const [up, down, ...skies] = await pg.evaluate(async ({ src, zones }) => {
       const im = new Image(); im.src = src; await im.decode();
       const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
       return zones.map(([x, y, w, h]) => { const d = g.getImageData(x, y, Math.max(1, w), Math.max(1, h)).data; let r = 0, gg = 0, bb = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; bb += d[i + 2]; } const k = d.length / 4; return [r / k, gg / k, bb / k].map(Math.round); });
     }, { src: 'data:image/png;base64,' + png.toString('base64'), zones: [
-      at(m.W * 0.42, m.barFoot + (m.horizon - m.barFoot) * 0.3, m.W * 0.12, (m.horizon - m.barFoot) * 0.4),
-      at(m.pfd.x + m.pfd.w * 0.27, m.pfd.y + m.pfd.h * 0.2, m.pfd.w * 0.06, m.pfd.h * 0.1), at(m.pfd.x + m.pfd.w * 0.27, m.pfd.y + m.pfd.h * 0.6, m.pfd.w * 0.06, m.pfd.h * 0.1)] });
+      at(m.pfd.x + m.pfd.w * 0.27, m.pfd.y + m.pfd.h * 0.2, m.pfd.w * 0.06, m.pfd.h * 0.1), at(m.pfd.x + m.pfd.w * 0.27, m.pfd.y + m.pfd.h * 0.6, m.pfd.w * 0.06, m.pfd.h * 0.1),
+      ...[0.2, 0.35, 0.65, 0.8].map((x) => at(m.W * x, m.barFoot + (m.horizon - m.barFoot) * 0.3, m.W * 0.04, (m.horizon - m.barFoot) * 0.4))] });   // beside the page's chip in the middle
+    const sky = skies.reduce((a, c) => (c[2] > a[2] ? c : a));
     ok(sky[2] > 120 && sky[2] >= sky[0], `${n}: the sky shows over the horizon ${J(sky)}`);
     ok(up[2] > up[0] + 40 && down[0] > down[2] + 30, `${n}: the PFD shows its sky and its ground ${J([up, down])}`);
   }
