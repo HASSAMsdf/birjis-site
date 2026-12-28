@@ -59,8 +59,8 @@
    "type": "motion",
    "kind": "flight",
    "scene": "runway_eaten",
-   "caption": "أطوال القطع بنسبها في مثال كتاب PHAK. الخط العمودي عند نهاية المدرج.",
-   "caption_en": "The pieces are drawn in the proportions of the PHAK example. The vertical line is the end of the runway.",
+   "caption": "أطوال القطع بنسبها في مثال كتاب PHAK، وقطعة الريح بحسابنا. الخط العمودي عند نهاية المدرج.",
+   "caption_en": "The pieces are drawn in the proportions of the PHAK example, with the wind piece as we calculated it. The vertical line is the end of the runway.",
    "steps": [
     {
      "at": 0,
@@ -118,8 +118,8 @@
    "tone": "info",
    "title": "لماذا يختلف رقمنا عن رقم الكتاب؟",
    "title_en": "Why does our number differ from the book's?",
-   "text": "يقول الكتاب إن زيادة الريح تُحسب على المسافة بعد زيادة السرعة، ثم يأخذها في الطباعة من المسافة الأولى، فيخرج مجموعه أصغر قليلاً. حسبنا هنا كما تقول جملته. ومع ذلك فالحساب متفائل: السرعة زادت سُبعاً، لا عُشراً، والمربع يعطي أكثر. والكتاب يذكر نسبة الريح بالميل في الساعة، والريح هنا بالعقدة، والعقدة أكبر من الميل في الساعة.",
-   "text_en": "The book says that the wind's increase is worked out on the distance after the increase for speed, but in print it takes it from the first distance, so its total comes out a little smaller. Here we calculated as its sentence says. Even so the sum is optimistic: the speed was higher by a seventh, not by a tenth, and the square gives more. And the book states the share for wind in miles per hour, while the wind here is in knots, and a knot is more than a mile per hour."
+   "text": "يقول الكتاب إن زيادة الريح تُحسب على المسافة بعد زيادة السرعة، ثم يأخذها في الطباعة من المسافة الأولى، فيخرج مجموعه أصغر قليلاً. حسبنا هنا كما تقول جملته. ومع ذلك فالحساب متفائل: السرعة زادت سُبعاً، لا عُشراً، والمربع يعطي أكثر.",
+   "text_en": "The book says that the wind's increase is worked out on the distance after the increase for speed, but in print it takes it from the first distance, so its total comes out a little smaller. Here we calculated as its sentence says. Even so the sum is optimistic: the speed was higher by a seventh, not by a tenth, and the square gives more."
   },
   {
    "type": "text",
@@ -347,7 +347,7 @@
    "reason": "رقم السرعة مطبوع في PHAK p. 11-18. أما رقم الريح فحسابنا بقاعدة الكتاب المكتوبة، والمطبوع 2,240. ينتظر مراجعاً بشرياً."
   },
   {
-   "claim_ar": "المجموع {{fact:phak.ldgx_total}} والباقي {{fact:phak.ldgx_left}}: محسوبان كما تقول جملة الكتاب، والمطبوع فيه أصغر قليلاً",
+   "claim_ar": "المجموع {{fact:phak.ldgx_total}} والباقي {{fact:phak.ldgx_left}}: محسوبان كما تقول جملة الكتاب. المجموع المطبوع فيه أصغر قليلاً، والباقي المطبوع أكبر",
    "reason": "حسابنا من الأرقام المطبوعة بقاعدة الكتاب المكتوبة، والمطبوع في الصفحة 3,240 و260. ينتظر مراجعاً بشرياً."
   }
  ],
