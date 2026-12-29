@@ -19,7 +19,7 @@ const HEAD = [0, 0.8, 0.8];   // a point inside the cabin: walls, floor and ceil
 
 export function buildCabin({ L, group, G, mats }) {
   const C = L.cabin, low = !mats.high, S = glareSurface(C), k = low ? 0.6 : 1;
-  const shell = new Soft(k), fit = new Soft(k), glass = new Soft(k);   // the walls; what stands in the cabin (it casts the soft shadow); the windows
+  const shell = new Soft(k), fit = new Soft(low ? k : 0.82), glass = new Soft(k);   // the walls; what stands in the cabin (it casts the soft shadow); the windows
   const fw = C.firewallZ, D = C.door, dw = C.doorWin, rw = C.rearWin, [sideEnd, postLow, postTop] = C.wsSide, back = C.back;
   const yRoof = (z) => lerpRow(C.roof, z), ySide = (z) => Math.min(D.y1, yRoof(z) - 0.075), yFloor = (z) => lerpRow(C.floor, z);
   // the wall at z and y: narrower at the floor, a little narrower at the headliner
@@ -95,9 +95,11 @@ export function buildCabin({ L, group, G, mats }) {
     shell.paint(CAB.wall, SURF.leather).rows(range(3, (v) => zz.map((z) => W(sx, z, mix(0.4, belt, v), -0.012 * Math.sin(Math.PI * Math.min(1, v * 1.02))))), { to: HEAD });
     shell.paint(CAB.kick, SURF.carpet).rows(wallRows(yFloor, 0.4, 3, zz), { to: HEAD });
     shell.paint(CAB.trim, SURF.plastic).tube(zz.map((z) => W(sx, z, belt, -0.002)), [0.008, 0.012], { seg: 8 });
-    // the gap round the door, and the strike side of its seal
-    const edge = [[zd0, D.y0], [zd0, postLow[1] - 0.03], [postTop[0] + 0.012, D.y1 - 0.012], [D.z1, D.y1 - 0.012], [D.z1, D.y0]], gap = edge.flatMap((p, i) => (i ? range(4, (t) => [mix(edge[i - 1][0], p[0], t), mix(edge[i - 1][1], p[1], t)]).slice(1) : [p]));
-    shell.paint(CAB.seal, SURF.rubber).tube(gap.map((p) => W(sx, p[0], p[1], -0.0015)), [0.0035, 0.0035], { seg: 5, up: [0.3, 0.2, 1], caps: false });
+    // the gap at the door's front and rear edge (its upper edge lies under the headliner's trim)
+    for (const edge of [[[zd0, D.y0], [zd0, postLow[1] - 0.03], [postTop[0] + 0.012, D.y1 - 0.02]], [[D.z1, D.y1 - 0.02], [D.z1, D.y0]]]) {
+      const gap = edge.flatMap((p, i) => (i ? range(4, (t) => [mix(edge[i - 1][0], p[0], t), mix(edge[i - 1][1], p[1], t)]).slice(1) : [p]));
+      shell.paint(CAB.seal, SURF.rubber).tube(gap.map((p) => W(sx, p[0], p[1], -0.0015)), [0.0035, 0.0035], { seg: 5, up: [0.3, 0.2, 1], caps: false });
+    }
     door(sx);
     // behind the door: the rear window, the lower panel
     const rear = outline([[rw.z0, rw.y0], [rw.z0, rw.y1], [mix(rw.z0, rw.z1, 0.55), rw.y1 - 0.012], [rw.z1, mix(rw.y0, rw.y1, 0.32)], [rw.z1 - 0.07, rw.y0 + 0.01]], 0.06, step, seg);
@@ -134,12 +136,12 @@ export function buildCabin({ L, group, G, mats }) {
     const zl = mix(dw.z0, dw.z1, 0.5); fit.paint(CAB.plastic, SURF.plastic).pill(x(zl, dw.y0 - 0.012, 0.01), [0.024, 0.011, 0.008], { e: [0.3, 0.3], ax, seg: [14, 6] }).pill(x(zl + 0.012, dw.y0 + 0.008, 0.02), [0.006, 0.02, 0.005], { e: [0.4, 0.4], ax, seg: [10, 6] });
     // the outlet low on the side wall, the vent near the windshield's upper corner
     const nose = (c, r, d) => {
-      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), 22);
+      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), low ? 18 : 32);
       const at = (h) => { const l = Math.hypot(...d); return c.map((v, i) => v + (d[i] / l) * h * r); };
       fit.paint(CAB.grille, SURF.dark).disc(at(0.22), r * 0.74, d, 18); fit.paint(CAB.plastic, SURF.plastic).lathe(at(0.22), d, [[0.34, 0], [0.34, 0.2], [0.24, 0.28], [0, 0.3]].map((q) => [q[0] * r, q[1] * r]), 14);
     };
     const [vx, vy, vz, vr] = C.vent, d = [-sx * 0.45, -0.5, 0.74], c = [sx * vx, vy + 0.012, vz];
-    fit.paint(CAB.post, SURF.plastic).tube([[0.034, 0.05, -0.06], [0.026, 0.034, -0.04], [0.012, 0.014, -0.016]].map((q) => [c[0] + sx * q[0], c[1] + q[1], c[2] + q[2]]), [vr * 1.5, vr * 1.35], { up: [0, 1, 0.4], seg: 18 }); nose(c, vr, d);
+    fit.paint(CAB.post, SURF.plastic).tube([[0.034, 0.05, -0.06], [0.026, 0.034, -0.04], [0.012, 0.014, -0.016]].map((q) => [c[0] + sx * q[0], c[1] + q[1], c[2] + q[2]]), [vr * 1.5, vr * 1.35], { up: [0, 1, 0.4], seg: 32 }); nose(c, vr, d);
     nose(W(sx, 0.13, 0.42, -0.002), 0.024, [-sx, 0, 0]);
   }
 
@@ -213,6 +215,7 @@ export function buildCabin({ L, group, G, mats }) {
 
   const add = (g, mat, name) => { const m = new THREE.Mesh(G(g.geometry()), mat); m.name = name; group.add(m); return m; };
   const mShell = add(shell, mats.cabin, "cabin"), mFit = add(fit, mats.cabin, "cabin-furniture"), mGlass = add(glass, mats.glass, "glass");
-  mGlass.renderOrder = 2; mFit.castShadow = mFit.receiveShadow = mShell.receiveShadow = true;
+  mGlass.renderOrder = 2; mFit.renderOrder = 1; mShell.renderOrder = 2;   // what hides the walls first: their hidden parts are not shaded
+  mFit.castShadow = mFit.receiveShadow = mShell.receiveShadow = true;
   return { shell: mShell, furniture: mFit, glass: mGlass };
 }
