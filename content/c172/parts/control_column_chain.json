@@ -1,0 +1,114 @@
+{
+ "id": "control_column_chain",
+ "no": 387,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "سلسلة عمود التحكم",
+ "name_en": "Control column chain",
+ "function_ar": "سلسلة قصيرة فوق الترس المسنن في طرف كل عمود تحكم: تحوّل دوران العجلة إلى سحب كابل يصل إلى الجنيحين.",
+ "function_en": "A short chain over the sprocket at the end of each control column: it changes the turning of the wheel into the pull of a cable that reaches the ailerons.",
+ "description_ar": "سلسلة عمود التحكم (Control column chain, ATA 27) قطعة قصيرة تشبه سلسلة الدراجة، خلف لوحة العدادات حيث لا يراها الطيار. تمر فوق الترس المسنن في الطرف الأمامي لكل عمود، ويتدلى طرفاها إلى أسفل، ومن كل طرف يبدأ كابل. حين تدور العجلة تسحب الأسنان السلسلة من جهة وترخيها من الجهة الأخرى، فيصير الدوران شداً في كابل. وحلقات السلسلة تمسك بالأسنان ولا تنزلق، فتبقى زاوية العجلة مرتبطة بموضع الجنيحين. وعلى المجسّم ينزل من الطرف الداخلي لكل سلسلة كابل إلى الأرضية ثم إلى الجناح، ويربط الطرفين الخارجيين كابل واحد من جهة إلى أخرى، فتدور العجلتان معاً. أما دفع العجلة وسحبها فلدفة الارتفاع، ولا شأن للسلسلة به. ولم يُرسم الإطار الذي يحمل السلسلتين. مثال من الورشة: لاحظ مدرّس أن عجلته تتحرك قليلاً قبل أن تتبعها عجلة الطالب. فحص الفني شد كابل الربط، ثم حلقات السلسلتين وأسنان الترسين، قبل أن يقرر ما الذي ارتخى.",
+ "description_en": "The control column chain (ATA 27) is a short piece like the chain of a bicycle, behind the instrument panel where the pilot does not see it. It passes over the sprocket at the forward end of each column, its two ends hang down, and at each end a cable begins. When the wheel turns, the teeth pull the chain on one side and let it out on the other, so the turning becomes tension in a cable. The links of the chain hold on the teeth and do not slip, so the angle of the wheel stays tied to the position of the ailerons. On the model a cable goes down from the inner end of each chain to the floor and then to the wing, and one cable from side to side joins the two outer ends, so both wheels turn together. Pushing and pulling the wheel is for the elevator, and the chain has no part in it. The frame that carries the two chains is not drawn. A shop example: an instructor noticed that his wheel moved a little before the student's wheel followed it. The technician checked the tension of the cable between the two sides, then the links of the two chains and the teeth of the two sprockets, before he decided what had become loose.",
+ "location_ar": "خلف لوحة العدادات، فوق الترس المسنن في الطرف الأمامي لكل من عمودي التحكم، أمام المقعدين الأماميين.",
+ "location_en": "Behind the instrument panel, over the sprocket at the forward end of each of the two control columns, ahead of the two front seats.",
+ "mesh_nodes": [
+  "control_column_chain"
+ ],
+ "camera": {
+  "pos": [
+   1.5,
+   1.29,
+   0.51
+  ],
+  "target": [
+   1.18,
+   1.17,
+   0.27
+  ]
+ },
+ "explode": [
+  0.21,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "أدر العجلة ببطء من نهاية إلى نهاية: حركة ناعمة بلا نبضة ولا صوت، والعجلة الأخرى تتبعها فوراً.",
+  "خلف اللوحة افحص كل حلقة: تنثني بحرية، ولا شق فيها ولا صدأ.",
+  "افحص وصل طرفي السلسلة بالكابلين: المسمار وتأمينه في مكانهما، والوصلة لا تبلغ الترس في آخر الدوران.",
+  "والعجلة في الوسط قارن الطرفين المتدليين في الجهتين: السلسلة المزاحة سناً واحدة تجعل العجلة مائلة.",
+  "تأكد أن الأسلاك والأنابيب خلف اللوحة بعيدة عن السلسلة والكابلات، والعجلة مدفوعة ثم مسحوبة."
+ ],
+ "inspection_en": [
+  "Turn the wheel slowly from end to end: smooth movement without a pulse or a noise, and the other wheel follows at once.",
+  "Behind the panel inspect every link: it bends freely, and it has no crack and no rust.",
+  "Inspect the joints of the two ends of the chain to the cables: the pin and its safety in place, and the fitting does not reach the sprocket at the end of the rotation.",
+  "With the wheel in the middle compare the two hanging ends on both sides: a chain that is off by one tooth leaves the wheel tilted.",
+  "Make sure that the wires and lines behind the panel stay clear of the chain and the cables, with the wheel pushed in and then pulled out."
+ ],
+ "pilot_notes_ar": [
+  "في فحص أدوات التحكم أدر العجلة إلى نهايتيها وانظر إلى الجنيحين: العجلة إلى اليسار ترفع الأيسر وتنزل الأيمن.",
+  "نبضة أو خشونة جديدة في العجلة على الأرض سبب كافٍ لإلغاء الرحلة؛ لا تجربها في الجو.",
+  "إذا مالت العجلة والجنيحان مستويان فبلّغ عن ذلك قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls turn the wheel to both ends and look at the ailerons: wheel left raises the left one and lowers the right one.",
+  "A new pulse or roughness in the wheel on the ground is reason enough to cancel the flight; do not try it in the air.",
+  "If the wheel is tilted while the ailerons are level, report it before flight."
+ ],
+ "related": [
+  "control_column",
+  "column_sprocket",
+  "column_universal_joint",
+  "aileron_cable",
+  "control_cable",
+  "pulley",
+  "aileron"
+ ],
+ "lessons": [
+  "E054",
+  "E047",
+  "E048",
+  "E053",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عند كل عمود تحكم في هذه الطائرة ترس وسلسلة.",
+   "reason": "نتائج بحث تصف دليل صيانة السلسلة 172 من 1996 وما بعدها تقول إن حركة العجلة تمر بتروس وسلاسل ثم بكرات وكابلات. الصفحات نفسها لم تُفتح من هذا الجهاز، ودليل المعلومات (الشكل 7-1) يرسم خطين ينزلان من كل جهة ولا يسمي سلسلة. وتذكر نتيجة بحث عن توجيه صلاحية لسنة 1998 يخص 172R أسطوانة كابل أمامية للجنيحين (forward aileron control cable drum)؛ لم يُعرف مكانها من السلسلة. يُؤكد من دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "الكابلان النازلان إلى الأرضية من الطرفين الداخليين، وكابل الربط بين الطرفين الخارجيين ببكرتين في أسفله.",
+   "reason": "قراءة من رسم الشكل 7-1 ومن عمل النظام؛ لا نص عاماً يحدد أي طرف لأي كابل."
+  },
+  {
+   "claim_ar": "طول السلسلة وحلقاتها ووصلات طرفيها، وبُعدها عن الوصلة المفصلية.",
+   "reason": "اختيار في الرسم؛ لا مقاس في المصادر العامة. والإطار الذي يحملها لم يُرسم."
+  },
+  {
+   "claim_ar": "مقارنة الطرفين المتدليين، ومثال العجلة التي تتبع متأخرة.",
+   "reason": "استنتاج من عمل السلسلة ومثال تعليمي، وليس حادثة موثقة."
+  }
+ ]
+}

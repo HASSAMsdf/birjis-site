@@ -427,7 +427,7 @@ ${flightHead("index.html")}
 <style>
 ${facesAll}
 ${css}
-${fs.readFileSync(path.join(ROOT, "site/v2/flight/flight.css"), "utf8")}
+${["flight", "play", "endcard"].map((n) => fs.readFileSync(path.join(ROOT, `site/v2/flight/${n}.css`), "utf8")).join("\n")}
 ${RV_CSS}
 .rv-fl{width:100%;box-sizing:border-box}
 </style>

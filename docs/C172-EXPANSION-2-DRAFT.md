@@ -326,10 +326,10 @@ CC. الهيكل والتحكم من الداخل
 384 | flap_cable | Flap cable | كيبل القلابات | 27 | PANEL | wing_flaps
 385 | trim_actuator | Trim tab actuator | مشغّل لوح الموازنة | 27 | PANEL | elevator_trim_tab
 386 | trim_chain | Trim wheel chain | سلسلة عجلة الموازنة | 27 | PANEL | trim_wheel_indicator
-387 | control_column_chain | Control column chain and sprocket | سلسلة عمود التحكم وترسه | 27 | PANEL | control_column
+387 | control_column_chain | Control column chain | سلسلة عمود التحكم | 27 | PANEL | control_column
 DD. العجلات والمكابح من الداخل
 388 | strut_orifice | Strut orifice plate | صفيحة الفتحة داخل الدعامة | 32 | TEARDOWN | nose_gear_strut
-389 | strut_metering_pin | Strut metering pin | إبرة تنظيم التدفق في الدعامة | 32 | TEARDOWN | nose_gear_strut
+389 | strut_metering_pin | Strut metering pin | إبرة تنظيم التدفق في الدعامة | 32 | TEARDOWN | nose_strut_piston
 390 | strut_seal | Strut seals | موانع تسرب الدعامة | 32 | TEARDOWN | nose_gear_strut
 391 | shimmy_piston | Shimmy damper piston | مكبس مخمد الرفرفة | 32 | TEARDOWN | shimmy_damper
 392 | wheel_tie_bolt | Wheel tie bolt | برغي ربط نصفي العجلة | 32 | EXT | wheel_half

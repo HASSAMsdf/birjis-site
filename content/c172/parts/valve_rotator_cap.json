@@ -1,0 +1,107 @@
+{
+ "id": "valve_rotator_cap",
+ "no": 272,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "غطاء تدوير الصمام",
+ "name_en": "Valve rotator cap",
+ "function_ar": "غطاء معدني صغير يلبس رأس ساق صمام العادم: يضغط الذراع المتأرجح عليه بدل الساق، ويساعد الصمام على أن يدور قليلاً.",
+ "function_en": "A small metal cap on the tip of the exhaust valve's stem: the rocker arm presses on it instead of on the stem, and it helps the valve to turn a little.",
+ "description_ar": "غطاء تدوير الصمام (Valve rotator cap, ATA 72) كبسولة صغيرة تشبه كشتبان الخياط، تلبس رأس ساق صمام العادم وحده، وصمام السحب بجانبه بلا غطاء. مكانه بين رأس الساق وطرف الذراع المتأرجح، فيقع ضغط الذراع عليه هو. ورأس الساق مصلَّد أصلاً لأن الذراع يطرقه مع كل فتحة، والغطاء فوقه سطح يمكن تبديله وحده. والفائدة الثانية في اسمه: الغطاء يترك للصمام مجالاً ليدور قليلاً بين فتحة وأخرى، فلا تبقى النقطة نفسها من وجهه أمام أسخن الغاز، ويبقى مكان جلوسه أنظف. وهو لا يدير الصمام بنفسه، بل يسمح له أن يدور. لا برغي يثبته؛ قرب الذراع منه يبقيه في مكانه، ولهذا يسقط بسهولة عند رفع الذراع. على المجسّم رُسم غطاء واحد في الأسطوانة الأمامية اليمنى، وهي المفتوحة للشرح. مثال من الورشة: رفع فني الذراع فلم يجد الغطاء على الساق. لم يكمل العمل، بل بحث حتى وجده ملتصقاً بالزيت تحت طرف الذراع، ثم مسحه وأعاده.",
+ "description_en": "The valve rotator cap (ATA 72) is a small cup like a tailor's thimble that sits on the tip of the exhaust valve's stem alone; the intake valve beside it has no cap. Its place is between the tip of the stem and the end of the rocker arm, so the push of the arm falls on it. The tip of the stem is already hardened, because the arm hammers it at every opening, and the cap over it is a surface that can be replaced by itself. The second use is in its name: the cap leaves the valve room to turn a little from one opening to the next, so the same point of its face does not stay in front of the hottest gas, and the place where it seats stays cleaner. It does not turn the valve by itself; it lets the valve turn. No bolt holds it; the nearness of the arm keeps it in its place, and so it falls off easily when the arm is lifted. On the model one cap is drawn, in the front right cylinder, the one that is opened for teaching. A shop example: a technician lifted the arm and did not find the cap on the stem. He did not go on, but searched until he found it stuck with oil under the end of the arm, then wiped it and put it back.",
+ "location_ar": "في صندوق الأذرع، على رأس ساق صمام العادم، تحت طرف الذراع المتأرجح. مرسوم في الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the rocker box, on the tip of the exhaust valve's stem, under the end of the rocker arm. Drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "valve_rotator_cap"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.55,
+   0.73
+  ],
+  "target": [
+   1.89,
+   1.4,
+   0.42
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.36
+ ],
+ "inspection_ar": [
+  "عند رفع الذراع المتأرجح ابحث عن الغطاء أولاً: قد يبقى على الساق أو يلتصق بالزيت تحت الذراع.",
+  "افحص سطحه من فوق ومن الداخل: حفرة أو شق أو لمعان في جهة واحدة يعني أن يُستبدل.",
+  "افحص رأس الساق تحته، فالغطاء الجديد لا يجلس مستوياً على رأس مشوه.",
+  "قبل إعادة الذراع تأكد أن الغطاء على صمام العادم، وأن صمام السحب بلا غطاء.",
+  "عُدّ الأغطية قبل إغلاق غطاء صندوق الأذرع، وسجّل ذلك."
+ ],
+ "inspection_en": [
+  "When the rocker arm is lifted look for the cap first: it may stay on the stem or stick with oil under the arm.",
+  "Inspect its surface from above and inside: a pit, a crack or a shine on one side means that it is replaced.",
+  "Inspect the tip of the stem under it, because a new cap does not sit level on a deformed tip.",
+  "Before the arm goes back make sure that the cap is on the exhaust valve and that the intake valve has no cap.",
+  "Count the caps before the rocker box cover is closed, and record it."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه في الفحص الخارجي؛ ما تلاحظه هو أثر صمام لا يغلق جيداً: دوران خشن أو قوة أقل. سجّل ذلك وبلّغ عنه.",
+  "طقطقة معدنية جديدة من جهة رأس الأسطوانة على الأرض: أوقف المحرك ولا تقلع.",
+  "بعد عمل في رأس الأسطوانة اقرأ السجل قبل الرحلة: ما فُتح، ومن وقّع عليه."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the preflight inspection; what you notice is the effect of a valve that does not close well: rough running or less power. Write it down and report it.",
+  "A new metallic ticking from a cylinder head on the ground: shut the engine down and do not take off.",
+  "After work on a cylinder head read the log before the flight: what was opened, and who signed for it."
+ ],
+ "related": [
+  "valves",
+  "exhaust_valve",
+  "rocker_arm",
+  "valve_keeper",
+  "valve_spring_retainer",
+  "intake_valve"
+ ],
+ "lessons": [
+  "E188",
+  "E189",
+  "E190",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-17 – 1-18, Figures 1-20 – 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-21 – 1-22, Figure 1-31"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في هذا المحرك غطاء على صمام العادم في كل أسطوانة، ولا غطاء على صمام السحب.",
+   "reason": "نتائج بحث تصف كتالوج قطع صانع المحرك لهذا الطراز ونشرة له عن أغطية وُجدت على صمامات السحب خطأً. الصفحات نفسها لم تُفتح من هذا الجهاز. ومقالة في نتائج البحث تقول إن بعض محركات الصانع بلا هذا الغطاء، فيُتأكد من الكتالوج ورقم المحرك."
+  },
+  {
+   "claim_ar": "الغطاء يسمح للصمام أن يدور قليلاً، ولا يديره بنفسه، والدوران يوزع الحرارة وينظف مكان الجلوس.",
+   "reason": "من نتائج بحث ومقالات فقط. كتاب محركات الطائرات من إدارة الطيران لا يذكر هذا الغطاء؛ يقول إن رأس الساق مصلَّد ليتحمل طرق الذراع. يُؤكد من وثيقة الصانع."
+  },
+  {
+   "claim_ar": "شكل الغطاء وسماكته ومعدنه، وقِصر ساق صمام العادم بمقدار سماكته.",
+   "reason": "اختيار في الرسم؛ لا مقاس ولا صورة في المصادر العامة. وباقي الأسطوانات مرسومة ببساطة بلا أغطية."
+  },
+  {
+   "claim_ar": "نقاط الفحص، وسقوط الغطاء عند رفع الذراع، ومثال الغطاء الملتصق تحته.",
+   "reason": "استنتاج من عمل القطعة ومثال تعليمي، وليس حادثة موثقة. يُطابق مع دليل صيانة المحرك."
+  }
+ ]
+}

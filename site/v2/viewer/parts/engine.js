@@ -15,7 +15,7 @@ export const CORE = {
   // a pushrod runs from its lifter's socket, S = [y, z], out over the fins to the ball under the rocker, B; TUBE: the outside of the tube round it
   PUSH: { S: [0.1, 0.0745], B: [0.0772, 0.414] }, TUBE: 0.0062,
   // a valve: the head and the top end of the stem, [r, z] along it, shut. The intake's head is the bigger, the exhaust's stem the thicker
-  VALVE: { i: { r: 0.0235, s: 0.0042, tip: 0.4225 }, e: { r: 0.0205, s: 0.005, tip: 0.4225 } },
+  VALVE: { i: { r: 0.0235, s: 0.0042, tip: 0.4225 }, e: { r: 0.0205, s: 0.005, tip: 0.4205 } },   // the exhaust valve is shorter by what the cap on its tip is thick (valve_rotator_cap in valvetrain.js), so both rockers stand alike
 };
 export const lobeR = (a) => CORE.LOBE.base + CORE.LOBE.rise * Math.max(0, Math.cos(a)) ** 3;   // a from the lobe's nose
 const LIFT = Array.from({ length: 181 }, (_, d) => { let m = 0; for (let t = 0; t <= 90; t++) m = Math.max(m, lobeR((t * Math.PI) / 180) * Math.cos(((t - d) * Math.PI) / 180)); return Math.max(0, m - CORE.LOBE.base); });

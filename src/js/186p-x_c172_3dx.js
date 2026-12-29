@@ -38,7 +38,7 @@ const c7xEsc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt
    balance each other, as the tour says); the camshaft turns about its own line at half the crank's speed, the other way round (its gear is on the crank's
    gear). The valve gear of the cylinder that is taken apart, the idler gears and what turns with the magneto's gear stand where the model's own engine says (C7M.pose, C7M.GEARS) */
 const C7X_LAB={eye:0.0193,pin:0.013,rod:["rod_cap","rod_bolt","rod_bearing","piston_pin_bushing"],pis:["piston_pin","piston_pin_plug","compression_ring","oil_control_ring"],
-  gear:["intake_valve","exhaust_valve","valve_spring","valve_spring_retainer","valve_keeper","rocker_arm","pushrod","hydraulic_lifter"],cam:["cam_lobe","camshaft_gear"],k:3.2,lift:1.2-1.05,w:3,wr:0.6,glass:0.22,
+  gear:["intake_valve","exhaust_valve","valve_spring","valve_spring_retainer","valve_keeper","valve_rotator_cap","rocker_arm","pushrod","hydraulic_lifter"],cam:["cam_lobe","camshaft_gear"],k:3.2,lift:1.2-1.05,w:3,wr:0.6,glass:0.22,
   case:["crankcase","cylinder_assembly","rocker_box_cover","intercylinder_baffle","oil_sump_screen","accessory_housing","cylinder_barrel","cylinder_head"]};
 const c7xOn=()=>typeof GLOK!=="undefined"&&GLOK&&typeof S!=="undefined"&&S.ac==="c172"&&!!GL&&!!GL.dbg()&&GL.dbg().key==="c172";
 /* the engine's meshes and the lab's pivots, worked out once per build from the meshes themselves (app axes: the model's +X forward is

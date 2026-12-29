@@ -48,7 +48,7 @@ await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule, viewerValues(ROOT), flightData(ROOT)], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
-for (const extra of ["viewer/poster.svg", "flight/flight.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
+for (const extra of ["viewer/poster.svg", "flight/flight.css", "flight/play.css", "flight/endcard.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
 // the official accounts, [name, address]: empty until the owner gives the addresses (the footer and /contact/ then say nothing about them)
 const SOCIAL = [];
 const SITE_DATA = { hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])), live: [...CAT.engineer, ...CAT.pilot].map((c) => c.id).filter((id) => lessonVisible(id)), google: !!CFG.google_client_id,
@@ -214,7 +214,7 @@ add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية 
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
   body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${TO_APP}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), null);
 if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "القمرة: سيسنا 172 ثلاثية الأبعاد", app: "/flight.webmanifest", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والمهمات والرحلة الكاملة والطيران الحر تنفتح بكود.", p: "/c172/flight/", head: flightHead("/"),
-  scripts: ["flight/main.js"], styles: ["flight/flight.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
+  scripts: ["flight/main.js"], styles: ["flight/flight.css", "flight/play.css", "flight/endcard.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
   body: `<h1>القمرة</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check

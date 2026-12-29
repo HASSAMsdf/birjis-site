@@ -1,0 +1,109 @@
+{
+ "id": "strut_metering_pin",
+ "no": 389,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "إبرة تنظيم التدفق في الدعامة",
+ "name_en": "Strut metering pin",
+ "function_ar": "إبرة مدببة تصعد مع المكبس داخل فتحة الدعامة: كلما انضغطت الدعامة ضاق ممر السائل وزادت مقاومته.",
+ "function_en": "A tapered pin that rises with the piston into the strut's hole: the deeper the strut is pushed, the narrower the way of the fluid and the more it resists.",
+ "description_ar": "إبرة تنظيم التدفق في الدعامة (Strut metering pin, ATA 32) قضيب معدني رفيع يقف داخل مكبس دعامة الأنف، متجهاً إلى أعلى. قاعدته سدادة تجلس في أسفل المكبس، ورأسه يدخل في الفتحة الصغيرة التي تفصل حجرتي الدعامة. وقطره ليس واحداً على طوله: أرفع عند الرأس وأثخن نحو القاعدة. ويشرح كتاب هيكل الطائرة كيف تعمل دعامة من هذا النوع: حين يكون الجزء الرفيع في الفتحة يمر سائل كثير، وكلما صعد المكبس دخل جزء أثخن فقلّ ما يمر. فتبدأ الدعامة لينة وتشتد مع عمق الضغطة، فتُمتص صدمة الهبوط بالتدريج بدل ضربة واحدة. وهذه الإبرة في دعامة الأنف وحدها، لأن العجلتين الرئيسيتين على ساقين نابضيتين من الفولاذ بلا سائل. وعلى المجسّم تظهر الإبرة عند التفكيك أو والدعامة شفافة. مثال من الورشة: نزلت الدعامة أسرع من عادتها بعد إعادة تجميعها. فتحها الفني فوجد الإبرة غير مثبتة في سدادتها، فكانت تميل ولا تضيّق الفتحة كما يجب.",
+ "description_en": "The strut metering pin (ATA 32) is a thin metal rod that stands inside the piston of the nose strut and points up. Its foot is a plug that sits at the bottom of the piston, and its head goes into the small hole that separates the two chambers of the strut. Its diameter is not the same along its length: thinner at the head and thicker towards the foot. The airframe handbook explains how a strut of this kind works: while the thin part is in the hole much fluid passes, and as the piston goes up a thicker part comes in and less passes. So the strut begins soft and becomes firmer as it is pushed deeper, and the shock of the landing is taken up gradually instead of in one blow. This pin is in the nose strut alone, because the two main wheels are on spring legs of steel without fluid. On the model the pin is seen when the strut is taken apart or while the strut is transparent. A shop example: a strut went down faster than usual after it had been put together again. The technician opened it and found the pin not secured in its plug, so it leaned and did not narrow the hole as it should.",
+ "location_ar": "داخل دعامة الأنف: قاعدتها في أسفل المكبس المجوف، ورأسها في الفتحة التي تحملها أسطوانة الدعامة من أعلى. لا تُرى من الخارج.",
+ "location_en": "Inside the nose strut: its foot at the bottom of the hollow piston, its head in the hole that the strut's cylinder carries from above. It is not seen from outside.",
+ "mesh_nodes": [
+  "strut_metering_pin"
+ ],
+ "camera": {
+  "pos": [
+   1.76,
+   0.63,
+   -0.32
+  ],
+  "target": [
+   1.52,
+   0.52,
+   0
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.194,
+  0
+ ],
+ "inspection_ar": [
+  "قبل فك أي جزء من الدعامة ارفع الأنف وفرّغ ضغط الهواء كله، كما يطلب دليل الصيانة.",
+  "عند التفكيك افحص الإبرة على طولها: مستقيمة وناعمة، بلا خدش ولا حافة من احتكاكها بالفتحة.",
+  "تأكد أن الإبرة ثابتة في سدادتها، وأن حلقة منع التسرب عند القاعدة جديدة وفي مكانها.",
+  "افحص الفتحة مع الإبرة، فاهتراء واحدة منهما يغيّر الممر بينهما.",
+  "بعد التجميع اضغط الدعامة ثم اتركها: الحركة ناعمة، وتشتد كلما نزلت."
+ ],
+ "inspection_en": [
+  "Before you undo any part of the strut raise the nose and let out all the air pressure, as the maintenance manual asks.",
+  "When the strut is apart inspect the pin along its length: straight and smooth, with no scratch and no edge from rubbing in the hole.",
+  "Make sure that the pin is secure in its plug, and that the sealing ring at the foot is new and in its place.",
+  "Inspect the hole together with the pin, because wear of either one changes the way between them.",
+  "After assembly push the strut in and let it go: the movement is smooth, and it becomes firmer as it goes down."
+ ],
+ "pilot_notes_ar": [
+  "لا تراها في الفحص الخارجي؛ ما تراه هو طول الجزء اللامع من المكبس. إذا كان أقصر أو أطول من المعتاد فبلّغ عن ذلك.",
+  "ضربة قاسية من الأنف عند الهبوط، والدعامة ممتلئة كما يجب، تستحق ملاحظة في سجل الأعطال.",
+  "الإبرة تخفف الصدمة ولا تلغيها: اهبط على العجلتين الرئيسيتين، وأنزل الأنف بلطف."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the preflight inspection; what you see is the length of the bright part of the piston. If it is shorter or longer than usual, report it.",
+  "A hard blow from the nose on landing, with the strut filled as it should be, deserves a note in the defect record.",
+  "The pin softens the shock and does not remove it: land on the two main wheels, and lower the nose gently."
+ ],
+ "related": [
+  "nose_strut_piston",
+  "strut_orifice",
+  "nose_gear_strut",
+  "nose_strut_cylinder",
+  "strut_seal"
+ ],
+ "lessons": [
+  "E249",
+  "E056",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-7 – 13-8, Figure 13-16; p. 13-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في دعامة أنف هذه الطائرة إبرة تنظيم على سدادة قاعدة في الأنبوب السفلي، والفتحة محمولة في الأنبوب العلوي.",
+   "reason": "نتائج بحث تصف صفحة تفكيك الدعامة في دليل صيانة السلسلة 172 من 1996 وما بعدها. الصفحة نفسها لم تُفتح من هذا الجهاز، ودليل المعلومات يقول فقط إن الدعامة تعمل بالهواء والسائل. يُؤكد من دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "تدرّج قطر الإبرة: أرفع عند الرأس وأثخن نحو القاعدة، وطولها ومدخلها في الفتحة كما في المجسّم.",
+   "reason": "التدرج مبدأ عام في كتاب هيكل الطائرة (Figure 13-16) لهذا النوع من الدعامات. المقاسات اختيار في الرسم؛ لا رسم عاماً لداخل دعامة هذا الطراز."
+  },
+  {
+   "claim_ar": "طريقة تثبيت الإبرة في السدادة، وحلقة منع التسرب عند القاعدة.",
+   "reason": "من نتيجة بحث عن دليل صيانة سلسلة 172 أقدم، ولم يُفتح. على المجسّم رُسمت السدادة قطعة واحدة مع الإبرة بلا حلقة."
+  },
+  {
+   "claim_ar": "نقاط الفحص ومثال الإبرة غير المثبتة.",
+   "reason": "استنتاج من عمل القطعة ومثال تعليمي، وليس حادثة موثقة."
+  }
+ ]
+}
