@@ -125,7 +125,7 @@ function ck3Sign(k,btns){   /* what stands in the host while the page inside is 
 }
 /* opened from the disk, or in a viewer whose page has no origin, the app cannot reach into the frame: the same calls then go as messages, and
    these lines, first in the blob, hand them to the page's own __ck */
-const CK3_FAR='addEventListener("message",function(e){var d=e.data;if(e.source===parent&&d&&d.bj==="ck"&&d.call&&window.__ck)window.__ck[d.call](d.arg)});';
+const CK3_FAR='addEventListener("message",function(e){var d=e.data,k=window.__ck;if(e.source===parent&&d&&d.bj==="ck"&&k&&typeof k[d.call]==="function")k[d.call](d.arg)});';
 const ck3Far=f=>["show","hide","theme","lang","safe","full"].reduce((o,k)=>{ o[k]=a=>f.contentWindow.postMessage({bj:"ck",call:k,arg:a},"*"); return o; },{});
 function ck3Load(){
   if(CK3.fr||CK3.t||ck3Gate()) return;   /* behind the sign-in screen nothing heavy loads: the "acct" event comes back here */
@@ -182,7 +182,10 @@ function ck3Safe(){
 
 /* ---- play: the whole screen for the flight (restore contract, section 4) ---- */
 const ck3FsOn=()=>!!CK3.el&&(document.fullscreenElement||document.webkitFullscreenElement)===CK3.el;
-const ck3FsAsk=()=>CK3.el&&(CK3.el.requestFullscreen||CK3.el.webkitRequestFullscreen)||null;   /* an iPhone has neither for an element: the page's own whole screen is all of it there */
+/* null: an iPhone has it for no element, and a host may keep it from the page it frames: the page's own whole screen is all of it there. Asked
+   for all the same, the browser would write an error in the console */
+const ck3FsAsk=()=>{ const d=document, e=d.fullscreenEnabled===undefined?d.webkitFullscreenEnabled:d.fullscreenEnabled; return CK3.el&&e!==false&&(CK3.el.requestFullscreen||CK3.el.webkitRequestFullscreen)||null; };
+const ck3May=k=>{ try{ return !document.featurePolicy||document.featurePolicy.allowsFeature(k); }catch(e){ return true; } };
 /* a touch screen whose browser can hold it sideways (Android): only there is the full screen asked for by itself. A computer has the button; on
    an iPad a swipe down leaves the full screen, and pulling the wheel is a swipe down: the button is there, for who wants it */
 const ck3Turns=()=>{ try{ return matchMedia("(pointer:coarse)").matches&&!!screen.orientation&&typeof screen.orientation.lock==="function"; }catch(e){ return false; } };
@@ -200,7 +203,7 @@ function ck3Full(on){
 function ck3FsTold(){ if(!CK3.el) return; const on=ck3FsOn(); if(!on) CK3.lock=false; ck3Call("full",on); ck3Place(); setTimeout(ck3Place,250); if(on&&CK3.fsP&&!CK3.play&&!CK3.fsT) ck3Full(false); }
 /* the screen stays lit while a flight is flown: the browser lets the lock go when the page is out of sight, so it is asked again on return */
 function ck3Awake(){
-  if(!CK3.play||CK3.wl||document.visibilityState!=="visible"||!navigator.wakeLock) return; const w=CK3.wl={};
+  if(!CK3.play||CK3.wl||document.visibilityState!=="visible"||!navigator.wakeLock||!ck3May("screen-wake-lock")) return; const w=CK3.wl={};
   try{ navigator.wakeLock.request("screen").then(s=>{ if(CK3.wl!==w){ s.release().catch(()=>{}); return; } CK3.wl=s; s.addEventListener("release",()=>{ if(CK3.wl===s) CK3.wl=null; }); },()=>{ if(CK3.wl===w) CK3.wl=null; }); }
   catch(e){ CK3.wl=null; }
 }
