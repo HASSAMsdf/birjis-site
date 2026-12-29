@@ -15,8 +15,8 @@ import { hexLinear } from "./world_geom.js";
 // UI constants by quality: all of a section's trees nearer than r0 (m), thinning to none at r1; the finer tree nearer than fine;
 // houses to house; shadows to shade; the most of each drawn at once
 const Q = {
-  high: { r0: 1100, r1: 4300, fine: 650, house: 5200, shade: 2300, max: [700, 4600, 700, 2600] },
-  low: { r0: 500, r1: 2500, fine: 0, house: 3200, shade: 0, max: [0, 1500, 160, 0] },
+  high: { r0: 1100, r1: 4300, fine: 1100, house: 5200, shade: 2300, max: [1300, 4600, 700, 2600] },
+  low: { r0: 500, r1: 2500, fine: 750, house: 3200, shade: 0, max: [260, 1500, 160, 0] },
 };
 const LEAF = ["#4f6a34", "#6b7f3f", "#3e5a30", "#77804a"], WALL = ["#d9d2c2", "#c8b99c", "#e4dfd3", "#b9ab93"], ROOF = ["#8a4f3a", "#6f6a66", "#a0674a", "#5d5550"];
 const LIGHT_R = 17000, LIGHT_MAX = 2600;

@@ -68,7 +68,7 @@ const WORDS = [
 ];
 // the placards IM Section 2 asks for, on the faces drawn here; their numbers come from the value rows (P.v)
 const placards = (v) => [
-  [`MANEUVERING SPEED - ${v("spd.va_2550")} KIAS`, 90, 43, 7.6, "l"],                                                // IM 2-22, item 9: above the PFD
+  [`MANEUVERING SPEED - ${v("spd.va_2550")} KIAS`, 150, 43, 7.6, "l"],                                                // IM 2-22, item 9: above the PFD, clear of the glareshield's lower left corner
   [v("fuel.usable").toFixed(1) + " GAL.", 806, 1443, 6.2], ["TAKEOFF", 752, 1435, 6.2], ["LANDING", 752, 1443, 6.2], ["ALL FLIGHT", 861, 1435, 6.2], ["ATTITUDES", 861, 1443, 6.2],   // IM 2-21, item 2: at the fuel selector
   ...[[711, "LEFT"], [905, "RIGHT"]].flatMap(([u, side]) => [[side, u, 1485, 8.4], [v("fuel.usable_per_tank").toFixed(1) + " GAL.", u, 1495.5, 6.2], ["LEVEL", u, 1504, 6.2], ["FLIGHT", u, 1512, 6.2], ["ONLY", u, 1520, 6.2]]),
 ];

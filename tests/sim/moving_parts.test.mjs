@@ -25,10 +25,10 @@ import { createInputModel } from "../../site/v2/flight/controls.js";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
 const built = await esbuild.build({
-  stdin: { contents: 'export * as THREE from "three"; export { createCockpit } from "./site/v2/flight/cockpit3d.js";', resolveDir: ROOT },
+  stdin: { contents: 'export * as THREE from "three"; export { createCockpit } from "./site/v2/flight/cockpit3d.js"; export { createNose } from "./site/v2/flight/nose3d.js";', resolveDir: ROOT },
   bundle: true, write: false, format: "esm", logLevel: "silent", alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") },
 });
-const { THREE, createCockpit } = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
+const { THREE, createCockpit, createNose } = await import("data:text/javascript;base64," + Buffer.from(built.outputFiles[0].text).toString("base64"));
 const P = makeParams(J("data/c172s-training-values.json")), CONTROLS = J("data/cockpit-controls.json"), AV = J("data/avionics.json"), W = J("data/world.json");
 const D2R = Math.PI / 180, SIX = ["yoke", "throttle", "mixture", "flaps", "trim", "pedals"];
 const near = (a, b, e, what) => assert.ok(Math.abs(a - b) <= e, `${what}: ${a} is not ${b} (± ${e})`);
@@ -234,4 +234,12 @@ test("the cabin's shadows: redrawn when the wheel's move shows, not for the auto
   assert.deepEqual([0.005, 0.012, 0.004, 0.016].map((e) => asked({ elevator: e, aileron: -e })), [false, false, false, false], "small corrections");
   assert.equal(asked({ elevator: 0.03, aileron: 0 }), true, "a move that shows"); assert.equal(asked({ elevator: 0.035, aileron: 0 }), false); assert.equal(asked({ elevator: 0.06, aileron: 0 }), true, "small ones add up");
   s.sw["eng.throttle"] = 0.4; assert.equal(asked({ elevator: 0.06, aileron: 0 }), true, "the throttle's move");
+});
+
+test("the cockpit and the nose in front of it stay inside the budget in triangles (docs/cockpit-real-contract.md): every quality and model year", () => {
+  for (const [quality, most] of [["high", 90000], ["low", 50000]]) for (const variant of ["2017-2022", "2023+"]) {
+    const cp = createCockpit({ P, controls: CONTROLS, variant, detail: quality, quality }), n = createNose({ P, quality }); let sum = 0;
+    for (const g of [cp.group, n.group]) g.traverse((o) => { if (o.isMesh && o.visible) sum += ((o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3) * (o.isInstancedMesh ? o.count : 1); });
+    assert.ok(sum > most * 0.5 && sum <= most, `${quality} ${variant}: ${sum} of ${most}`); cp.dispose(); n.dispose();
+  }
 });

@@ -81,7 +81,7 @@ export function buildCabin({ L, group, G, mats }) {
     const far = win.map(hit); shell.paint(frame, SURF.plastic).rows([0, 0.5, 1].map((t) => win.map((p, i) => { const q = [p[0] + N[i][0] * 0.03, p[1] + N[i][1] * 0.03], w = far[i]; const a = [mix(q[0], w[0], t), mix(q[1], w[1], t)]; return W(sx, a[0], a[1]); })), { wrap: true, to: HEAD });
     glass.rows([win.map((p) => W(sx, p[0], p[1], 0.014)), win.map(() => W(sx, c[0], c[1], 0.014))], { wrap: true, to: HEAD });
   };
-  const belt = 0.62, zd0 = D.z0, step = low ? 0.2 : 0.1, seg = low ? 3 : 6;
+  const belt = 0.62, zd0 = D.z0, step = low ? 0.2 : 0.1, seg = 6;
   for (const sx of [-1, 1]) {
     // beside the footwell: the kick panel and the trim over it
     const zs = range(n(8), (t) => mix(fw, zd0, t)), topY = (z) => sillAt(z) + 0.001;
@@ -96,10 +96,18 @@ export function buildCabin({ L, group, G, mats }) {
     shell.paint(CAB.kick, SURF.carpet).rows(wallRows(yFloor, 0.4, 3, zz), { to: HEAD });
     shell.paint(CAB.trim, SURF.plastic).tube(zz.map((z) => W(sx, z, belt, -0.002)), [0.008, 0.012], { seg: 8 });
     // the gap at the door's front and rear edge (its upper edge lies under the headliner's trim)
-    for (const edge of [[[zd0, D.y0], [zd0, postLow[1] - 0.03], [postTop[0] + 0.012, D.y1 - 0.02]], [[D.z1, D.y1 - 0.02], [D.z1, D.y0]]]) {
-      const gap = edge.flatMap((p, i) => (i ? range(4, (t) => [mix(edge[i - 1][0], p[0], t), mix(edge[i - 1][1], p[1], t)]).slice(1) : [p]));
-      shell.paint(CAB.seal, SURF.rubber).tube(gap.map((p) => W(sx, p[0], p[1], -0.0015)), [0.0035, 0.0035], { seg: 5, up: [0.3, 0.2, 1], caps: false });
-    }
+    // under the belt it lies on the walls as they are drawn, flat between their rows, on the one that stands further into the cabin; its foot is in the carpet
+    const lv = (a, b, m, out = () => 0) => range(m, (v) => [mix(a, b, v), out(v)]), bulge = (v) => -0.012 * Math.sin(Math.PI * Math.min(1, v * 1.02));
+    const seam = (z, ...walls) => {
+      const rows = walls.map((w) => w.map(([y, o]) => [y, half(z, y) + o])), ys = [...new Set(rows.flat().map((r) => r[0]))].filter((y) => y >= yFloor(z) && y <= belt).sort((a, b) => a - b);
+      return ys.map((y) => [sx * (Math.min(...rows.map((r) => lerpRow(r, y))) - 0.0005), y, z]);
+    };
+    const doorRows = (z) => [...lv(yFloor(z), 0.4, 3), ...lv(0.4, belt, 3, bulge)];
+    const up = (edge) => edge.flatMap((p, i) => (i ? range(4, (t) => [mix(edge[i - 1][0], p[0], t), mix(edge[i - 1][1], p[1], t)]).slice(1) : [p])).map((p) => W(sx, p[0], p[1], -0.0015));
+    for (const gap of [
+      [...seam(zd0, doorRows(zd0), [...lv(0, 0.34, 3), ...lv(0.34, topY(zd0), 3)]), ...up([[zd0, belt], [zd0, postLow[1] - 0.03], [postTop[0] + 0.012, D.y1 - 0.02]]).slice(1)],
+      [...seam(D.z1, doorRows(D.z1), [...lv(yFloor(D.z1) - 0.01, 0.4, 2), ...lv(0.4, belt, 1)]), ...up([[D.z1, belt], [D.z1, D.y1 - 0.02]]).slice(1)],
+    ]) shell.paint(CAB.seal, SURF.rubber).tube(gap, [0.0035, 0.0035], { seg: 5, up: [0.3, 0.2, 1], caps: false });
     door(sx);
     // behind the door: the rear window, the lower panel
     const rear = outline([[rw.z0, rw.y0], [rw.z0, rw.y1], [mix(rw.z0, rw.z1, 0.55), rw.y1 - 0.012], [rw.z1, mix(rw.y0, rw.y1, 0.32)], [rw.z1 - 0.07, rw.y0 + 0.01]], 0.06, step, seg);
@@ -136,9 +144,9 @@ export function buildCabin({ L, group, G, mats }) {
     const zl = mix(dw.z0, dw.z1, 0.5); fit.paint(CAB.plastic, SURF.plastic).pill(x(zl, dw.y0 - 0.012, 0.01), [0.024, 0.011, 0.008], { e: [0.3, 0.3], ax, seg: [14, 6] }).pill(x(zl + 0.012, dw.y0 + 0.008, 0.02), [0.006, 0.02, 0.005], { e: [0.4, 0.4], ax, seg: [10, 6] });
     // the outlet low on the side wall, the vent near the windshield's upper corner
     const nose = (c, r, d) => {
-      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), 32);   // round close to the eye, on a phone too
+      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), low ? 24 : 32);   // round close to the eye, on a phone too
       const at = (h) => { const l = Math.hypot(...d); return c.map((v, i) => v + (d[i] / l) * h * r); };
-      fit.paint(CAB.grille, SURF.dark).disc(at(0.22), r * 0.74, d, 18); fit.paint(CAB.plastic, SURF.plastic).lathe(at(0.22), d, [[0.34, 0], [0.34, 0.2], [0.24, 0.28], [0, 0.3]].map((q) => [q[0] * r, q[1] * r]), 14);
+      fit.paint(CAB.grille, SURF.dark).disc(at(0.22), r * 0.74, d, 24); fit.paint(CAB.plastic, SURF.plastic).lathe(at(0.22), d, [[0.34, 0], [0.34, 0.2], [0.24, 0.28], [0, 0.3]].map((q) => [q[0] * r, q[1] * r]), low ? 18 : 24);
     };
     const [vx, vy, vz, vr] = C.vent, d = [-sx * 0.45, -0.5, 0.74], c = [sx * vx, vy + 0.012, vz];
     fit.paint(CAB.post, SURF.plastic).tube([[0.034, 0.05, -0.06], [0.026, 0.034, -0.04], [0.012, 0.014, -0.016]].map((q) => [c[0] + sx * q[0], c[1] + q[1], c[2] + q[2]]), [vr * 1.5, vr * 1.35], { up: [0, 1, 0.4], seg: 32 }); nose(c, vr, d);
@@ -162,7 +170,7 @@ export function buildCabin({ L, group, G, mats }) {
     for (const sx of [-1, 1]) {
       const y0 = ceiling(vx + vw * 0.32, vz) - 0.012, tilt = -Math.sign(sx) * 0.14, ax = [[Math.cos(tilt), Math.sin(tilt), 0], [-Math.sin(tilt), Math.cos(tilt), 0], [0, -0.16, 0.987]];
       fit.paint(CAB.visor, SURF.cloth).pill([sx * vx, y0 - 0.006, vz + vd / 2], [vw / 2, 0.0075, vd / 2], { e: [0.55, 0.22], ax, seg: [28, 6] });
-      fit.paint(CAB.metal, SURF.metal).tube([[sx * (vx - vw / 2 - 0.02), ceiling(vx - vw / 2, vz) - 0.012, vz + 0.012], [sx * (vx + vw * 0.3), y0 + 0.006, vz + 0.012]], [0.003, 0.003], { seg: 6 });
+      fit.paint(CAB.metal, SURF.metal).tube([[sx * mix(vx - vw / 2 - 0.02, vx + vw * 0.3, 0.25), mix(ceiling(vx - vw / 2, vz) - 0.012, y0 + 0.006, 0.25), vz + 0.012], [sx * (vx + vw * 0.3), y0 + 0.006, vz + 0.012]], [0.003, 0.003], { seg: 6 });
     }
   }
 

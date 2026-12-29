@@ -39,7 +39,7 @@ returning boxes for picking even when the drawn mesh is a curved one (draw and p
 - Every element keeps its id, its behaviour, its hit button and its card. Nothing is removed. Nothing is invented: no switch, dial or lamp the
   aircraft does not have. Cabin furniture (seats, belts, visors, vents, handles) is not a control: no id, no card.
 - Quality: `high` (desktop, tablet) and `low` (phones). `low` = plain Lambert or a cheap Standard without environment, fewer segments, no shadow map.
-- Budget in the seat: draw calls ≤ 80 high, ≤ 60 low; triangles of cockpit and nose together ≤ 90 k high, ≤ 45 k low (today about 12 k, 33 calls with
+- Budget in the seat: draw calls ≤ 80 high, ≤ 60 low; triangles of cockpit and nose together ≤ 90 k high, ≤ 50 k low (45 k at first; the window corners and the air vents were made rounder near the eye) (today about 12 k, 33 calls with
   the world). Textures are drawn in code (canvas or data), at most 1024 px, 512 on low. The flight bundle grows by at most 25 KB gzip a lane.
 - No new library. three's own examples (RoundedBoxGeometry, LatheGeometry, TubeGeometry, PMREM) are allowed when they pay for their bytes.
 - No per-frame allocation in the hot path; a matrix or a material changes only when its value changed; the frame is not redrawn when nothing moved
