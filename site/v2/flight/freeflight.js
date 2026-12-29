@@ -107,7 +107,7 @@ export const partsText = (parts) => (parts || []).map((p) => (p && typeof p === 
 
 export function stateParts(o = {}) {
   if (o.crashed) return ["تحطّمت الطائرة"];
-  if (o.held) return o.onGround ? [] : ["الطائرة ثابتة في الجو. اضغط «طيران» لتكمل"];
+  if (o.held) return o.onGround ? [] : ["الطائرة ثابتة في الجو. اضغط «كمّل الطيران»"];
   if (o.paused) return ["متوقّف مؤقتاً"];
   if (o.onGround) return o.park ? ["على الأرض · فرامل الوقوف مشدودة"] : ["على الأرض"];
   return ["في الجو"];

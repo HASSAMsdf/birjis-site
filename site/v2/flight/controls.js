@@ -687,16 +687,16 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
   // ---- show / hide (settings.overlay), step aside (the drawer), enable (the flight screen)
   // off the screen nothing is held, and the lock is off: in flight the springs take the yoke back, elsewhere (no tick) it goes at once
   const drop = () => { closeSheet(); model.lock(false); apply(enabled ? model.releaseAll() : model.reset()); };
-  let shown = true, crowded = false, tucked = false;
+  let shown = true, crowded = false, tucked = false, bare = false;   // bare: the play screen's own button hid them for now (nothing is kept)
   function show(v) {
     shown = !!v;
-    body.hidden = !shown || tucked;
+    body.hidden = !shown || tucked || bare;
     if (!shown) drop();
   }
   function tuck() {
     const v = crowded && !!placed && !!placed.tight;
     if (v === tucked) return;
-    tucked = v; body.hidden = !shown || tucked;
+    tucked = v; body.hidden = !shown || tucked || bare;
     if (tucked) drop();
     if (opts.onTuck) opts.onTuck(tucked);
   }
@@ -742,6 +742,8 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     get shown() { return shown; },
     setCrowded(v) { crowded = !!v; place(); tuck(); },
     get tucked() { return tucked; },
+    /** hidden and shown again by the play screen, for this flight only */
+    setBare(v) { bare = !!v; body.hidden = !shown || tucked || bare; if (bare) { drop(); closeSheet(); } },
     /** the flight over the whole screen (on), with the safe-area insets of the screen in px; or the page with its bar. The camera's rig is
      *  told too, where it can be (rig.setPlay): the controls and the picture are one frame */
     setPlay(v, edge = null) {
@@ -763,7 +765,7 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     },
     /** the frame's own boxes of the controls for this hand ({ name: { x, y, w, h } }, flyframe.js), the brakes too while they do not
      *  show; none while the controls are hidden: what else lies on the stage keeps clear of these (place.js) */
-    boxes() { place(); return shown && !tucked && placed ? handZones(placed, placedHand, placedSize) : {}; },
+    boxes() { place(); return shown && !tucked && !bare && placed ? handZones(placed, placedHand, placedSize) : {}; },
     state: () => model.state(),
     /** the yoke or the pedals held on the cockpit's own sheet (ق191); false for any other control (the page sets it itself) */
     hand(id, v) { const sets = model.hand(id, v, swNow()); if (!sets) return false; apply(sets); return true; },

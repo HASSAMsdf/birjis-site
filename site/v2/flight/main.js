@@ -58,7 +58,7 @@ import { createControls } from "./controls.js";
 import { createGrab, grabKind } from "./drag3d.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
-import { freeStarts, startById, applyStart, nightLights, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
+import { freeStarts, startById, applyStart, homeEnd, nightLights, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin, FPM_PER_FPS } from "./freeflight.js";
 import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch, hudLines, STAGES, DPR_CAP } from "./perf.js";
 import { createWalkaround, pickItems, ITEMS, ITEM_IDS, POINTS as WALK_POINTS } from "../../../sim/walkaround.js";
 import { createRng } from "../../../sim/rng.js";
@@ -67,8 +67,13 @@ import { createRadioCalls } from "../../../sim/radio_calls.js";
 import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_view.js";
 import { createMission, unlocked, resolveRef, trafficOf } from "../../../sim/mission.js";
 import { createLogbook, notSavedText } from "./logbook.js";
+import { createLandingWatch } from "../../../sim/landing.js";
+import { endHTML, runwayOf, bestSinkOf } from "./endcard.js";
+import { tabOf, tabBarHTML, fullHTML, freeHTML, freeOpts, windOf, viewRowsHTML } from "./tabs.js";
+import { createPlayHud, aimX } from "./playhud.js";
+import { createMapView } from "./map_view.js";
 import { logbookHTML } from "./logbook_view.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, STAGE_AR } from "./mission_view.js";
 import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
 import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
@@ -111,11 +116,17 @@ const RM = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motio
 // ---- free flight (Phase 5, W7)
 const STARTS = freeStarts(WORLD, P);   // the seven starts of the home airport (freeflight.js)
 const HOME = "lineup";      // where the scene opens: on the runway, the engine running, both screens on
-const COLD = "ramp_cold";   // the scenario «تشغيل من الصفر»: its own card, not among the free flights; it opens in the checklist's view
+const HOME_END = homeEnd(WORLD);   // the runway in use at home (freeflight.js)
+const hdgOfEnd = ({ apt, rwy }) => { for (const r of apt.runways || []) for (const q of r.ends || []) if (q.id === rwy) return q.hdg; return 0; };
+const FAIL_AGL_FT = P.v("game.mission.efato_agl_ft");   // the free flight's engine failure comes where the mission's does
+const COLD = "ramp_cold";   // cold and dark: one of the free flight's starts, and the aircraft of the checklist and of whoever learns the switches
 const FREE = STARTS.filter((s) => s.id !== COLD);
 // ---- the one scene's views and frame (docs/cockpit-unify-contract.md §4–§5)
-const VIEWS = [["explore", "استكشاف", "Explore"], ["fly", "طيران", "Fly"], ["check", "قائمة الفحص", "Checklist"]];
-const isView = (v) => VIEWS.some((x) => x[0] === v);
+const VIEWS = ["explore", "fly", "check"];   // «fly» is played over the whole screen (docs/cockpit-restore-contract.md §1)
+const isView = (v) => VIEWS.includes(v);
+// what the page holds of a free flight's conditions (tabs.js freeOpts), in memory: the time of day is the settings' own (settings.js)
+const FREE_WX = { wind: "calm", turb: "0", fail: "" };
+const FREE_OPTS = freeOpts(P);
 const DRAWER_KEY = "birjis-ck-drawer";   // "1" | "0": the drawer as the user left it on a wide desktop
 const DRAWER_W = 1024;      // UI: px, the narrowest frame of a mouse whose drawer is remembered; under it (a phone, a tablet) it starts closed
 const LINE_MS = 2200;       // UI: the short line of a simple switch moved in flight (its name and new position)
@@ -267,14 +278,13 @@ function start() {
   if (EMBED && window.parent === window) show({ view: "explore" });   // opened by itself, with no app around it to call show()
   post("ready");
 }
-// The addresses of the page on its own: #cockpit = the scene in «استكشاف», #fly-<start> = a start in «طيران» (the cold aircraft in the
-// checklist's view), #play-<mission> = a mission in flight (ق170); #missions (the ladder), #mission-<id> (its briefing) and #logbook
-// are screens of the start page (renderStart reads the address); else the start page
+// The addresses of the page on its own: #cockpit = the scene in «استكشاف», #fly-<start> = a start, #play-<mission> = a mission, both
+// played over the whole screen (ق170); #missions (the ladder), #mission-<id> (its briefing), #full, #free and #logbook are screens of
+// the start page (renderStart reads the address); else the start page
 const flyIdOf = (h) => { const id = idOfHash(h); return id && startById(STARTS, id) ? id : null; };
-const viewOfStart = (id) => (id === COLD ? "check" : "fly");
 function sceneOf(h) {
   if (h === "#cockpit") return { view: "explore" };
-  if (flyIdOf(h)) return { view: viewOfStart(flyIdOf(h)), start: flyIdOf(h) };
+  if (flyIdOf(h)) return { view: "fly", start: flyIdOf(h) };
   return misHash(h, "play") ? { view: "fly", mission: misHash(h, "play") } : null;
 }
 function route() {
@@ -308,7 +318,7 @@ function playWhenAllowed(id, push, gesture = false, o = {}) {
 function flyWhenAllowed(id, push, gesture = false) {
   const go = () => {
     if (C) return;
-    if (PAID) { show({ view: viewOfStart(id), start: id }, { push, gesture }); return; }
+    if (PAID) { show({ view: "fly", start: id }, { push, gesture }); return; }
     if (flyIdOf(NAV.hash)) NAV.replace("");
     renderStart();
     try { root.querySelector(".fl-free")?.scrollIntoView({ block: "nearest" }); } catch {}
@@ -322,15 +332,20 @@ function flyWhenAllowed(id, push, gesture = false) {
 // the sign-in answer with the scene already there, held; a visitor gets the lock over it, and the scene stays as it was.
 //   o = { push (the browser's history, alone), gesture (from a tap: sound may start), attempt, aids, inside (a tap in the page: the app is told) }
 const oneOf = (v, ok) => (typeof v === "string" && ok(v) ? v : undefined);
+// screen = a tab of the cockpit (tabs.js) or "brief", the briefing of the route's mission, which then does not start; "scenarios" = the old
+// name of the free flight's list
+const PAGES = ["missions", "full", "free", "logbook", "brief"];
 function cleanRoute(r) {
   const x = r && typeof r === "object" ? r : {};
-  const mission = oneOf(x.mission, (id) => misById.has(id) && misById.get(id).graded !== false);
-  return { view: oneOf(x.view, isView), mission, start: mission ? undefined : oneOf(x.start, (id) => !!startById(STARTS, id)),
+  let mission = oneOf(x.mission, (id) => misById.has(id) && misById.get(id).graded !== false), screen = oneOf(x.screen === "scenarios" ? "free" : x.screen, (s) => PAGES.includes(s)), brief;
+  if (screen === "brief") { if (mission) brief = mission; else screen = "missions"; mission = undefined; }
+  return { view: oneOf(x.view, isView), mission, brief, start: mission ? undefined : oneOf(x.start, (id) => !!startById(STARTS, id)),
     hl: (Array.isArray(x.hl) ? x.hl : typeof x.hl === "string" ? x.hl.split(",") : []).map(String).filter(Boolean),
-    panel: typeof x.panel === "string" ? x.panel : undefined, screen: oneOf(x.screen, (s) => ["scenarios", "missions", "logbook"].includes(s)) };
+    panel: typeof x.panel === "string" ? x.panel : undefined, screen };
 }
-// what of a route is the section's, in the lock's words («… يحتاج كود تفعيل»); null = free
-const paidPart = (r) => (r.mission || r.screen === "missions" ? "المهمات" : r.view === "fly" ? "الطيران" : r.view === "check" ? "وضع قائمة الفحص" : r.screen === "logbook" ? "دفتر الطيار" : null);
+// what of a route is the section's, in the lock's words («… يحتاج كود تفعيل»); null = free. A tab is free to open: its page says what a code opens
+const paidPart = (r) => (r.mission ? "المهمات" : r.view === "fly" ? "الطيران" : r.view === "check" ? "وضع قائمة الفحص" : null);
+const tabOfMission = (id) => tabOf("brief", id, FULL_ID);
 function show(route = {}, o = {}) {
   let r = cleanRoute(route), lock = null;
   WISH = null;
@@ -340,19 +355,21 @@ function show(route = {}, o = {}) {
     else WISH = { r: { ...r, start: r.start || (r.view === "fly" && !r.mission && !C ? HOME : undefined) }, o };
     r = { view: C ? undefined : "explore", hl: r.hl, panel: r.panel };
   }
-  if (r.mission && !lock && !o.force && !isOpen(r.mission)) r = { ...r, view: C ? undefined : "explore", mission: undefined, screen: "missions" };   // locked on the ladder: which says what opens it
+  // locked: its tab says what opens it
+  if (r.mission && !lock && !o.force && !isOpen(r.mission)) r = { ...r, view: C ? undefined : "explore", mission: undefined, screen: tabOfMission(r.mission) };
+  if (r.brief && GATED && PAID && !isOpen(r.brief)) r = { ...r, brief: undefined, screen: tabOfMission(r.brief) };
   if (C) { C.wake(); C.apply(r, o); }
   else enter({ push: false, ...o, view: r.view, start: r.start, mission: r.mission });
   if (!C) return false;
   if (lock) C.openOver("lock", lock);
-  else if (r.screen) C.openOver(r.screen);
+  else if (r.screen) C.openPage(r.screen, r.brief);
   if (r.hl.length || r.panel) C.spot(r.hl, r.panel);
   return true;
 }
 
 // ---------------------------------------------------------------- start screen
-// The lists of flights are the same in two places: on the start page (the page alone) and over the held scene («السيناريوهات» in the
-// drawer, openOver): the missions, the full flight and the pilot's logbook (decisions ق138, ق171), the cold aircraft («تشغيل من الصفر»)
+// The lists of flights are the same in two places: on the start page (the page alone) and in the cockpit's tabs over the held scene
+// (openPage): the missions, the full flight and the pilot's logbook (decisions ق138, ق171), the cold aircraft («تشغيل من الصفر»)
 // and free flight. All are for section 1 or an admin (gate(), ق1): a visitor sees the lock with the subscribe link; before the sign-in
 // answer a waiting line. listHTML() writes a list, bindList() its buttons, with the caller's way to go (o.nav, o.fly, o.play).
 const WAIT_HTML = '<p class="muted" role="status">نتأكد من حسابك…</p>';
@@ -367,7 +384,7 @@ function freeCard() {
 function coldCard() {
   const st = startById(STARTS, COLD);
   const body = !GATED ? WAIT_HTML : PAID ? `<button type="button" class="btn" data-fly="${COLD}" data-en="Start from cold">ابدأ التشغيل</button>` : lockHTML("تشغيل من الصفر", "fl-coldlock");
-  return `<section class="card fl-mcard" data-card="cold" aria-labelledby="flColdT"><h3 id="flColdT" data-en="From cold and dark">تشغيل من الصفر</h3><p class="muted">${partsHTML(st.title, esc)}: ${partsHTML(st.note, esc)} قائمة الفحص بجانبك، ومتى جهزت اضغط «طيران».</p>${body}</section>`;
+  return `<section class="card fl-mcard" data-card="cold" aria-labelledby="flColdT"><h3 id="flColdT" data-en="From cold and dark">تشغيل من الصفر</h3><p class="muted">${partsHTML(st.title, esc)}: ${partsHTML(st.note, esc)} شغّلها بنفسك خطوة خطوة، ثم انطلق.</p>${body}</section>`;
 }
 // the missions' cards: the ladder (with how far the pilot is), the full flight (mission 9, open by its own rule), the logbook
 function missionCards() {
@@ -391,30 +408,48 @@ function missionCards() {
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
 let startMsg = "";   // the message above the screen's body, whichever it is (no WebGL, or its context lost: ق206), kept when the sign-in answer redraws it
+// what the app told of the screen around its frame: its safe area (null: the page reads its own), and whether the browser is in full screen
+let EDGE_TOLD = null, FULL = false;
+const UPRIGHT = typeof matchMedia === "function" ? matchMedia("(orientation:portrait) and (pointer:coarse)") : null;   // a phone or a tablet held upright
 let retryTo = { r: {}, o: {} };   // what the message's «أعد المحاولة» opens (ق206): a route and its options (show())
 let logMsg = "";     // above it: a free flight the logbook could not save (ق205); gone with the next screen or flight
 let lastSub = "start";   // the start page's screen drawn last ("brief:<id>" for a briefing): a new one scrolls into view
 // which list an address names: "start", "missions", "brief" (#mission-<id>) or "logbook"
-const subOf = (h) => (h === "#missions" ? "missions" : h === "#logbook" ? "logbook" : misHash(h, "mission") ? "brief" : "start");
+const subOf = (h) => (["#missions", "#full", "#free", "#logbook"].includes(h) ? h.slice(1) : misHash(h, "mission") ? "brief" : "start");
+const SETS = () => (C ? C.settings : createSettings());   // the open scene's own: it hears the change, and one file has one writer
+// the lock or the waiting line in the place of what a code opens; "" = open
+const gateOf = (what, cls = "fl-mlock") => (!GATED ? WAIT_HTML : PAID ? "" : lockHTML(what, cls));
 // a list's HTML: sub as subOf(); id = the briefing's mission; first = what stands before the cards of "start" (the page's own card);
-// up = [Arabic, English] of the way back from a list to the cards; again() draws it anew (the briefing's texts arrived)
-function listHTML(sub, { id = null, first = "", up = ["البداية", "Start"], again = null } = {}) {
-  const back = (href, ar, en) => `<div class="toolbar fl-sub-nav"><a class="btn ghost" href="${href}" data-nav data-en="${en}"><span class="dir-icon" aria-hidden="true">←</span> ${ar}</a></div>`;
+// up = the name of the way back from a list to the cards (null: the cockpit's tabs, which need none); again() draws it anew (the
+// briefing's texts arrived)
+function listHTML(sub, { id = null, first = "", up = "البداية", again = null } = {}) {
+  const back = (href, name) => (name == null ? "" : `<div class="toolbar fl-sub-nav"><a class="btn ghost" href="${href}" data-nav><span class="dir-icon" aria-hidden="true">←</span> ${name}</a></div>`);
+  const shut = (title, what) => { const g = gateOf(what); return g && `${back("#", up)}<section class="fl-shut"><h2>${title}</h2>${g}</section>`; };
+  if (sub === "full") {
+    const def = misById.get(FULL_ID), after = def.unlock ? misById.get(def.unlock.after) : null;
+    let x = null; try { x = PAID ? BOOK.read().summary.missions[FULL_ID] : null; } catch {}
+    const lock = gateOf("الرحلة الكاملة") || (isOpen(FULL_ID) ? "" : `<p class="fl-mis-lock"><span class="fl-lk" aria-hidden="true">${LOCK_SVG}</span> تُفتح بعد «${after ? missionName(P, after)[0] : ""}» بدرجة <bdi dir="ltr">${esc(def.unlock.min_grade || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`);
+    return `${back("#", up)}${fullHTML({ def, best: x && x.best, tries: (x && x.n) || 0, lock, names: STAGE_AR })}`;
+  }
+  if (sub === "free") return `${back("#", up)}${freeHTML({ starts: STARTS, opts: FREE_OPTS, wx: { ...FREE_WX, time: SETS().get().time }, lock: gateOf("الطيران الحر", "fl-flylock") })}`;
+  if (sub === "missions" && !PAID) return shut("المهمات", "المهمات");
+  if (sub === "logbook" && !PAID) return shut("دفتر الطيار", "دفتر الطيار");
+  if (sub === "brief" && !PAID) return shut("الإيجاز", "المهمات");
   if (sub === "missions") {
     let sum = null; try { sum = BOOK.read().summary; } catch {}
-    return `${back("#", ...up)}${ladderHTML({ missions: MISSIONS, P, summary: sum, isOpen })}`;
+    return `${back("#", up)}${ladderHTML({ missions: MISSIONS, P, summary: sum, isOpen })}`;
   }
   if (sub === "logbook") {
     let book = null; try { book = BOOK.read(); } catch {}
     const titles = Object.fromEntries(MISSIONS.missions.map((m) => [m.id, missionName(P, m)[2]]));
-    return `${back("#", ...up)}${logbookHTML(book, { titles, order: MISSIONS.missions.map((m) => m.id) })}`;
+    return `${back("#", up)}${logbookHTML(book, { titles, order: MISSIONS.missions.map((m) => m.id) })}`;
   }
   if (sub === "brief") {
-    const def = misById.get(id), sets = createSettings().get(), attempt = attemptOf(id);
+    const def = misById.get(id), sets = SETS().get(), attempt = attemptOf(id);
     let setup = null;
     try { setup = createMission({ P, missions: MISSIONS, structure: CHECKLISTS, world: WORLD, controls: ROWS, variant, id, seed: SEED, attempt, aids: sets.aids }).setup(); } catch {}
     if (!GAME.texts && again) gameTexts().then(() => { if (GAME.texts) again(); });
-    return `${back("#missions", "كل المهمات", "All missions")}${briefHTML({ def, P, texts: GAME.texts, mfd: GAME.mfd, setup, qnh_inhg: FIELD_QNH, time: sets.time, aids: sets.aids, ctx: ctxOf(def), attempt })}`;
+    return `${id === FULL_ID ? back("#full", "رحلة كاملة") : back("#missions", "كل المهمات")}${briefHTML({ def, P, texts: GAME.texts, mfd: GAME.mfd, setup, qnh_inhg: FIELD_QNH, time: sets.time, aids: sets.aids, ctx: ctxOf(def), attempt })}`;
   }
   return `<div class="grid fl-cards">${first}
 ${missionCards().join("\n")}
@@ -423,14 +458,16 @@ ${missionCards().join("\n")}
 // a list's links and buttons: nav(hash) another list, fly(id) a start, play(id, { aids }) the briefing's mission
 function bindList(el, { id = null, nav: goTo, fly, play }) {
   for (const b of el.querySelectorAll("[data-fly]")) b.addEventListener("click", () => fly(b.dataset.fly));
+  for (const b of el.querySelectorAll("[data-play]")) b.addEventListener("click", () => play(b.dataset.play, {}));
+  for (const s of el.querySelectorAll("select[data-fopt]")) s.addEventListener("change", () => { if (s.dataset.fopt === "time") SETS().set({ time: s.value }); else FREE_WX[s.dataset.fopt] = s.value; });
   for (const a of el.querySelectorAll("a[data-nav], a.fl-mis[href]")) a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.getAttribute("href")); });
   const go = el.querySelector("[data-go]");
   if (!go) return;
-  for (const r of el.querySelectorAll('input[name="aids"]')) r.addEventListener("change", () => { if (r.checked) createSettings().set({ aids: r.value }); });
+  for (const r of el.querySelectorAll('input[name="aids"]')) r.addEventListener("change", () => { if (r.checked) SETS().set({ aids: r.value }); });
   go.addEventListener("click", () => { const r = el.querySelector('input[name="aids"]:checked'); play(id, { aids: r ? r.value : undefined }); });
 }
 // what had the focus in a list drawn again, as a selector of the same thing in the new one
-const focusKey = (el) => { const a = document.activeElement; return !el.contains(a) ? null : a.hasAttribute("data-enter") ? "[data-enter]" : a.dataset.fly ? `[data-fly="${a.dataset.fly}"]` : a.dataset.mission ? `[data-mission="${a.dataset.mission}"]` : a.hasAttribute("data-go") ? "[data-go]" : a.hasAttribute("data-retry") ? "[data-retry]" : null; };
+const focusKey = (el) => { const a = document.activeElement; return !el.contains(a) ? null : a.hasAttribute("data-enter") ? "[data-enter]" : a.dataset.fly ? `[data-fly="${a.dataset.fly}"]` : a.dataset.mission ? `[data-mission="${a.dataset.mission}"]` : a.dataset.play ? `[data-play="${a.dataset.play}"]` : a.dataset.fopt ? `[data-fopt="${a.dataset.fopt}"]` : a.hasAttribute("data-go") ? "[data-go]" : a.hasAttribute("data-retry") ? "[data-retry]" : null; };
 const ENTER_CARD = () => `<a class="card fl-go" href="#cockpit" data-enter><h3 data-en="Cockpit">القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مفتوح للجميع، وبقية الأوضاع بكود"}</span></a>`;
 function renderStart(o = {}) {
   if (!root || C) return;   // under the open scene the page is out of sight: leave() draws it
@@ -514,6 +551,9 @@ const ICON = {
   radio: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h2.5v-7H6v-1a6 6 0 0 1 12 0v1h-2.5v7H18a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg>',
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
+const EDU_AR = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.";
+// the two versions of the panel by their years and their standby instruments
+const VARIANT_AR = { "2017-2022": "2017–2022 (احتياطي ميكانيكي)", "2023+": "2023+ (GI 275، بلا فاكيوم)" };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
 // the walk-around's covers still on after it closes (review B-3): the toast and the walk button's name (the tie-downs keep their
 // point's name, sim/walkaround.js POINTS)
@@ -523,31 +563,30 @@ const nf = new Intl.NumberFormat("en-US");
 // the «slower than real time» badge of the flight bar (ق161): Arabic on the page; its English twin in title and data-en (the flight
 // page has no English mode yet: this is the line an English page shows)
 const SLOW_TXT = { ar: "الطيران أبطأ من الحقيقي", en: "Flying slower than real time" };
-function openCockpit({ view = "explore", start = HOME, mission = null, push = true, gesture = false, attempt = null, aids = null } = {}) {
+function openCockpit({ view = "explore", start = HOME, mission = null, push = true, gesture = false, attempt = null, aids = null, from = null } = {}) {
   const app = document.createElement("div");
   app.className = "fl-app";
   app.setAttribute("dir", "rtl"); app.setAttribute("lang", "ar");
   app.setAttribute("role", "region");
-  const ib = (attr, name, icon, more = "") => `<button type="button" class="fl-ib" ${attr} aria-label="${name}" title="${name}"${more}>${icon}</button>`;
   // a tool of the drawer: its icon with its name
-  const tool = (attr, name, icon, more = "") => `<button type="button" class="btn ghost fl-tool" ${attr}${more}>${icon}<span data-name>${name}</span></button>`;
-  // the one bar over the scene: the way out, the views' switch, the buttons of the flight and the drawer's
-  const bar = `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave aria-label="رجوع"><span class="dir-icon" aria-hidden="true">←</span> <span class="fl-back-t">رجوع</span></button>
-<div class="fl-views" role="group" aria-label="القمرة">${VIEWS.map(([v, ar, en]) => `<button type="button" data-view="${v}" data-en="${en}" aria-pressed="false">${ar}</button>`).join("")}</div>
-<div class="fl-fbtns" role="group" aria-label="أدوات القمرة">${ib("data-pause", "إيقاف مؤقت", ICON.pause, ' aria-pressed="false"')}${ib("data-cam", `الكاميرا: ${CAM_AR.cockpit}`, ICON.cam)}${ib("data-ctl", "أدوات الطيران", ICON.ctl, ' aria-pressed="true"')}${ib("data-panel", "اللوحة", ICON.drawer, ' aria-expanded="false" aria-controls="flDrawer"')}</div></div>`;
+  const tool = (attr, name, icon, more = "", after = "") => `<button type="button" class="btn ghost fl-tool" ${attr}${more}>${icon}<span><span data-name>${name}</span>${after}</span></button>`;
+  // the one bar over the scene: the way out and the five tabs (tabs.js). A flight has the whole screen, its buttons are playhud.js
+  const bar = `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave aria-label="رجوع"><span class="dir-icon" aria-hidden="true">←</span> <span class="fl-back-t">رجوع</span></button>${tabBarHTML()}</div>`;
   app.innerHTML = `${bar}
-<div class="fl-stage" dir="ltr" data-cam="cockpit"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div><div class="fl-mstack" dir="rtl" lang="ar"><div class="fl-mtop" role="group" aria-label="المهمة الآن" hidden></div><div class="fl-chip" role="status" aria-live="polite"></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p><p class="fl-coach" role="status" aria-live="polite" hidden></p><div class="fl-shint" role="status" aria-live="polite" hidden></div><button type="button" class="fl-seat" data-seat hidden>ارجع إلى المقعد</button></div></div>
-<aside class="fl-panel" id="flDrawer" aria-label="اللوحة" hidden>
-<div class="fl-place"><p><span class="fl-k">السيناريو</span> <strong data-place></strong></p><button type="button" class="btn ghost" data-scn data-en="Scenarios">السيناريوهات</button></div>
+<div class="fl-stage" dir="ltr" data-cam="cockpit"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div><div class="fl-mstack" dir="rtl" lang="ar"><div class="fl-chip" role="status" aria-live="polite"></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p><p class="fl-coach" role="status" aria-live="polite" hidden></p><div class="fl-shint" role="status" aria-live="polite" hidden></div><button type="button" class="fl-seat" data-seat hidden>ارجع إلى المقعد</button></div>
+<div class="fl-sbtns" dir="rtl" lang="ar"><button type="button" class="fl-sbtn" data-panel aria-expanded="false" aria-controls="flDrawer">${ICON.drawer}<span>اللوحة</span></button><button type="button" class="fl-sbtn fl-gofly" data-view="fly">${ICON.play}<span data-gofly>ابدأ الطيران</span></button></div><p class="fl-eduline" dir="rtl" lang="ar" aria-hidden="true">${EDU_AR}</p></div>
+<aside class="fl-panel" id="flDrawer" aria-label="اللوحة" hidden><div class="fl-dbody">
+<div class="fl-dtop"><button type="button" class="btn ghost" data-panel-x>أغلق اللوحة</button></div>
 <section class="fl-mpanel" aria-label="المهمة" hidden></section>
-<div class="fl-modesroot"></div>
-<h3 class="fl-dh" id="flViewsT">مناظر القمرة</h3><div class="fl-presets" role="group" aria-labelledby="flViewsT"></div>
-<h3 class="fl-dh" id="flToolsT">أدوات</h3><div class="fl-tools" role="group" aria-labelledby="flToolsT">${tool("data-radio", "الراديو", ICON.radio, ' aria-pressed="false"')}${tool("data-walk", WALK_BTN_AR, ICON.walk, ' aria-pressed="false" hidden')}${tool("data-snd", "كتم الصوت", ICON.snd, ' aria-pressed="false"')}${tool("data-set", "الإعدادات", ICON.set, ' aria-haspopup="dialog" aria-expanded="false"')}</div>
-<label class="fl-var"><span>نسخة اللوحة</span> <select data-var dir="ltr">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label>
-<p class="fl-small"><strong data-edu>للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.</strong> ${esc(P.notice)}</p></aside><div class="fl-dock"></div>
+<section class="fl-dsec" data-sec="modes" aria-labelledby="flModesT"><h3 class="fl-dh" id="flModesT">الوضع</h3><div class="fl-modesroot"></div><p class="fl-codeline" hidden>الاستكشاف مفتوح للجميع. كود التفعيل يفتح الاختبار والقوائم والمحاكاة والأعطال والمهمات والطيران.</p></section>
+<section class="fl-dsec" data-sec="views"><h3 class="fl-dh" id="flViewsT">المنظر</h3><div class="fl-presets" role="group" aria-labelledby="flViewsT"></div></section>
+<section class="fl-dsec fl-place" data-sec="place"><p><span class="fl-k">مكان الطائرة</span> <strong data-place></strong></p><div class="fl-goro"><button type="button" class="btn" data-view="fly" data-gofly>ابدأ الطيران</button><button type="button" class="btn ghost" data-cold>طائرة باردة ومطفأة</button></div></section>
+<h3 class="fl-dh" id="flToolsT">أدوات</h3><div class="fl-tools" role="group" aria-labelledby="flToolsT">${tool("data-radio", "الراديو", ICON.radio, ' aria-pressed="false"')}${tool("data-walk", WALK_BTN_AR, ICON.walk, ' aria-pressed="false"', '<small data-why hidden>على الأرض والمحرك متوقف</small>')}${tool("data-snd", "كتم الصوت", ICON.snd, ' aria-pressed="false"')}${tool("data-set", "الإعدادات", ICON.set, ' aria-haspopup="dialog" aria-expanded="false"')}</div>
+<label class="fl-var"><span>نسخة اللوحة</span> <select data-var>${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${VARIANT_AR[v] || v}</option>`).join("")}</select></label>
+<details class="fl-allctl"><summary>كل العناصر بالاسم</summary><div data-allctl></div></details>
+<p class="fl-small">${esc(P.notice)}</p></div><p class="fl-edu"><strong data-edu>${EDU_AR}</strong></p></aside><div class="fl-dock"></div>
 <div class="fl-debrief" role="dialog" aria-modal="true" aria-labelledby="flDbT" hidden><div class="fl-db-box"></div></div>
-<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>السيناريوهات</button><button type="button" class="btn ghost fl-wayout" data-wayout data-en="Back">رجوع</button></div></div></div>
-<div class="fl-over" role="dialog" aria-modal="true" hidden><div class="fl-over-box"><div class="fl-over-head"><span data-over-up></span><h2 data-over-t tabindex="-1"></h2><button type="button" class="btn ghost" data-over-x>رجوع للقمرة</button></div><div class="fl-start fl-over-body" data-over-body></div></div></div>`;
+<div class="fl-over" id="flPage" hidden><div class="fl-over-box"><div class="fl-over-head"><span data-over-up></span><h2 data-over-t tabindex="-1"></h2><button type="button" class="btn ghost" data-over-x>رجوع للقمرة</button></div><div class="fl-start fl-over-body" data-over-body></div><p class="fl-edu">${EDU_AR}</p></div></div><i class="fl-safe" aria-hidden="true"></i>`;
   document.body.append(app); I18N.attach(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
@@ -601,7 +640,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
 
   const S = { app, stage, renderer, scene, camera, cockpit, nose, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
     yokeSig: "", inerted, selected: null, lit: [], hover: null, longT: 0, holding: null, swallow: null, drag: null, sheetSel: false, memStart, mem, off: [],
-    view: "", fly: null, mis: null, hash: "#cockpit", back: "", hidden: false, drawer: false, over: null, crash: null, db: null, playerPause: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
+    view: "", fly: null, mis: null, hash: "#cockpit", back: "", hidden: false, drawer: false, over: null, crash: null, db: null, playerPause: false,
+    playFrom: null, flown: false, turn: false, turnPaused: false, edge: { t: 0, r: 0, b: 0, l: 0 }, full: false, bare: false, mapOpen: false, tabTold: "", landed: null, wx: null, failArm: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
   C = S;
   Object.defineProperty(S, "sys", { get: () => sys });
   // window.__sim on this loop; an air start or an air teleport makes new systems ("air" start) that the screen takes over here
@@ -816,13 +856,22 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // and what a mode brings near (a checklist's step) is seen from the seat, wherever the camera was
   const seatRig = { setPreset: (...a) => { toSeat(); return rig.setPreset(...a); }, focus: (...a) => { toSeat(); return rig.focus(...a); }, get viewport() { return rig.viewport; } };
   S.modes = createModes({ root: modesEl, controls: CONTROLS, hotspots: CK, cockpit, rig: seatRig, sys, ui: modesUI, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P,
+    onPick: pickMode,
     onStep: () => { if (S.lit.length) { S.lit = []; litNow(); } },   // a new step lights its own elements only (review SCR-3)
     onCold: () => S.apply({ view: "check", start: COLD }, { gesture: true, inside: true }) });
+  // the five modes of the drawer. «قائمة الفحص» is a view of its own (the aircraft held, its lists in the drawer) unless a flight goes on;
+  // true = the mode came with the view
+  function pickMode(m) {
+    if (S.view === "fly") return false;
+    if (m === "check" && PAID) { if (S.view !== "check") { setView("check"); post("view", { view: "check" }); return true; } }
+    else if (S.view === "check") { setView("explore"); post("view", { view: "explore" }); }
+    return false;
+  }
   // a mode chosen in a low drawer (a phone on its side) comes in sight: half the drawer at least, or all of it when it is shorter
   modesEl.addEventListener("click", (e) => {
     if (!e.target.closest("[data-m]")) return;
-    const b = modesEl.querySelector(".fl-modebox").getBoundingClientRect(), p = panelEl.getBoundingClientRect(), over = b.top + Math.min(b.height, p.height / 2) - p.bottom;
-    if (over > 0) panelEl.scrollTop += Math.ceil(over) + 8;
+    const box = panelEl.querySelector(".fl-dbody"), b = modesEl.querySelector(".fl-modebox").getBoundingClientRect(), p = box.getBoundingClientRect(), over = b.top + Math.min(b.height, p.height / 2) - p.bottom;
+    if (over > 0) box.scrollTop += Math.ceil(over) + 8;
   });
   // «محاكاة» and «أعطال» read the aircraft while it flies or is held in the air: no sliders, the turn rate and the VSI of the air
   // data, the failures on the live systems (review F1; modes.js setLive); held on the ground the sliders draw their own flight
@@ -836,12 +885,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const on = (el, type, fn, o) => { el.addEventListener(type, fn, o); S.off.push(() => el.removeEventListener(type, fn, o)); };
   let told = null;   // the system toast on show, { msgs, names, until } (toasts() below); declared here: a list or a dialog that opens hushes it at once
   on(stage, "pointerdown", (e) => {
-    if ((e.pointerType === "mouse" && e.button > 0) || e.target.closest(".fl-ui, .fl-mstack button")) return;
+    if ((e.pointerType === "mouse" && e.button > 0) || e.target.closest(".fl-ui, .fl-mstack button, .fl-sbtns, .fl-ph, .fl-map")) return;
     if (!e.target.closest(".fl-hit") && S.grab.down(null, e)) return;   // a control without a button of its own here
     S.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, on: false };
   });
   on(stage, "pointermove", (e) => {
-    if (e.pointerType === "mouse" && !e.buttons) { const b = e.target.closest(".fl-hit"); if (e.target.closest(".fl-ui, .fl-mstack")) S.grab.leave(); else S.grab.hover(b ? b.dataset.ids.split(" ") : null, ...lcl(e)); }
+    if (e.pointerType === "mouse" && !e.buttons) { const b = e.target.closest(".fl-hit"); if (e.target.closest(".fl-ui, .fl-mstack, .fl-sbtns, .fl-ph, .fl-map")) S.grab.leave(); else S.grab.hover(b ? b.dataset.ids.split(" ") : null, ...lcl(e)); }
     const d = S.drag;
     if (!d || d.id !== e.pointerId) return;
     if (!d.on) {
@@ -858,15 +907,32 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const dragEnd = (e) => { if (S.drag && S.drag.id === e.pointerId) S.drag = null; };
   for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) on(stage, t, dragEnd);
 
-  // ---- the bar and the drawer: the way out, the views' switch, the panel's version, the views of the cockpit (the rig's presets in the
+  // ---- the bar and the drawer: the way out, the tabs, the panel's version, the views of the cockpit (the rig's presets in the
   // data's order, a derived one after its source, the halves of a split one)
   const wayOut = () => { if (post("exit")) return; if (pushed && NAV.hash === S.hash) NAV.back(); else if (!EMBED) leave(); };
   on(app.querySelector("[data-leave]"), "click", wayOut);
-  // the crash screen and the debrief make the bar inert, so they have its «رجوع» themselves, where the bar has one (flight.css .fl-wayout)
-  on(app, "click", (e) => { if (e.target.closest("[data-wayout]")) wayOut(); });
-  on(app.querySelector(".fl-views"), "click", (e) => { const b = e.target.closest("[data-view]"); if (b) pickView(b.dataset.view); });
+  const tabsEl = app.querySelector(".fl-tabs"), tabBtns = [...tabsEl.querySelectorAll("[data-tab]")];
+  on(tabsEl, "click", (e) => { const b = e.target.closest("[data-tab]"); if (b) openTab(b.dataset.tab); });
+  on(tabsEl, "keydown", (e) => {   // the arrows go from tab to tab (in RTL the left one is the next), Home and End to the first and the last
+    const i = tabBtns.indexOf(document.activeElement), n = tabBtns.length, rtl = getComputedStyle(tabsEl).direction === "rtl";
+    const to = { ArrowLeft: i + (rtl ? 1 : -1), ArrowRight: i + (rtl ? -1 : 1), Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || to == null) return;
+    e.preventDefault(); e.stopPropagation(); tabBtns[(to + n) % n].focus(); openTab(tabBtns[(to + n) % n].dataset.tab);
+  });
+  on(app, "click", (e) => { const b = e.target.closest("[data-view]"); if (b && !b.closest(".fl-tabs")) pickView(b.dataset.view); });   // «ابدأ الطيران» and «كمّل الطيران», wherever they stand
   on(app.querySelector("[data-panel]"), "click", () => setDrawer(!S.drawer));
-  on(app.querySelector("[data-scn]"), "click", () => openOver("scenarios"));
+  on(app.querySelector("[data-panel-x]"), "click", () => setDrawer(false, S.view !== "fly"));
+  const coldBtn = app.querySelector("[data-cold]");
+  on(coldBtn, "click", () => { S.apply({ view: S.view === "check" ? "check" : "explore", start: !S.mis && S.fly.id === COLD ? HOME : COLD }, { gesture: true, inside: true }); coldBtn.focus({ preventScroll: true }); });
+  // every control by its name, for whoever looks for one: a tap brings it near, lights it and opens its card
+  const allBox = app.querySelector("[data-allctl]");
+  on(app.querySelector(".fl-allctl"), "toggle", () => {
+    if (allBox.firstChild) return;
+    const by = new Map();
+    for (const c of ROWS) { if (c.variant && c.variant !== variant) continue; const g = (CONTROLS.groups && CONTROLS.groups[c.group]) || "الأجهزة والأذرع"; if (!by.has(g)) by.set(g, []); by.get(g).push(c); }
+    allBox.innerHTML = [...by].map(([g, list]) => `<h4>${bidi(g)}</h4><ul>${list.map((c) => `<li><button type="button" data-one="${esc(c.id)}">${bidi(c.name_ar)}</button></li>`).join("")}</ul>`).join("");
+  });
+  on(allBox, "click", (e) => { const b = e.target.closest("[data-one]"); if (!b) return; if (small()) setDrawer(false, false); S.spot([b.dataset.one]); S.ui.feedback(); });
   on(app.querySelector("[data-var]"), "change", (e) => setVariant(e.target.value));
   const preBox = app.querySelector(".fl-presets");
   let preBtns = [], preSig = "";
@@ -899,7 +965,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     preSig = sig;
     const had = preBox.contains(document.activeElement) ? document.activeElement.dataset : null;
     const labs = labelsOfViews(vs);
-    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labs.get(v))}</button>`).join("");
+    preBox.innerHTML = viewRowsHTML(vs, { base: baseOfView, word: (v) => labs.get(v).slice(baseOfView(v).length + 2) });
     preBtns = [...preBox.querySelectorAll("[data-preset]")];
     if (had) (preBtns.find((b) => b.dataset.preset === had.preset && b.dataset.part === had.part) || preBtns.find((b) => b.dataset.preset === had.preset))?.focus({ preventScroll: true });
   }
@@ -917,11 +983,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // «ارجع إلى المقعد»: over the scene while the camera is zoomed in with the drawer (and its list of views) closed
   const seatBtn = app.querySelector("[data-seat]");
   on(seatBtn, "click", () => { toSeat(); rig.setPreset("eye"); S.ui.feedback(); });
-  // the pressed view button is scrolled into the list's view, the list only (the side column of a phone on its side cut it in half)
+  // the pressed view button is scrolled into the drawer's sight
   const reveal = (b) => {
-    const r = b.getBoundingClientRect(), q = preBox.getBoundingClientRect();
-    if (r.top < q.top || r.bottom > q.bottom) preBox.scrollTop += r.top < q.top ? r.top - q.top - 6 : r.bottom - q.bottom + 6;
-    if (r.left < q.left || r.right > q.right) preBox.scrollLeft += r.left < q.left ? r.left - q.left - 12 : r.right - q.right + 12;
+    const box = panelEl.querySelector(".fl-dbody"), r = b.getBoundingClientRect(), q = box.getBoundingClientRect();
+    if (r.height && (r.top < q.top || r.bottom > q.bottom)) box.scrollTop += r.top < q.top ? r.top - q.top - 6 : r.bottom - q.bottom + 6;
   };
   // in flight, outside the seat (the chase or tower camera) no view of the cockpit is pressed
   const syncPresets = () => { const seat = !S.extcam || S.extcam.mode === "cockpit"; for (const b of preBtns) { const v = String(seat && b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) { b.setAttribute("aria-pressed", v); if (v === "true") reveal(b); } } };
@@ -930,26 +995,58 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   syncPresets();
 
   // ---- the views, the drawer, the lists over the scene (docs/cockpit-unify-contract.md §4–§5)
-  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash"), dbEl = app.querySelector(".fl-debrief"), overEl = app.querySelector(".fl-over"), hintEl = app.querySelector(".fl-shint");
+  const chipEl = app.querySelector(".fl-chip"), dbEl = app.querySelector(".fl-debrief"), overEl = app.querySelector(".fl-over"), hintEl = app.querySelector(".fl-shint");
   const small = () => w < 700 || h < 480;   // UI: a stage where only one card fits beside the flight
-  // the modal dialogs (a list over everything, then the crash screen, a mission's debrief): while one shows, the rest of the screen is
-  // inert, so that Tab and a screen reader stay in it (review F3 of the free-flight core)
-  const syncInert = () => { const top = S.over ? overEl : S.crash ? crashEl : S.db ? dbEl : null; for (const c of app.children) c.inert = !!top && c !== top; };
+  const barEl = app.querySelector(".fl-bar");
+  // what lies over the scene: a tab's page (the bar of the tabs stays with it) and the modal cards (the lock, the end of a flight). The
+  // rest of the screen is inert under them, so that Tab and a screen reader stay there (review F3 of the free-flight core)
+  const syncInert = () => { const top = S.over ? overEl : S.crash || S.db ? dbEl : null; for (const c of app.children) c.inert = !!top && c !== top && !(S.over && S.over.page && c === barEl); };
   // only in «طيران» does the aircraft move, and not under a list: else it is held where it is, its systems running (sim/loop.js hold)
   const syncHold = () => loop.hold(S.view !== "fly" || !!S.over);
-  const syncCtl = () => { S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !(S.walkUI && S.walkUI.isOpen)); S.ctl.setCrowded(S.drawer); };
+  const syncCtl = () => { S.ctl.enable(S.view === "fly" && !S.crash && !S.db && !S.over && !S.hidden && !S.turn && !(S.walkUI && S.walkUI.isOpen)); S.ctl.setCrowded(S.drawer); };
   const syncHash = () => {
-    S.hash = S.mis ? `#play-${S.mis.id}` : S.view === "fly" || (S.view === "check" && S.fly.id === COLD) ? hashOf(S.fly.id) : "#cockpit";
-    S.back = S.mis ? `#mission-${S.mis.id}` : "";
+    S.hash = S.view !== "fly" ? "#cockpit" : S.mis ? `#play-${S.mis.id}` : hashOf(S.fly.id);
+    S.back = S.view === "fly" && S.mis ? `#mission-${S.mis.id}` : "";
     if (!EMBED && sceneOf(NAV.hash)) NAV.replace(S.hash);
   };
+  // the tab the student is on: null while a flight has the screen
+  const tabNow = () => (S.view === "fly" ? null : S.over && S.over.page ? tabOf(S.over.name, S.over.arg, FULL_ID) : "cockpit");
+  // the bar's mark, the page's place in the frame, and the app told once for each change (a briefing by its mission)
+  function syncTab() {
+    const t = tabNow();
+    if (!t) { S.tabTold = ""; return; }
+    app.dataset.tab = t;
+    for (const b of tabBtns) { const sel = b.dataset.tab === t; b.setAttribute("aria-selected", String(sel)); b.tabIndex = sel ? 0 : -1; if (S.over && S.over.page && sel) b.setAttribute("aria-controls", "flPage"); else b.removeAttribute("aria-controls"); }
+    const mission = S.over && S.over.name === "brief" ? S.over.arg : undefined, key = `${t} ${mission || ""}`;
+    if (key === S.tabTold) return;
+    S.tabTold = key;
+    post("tab", mission ? { tab: t, mission } : { tab: t });
+  }
+  // a tab: «القمرة» is the scene itself, the others are pages over it. The model, and where the aircraft is, stay as they are
+  function openTab(t) {
+    if (t === "cockpit") { if (S.over) closeOver(false); }
+    else if (!S.over || S.over.name !== t) openOver(t, null, { focus: false });
+  }
+  /** a page of a route (show()): a tab, or a mission's briefing; a flight that goes on is left for it */
+  S.openPage = (name, arg = null) => { if (S.view === "fly") exitPlay({ name, arg }); else openOver(name, arg); };
   // the switch pressed in the page: the app hears it; a view of the section's without a code gets the lock, and nothing changes
   function pickView(v) {
     if (v === S.view) return;
     const need = paidPart({ view: v });
     if (need && !PAID) { if (GATED) openOver("lock", need); else S.ui.toast(["نتأكد من حسابك…"], TOAST_MS); return; }
+    if (v === "fly") { S.audio.unlock(); S.playFrom = S.over && S.over.page ? { name: S.over.name, arg: S.over.arg } : { name: "cockpit" }; closeOver(false); }
     setView(v);
-    post("view", { view: v });
+    if (v !== "fly") post("view", { view: v });
+  }
+  // Out of the flight, back to the tab it was begun from (to = another page). The aircraft is held where it is and «كمّل الطيران» goes on
+  // with it; one that has ended (the card at its end) is put back on the runway
+  function exitPlay(to = null) {
+    if (S.view !== "fly") return;
+    const t = to || S.playFrom || { name: "cockpit" };
+    if (S.crash || S.db) setPlace({ start: HOME }, "explore");
+    S.exitTo = t.name === "cockpit" ? "cockpit" : tabOf(t.name, t.arg, FULL_ID);
+    setView("explore");
+    if (t.name !== "cockpit") openOver(t.name, t.arg); else { syncTab(); try { app.querySelector(".fl-gofly").focus({ preventScroll: true }); } catch {} }
   }
   // Change the view: no switch, lever or knob moves. A flight the player had paused stays so when he comes back to it
   function setView(v) {
@@ -962,9 +1059,14 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.lit.length) { S.lit = []; litNow(); }   // what «أرني» lit does not stay for another view (review SCR-3)
     toSeat();
     S.view = v; app.dataset.view = v;
-    for (const b of app.querySelectorAll(".fl-views [data-view]")) {
-      b.setAttribute("aria-pressed", String(b.dataset.view === v));
-      if (b.dataset.view === v && b !== document.activeElement && document.activeElement?.closest(".fl-views")) b.focus({ preventScroll: true });   // changed by the app: its ring goes with it
+    const play = v === "fly";
+    if (play !== (was === "fly")) {   // the flight takes the whole screen, or gives it back: the bar goes, the stage is all of it (the frame's size follows in resized())
+      if (play) { app.dataset.play = ""; S.flown = true; S.drawerPlay = S.drawer; setDrawer(false, false); }
+      else { delete app.dataset.play; S.bare = false; S.ctl.setBare(false); S.map.close(); setDrawer(!!S.drawerPlay && !small(), false); }
+      placeNow(); S.ph.el.hidden = !play; S.ctl.setPlay(play, S.edge); syncTurn();
+      post("play", play ? { on: true, ...(S.mis ? { mission: S.mis.id } : { start: S.fly.id }) } : { on: false, tab: S.exitTo || "cockpit" });
+      S.exitTo = null; syncGo();
+      resized();
     }
     if (!S.crash && !S.db) { if (v === "fly" && S.playerPause) loop.pause(); else loop.resume(); }
     syncHold();
@@ -973,12 +1075,13 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     syncLive();
     // the checklist is read in the drawer: it opens with this view, and goes back to how it was after it
     if (v === "check") { S.drawerWas = S.drawer; setDrawer(true, false); S.modes.reveal(); }
-    else if (was === "check") setDrawer(!!S.drawerWas, false);
+    else if (was === "check" && v !== "fly") setDrawer(!!S.drawerWas, false);
     if (v === "fly") { S.ui.closeSheet(); S.ui.closeCard(); }
-    if (rig.setView) rig.setView(v === "fly" ? "fly" : "explore", { top: 0 });   // the bar is a row of its own: it covers nothing of the stage
+    if (rig.setPlay) rig.setPlay(play, S.edge);
+    if (rig.setView) rig.setView(play ? "fly" : "explore", { top: 0 });   // the bar is a row of its own: it covers nothing of the stage
     if (v === "fly") { if (rig.preset !== "eye") rig.setPreset("eye"); if (!rig.setView) headUp(); }
     S.radioCtxAt = -1;
-    syncCtl(); syncHash(); syncPresets();
+    syncCtl(); syncHash(); syncPresets(); syncTab();
     S.dirty = true; S.relayout = true; S.chip = "";
     flyChrome();
   }
@@ -992,10 +1095,11 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     open = !!open;
     if (keep && WIDE && WIDE.matches) store.set(DRAWER_KEY, open ? "1" : "0");
     if (open === S.drawer) return;
-    if (!open) { closeSettings(); if (panelEl.contains(document.activeElement)) drawerBtn.focus({ preventScroll: true }); }
+    if (!open) { closeSettings(); if (panelEl.contains(document.activeElement)) (S.view === "fly" ? S.ph.el.querySelector('[data-b="pause"]') : drawerBtn).focus({ preventScroll: true }); }
     if (open && S.radioOpen && small()) radioClose(false);
     S.drawer = open; app.dataset.drawer = open ? "open" : "closed"; panelEl.hidden = !open;
     drawerBtn.setAttribute("aria-expanded", String(open));
+    if (S.view === "fly") flyChrome();
     syncCtl(); placeDock();   // on a phone the drawer leaves no room for the touch controls: they step aside until it closes
     S.relayout = true; S.dirty = true;
   }
@@ -1022,43 +1126,49 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     dockEl.dataset.at = b.at;
     if (b.room) dockEl.dataset.room = b.room; else delete dockEl.dataset.room;
   }
-  // ---- the lists over the held scene: «السيناريوهات» (the cards of the start page), the missions, a briefing, the logbook, and the
-  // lock of what needs a code. «رجوع للقمرة» and Escape close them, and the scene is as it was
-  const OVER_AR = { scenarios: ["السيناريوهات", "Scenarios"], missions: ["المهمات", "Missions"], brief: ["إيجاز المهمة", "Mission briefing"], logbook: ["دفتر الطيار", "Pilot logbook"], lock: ["يحتاج كود تفعيل", "Needs a code"] };
-  const overOf = (href) => { const s = subOf(href); return s === "start" ? { name: "scenarios" } : { name: s, id: misHash(href, "mission") }; };
-  function openOver(name, arg = null) {
+  // ---- over the held scene: the pages of the tabs (the missions, a briefing, the full flight, the free flight, the logbook), under the
+  // bar; and the lock of what needs a code, a card over everything. «القمرة» and Escape close them, and the scene is as it was
+  const OVER_AR = { missions: "المهمات", full: "رحلة كاملة", free: "طيران حر", brief: "إيجاز المهمة", logbook: "دفتر الطيار", lock: "يحتاج كود تفعيل" };
+  const overOf = (href) => { const s = subOf(href); return s === "start" ? { name: "missions" } : { name: s, id: misHash(href, "mission") }; };
+  function openOver(name, arg = null, { focus = true } = {}) {
     if (!S.over) { S.overFrom = document.activeElement; endHold(); S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); S.ctl.closeSheet(); hushToasts(); if (S.radioPtt) radioRelease(); }
-    if (name === "brief" && !isOpen(arg)) { name = "missions"; arg = null; }   // a locked mission: the ladder says what opens it
+    if (name === "brief" && GATED && PAID && !isOpen(arg)) { name = tabOfMission(arg); arg = null; }   // a locked mission: its tab says what opens it
     S.logBad = notSavedText(freeLogSave());   // the lists read the book: the flight under them is in it, or the book says why not
-    S.over = { name, arg };
+    S.over = { name, arg, page: name !== "lock" };
     syncHold(); syncCtl(); syncInert();
+    if (S.over.page) { overEl.setAttribute("role", "tabpanel"); overEl.removeAttribute("aria-modal"); } else { overEl.setAttribute("role", "dialog"); overEl.setAttribute("aria-modal", "true"); }
+    overEl.toggleAttribute("data-page", S.over.page);
     paintOver();
     overEl.hidden = false;
     overEl.querySelector(".fl-over-box").scrollTop = 0;
-    try { overEl.querySelector("[data-over-t]").focus({ preventScroll: true }); } catch {}
+    syncTab();
+    if (focus) try { const t = S.over.page && overEl.querySelector("[data-over-body] h2"); if (t) t.tabIndex = -1; (t || overEl.querySelector("[data-over-t]")).focus({ preventScroll: true }); } catch {}
     S.dirty = true; flyChrome();
   }
   function paintOver() {
     if (!S.over) return;
-    const { name, arg } = S.over, [t, en] = OVER_AR[name], h2 = overEl.querySelector("[data-over-t]"), body = overEl.querySelector("[data-over-body]"), had = focusKey(body);
+    const { name, arg, page } = S.over, t = OVER_AR[name], h2 = overEl.querySelector("[data-over-t]"), body = overEl.querySelector("[data-over-body]"), had = focusKey(body);
     overEl.dataset.name = name; overEl.setAttribute("aria-label", t);
-    h2.textContent = t; h2.dataset.en = en;
+    h2.textContent = t; h2.hidden = page; overEl.querySelector("[data-over-x]").hidden = page;   // a page has its own heading, and the bar's tabs over it
     body.innerHTML = name === "lock" ? lockHTML(arg)
-      : (name === "logbook" && S.logBad ? `<p class="fl-log-warn" role="alert">${S.logBad}</p>` : "") + listHTML(name === "scenarios" ? "start" : name, { id: arg, up: OVER_AR.scenarios, again: () => { if (C === S && S.over && S.over.name === "brief" && S.over.arg === arg) paintOver(); } });
-    // a list's own way up stands in the box's head, beside «رجوع للقمرة»
+      : (S.flown && !S.crash && !S.db ? `<p class="fl-held"><span>عندك ${S.mis ? "مهمة واقفة" : "رحلة واقفة"}: ${S.mis ? esc(S.mis.title_ar) : partsHTML(S.fly.title, esc)}</span><button type="button" class="btn ghost" data-view="fly">كمّل الطيران</button></p>` : "")
+      + (name === "logbook" && S.logBad ? `<p class="fl-log-warn" role="alert">${S.logBad}</p>` : "") + listHTML(name, { id: arg, up: null, again: () => { if (C === S && S.over && S.over.name === "brief" && S.over.arg === arg) paintOver(); } });
+    // a briefing's way up stands in the box's head, which only it and the lock have
     const upEl = overEl.querySelector("[data-over-up]"), upA = body.querySelector(".fl-sub-nav a");
     upEl.replaceChildren(...(upA ? [upA] : [])); if (upA) body.querySelector(".fl-sub-nav").remove();
+    overEl.querySelector(".fl-over-head").hidden = page && !upA;
     bindList(overEl, { id: arg, nav: (href) => { const o = overOf(href); openOver(o.name, o.id); },
-      fly: (id) => S.apply({ view: viewOfStart(id), start: id }, { gesture: true, inside: true }),
+      fly: (id) => S.apply({ view: "fly", start: id }, { gesture: true, inside: true }),
       play: (id, x) => S.apply({ view: "fly", mission: id }, { ...x, gesture: true, inside: true }) });
     if (had) body.querySelector(had)?.focus({ preventScroll: true });
   }
   function closeOver(focus = true) {
     if (!S.over) return;
-    const refused = focus && S.over.name === "lock" && !PAID;   // the app has marked the place that needs the code: it is told where the student is
+    const page = S.over.page, refused = focus && S.over.name === "lock" && !PAID;   // the app has marked the place that needs the code: it is told where the student is
     S.over = null; overEl.hidden = true; overEl.querySelector("[data-over-body]").innerHTML = "";
     syncHold(); syncCtl(); syncInert();
-    if (focus) try { const el = S.crash ? crashEl.querySelector("[data-again]") : S.db ? dbEl.querySelector("button") : S.overFrom && S.overFrom.isConnected && S.overFrom.getClientRects().length ? S.overFrom : drawerBtn; el.focus({ preventScroll: true }); } catch {}
+    if (focus) try { const el = S.crash || S.db ? dbEl.querySelector("button") : page ? tabBtns[0] : S.overFrom && S.overFrom.isConnected && S.overFrom.getClientRects().length ? S.overFrom : drawerBtn; el.focus({ preventScroll: true }); } catch {}
+    syncTab();
     S.dirty = true; flyChrome();
     if (refused) post("view", { view: S.view });
   }
@@ -1066,9 +1176,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // Escape closes what lies on top, one thing at a time: a list, a sheet or a card (ui.js), the mixture's sheet, the settings, the radio, the drawer
   on(document, "keydown", (e) => {
     if (e.key !== "Escape" || e.defaultPrevented) return;
-    if (S.over) { e.preventDefault(); e.stopPropagation(); closeOver(); return; }
+    if (S.over) { e.preventDefault(); e.stopPropagation(); if (S.over.name === "brief") openOver(tabOfMission(S.over.arg)); else closeOver(); return; }
+    if (S.db && S.db.kind === "free") { e.preventDefault(); endClick("on"); return; }   // a landing's card: the flight goes on
     if (S.crash || S.db || S.ui.sheetIds || S.ui.cardId != null) return;
-    if (dockEl.querySelector(".fl-ctl-sheet:not([hidden])")) S.ctl.closeSheet(); else if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.drawer) setDrawer(false); else return;
+    if (dockEl.querySelector(".fl-ctl-sheet:not([hidden])")) S.ctl.closeSheet(); else if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.mapOpen) S.map.close(); else if (S.drawer) setDrawer(false, S.view !== "fly"); else return;
     e.preventDefault();
   }, true);
   // ---- the place: which start, which mission; its name in the drawer, the panel for a mission's lists or the modes
@@ -1077,9 +1188,15 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     app.dataset.fly = S.fly.id;
     app.setAttribute("aria-label", S.mis ? `القمرة، المهمة: ${S.mis.title_ar}` : "القمرة");
     app.querySelector("[data-place]").innerHTML = S.mis ? `المهمة: ${esc(S.mis.title_ar)}` : partsHTML(S.fly.title, esc);
-    mPanelEl.hidden = !S.mis; modesEl.hidden = !!S.mis; mTopEl.hidden = !S.mis;
+    // a mission's lists are the drawer's while it is flown; in the held cockpit the five modes are there, whatever waits
+    const m = !!S.mis && S.view === "fly";
+    mPanelEl.hidden = !m; app.querySelector('[data-sec="modes"]').hidden = m;
     if (!S.mis) coachEl.hidden = true;
+    coldBtn.textContent = !S.mis && S.fly.id === COLD ? "طائرة جاهزة على المدرج" : "طائرة باردة ومطفأة";
+    syncGo();
   }
+  // «ابدأ الطيران» goes on with a flight that was left: then it says so
+  function syncGo() { const t = S.flown ? "كمّل الطيران" : "ابدأ الطيران"; for (const b of app.querySelectorAll("[data-gofly]")) if (b.textContent !== t) b.textContent = t; }
   // Put the aircraft at a start or a mission's, on this same scene: fresh systems of that start, everything open over the scene
   // closed, the camera back in the seat. In the held views an aircraft on the ground stands on its parking brake; in «طيران» the
   // start's own brake counts (on the runway it is off: ready to take off)
@@ -1087,8 +1204,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     endHold();
     if (S.spotter) try { S.spotter.clear(); } catch {}
     S.lit = []; litNow();
-    if (S.crash) { S.crash = null; crashEl.hidden = true; }
-    if (S.db) { S.db = null; dbEl.hidden = true; }
+    S.crash = S.db = null; dbEl.hidden = true;
+    S.flown = v === "fly"; S.wantWalk = false;
     if (S.walkUI && S.walkUI.isOpen) walkClose(false, false);   // the walk-around of the mission that is left: nothing said over the new flight (review SC-4)
     toSeat(); radioClose(false); closeSettings(); S.grab.cancel(); S.ctl.reset(); S.ui.closeSheet(); S.ui.closeCard();
     syncInert();
@@ -1096,6 +1213,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const def = mission ? misById.get(mission) : null;
     S.mis = def;
     S.fly = def ? { id: def.id, mission: def, air: !!(def.start && def.start.sys === "air") } : startById(STARTS, start);
+    S.mapRoute = null; S.mapPattern = def ? def.arr || def.dep || null : { apt: HOME_END.apt.ident, rwy: HOME_END.rwy };
     if (def) missionTexts(def, attempt, aids);
     placeNow();
     S.start();
@@ -1111,22 +1229,26 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   // a route (show(), a choice of the lists) on the open scene
   S.apply = (r, o = {}) => {
-    const v = r.view || S.view;
-    closeOver(false);
+    const v = r.view || S.view, page = S.over && S.over.page ? { name: S.over.name, arg: S.over.arg } : null;
+    if (v === "fly" && S.view !== "fly") S.playFrom = page || (r.mission ? { name: "brief", arg: r.mission } : r.start && !o.inside ? { name: "free" } : { name: "cockpit" });
+    if (S.view !== "fly" || r.view || r.start || r.mission) closeOver(false);
     if (o.gesture) S.audio.unlock();
     if (r.start || r.mission) setPlace({ ...r, attempt: o.attempt, aids: o.aids }, v);
     // the crash screen and the debrief stay for the cockpit as it was left; a held view or an element asked for gets a cockpit to see
     else if ((S.crash || S.db) && ((r.view && r.view !== "fly") || (r.hl && r.hl.length) || r.panel)) setPlace({ start: HOME }, v);
-    if (v !== S.view) { setView(v); if (o.inside) post("view", { view: v }); }
-    syncHash();
+    const same = v === S.view;
+    if (!same) { setView(v); if (o.inside && v !== "fly") post("view", { view: v }); }
+    else if (v === "fly" && (r.start || r.mission)) post("play", { on: true, ...(S.mis ? { mission: S.mis.id } : { start: S.fly.id }) });   // another flight without leaving the screen
+    syncHash(); syncTab();
     if (o.push && !EMBED && NAV.hash !== S.hash) { NAV.push(S.hash); pushed = true; }
     flyChrome();
-    if (o.inside) try { app.querySelector(`.fl-views [data-view="${v}"]`).focus({ preventScroll: true }); } catch {}
+    if (o.inside && v === "fly") try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {}
   };
   // the sign-in answer came while the scene was open
   S.paidNow = () => {
     S.modes.setPaid(PAID); feedChecklists(); S.ui.update(sys);
-    if (S.over) { if (S.over.name === "lock" && PAID) closeOver(); else paintOver(); }
+    app.querySelector(".fl-codeline").hidden = PAID || !GATED;
+    if (S.over) { if (S.over.name === "lock" && PAID) closeOver(); else if (S.over.name === "brief" && PAID && !isOpen(S.over.arg)) openOver("brief", S.over.arg); else paintOver(); }
   };
   // a lesson's elements (contract §2 hl, panel): framed, outlined, the first one's card open (spot.js)
   S.spotter = null;
@@ -1201,23 +1323,44 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     try { rig.focus(left); } catch {}
     S.lit = left; litNow(); S.relayout = true; S.dirty = true;
   });
-  // the crash screen (ق148): the cause in Arabic (freeflight.js crashInfo), «أعد» = the same start again on the same page (applyStart:
-  // fresh systems, the teleport clears the crash, the chocks out), «السيناريوهات» = the list of flights over it. The loop and the sounds stop meanwhile.
+  // the crash card (ق148, ق264; endcard.js): the cause in Arabic (freeflight.js crashInfo), «حاول مرة ثانية» = the same start again on the
+  // same page (applyStart: fresh systems, the teleport clears the crash, the chocks out). The loop and the sounds stop meanwhile.
   function showCrash(ev) {
     const c = ev || fdm.crashed || {};
     S.crash = { cause: String(c.cause || ""), id: c.id == null ? null : String(c.id) };
     const info = crashInfo(c);
-    loop.pause();
-    endHold();
-    syncCtl();
-    S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); hushToasts();
-    crashEl.querySelector("[data-cause]").textContent = info.cause;
-    const d = crashEl.querySelector("[data-detail]");
-    d.innerHTML = info.detail ? partsHTML(info.detail, esc) : ""; d.hidden = !info.detail;
-    crashEl.hidden = false;
-    syncInert();
-    try { crashEl.querySelector("[data-again]").focus({ preventScroll: true }); } catch {}
+    const saved = S.mis ? null : freeLogSave();   // a mission that ended in a crash is not written (ق175)
+    endCard({ kind: "crash", landing: null, cause: info.cause, detail: info.detail, saved });
+  }
+  // The card at the end of a flight (contract §6, ق264): a safe landing of the free flight, a landing that was not, a crash. The flight
+  // stands still behind it; the card's own words and buttons are endcard.js
+  function endCard(o) {
+    loop.pause(); endHold(); syncCtl();
+    S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); if (S.radioOpen) radioClose(false); if (S.map) S.map.close(); setDrawer(false, false); hushToasts();
+    let best = null; try { best = bestSinkOf(BOOK.read()); } catch {}
+    const times = S.ftimer ? S.ftimer.asOf(loop.t) : null, L = o.landing;
+    dbEl.setAttribute("role", o.kind === "free" ? "dialog" : "alertdialog"); dbEl.setAttribute("aria-labelledby", "flEndT");
+    dbEl.querySelector(".fl-db-box").innerHTML = endHTML({ ...o, times, best, name: S.mis ? missionName(P, S.mis)[2] : "", runway: L ? runwayOf(WORLD, L) : null });
+    dbEl.hidden = false; dbEl.querySelector(".fl-db-box").scrollTop = 0;
+    syncInert(); syncTurn();
+    try { dbEl.querySelector("#flEndT").focus({ preventScroll: true }); } catch {}
     S.dirty = true; flyChrome();
+  }
+  // the end card's buttons (data-end)
+  function endClick(what) {
+    if (what === "on") { S.db = null; dbEl.hidden = true; syncInert(); S.playerPause = false; loop.resume(); syncHold(); syncCtl(); syncTurn(); S.dirty = true; flyChrome(); try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {} }
+    else if (what === "again") restartFly();
+    else if (what === "runway") S.apply({ view: "fly", start: HOME }, { gesture: true, inside: true });
+    else if (what === "log") exitPlay({ name: "logbook", arg: null });
+    else if (what === "cockpit") exitPlay({ name: "cockpit" });
+  }
+  // a landing the watcher closed (sim/landing.js): the aircraft was in the air, came down and stands
+  function landed(L) {
+    S.landed = L;
+    if (L.safe) post("landed", { sink: Math.round(L.sink_fps * FPM_PER_FPS) });
+    if (S.mis) return;   // a mission's own stages go on, and its debrief tells the landing
+    S.db = { kind: L.safe ? "free" : "unsafe", landing: L };
+    endCard({ kind: S.db.kind, landing: L, saved: freeLogSave(), canGoOn: true });
   }
   function again() {
     if (!S.crash && !S.db) return;
@@ -1226,8 +1369,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // «أعد» of the crash screen and of the debrief, and the mission panel's own restart: the same start again on this page; a
   // mission's next attempt (its own defect, ق17)
   function restartFly() {
-    if (S.crash) { crashEl.hidden = true; S.crash = null; }
-    if (S.db) { S.db = null; dbEl.hidden = true; }
+    S.crash = S.db = null; dbEl.hidden = true;
     syncInert();
     if (S.mis) S.attempt++;
     S.grab.cancel(); S.ctl.reset();   // the wheel let go behind the crash card springs back before the new flight, not in its first second
@@ -1235,18 +1377,28 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.snd = null;
     S.extcam.resetLook({ instant: true });
     S.playerPause = false; loop.resume();
-    syncHold(); syncCtl();
+    syncHold(); syncCtl(); syncTurn();
     S.dirty = true; flyChrome();
-    try { app.querySelector(S.view === "fly" ? "[data-pause]" : `.fl-views [data-view="${S.view}"]`).focus({ preventScroll: true }); } catch {}
+    try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {}
   }
   // the crash screen and a mission's debrief hold the flight: no resume under them (review P6C-1)
   function setPaused(on) {
     if (S.view !== "fly") return;   // the other views have no flight to pause: it is held already
     S.pagePause = false;
     if (on) loop.pause();
-    else if (!S.crash && !S.db) loop.resume();
+    else if (!S.crash && !S.db) { loop.resume(); S.turnPaused = false; }
     S.dirty = true;
     flyChrome();
+  }
+  // an upright phone or tablet cannot be flown: the turn screen (playhud.js), and the flight waits until it lies on its side. A flight the
+  // player had paused himself stays paused
+  function syncTurn() {
+    const t = S.view === "fly" && !S.crash && !S.db && !!(UPRIGHT && UPRIGHT.matches);
+    if (t === S.turn) return;
+    S.turn = t;
+    if (t && !loop.paused) { endHold(); loop.pause(); S.turnPaused = true; }
+    else if (!t && S.turnPaused) { S.turnPaused = false; if (S.view === "fly" && !S.crash && !S.db && !S.pagePause) loop.resume(); }
+    syncCtl(); S.dirty = true; flyChrome();
   }
   const togglePause = () => setPaused(!loop.paused);
   function syncSound() {
@@ -1259,13 +1411,14 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // yoke's sensitivity, invert, volume, mute, time of day, quality); the panel's version is in the drawer itself
   function openSettings() {
     if (S.setForm) return;
-    setDrawer(true, false);
+    if (S.view !== "fly") setDrawer(true, false);   // in play the sheet lies over the paused flight (flight.css)
     S.ui.closeSheet(); S.ui.closeCard(); S.ctl.closeSheet();   // the card too: it lay over the settings, which seemed not to open
     S.setForm = settingsForm(dockEl, S.settings, { onClose: closeSettings });
     const el = S.setForm.el;
     el.setAttribute("role", "dialog");
     app.querySelector("[data-set]").setAttribute("aria-expanded", "true");
     try { el.querySelector("input, select")?.focus({ preventScroll: true }); } catch {}
+    if (S.view === "fly") flyChrome();
   }
   function closeSettings() {
     if (!S.setForm) return;
@@ -1273,7 +1426,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.setForm.destroy(); S.setForm = null;
     const b = app.querySelector("[data-set]");
     b.setAttribute("aria-expanded", "false");
-    if (had) try { b.focus({ preventScroll: true }); } catch {}
+    if (S.view === "fly") flyChrome();
+    if (had) try { (S.view === "fly" ? S.ph.el.querySelector('[data-act="resume"]') : b).focus({ preventScroll: true }); } catch {}
   }
   // a quality change rebuilds the world (and the outside model, at its next use) at that quality
   function setQuality(q) {
@@ -1310,10 +1464,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const m = S.extcam.mode;
     stage.dataset.cam = m;
     hitLayer.hidden = m !== "cockpit";
-    const b = app.querySelector("[data-cam]");
-    b.setAttribute("aria-label", `الكاميرا: ${CAM_AR[m]}`); b.title = `الكاميرا: ${CAM_AR[m]}`;
-    syncPresets();
+    syncPresets(); placeMap();
     S.relayout = true; S.dirty = true;
+    if (S.view === "fly") flyChrome();
   }
   function cycleCam() {
     if (S.view !== "fly") return;   // the outside cameras are the flight's
@@ -1399,8 +1552,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function syncWalkBtn() {
     const b = app.querySelector("[data-walk]");
     if (!b) return;
-    const open = !!(S.walkUI && S.walkUI.isOpen), show = open || walkAllowed();
-    if (b.hidden === show) b.hidden = !show;
+    const open = !!(S.walkUI && S.walkUI.isOpen), can = open || walkAllowed();
+    if (b.disabled === can) { b.disabled = !can; b.querySelector("[data-why]").hidden = can; }
     if (b.getAttribute("aria-pressed") !== String(open)) b.setAttribute("aria-pressed", String(open));
     const n = open ? 0 : walkLeft().length, was = b.dataset.left || "";
     if (was !== (n ? String(n) : "")) {
@@ -1494,7 +1647,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (!S.radio || !S.radioOpen) return false;
     radioRelease();
     S.radioOpen = false; S.radioEl.hidden = true; syncRadioBtn(); syncCoachShown();
-    if (focusBtn) try { (S.drawer ? app.querySelector("[data-radio]") : drawerBtn).focus({ preventScroll: true }); } catch {}
+    if (focusBtn) try { (S.view === "fly" ? S.ph.el.querySelector('[data-b="radio"]') : S.drawer ? app.querySelector("[data-radio]") : drawerBtn).focus({ preventScroll: true }); } catch {}
     return true;
   }
   function syncRadioBtn() { const b = app.querySelector("[data-radio]"); if (b && b.getAttribute("aria-pressed") !== String(!!S.radioOpen)) b.setAttribute("aria-pressed", String(!!S.radioOpen)); }
@@ -1509,7 +1662,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // «خذني إليه») and the coach's line; in the side panel: the phases and the open lists ticking themselves (a manual or a preset
   // item ticked by hand), the securing's covers; the walk-around bridged to the mission (an area looked at = walk(area), a cover
   // or the defect put right = fix(item), the walk closed complete = board()); at the mission's end the debrief and the logbook
-  const mTopEl = app.querySelector(".fl-mtop"), coachEl = app.querySelector(".fl-coach"), mPanelEl = app.querySelector(".fl-mpanel");
+  const coachEl = app.querySelector(".fl-coach"), mPanelEl = app.querySelector(".fl-mpanel");
   const mOn = () => !!(S.mis && S.hook.mission.runner);
   const factFmt = (s) => factHTML(s, FACTS, P);
   const ctlLabel = (item) => { const c = byId.get(ITEM_CTL.get(item)); return c && c.name_ar ? bidi(c.name_ar) : ""; };
@@ -1541,7 +1694,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (st.phase !== "preflight" || st.walk.boarded) return false;
     const r = S.walk.result();
     if (r.complete) { S.hook.mission.board(); S.ui.toast(["انتهت الجولة: اصعد إلى القمرة"], TOAST_MS); }
-    else S.ui.toast(["الجولة لم تكتمل: ", { ltr: `${r.marked}/${r.total}` }, " نقطة. أكملها من «اللوحة»: جولة الفحص الخارجي"], TOAST_MS * 2);
+    else S.ui.toast(["الجولة لم تكتمل: ", { ltr: `${r.marked}/${r.total}` }, " نقطة. أكملها من زر الإيقاف: «الجولة حول الطائرة»"], TOAST_MS * 2);
     S.wantWalk = false;
     return true;
   }
@@ -1552,38 +1705,41 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     let saved;
     try {
       const r = BOOK.record({ date: new Date().toISOString(), mission: S.mis.id, dep: lb.dep, arr: lb.arr, times: { hobbs_h: lb.hobbs_h, air_h: lb.air_h, landings: lb.landings }, result: e.result, stamp: !!lb.secured });
-      saved = { ok: !!(r.summary.ok || r.log.ok), stamp: !!(r.entry && r.entry.stamp) };
+      saved = { ok: !!(r.summary.ok || r.log.ok), stamp: !!(r.entry && r.entry.stamp), text: notSavedText(r) };
     } catch { saved = { ok: false, stamp: false }; }
     const i = MIS.findIndex((m) => m.id === S.mis.id), nx = i >= 0 ? MIS[i + 1] : null;
-    S.db = { step: "self", self: null, result: e.result || null, logbook: lb, saved, next: nx && isOpen(nx.id) ? nx : null };
+    S.db = { kind: "mission", step: "self", self: null, result: e.result || null, logbook: lb, saved, next: nx && isOpen(nx.id) ? nx : null };
     loop.pause(); endHold();
     syncCtl();
     if (S.walkUI && S.walkUI.isOpen) walkClose(true, false);
     if (S.radioOpen) radioClose(false);
-    S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); hushToasts();
+    S.ui.closeSheet(); S.ui.closeCard(); closeSettings(); setDrawer(false, false); S.map.close(); hushToasts();
     S.coach = null;
+    dbEl.setAttribute("role", "dialog"); dbEl.setAttribute("aria-labelledby", "flDbT");
     dbPaint();
     dbEl.hidden = false;
-    syncInert();
+    syncInert(); syncTurn();
     dbFocus();
     S.dirty = true; flyChrome();
   }
   function dbPaint() {
     const d = S.db;
-    if (!d) return;
+    if (!d || d.kind !== "mission") return;
     dbEl.querySelector(".fl-db-box").innerHTML = debriefHTML({ def: S.mis, result: d.result, step: d.step, self: d.self, texts: GAME.texts, P, saved: d.saved, next: d.next, mfd: GAME.mfd });
   }
   function dbFocus() { try { const hd = dbEl.querySelector("#flDbT"); hd.tabIndex = -1; hd.focus({ preventScroll: true }); } catch {} }
-  // a button of the debrief: the self-assessment first, then «أعد» (the next attempt here, no reload), «التالي» (the next mission's
-  // briefing), «دفتر الطيار», «السيناريوهات»: lists over the debrief, which is there again when they close
+  // a button of the cards at a flight's end: endcard.js's own (data-end), else the debrief's: the self-assessment first, then «أعد
+  // المهمة» (the next attempt here, no reload), «المهمة التالية» (its briefing), «دفتر الطيار» and the way back to the mission's tab
   function dbClick(e) {
     const b = e.target.closest("button");
-    if (!b || !S.db || !dbEl.contains(b)) return;
+    if (!b || !(S.db || S.crash) || !dbEl.contains(b)) return;
+    if (b.dataset.end) { endClick(b.dataset.end); return; }
+    if (!S.db || S.db.kind !== "mission") return;
     if (b.dataset.self) { S.db.self = b.dataset.self; S.db.step = "result"; dbPaint(); dbFocus(); return; }
     if ("dbAgain" in b.dataset) { restartFly(); return; }
-    if (b.dataset.dbNext) { openOver("brief", b.dataset.dbNext); return; }
-    if ("dbLog" in b.dataset) { openOver("logbook"); return; }
-    if ("dbLeave" in b.dataset) openOver("scenarios");
+    if (b.dataset.dbNext) { exitPlay({ name: "brief", arg: b.dataset.dbNext }); return; }
+    if ("dbLog" in b.dataset) { exitPlay({ name: "logbook", arg: null }); return; }
+    if ("dbLeave" in b.dataset) exitPlay({ name: tabOfMission(S.mis.id), arg: null });
   }
   // «خذني إليه» (ق173): the mission counts an aid (sim/mission.js takeMe), the camera goes to the item's control in the seat, its
   // card opens, it is highlighted
@@ -1601,7 +1757,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.mPaintAt = 0; S.dirty = true;
     return c;
   }
-  // the top bar, the side panel and the coach's line, each rewritten only when what it shows changed
+  // the play screen's line (the phase, and the item the pilot is on or what ends the phase) with the student's own button for an item no
+  // switch ticks; the lists in the drawer; the coach's line: each rewritten only when what it shows changed
   function missionPaint() {
     const M = S.hook.mission, st = M.state(), cur = st.over ? null : M.current();
     const walking = !!(S.walkUI && S.walkUI.isOpen), ws = walking ? S.walk.state() : null;
@@ -1609,14 +1766,14 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // what ends this phase (ق197): in the bar when no checklist item waits there, always in the panel
     const gdef = misById.get(st.id), g = st.over || !gdef ? null : goalOf({ def: gdef, P, ctx: ctxOf(gdef), phase: st.phase, phases: st.phases });
     const goalHTML = g ? `<span class="fl-goal" data-en="${esc(g[1])}">${g[0]}</span>` : "";
-    const topSig = JSON.stringify([st.phase, cur && cur.item, take, ws && ws.marked, loop.paused, !!GAME.mfd]);
+    const ck = M.runner.checklist, open = ck.openLists();
+    const row = cur && !walking ? (ck.state(cur.list).items.find((x) => x.id === cur.item) || {}) : {};
+    const tick = cur && !walking && !row.done && (!cur.auto || row.preset) ? (row.preset ? "أكّد" : "تم") : null;
+    const topSig = JSON.stringify([st.phase, cur && cur.item, take, tick, ws && ws.marked, !!GAME.mfd]);
     if (topSig !== S.mTopSig) {
       S.mTopSig = topSig;
-      const keep = mTopEl.contains(document.activeElement) && document.activeElement.hasAttribute("data-take");
-      mTopEl.innerHTML = topHTML({ phase: st.phase, itemHtml: itemHTML(cur, { texts: GAME.mfd, byId, fmt: factFmt }) || goalHTML, take, walk: ws ? { marked: ws.marked, total: ws.total } : null, paused: loop.paused });
-      if (keep) try { (mTopEl.querySelector("[data-take]") || app.querySelector("[data-pause]")).focus({ preventScroll: true }); } catch {}
+      S.goal = { objective: topHTML({ phase: st.phase, itemHtml: itemHTML(cur, { texts: GAME.mfd, byId, fmt: factFmt }) || goalHTML, walk: ws ? { marked: ws.marked, total: ws.total } : null }), tick, take };
     }
-    const ck = M.runner.checklist, open = ck.openLists();
     const lists = open.filter((l) => /^em_/.test(l)).reverse().concat(open.filter((l) => !/^em_/.test(l))).map((l) => ck.state(l));
     const inst = st.phase === "secure" ? (MISSIONS.walkaround && MISSIONS.walkaround.install) || [] : [];
     const pSig = JSON.stringify([st.phase, st.phases, lists.map((s) => [s.id, s.cursor, s.current, s.items.map((x) => `${+x.done}${+!!x.skipped}${+!!x.ooo}${+!!x.preset}`).join("")]), inst.map((x) => st.walk.installed.includes(x)), !!GAME.mfd]);
@@ -1625,7 +1782,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       const a = document.activeElement, keep = a && mPanelEl.contains(a) ? (a.dataset.tick ? `[data-tick="${a.dataset.tick}"]` : a.dataset.install ? `[data-install="${a.dataset.install}"]` : "mrestart" in a.dataset ? "[data-mrestart]" : null) : null;
       const instHTML = inst.length ? `<div class="fl-mp-inst"><h4 class="fl-chk-t">قبل أن تترك الطائرة</h4>${inst.map((x) => (st.walk.installed.includes(x) ? `<p class="fl-mp-done"><span aria-hidden="true">✓</span> ${esc(INSTALL_AR[x] || x)}</p>` : `<button type="button" class="btn ghost" data-install="${esc(x)}">${esc(INSTALL_AR[x] || x)}</button>`)).join("")}</div>` : "";
       mPanelEl.innerHTML = `${progressHTML(st)}${goalHTML ? `<p class="fl-mp-prog" data-goal>${goalHTML}</p>` : ""}${lists.length ? missionListsHTML(lists, { texts: GAME.mfd, label: ctlLabel, name: (id) => listName(GAME.mfd, id), facts: FACTS, values: P }) : '<p class="muted fl-mp-none">لا قائمة مفتوحة في هذه المرحلة.</p>'}${instHTML}<div class="fl-mp-btns"><button type="button" class="btn ghost" data-mrestart data-en="Restart the mission">ابدأ المهمة من جديد</button></div>`;
-      if (keep) try { (mPanelEl.querySelector(keep) || mPanelEl.querySelector("[data-tick], [data-install]") || app.querySelector("[data-pause]")).focus({ preventScroll: true }); } catch {}
+      if (keep) try { (mPanelEl.querySelector(keep) || mPanelEl.querySelector("[data-tick], [data-install]") || app.querySelector("[data-panel-x]")).focus({ preventScroll: true }); } catch {}
     }
     const now = performance.now();
     if (S.coach && now >= S.coach.until) S.coach = null;
@@ -1649,19 +1806,24 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const b = e.target.closest("button");
     if (!b || !mOn()) return;
     const M = S.hook.mission;
-    if (loop.held && ("take" in b.dataset || b.dataset.tick || b.dataset.install)) { S.ui.toast(["المهمة واقفة: اضغط «طيران» حتى تكمل"], TOAST_MS); return; }
-    if ("take" in b.dataset) missionTake();
-    else if (b.dataset.tick) { if (M.active) M.tick(b.dataset.tick, "hand"); }
+    if (loop.held && (b.dataset.tick || b.dataset.install)) { S.ui.toast(["المهمة واقفة: اضغط «كمّل الطيران»"], TOAST_MS); return; }
+    if (b.dataset.tick) { if (M.active) M.tick(b.dataset.tick, "hand"); }
     else if (b.dataset.install) { if (M.active) M.install(b.dataset.install); }
     else if ("mrestart" in b.dataset) { restartFly(); return; }
     else return;
     missionDrain();
     S.mPaintAt = 0;
   }
-  on(mTopEl, "click", missionClick);
+  // the student's own button under the line («تم», «أكّد»): the item it stands for
+  function missionTick() {
+    if (!mOn() || S.db || S.crash || !S.hook.mission.active) return;
+    const c = S.hook.mission.current();
+    if (c) S.hook.mission.tick(c.item, "hand");
+    missionDrain(); S.mPaintAt = 0; missionPaint(); S.ui.feedback();
+  }
   on(mPanelEl, "click", missionClick);
   on(dbEl, "click", dbClick);
-  S.mlog = []; S.coach = null; S.coachN = 0; S.coachSig = null; S.mTopSig = ""; S.mPanelSig = ""; S.mPaintAt = 0; S.wantWalk = false;
+  S.mlog = []; S.coach = null; S.coachN = 0; S.coachSig = null; S.mTopSig = ""; S.mPanelSig = ""; S.mPaintAt = 0; S.wantWalk = false; S.goal = null;
   S.missionTake = missionTake; S.missionPaint = () => { S.mTopSig = ""; S.mPanelSig = ""; S.coachSig = null; missionPaint(); };
   S.missionDrain = missionDrain; S.dbClick = dbClick;
   // a mission chosen: its level of help, its attempt, and the subscriber's texts of the game (the briefing's, the coach's, the
@@ -1711,16 +1873,27 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.ctl = createControls({ root: stage, dock: dockEl, rig, P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
       onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) { closeSettings(); S.ui.closeCard(); } placeDock(); },
-      onTuck: (t) => { syncCtlBtn(); if (rig.setBare) rig.setBare(t); S.relayout = true; S.dirty = true; }, onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
-    on(app.querySelector("[data-pause]"), "click", togglePause);
-    const ctlBtn = app.querySelector("[data-ctl]"), syncCtlBtn = () => { const v = String(store2.get().overlay !== false && !S.ctl.tucked); if (ctlBtn.getAttribute("aria-pressed") !== v) ctlBtn.setAttribute("aria-pressed", v); };
-    on(ctlBtn, "click", () => { if (S.ctl.tucked) { setDrawer(false); if (S.ctl.shown) return; } const v = store2.get().overlay === false; if (S.ctl.setShown) S.ctl.setShown(v); store2.set({ overlay: v }); syncCtlBtn(); });
-    syncCtlBtn();
+      onTuck: (t) => { if (rig.setBare) rig.setBare(t); S.relayout = true; S.dirty = true; }, onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
+    // the play screen's own buttons, its line and its pause card (playhud.js), and the game's map (map_view.js): out of sight until a
+    // flight takes the screen (setView)
+    S.ph = createPlayHud({ root: stage, onAct: act, desktop: !!(typeof matchMedia === "function" && matchMedia("(hover:hover) and (pointer:fine)").matches), hasFull: canFull() });
+    S.ph.el.hidden = true;
+    S.map = createMapView({ root: stage, world: WORLD, P, onClose: () => { S.dirty = true; flyChrome(); } });
+    S.off.push(() => { S.ph.destroy(); S.map.destroy(); });
+    S.setEdge = setEdge; S.act = act;
+    setEdge();
+    // the page's own keys while a flight has the screen; the flight's are controls.js, and the pause card has its own while it shows
+    on(window, "keydown", (e) => {
+      if (S.view !== "fly" || S.over || S.crash || S.db || S.turn || S.hidden || e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.target && e.target.closest && e.target.closest("input, select, textarea, [contenteditable]")) return;
+      const a = { KeyM: "map", KeyR: "radio", KeyH: "hide", KeyF: "full" }[e.code];
+      if (!a || (loop.paused && a !== "full")) return;
+      e.preventDefault(); act(a);
+    });
     // the cameras (ق141): the cockpit's eye and its presets, then the chase camera, then the tower's (extcam.js); the outside model
     // (exterior.js, 180–320 ms to build) is made the first time a camera leaves the seat
     S.extcam = createExtCam(P, { world: WORLD, heightAt: (x, z) => GROUND.height(x, z), reducedMotion: !!(RM && RM.matches) });
     S.ext = null;
-    on(app.querySelector("[data-cam]"), "click", () => cycleCam());
     S.walk = createWalkaround({}); S.walkN = 0; S.walkLast = []; S.walkPlanted = false; S.walkOwn = true; S.walkSig = ""; S.walkLog = []; S.walkOn = new Set(); S.walkTexts = null;
     S.walkUI = createWalkUI({ P, stage, walk: S.walk, extcam: S.extcam, ext: () => S.ext, texts: () => S.walkTexts, onEvent: walkEvent, onEnd: () => walkClose() });
     S.off.push(() => S.walkUI.dispose());
@@ -1747,8 +1920,6 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     on(S.radioEl, "keyup", (e) => { if (e.target.closest && e.target.closest("[data-rptt]") && (e.key === " " || e.key === "Enter")) { e.preventDefault(); e.stopPropagation(); radioRelease(); } });
     S.radioOpenFn = radioOpen; S.radioCloseFn = radioClose; S.radioPaint = radioPaint; S.radioContext = radioContext;
     on(app.querySelector("[data-radio]"), "click", () => (S.radioOpen ? radioClose() : radioOpen()));
-    on(crashEl.querySelector("[data-again]"), "click", again);
-    on(crashEl.querySelector("[data-crash-leave]"), "click", () => openOver("scenarios"));
     // the sounds (ق145): made in the start button's tap when there is one (a browser starts sound only from a gesture), else at the
     // first tap or key; the volume and the mute are settings (the sound button is the settings' mute)
     const st0 = store2.get();
@@ -1759,7 +1930,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.ui.setMuted(!!st0.muted);
     S.off.push(store2.onChange((st) => {
       S.audio.setVolume(st.volume); S.audio.mute(!!st.muted); S.ui.setMuted(!!st.muted);
-      syncSound(); syncCtlBtn();
+      syncSound(); placeMap();
       const box = S.setForm && S.setForm.el.elements.namedItem("muted");   // the sound button changed it: the open form follows
       if (box && box.checked !== !!st.muted) box.checked = !!st.muted;
       const q = qualityOf(st.quality);
@@ -1791,12 +1962,17 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
         S.wantWalk = st.phase === "preflight";
       } else {
         S.walkOwn = true;
-        S.hook.wind({ dir: 0, kt: 0, gust_kt: 0, turb: 0 });   // still air, whatever a mission's wind was before it
+        S.hook.wind(windOf(P, FREE_WX, hdgOfEnd(HOME_END)));   // the student's choice (tabs.js), calm at first, whatever a mission's wind was before it
         applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, S.fly);
         const E = loop.env || {};
         S.ftimer = BOOK.timer({ t: loop.t, onGround: E.onGround !== false, hobbs_h: hobbsNow() });
         S.fdep = aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0);
       }
+      // the end of the flight (sim/landing.js, ق264), and a free flight's engine failure, armed until the height the mission of it uses
+      const E1 = loop.env || {};
+      S.land = createLandingWatch({ P, world: WORLD, t: loop.t, onGround: E1.onGround !== false }); S.landed = null;
+      S.failArm = !S.mis && FREE_WX.fail === "engine" && !S.fly.air;
+      S.goal = null;
       nightLights(loop.sys, S.time, P.v("ck.night_dim"));   // the panel's own lights, at dusk and at night (ق245)
       S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the scene, or the gamepad)
       S.fdmBuf.length = 0;
@@ -1804,21 +1980,26 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       S.relayout = true; S.dirty = true;
     };
     // moving between the views, the lists and a control's card is no act of the pilot: only a control moved (input) or the flight's own
-    const acted = (e) => { if (S.view === "fly" && !(e.target && e.target.closest && e.target.closest(".fl-bar, .fl-panel, .fl-over, .fl-mstack"))) S.quiet = false; };
+    const acted = (e) => { if (S.view === "fly" && !(e.target && e.target.closest && e.target.closest(".fl-bar, .fl-panel, .fl-over, .fl-mstack, .fl-sbtns, .fl-ph, .fl-map"))) S.quiet = false; };
     on(document, "pointerdown", acted, true); on(document, "keydown", acted, true);
   }
 
   // ---- size, visibility, context loss, font
-  const ro = new ResizeObserver(() => {
+  function resized() {
     if (!stage.clientWidth || !stage.clientHeight) return;   // the app's frame out of sight has no size: the scene keeps its own
+    setEdge(); if (S.view) syncTurn();
     const s = size();
     if (s.w === w && s.h === h) return;
     w = s.w; h = s.h;
     renderer.setSize(w, h, false);
     rig.setViewport(w, h);
     placeDock();
+    S.map.resize(w, h); placeMap();
     S.relayout = true; S.dirty = true;
-  });
+  }
+  const ro = new ResizeObserver(resized);
+  if (UPRIGHT && UPRIGHT.addEventListener) on(UPRIGHT, "change", () => { if (S.view) syncTurn(); });
+  for (const t of ["fullscreenchange", "webkitfullscreenchange"]) on(document, t, () => { if (!EMBED) S.full = fullNow(); flyChrome(); });
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
@@ -2010,7 +2191,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   wordsRo.observe(wordsEl); S.off.push(() => wordsRo.disconnect());
   function placeWords() {
     const f = S.view === "fly" && S.extcam.mode === "cockpit" && rig.preset === "eye" && rig.fly;
-    const s = f && f.pfd ? stripRoom(f, S.ctl.boxes()) : null, y = s && s.h > f.horizon ? Math.round(f.glare) + (h > 480 ? 6 : 2) : null;
+    const s = f && f.pfd ? stripRoom(f, S.ctl.boxes()) : null; let y = s && s.h > f.horizon ? Math.round(f.glare) + (h > 480 ? 6 : 2) : null;
+    // in play the top of the stage is the line's and its buttons' (playhud.js): the words that go up there stand under them
+    const top = S.view !== "fly" ? 8 : S.edge.t + 58 + (S.goal && S.extcam.mode !== "cockpit" ? 34 : 0), m = S.view === "fly" && S.map.box;
     // the middle of the stage, as wide as the controls on both sides leave it; between controls of one side only, or beside the
     // mixture's open sheet, what is left of the strip (nothing of them when that is too narrow to read: they come back with its close)
     let a = 8, b = 8, off = false;
@@ -2021,7 +2204,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (!d && !f.tight) l = r = Math.max(l, r);
       if (S.standFor !== f) { S.standFor = f; S.stand = standOf(f, cockpit.layout.onGlare); }   // and never on the compass
       // the state's two short words fit in a narrow place beside it; a mission's words, a hint or a notice want more
-      const long = wordsEl.querySelector(":scope > :is(.fl-mtop:not(:empty),.fl-coach,.fl-shint,.fl-toast[data-on]):not([hidden])");
+      const long = wordsEl.querySelector(":scope > :is(.fl-coach,.fl-shint,.fl-toast[data-on]):not([hidden])");
       const q = besideStand({ x: l, w: w - r - l }, S.stand, long ? undefined : 150); l = q.x; r = w - q.x - q.w;
       a = l + 8; b = r + 8;
     }
@@ -2037,11 +2220,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       side = S.heldSide; if (side) ({ a, b } = side);
     }
     wordsEl.classList.toggle("off", off);
-    const sig = y == null && !side ? "" : `${y ?? 8}px ${Math.round(b)}px ${Math.round(a)}px`, room = y != null ? s.y + s.h - y : f ? f.horizon - 8 : null;
+    if (m && m.y < (y ?? top) + 60 && m.y + m.h > (y ?? top)) a = Math.max(a, m.x + m.w + 8);   // beside the open map
+    const sig = y == null && !side && top === 8 && a === 8 ? "" : `${y ?? top}px ${Math.round(b)}px ${Math.round(a)}px`, room = y != null ? s.y + s.h - y : f ? f.horizon - top : null;
     if (sig !== S.wordsAt) {
       S.wordsAt = sig; S.wordsOld = true;
-      const [top, start, end] = sig.split(" ");
-      for (const [k, v] of [["--words", top], ["--words-a", start], ["--words-b", end]]) if (v) wordsEl.style.setProperty(k, v); else wordsEl.style.removeProperty(k);
+      const [at, start, end] = sig.split(" ");
+      for (const [k, v] of [["--words", at], ["--words-a", start], ["--words-b", end]]) if (v) wordsEl.style.setProperty(k, v); else wordsEl.style.removeProperty(k);
     }
     if (room !== S.wordsH) { S.wordsH = room; S.wordsOld = true; }
     if (!S.wordsOld) return;
@@ -2051,12 +2235,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (room == null || wordsEl.offsetHeight <= room) break;
     }
   }
-  // the small HTML over the scene, written only when it changes: the walk-around's button, the hint, the state chip, the pause button
+  // the small HTML over the scene, written only when it changes: the walk-around's button, the hint, the state chip; the play screen's buttons
   function flyChrome() {
     if (S.walkUI) { if (S.walkUI.isOpen && !walkAllowed()) walkClose(); applyWalk(); syncWalkBtn(); }
     const slow = S.view === "fly" && !!S.slow.slow && !S.crash;
     if (slow !== S.slowShown) { S.slowShown = slow; app.querySelector("[data-slow]").hidden = !slow; }
-    paintHint(); placeWords();
+    paintHint(); if (S.view === "fly") playChrome(); placeWords();
     const seat = S.extcam.mode === "cockpit" && rig.preset !== "eye" && !S.drawer && !S.over;
     if (seatBtn.hidden === seat) { seatBtn.hidden = !seat; S.seatOld = seat; }
     if (seat && S.seatOld && !rig.moving) {   // in the held views it stands at the foot, where it covers the least of what was enlarged
@@ -2066,12 +2250,66 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     }
     const E = loop.env || {};
     const parts = stateParts({ crashed: !!S.crash, held: S.view !== "fly", paused: loop.paused, onGround: !!E.onGround, park: sys.sw["ctl.park"] === "SET" });
-    const sig = `${partsText(parts)}|${loop.paused}|${S.view}`;
+    const sig = `${partsText(parts)}|${S.view}`;
     if (sig === S.chip) return;
     S.chip = sig;
     chipEl.innerHTML = partsHTML(parts, esc); chipEl.hidden = !parts.length;
-    const pb = app.querySelector("[data-pause]"), name = loop.paused ? "أكمل الطيران" : "إيقاف مؤقت";
-    pb.setAttribute("aria-pressed", String(loop.paused)); pb.innerHTML = loop.paused ? ICON.play : ICON.pause; pb.title = name;
+  }
+  // ---- the play screen (contract §5): how things stand, told to its overlay and to the map once a frame (they write what changed)
+  function playChrome() {
+    const cam = S.extcam.mode, walking = !!(S.walkUI && S.walkUI.isOpen), E = loop.env || {}, o = sys.out || {}, set = store2.get(), g = S.mis && S.goal, f = cam === "cockpit" && rig.preset === "eye" && rig.fly;
+    if (f && S.standOf !== f) { S.standOf = f; S.standBox = standOf(f, cockpit.layout.onGlare); S.aim = aimX(f); }
+    S.ph.set({ paused: loop.paused, cam, camName: CAM_AR[cam], radioOpen: !!S.radioOpen, mapOpen: S.map.isOpen, hidden: S.bare, full: S.full || (EMBED && FULL), muted: !!set.muted, canWalk: walkAllowed(), hasList: !!S.mis,
+      objective: g ? g.objective : null, tick: g && !walking ? g.tick : null, take: !!(g && g.take && !walking),
+      read: cam === "cockpit" || walking ? null : { ias_kt: loop.ad ? loop.ad.adc.ias_kt : Number(E.kcas) || 0, alt_ft: indicatedAlt(loop.ad ? loop.ad.adc.palt_ft : Number(E.palt_ft) || 0, (o.nav || {}).baro_inhg), hdg_deg: Number(E.hdg_deg) || 0, rpm: (o.eng || {}).rpm || 0, flaps: Number(o.flaps_deg) || 0 },
+      edge: S.edge, turn: S.turn, card: S.setForm || S.drawer || walking || S.over || S.crash || S.db ? false : null, aim: f ? S.aim : null, stand: f ? S.standBox : null, invert: !!set.invertPitch, alpha: set.btnAlpha });
+    if (!S.map.isOpen) return;
+    const legs = ((o.av && o.av.mfd && o.av.mfd.fpl) || {}).legs, d = S.mis, dep = d && d.dep && d.dep.apt, arr = d && d.arr && d.arr.apt;
+    S.map.update({ x_m: Number(E.x_m) || 0, z_m: Number(E.z_m) || 0, hdg_deg: Number(E.hdg_deg) || 0, trk_deg: Number(E.trk_deg) || 0, route: legs && legs.length ? legs : dep && arr && dep !== arr ? S.mapRoute || (S.mapRoute = [{ apt: dep }, { apt: arr }]) : null, pattern: S.mapPattern });
+  }
+  // the map's place: never over the yoke's pad, the throttle, a display, nor the runway's end (map_view.js)
+  function placeMap() {
+    if (!S.map || !S.map.isOpen) return;
+    const z = S.ctl.boxes(), f = S.extcam.mode === "cockpit" && rig.fly;
+    S.map.place({ edge: S.edge, aim: f ? aimX(f) : null, keep: [z.yoke, z.throttle, f ? f.pfd : S.ph.boxes().read].filter(Boolean), soft: [z.lock, z.more].filter(Boolean) });
+  }
+  // the screen's safe area: told by the app, else read from the page's own (flight.css .fl-safe)
+  function setEdge() {
+    let q = EDGE_TOLD;
+    if (!q) { const c = getComputedStyle(app.querySelector(".fl-safe")), px = (k) => parseFloat(c[k]) || 0; q = { t: px("paddingTop"), r: px("paddingRight"), b: px("paddingBottom"), l: px("paddingLeft") }; }
+    if (["t", "r", "b", "l"].every((k) => S.edge[k] === q[k]) && app.style.getPropertyValue("--et")) return;
+    S.edge = { t: q.t || 0, r: q.r || 0, b: q.b || 0, l: q.l || 0 };
+    for (const k in S.edge) { app.style.setProperty(`--e${k}`, `${S.edge[k]}px`); if (EDGE_TOLD) app.style.setProperty(`--s${k}`, `${S.edge[k]}px`); }   // flight.css: the drawer in play; the frame itself
+    if (S.view === "fly") { S.ctl.setPlay(true, S.edge); placeMap(); S.relayout = true; S.dirty = true; }
+  }
+  // the browser's full screen: asked of the app around the frame (it asks for its own element), else for this page itself. Refused: nothing changes
+  function canFull() { try { const d = EMBED && window.parent !== window ? window.parent.document : document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled); } catch { return EMBED; } }
+  const fullNow = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function askFull(on) {
+    if (EMBED) { post("full", { on }); return; }
+    try { const p = on ? (app.requestFullscreen || app.webkitRequestFullscreen).call(app, { navigationUI: "hide" }) : fullNow() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : null; if (p && p.catch) p.catch(() => {}); } catch {}
+  }
+  // one button hides the others and the touch controls with them; the 3D cockpit's own go on working
+  function setBare(v) { S.bare = !!v; S.ctl.setBare(S.bare); if (S.bare) S.map.close(); S.dirty = true; flyChrome(); }
+  // a button of the play screen, or its key
+  function act(a) {
+    if (S.view !== "fly") return;
+    if (a === "exit") exitPlay();
+    else if (a === "pause") setPaused(true);
+    else if (a === "resume") { closeSettings(); setDrawer(false, false); setPaused(false); }
+    else if (a === "cam") cycleCam();
+    else if (a === "radio") { if (S.radioOpen) radioClose(false); else radioOpen(); }
+    else if (a === "map") { S.map.toggle(); if (S.map.isOpen) { S.map.resize(w, h); placeMap(); } }
+    else if (a === "hide") setBare(!S.bare);
+    else if (a === "full") askFull(!(S.full || (EMBED && FULL)));
+    else if (a === "walk") { setPaused(false); walkOpen(); }
+    else if (a === "mute") store2.set({ muted: !store2.get().muted });
+    else if (a === "settings") openSettings();
+    else if (a === "list") setDrawer(true, false);
+    else if (a === "restart") restartFly();
+    else if (a === "tick") missionTick();
+    else if (a === "take") missionTake();
+    if (S.view === "fly") flyChrome();
   }
   // the frame, in the design's order: (1) the controls, (2) the fixed steps, (3) the systems' and the flight model's
   // news, (4) the modes, (5) the cameras and the world, (6) the displays (displays.tick: the PFD at most 15 times a second, the MFD at
@@ -2104,7 +2342,11 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // screen; free flight's clock for the logbook counts the same events (ق176)
     if (n && S.mis && S.hook.mission.active) S.hook.mission.drive(fdmEv);
     if (n && S.ftimer) S.ftimer.update({ t: loop.t, hobbs_h: hobbsNow(), events: fdmEv });
+    // the end of a flight: down, and standing for some seconds (sim/landing.js); a free flight's engine stops at its height
+    const done = n && S.land ? S.land.update({ t: loop.t, onGround: (loop.env || {}).onGround !== false, gs_kt: (loop.env || {}).gs_kt, events: fdmEv }) : null;
+    if (n && S.failArm && (loop.env || {}).onGround === false && loop.env.agl_ft >= FAIL_AGL_FT) { S.failArm = false; try { sys.fail("engine", true); } catch {} }
     if (fdm.crashed && !S.crash) showCrash(fdmEv.find((e) => e.kind === "crash"));
+    else if (done && S.view === "fly" && !S.crash && !S.db) landed(done);
     if (S.radio) radioTick();   // the radio calls: a call ended, an answer due or heard (ق168)
     if (S.mis) missionFrame(now);
     lap("news");
@@ -2180,12 +2422,17 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   S.rects = () => cockpit.screenRects(camera, w, h);
 
   S.onLeave = freeLogEnd;   // the way out of a free flight: its logbook entry (nothing for a mission)
+  S.tabNow = tabNow; S.openTab = openTab; S.chrome = flyChrome;
+  S.exitTab = () => (S.playFrom && S.playFrom.name !== "cockpit" ? tabOf(S.playFrom.name, S.playFrom.arg, FULL_ID) || "cockpit" : "cockpit");   // in play: the tab it goes back to
   S.openOver = openOver; S.closeOver = closeOver; S.setDrawer = setDrawer; S.setPaused = setPaused; S.pickView = pickView;
   // the first place and view, then the first picture
   setDrawer(!!(WIDE && WIDE.matches && store.get(DRAWER_KEY) === "1"), false);
   panelEl.hidden = !S.drawer; app.dataset.drawer = S.drawer ? "open" : "closed";
+  app.querySelector(".fl-codeline").hidden = PAID || !GATED;
+  if (view === "fly") S.playFrom = from || (mission ? { name: "brief", arg: mission } : { name: "free", arg: null });
   setPlace({ start, mission, attempt, aids }, view);
   setView(view);
+  syncTab();
   if (push && !EMBED && NAV.hash !== S.hash) { NAV.push(S.hash); pushed = true; }
   relayoutHits();
   flyView(0); flyChrome();
@@ -2194,7 +2441,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   if (!document.hidden) S.raf = requestAnimationFrame(frame);
   startMsg = logMsg = "";
   // a page opened by a link inside the app's frame has had no touch yet: the browser refuses it the focus there and logs an error
-  if (navigator.userActivation?.hasBeenActive ?? true) try { app.querySelector(`.fl-views [data-view="${view}"]`).focus({ preventScroll: true }); } catch {}
+  if (navigator.userActivation?.hasBeenActive ?? true) try { (view === "fly" ? S.ph.el.querySelector('[data-b="pause"]') : tabBtns[0]).focus({ preventScroll: true }); } catch {}
   S.ready = true;
 }
 
@@ -2245,11 +2492,14 @@ window.__ck = {
   hide() { WISH = null; if (C) C.sleep(); },   // a flight still waiting for the sign-in answer does not start out of sight
   theme(t) { document.documentElement.dataset.theme = t === "light" ? "light" : "dark"; },
   lang: (l) => I18N.lang(l),   // i18n.js; the answer is the language now on
-  state: () => ({ view: C ? C.view : null, start: C && !C.mis ? C.fly.id : null, mission: C && C.mis ? C.mis.id : null, held: C ? C.loop.held : false, paused: C ? C.loop.paused : false, ready: !!(C && C.ready) }),
+  safe(q) { const n = (x) => Math.max(0, Number(x) || 0), o = q && typeof q === "object" ? q : {}; EDGE_TOLD = { t: n(o.t), r: n(o.r), b: n(o.b), l: n(o.l) }; if (C) C.setEdge(); },
+  full(on) { FULL = !!on; if (C) C.dirty = true; },
+  state: () => ({ view: C ? C.view : null, tab: C ? C.tabNow() || C.exitTab() : null, play: !!(C && C.view === "fly"), turn: !!(C && C.turn), start: C && !C.mis ? C.fly.id : null, mission: C && C.mis ? C.mis.id : null, held: C ? C.loop.held : false, paused: C ? C.loop.paused : false, ready: !!(C && C.ready) }),
 };
 
 // ---------------------------------------------------------------- test hook (docs/flight-contract.md «Test hook»)
 const need = () => { if (!C) throw new Error("flight: the cockpit screen is not open"); return C; };
+const flyLine = (S) => { if (S.view === "fly") S.chrome(); };
 window.__flight = {
   get sys() { return C ? C.sys : null; },
   controls: CONTROLS,
@@ -2266,6 +2516,16 @@ window.__flight = {
   over(name, arg) { const S = need(); if (name) S.openOver(name, arg); else if (name === null) S.closeOver(); return S.over ? S.over.name : null; },
   view_(v) { const S = need(); if (v) S.pickView(v); return S.view; },
   get paid() { return PAID; },
+  // the tabs and the play screen (docs/cockpit-restore-contract.md): the tab on show (null in play), a tab opened as its button does; the
+  // overlay's boxes, a button of it pressed, its state; the landing the watcher closed last, the card at the flight's end
+  tab(t) { const S = need(); if (t) S.openTab(t); return S.tabNow(); },
+  get play() {
+    const S = C;
+    if (!S || S.view !== "fly") return null;
+    S.chrome();
+    return { from: S.playFrom, paused: S.loop.paused, turn: S.turn, bare: S.bare, edge: { ...S.edge }, map: S.map.isOpen ? S.map.box : null, boxes: S.ph.boxes(), controls: S.ctl.boxes(), stage: [S.stage.clientWidth, S.stage.clientHeight], landed: S.landed,
+      end: S.crash ? "crash" : S.db ? S.db.kind : null, frame: S.rig.fly ? { pfd: S.rig.fly.pfd, mfd: S.rig.fly.mfd, horizon: S.rig.fly.horizon } : null, act: (a) => S.act(a) };
+  },
   get lastLeave() { return lastLeave; },
   P,
   // the scene in «استكشاف» at its first place (or at a start); free flight from one of the starts, in «طيران» (a subscriber's: false
@@ -2330,7 +2590,7 @@ window.__flight = {
     events() { const S = C; if (!S || !S.mis) return []; S.missionDrain(); return S.mlog.splice(0); },
     get attempt() { return C && C.mis ? C.attempt : null; },
     get aids() { return C && C.mis ? C.aids : null; },
-    top() { const S = C; if (!S || !S.mis) return null; S.missionPaint(); const t = S.app.querySelector(".fl-mtop"), co = S.app.querySelector(".fl-coach"); return { text: t.textContent, take: !!t.querySelector("[data-take]"), coach: co.hidden ? null : co.textContent, coachCls: co.dataset.cls || null, panel: S.app.querySelector(".fl-mpanel").textContent }; },
+    top() { const S = C; if (!S || !S.mis) return null; S.missionPaint(); flyLine(S); const t = S.ph.el.querySelector(".fl-ph-line"), co = S.app.querySelector(".fl-coach"); return { text: t.textContent, take: !S.ph.el.querySelector('[data-act="take"]').hidden, tick: S.goal && S.goal.tick, coach: co.hidden ? null : co.textContent, coachCls: co.dataset.cls || null, panel: S.app.querySelector(".fl-mpanel").textContent }; },
     takeMe() { const S = C; if (!S || !S.mis) return null; return S.missionTake(); },
     tick(item) { const S = need(); const r = S.hook.mission.tick(item, "hand"); S.missionDrain(); S.missionPaint(); return r; },
     install(item) { const S = need(); const r = S.hook.mission.install(item); S.missionDrain(); S.missionPaint(); return r; },

@@ -31,7 +31,7 @@ export function createLandingWatch({ P, world = null, t = 0, onGround = true } =
   function touch(e, at) {
     const air = S.up === null ? 0 : Math.max(0, at - S.up);
     S.up = null; S.air_s = (S.td && air < MIN_AIR ? S.air_s : 0) + air; S.slow = null;
-    if (!S.td || air >= MIN_AIR) S.td = { t: at, sink_fps: 0, airport: e.airport || null, rwy: e.rwy || null, x_m: isNum(e.x_from_thr_m) ? e.x_from_thr_m : null, cl_m: isNum(e.cl_dev_m) ? e.cl_dev_m : null, touches: 0, off: !e.rwy, exc: false, tail: false };
+    if (!S.td || air >= MIN_AIR) S.td = { t: at, sink_fps: 0, airport: e.airport || null, rwy: e.rwy || null, x_m: isNum(e.x_from_thr_m) ? e.x_from_thr_m : null, cl_m: isNum(e.cl_dev_m) ? e.cl_dev_m : null, touches: 0, off: !e.rwy, exc: false, exc_kt: null, tail: false, tail_deg: null };
     S.td.touches++; S.td.sink_fps = Math.max(S.td.sink_fps, isNum(e.sink_fps) ? e.sink_fps : 0);
   }
   function update({ t: now, onGround: ground, gs_kt, events } = {}) {
@@ -40,8 +40,8 @@ export function createLandingWatch({ P, world = null, t = 0, onGround = true } =
       const at = isNum(e.t) ? e.t : S.t;
       if (e.kind === "liftoff") { S.up = at; S.slow = null; }
       else if (e.kind === "touchdown") touch(e, at);
-      else if (e.kind === "runway_excursion" && S.td) S.td.exc = true;
-      else if (e.kind === "tail_strike" && S.td) S.td.tail = true;
+      else if (e.kind === "runway_excursion" && S.td) { if (!S.td.exc) S.td.exc_kt = isNum(e.gs_kt) ? e.gs_kt : null; S.td.exc = true; }
+      else if (e.kind === "tail_strike" && S.td) { S.td.tail = true; if (isNum(e.pitch_deg)) S.td.tail_deg = Math.max(S.td.tail_deg ?? -90, e.pitch_deg); }
       else if (e.kind === "crash") { S.td = null; S.up = null; S.slow = null; }
     }
     if (isNum(now)) S.t = now;
@@ -64,9 +64,10 @@ export function createLandingWatch({ P, world = null, t = 0, onGround = true } =
     return {
       safe: !why.length, why, airport: d.airport, rwy: d.rwy,
       sink_fps: r1(d.sink_fps), sink: d.sink_fps > LIM ? "hard" : d.sink_fps > SOFT ? "firm" : "soft", limit_fps: LIM,
-      cl_ft: cl_ft === null ? null : r1(cl_ft), center_ft: CENTER_FT, center: cl_ft === null ? null : cl_ft <= CENTER_FT,
+      cl_ft: cl_ft === null ? null : r1(cl_ft), cl_side: cl_ft === null ? null : d.cl_m > 0 ? "right" : d.cl_m < 0 ? "left" : null, center_ft: CENTER_FT, center: cl_ft === null ? null : cl_ft <= CENTER_FT,
       past_ft: past === null ? null : Math.round(past), zone: past === null ? null : past < ZONE[0] ? "short" : past > ZONE[1] ? "long" : "in", zone_ft: ZONE.slice(),
       air_s: r1(air_s), touches: d.touches,
+      exc_kt: d.exc && !d.off && d.exc_kt !== null ? r1(d.exc_kt) : null, tail_deg: d.tail && d.tail_deg !== null ? r1(d.tail_deg) : null,
     };
   }
   return {

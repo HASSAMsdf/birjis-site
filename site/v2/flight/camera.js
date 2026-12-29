@@ -29,6 +29,8 @@
 //                                      displays whole between the touch controls (flyframe.js, for the stage's size; top = the px
 //                                      the page's bar covers); "explore" (the default) = the seat looking at the panel. Only the
 //                                      preset "eye" differs; a change while it is shown is a move like any other
+//   rig.setPlay(on, { t, r, b, l })    the flight over the whole screen (docs/cockpit-restore-contract.md §5): no bar, and the px of the
+//                                      screen's safe area; the flight view is then flyframe.js's «Play» (controls.js setPlay calls it)
 //   rig.lens(worldCamera, on)          every frame in flight, after world.update(): gives the world's camera the same shifted lens as
 //                                      the cockpit's (flyframe.js), so the outside stays where the windshield shows it; on = false
 //                                      while an outside camera draws (extcam's view.drawCockpit). Until the first call the flight
@@ -208,10 +210,10 @@ export function createCameraRig(camera, layout, opts = {}) {
   }
 
   // the frame of the flight view at this viewport (the geometry is the layout's: it changes with nothing but the data)
-  let geom = null, flyCache = null, bare = false;   // bare: the touch controls stepped aside, nothing to leave room for
+  let geom = null, flyCache = null, bare = false, play = null;   // bare: the touch controls stepped aside, nothing to leave room for; play: the whole screen, its insets
   function fly() {
-    const key = `${vw}x${vh}|${top}|${lensOn}|${bare}`;
-    if (!flyCache || flyCache.key !== key) flyCache = { key, f: flyFrame({ w: vw, h: vh, top, lens: lensOn, bare, geom: geom || (geom = flyGeom(layout)) }) };
+    const key = `${vw}x${vh}|${top}|${lensOn}|${bare}|${play ? [play.t, play.r, play.b, play.l] : ""}`;
+    if (!flyCache || flyCache.key !== key) flyCache = { key, f: flyFrame({ w: vw, h: vh, top, lens: lensOn, bare, ...(play && { play: true, edge: play }), geom: geom || (geom = flyGeom(layout)) }) };
     return flyCache.f;
   }
 
@@ -295,6 +297,11 @@ export function createCameraRig(camera, layout, opts = {}) {
     if (!!v === bare) return;
     bare = !!v; setViewport(vw, vh);
   }
+  function setPlay(on, e = null) {
+    const to = on ? { t: 0, r: 0, b: 0, l: 0, ...e } : null;
+    if (JSON.stringify(to) === JSON.stringify(play)) return;
+    play = to; setViewport(vw, vh);
+  }
   function setView(v, o = {}) {
     const to = v === "fly" ? "fly" : "explore", t = o.top >= 0 ? o.top : top;
     if (to === view && t === top) return;
@@ -370,7 +377,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get moving() { return !!tw; },
     get view() { return view; }, get top() { return top; }, get viewport() { return { w: vw, h: vh }; },
     get fly() { return fly(); },
-    setPreset, setView, setBare, lens: worldLens, look, resetLook, update, setViewport, focus,
+    setPreset, setView, setPlay, setBare, lens: worldLens, look, resetLook, update, setViewport, focus,
     pose(end) { const c = end && tw ? tw.to : cur; return { pos: c.pos.toArray(), yaw: c.yaw, pitch: c.pitch, fov: c.fov, shift: c.shift, look: [lookY, lookP] }; },
     onChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     dispose() { listeners.clear(); tw = null; },

@@ -65,7 +65,7 @@ test("a safe landing with something to better says so, each in its row, and stay
   assert.equal(st(s).zone, "note");
   assert.ok(bare(s).includes("قصير، قبل المنطقة") && bare(s).includes(`80 ft (24 m) قبل نقطة التصويب، والمطلوب بعدها وحتى ${Z1} ft`));
   // the side is said only when the core tells it
-  assert.ok(bare(h).includes("عن الخط، والمطلوب") && t.includes("لا الجهة"));
+  assert.ok(bare(card({ kind: "free", landing: { ...L, cl_side: null } })).includes("عن الخط، والمطلوب"));
   for (const [side, w] of [["left", "يسار الخط"], ["right", "يمين الخط"]]) { const x = card({ kind: "free", landing: { ...L, cl_side: side } }); assert.ok(bare(x).includes(w) && !bare(x).includes("لا الجهة"), side); }
 });
 

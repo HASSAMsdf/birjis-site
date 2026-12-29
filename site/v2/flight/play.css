@@ -24,6 +24,7 @@
 .fl-ph-top:not([data-drop]):has(> [hidden]){display:none}
 .fl-ph-line{min-inline-size:0;padding-block:3px;padding-inline:10px;border:1px solid var(--pln);border-radius:12px;background:color-mix(in srgb,var(--panel) 72%,transparent);line-height:20px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:flex-start}
 .fl-ph-line[data-fresh]{white-space:normal;text-overflow:clip;text-wrap:balance}   /* a new one is read whole first */
+.fl-ph-line .fl-mt-ph{color:var(--accent);font-weight:600}
 .fl-ph-line bdi{display:inline-block;white-space:nowrap}   /* where the line is cut, a number goes whole: half of one is a wrong number */
 .fl-ph-read{display:grid;grid-template-columns:62px 82px 56px 66px 54px;overflow:hidden;border:1px solid var(--pln);border-radius:12px;background:var(--pbg);text-align:center}
 .fl-ph-read > div{padding-block:3px;border-inline-start:1px solid var(--pln)}

@@ -104,5 +104,5 @@ test("every word of the overlay and of the map has its English, none twice with 
   for (const n of ["إيقاف مؤقت (P)", "كمّل (P)", "إخفاء الأزرار (H)", "إظهار الأزرار (H)", "الكاميرا (C)", "الكاميرا: من الخلف (C)", "الشاشة الكاملة (F)", "الخروج من الشاشة الكاملة (F)", "الراديو (R)", "الخريطة (M)", "خذني إليه", "تم", "أكّد"]) said.push(n);
   const miss = [...new Set(said)].filter((s) => { const e = tr.t(s); return e == null || LET.test(e); });
   assert.ok(said.length > 60, `${said.length} read`); assert.deepEqual(miss, []);
-  for (const [ar, en] of Object.entries(C2)) { assert.ok(!LET.test(en), `Arabic in the English: ${en}`); assert.ok(!(ar in WORDS), `already in i18n_words.js: ${ar}`); }
+  for (const [ar, en] of Object.entries(C2)) { assert.ok(!LET.test(en), `Arabic in the English: ${en}`); assert.equal(WORDS[ar], en, `joined in i18n_words.js: ${ar}`); }
 });

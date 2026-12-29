@@ -22,48 +22,64 @@ html.emb .flight-app{display:grid;place-items:center;min-block-size:100vh;min-bl
 
 html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-app{position:fixed;inset:0;z-index:30;display:grid;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacing:0;line-height:1.5;
-  padding-block-start:env(safe-area-inset-top);padding-block-end:env(safe-area-inset-bottom);
-  padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right));
+  padding:var(--st,env(safe-area-inset-top)) var(--sr,env(safe-area-inset-right)) var(--sb,env(safe-area-inset-bottom)) var(--sl,env(safe-area-inset-left));
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar" "stage"}
 /* the drawer open: a sheet under the scene on an upright screen, a column at its start side on a wide one; the scene gives way, so
    nothing of it lies under the drawer */
 .fl-app[data-drawer="open"]{grid-template-rows:auto minmax(0,1fr) 44%;grid-template-areas:"bar" "stage" "panel"}
-@media (orientation:landscape){.fl-app[data-drawer="open"]{grid-template-columns:min(25%,340px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar bar" "panel stage"}}
-/* ---- the one bar: the way out, the views' switch at the start side, the buttons at the end side */
-.fl-bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-block:6px;padding-inline:12px;background:var(--panel);border-block-end:1px solid var(--line)}
-.fl-back{min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:12px}
-.fl-wayout{justify-self:start;min-block-size:44px;min-inline-size:96px}   /* the same way out in the crash screen and the debrief, over an inert bar */
+@media (orientation:landscape){.fl-app[data-drawer="open"]{grid-template-columns:clamp(288px,25%,340px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar bar" "panel stage"}}
+.fl-safe{position:absolute;inline-size:0;block-size:0;overflow:hidden;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}   /* read by main.js setEdge */
+/* ---- play (docs/cockpit-restore-contract.md §5): the flight has the whole screen. No bar; the drawer (a mission's lists) and the settings lie
+   over the scene, so the scene keeps its size */
+.fl-app[data-play]{padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage"}
+.fl-app[data-play] :is(.fl-bar,.fl-sbtns,.fl-eduline){display:none}
+.fl-app[data-play] > .fl-panel{grid-area:stage;position:relative;z-index:9;justify-self:start;inline-size:min(360px,100%);padding:var(--et,0px) var(--er,0px) var(--eb,0px) 0;box-shadow:0 0 24px rgba(0,0,0,.4)}
+.fl-app[data-play][data-drawer="open"] > .fl-dock{z-index:10;inset-block:0;inset-inline:0 auto;inline-size:min(360px,100%);block-size:auto;padding:var(--et,0px) var(--er,0px) var(--eb,0px) 0}
+/* ---- the one bar: the way out, then the five tabs */
+.fl-bar{grid-area:bar;display:flex;align-items:center;gap:8px;min-inline-size:0;padding-block:6px;padding-inline:12px;background:var(--panel);border-block-end:1px solid var(--line)}
+.fl-back{flex:none;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:12px}
+.fl-wayout{justify-self:start;min-block-size:44px;min-inline-size:96px}   /* the same way out in the debrief, over an inert bar */
 html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are there; on a short frame they are not (below) */
-.fl-views{display:flex;min-inline-size:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
-.fl-views button{min-block-size:44px;min-inline-size:44px;padding-block:2px;padding-inline:16px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer;touch-action:manipulation}
-.fl-views button:first-child{border-inline-start:0}
-.fl-views button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.fl-views button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
-.fl-fbtns{display:flex;gap:4px;margin-inline-start:auto}
-.fl-ib{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-inline-size:44px;min-block-size:44px;padding-inline:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
-:is(.fl-ib,.fl-tool) svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
-.fl-ib[aria-pressed="true"],.fl-ib[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.fl-ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-/* the flight's own buttons, and the flight controls, only in «طيران» */
-.fl-app:not([data-view="fly"]) :is(.fl-fbtns > :is([data-pause],[data-cam],[data-ctl]),.fl-ctl){display:none}
+.fl-tabs{flex:1;min-inline-size:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-inline-size:720px;margin-inline:auto}
+.fl-tabs button{min-block-size:44px;min-inline-size:0;padding-block:4px;padding-inline:8px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:1.25;letter-spacing:0;cursor:pointer;touch-action:manipulation}
+.fl-tabs button:hover{background:var(--panel2)}
+.fl-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.fl-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-tabs button[aria-selected="true"]:focus-visible{outline-color:var(--ink);outline-offset:-4px}
 @media (max-width:479px){
-  .fl-bar{gap:4px 6px;padding-inline:8px}
-  .fl-back{padding-inline:8px}.fl-back-t{display:none}
-  .fl-views button{inline-size:min-content;padding-inline:6px;font-size:13px;line-height:1.2}   /* «قائمة الفحص» on two lines: the flight's four buttons fit beside it */
-  .fl-fbtns{gap:3px}
-}
-@media (max-width:389px){   /* a row more would take its height from the runway */
-  .fl-bar{padding-inline:4px}
-  .fl-views button{padding-inline:3px}
-  .fl-fbtns{gap:2px}
+  .fl-bar{gap:4px;padding-inline:6px}
+  .fl-back{padding-inline:8px}.fl-back-t{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+  .fl-tabs{gap:2px}
+  .fl-tabs button{padding-inline:2px;font-size:13px}
 }
 @media (orientation:landscape) and (max-height:480px){
-  html.emb :is(.fl-back,.fl-wayout){display:inline-flex}
+  html.emb .fl-back{display:inline-flex}
   .fl-bar{padding-block:3px}
-  .fl-views button{font-size:14px;padding-inline:12px}
 }
+/* ---- the scene's two buttons in «القمرة»: the drawer and the way to fly, one size, at its foot; and the notice, a small line under the top */
+.fl-sbtns{position:absolute;z-index:5;inset-block-end:10px;inset-inline-start:10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.fl-sbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-block-size:44px;min-inline-size:132px;padding-block:6px;padding-inline:14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer;touch-action:manipulation}
+.fl-sbtn svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
+.fl-sbtn:hover{border-color:var(--accent)}
+.fl-sbtn[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fl-gofly{border-color:transparent;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.fl-sbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fl-eduline{position:absolute;z-index:3;inset-block-end:0;inset-inline-end:10px;margin:0;padding-block:1px;padding-inline:6px;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--bg) 62%,transparent);color:var(--ink);font-size:11px;line-height:1.5;pointer-events:none}
+.fl-app[data-drawer="open"] .fl-eduline{display:none}   /* the drawer's foot says it */
+@media (max-width:479px){.fl-sbtns{inset-inline:10px;inset-block-end:24px}.fl-eduline{inset-inline:10px;text-align:center}}
+@media (orientation:landscape) and (max-height:480px){.fl-sbtn{min-inline-size:120px;font-size:14px}}
 /* ---- the drawer («اللوحة») */
-.fl-panel{grid-area:panel;min-block-size:0;overflow:auto;overscroll-behavior:contain;padding-block:10px 16px;padding-inline:12px;background:var(--panel);border-block-start:1px solid var(--line)}
+.fl-panel{grid-area:panel;min-block-size:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-block-start:1px solid var(--line)}
+.fl-panel[hidden]{display:none}
+.fl-dbody{flex:1;min-block-size:0;overflow:auto;overscroll-behavior:contain;padding-block:10px 16px;padding-inline:12px}
+.fl-edu{flex:none;margin:0;padding-block:4px;padding-inline:12px;border-block-start:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
+.fl-edu strong{font-weight:600}
+.fl-dtop{display:flex;justify-content:flex-end;margin-block-end:4px}
+.fl-dtop .btn{min-block-size:44px;padding-block:6px;padding-inline:14px;font-size:14px}
+.fl-dsec{margin:0 0 14px}
+.fl-dsec[hidden]{display:none}
+.fl-codeline{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.fl-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (orientation:landscape){.fl-panel{border-block-start:0;border-inline-end:1px solid var(--line)}}
 @media (prefers-reduced-motion:no-preference){
   .fl-app[data-drawer="open"] > .fl-panel{animation:fl-drawer-up .24s ease-out}
@@ -71,22 +87,41 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 }
 @keyframes fl-drawer-up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fl-drawer-in{from{transform:translateX(100%)}to{transform:none}}   /* the start side of this RTL page: the right */
-.fl-place{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-block-end:10px;padding-block-end:10px;border-block-end:1px solid var(--line)}
-.fl-place p{flex:1 1 130px;margin:0;font-size:15px}
-.fl-place .fl-k{display:block;color:var(--muted);font-size:13px}
-.fl-place .btn{min-block-size:44px;padding-block:6px;padding-inline:12px;font-size:14px}
-.fl-dh{margin:14px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
-.fl-presets{display:flex;flex-wrap:wrap;gap:6px}
-.fl-pre{flex:none;max-inline-size:100%;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+.fl-place{padding-block:12px;border-block:1px solid var(--line)}
+.fl-place p{margin:0 0 8px;font-size:15px}
+.fl-place .fl-k{color:var(--muted);font-size:13px}
+.fl-goro{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fl-place .btn{min-block-size:44px;padding-block:6px;padding-inline:8px;font-size:14px;line-height:1.35}
+.fl-dh{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.fl-presets{display:grid;gap:6px}
+.fl-prow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.fl-prow[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fl-prow[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fl-pre[data-col="1"]{grid-column:1}.fl-pre[data-col="2"]{grid-column:2}.fl-pre[data-col="3"]{grid-column:3}
+.fl-pre{display:grid;place-items:center;min-block-size:44px;min-inline-size:0;padding-block:4px;padding-inline:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:center;cursor:pointer;touch-action:manipulation}
+.fl-pre:hover{border-color:var(--accent)}
+.fl-pre-t{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px}
+.fl-pre-h{color:var(--muted);font-weight:600}
+.fl-pre[aria-pressed="true"] .fl-pre-h{color:inherit}
 .fl-pre[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fl-pre:focus-visible,.fl-var select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.fl-tools{display:flex;flex-wrap:wrap;gap:6px}
-.fl-tool{min-block-size:44px;padding-block:6px;padding-inline:12px;font-size:14px;text-align:start}
+.fl-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fl-tool{justify-content:flex-start;min-block-size:44px;min-inline-size:0;padding-block:6px;padding-inline:10px;font-size:14px;line-height:1.3;text-align:start}
+.fl-tool small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.fl-tool:disabled{cursor:default;color:var(--muted);opacity:1}
+.fl-tool small[hidden]{display:none}
 .fl-tool[aria-pressed="true"],.fl-tool[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .fl-var{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-block-start:14px;color:var(--muted);font-size:14px}
 .fl-var select{min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink)}
-/* the view «قائمة الفحص» is the checklist: the modes' own tabs are the other views', and its tab is the bar's switch in every view */
-.fl-app[data-view="check"] .fl-mtabs,.fl-app .fl-mtabs [data-m="check"]{display:none}
+/* the five modes: one row, one size, the owner's order */
+.fl-panel .fl-mtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.fl-panel .fl-mtabs button{min-block-size:48px;min-inline-size:0;padding-block:4px;padding-inline:2px;border-radius:12px;background:var(--panel2);color:var(--ink);font-size:13px;line-height:1.25;letter-spacing:0}
+.fl-panel .fl-mtabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.fl-panel .fl-mtabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* every control by its name, for who would rather read than look */
+.fl-allctl{margin-block-start:14px;border-block-start:1px solid var(--line)}
+.fl-allctl summary{display:flex;align-items:center;min-block-size:44px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.fl-allctl summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 /* ---- the scene */
 .fl-stage{grid-area:stage;position:relative;overflow:hidden;min-block-size:0;background:var(--bg2);touch-action:none;user-select:none;-webkit-user-select:none}
 /* a control under the mouse that a drag moves (drag3d.js), and one held */
@@ -250,14 +285,10 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-mstack button{pointer-events:auto}
 .fl-chip{max-inline-size:100%;padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;letter-spacing:0}
 .fl-chip:empty{display:none}
-/* too tall for its room between the windshield and the displays (main.js placeWords), step by step: the state chip goes; the mission's
-   bar in small, its button beside its two lines; the «slower» notice goes; and for as long as the coach speaks the bar goes too. Under
-   the mixture's sheet nothing of it shows */
-.fl-mstack[data-fit] .fl-chip,.fl-mstack[data-fit~="slow"] .fl-slow,.fl-mstack[data-fit~="alone"]:has(> :is(.fl-coach,.fl-shint):not([hidden])) > .fl-mtop{display:none}
+/* too tall for its room between the windshield and the displays (main.js placeWords), step by step: the state chip goes; the coach's line in
+   small; the «slower» notice goes. Under the mixture's sheet nothing of it shows */
+.fl-mstack[data-fit] .fl-chip,.fl-mstack[data-fit~="slow"] .fl-slow{display:none}
 .fl-mstack[data-fit~="snug"]{gap:2px}
-.fl-mstack[data-fit~="snug"]:not([data-fit~="alone"]) > .fl-mtop:not(:empty,[hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
-.fl-mstack[data-fit~="snug"] > .fl-mtop{padding-block:1px;padding-inline:8px;font-size:13px;line-height:1.35}
-.fl-mstack[data-fit~="snug"] .fl-mt-take{grid-column:2;grid-row:1/span 2;padding-inline:8px;font-size:13px}
 .fl-mstack[data-fit~="snug"] > .fl-slow{padding-block:0}
 .fl-mstack[data-fit~="snug"] > .fl-coach{gap:6px;padding-block:3px;padding-inline:8px;font-size:13px;line-height:1.4}
 .fl-mstack[data-fit~="alone"] .fl-co-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
@@ -278,7 +309,7 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-mstack:has(.fl-shint:is([data-kind="park"],[data-kind="avn"]):not([hidden])) .fl-chip{display:none}
 .fl-app[data-view="fly"] .fl-mstack:has(.fl-seat:not([hidden])){flex-flow:row wrap;justify-content:center}
 /* in the held views the way back to the seat stands at the scene's foot, clear of what was enlarged; in flight the rudder is there */
-.fl-app:not([data-view="fly"]) .fl-mstack{inset-block-end:8px}
+.fl-app:not([data-view="fly"]) .fl-mstack{inset-block-end:64px}
 .fl-app:not([data-view="fly"]) .fl-seat{margin-block-start:auto}
 .fl-seat{order:9;min-block-size:44px;padding-block:6px;padding-inline:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
 .fl-seat:hover{border-color:var(--accent)}
@@ -296,15 +327,6 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-dock .fl-sheet:has(.fl-range){container-type:inline-size}
 @container (max-width:280px){.fl-dock .fl-row:has(> .fl-range){flex-wrap:wrap;justify-content:space-between}.fl-dock .fl-row > .fl-range{order:-1;flex:1 0 100%}}
 @media (orientation:landscape) and (max-height:480px){.fl-dock .fl-sheet:has(.fl-pad){container-type:inline-size}.fl-dock .fl-pad{inline-size:min(200px,100cqi)}}
-/* the crash screen over the stage (ق148): the cause and two buttons; the bar stays in reach */
-.fl-crash{grid-area:stage;position:relative;z-index:6;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
-.fl-crash[hidden]{display:none}
-.fl-crash-box{display:grid;gap:10px;inline-size:min(440px,100%);max-block-size:100%;overflow:auto;padding-block:18px;padding-inline:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
-.fl-crash-box h2{margin:0;font-size:20px;color:var(--bad,var(--warn))}
-.fl-crash-box p{margin:0}
-.fl-crash-d{color:var(--muted);font-size:14px}
-.fl-crash-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
-.fl-crash-btns .btn{min-block-size:44px;min-inline-size:96px}
 /* the «slower than real time» badge (ق161) */
 .fl-slow{margin:0;max-inline-size:100%;padding-block:2px;padding-inline:12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:13px;line-height:1.5;text-align:center;letter-spacing:0}
 /* the pilot's logbook (ق165, logbook_view.js): totals, a table of the missions, the last flights, the old app's rows */
@@ -469,14 +491,6 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .fl-stage:has(> .fl-radio:not([hidden])) > .fl-mstack{inset-inline:8px;inset-block-start:calc(44% + 16px)}
   .fl-stage:has(> .fl-walk:not([hidden])) > .fl-mstack{inset-inline:8px;inset-block:auto 128px}
 }
-.fl-mtop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;inline-size:100%;padding-block:6px;padding-inline:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:15px;line-height:1.45}
-.fl-mtop:empty{display:none}
-.fl-mt-ph{font-weight:700;color:var(--accent)}
-.fl-mt-it{flex:1 1 180px;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.fl-mt-p{display:none}   /* the chip under the bar says it */
-.fl-mt-take{pointer-events:auto;min-block-size:44px;min-inline-size:44px;padding-inline:12px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
-.fl-mt-take:hover{background:var(--accent);color:var(--accent-ink)}
-.fl-mt-take:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-coach{display:flex;gap:8px;align-items:flex-start;margin:0;max-inline-size:100%;padding-block:8px;padding-inline:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--info) 60%,transparent);background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--ink);font-size:15px;line-height:1.55}
 .fl-coach[data-cls="warn"]{border-color:color-mix(in srgb,var(--warn) 70%,transparent)}
 .fl-coach[hidden]{display:none}
@@ -523,11 +537,38 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-db-tip{padding-block:8px;padding-inline:12px;border-radius:10px;background:color-mix(in srgb,var(--info) 12%,transparent)}
 .fl-db-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
 .fl-db-btns .btn{min-block-size:44px;min-inline-size:96px}
-/* ---- the lists over the held scene (main.js openOver): the scenarios, the missions, a briefing, the logbook, the lock */
+/* ---- over the held scene (main.js openOver): the page of a tab, under the bar and over all of the rest; and the lock, a card over everything */
 .fl-over{position:fixed;inset:0;z-index:56;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 84%,transparent);letter-spacing:0}
 .fl-over[hidden]{display:none}
 .fl-over-box{inline-size:min(960px,100%);max-block-size:100%;overflow:auto;overscroll-behavior:contain;padding-block:0 20px;padding-inline:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
 .fl-over[data-name="lock"] .fl-over-box{inline-size:min(520px,100%)}
+.fl-over[data-page]{position:relative;inset:auto;z-index:20;grid-row:2 / -1;grid-column:1 / -1;min-block-size:0;padding:0;background:var(--bg)}
+.fl-over[data-page] > .fl-over-box{display:flex;flex-direction:column;box-sizing:border-box;inline-size:100%;block-size:100%;max-block-size:none;padding:0;border:0;border-radius:0;background:transparent}
+.fl-over[data-page] .fl-over-head{position:sticky;margin:0;padding-block:6px;padding-inline:max(16px,(100% - 928px) / 2);background:var(--bg)}
+.fl-over[data-page] .fl-over-head[hidden]{display:none}
+.fl-over[data-page] .fl-over-body{flex:1 0 auto;box-sizing:border-box;inline-size:min(960px,100%);margin-inline:auto;padding-block:16px 24px;padding-inline:16px}
+.fl-over > .fl-over-box > .fl-edu{margin-block-start:auto;background:var(--panel)}
+.fl-over[data-name="lock"] .fl-edu{display:none}
+.fl-over .fl-start > :first-child{margin-block-start:0}
+.fl-held{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 16px;padding-block:8px;padding-inline:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-held .btn{min-block-size:44px;padding-block:6px;padding-inline:16px}
+.fl-shut h2,.fl-full h2,.fl-free > h2{margin:0 0 6px;font-size:22px;line-height:1.4}
+.fl-full p,.fl-free p{margin:0 0 12px}
+.fl-full .fl-dh{margin-block:20px 8px;font-size:15px}
+.fl-full .fl-br-btns{margin-block:4px 0}
+/* the stages of the full flight: a numbered list read down, two or three columns where there is room */
+.fl-stages{margin:0 0 12px;padding:0;list-style:none;columns:1;column-gap:24px}
+@media (min-width:480px){.fl-stages{columns:2}}
+@media (min-width:760px){.fl-stages{columns:3}}
+.fl-stages li{display:flex;align-items:center;gap:10px;min-block-size:36px;break-inside:avoid;border-block-end:1px solid var(--line)}
+.fl-stage-n{flex:none;inline-size:26px;color:var(--muted);font-family:var(--mono);font-size:14px;text-align:center}
+/* the free flight: the conditions, then the starts */
+.fl-fopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px 12px;margin-block:8px 16px}
+.fl-fopt{display:grid;gap:2px;color:var(--muted);font-size:14px}
+.fl-fopt select{min-block-size:44px;min-inline-size:0;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:15px}
+.fl-fopt select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-st-go{margin-block-start:auto;padding-block-start:6px;color:var(--accent);font-weight:600;font-size:14px}
+
 .fl-over-head{position:sticky;inset-block-start:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-inline:-20px;padding-block:12px;padding-inline:20px;background:var(--panel);border-block-end:1px solid var(--line)}
 .fl-over-head h2{flex:1;margin:0;font-size:20px}
 .fl-over-head [data-over-up]:empty{display:none}
@@ -538,12 +579,10 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-over-body{padding-block-start:14px}
 .fl-over .card{background:var(--panel2)}
 .fl-over .locked{background:transparent;border:0;margin:8px 0;padding-inline:0}
-@media (max-width:699px){.fl-over{padding:0}.fl-over-box{block-size:100%;border:0;border-radius:0;padding-inline:14px}.fl-over[data-name="lock"]{padding:16px}.fl-over[data-name="lock"] .fl-over-box{block-size:auto;border:1px solid var(--line);border-radius:16px}.fl-over-head{margin-inline:-14px;padding-inline:14px}}
+@media (max-width:699px){.fl-over:not([data-page]){padding:16px}.fl-over-head{margin-inline:-14px;padding-inline:14px}.fl-over:not([data-page]) .fl-over-box{padding-inline:14px}}
 @media (orientation:landscape) and (max-height:480px){
-  /* a phone on its side: the words over the scene in small, the mission's item beside its phase */
+  /* a phone on its side: the words over the scene in small */
   .fl-mstack{inset-block-start:var(--words,6px);gap:3px}
-  .fl-mtop{font-size:13px;line-height:1.35;padding-block:2px;padding-inline:10px}
-  .fl-mt-take{font-size:13px;padding-inline:10px}
   .fl-chip,.fl-mstack > .fl-toast{font-size:13px;padding-block:3px}
   .fl-chip{padding-block:1px}
   .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}

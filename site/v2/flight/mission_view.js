@@ -25,17 +25,20 @@ const span = (x) => (Array.isArray(x) && x.length === 2 && x.every(isNum) ? `${f
 
 // ---- the words
 export const PHASE_AR = {
-  preflight: "الفحص الخارجي", before_start: "قبل تشغيل المحرك", start: "تشغيل المحرك", before_taxi: "بعد التشغيل", taxi: "التاكسي",
-  runup: "فحص المحرك قبل الإقلاع", before_takeoff: "قبل الإقلاع", takeoff: "الإقلاع", climb: "الصعود", crosswind: "الضلع العرضي",
-  downwind: "الضلع الموازي", base: "الضلع الأساسي", approach: "الاقتراب النهائي", go_around: "الإلغاء والصعود", landing: "الهبوط",
-  rollout: "الدحرجة بعد الهبوط", taxi_in: "التاكسي إلى الموقف", shutdown: "إيقاف المحرك", secure: "تأمين الطائرة", cruise: "الطيران المستوي",
-  descent: "النزول", glide: "الانزلاق بلا محرك", done: "انتهت المهمة",
+  preflight: "الفحص الخارجي", before_start: "قبل التشغيل", start: "التشغيل", before_taxi: "قبل التحرك", taxi: "التاكسي",
+  runup: "فحص المحرك", before_takeoff: "قبل الإقلاع", takeoff: "الإقلاع", climb: "الصعود", crosswind: "الضلع العرضي",
+  downwind: "الضلع الموازي", base: "الضلع الأساسي", approach: "الاقتراب", go_around: "الإلغاء والصعود", landing: "الهبوط",
+  rollout: "الجري على المدرج", taxi_in: "الرجوع للموقف", shutdown: "الإطفاء", secure: "التأمين", cruise: "الطيران المستوي",
+  descent: "النزول", glide: "الانزلاق بلا محرك", done: "النهاية",
 };
+/** The full flight's list of its stages (tabs.js): the owner's names (2026-12-29); the three legs of the circuit keep the course's beside
+ *  them, which the lessons, the briefing and the coach say (ق266) */
+export const STAGE_AR = { ...PHASE_AR, crosswind: "الضلع المتعامد (العرضي)", downwind: "ضلع مع الريح (الموازي)", base: "الضلع القاعدي (الأساسي)" };
 export const PHASE_EN = {
-  preflight: "Preflight inspection", before_start: "Before engine start", start: "Engine start", before_taxi: "After start", taxi: "Taxi",
+  preflight: "Preflight inspection", before_start: "Before engine start", start: "Engine start", before_taxi: "Before moving", taxi: "Taxi",
   runup: "Run-up", before_takeoff: "Before takeoff", takeoff: "Takeoff", climb: "Climb", crosswind: "Crosswind leg", downwind: "Downwind leg",
   base: "Base leg", approach: "Final approach", go_around: "Go-around", landing: "Landing", rollout: "Rollout", taxi_in: "Taxi to the ramp",
-  shutdown: "Shutdown", secure: "Securing", cruise: "Cruise", descent: "Descent", glide: "Power-off glide", done: "Mission over",
+  shutdown: "Shutdown", secure: "Securing", cruise: "Cruise", descent: "Descent", glide: "Power-off glide", done: "The end",
 };
 // the checklists' names when the subscriber's texts (mfd_checklists.lists) are not here: the phase words, public UI labels
 export const LIST_AR = {
@@ -108,13 +111,13 @@ export function windOf(P, m) {
   if (!P || !m || !m.weather || !m.weather.wind) return null;
   try { const k = resolveRef(P, m.weather.wind.kt); return isNum(k) ? k : null; } catch { return null; }
 }
-/** [Arabic HTML, English text, Arabic text] of a mission's name where it stands alone (ق203): the four crosswind missions share one
- *  title, so the wind goes with it */
+/** [Arabic HTML, English text, Arabic text] of a mission's name (ق203, ق266): the four crosswind missions share one title, so each says its
+ *  level, the letter of its id (m5a = 1) */
 export function missionName(P, m) {
-  const k = windOf(P, m), t = String((m && m.title_ar) || ""), e = String((m && m.title_en) || "");
-  if (k == null) return [esc(t), e, t];
-  const kt = NF0.format(k) + " kt";
-  return k > 0 ? [`${esc(t)} ${ltr(kt)}`, `${e}, ${kt}`, `${t} ${kt}`] : [`${esc(t)} (بلا ريح)`, `${e}, calm`, `${t} (بلا ريح)`];
+  const t = String((m && m.title_ar) || ""), e = String((m && m.title_en) || ""), l = /^m\d+([a-z])_/.exec(String((m && m.id) || ""));
+  if (!l) return [esc(t), e, t];
+  const n = String(l[1].charCodeAt(0) - 96);
+  return [`${esc(t)} (المستوى ${ltr(n)})`, `${e} (level ${n})`, `${t} (المستوى ${n})`];
 }
 
 /** The start place of a mission, from its teleport name (sim/hook.js teleport; the numbers are the name's own). */
@@ -194,7 +197,7 @@ export function ladderHTML({ missions, P, summary = null, isOpen = () => true })
     const tries = s && s.n ? `<span class="fl-mis-n">${ltr(NF0.format(s.n))} ${s.n === 1 ? "محاولة" : "محاولات"}</span>` : "";
     const after = m.unlock && byId.get(m.unlock.after);
     const lock = open ? "" : `<span class="fl-mis-lock"><span class="fl-lk" aria-hidden="true">${LOCK_SVG}</span> بعد «${after ? missionName(P, after)[0] : esc(m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
-    const inner = `<span class="fl-mis-num">${ltr(String(m.n))}</span><span class="fl-mis-txt"><span class="fl-mis-t"${en(m.title_en)}>${esc(m.title_ar)}</span><span class="fl-mis-s">${sub}</span>${lock}</span><span class="fl-mis-g">${grade}${tries}</span>`;
+    const inner = `<span class="fl-mis-num">${ltr(String(m.n))}</span><span class="fl-mis-txt"><span class="fl-mis-t"${en(missionName(P, m)[1])}>${missionName(P, m)[0]}</span><span class="fl-mis-s">${sub}</span>${lock}</span><span class="fl-mis-g">${grade}${tries}</span>`;
     return `<li>${open ? `<a class="fl-mis" href="#mission-${esc(m.id)}" data-mission="${esc(m.id)}">${inner}</a>` : `<div class="fl-mis" data-mission="${esc(m.id)}" aria-disabled="true">${inner}</div>`}</li>`;
   });
   return `<section class="fl-ladder" aria-labelledby="flLadT"><h2 id="flLadT"${en("Missions")}>المهمات</h2><p class="muted">كل مهمة تُفتح بعد سابقتها بدرجة <bdi dir="ltr">C</bdi> أو أعلى. الدرجة من <bdi dir="ltr">100</bdi> نقطة: <bdi dir="ltr">S</bdi> ثم <bdi dir="ltr">A</bdi> ثم <bdi dir="ltr">B</bdi> ثم <bdi dir="ltr">C</bdi>.</p><ol class="fl-mis-list">${rows.join("")}</ol></section>`;
@@ -247,11 +250,11 @@ export function itemHTML(cur, { texts = null, byId = null, fmt = bidi } = {}) {
   const c = byId && cur.control && byId.get(cur.control);
   return c && c.name_ar ? bidi(c.name_ar) : ltr(cur.item);
 }
-/** topHTML({ phase, item, take, walk }) → the stage's top bar: the phase, the item (or the walk-around's progress), «خذني إليه» */
-export function topHTML({ phase, itemHtml = "", take = false, walk = null, paused = false }) {
+/** topHTML({ phase, itemHtml, walk }) → the play screen's one line: the phase, then the item (or the walk-around's progress) */
+export function topHTML({ phase, itemHtml = "", walk = null }) {
   const ph = `<span class="fl-mt-ph"${en(PHASE_EN[phase] || phase || "")}>${esc(PHASE_AR[phase] || phase || "")}</span>`;
   const what = walk ? `<span class="fl-mt-it">الجولة: ${ltr(`${walk.marked}/${walk.total}`)} نقطة</span>` : itemHtml ? `<span class="fl-mt-it">${itemHtml}</span>` : "";
-  return `${ph}${what}${paused ? `<span class="fl-mt-p"${en("Paused")}>متوقف</span>` : ""}${take ? `<button type="button" class="fl-mt-take" data-take${en("Take me there")}>خذني إليه</button>` : ""}`;
+  return `${ph}${what ? `<span class="fl-mt-c">: </span>${what}` : ""}`;
 }
 /** coachHTML(line, texts) → the coach's line: the subscriber's words for its rule, else a placeholder */
 export function coachHTML(line, texts = null) {

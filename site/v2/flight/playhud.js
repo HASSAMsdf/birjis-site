@@ -7,7 +7,7 @@
 //     onAct(name, event)   called inside the tap itself, so that full screen may be asked for in it. name: exit, pause, resume, hide, cam,
 //               radio, map, full, walk, mute, settings, list, keys, restart, tick, take. Nothing here changes the flight: the page does
 //               what it is told and says how things stand with set(). («المفاتيح» opens its list here too; keys is only a report)
-//     desktop   the keyboard's list on the pause card, and the full-screen button; hasFull = the browser has full screen (the button)
+//     desktop   the keyboard's list on the pause card; hasFull = the browser has full screen here: only then is its button there
 //   set({ … })  called every frame with what is known; a key left out keeps its value, and only what changed is written (no layout is read)
 //     paused, cam ("cockpit" | "chase" | "tower"), camName («من المقعد»), radioOpen, mapOpen, hidden, full, muted, canWalk, hasList
 //     objective   ready HTML of the line, or null · tick   the words of the student's own button («تم», «أكّد») or null · take   «خذني إليه» shows
@@ -117,12 +117,12 @@ export function keysHTML({ invert = false } = {}) {
   return `<dl class="fl-ph-keys">${KEYS.map(([codes, caps, t]) => `<div><dt dir="ltr">${caps.map((c) => `<kbd>${esc(c)}</kbd>`).join(codes[0].startsWith("Shift+") ? "+" : " ")}</dt><dd>${what(t)}</dd></div>`).join("")}</dl>`;
 }
 
-const tool = (act, icon, name) => `<button type="button" class="btn ghost" data-act="${act}">${icon}<span>${name}</span></button>`;
-/** The pause card: the way on first, then what the page allows (set() hides «قائمة المهمة» and «الجولة» when they have nothing to open) */
+const tool = (act, icon, name, why = "") => `<button type="button" class="btn ghost" data-act="${act}">${icon}${why ? `<span><span>${name}</span>${why}</span>` : `<span>${name}</span>`}</button>`;
+/** The pause card: the way on first, then what the page allows (set() hides «قائمة المهمة» with no mission; «الجولة» stays in its place and says why it cannot be opened now) */
 export function cardHTML({ desktop = false, hasFull = false } = {}) {
   return `<div class="fl-ph-page" data-page="main"><h2 id="flPhT" tabindex="-1">إيقاف مؤقت</h2><p class="fl-ph-now" hidden></p>
 <button type="button" class="btn fl-ph-go" data-act="resume">${ICON.play}<span>كمّل</span></button>
-<div class="fl-ph-grid">${tool("list", ICON.list, "قائمة المهمة")}${tool("walk", ICON.walk, "الجولة حول الطائرة")}${tool("mute", ICON.snd, "اكتم الصوت")}${tool("settings", ICON.set, "الإعدادات")}${desktop ? tool("keys", ICON.keys, "المفاتيح") : ""}${hasFull ? tool("full", ICON.full, "الشاشة الكاملة") : ""}</div>
+<div class="fl-ph-grid">${tool("list", ICON.list, "قائمة المهمة")}${tool("walk", ICON.walk, "الجولة حول الطائرة", "<small hidden>على الأرض والمحرك متوقف</small>")}${tool("mute", ICON.snd, "اكتم الصوت")}${tool("settings", ICON.set, "الإعدادات")}${desktop ? tool("keys", ICON.keys, "المفاتيح") : ""}${hasFull ? tool("full", ICON.full, "الشاشة الكاملة") : ""}</div>
 <div class="fl-ph-grid fl-ph-last">${tool("restart", ICON.again, "أعد من البداية")}${tool("exit", ICON.exit, "خروج")}</div></div>
 <div class="fl-ph-page" data-page="keys" hidden></div>`;
 }
@@ -132,7 +132,7 @@ export function cardHTML({ desktop = false, hasFull = false } = {}) {
 export const turnHTML = `<div class="fl-ph-turnbox"><svg class="fl-ph-turnart" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="fl-ph-was" x="43" y="28" width="34" height="64" rx="6"/><g class="fl-ph-phone"><rect x="28" y="43" width="64" height="34" rx="6"/><path d="M84 56v8"/></g><path class="fl-ph-arc" d="M88 20a46 46 0 0 1 17 21M106.5 29.5 105.5 41.5 94 38"/></svg><h2 id="flTurnT">دوّر جهازك بالعرض</h2><p id="flTurnD">الطيران متوقف إلى أن تدوّره.</p><button type="button" class="btn ghost" data-act="exit">خروج</button></div>`;
 
 export function createPlayHud({ root, onAct = () => {}, desktop = false, hasFull = false } = {}) {
-  const doc = root.ownerDocument, el = doc.createElement("div"), wantFull = desktop || hasFull;
+  const doc = root.ownerDocument, el = doc.createElement("div"), wantFull = hasFull;
   el.className = "fl-ph"; el.setAttribute("dir", "ltr");
   const b = (act, name, icon, more = "") => `<button type="button" class="fl-ph-b" data-act="${act}" data-b="${act}" aria-label="${name}" title="${name}"${more}>${icon}</button>`;
   const read = READ.map(([k, name, unit]) => `<div data-r="${k}"><dt>${name}</dt><dd><bdi dir="ltr"><b>–</b><i data-u="${unit}"></i></bdi></dd></div>`).join("");
@@ -217,8 +217,8 @@ export function createPlayHud({ root, onAct = () => {}, desktop = false, hasFull
     if (btn.full) { icon(btn.full, st.full ? "small" : "full"); name(btn.full, fullName, "F"); put(btn.full, "aria-pressed", String(!!st.full)); }
     if (cards.full) { icon(cards.full, st.full ? "small" : "full"); label(cards.full, fullName); }
     icon(cards.mute, st.muted ? "mute" : "snd"); label(cards.mute, st.muted ? "شغّل الصوت" : "اكتم الصوت");
-    show(cards.list, !!st.hasList); show(cards.walk, !!st.canWalk);
-    put(grid, "data-n", String(grid.children.length - !st.hasList - !st.canWalk));
+    show(cards.list, !!st.hasList); if (cards.walk.disabled === !!st.canWalk) { cards.walk.disabled = !st.canWalk; cards.walk.querySelector("small").hidden = !!st.canWalk; }
+    put(grid, "data-n", String(grid.children.length - !st.hasList));
     const obj = st.objective || "";
     if (once(line, "html", obj)) {
       line.innerHTML = obj; line.hidden = !obj; now.innerHTML = obj; now.hidden = !obj;

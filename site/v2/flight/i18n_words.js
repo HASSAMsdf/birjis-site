@@ -8,9 +8,14 @@
 // Not here: what the data say in both languages (the controls, the hotspots, the missions, the field, the walk-around's points, the
 // radio's calls: i18n.js reads the pairs), and the subscriber's texts, whose English comes from the server beside the Arabic (gate()).
 // Words of the FAA's handbooks (FAA-H-8083-25, -3, -15); no number of the aircraft is written here.
+import { WORDS as C1 } from "./i18n_c1.js";
+import { WORDS as C2 } from "./i18n_c2.js";
+import { WORDS as D } from "./i18n_d.js";
+
 const s = (n) => (String(n).replace(/[^\d.]/g, "") === "1" ? "" : "s");
 
 export const WORDS = {
+  ...C1, ...C2, ...D,   // the play screen, its settings and its map, the cards at a flight's end (docs/cockpit-restore-contract.md §7)
   // ---- main.js: the page's start, its cards, the messages
   "القمرة الحيّة ولعبة الطيران": "Live cockpit and flight game",
   "الرئيسية": "Home",
@@ -43,7 +48,6 @@ export const WORDS = {
   "{1}: من الجولة حول الطائرة وتشغيلها إلى الإقلاع ودورة المطار والهبوط ثم إيقافها وتأمينها، بكل القوائم.": "{1}: from the walk-around and the engine start to the takeoff, the traffic pattern and the landing, then shutdown and securing, with every checklist.",
   "كل رحلة بساعات المحرك والطيران ومرات الهبوط، وأفضل درجة لكل مهمة، محفوظة في هذا المتصفح.": "Every flight with its engine and flight hours and its landings, and the best grade of each mission, kept in this browser.",
   "البداية": "Start",
-  "كل المهمات": "All missions",
   "القمرة": "Cockpit",
   "قمرة ثلاثية الأبعاد بنسختي اللوحة 2017-2022 و2023+: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.":
     "A 3D cockpit with both panels, 2017-2022 and 2023+: the switches, levers, knobs, radios and the autopilot in its basic modes work, and the displays follow the systems. The softkeys and windows of both displays work, and so do the pages of the multi-function display: map, flight plan, procedures, nearest, waypoint information, auxiliary pages and engine pages.",
@@ -81,7 +85,6 @@ export const WORDS = {
   "المهمات": "Missions",
   "المهمة": "Mission",
   "إيجاز المهمة": "Mission briefing",
-  "دفتر الطيار": "Pilot logbook",
   "يحتاج كود تفعيل": "Needs an activation code",
   "مناظر القمرة": "Cockpit views",
   "أدوات": "Tools",
@@ -89,7 +92,6 @@ export const WORDS = {
   "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.": "For education only, not for operation or maintenance.",
   "للتعليم فقط": "For education only",
   "أعد": "Again",
-  "رجوع للقمرة": "Back to the cockpit",
   "الراديو": "Radio",
   "كتم الصوت": "Mute",
   "الإعدادات": "Settings",
@@ -159,7 +161,6 @@ export const WORDS = {
   "الطائرة ثابتة في الجو. اضغط «طيران» لتكمل": "The aircraft is held in the air. Press “Fly” to go on",
   "على الأرض": "On the ground",
   "في الجو": "In the air",
-  "هبوط قاسٍ": "Hard landing",
   "لامست العجلات الأرض": "Touchdown",
   "معدل النزول {1#} قدماً في الدقيقة": "Sink rate {1} ft/min",
   "لمس الذيل الأرض (زاوية الأنف {1#})": "Tail strike (pitch attitude {1})",
@@ -175,7 +176,6 @@ export const WORDS = {
   "انقلبت الطائرة على مقدّمتها.": "The aircraft nosed over.",
   "معدل النزول عند الارتطام {1#} قدماً في الدقيقة.": "Sink rate at impact {1} ft/min.",
   "حمل الجاذبية {1#}.": "Load factor {1}.",
-  "توقّفت الرحلة: تحطّمت الطائرة.": "The flight is over: the aircraft crashed.",
 
   // ---- controls.js: the flight controls on the scene
   "أدوات الطيران": "Flight controls",
@@ -557,6 +557,15 @@ export const WORDS = {
   // ---- mission_view.js: the phases, the lists, the criteria
   "الفحص الخارجي": "Preflight inspection",
   "قبل تشغيل المحرك": "Before engine start",
+  "قبل التشغيل": "Before start",
+  "التشغيل": "Start",
+  "قبل التحرك": "Before moving",
+  "الاقتراب": "Approach",
+  "الجري على المدرج": "Rollout",
+  "الرجوع للموقف": "Back to the ramp",
+  "الإطفاء": "Shutdown",
+  "التأمين": "Securing",
+  "النهاية": "The end",
   "بعد التشغيل": "After start",
   "التاكسي": "Taxi",
   "فحص المحرك قبل الإقلاع": "Run-up",
@@ -596,7 +605,6 @@ export const WORDS = {
   "سرعة أفضل انزلاق": "Best glide speed",
   "نقطة الملامسة": "Touchdown point",
   "معدل النزول عند الملامسة": "Sink rate at touchdown",
-  "ضرب الذيل بالمدرج": "Tail strike",
   "البقاء على المدرج": "Staying on the runway",
   "الارتفاع في الطريق": "Altitude en route",
   "الاتجاه في الطريق": "Heading en route",
@@ -652,6 +660,7 @@ export const WORDS = {
   "جيد": "Good",
   "يحتاج تمريناً": "Needs practice",
   "{1} (بلا ريح)": "{1}, calm",
+  "{1} (المستوى {2#})": "{1} (level {2})",
   "الموقف في المطار التدريبي": "The ramp of the training airport",
   "على المدرج {1#} جاهزاً للإقلاع": "Lined up on runway {1}",
   "عند خط الانتظار قبل المدرج {1#}": "Holding short of runway {1}",
@@ -758,7 +767,6 @@ export const WORDS = {
   "الرحلات": "Flights",
   "ساعات المحرك": "Engine hours",
   "ساعات الطيران": "Flight hours",
-  "مرات الهبوط": "Landings",
   "لم تطر بعد على هذا الجهاز. أول رحلة تُكتب هنا مع درجتها وساعاتها.": "No flight on this device yet. The first one will be written here with its grade and its hours.",
   "أفضل درجة": "Best grade",
   "المحاولات": "Attempts",
@@ -941,4 +949,45 @@ export const WORDS = {
   "مواقع منتقي الوقود في طرازات 172N/P، ومنها موقع OFF في الطرازات الأقدم": "the fuel selector's positions in the 172N/P models, among them OFF in older models",
   "نوع ELT في طائرات 172S الحالية وتردد إرساله": "the ELT type in current 172S aircraft and its frequency",
   "موضع المفتاح في لوحة NXi": "where the switch is on the NXi panel",
+  // ---- the tabs, the full flight, the free flight and the drawer (tabs.js, main.js)
+  "استكشاف": "Explore",
+  "الوضع": "Mode",
+  "المنظر": "View",
+  "مكان الطائرة": "Where the aircraft is",
+  "ابدأ الطيران": "Start flying",
+  "أغلق اللوحة": "Close the panel",
+  "الأجهزة والأذرع": "Instruments and levers",
+  "كل العناصر بالاسم": "Every control by name",
+  "طائرة باردة ومطفأة": "Aircraft cold and dark",
+  "طائرة جاهزة على المدرج": "Aircraft ready on the runway",
+  "على الأرض والمحرك متوقف": "on the ground with the engine stopped",
+  "الاستكشاف مفتوح للجميع. كود التفعيل يفتح الاختبار والقوائم والمحاكاة والأعطال والمهمات والطيران.": "Exploring is open to everyone. An activation code opens the quiz, the checklists, the simulation, the failures, the missions and the flights.",
+  "2017–2022 (احتياطي ميكانيكي)": "2017–2022 (mechanical standby)",
+  "2023+ (GI 275، بلا فاكيوم)": "2023+ (GI 275, no vacuum system)",
+  "عندك مهمة واقفة: {1}": "A mission is waiting: {1}",
+  "عندك رحلة واقفة: {1}": "A flight is waiting: {1}",
+  "المهمة واقفة: اضغط «كمّل الطيران»": "The mission is held: press “Go on flying”",
+  "الطائرة ثابتة في الجو. اضغط «كمّل الطيران»": "The aircraft is held in the air. Press “Go on flying”",
+  "الجولة لم تكتمل: {1#} نقطة. أكملها من زر الإيقاف: «الجولة حول الطائرة»": "The walk-around is not complete: {1} points. Finish it from the pause button: “Walk around the aircraft”",
+  "{1}: {2} شغّلها بنفسك خطوة خطوة، ثم انطلق.": "{1}: {2} Start it yourself, step by step, then go.",
+  "{1}: من الجولة حول الطائرة وتشغيلها إلى الإقلاع ودورة المطار والهبوط، ثم الرجوع للموقف وإطفائها وتأمينها، بكل القوائم.": "{1}: from the walk-around and the start to the takeoff, the pattern and the landing, then back to the ramp, shut down and secured, with every checklist.",
+  "مراحل الرحلة": "The stages of the flight",
+  "الضلع المتعامد (العرضي)": "Crosswind leg",
+  "ضلع مع الريح (الموازي)": "Downwind leg",
+  "الضلع القاعدي (الأساسي)": "Base leg",
+  "الرحلة تنكتب بدفتر الطيار بعد ما تأمّن الطائرة، مو قبل.": "The flight is written in the pilot's logbook once the aircraft is secured, not before.",
+  "ظروف الرحلة": "The flight's conditions",
+  "الهواء": "Air",
+  "الأعطال": "Failures",
+  "بلا ريح": "No wind",
+  "جانبية خفيفة: {1#}": "Light crosswind: {1}",
+  "جانبية قوية: {1#}": "Strong crosswind: {1}",
+  "أمامية: {1#}": "Headwind: {1}",
+  "خلفية: {1#}": "Tailwind: {1}",
+  "هواء هادئ": "Smooth air",
+  "مطبات خفيفة": "Light turbulence",
+  "مطبات متوسطة": "Moderate turbulence",
+  "مطبات شديدة": "Severe turbulence",
+  "بلا أعطال": "No failure",
+  "المحرك يتوقف بعد الإقلاع": "The engine stops after takeoff",
 };

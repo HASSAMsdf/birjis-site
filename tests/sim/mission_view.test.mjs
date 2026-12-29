@@ -48,24 +48,23 @@ test("the ladder: every graded mission, the first open on an empty logbook, a lo
   assert.ok(!arDigits.test(one), "Latin digits only");
 });
 
-test("the crosswind missions share one title: where it stands alone the wind goes with it (ق203)", () => {
-  const x = MISSIONS.missions.filter((m) => m.weather && m.weather.wind), kt = P.v("game.mission.xwind_kt");
+test("the crosswind missions share one title: each says its level (ق203, ق266)", () => {
+  const x = MISSIONS.missions.filter((m) => m.weather && m.weather.wind);
   assert.equal(x.length, 4);
   assert.equal(new Set(x.map((m) => m.title_ar)).size, 1, "one title");
   for (const k of [0, 1, 2]) assert.equal(new Set(x.map((m) => missionName(P, m)[k])).size, 4, "four names: " + ["HTML", "English", "Arabic"][k]);
-  assert.ok(missionName(P, x[1])[0].endsWith(`<bdi dir="ltr">${kt[1]} kt</bdi>`) && missionName(P, x[1])[2].endsWith(`${kt[1]} kt`) && missionName(P, x[1])[1].endsWith(`${kt[1]} kt`));
-  assert.ok(/بلا ريح/.test(missionName(P, x[0])[0]) && !/0 kt/.test(missionName(P, x[0])[0]));
+  assert.deepEqual(x.map((m) => missionName(P, m)[2]), [1, 2, 3, 4].map((n) => `هبوط بريح جانبية (المستوى ${n})`));
   assert.deepEqual(missionName(P, def("m3_takeoff")), [def("m3_takeoff").title_ar, def("m3_takeoff").title_en, def("m3_takeoff").title_ar]);
   // the debrief of the first of them: its own name and the next one's are not the same words
   const h = debriefHTML({ def: x[0], result: { points: 90, grade: "B", criteria: [] }, step: "result", P, next: x[1] });
   const heading = /<h2[^>]*>([^]*?)<\/h2>/.exec(h)[1], next = /data-db-next[^>]*>([^]*?)<\/button>/.exec(h)[1];
-  assert.ok(next.includes(`<bdi dir="ltr">${kt[1]} kt</bdi>`), next);
+  assert.ok(next.includes(`(المستوى <bdi dir="ltr">2</bdi>)`), next);
   const name = (x) => /class="fl-end-n[mx]"[^>]*>([^]*?)<\/span>/.exec(x)[1];
   assert.ok(name(heading) && name(next) && name(heading) !== name(next), `${heading} | ${next}`);
-  assert.match(h, new RegExp(`data-en="Next: [^"]*, ${kt[1]} kt"`));
+  assert.match(h, /data-en="Next: [^"]*\(level 2\)"/);
   // the ladder's lock names the one before with its wind
   const lad = ladderHTML({ missions: MISSIONS, P, summary: null, isOpen: (id) => id === "m0_walkaround" });
-  assert.ok(lad.includes(`بعد «${x[1].title_ar} <bdi dir="ltr">${kt[1]} kt</bdi>»`));
+  assert.ok(lad.includes(`بعد «${x[1].title_ar} (المستوى <bdi dir="ltr">2</bdi>)»`));
 });
 
 test("the briefing: the subscriber's goal or a placeholder, the weather, three criteria with their rows' numbers, the aids", () => {
@@ -255,12 +254,11 @@ test("the rules: every criterion a briefing can name has its numbers from the ro
 });
 
 test("the top bar, the item, the coach, the progress", () => {
-  const t = topHTML({ phase: "before_start", itemHtml: "x", take: true, paused: true });
+  const t = topHTML({ phase: "before_start", itemHtml: "x" });
   assert.match(t, new RegExp(PHASE_AR.before_start));
   assert.match(t, new RegExp(`data-en="${PHASE_EN.before_start}"`));
-  assert.match(t, /data-take/);
-  assert.match(t, /متوقف/);
-  assert.ok(!topHTML({ phase: "taxi", take: false }).includes("data-take"));
+  assert.match(t.replace(/<[^>]+>/g, ""), /^قبل التشغيل: x$/, "one line, read as one sentence");
+  assert.ok(!topHTML({ phase: "taxi" }).includes("fl-mt-c"));
   assert.match(topHTML({ phase: "preflight", walk: { marked: 3, total: 17 } }), /<bdi dir="ltr">3\/17<\/bdi>/);
   // the item: the subscriber's line, else the control's public name, else its id
   const byId = new Map([["seats_ctl", { name_ar: "المقاعد" }]]);

@@ -45,7 +45,7 @@ import { aimAt } from "./hotmap.js";
 import { BEZELS } from "./layout.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
-export const MODE_AR = { explore: "شرح الأجهزة", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
+export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
 export const QUIZ_N = 10;
 export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
@@ -482,7 +482,7 @@ export function createModes(o = {}) {
   }
 
   // ---- events
-  root.querySelector(".fl-mtabs").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) set(b.dataset.m); });
+  root.querySelector(".fl-mtabs").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b && !(o.onPick && o.onPick(b.dataset.m))) set(b.dataset.m); });
   root.querySelector(".fl-mtabs").addEventListener("keydown", (e) => {   // arrows move between the tabs (RTL: left = next)
     const i = tabs.indexOf(document.activeElement);
     if (i < 0 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
