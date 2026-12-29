@@ -7,7 +7,7 @@
 //     depth    how far the bezels stand off the panel (ck.bezel_depth); housing { id: depth in metres } the boxes behind small instruments
 // A bezel's face with its paint is cockpit3d.js's (its rectangle in BEZELS, depth off the panel); its edge is worked round the outside of it.
 import * as THREE from "three";
-import { BEZELS, COL } from "./layout.js";
+import { BEZELS, COL, handlePivot } from "./layout.js";
 import { Soft } from "./softgeo.js";
 import { CAB } from "./cabin3d.js";
 import { SURF } from "./mats3d.js";
@@ -44,8 +44,11 @@ export function buildHardware({ L, G, mats, depth, housing, onPlane }) {
     const n = e.pts.length, m = e.pts.reduce((q, p) => [q[0] + p[0] / n, q[1] + p[1] / n], [0, 0]);
     common.rows([0, e.lift].map((z) => e.pts.map((p) => onPlane(e.region, p[0], p[1], z))), { wrap: true, from: onPlane(e.region, m[0], m[1], 0) });
   }
-  // what the parking brake's handle hangs from, under the panel
-  { const c = L.byId.get("parking_brake"), r = c && L.rect(c); if (r) for (const q of [-0.3, 0.3]) common.paint(CAB.housing, BLACK).tube([1, 0].map((k) => onPlane("band", r[0] + r[2] * q, r[1] - r[3] * k, -0.004)), [0.004, 0.004], { seg: 6 }); }
+  // what the parking brake's handle hangs from, under the panel: a bracket that narrows down to its pivot at the right end (Figure 7-2 item 35)
+  { const c = L.byId.get("parking_brake"), r = c && L.rect(c); if (r) {
+    const p = r[0] + handlePivot(r[2], r[3]), ring = (z) => [[-0.5, 1.1], [0.3, 1.1], [0.07, -0.3], [-0.12, -0.3]].map(([q, k]) => onPlane("band", p + r[2] * q, r[1] - r[3] * k, z)), mid = onPlane("band", p, r[1] - r[3] * 0.5, -0.008);
+    common.paint(CAB.bracket, BLACK).rows([-0.014, -0.002].map(ring), { wrap: true, from: mid }); common.poly(ring(-0.002), onPlane("band", p, r[1], 1));
+  } }
   const rims = new Soft(low ? 0.6 : 1), std = new Soft(low ? 0.6 : 1), nr = low ? 28 : 48;
   for (const c of L.rows) if (c.art === "gauge") {
     const [u, v, w] = L.rect(c), p = at(u, v, 0), R = (w / 2 + 7) * s, ring = (r, z) => Array.from({ length: nr }, (_, j) => [p[0] + r * Math.cos((2 * Math.PI * j) / nr), p[1] + r * Math.sin((2 * Math.PI * j) / nr), z]);

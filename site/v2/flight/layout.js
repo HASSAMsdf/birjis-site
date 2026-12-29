@@ -35,6 +35,7 @@ export const BEZELS = [
 ];
 // the flap lever's slot: the first detent below the slot's top, and the step between detents (panel units)
 const FLAP_TOP = 14, FLAP_STEP = 26;
+export const handlePivot = (w, h) => (w - h) / 2;   // the parking brake's handle turns about its right end (Figure 7-2 item 35): how far right of its middle, from its width and height
 const TOGGLE_WORDS = [28, -36, 67];   // UI (panel units): the words painted round a toggle switch that stands alone (STBY BATT, its bracket, OFF and the lamp beside it: panelpaint.js) reach this far above it, to its left and to its right
 
 const D2R = Math.PI / 180;
@@ -188,10 +189,15 @@ export function createLayout(P, controls, opts = {}) {
     d.sort((x, y) => x - y);
     return d[Math.min(d.length - 1, Math.floor(SPACING_Q * d.length))];
   }
+  // where the parking brake's handle stands when it is set (pulled aft, its grip down): the corners a view of it alone takes in too
+  function hang(c) {
+    if (c.art !== "pullhandle") return []; const f = frame(c), p = handlePivot(f.w, f.h), o = add(f.p, mul(f.n, travel(c) + 0.01));   // 0.01: its own thickness (m)
+    return [[-1, f.h / 2], [1, f.h / 2], [-1, f.h / 2 - f.w], [1, f.h / 2 - f.w]].map(([s, y]) => add(add(o, mul(f.right, p + (s * f.h) / 2)), mul(f.up, y)));
+  }
   function fitPreset(name, els, extra = {}) {
     // a toggle switch that stands alone (STBY BATT): the words painted over it come into the view with it
     const over = (c) => { if (c.art !== "toggle" || c.group) return []; const f = frame(c); return [TOGGLE_WORDS[1], TOGGLE_WORDS[2]].map((u) => add(add(f.p, mul(f.right, u * f.k)), mul(f.up, f.h / 2 + TOGGLE_WORDS[0] * f.k))); };
-    const list = els.map((c) => ({ id: c.id, stands: frame(c)?.region === "glare", pts: [...Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat(), ...over(c)] })).filter((e) => e.pts.length);
+    const list = els.map((c) => ({ id: c.id, stands: frame(c)?.region === "glare", hang: hang(c), pts: [...Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat(), ...over(c)] })).filter((e) => e.pts.length);
     const pts = list.flatMap((e) => e.pts);
     if (!pts.length) return null;
     const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
@@ -225,7 +231,7 @@ export function createLayout(P, controls, opts = {}) {
     P, s, top, eye, rows, byId, cabin,
     get variant() { return variant; },
     setVariant(vr) { const n = vr === "2023+" ? "2023+" : "2017-2022"; if (n === variant) return false; variant = n; painter.repaint(); return true; },
-    inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, travel, mountOf, yoke, pedals, bezelOf,
+    inVariant, rect, region: regionOf, toCockpit, frame, corners, copies, travel, hang, mountOf, yoke, pedals, bezelOf,
     flapDetentV(c, i) { const r = rect(c); return r[1] - r[3] / 2 + FLAP_TOP + i * FLAP_STEP; },
     flapIndicatorV(c, deg) { const r = rect(c), pos = Array.isArray(c.positions) ? c.positions : [0]; const lastDeg = Number(pos[pos.length - 1]) || 1, steps = pos.length - 1 || 1; return r[1] - r[3] / 2 + FLAP_TOP + (Math.max(0, Math.min(lastDeg, Number(deg) || 0)) / lastDeg) * steps * FLAP_STEP; },
     presets, get onGlare() { return glare(); },   // what stands on the glareshield (glaretop.js)

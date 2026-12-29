@@ -24,7 +24,7 @@
 
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
-import { createLayout, BEZELS, COL, TEST_LAMP_DU, TRIM_IND } from "./layout.js";
+import { createLayout, BEZELS, COL, TEST_LAMP_DU, TRIM_IND, handlePivot } from "./layout.js";
 import { lightLevels } from "./lights.js";
 import { D2R, lin, num, clamp, GB, prim, M, T, S, RX, RZ, mul, ZERO, basisM, linkM } from "./geo3d.js";
 import { KIND_GEO, ROCK, capGeometry, rockerGeometry, yokeGeometry, yokeParts, cordGeometry, pedalGeometry, pedalParts, selectorGeometry, keyGeometry, fixedGeometry, partMatrix, posOnly } from "./parts3d.js";
@@ -50,7 +50,7 @@ function rolesOf(c) {
   if (a.startsWith("rocker")) {
     const big = c.at && c.at[3] >= 40, r = [[big ? "rock" : "cap", "rocker"]]; if (big) r.push(["mark", "flip"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
   }
-  if (a === "pullhandle") return [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
+  if (a === "pullhandle") return [["cap", "pull"], ["shaft", "pullShaft"]];
   if (a.startsWith("pullknob")) return [[a === "pullknob_red" && pos && pos.push_pull ? "mixture" : "throttle", "pullRound"], ["shaft", "pullShaft"]];   // cabin heat and air, alternate static, fuel shutoff: small round knobs
   if (a === "knob" || a === "knob_small" || a === "knob_inner") return c.type === "momentary" ? [["knob", "knob"]] : [["knob", "knob"], ["mark", "pointer"]];
   if (a === "knob_outer") return [["knob", "outer"], ["mark", "outerMark"]];
@@ -290,8 +290,9 @@ export function createCockpit(opts = {}) {
   const isPush = (c) => !!(c.positions && c.positions.push_pull), rockH = keyDepth * 2.2, _p = new THREE.Vector3();
   // a push-pull knob's size and where it stands when it is pushed in: against the friction lock, or its own collar; [diameter, depth, off the panel]
   const knobOf = (c, f) => (!isPush(c) ? [Math.min(f.w, f.h), capDepth * 1.6, 0.0012] : c.art === "pullknob_red" ? [pushKnob[2], pushKnob[3], lock[1] * 0.7] : [pushKnob[0], pushKnob[1], lock[1]]);
-  // the parking brake's handle: pulled aft and turned 90 degrees down when it is set (IM 7-43)
-  const turnOf = (c, st) => (c.art === "pullhandle" && st && st.idx === 1 ? -Math.PI / 2 : 0);
+  // the parking brake's handle: pulled aft and turned 90 degrees down when it is set (IM 7-43), about its right end, the grip to the left (Figure 7-2 item 35)
+  const pivotOf = (c, f) => (c.art === "pullhandle" ? handlePivot(f.w, f.h) : 0);
+  const swing = (c, st, f) => { const p = pivotOf(c, f); return p && st && st.idx === 1 ? mul(T(p, 0, 0), RZ(Math.PI / 2), T(-p, 0, 0)) : T(0, 0, 0); };
   const pullOf = (c, st) => L.travel(c) * (c.positions && c.positions.push_pull ? 1 - (st.frac ?? 0) : st.frac !== undefined ? st.frac : st.idx === 1 ? 1 : 0);
   const FAR_END = { idx: 1 };   // the other end of a two-position handle
   // a slot's matrix in its element's frame (or, for the yoke and the pedals, in the cockpit frame)
@@ -314,9 +315,9 @@ export function createCockpit(opts = {}) {
       case "socket": return mul(T(0, 0, 0.0002), S(w * 0.94, h * 0.94, 0.0003));
       case "pull": case "pullRound": case "pullShaft": {
         const pull = pullOf(c, st), [D, H, z0] = knobOf(c, f);
-        if (role === "pullShaft") return pull + z0 > 1e-4 ? S(pullShaftD, pullShaftD, pull + z0 + 0.002) : ZERO.clone();
+        if (role === "pullShaft") return pull + z0 > 1e-4 ? mul(T(pivotOf(c, f), 0, 0), S(pullShaftD, pullShaftD, pull + z0 + 0.002)) : ZERO.clone();
         if (role === "pullRound") return mul(T(0, 0, pull + z0), S(D, D, H));
-        return mul(T(0, 0, pull), RZ(turnOf(c, st)), S(w, h, capDepth));
+        return mul(T(0, 0, pull), swing(c, st, f), S(w, h, capDepth));
       }
       case "knob": {
         const H = c.art === "knob_small" ? knobH * 0.8 : c.art === "knob_inner" ? knobH * 0.85 : knobH;
@@ -370,7 +371,7 @@ export function createCockpit(opts = {}) {
     if (c.art === "pedals") return e.slots.filter((sl) => sl.copy === copy && sl.kind === "pedal").map((sl) => mkBox(mul(sl.matrix, T(...pedalBox.c)), pedalBox.s.map((x) => x / 2)));
     if (!f) return [];
     const pull = pullOf(c, st), knob = capBox(e, copy, pull, st), len = pull + knobOf(c, f)[2];
-    return pull > 1e-4 ? [knob, mkBox(mul(baseOf(e, copy), T(0, 0, len / 2)), [pullShaftD / 2, pullShaftD / 2, len / 2])] : [knob];   // pulled out: the knob where it is, and its shaft
+    return pull > 1e-4 ? [knob, mkBox(mul(baseOf(e, copy), T(pivotOf(c, f), 0, len / 2)), [pullShaftD / 2, pullShaftD / 2, len / 2])] : [knob];   // pulled out: the knob where it is, and its shaft
   }
   // the box of an element's face, standing `out` metres off the panel
   function capBox(e, copy, out, st = null) {
@@ -378,7 +379,7 @@ export function createCockpit(opts = {}) {
     if (isPush(c)) { const [D, H, z0] = knobOf(c, f), d = H + (out ? 0 : z0); return mkBox(mul(baseOf(e, copy), T(0, 0, out + z0 + H - d / 2)), [D / 2, D / 2, d / 2]); }   // pushed in: down to the panel
     const D = DEPTH[c.art], d = typeof D === "function" ? D(f) : D ?? (isToggle(c) ? toggleSize[0] : c.art && c.art.startsWith("rocker") ? rockH + (f.h / 2) * Math.sin(tilt) : c.art && c.art.startsWith("pullknob") ? capDepth * 1.6 + 0.0012 : 0.006);
     if (c.art === "breaker" && st && st.idx === 1) out += cbPop;   // popped: its button stands further out
-    return mkBox(mul(baseOf(e, copy), RZ(turnOf(c, st)), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
+    return mkBox(mul(baseOf(e, copy), swing(c, st, f), T(0, 0, out + d / 2)), [f.w / 2, f.h / 2, d / 2]);
   }
   const dirtyKinds = new Set();
   const onYoke = (e) => e.c.art === "yoke" || !!e.mount;

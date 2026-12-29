@@ -21,16 +21,16 @@ export const COL = {
   bezel: "#27292c", bezelEdge: "#3c3f44", key: "#17181b", keyStroke: "#484c53", keyText: "#f0f1ee", red: "#8a1f1a", redFlip: "#b8322c",
   rocker: "#1b1c1f", rockerFlip: "#3a3e45", white: "#d8dad6", whiteFlip: "#f6f7f3", scaleBlue: "#2f62a8", scaleWhite: "#e4e6e1", hole: "#08090a", metal: "#8f949b", dark: "#101113",
 };
-// the legend on a key's face: [text, size in panel units]; also the legend of its tile in a sheet (ui.js tileLegend)
+// the legend on a key's face: [text, size in panel units, its lines when it stands on more than one]; also the legend of its tile in a sheet (ui.js tileLegend)
 export const LABELS = {
   nav_ff: ["↔", 9], com_ff: ["↔", 9], direct_to: ["D→", 8], menu: ["MENU", 6.6], fpl: ["FPL", 6.6], proc: ["PROC", 6.6], clr: ["CLR", 6.6], ent: ["ENT", 6.6],
-  aud_com1: ["COM1 MIC", 5.6], aud_com1_rx: ["COM1", 6.6], aud_com2: ["COM2 MIC", 5.6], aud_com2_rx: ["COM2", 6.6], aud_coplt: ["COPLT", 6.4], aud_play: ["PLAY", 6.6],
-  aud_nav1: ["NAV1", 6.6], aud_nav2: ["NAV2", 6.6], aud_mkr: ["MKR", 6.6], aud_dme: ["DME", 6.6], aud_pa: ["PA", 6.6], aud_spkr: ["SPKR", 6.6], aud_pilot: ["PILOT", 6.4],
+  aud_com1: ["COM1 MIC", 5.6, ["COM1", "MIC"]], aud_com1_rx: ["COM1", 6.6], aud_com2: ["COM2 MIC", 5.6, ["COM2", "MIC"]], aud_com2_rx: ["COM2", 6.6], aud_coplt: ["COPLT", 6.4], aud_play: ["PLAY", 6.6],
+  aud_nav1: ["NAV1", 6.6], aud_nav2: ["NAV2", 6.6], aud_mkr: ["MKR MUTE", 5.6, ["MKR", "MUTE"]], aud_dme: ["DME", 6.6], aud_pa: ["PA", 6.6], aud_spkr: ["SPKR", 6.6], aud_pilot: ["PILOT", 6.4],
   display_backup: ["DISPLAY BACKUP", 0], afcs_ap: ["AP", 7], afcs_fd: ["FD", 7], afcs_nav: ["NAV", 6.6], afcs_alt: ["ALT", 6.6], afcs_vs: ["VS", 7], afcs_flc: ["FLC", 6.6],
-  afcs_hdg_mode: ["HDG", 6.6], afcs_apr: ["APR", 6.6], afcs_vnv: ["VNV", 6.6], afcs_up: ["UP", 7], afcs_dn: ["DN", 7], afcs_bc: ["BC", 7], ga: ["GA", 9], ap_disc: ["AP/TRIM", 7], ptt: ["PTT", 8],
-  ptt_left: ["PTT", 8], cws: ["CWS", 7], parking_brake: ["PARKING BRAKE", 11],
+  afcs_hdg_mode: ["HDG", 6.6], afcs_apr: ["APR", 6.6], afcs_vnv: ["VNV", 6.6], afcs_up: ["UP", 7], afcs_dn: ["DN", 7], afcs_bc: ["BC", 7], ga: ["GA", 9], ap_disc: ["A/P DISC TRIM INT", 6, ["A/P DISC", "TRIM INT"]], ptt: ["PTT", 8],
+  ptt_left: ["PTT", 8], cws: ["CWS", 7],
   // no legend on the part itself (the words stand on the panel beside it): for the tiles only
-  alt_static: ["ALT STATIC AIR", 0], fuel_shutoff: ["FUEL SHUTOFF", 0], master_alt: ["ALT", 0], master_bat: ["BAT", 0], stby_batt: ["STBY BATT", 0], avn_bus1: ["BUS 1", 0], avn_bus2: ["BUS 2", 0], fuel_pump: ["FUEL PUMP", 0],
+  parking_brake: ["PARKING BRAKE", 0], alt_static: ["ALT STATIC AIR", 0], fuel_shutoff: ["FUEL SHUTOFF", 0], master_alt: ["ALT", 0], master_bat: ["BAT", 0], stby_batt: ["STBY BATT", 0], avn_bus1: ["BUS 1", 0], avn_bus2: ["BUS 2", 0], fuel_pump: ["FUEL PUMP", 0],
 };
 // a breaker's own label in at most two lines (split at the space nearest the middle)
 export function cbLines(t) {
@@ -42,10 +42,10 @@ export function cbLines(t) {
 // ---- the words on the panel: [text, u, v, size, align ("c" when absent, "l", "r"), turned (degrees)]
 const BEZEL_WORDS = [   // beside the PFD's knobs, u from the bezel's left edge; the MFD's are the same ones
   ["HDG", 36, 202, 9], ["PUSH HDG SYNC", 36, 255.5, 5], ["ALT", 36, 402, 9],
-  ["VOL/SQ", 560, 90, 5.4, "r"], ["COM", 575, 128.5, 9], ["PUSH 1-2", 575, 181, 5], ["CRS · BARO", 575, 199, 7.6], ["PUSH CRS CTR", 575, 253, 5], ["RANGE", 575, 267, 7.6], ["PUSH PAN", 575, 319, 5],
+  ["VOL", 588, 107, 5, "r"], ["PUSH", 598, 104.5, 4], ["SQ", 598, 109.5, 4], ["COM", 575, 128.5, 9], ["PUSH 1-2", 575, 181, 5], ["CRS · BARO", 575, 199, 7.6], ["PUSH CRS CTR", 575, 253, 5], ["RANGE", 575, 267, 7.6], ["PUSH PAN", 575, 319, 5],
   ["FMS", 575, 401.5, 8.5], ["PUSH CRSR", 575, 450, 5],
 ];
-const PFD_WORDS = [["NAV", 36, 128.5, 9], ["PUSH 1-2", 36, 181, 5], ["VOL/ID", 51, 90, 5.4, "l"]];   // the NAV knobs are controls of this trainer on the PFD only
+const PFD_WORDS = [["NAV", 36, 128.5, 9], ["PUSH 1-2", 36, 181, 5], ["VOL", 17, 107, 5, "r"], ["PUSH", 24, 104.5, 4], ["ID", 24, 109.5, 4]];   // the NAV knobs are controls of this trainer on the PFD only
 const WORDS = [
   // the pilot's switch panel (IM 7-10; Figure 7-2 items 1-5, 8)
   ["STBY BATT", -41, 263, 8.6], ["ARM", -65, 283, 7.6], ["OFF", -84, 306, 7.6, "r"], ["TEST", -65, 330, 7.6], ["TEST", -18, 306, 7.6, "l"],
@@ -55,7 +55,7 @@ const WORDS = [
   ["LIGHTS", 116, 480, 8.6], ["BEACON", 37, 500, 7.2], ["LAND", 76.5, 500, 7.6], ["TAXI", 116, 500, 7.6], ["NAV", 155.5, 500, 7.6], ["STROBE", 195, 500, 7.2],
   ["FUEL", 44, 567, 7.6], ["PUMP", 44, 575, 7.6], ["PITOT", 84, 567, 7.6], ["HEAT", 84, 575, 7.6],
   // the right panel
-  ["ON", 1457, 76, 7.4], ...[..."ELT"].map((c, i) => [c, 1423, 104 + i * 9, 7.4]), ...[..."AUTO"].map((c, i) => [c, 1492, 99.5 + i * 9, 7.4]), ["RESET", 1457, 148, 7.4], ["HOURS", 1560, 91, 7.4], ["SMOKING PROHIBITED", 1497, 212, 9],
+  ["ON", 1457, 76, 7.4], ...[..."ELT"].map((c, i) => [c, 1423, 104 + i * 9, 7.4]), ...[..."AUTO"].map((c, i) => [c, 1492, 99.5 + i * 9, 7.4]), ["RESET", 1457, 148, 7.4], ["QUARTZ", 1560, 92, 6.4], ["TOTAL HOURS", 1560, 135, 6.4], ["SMOKING PROHIBITED", 1497, 212, 9],
   // the lower panels
   ["MAGNETOS", -45, 716, 8.2],
   ["ALT STATIC AIR", 631, 780, 7.6], ["PULL ON", 631, 789, 7.6],
@@ -63,7 +63,7 @@ const WORDS = [
   ["WING FLAPS", 1112, 703, 7.6], ["CABIN", 1280, 737, 7.8, "r"], ["HT", 1280, 746, 7.8, "r"], ["CABIN", 1280, 804, 7.8, "r"], ["AIR", 1280, 813, 7.8, "r"],
   // the pedestal
   ["NOSE", 683, 948, 8.4], ["DOWN", 683, 958, 8.4], ...[..."TAKE OFF"].map((c, i) => [c, 673.5, 1048 + i * 10, 7.6]), ["NOSE", 683, 1194, 8.4], ["UP", 683, 1204, 8.4], ["MIC JACK", 926, 932, 8.4],
-  ["AUX", 735, 1254, 8], ["AUDIO IN", 735, 1263, 8], ["12V - 10A", 806, 1246, 8.6], ["FUEL SHUTOFF", 862, 1411, 8.4], ["PULL OFF", 862, 1421, 8.4],
+  ["AUX", 735, 1254, 8], ["AUDIO IN", 735, 1263, 8], ["POWER OUTLET", 806, 1236, 8.6], ["12V - 10A", 806, 1246, 8.6], ["FUEL SHUTOFF", 862, 1411, 8.4], ["PULL OFF", 862, 1421, 8.4],
   ["FUEL", 906, 1459, 7], ["SELECTOR", 906, 1467, 7], ["BOTH", 806, 1434.5, 8.4],
 ];
 // the placards IM Section 2 asks for, on the faces drawn here; their numbers come from the value rows (P.v)
@@ -224,13 +224,13 @@ export function createPanelPaint(L) {
       if (lab && lab[1]) {
         if (lab[0] === "↔") return arrows(u, vv, w * 0.27, true);
         if (lab[0] === "D→") { txt("D", u - 1, vv, 9.5, { fill: COL.keyText }); return arrows(u, vv, w * 0.33, false); }
-        const two = lab[0].includes(" MIC") ? lab[0].split(" ") : null;
-        if (two) { txt(two[0], u, vv - 2.9, lab[1], { fill: COL.keyText, maxW: w - 2 }); txt(two[1], u, vv + 3, lab[1], { fill: COL.keyText }); } else txt(lab[0], u, vv, lab[1], { fill: COL.keyText, maxW: w - 2.5 });
+        const two = lab[2];
+        if (two) { txt(two[0], u, vv - 2.9, lab[1], { fill: COL.keyText, maxW: w - 2 }); txt(two[1], u, vv + 3, lab[1], { fill: COL.keyText, maxW: w - 2 }); } else txt(lab[0], u, vv, lab[1], { fill: COL.keyText, maxW: w - 2.5 });
       } else if (/softkey_/.test(id)) { x.fillStyle = COL.keyText; x.beginPath(); x.moveTo(u, vv - 2.6); x.lineTo(u + 3, vv + 2); x.lineTo(u - 3, vv + 2); x.closePath(); x.fill(); }
     };
     if (art === "key" || art === "key_lit") return cap(COL.key);
     if (art === "key_red") return cap(COL.red);
-    if (art === "pullhandle") return cap("#1b1c1e", 6);
+    if (art === "pullhandle") return cap("#44484e", 6);   // the grey of the panel (Figure 7-2 item 35); it stands in the shade under it
     if (art.startsWith("rocker")) {
       const fill = art === "rocker_red" ? COL.red : art === "rocker_white" ? COL.white : COL.rocker;
       boxAt(u - w / 2, vv - h / 2, w, h, 2, fill, "rgba(0,0,0,.5)", 0.8);
@@ -320,9 +320,9 @@ export function createPanelPaint(L) {
     if (W[2] > audB[0] && W[0] < audB[0] + audB[2] && W[1] < B.vb) {   // the audio panel: the frame round the COM keys, the crew keys' bracket, blank keys where this trainer has no function
       boxAt(694, 71, 56, 107, 3, null, COL.dim, 1); path([[694, 342], [694, 364], [750, 364], [750, 342]], false); x.strokeStyle = COL.dim; x.stroke();
       for (const [u, w] of [[707, 139], [737, 139], [707, 165], [737, 165], [737, 220], [707, 273], [707, 299], [707, 325]]) boxAt(u - 11.5, w - 7.5, 23, 15, 2.5, "#1e2023", "#34373c", 0.8);
-      txt("DISPLAY", 720, 415, 6.4); txt("BACKUP", 720, 453.5, 6.4);
+      txt("DISPLAY BACKUP", 720, 452, 6);
     }
-    for (const u of [484, 523]) circ(u, 774, 8, "#33363a", "#1c1d1f", 1); for (const w of [724, 774, 826]) circ(561, w, 8, "#33363a", "#1c1d1f", 1);   // round plugs: no breaker there
+    for (const u of [445, 523]) circ(u, 774, 8, "#33363a", "#1c1d1f", 1); for (const w of [724, 774, 826]) circ(561, w, 8, "#33363a", "#1c1d1f", 1);   // round plugs: no breaker there
     for (const u of [128, 176]) { halo(u, 600, 15, 0.25); circ(u, 600, 15.5, COL.plate, COL.seam, 1.2); }   // the electrical row's two blank plugs
     if (W[3] > 1300 && W[0] < B.pu1) { plate(rectPts(690, 1318, 826, 1388, 6), "#26282b", []); path([[B.pu0, B.vs], [B.pu1, B.vs]], false); x.strokeStyle = COL.seam; x.lineWidth = 2.4; x.stroke(); for (const [u, w] of [[676, 1444], [944, 1444], [676, 1572], [944, 1572], [944, 912]]) screw(u, w, 5); }
     for (const c of rows) { if (!c.at || !L.inVariant(c) || c.art === "yoke") continue; const r = rect(c); if (vis(r[0], r[1], Math.max(r[2], r[3]) + 14)) decor(c, ...r); }

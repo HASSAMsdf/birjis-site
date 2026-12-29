@@ -179,7 +179,7 @@ r("stby_batt", "مفتاح البطارية الاحتياطية (STBY BATT)", "
 r("avn_bus1", "مفتاح الإلكترونيات، جانب الناقل 1", "AVIONICS switch, BUS 1 side", "toggle", T(), "elec.avn1", "OFF", "rocker_white", [-11, 412, 19, 62], "switches", "avionics_switch");
 r("avn_bus2", "مفتاح الإلكترونيات، جانب الناقل 2", "AVIONICS switch, BUS 2 side", "toggle", T(), "elec.avn2", "OFF", "rocker_white", [9, 412, 19, 62], "switches", "avionics_switch");
 r("fuel_pump", "مضخة الوقود الإضافية (FUEL PUMP)", "FUEL PUMP switch", "toggle", T(), "fuel.pump", "OFF", "toggle", [44, 600, 22, 40], "switches", null, { group: "lights", added: true });
-for (const [i, [k, lab, ar]] of [["beacon", "BCN", "ضوء المنارة (BEACON)"], ["land", "LAND", "ضوء الهبوط (LAND)"], ["taxi", "TAXI", "ضوء التاكسي (TAXI)"], ["nav", "NAV", "أضواء الملاحة (NAV)"], ["strobe", "STRB", "أضواء الوميض (STROBE)"], ["pitot_heat", "PITOT", "تسخين أنبوب البيتوت (PITOT HEAT)"]].entries())
+for (const [i, [k, lab, ar]] of [["beacon", "BEACON", "ضوء المنارة (BEACON)"], ["land", "LAND", "ضوء الهبوط (LAND)"], ["taxi", "TAXI", "ضوء التاكسي (TAXI)"], ["nav", "NAV", "أضواء الملاحة (NAV)"], ["strobe", "STROBE", "أضواء الوميض (STROBE)"], ["pitot_heat", "PITOT HEAT", "تسخين أنبوب البيتوت (PITOT HEAT)"]].entries())
   r(k === "nav" ? "nav_lights" : k, `مفتاح ${ar}`, `${lab} switch`, "toggle", T(), k === "pitot_heat" ? "elec.pitot_heat" : `lights.${k}`, "OFF", "toggle", k === "pitot_heat" ? [84, 600, 22, 40] : [37 + i * 39.5, 526, 22, 40], "switches", "electrical_switches", { group: "lights", label: lab });
 // dimmers (IM 7-56): names from the dimming panel; ids and state keys kept so saved states still load
 for (const [i, [k, ar, en, def]] of [["displays", "معتّم الإلكترونيات (AVIONICS)", "AVIONICS dimmer", 0], ["panel", "معتّم لوحتي المفاتيح والقواطع (SW/CB PANELS)", "SW/CB PANELS dimmer", 0], ["pedestal", "معتّم القاعدة الوسطى (PEDESTAL)", "PEDESTAL dimmer", 0], ["flood", "معتّم الأجهزة الاحتياطية (STDBY IND)", "STDBY IND dimmer", 0]].entries())
@@ -211,6 +211,7 @@ const CB = [
   ["avn1", "cb_avn1_pfd", "PFD", "الشاشة الرئيسية", ["pfd", "pfd_fans"], "the primary flight display, the deckskin and PFD cooling fans", "cb_avn1_1"],
   ["avn1", "cb_avn1_adc_ahrs", "ADC AHRS", "وحدة بيانات الهواء والاتجاه", ["adc", "ahrs"], "the air data computer and the attitude heading reference system", "cb_avn1_2"],
   ["avn1", "cb_avn1_nav1_eng", "NAV 1 ENG", "الملاحة 1 والمحرك", ["nav1", "gps", "eng"], "navigation 1 and the engine/airframe unit", "cb_avn1_3"],
+  ["avn1", null],   // the fourth place is the weather datalink's (FIS), which this trainer does not have: a plug (panelpaint.js)
   ["avn1", "cb_avn1_adf_dme", "ADF DME", "جهاز قياس المسافة", ["dme"], "the distance measuring equipment (no ADF fitted)", "cb_avn1_4"],
   ["avn2", "cb_avn2_mfd", "MFD", "الشاشة متعددة الوظائف", ["mfd"], "the multi-function display and its fan", "cb_avn2_1"],
   ["avn2", "cb_avn2_xpndr", "XPNDR", "جهاز الإرسال الراداري", ["xpdr"], "the transponder", "cb_avn2_2"],
@@ -253,6 +254,7 @@ const cbRows = [];
   let x = 0, prev = null;
   for (const [bus, id, lab, ar, loads, to, old] of CB) {
     if (prev !== bus) x = AT[bus][0];
+    if (!id) { x = +(x + PITCH).toFixed(1); continue; }
     if (prev !== bus) cbRows.push({ bus, label: BUS[bus][0], label_ar: BUS[bus][1], from_x: x - 10, to_x: x + 10, y: AT[bus][1] });
     cbRows[cbRows.length - 1].to_x = x + 10;
     r(id, `قاطع ${ar} (${BUS[bus][1]})`, `${lab} breaker (${BUS[bus][0]})`, "toggle", ["IN", "OUT"], id === "cb_alt_field" ? "cb.alt_field" : "cb." + id.slice(3), "IN", "breaker", [x, AT[bus][1], 20, 20], "breakers", HS[bus], { group: "breakers", bus, label: lab, loads });

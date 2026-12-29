@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { GB, SB, prim, lin, M, T, S, RX, RZ, mul, basisM, D2R, softPoly } from "./geo3d.js";
 import { isToggle } from "./toggles.js";
+import { handlePivot } from "./layout.js";
 import { CORNER } from "./yokegeo.js";
 
 const TAU = 2 * Math.PI, grey = (k) => [k, k, k];
@@ -203,7 +204,7 @@ export function fixedGeometry({ L, rows, size, hi }) {
       if (!red) g.lathe([[cd / 2, 0], [cd / 2, ch * 0.8], [cd * 0.45, ch], [cd * 0.3, ch], [cd * 0.28, ch * 0.7]], (i, j) => (i < 2 && j % 2 ? C.steel : C.chrome), { seg: hi ? 48 : 32, crease: 50, ripple: knurl(0.045, [0, 1]) });   // the friction lock: a round knurled knob at the throttle's base (IM 7-28)
       else g.lathe([[cd * 0.4, 0], [cd * 0.4, ch * 0.5], [cd * 0.3, ch * 0.7], [cd * 0.24, ch * 0.7]], C.black, { seg: sg });
     });
-    else if (a.startsWith("pull")) on(c, (g, f) => { const r = a === "pullhandle" ? 0.0062 : Math.min(f.w, f.h) * 0.56; g.lathe([[r, 0], [r, 0.001], [r * 0.9, 0.0018], [r * 0.7, 0.0018], [r * 0.62, 0.0004]], C.bezel, { seg: hi ? 22 : 12 }); });
+    else if (a.startsWith("pull")) on(c, (g, f) => { const h = a === "pullhandle", r = h ? 0.0062 : Math.min(f.w, f.h) * 0.56; g.at(T(h ? handlePivot(f.w, f.h) : 0, 0, 0), (q) => q.lathe([[r, 0], [r, 0.001], [r * 0.9, 0.0018], [r * 0.7, 0.0018], [r * 0.62, 0.0004]], C.bezel, { seg: hi ? 22 : 12 })); });
     else if (a === "key_switch") on(c, (g, f) => { const r = f.w * 0.37; g.lathe([[r, 0], [r, 0.002], [r * 0.92, 0.0036], [r * 0.76, 0.0036], [r * 0.74, 0.0004]], C.chrome, { seg: hi ? 36 : 18 }); });
     else if (a === "flap_lever") on(c, (g, f) => { for (const s of [-1, 1]) g.at(T(s * f.w * 0.36, 0, 0.0009), (q) => q.rbox(f.w * 0.26, f.h * 0.98, 0.0022, 0.0009, C.bezel, 1)); });
     else if (a === "trim_wheel") on(c, (g, f) => { for (const s of [-1, 1]) g.at(T(s * f.w * 0.49, 0, 0.0008), (q) => q.rbox(f.w * 0.1, f.h * 1.0, 0.003, 0.0009, C.bezel, 1)); });

@@ -189,7 +189,7 @@ export function createCameraRig(camera, layout, opts = {}) {
             { list: best.s.slice(0, best.i), fit: best.A, path: [...worst.path, [best.axis, 0]] },
             { list: best.s.slice(best.i), fit: best.Z, path: [...worst.path, [best.axis, 1]] });
         }
-        if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => q.e.pts), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm }));
+        if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => (p.list.length > 1 ? q.e.pts : [...q.e.pts, ...(q.e.hang || [])])), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm }));
       }
     }
     if (partCache.size > 64) partCache.clear();
@@ -327,6 +327,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     const framed = Array.isArray(o.frame) ? o.frame.map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c)) : rows;
     if (!rows.length || !framed.length) return false;
     const pts = Array.isArray(o.points) && o.points.length ? o.points.map((p) => p.slice()) : framed.flatMap((c) => Array.from({ length: layout.copies(c) }, (_, i) => layout.corners(c, i))).flat();
+    if (framed.length === 1) pts.push(...layout.hang(framed[0]));
     const cen = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length, a[2] + p[2] / pts.length], [0, 0, 0]);
     const eye = layout.eye, nrm = framed.map((c) => layout.frame(c).n).reduce((a, n) => [a[0] + n[0], a[1] + n[1], a[2] + n[2]], [0, 0, 0]);
     const toEye = new THREE.Vector3(eye[0] - cen[0], eye[1] - cen[1], eye[2] - cen[2]).normalize(), nv = new THREE.Vector3(...nrm).normalize();

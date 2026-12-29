@@ -355,7 +355,7 @@ test("the rows phase 3b added (MFD bezel and softkeys, PFD HDG/ALT SEL, MET halv
   for (const b of CONTROLS.cb_rows) assert.equal(new Set(cbs.filter((c) => c.id.startsWith(`cb_${b.bus}_`)).map((c) => c.at[1])).size, 1, `${b.label}: one row`);
   assert.equal(new Set(cbs.map((c) => c.at[1])).size, 6, "three rows on each side of the wheel's column");
   assert.equal(planTargets(cbs.map((c) => rectOf(c, 1.2)), CONTROLS).length, 30, "38.8 units apart at 1.2 px/unit: 46 px, one target each");
-  assert.deepEqual(planTargets(cbs.map((c) => rectOf(c, 1)), CONTROLS).map((x) => x.ids.length).sort(), [2, 4, 6, 6, 6, 6], "38.8 px apart in rows 50 px apart: one target per bus");
+  assert.deepEqual(planTargets(cbs.map((c) => rectOf(c, 1)), CONTROLS).map((x) => x.ids.length).sort(), [1, 2, 3, 6, 6, 6, 6], "38.8 px apart in rows 50 px apart: one target per bus, and ADF DME alone beyond its row's plug");
   assert.deepEqual(planTargets(cbs.map((c) => rectOf(c, 0.5)), CONTROLS).map((x) => [x.group, x.whole]), [["breakers", true]], "19 px apart: one breakers target");
   // the keys on the left wheel: at 1 px per unit one wheel target, at 1.6 the MET halves (18 apart) are one group target and the PTT
   // and CWS beside them their own; at 2.5 each is its own

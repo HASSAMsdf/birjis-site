@@ -12,7 +12,7 @@ import { SURF } from "./mats3d.js";
 // cabin and hardware colours (UI)
 export const CAB = { hood: "#17181a", carpet: "#53545a", firewall: "#1a1b1d", under: "#1e1f21", kick: "#55565a", wall: "#8f8f8d", wallUp: "#b9b6af", roof: "#cfccc5", trim: "#a9a7a1", seal: "#151618", post: "#a19f99",
   seat: "#6d6b68", seatSide: "#4b4a49", seatBase: "#2a2b2e", strap: "#232427", metal: "#a4a7ab", plastic: "#1f2022", lens: "#e9e6da", grille: "#0d0e0f", visor: "#8b8880", tunnel: "#4c4d52", pedSide: "#44474c",
-  bezelSide: "#1c1e22", housing: "#121314", rim: "#1b1d21", hourBox: "#101113" };
+  bezelSide: "#1c1e22", housing: "#121314", rim: "#1b1d21", hourBox: "#101113", bracket: "#2b2e33" };
 
 const mix = (a, b, t) => a + (b - a) * t, smooth = (t) => t * t * (3 - 2 * t);
 const HEAD = [0, 0.8, 0.8];   // a point inside the cabin: walls, floor and ceiling face it
