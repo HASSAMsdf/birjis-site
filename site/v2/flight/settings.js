@@ -1,9 +1,13 @@
 // The flight game's settings (docs/flight-design.md «الإعدادات», docs/flight-model-plan.md §4 «Controls», decisions ق12 and ق125):
 // one local key, birjis-flight-settings = { v: 1, hand, overlay, yokeSens, invertPitch, autoRudder, gamepad, pads, volume, muted,
-// quality, time, aids }. Local only (the server never sees it); no other key is read or written here (the old atlas-, birjis-, bw- keys
+// quality, time, aids, yokeSide, btnSize, btnAlpha }. Local only (the server never sees it); no other key is read or written here (the old atlas-, birjis-, bw- keys
 // and the IndexedDB birjis-notes are never touched). time (Phase 6, ق164) came after the first v:1 keys were written: a stored
 // v:1 object without it reads the default ("day") and keeps v 1. aids (Phase 6 core, ق175: the missions' aid level, sim/assist.js
 // LEVELS) came after it the same way: a stored v:1 object without it reads "all".
+// yokeSide, btnSize and btnAlpha (docs/cockpit-restore-contract.md §5: the controls of a flight played over the whole screen) came last,
+// the same way again. yokeSide takes the place of hand: the form asks for it («المقود تحت الإبهام»: الأيسر, الأيمن) where the two radios
+// of hand were, and play reads it alone. hand stays in the file as it was stored (the choice of the arrangement before it; its default
+// was the right thumb, so a stored "right" does not say that the player chose it) and is still what the controls outside play read.
 //
 // The rules of the key (ق125):
 // - every read and write in try/catch: no storage (a private window, a blocked origin) = the defaults, nothing thrown;
@@ -30,7 +34,11 @@ export const CHOICES = Object.freeze({
   quality: ["auto", "low", "high"],        // the 3D drawing (W10 reads it: auto = adaptive pixel ratio)
   time: ["day", "dusk", "night"],          // the time of day of the outside world (ق164: the airfield lights at dusk and night)
   aids: ["all", "some", "none"],           // the missions' aid level (ق175; sim/assist.js LEVELS): coach and «خذني إليه»
+  yokeSide: ["left", "right"],             // play: the yoke pad under this thumb, the levers and the brakes under the other (flyframe.js)
+  btnSize: ["small", "normal", "large"],   // play: the size of the pad and the levers, inside what the screen has (flyframe.js SIZES)
 });
+export const ALPHA = Object.freeze([0.35, 0.95]);   // UI: how solid the controls over the view may be: never gone, never a wall
+export const ALPHA_DEFAULT = 0.62;                  // UI: the words stay readable over a white runway marking behind them (flight.css)
 export const VOLUME_DEFAULT = 0.8;         // UI: the master volume a new player starts with (0..1)
 export const PADS_MAX = 8;                 // UI: at most this many gamepads keep a mapping of their own
 export const PAD_ID_MAX = 120;             // UI: a gamepad id is cut to this many characters
@@ -50,6 +58,9 @@ export const DEFAULTS = Object.freeze({
   quality: "auto",
   time: "day",
   aids: "all",
+  yokeSide: "left",       // the yoke under the left thumb, the throttle under the right
+  btnSize: "normal",
+  btnAlpha: ALPHA_DEFAULT,
 });
 
 const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
@@ -74,6 +85,8 @@ export function sanitize(obj) {
   take("quality", (x) => CHOICES.quality.includes(x));
   take("time", (x) => CHOICES.time.includes(x));
   take("aids", (x) => CHOICES.aids.includes(x));
+  for (const k of ["yokeSide", "btnSize"]) take(k, (x) => CHOICES[k].includes(x));
+  take("btnAlpha", (x) => typeof x === "number" && x >= ALPHA[0] && x <= ALPHA[1]);
   for (const k of ["overlay", "invertPitch", "autoRudder", "gamepad", "muted"]) take(k, bool);
   take("volume", (x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 1);
   if ("pads" in src) {
@@ -163,7 +176,8 @@ export function createSettings({ storage = localStore(), key = SETTINGS_KEY } = 
 // the Arabic words of the form (HTML over the scene, never in it)
 const AR = {
   title: "الإعدادات",
-  hand: "اليد", handRight: "اليمنى: المقود تحت إبهامك الأيمن", handLeft: "اليسرى: المقود تحت إبهامك الأيسر",
+  yoke: "المقود تحت الإبهام", yokeLeft: "الأيسر", yokeRight: "الأيمن",
+  size: "حجم الأزرار", szSmall: "صغير", szNormal: "عادي", szLarge: "كبير", clear: "شفافية الأزرار",
   ctl: "التحكم", overlay: "أظهر أدوات اللمس فوق القمرة أثناء الطيران", gamepad: "استعمل ذراع ألعاب (Gamepad) إذا كان موصولاً",
   help: "المساعدة", autoRudder: "الدفة التلقائية: تبقي كرة الانزلاق في الوسط بالجو", sens: "حساسية المقود قرب الوسط",
   sensLow: "منخفضة (أنعم)", sensNormal: "عادية", sensHigh: "عالية (مباشرة)", invert: "اعكس محور الخشم (للأعلى = سحب المقود)",
@@ -192,14 +206,18 @@ export function settingsForm(root, store, { onClose } = {}) {
   const id = "flset" + ++formN;
   const ck = (k, label) => `<label class="fl-set-row"><input type="checkbox" name="${k}"${s[k] ? " checked" : ""}> <span>${label}</span></label>`;
   const radio = (k, v, label) => `<label class="fl-set-row"><input type="radio" name="${k}" value="${v}"${s[k] === v ? " checked" : ""}> <span>${label}</span></label>`;
+  // «شفافية»: the slider tells how clear the controls are, the setting how solid (1 − it); its steps meet the default and both ends
+  const clear = (a) => Math.round((1 - a) * 100) / 100, pct = (x) => `${Math.round(x * 100)}%`;
   const opt = (v, label, cur) => `<option value="${v}"${cur === v ? " selected" : ""}>${label}</option>`;
   const el = document.createElement("form");
   el.className = "fl-set fl-ui";
   el.setAttribute("dir", "rtl"); el.setAttribute("lang", "ar");
   el.setAttribute("aria-labelledby", id + "-t");
   el.innerHTML = `<div class="fl-set-head"><h3 class="fl-set-t" id="${id}-t">${AR.title}</h3>${onClose ? `<button type="button" class="fl-x" data-close aria-label="${AR.close}">×</button>` : ""}</div>
-<fieldset><legend>${AR.hand}</legend>${radio("hand", "right", AR.handRight)}${radio("hand", "left", AR.handLeft)}</fieldset>
-<fieldset><legend>${AR.ctl}</legend>${ck("overlay", AR.overlay)}${ck("gamepad", AR.gamepad.replace("Gamepad", '<bdi dir="ltr">Gamepad</bdi>'))}</fieldset>
+<fieldset><legend>${AR.yoke}</legend>${radio("yokeSide", "left", AR.yokeLeft)}${radio("yokeSide", "right", AR.yokeRight)}</fieldset>
+<fieldset><legend>${AR.ctl}</legend><label class="fl-set-row fl-set-col"><span>${AR.size}</span><select name="btnSize" dir="auto">${opt("small", AR.szSmall, s.btnSize)}${opt("normal", AR.szNormal, s.btnSize)}${opt("large", AR.szLarge, s.btnSize)}</select></label>
+<label class="fl-set-row fl-set-col"><span>${AR.clear} <bdi dir="ltr" data-clear>${pct(clear(s.btnAlpha))}</bdi></span><input type="range" name="btnAlpha" min="${clear(ALPHA[1])}" max="${clear(ALPHA[0])}" step="0.03" value="${clear(s.btnAlpha)}" aria-valuetext="${pct(clear(s.btnAlpha))}" dir="auto"></label>
+${ck("overlay", AR.overlay)}${ck("gamepad", AR.gamepad.replace("Gamepad", '<bdi dir="ltr">Gamepad</bdi>'))}</fieldset>
 <fieldset><legend>${AR.help}</legend>${ck("autoRudder", AR.autoRudder)}
 <label class="fl-set-row fl-set-col"><span>${AR.sens}</span><select name="yokeSens" dir="auto">${opt("low", AR.sensLow, s.yokeSens)}${opt("normal", AR.sensNormal, s.yokeSens)}${opt("high", AR.sensHigh, s.yokeSens)}</select></label>
 ${ck("invertPitch", AR.invert)}</fieldset>
@@ -216,16 +234,20 @@ ${ck("invertPitch", AR.invert)}</fieldset>
     const n = f.name;
     if (f.type === "checkbox") return { [n]: f.checked };
     if (f.type === "radio") return f.checked ? { [n]: f.value } : null;
-    if (f.type === "range") return { [n]: Number(f.value) };
+    if (f.type === "range") return { [n]: n === "btnAlpha" ? clear(Number(f.value)) : Number(f.value) };
     return { [n]: f.value };
+  };
+  // the percentages beside the two sliders
+  const told = (d) => {
+    el.querySelector("[data-vol]").textContent = pct(d.volume);
+    const c = pct(clear(d.btnAlpha)); el.querySelector("[data-clear]").textContent = c; el.elements.btnAlpha.setAttribute("aria-valuetext", c);
   };
   const onInput = (e) => {
     const f = e.target;
     if (!f || !f.name) return;
     const p = read(f);
     if (!p) return;
-    store.set(p);
-    if (f.name === "volume") el.querySelector("[data-vol]").textContent = `${Math.round(Number(f.value) * 100)}%`;
+    told(store.set(p));
     after();
   };
   el.addEventListener("change", onInput);
@@ -239,9 +261,9 @@ ${ck("invertPitch", AR.invert)}</fieldset>
         if (!f.name) continue;
         if (f.type === "checkbox") f.checked = !!d[f.name];
         else if (f.type === "radio") f.checked = d[f.name] === f.value;
-        else f.value = String(d[f.name]);
+        else f.value = String(f.name === "btnAlpha" ? clear(d.btnAlpha) : d[f.name]);
       }
-      el.querySelector("[data-vol]").textContent = `${Math.round(d.volume * 100)}%`;
+      told(d);
       after();
     }
   });

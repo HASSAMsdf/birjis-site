@@ -65,6 +65,18 @@ test("the words' strip in flight: between the windshield and the displays, clear
   assert.equal(stripRoom(f).w, 1180, "the whole width with the controls hidden");
 });
 
+test("play, the flight over the whole screen: the mixture's sheet and the words' strip keep off the same things, with a notch too, both sides and all sizes", () => {
+  const over1 = (a, b) => over({ x: a.x + 0.5, y: a.y + 0.5, w: a.w - 1, h: a.h - 1 }, b);   // the boxes are rounded to whole px, the strip is not
+  for (const [w, h] of [[844, 390], [932, 430], [740, 360], [667, 375], [1180, 820], [1024, 768], [1440, 900], [1280, 720], [1920, 1080], [820, 1180], [500, 800]]) for (const edge of [{}, { r: 47, b: 34, l: 47 }]) for (const yokeSide of ["left", "right"]) for (const size of ["small", "normal", "large"]) {
+    const f = flyFrame({ w, h, play: true, edge, yokeSide, size, lens: true, geom }), z = handZones(f, yokeSide, size), b = sheetRoom(f, z), s = stripRoom(f, z), n = `${w}x${h} ${edge.l || 0} ${yokeSide} ${size}`;
+    assert.ok(b.ok && b.w >= 130 && b.h >= 94 && b.x >= 0 && b.x + b.w <= w && b.y >= f.glare && b.y + b.h <= h, `the sheet: big enough, under the windshield ${n} ${JSON.stringify(b)}`);
+    for (const k of ["pfd", "mfd"]) assert.ok(!over1(b, f[k]), `the sheet on the ${k} ${n} ${JSON.stringify(b)}`);
+    for (const k of ["yoke", "rudder", "brakeL", "brakes", "brakeR"]) assert.ok(!over1(b, z[k]), `the sheet on ${k} ${n} ${JSON.stringify([b, z[k]])}`);
+    assert.ok(s.w >= 170 && s.h >= 60 && s.x >= 0 && s.x + s.w <= w, `the words' strip ${n} ${JSON.stringify(s)}`);
+    for (const q of [f.pfd, f.mfd, ...Object.values(z)]) assert.ok(!over1(s, q), `the words' strip ${n}`);
+  }
+});
+
 test("latinParts: the Latin names and numbers apart, nothing lost", () => {
   assert.deepEqual(latinParts("المفتاح الرئيسي: البطارية (BAT)"), ["المفتاح الرئيسي: البطارية (", { ltr: "BAT" }, ")"]);
   assert.deepEqual(latinParts("مفتاح الإلكترونيات (AVIONICS BUS 1/BUS 2)").filter((p) => p.ltr), [{ ltr: "AVIONICS BUS 1/BUS 2" }]);
