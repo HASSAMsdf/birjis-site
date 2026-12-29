@@ -61,6 +61,7 @@ export const WORDS = {
   "هذا الجهاز لا يستطيع عرض القمرة ثلاثية الأبعاد الآن: تحتاج WebGL2، وهذا المتصفح لا يوفّره.": "This device cannot show the 3D cockpit now: it needs WebGL2, which this browser does not provide.",
   "الدروس تعمل بدونها.": "The lessons work without it.",
   "أعد المحاولة": "Try again",
+  "القمرة المرسومة": "The drawn cockpit",
   "افتح الدروس": "Open the lessons",
 
   // ---- main.js: the bar, the drawer, the scene

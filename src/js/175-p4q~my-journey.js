@@ -28,7 +28,7 @@ function dashHTML(){
     </div>
     <section class="dsec"><h4>خطة اليوم</h4>
       <div class="dgoal" role="group" aria-label="هدفك اليومي">${[1,2,3,5].map(n=>`<button type="button" class="chip" data-dgoal="${n}" aria-pressed="${STUDY.goal===n}">${n===1?"درس واحد":n===2?"درسان":n+" دروس"}</button>`).join("")}</div>
-      ${plan.length?`<ol class="dplan">${plan.map(([b,i])=>`<li><button type="button" data-dgo="${b}:${i}"><b>${LESSONS[b][i].ar}</b><small>${LBOOK[b].ar} · الدرس ${lesNo(b,i)}</small></button></li>`).join("")}</ol>`:`<p class="status">أكملت كل الدروس. ما شاء الله. راجع الأسئلة أو افتح الطيران وتدرّب.</p>`}
+      ${plan.length?`<ol class="dplan">${plan.map(([b,i])=>`<li><button type="button" data-dgo="${b}:${i}"><b>${LESSONS[b][i].ar}</b><small>${LBOOK[b].ar} · الدرس ${lesNo(b,i)}</small></button></li>`).join("")}</ol>`:`<p class="status">أكملت كل الدروس. ما شاء الله. راجع الأسئلة أو افتح القمرة وتدرّب.</p>`}
       ${due?`<p class="status">وبعدها راجع ${qN(due)} من أخطائك السابقة.</p>`:""}
     </section>
     ${weak.length?`<section class="dsec"><h4>نقاط تحتاج مراجعة</h4><div class="dchips">${weak.map(([b,n])=>`<button type="button" class="chip" data-dbook="${b}">${LBOOK[b].ar}: ${qN(n)}</button>`).join("")}</div></section>`:""}

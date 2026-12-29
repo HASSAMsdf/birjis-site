@@ -1,5 +1,7 @@
 # القطع الـ15 المتوقفة: شنو ينطلب من المالك (2026-12-29)
 
+> **بعد 2026-12-29:** انضافت 12 قطعة من هالقائمة. القائمة المحدّثة، وشنو لازم تبيّن كل صورة: [PARTS-NEEDS-PHOTO.md](PARTS-NEEDS-PHOTO.md).
+
 السبب لكل وحدة بـ`content/catalog/expansion.json`. الكتب: Illustrated Parts Catalog وMaintenance Manual, Model 172 Series (1996 and On)، وكتالوج قطع المحرك IO-360-L2A. الصورة لازم من 172S.
 
 | # | القطعة | بالإنجليزي | وين | المطلوب |

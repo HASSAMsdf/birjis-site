@@ -38,12 +38,13 @@ const CK3_TXT={
   nav:["القمرة","Cockpit"],
   hT:["قمرة سيسنا 172","Cessna 172 cockpit"],
   hP:["كل زر ومفتاح ومقبض فيها يعمل. تعرّف عليها وهي واقفة، ثم طِر بها من المقعد نفسه: مهمات بدرجات، ورحلة كاملة، وطيران حر.","Every button, switch and knob in it works. Get to know it on the ground, then fly it from the same seat: graded missions, a full flight and free flight."],
-  hA:["ادخل القمرة","Enter the cockpit"], hB:["طيران حر","Free flight"],
+  hA:["ادخل القمرة","Enter the cockpit"],
   tile:["استكشاف ومهمات وطيران","Explore, missions and flying"]};
 ilExtra(Object.keys(CK3_TXT).map(k=>CK3_TXT[k]));
 const ck3Meta=k=>{ const m=document.querySelector('meta[name="birjis-cockpit'+k+'"]'); return m&&m.content||""; };
 const ck3Src=()=>{ const o=window.BIRJIS_C172; return o?o.flight||"":ck3Meta(""); };
-const ck3Avail=()=>!!ck3Src();
+let ck3No3d=false;   /* this device cannot draw it, and the student took the drawn panel for this visit (the button on the page inside's own error screen) */
+const ck3Avail=()=>!ck3No3d&&!!ck3Src();
 const ck3On=()=>!C7_FLAT&&S.ac==="c172"&&ck3Avail();
 /* the 3D cockpit is the site's one cockpit: then «القمرة» is its one door, and the two tabs are not in the row (188 asks ck3Row) */
 const CK3_ONE=!C7_FLAT&&!JETS&&ck3Avail();
@@ -306,6 +307,9 @@ addEventListener("popstate",()=>{
 /* without the 3D cockpit (the flag, a copy that has no page for it) the same addresses, typed in the open app, open the old ones */
 addEventListener("hashchange",()=>{ const r=(C7_FLAT||!ck3Avail())&&ck3Hash(location.hash); if(r) ck3Open(r); });
 
+/* a landing in the cockpit fills the same four tasks of the levels as one in the old flight did (168 flyScore, 140 LV_MS), with its points */
+function ck3Landed(sink){ if(!(sink>=0)) return; try{ const t=Date.now(); lvMark("c7land:c172"); if(sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sink<300?10:sink<700?5:0)); }catch(e){ console.error(e); } }
+
 /* ---- what the frame says ---- */
 function ck3Go(to){   /* a link inside the cockpit to another page of the site */
   if(ck3FsOn()) ck3Full(false);   /* the browser shows nothing but the cockpit in its full screen */
@@ -347,7 +351,9 @@ addEventListener("message",e=>{
   else if(d.ev==="full"&&CK3.on) ck3Full(!!d.on);
   else if(d.ev==="exit"&&CK3.on) ck3Exit();
   else if(d.ev==="go"&&CK3.on) ck3Go(d.to);
-  /* "lost" (no WebGL): the page inside says it on its own screen */
+  else if(d.ev==="landed"&&CK3.on) ck3Landed(+d.sink);
+  else if(d.ev==="flat"&&CK3.on){ ck3No3d=true; ck3PlayOn(false); ck3Drop(); S.tab="ckpt"; renderTab(); }   /* the old panel of 186k: the same instruments, drawn */
+  /* "lost" (no WebGL): the page inside says it on its own screen, with the button that posts "flat" */
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar"); ck3Place(); });
@@ -356,12 +362,12 @@ document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar
 document.addEventListener("acct",()=>setTimeout(()=>{ const k=ck3Lock(), was=CK3.key, g=ck3Gate(); if(g!==CK3.gate){ CK3.gate=g; if(g&&CK3.on){ ck3Call("hide"); ck3Rest(); } else ck3Wake(); }
   if(CK3.on) ck3Load(); if(!CK3.fr||!k||k===was) return; CK3.key=k; if(!was) return; ck3Drop(); if(CK3.on){ ck3PlayOn(false); CK3.want=CK3.route||ck3Here(); ck3Load(); } },0));
 
-/* ---- the card on Home: a picture and the two ways in ---- */
+/* ---- the card on Home: a picture and the way in (one door: free flight is a tab inside) ---- */
 function ck3CardHTML(){ const pic=window.BIRJIS_C172?BIRJIS_C172.pic:ck3Meta("-pic");
-  return `<section class="uiSec ck3Home" aria-label="${CK3_TXT.hT[0]}"><article class="uiDay ck3Card">${pic?`<div class="uiDi"><img src="${esc(pic)}" alt="" width="640" height="320" decoding="async"></div>`:""}<div class="ck3T"><h3>${CK3_TXT.hT[0]}</h3><p>${CK3_TXT.hP[0]}</p><div class="ck3Btns"><button type="button" class="btn pri" data-ck3="explore">${CK3_TXT.hA[0]}</button><button type="button" class="btn" data-ck3="free">${CK3_TXT.hB[0]}</button></div></div></article></section>`; }
+  return `<section class="uiSec ck3Home" aria-label="${CK3_TXT.hT[0]}"><article class="uiDay ck3Card">${pic?`<div class="uiDi"><img src="${esc(pic)}" alt="" width="640" height="320" decoding="async"></div>`:""}<div class="ck3T"><h3>${CK3_TXT.hT[0]}</h3><p>${CK3_TXT.hP[0]}</p><div class="ck3Btns"><button type="button" class="btn pri" data-ck3="explore">${CK3_TXT.hA[0]}</button></div></div></article></section>`; }
 (function(){ const o=uiHomeMount;
   uiHomeMount=function(root){ o(root); if(C7_FLAT||!ck3Avail()) return; try{ const h=root.querySelectorAll(".uiHome>.uiSec")[0]; if(!h||root.querySelector(".ck3Home")) return; h.insertAdjacentHTML("afterend",ck3CardHTML());
-    root.querySelector(".ck3Home").addEventListener("click",e=>{ const b=e.target.closest("[data-ck3]"); if(b) ck3Open(b.dataset.ck3==="free"?{screen:"free"}:{view:"explore"}); }); }catch(e){ console.error(e); } };
+    root.querySelector(".ck3Home").addEventListener("click",e=>{ const b=e.target.closest("[data-ck3]"); if(b) ck3Open({view:"explore"}); }); }catch(e){ console.error(e); } };
 })();
 
 /* ---- an address that asks for the cockpit: opened as soon as the page's scripts have run (the other deep links wait, 186e) ---- */

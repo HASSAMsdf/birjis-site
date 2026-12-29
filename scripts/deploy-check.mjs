@@ -20,7 +20,7 @@ function files() {
   const HID = JSON.parse(fs.readFileSync(path.join(ROOT, "content/sections.json"), "utf8")).filter((s) => s.visible === false), RX = /A380|\b7[34]7\b|Boeing|Airbus|بوينغ|إيرباص/;
   for (const s of HID) { ok(!fs.existsSync(path.join(SITE, s.path)), `${s.path}/ is a hidden section and has a page`); ok(!rd("/sitemap.xml").includes(s.path + "/"), `${s.path}/ is hidden and is in the sitemap`); ok(rd("/_redirects").includes(s.path + "/*"), `${s.path}/ is hidden and its old links lead nowhere`); }
   if (HID.length) { ok(!RX.test(rd("/").split("</head>")[0].replace(/<style>[\s\S]*?<\/style>/g, "")), "the app's head names a hidden aircraft"); ok(!RX.test(rd("/manifest.webmanifest")), "the manifest names a hidden aircraft"); }
-  for (const p of [...BASE, "/404.html", "/error.html", "/sw.js", "/_headers", "/_redirects", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/logo.png"]) ok(has(p), `${p} is missing or empty`);
+  for (const p of [...BASE, "/404.html", "/error.html", "/sw.js", "/_headers", "/_redirects", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/flight.webmanifest", "/logo.png"]) ok(has(p), `${p} is missing or empty`);
   if (fails.length) return;
   // the app's page: whole, every script compiles, and the line that says "I started" is the last one
   const home = rd("/"), inl = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);

@@ -79,7 +79,7 @@ async function claude(b) {
     await way(pg, at, 'navigation in the middle of a flight: as it was left', () => pg.click('#g-ck'), { view: 'fly' }, '#c172-fly-lineup', 'fly');
     await way(pg, at, 'setTab("ckpt")', E(() => setTab('ckpt')), { view: 'explore' }, '#c172-cockpit', 'ckpt', 'amm');
     await way(pg, at, 'card «ادخل القمرة»', press('[data-ck3="explore"]'), { view: 'explore' }, '#c172-cockpit', 'ckpt');
-    await way(pg, at, 'card «طيران حر»', press('[data-ck3="free"]'), { screen: 'free' }, '#c172-free', 'ckpt');
+    await way(pg, at, 'ck3Open({screen:"free"})', E(() => ck3Open({ screen: 'free' })), { screen: 'free' }, '#c172-free', 'ckpt');
     await way(pg, at, 'navigation after another tab inside: as it was left', () => pg.click('#g-ck'), { screen: 'free' }, '#c172-free', 'ckpt');
     const uih = await pg.evaluate(() => { setTab('home'); return ['go:ckpt', 'ck:free'].map((k) => document.querySelectorAll(`[data-uih="${k}"]`).length); }); ok(uih[0] >= 1, `${at} Home's own tile is there: ${uih}`);
     for (let i = 0; i < uih[0]; i++) await way(pg, at, `Home tile go:ckpt ${i + 1}`, E((i) => document.querySelectorAll('[data-uih="go:ckpt"]')[i].click(), i), { view: 'explore' }, '#c172-cockpit', 'ckpt');

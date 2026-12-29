@@ -502,14 +502,14 @@ ${logMsg && `<p class="fl-log-warn" role="alert">${logMsg}</p>`}${startMsg}${bod
   lastSub = key;
 }
 // «أعد المحاولة» of a scene that could not be drawn, or was lost: the same place and view again (ق206)
-function bindRetry() { root.querySelector("[data-retry]")?.addEventListener("click", () => show(retryTo.r, { ...retryTo.o, push: !EMBED, gesture: true })); }
+function bindRetry() { root.querySelector("[data-flat]")?.addEventListener("click", () => post("flat")); root.querySelector("[data-retry]")?.addEventListener("click", () => show(retryTo.r, { ...retryTo.o, push: !EMBED, gesture: true })); }
 // This device cannot show the cockpit, or its drawing was lost: said simply, with a second try and the way to the lessons
 function noGL(why, to = {}) {
   const r = { view: to.view || "explore", start: to.start || undefined, mission: to.mission || undefined };
   const text = why === "lost" ? "توقّف الرسم ثلاثي الأبعاد على هذا الجهاز (فُقد سياق <bdi>WebGL</bdi>)." + (r.mission ? (to.attempt ? " المحاولة التي انقطعت لم تُقيَّم." : "") + " «أعد المحاولة» يبدأ المهمة نفسها من أولها." : r.start && r.view === "fly" ? " «أعد المحاولة» يبدأ الرحلة نفسها من أولها." : "")
     : why === "init" ? "تعذّر تشغيل القمرة ثلاثية الأبعاد على هذا الجهاز."
     : "هذا الجهاز لا يستطيع عرض القمرة ثلاثية الأبعاد الآن: تحتاج <bdi>WebGL2</bdi>، وهذا المتصفح لا يوفّره.";
-  startMsg = `<div class="err fl-nogl" role="alert" data-why="${esc(why)}"><p>${text} الدروس تعمل بدونها.</p><div class="toolbar"><button type="button" class="btn" data-retry>أعد المحاولة</button><a class="btn ghost" href="/c172/lessons/" data-lessons>افتح الدروس</a></div></div>`;
+  startMsg = `<div class="err fl-nogl" role="alert" data-why="${esc(why)}"><p>${text} الدروس تعمل بدونها.</p><div class="toolbar"><button type="button" class="btn" data-retry>أعد المحاولة</button>${EMBED ? `<button type="button" class="btn ghost" data-flat>القمرة المرسومة</button>` : ""}<a class="btn ghost" href="/c172/lessons/" data-lessons>افتح الدروس</a></div></div>`;
   retryTo = { r, o: { attempt: to.attempt, aids: to.aids } };
   renderStart();
   try { root.querySelector("[data-retry]").focus({ preventScroll: true }); root.scrollIntoView({ block: "start" }); } catch {}
@@ -1357,7 +1357,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // a landing the watcher closed (sim/landing.js): the aircraft was in the air, came down and stands
   function landed(L) {
     S.landed = L;
-    if (L.safe) post("landed", { sink: Math.round(L.sink_fps * FPM_PER_FPS) });
+    if (!L.why.includes("off_runway")) post("landed", { sink: Math.round(L.sink_fps * FPM_PER_FPS) });
     if (S.mis) return;   // a mission's own stages go on, and its debrief tells the landing
     S.db = { kind: L.safe ? "free" : "unsafe", landing: L };
     endCard({ kind: S.db.kind, landing: L, saved: freeLogSave(), canGoOn: true });
