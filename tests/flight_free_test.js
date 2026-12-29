@@ -202,7 +202,9 @@ let LAST_ERRS = [];
     const th2 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']);
     ok(th2 < th1 - 0.1, `${tag} F2 held: throttle back to ${r1(th2, 100)}`);
     // the player acted: back at idle, LOW VOLTS comes on again and is told
-    const told = await pg.waitForFunction(() => { const t = document.querySelector('.fl-toast'); return t && 'on' in t.dataset && /LOW VOLTS/.test(t.textContent); }, null, { timeout: 12000 }).then(() => true, () => false);
+    // counted in the aircraft's own time (6 s of it): without a graphics card the flight runs several times slower than the clock on the wall
+    const t0 = await ev(pg, () => window.__sim.state().t);
+    const told = await pg.waitForFunction((t0) => { const t = document.querySelector('.fl-toast'); return t && 'on' in t.dataset && /LOW VOLTS/.test(t.textContent) ? 'told' : window.__sim.state().t - t0 > 6 ? 'late' : false; }, t0, { timeout: 120000, polling: 'raf' }).then(async (h) => (await h.jsonValue()) === 'told', () => false);
     const q1 = await ev(pg, () => ({ quiet: window.__flight.state().fly.quiet, rpm: window.__flight.sys.out.eng.rpm })), qt1 = await toastNow();
     ok(told && !q1.quiet, `${tag} after the player's keys, back at idle (${r1(q1.rpm, 1)} RPM): the toast «${qt1.text}»`);
 
