@@ -43,11 +43,10 @@ const VARY = "varying vec3 vHz;varying vec2 vPs;";
 
 const TERRAIN = `{
 vec2 w=vPs+uOrg;float fp,ld=lodOf(vPs,fp)-.6;
-vec4 nB=NZ(mat2(.8,.6,-.6,.8)*w,.0057),nA=vec4(.5),nC=nA;
 #ifdef LOW
-if(fp<3.)nC=mix(NZ(mat2(.6,-.8,.8,.6)*w,.067),nC,smoothstep(1.5,3.,fp));if(fp>1.)nA=mix(nA,NZ(w,.00041),smoothstep(1.,4.,fp));
+vec4 nB=texture2D(uNz,mat2(.8,.6,-.6,.8)*w*.0057,-1.5),nA=vec4(.5),nC=nA;if(fp<3.)nC=mix(NZ(mat2(.6,-.8,.8,.6)*w,.067),nC,smoothstep(1.5,3.,fp));if(fp>1.)nA=mix(nA,NZ(w,.00041),smoothstep(1.,4.,fp));
 #else
-if(fp<8.)nC=NZ(mat2(.6,-.8,.8,.6)*w,.067);nA=NZ(w,.00041);
+vec4 nB=NZ(mat2(.8,.6,-.6,.8)*w,.0057),nA,nC=vec4(.5);if(fp<8.)nC=NZ(mat2(.6,-.8,.8,.6)*w,.067);nA=NZ(w,.00041);
 #endif
 vec2 s=stOf(vPs);
 vec3 c=diffuseColor.rgb;float lf=vFw,wet=0.;

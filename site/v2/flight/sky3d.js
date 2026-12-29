@@ -27,17 +27,18 @@ export function createSky({ quality, U, own }) {
     name: "sky", side: THREE.BackSide, depthWrite: false, fog: false, uniforms: V,
     // at the far plane and drawn after the ground: only the pixels that the ground leaves free are painted
     vertexShader: "varying vec3 vD;void main(){vD=(modelMatrix*vec4(position,0.)).xyz;gl_Position=(projectionMatrix*modelViewMatrix*vec4(position,1.)).xyww;}",
-    // the colours are the screen's own (sRGB): the haze of the ground is mixed there too
+    // the colours are the screen's own (sRGB): the haze of the ground is mixed there too. The clouds are read outside any branch with
+    // the hardware's own mip level: a level worked out per pixel costs a third of the sky again in software drawing
     fragmentShader: `${low ? "#define LOW\n" : ""}uniform sampler2D uNz;uniform vec3 uZen;uniform vec4 uGlow;uniform vec4 uDisc;uniform vec4 uCloud;uniform vec3 uEye;uniform vec2 uBand;varying vec3 vD;
 ${HAZE_GLSL}
 void main(){vec3 d=normalize(vD);float y=d.y,px=max(fwidth(y),1e-5);vec3 hz=hazeSky(d);
 float up=max(y,0.);vec3 c=mix(hz,uZen,sqrt(up));float mu=dot(d,uSunD),m1=max(mu,0.),m6=m1*m1*m1;m6*=m6;float m7=m6*m1,m48=m6*m6;m48*=m48;m48*=m48;float m384=m48*m48;m384*=m384;m384*=m384;
-if(y>.012){float H=max(uCloud.x-uEye.y,800.)/uCloud.y,l=max(log2(px*H*256./(y*sqrt(y))),0.);vec2 q=uEye.xz/uCloud.y+d.xz/y*H;
-vec4 N=textureLod(uNz,q*vec2(1.,2.3),l+.6);float n=N.g,b=N.b;
+{float H=max(uCloud.x-uEye.y,800.)/uCloud.y;vec2 q=uEye.xz/uCloud.y+d.xz/max(y,.012)*H;
+vec4 N=texture2D(uNz,q*vec2(1.,2.3),.6);float n=N.g,b=N.b;
 #ifdef LOW
 n=n*.78+N.a*.14+N.r*.08;
 #else
-vec4 M=textureLod(uNz,mat2(.8,.6,-.6,.8)*q*vec2(2.7,4.9),l+1.9);n=n*.55+M.g*.3+M.a*.09+M.r*.06;b=textureLod(uNz,q*.31,l).b;
+vec4 M=texture2D(uNz,mat2(.8,.6,-.6,.8)*q*vec2(2.7,4.9),1.9);n=n*.55+M.g*.3+M.a*.09+M.r*.06;b=texture2D(uNz,q*.31).b;
 #endif
 float a=smoothstep(uCloud.w,uCloud.w+.4,n+.55*(b-.5))*smoothstep(.012,.2,y)*uCloud.z;
 c=mix(c,mix(vec3(max(max(c.r,c.g),c.b)),uGlow.rgb,.62+.3*m6),a);}
