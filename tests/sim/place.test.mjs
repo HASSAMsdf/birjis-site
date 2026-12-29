@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createLayout } from "../../site/v2/flight/layout.js";
 import { flyFrame, flyGeom, handZones } from "../../site/v2/flight/flyframe.js";
-import { besideStand, floatBox, stripRoom, sheetRoom, footSpot, latinParts } from "../../site/v2/flight/place.js";
+import { besideStand, heldWords, floatBox, stripRoom, sheetRoom, footSpot, latinParts } from "../../site/v2/flight/place.js";
 
 const J = (p) => JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8"));
 const geom = flyGeom(createLayout(makeParams(J("data/c172s-training-values.json")), J("data/cockpit-controls.json"), { variant: "2023+" }));
@@ -89,4 +89,17 @@ test("the way back to the seat stands where it covers the least of what was enla
   const row = [120, 210, 300, 390, 480].map((x) => ({ x, y: 280, w: 60, h: 50 })), e = footSpot({ ...B, rects: row });
   assert.ok(row.every((r) => !over(box(e), r)), `the free end of a row: ${e}`);
   for (const x of [d, e]) assert.ok(box(x).x >= 8 && box(x).x + 126 <= 836, "on the stage");
+});
+
+test("held: the hint's card stands beside the compass and the indicator where the stage has the room, as near the middle as they let it", () => {
+  const card = 460, at = (w, q) => [q.a, w - q.b];
+  // a wide stage, the two right of the middle (1280x800 from the seat), then left of it (the drawer open pushes nothing over)
+  const r = heldWords(1280, { x: 807, w: 119 }), L = at(1280, r);
+  assert.ok(L[1] <= 807 - 8 + 1e-6 && Math.abs(L[1] - L[0] - card) < 1e-6 && L[0] > 0, JSON.stringify(L));
+  const l = at(1280, heldWords(1280, { x: 420, w: 119 }));
+  assert.ok(l[0] >= 539 + 8 - 1e-6 && Math.abs(l[1] - l[0] - card) < 1e-6 && l[1] < 1280, JSON.stringify(l));
+  // clear of the middle already, no room on either side (an upright phone), nothing shown: as it was
+  assert.equal(heldWords(1280, { x: 1000, w: 119 }), null);
+  assert.equal(heldWords(390, { x: 313, w: 77 }), null);
+  assert.equal(heldWords(1280, null), null);
 });

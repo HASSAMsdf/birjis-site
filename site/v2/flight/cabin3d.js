@@ -224,6 +224,6 @@ export function buildCabin({ L, group, G, mats }) {
   const add = (g, mat, name) => { const m = new THREE.Mesh(G(g.geometry()), mat); m.name = name; group.add(m); return m; };
   const mShell = add(shell, mats.cabin, "cabin"), mFit = add(fit, mats.cabin, "cabin-furniture"), mGlass = add(glass, mats.glass, "glass");
   mGlass.renderOrder = 2; mFit.renderOrder = 1; mShell.renderOrder = 2;   // what hides the walls first: their hidden parts are not shaded
-  mFit.castShadow = mFit.receiveShadow = mShell.receiveShadow = true;
+  mats.casts(mFit); mFit.receiveShadow = mShell.receiveShadow = true;
   return { shell: mShell, furniture: mFit, glass: mGlass };
 }

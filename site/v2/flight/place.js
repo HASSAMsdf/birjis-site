@@ -9,6 +9,7 @@
 //   stripRoom(f, boxes) → { x, y, w, h }   the panel between the windshield's edge and the displays, between the controls beside it
 //   standOf(f, onGlare) → { x, y, w, h }   where the compass and the indicator beside it stand in that strip (glaretop.js, as this frame shows them)
 //   besideStand(s, box) → { x, w }   the part of the strip beside them for the words: the wider one, or all of it where even that is too narrow to read in
+//   heldWords(w, b) → { a, b } | null   the margins that keep a card of the words beside them in a held view (b = their box on a stage w wide)
 //   sheetRoom(f, boxes) → { x, y, w, h, at, room }   the mixture's sheet: in that strip on the side of «الخليط», or where the strip is
 //        too low for it over the levers beside the displays. room = the sheet's shape (flight.css [data-room]): "row" (its words beside the slider), "col"
 //        (over it), "stack" (the slider on a line of its own); "lean" = no words at the slider's ends, "snug" = the bare height
@@ -59,6 +60,17 @@ export function besideStand(s, b, need = WORDS_W) {
   if (!b || b.x >= s.x + s.w || b.x + b.w <= s.x) return { x: s.x, w: s.w };
   const left = b.x - s.x, right = s.x + s.w - b.x - b.w;
   return Math.max(left, right) < need ? { x: s.x, w: s.w } : left >= right ? { x: s.x, w: left } : { x: b.x + b.w, w: right };
+}
+// the card in the middle of the stage's top (flight.css .fl-mstack) moves aside as little as clears them; null where it is clear of
+// them already, or where neither side of them holds it whole (an upright phone: there it stands above them)
+const WORDS_MAX = 460;   // UI: the widest the words get (flight.css .fl-mstack max-inline-size)
+export function heldWords(w, b) {
+  const W = WORDS_MAX + 2 * GAP, x0 = (w - W) / 2;
+  if (!b || b.x >= x0 + W || b.x + b.w <= x0) return null;
+  const q = besideStand({ x: 0, w }, b, W);
+  if (q.w === w) return null;
+  const x = q.x ? q.x : q.w - W;
+  return { a: x + GAP, b: w - x - W + GAP };
 }
 const SHEET_H = { row: 94, col: 116, stack: 164 }, EASY = 28;   // UI: the sheet's bare height in each shape, and what its usual spaces add
 const KEEP = ["yoke", "rudder", "brakeL", "brakes", "brakeR"];   // what the sheet never covers: at the moment the parking brake is let go the feet are on the brakes

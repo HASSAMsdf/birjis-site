@@ -218,7 +218,7 @@ export function createCockpit(opts = {}) {
   for (const [name, k] of Object.entries(kinds)) {
     const d = kindDefs[name]; k.geo = G(d.geo()); k.pos = G(posOnly(k.geo));
     if (d.uv) k.geo.setAttribute("uvRect", new THREE.InstancedBufferAttribute(new Float32Array(k.n * 4), 4));
-    k.mesh = new THREE.InstancedMesh(k.geo, d.mat(), k.n); k.mesh.name = "ck-" + name; k.mesh.frustumCulled = false; k.mesh.receiveShadow = true; k.mesh.castShadow = ["yoke", "cord", "pedal", "shaft"].includes(name);
+    k.mesh = new THREE.InstancedMesh(k.geo, d.mat(), k.n); k.mesh.name = "ck-" + name; k.mesh.frustumCulled = false; k.mesh.receiveShadow = true; if (["yoke", "cord", "pedal", "shaft"].includes(name)) mats.casts(k.mesh);
     k.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     for (let i = 0; i < k.n; i++) k.mesh.setColorAt(i, new THREE.Color(1, 1, 1));
     group.add(k.mesh);

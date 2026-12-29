@@ -73,7 +73,7 @@ import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
 import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
 import { createSpot } from "./spot.js";
-import { floatBox, stripRoom, standOf, besideStand, sheetRoom, footSpot, latinParts } from "./place.js";
+import { floatBox, stripRoom, standOf, besideStand, heldWords, sheetRoom, footSpot, latinParts } from "./place.js";
 import { createI18n } from "./i18n.js";
 
 const P = makeParams(VALUES);
@@ -231,6 +231,8 @@ let PAID = false, GATED = false, GATE = null;   // GATED: the sign-in answer is 
 let variant = VARIANTS.includes(store.get(VAR_KEY)) ? store.get(VAR_KEY) : "2023+";
 let C = null;            // the open scene, or null (the start page, or the app's frame before its first show())
 let WISH = null;         // a route that needs the section, waiting for the sign-in answer: the newest one only
+// the 3D library's table for its standard materials: one texture for the whole page, on the graphics card until somebody frees it
+const freeTable = (r, groups) => { let t = null; for (const g of groups) if (g) g.traverse((o) => { const m = o.material; if (!t && m && m.isMeshStandardMaterial) t = (r.properties.get(m).uniforms || {}).dfgLUT?.value || null; }); if (t) t.dispose(); };
 let lastLeave = null;    // { start, end, same } renderer.info.memory around the last scene
 let pushed = false;      // the scene's history entry is ours
 const root = document.getElementById("flight");
@@ -2023,8 +2025,19 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       const q = besideStand({ x: l, w: w - r - l }, S.stand, long ? undefined : 150); l = q.x; r = w - q.x - q.w;
       a = l + 8; b = r + 8;
     }
+    // held, from the seat: the hint's card beside the compass and the indicator, placed anew with the stage's size (not while the view turns)
+    let side = null;
+    if (y == null && S.view !== "fly" && rig.preset === "eye" && !hintEl.hidden) {
+      const k = `${w}x${h}`;
+      if (S.heldAt !== k && !rig.moving) {
+        S.heldAt = k;
+        const q = S.rects().filter((r) => r.visible && cockpit.layout.onGlare[r.id]), x = Math.min(...q.map((r) => r.x));
+        S.heldSide = q.length ? heldWords(w, { x, w: Math.max(...q.map((r) => r.x + r.w)) - x }) : null;
+      }
+      side = S.heldSide; if (side) ({ a, b } = side);
+    }
     wordsEl.classList.toggle("off", off);
-    const sig = y == null ? "" : `${y}px ${Math.round(b)}px ${Math.round(a)}px`, room = y != null ? s.y + s.h - y : f ? f.horizon - 8 : null;
+    const sig = y == null && !side ? "" : `${y ?? 8}px ${Math.round(b)}px ${Math.round(a)}px`, room = y != null ? s.y + s.h - y : f ? f.horizon - 8 : null;
     if (sig !== S.wordsAt) {
       S.wordsAt = sig; S.wordsOld = true;
       const [top, start, end] = sig.split(" ");
@@ -2202,6 +2215,7 @@ function leave({ fromHistory = false, lost = false } = {}) {
   try { S.ui.destroy(); } catch {}
   try { S.modes.destroy(); } catch {}
   try { S.rig.dispose(); } catch {}
+  try { freeTable(S.renderer, [S.cockpit.group, S.ext && S.ext.group]); } catch {}
   try { S.cockpit.dispose(); } catch {}
   try { S.nose.dispose(); } catch {}
   try { S.displays.dispose(); } catch {}

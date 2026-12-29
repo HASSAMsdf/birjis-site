@@ -1557,12 +1557,15 @@ async function mfdChk(pg) {
     }
     // the near sheets with the longest names (the eye view): no tile shows an English name as its legend, and no tile name is cut (a
     // two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»). The audio jack and the outlet stand on the pedestal (Figure 7-2 items 16
-    // and 17), away from the switches: on a wider screen each has a button of its own from the seat, or a sheet too short for tiles
+    // and 17), away from the switches: on a wider screen each has a button of its own from the seat, or a sheet too short for tiles, and the
+    // jack lies under the stage's lower edge at some sizes (its own view shows it): not tapped there
     {
-      const seen = [], alone = [], bad = [], NAMES = ['aux_jack', 'outlet_12v', 'fuel_pump', 'alt_static'];
+      const seen = [], alone = [], under = [], bad = [], NAMES = ['aux_jack', 'outlet_12v', 'fuel_pump', 'alt_static'];
       for (const id of NAMES) {   // each tapped at its own place from the seat: the sheet lists what is near the tap
         await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye')); await pu.waitForTimeout(200);
-        const p = (await targets(pu, id)).sort((a, b) => b.ids.length - a.ids.length)[0]; if (!p) continue;
+        const off = await pu.evaluate((id) => { const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), r = window.__flight.rects().find((q) => q.id === id); return !r || !r.visible || r.y + r.h / 2 > L.height - 1; }, id);
+        const ts = await targets(pu, id), p = ts.find((q) => q.own) || (off ? ts.sort((a, b) => (b.kind === 'one') - (a.kind === 'one'))[0] : null);
+        if (!p) { if (off) under.push(id); else bad.push({ id, own: 'no button at its own place' }); continue; }
         if (p.kind === 'one') { alone.push(id); continue; }
         if (o.touch) await pu.touchscreen.tap(p.x, p.y); else await pu.mouse.click(p.x, p.y); await pu.waitForTimeout(300);
         const t = await pu.evaluate(() => {
@@ -1573,7 +1576,7 @@ async function mfdChk(pg) {
         });
         if (t.some((x) => x.id === id)) seen.push(id); else if (!t.length && (((await st(pu)).sheet) || []).includes(id)) alone.push(id); bad.push(...t.filter((x) => x.en || x.cut || !(x.l || x.n)));
       }
-      ok(seen.length >= 1 && seen.length + alone.length === NAMES.length && !bad.length, `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${seen.join(', ')}; with no tiles: ${alone.join(', ') || 'none'}) ${JSON.stringify(bad.slice(0, 4))}`);
+      ok(seen.length >= 1 && seen.length + alone.length + under.length === NAMES.length && !under.some((x) => x !== 'aux_jack') && !bad.length, `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${seen.join(', ')}; with no tiles: ${alone.join(', ') || 'none'}; under the edge: ${under.join(', ') || 'none'}) ${JSON.stringify(bad.slice(0, 4))}`);
       await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye'));
     }
     // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)

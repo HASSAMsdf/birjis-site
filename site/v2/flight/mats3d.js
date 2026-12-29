@@ -11,6 +11,7 @@
 //   mats.setTime("day" | "dusk" | "night")   world.js TIMES: the same sky, sun and ground light as outside
 //   mats.sun(kin) → true when the sun moved enough in the cabin to draw again (one cheap call a frame)
 //   mats.shadow(on), mats.stale()   the cabin's shadow map on or off; what casts it moved
+//   mats.casts(mesh)   this mesh casts a shadow
 //
 // The light in the cabin. Three plain things, the same for every surface and every lane's parts, because all are read from the place in
 // the cockpit frame, not from the vertices:
@@ -260,6 +261,9 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
   const mid = new THREE.Vector3(0, 0.6, 0.75); sun.target.position.copy(mid);
   function lights(group) { group.add(hemi, sun, sun.target); return { hemi, sun }; }
   let shadowOn = false;
+  // what casts a shadow does it in a depth material of ours: the library's own lives as long as its renderer, and could not be freed with the cockpit
+  const depth = high ? new THREE.MeshDepthMaterial() : null;
+  const casts = (m) => { m.castShadow = true; if (depth) m.customDepthMaterial = depth; };
   function shadow(on) {
     shadowOn = !!(on && high); sun.castShadow = shadowOn; if (!shadowOn) return;
     const s = sun.shadow, k = s.camera; s.mapSize.set(SHADOW_PX, SHADOW_PX); k.left = k.bottom = -1.15; k.right = k.top = 1.15; k.near = 0.1; k.far = 4; s.bias = -0.0012; s.normalBias = 0.006; s.radius = 3; s.autoUpdate = false; s.needsUpdate = true; k.updateProjectionMatrix();
@@ -309,6 +313,6 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
   }
   const bezels = (rects) => { rects.slice(0, 6).forEach((r, i) => U.ckBez.value[i].set(...r)); for (let i = rects.length; i < 6; i++) U.ckBez.value[i].set(9, 9, 0.01, 0.01); };
   dir.copy(U.ckSun.value); setTime("day");
-  return { level, high, cabin, glass, part, panel, screen, lights, shadow, stale, setTime, sun: sunOf, bezels, setRenderer(r) { renderer = r; if (high) { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; shadow(true); } makeEnv(); for (const m of all) if (m.isMeshStandardMaterial) m.envMapIntensity = CABIN_LIGHT[time][2]; },
-    dispose() { if (envRT) envRT.dispose(); if (sun.shadow.map) sun.shadow.map.dispose(); } };
+  return { level, high, cabin, glass, part, panel, screen, lights, shadow, casts, stale, setTime, sun: sunOf, bezels, setRenderer(r) { renderer = r; if (high) { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; shadow(true); } makeEnv(); for (const m of all) if (m.isMeshStandardMaterial) m.envMapIntensity = CABIN_LIGHT[time][2]; },
+    dispose() { if (depth) depth.dispose(); if (envRT) envRT.dispose(); if (sun.shadow.map) sun.shadow.map.dispose(); } };
 }
