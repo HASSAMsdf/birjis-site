@@ -70,6 +70,10 @@ test("the drawer's views: one a row; the halves side by side, the left one in th
   assert.ok(/dir="ltr" data-n="2"/.test(h));
   assert.deepEqual([...h.matchAll(/data-preset="panel" data-part="(\d)"[^>]*data-col="(\d)"/g)].map((x) => [x[1], x[2]]), [["0", "1"], ["1", "2"]]);
   assert.equal(bare(h), "eyepanel: اليسارpanel: اليمين");
+  // a half cut again on a small screen: two columns all the same, its two pieces under each other
+  const k = viewRowsHTML([[["x", 0], ["y", 0]], [["x", 0], ["y", 1]], [["x", 1]]].map((path, part) => ({ name: "panel", part, parts: 3, path })), { base, word });
+  assert.ok(/data-n="2"/.test(k) && !/data-n="3"/.test(k));
+  assert.deepEqual([...k.matchAll(/data-col="(\d)"/g)].map((x) => x[1]), ["1", "1", "2"]);
 });
 
 test("the simple flight of before: one line under the starts, only where the app around the page has it, and open without a code as before", () => {

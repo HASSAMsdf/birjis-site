@@ -341,6 +341,15 @@ export function createModes(o = {}) {
     }
     const h = HS[QZ.ids[QZ.i]];
     box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${bidi(h.name_ar)}؟</h3><p class="muted fl-qz-en" dir="ltr" lang="en">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
+    inSight(box.querySelector("p"));
+  }
+  // in a low drawer (a phone on its side) the answer, then the next question, comes in sight; nothing moves where all of it is seen
+  function inSight(el) {
+    try {
+      const p = box.closest(".fl-dbody"); if (!p || !el || !el.offsetHeight) return;
+      const r = p.getBoundingClientRect(), q = el.getBoundingClientRect();
+      if (q.bottom + 8 > r.bottom) p.scrollTop += Math.ceil(q.bottom + 8 - r.bottom); else if (q.top - 8 < r.top) p.scrollTop -= Math.ceil(r.top - q.top + 8);
+    } catch {}
   }
   // the same badge rule and key as embed.js (birjis-v2-progress, "cockpit_master" at 9 or more)
   function badge() {
@@ -357,6 +366,7 @@ export function createModes(o = {}) {
     if (!ok) { light("no", [id]); if (right[0]) go(right[0]); }   // the right one is lit in green, and brought into view
     if (ok) QZ.score++;
     if (out) out.innerHTML = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${bidi(HS[need].name_ar)}`;
+    inSight(out);
     QZ.i++;
     QZ.wait = true;
     fb();

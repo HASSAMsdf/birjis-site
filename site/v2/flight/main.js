@@ -1016,7 +1016,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (r.height && (r.top < q.top || r.bottom > q.bottom)) box.scrollTop += r.top < q.top ? r.top - q.top - 6 : r.bottom - q.bottom + 6;
   };
   // in flight, outside the seat (the chase or tower camera) no view of the cockpit is pressed
-  const syncPresets = () => { const seat = !S.extcam || S.extcam.mode === "cockpit"; for (const b of preBtns) { const v = String(seat && b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) { b.setAttribute("aria-pressed", v); if (v === "true") reveal(b); } } };
+  const syncPresets = () => { const seat = !S.extcam || S.extcam.mode === "cockpit"; for (const b of preBtns) { const v = String(seat && b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) { b.setAttribute("aria-pressed", v); if (v === "true" && (!S.modes || S.modes.name === "explore")) reveal(b); } } };   // in the other modes the drawer shows the mode's own words: an answer of «أين الجهاز؟» moves the camera, not the question out of sight
   S.off.push(rig.onChange((ev) => { S.relayout = true; S.dirty = true; if (ev.phase === "end") placeDock(); if (ev.phase === "resize") renderPresets(); if (ev.phase === "start" || ev.phase === "resize") syncPresets(); }));
   renderPresets();
   syncPresets();

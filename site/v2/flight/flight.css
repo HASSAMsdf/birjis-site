@@ -94,7 +94,7 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-place .btn{min-block-size:44px;padding-block:6px;padding-inline:8px;font-size:14px;line-height:1.35}
 .fl-dh{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:600}
 .fl-presets{display:grid;gap:6px}
-.fl-prow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.fl-prow{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row dense;gap:6px}
 .fl-near{margin-block-start:10px}.fl-near .fl-pre{font-size:20px;line-height:1}
 .fl-oldfly{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-block-start:20px;padding-block-start:12px;border-block-start:1px solid var(--line)}.fl-oldfly p{margin:0}
 .fl-near,.fl-prow[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}

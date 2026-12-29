@@ -68,6 +68,7 @@ export function viewRowsHTML(views, { base, word }) {
   return rows.map((r) => {
     if (r.length < 2) return `<div class="fl-prow">${btn(r[0], esc(base(r[0])))}</div>`;
     const col = (v) => { const c = (v.path || [])[0]; return c && c[0] === "x" ? c[1] + 1 : 0; };
-    return `<div class="fl-prow" dir="ltr" data-n="${r.length}">${r.map((v) => btn(v, `<span class="fl-pre-t" dir="rtl"><span class="fl-pre-n">${esc(base(v))}</span><span class="fl-sr">: </span><span class="fl-pre-h">${esc(word(v))}</span></span>`, col(v) ? ` data-col="${col(v)}"` : "")).join("")}</div>`;
+    const n = r.every(col) ? 2 : r.length;   // halves cut again on a small screen stand under each other in their own column: every button keeps its size
+    return `<div class="fl-prow" dir="ltr" data-n="${n}">${r.map((v) => btn(v, `<span class="fl-pre-t" dir="rtl"><span class="fl-pre-n">${esc(base(v))}</span><span class="fl-sr">: </span><span class="fl-pre-h">${esc(word(v))}</span></span>`, col(v) ? ` data-col="${col(v)}"` : "")).join("")}</div>`;
   }).join("");
 }
