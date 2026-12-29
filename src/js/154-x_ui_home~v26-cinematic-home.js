@@ -23,7 +23,9 @@ const UIS_CH={
 };
 /* what the two chapters say when the Cessna's 3D cockpit opens from them (186t) */
 const UIS_CK3=[["كل زر ومفتاح بمكانه ويعمل. تعلّم شنو يسوي كل جهاز قدامك، والطائرة واقفة على المدرج.","Every button and switch in its place, and working. Learn what each instrument in front of you does, with the aircraft standing on the runway."],
-  ["اقلع من المدرج واهبط بيدك من المقعد نفسه: مهمات بدرجات، وطيران حر، بريح وليل ونهار.","Take off from the runway and land by hand from the same seat: graded missions and free flight, with wind, by day and by night."]];
+  ["اقلع من المدرج واهبط بيدك من المقعد نفسه: مهمات بدرجات، ورحلة كاملة، وطيران حر، بريح وليل ونهار.","Take off from the runway and land by hand from the same seat: graded missions, a full flight and free flight, with wind, by day and by night."]];
+/* the buttons that lead to it, on the hero and in the two chapters: the words and the places of its card on Home */
+const uiSCk=()=>ck3On()?{in:["go:ckpt",CK3_TXT.hA[0]],fly:["ck:free",CK3_TXT.hB[0]],name:CK3_TXT.nav[0]}:{in:["go:ckpt","ادخل القمرة"],fly:["go:fly","ابدأ الطيران"],name:"قمرة القيادة"};
 ilExtra(UIS_CK3); ilExtra([["الراديو","Radio"],["المهمات","Missions"],["الطيران الحر","Free flight"],["الريح","Wind"]]);
 const UIS_LIST=[["hero","البداية"],["out","من الخارج"],["in","من الداخل"],["eng","المحرك"],["cock","قمرة القيادة"],["fly","الطيران"]];
 const uiSPhone=()=>matchMedia("(max-width:700px)").matches;
@@ -50,7 +52,7 @@ function uiStageHTML(){
   const last=uiLastLesson(), L=last&&LESSONS[last.b]&&LESSONS[last.b][last.i];
   const cont=L?`<button type="button" class="idCont" data-uih="lesson:${last.b}:${last.i}"><span><small>${last.cont?"تابع الدرس":"ابدأ درسك الأول"}</small><b>${esc(L.ar)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:"";
   const card=(k,no,t,p,tags,btns)=>`<section class="idCh" data-ch="${k}" aria-label="${t}"><div class="idCard"><span class="idNo">${no}</span><h3>${t}</h3><p>${p}</p><div class="idTags">${tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="idCta">${btns}</div></div></section>`;
-  const ck3=ck3On();
+  const ck3=ck3On(), ck=uiSCk();
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
@@ -61,7 +63,7 @@ function uiStageHTML(){
     <span class="idEy">BIRJIS · سيسنا 172 التفاعلية</span>
     <h2 class="idH">افتح الطائرة <em>قطعة قطعة</em></h2>
     <p class="idSub">نموذج ثلاثي الأبعاد لطائرة سيسنا 172، لطلبة الطيران. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
-    <div class="idCta">${go("go:parts","ابدأ الاستكشاف",true)}${go("go:fly","حلّق الآن")}</div>
+    <div class="idCta">${go("go:parts","ابدأ الاستكشاف",true)}${ck3?go(ck.in[0],ck.in[1]):go("go:fly","حلّق الآن")}</div>
     ${cont}
     <div class="idSt"><div><b data-uicnt="${parts}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div></div>
     <div class="idScroll" aria-hidden="true"><i></i><span>اسحب للأسفل</span></div>
@@ -69,10 +71,10 @@ function uiStageHTML(){
   ${card("out","01","من الخارج","دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحرك والعجلات. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.",["الأجنحة","الذيل","المحرك","العجلات"],go("go:parts","افتح المجسّم",true))}
   ${card("in","02","من الداخل","بضغطة وحدة تختفي الجلدة وتبين الهياكل والأنظمة تحتها: الأضلاع والخزانات والأنابيب والأسلاك. فكّك القطع وشوف مكان كل شي.",["الهيكل","الوقود","أسلاك التحكم","الكهرباء"],go("xray","داخل الطائرة",true))}
   ${card("eng","03","المحرك","قلب الطائرة: الأسطوانات والمكابس وعمود المرفق والمروحة. شغّل الحركات وتابع كيف يتحرك كل جزء ويشتغل مع غيره.",["الأسطوانات","المكابس","عمود المرفق","مروحة الطائرة"],go("eng","قطع المحرك",true))}
-  ${card("cock","04","قمرة القيادة",ck3?UIS_CK3[0][0]:"كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.",["الشاشات",ck3?"الراديو":"الأجهزة الكلاسيكية","الطيار الآلي","قوائم الفحص"],go("go:ckpt","ادخل القمرة",true))}
-  ${card("fly","05","حلّق بها",ck3?UIS_CK3[1][0]:"اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",ck3?["المهمات","الطيران الحر","الريح","الليل"]:["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
+  ${card("cock","04",ck.name,ck3?UIS_CK3[0][0]:"كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.",["الشاشات",ck3?"الراديو":"الأجهزة الكلاسيكية","الطيار الآلي","قوائم الفحص"],go(ck.in[0],ck.in[1],true))}
+  ${card("fly","05","حلّق بها",ck3?UIS_CK3[1][0]:"اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",ck3?["المهمات","الطيران الحر","الريح","الليل"]:["المطارات","المراقب الجوي","الطقس","الليل"],go(ck.fly[0],ck.fly[1],true))}
   </div>
-  <nav class="idRail" aria-label="فصول الصفحة">${UIS_LIST.map(([k,t])=>`<button type="button" data-idgo="${k}" aria-label="${t}"><i></i></button>`).join("")}</nav>
+  <nav class="idRail" aria-label="فصول الصفحة">${UIS_LIST.map(([k,t])=>`<button type="button" data-idgo="${k}" aria-label="${k==="cock"?ck.name:t}"><i></i></button>`).join("")}</nav>
   <div class="idDashTop" id="idDashTop"><span>لوحتك</span></div>`;
 }
 

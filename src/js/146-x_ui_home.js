@@ -46,7 +46,8 @@ function uiHomeHTML(){
   const cont=[];
   if(last&&L) cont.push(`<button type="button" class="uiRowC" data-uih="lesson:${last.b}:${last.i}"><span class="uiRi">${uiIcon.book}</span><span class="uiRt2"><small>${last.cont?"تابع الدرس":"ابدأ درسك"}</small><b>${esc(L.ar)}</b><em>${esc(LBOOK[last.b].ar)} · الدرس ${lesNo(last.b,last.i)}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   if(lp) cont.push(`<button type="button" class="uiRowC" data-uih="part:${lp}"><span class="uiRi uiRiImg">${thumb(lp)}</span><span class="uiRt2"><small>آخر قطعة فتحتها</small><b>${esc(PARTS[lp].ar)}</b><em>${esc(PARTS[lp].en||"")}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
-  cont.push(`<button type="button" class="uiRowC" data-uih="go:fly"><span class="uiRi">${uiIcon.fly}</span><span class="uiRt2"><small>تدرّب</small><b>جرّب الطيران بمنظور الطيار</b><em>إقلاع وهبوط واقتراب بسيناريوهات جاهزة</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
+  /* the cockpit's one door on Home is its card (186t) and one tile; without the 3D cockpit its row and two tiles are as they were */
+  if(!CK3_ONE) cont.push(`<button type="button" class="uiRowC" data-uih="go:fly"><span class="uiRi">${uiIcon.fly}</span><span class="uiRt2"><small>تدرّب</small><b>جرّب الطيران بمنظور الطيار</b><em>إقلاع وهبوط واقتراب بسيناريوهات جاهزة</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   return `${typeof uiStageHTML==="function"?uiStageHTML():""}<div class="uiHome">
   <section class="uiHero" aria-label="الترحيب">
     <div class="uiHeroTxt">
@@ -65,11 +66,12 @@ function uiHomeHTML(){
   </section>
   <p class="uiEduNote" role="note"><b>للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.</b></p>
   <section class="uiSec"><h3 class="uiH3">تابع</h3><div class="uiConts">${cont.join("")}</div></section>
-  <section class="uiSec"><h3 class="uiH3">ابدأ من هنا</h3><div class="uiQuick">
+  <section class="uiSec"><h3 class="uiH3">ابدأ من هنا</h3><div class="uiQuick${CK3_ONE?" uiQ5":""}">
     <button type="button" class="uiQ" data-uih="go:parts"><span class="uiQi">${uiIcon.part}</span><b>المجسّم ثلاثي الأبعاد</b><small>${TAB_HIDE.includes("mat")?"قطع وتفكيك":"قطع وتفكيك ومواد"}</small></button>
     <button type="button" class="uiQ" data-uih="go:learn"><span class="uiQi">${uiIcon.book}</span><b>الدروس</b><small>من الأساس للمتقدم</small></button>
-    <button type="button" class="uiQ" data-uih="go:fly"><span class="uiQi">${uiIcon.fly}</span><b>طيران</b><small>منظور الطيار</small></button>
-    <button type="button" class="uiQ" data-uih="go:ckpt"><span class="uiQi">${uiIcon.cockpit}</span><b>قمرة القيادة</b><small>كل زر بمكانه</small></button>
+    ${CK3_ONE?`<button type="button" class="uiQ" data-uih="go:ckpt"><span class="uiQi">${uiIcon.cockpit}</span><b>${CK3_TXT.nav[0]}</b><small>${CK3_TXT.tile[0]}</small></button>`
+    :`<button type="button" class="uiQ" data-uih="go:fly"><span class="uiQi">${uiIcon.fly}</span><b>طيران</b><small>منظور الطيار</small></button>
+    <button type="button" class="uiQ" data-uih="go:ckpt"><span class="uiQi">${uiIcon.cockpit}</span><b>قمرة القيادة</b><small>كل زر بمكانه</small></button>`}
     <button type="button" class="uiQ" data-uih="go:cam"><span class="uiQi">${uiIcon.cam}</span><b>كاميرا</b><small>صوّر قطعة واسأل</small></button>
     <button type="button" class="uiQ" data-uih="go:ask"><span class="uiQi">${uiIcon.chat}</span><b>اسأل ميسلون</b><small>المهندس المساعد</small></button>
   </div></section>
@@ -92,6 +94,7 @@ function uiHomeMount(root){
   root.addEventListener("click",e=>{
     const b=e.target.closest("[data-uih]"); if(!b) return; const p=b.dataset.uih.split(":"), k=p[0];
     if(k==="go") setTab(p[1]);
+    else if(k==="ck") ck3Open({screen:p[1]});   /* a tab inside the 3D cockpit */
     else if(k==="lesson") uiOpenLesson(p[1],p[2]);
     else if(k==="part"){ setTab("parts"); select(p[1]); }
     else if(k==="xray"){ setTab("parts"); if(!S.xray){ const x=document.getElementById("bXray"); if(x) x.click(); } }
@@ -151,6 +154,10 @@ function uiHomeMount(root){
 .uiGoI svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .uiQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:760px){.uiQuick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* five tiles: no empty place at the end of a row (two, two and one across; three and two; five) */
+body .uiQuick.uiQ5>:last-child{grid-column:1/-1}
+@media (min-width:700px){body .uiQuick.uiQ5{grid-template-columns:repeat(6,minmax(0,1fr))}body .uiQuick.uiQ5>*{grid-column:span 2}body .uiQuick.uiQ5>:nth-child(n+4){grid-column:span 3}}
+@media (min-width:1200px){body .uiQuick.uiQ5{grid-template-columns:repeat(5,minmax(0,1fr))}body .uiQuick.uiQ5>.uiQ:nth-child(n){grid-column:auto}}
 .uiQ{display:grid;gap:2px;justify-items:start;text-align:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--ink);box-shadow:var(--sh1);min-height:104px;align-content:start;transition:transform var(--dur1) var(--ease),box-shadow var(--dur1)}
 .uiQ:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 .uiQ:nth-child(1) .uiQi{background:linear-gradient(135deg,#6FB4FF,#2B6CB0)}
