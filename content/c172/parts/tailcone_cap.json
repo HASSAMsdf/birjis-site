@@ -1,0 +1,105 @@
+{
+ "id": "tailcone_cap",
+ "no": 173,
+ "section": 1,
+ "group": "Q",
+ "ata": "53",
+ "name_ar": "غطاء مؤخرة الجسم",
+ "name_en": "Tailcone cap",
+ "function_ar": "غطاء رقيق يسد نهاية الجسم من الخلف تحت الدفة، فلا يدخلها ماء ولا غبار ويخرج الهواء من خلفها بنعومة.",
+ "function_en": "A thin cap that closes the rear end of the body under the rudder, so water and dust stay out and the air leaves it smoothly.",
+ "description_ar": "غطاء مؤخرة الجسم (Tailcone cap, ATA 53) غطاء رقيق على آخر نقطة من الجسم، تحت الدفة. الجسم أنبوب يضيق نحو الذيل، وأي أنبوب مفتوح من طرفه يدخله الماء والغبار ويضطرب الهواء خلفه. الغطاء يسد هذا الطرف، ولا يحمل أحمال الذيل: يحملها الحاجز والقشرة أمامه. ولا تبحث عن ضوء عليه، فضوء الذيل الأبيض في هذه الطائرة على الدفة نفسها. وهذه القطعة هنا تقريبية، ومن حقك أن تعرف السبب: رسم الطائرة في دليلها يبيّن الجسم ينتهي بحافة قائمة وخلفها أسفل الدفة، ولم نجد نصاً يسمي غطاءً منفصلاً. خذ الفكرة، ثم انظر إلى طائرتك. وأهم ما يُفحص هو الفراغ بينه وبين الدفة، فالدفة تدور إلى الجهتين ولا يجوز أن يلمسها شيء. مثال من ساحة الوقوف: لامس باب الحظيرة مؤخرة الطائرة وترك خدشاً. لم يكتفِ الفني بالخدش. حرّك الدفة إلى آخرها في الجهتين ليتأكد أنها لا تحتك، ثم فحص الحاجز أمام الغطاء.",
+ "description_en": "The tailcone cap (ATA 53) is a thin cap on the last point of the body, under the rudder. The body is a tube that narrows toward the tail, and any tube that is open at its end lets in water and dust and disturbs the air behind it. The cap closes this end, and it does not carry the loads of the tail: the bulkhead and the skin ahead of it carry them. And do not look for a light on it, because the white tail light of this airplane is on the rudder itself. This part is approximate here, and you have a right to know why: the drawing of the airplane in its manual shows the body ending in an upright edge with the lower part of the rudder behind it, and we found no text that names a separate cap. Take the idea, then look at your airplane. The most important thing to inspect is the gap between it and the rudder, because the rudder turns to both sides and nothing may touch it. A ramp example: the hangar door touched the rear of the airplane and left a scratch. The technician did not stop at the scratch. He moved the rudder fully to both sides to make sure that it did not rub, then he inspected the bulkhead ahead of the cap.",
+ "location_ar": "آخر نقطة من الجسم من الخلف، تحت الدفة.",
+ "location_en": "The last point of the body at the rear, under the rudder.",
+ "mesh_nodes": [
+  "tailcone_cap"
+ ],
+ "place_approx": true,
+ "camera": {
+  "pos": [
+   -5.39,
+   0.92,
+   0.26
+  ],
+  "target": [
+   -5.07,
+   0.84,
+   0
+  ]
+ },
+ "explode": [
+  -0.22,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الغطاء ثابت: مساميره كلها موجودة، ولا يتحرك إذا دفعته بيدك.",
+  "حول المسامير وعلى الحافة: لا تشقق ولا انبعاج ولا قطعة مكسورة.",
+  "الفراغ بينه وبين الدفة: حرّك الدفة إلى آخرها في الجهتين، ولا يلمسها شيء.",
+  "إذا فُك الغطاء انظر في الداخل: ماء محبوس، أو عش، أو تآكل على آخر القشرة.",
+  "إذا ضرب الذيل الأرض لا يكفي إصلاح الغطاء. افحص القشرة والحاجز أمامه."
+ ],
+ "inspection_en": [
+  "The cap is secure: all its fasteners are there, and it does not move when you push it with your hand.",
+  "Round the fasteners and on the edge: no cracking, no dent and no broken piece.",
+  "The gap between it and the rudder: move the rudder fully to both sides, and nothing touches it.",
+  "If the cap is taken off, look inside: trapped water, a nest, or corrosion on the last of the skin.",
+  "If the tail strikes the ground, repairing the cap is not enough. Inspect the skin and the bulkhead ahead of it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي مرّ بعينك على آخر الجسم تحت الدفة: لا شيء مرتخياً ولا متدلياً.",
+  "حين تجرب حركة الدفة أنصت: احتكاك أو نقرة يعني أن شيئاً يلمسها. اسأل الصيانة قبل الرحلة.",
+  "إذا لمس الذيل المدرج في الهبوط فبلّغ، ولو كان الأثر الذي تراه خدشاً صغيراً."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, pass your eye over the end of the body under the rudder: nothing loose and nothing hanging.",
+  "When you try the movement of the rudder, listen: a rub or a click means that something is touching it. Ask maintenance before the flight.",
+  "If the tail touched the runway on landing, report it, even if the mark that you see is a small scratch."
+ ],
+ "related": [
+  "fuselage",
+  "tailcone_skin",
+  "tailcone_bulkhead",
+  "rudder",
+  "tail_light"
+ ],
+ "lessons": [
+  "E041",
+  "E042"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1, p. 1-3 (the end of the body in the three-view drawing); Section 7, p. 7-12 (tailcone bulkhead) and p. 7-37 (tail light)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54 (navigation light on the rudder); Section 4, p. 4-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-21 (what the tail cone is for)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في مؤخرة جسم 172S غطاء منفصل في هذا الموقع.",
+   "reason": "لم يثبت. الشكل 1-1 (ص 1-3) يبيّن الجسم ينتهي بحافة قائمة وخلفها أسفل الدفة. ولا قائمة مفتوحة تسمي غطاءً كهذا، ونتائج البحث عن القطع ذكرت غطاء أسفل الدفة وأغطية كابلات الذيل فقط. لذلك تحمل القطعة علامة «الموقع تقريبي»، وتُصحح أو تُسحب حين تصل صورة لمؤخرة الجسم."
+  },
+  {
+   "claim_ar": "شكل الغطاء وحافته ومساميره كما رُسمت.",
+   "reason": "من اختيار الرسم: غطاء رقيق على الحافة لا مخروط، حتى لا يعترض الدفة في آخر حركتها. لا رسم مفتوحاً له."
+  },
+  {
+   "claim_ar": "الغطاء يسد الطرف ولا يحمل أحمال الذيل.",
+   "reason": "كتاب FAA (ص 1-21) يقول إن مخروط الذيل يغلق نهاية الجسم وينعّم الهواء، ولا يتكلم عن غطاء على طرفه. مبدأ عام يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "باب الحظيرة والخدش.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

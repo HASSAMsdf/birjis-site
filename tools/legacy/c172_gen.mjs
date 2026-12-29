@@ -15,11 +15,12 @@
 //          of site/v2/render.mjs (esc, factText, inline, block, DISCLAIMER, lessonParts, LESSON_PARTS, lessonBody, safeNext) as an IIFE: the same renderer the
 //          /c172/ pages use, for the lesson bodies and part cards the app gets per copy (website: /api/lesson/1 and /api/part/1; the
 //          private review copy: review_book.mjs; the public link: never). Built from content/catalog/*.json, content/c172/parts/*.json
-//          (function_ar, camera, explode only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
+//          (function_ar, camera, explode, place_approx only), content/facts + facts.d, content/sources.json, site/v2/viewer/model.js (built here on
 //          three r128 for the 2D views), site/v2/viewer/tours.js and site/v2/render.mjs. C7D fields (arrays keep the page small):
-//            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode, function_en],
+//            parts    [id, name_ar, name_en, ata, group, internal, schematic, function_ar, [camera pos, camera target], explode, function_en, place_approx],
 //                     catalog order; function_ar with every {{fact:key}} written out as render.mjs factText does (verified facts only);
-//                     function_en the card's English of it, written out the same way ("" while the card has none): public as function_ar is
+//                     function_en the card's English of it, written out the same way ("" while the card has none): public as function_ar is;
+//                     place_approx: the card's mark «الموقع تقريبي» (true or false), public so that the free part of the card shows it too
 //            groups   {A: group_title_ar, …}      modules {E1: module_title_ar, …}
 //            lessons  [id, track, module, title_ar, title_en, free], catalog order (engineer then pilot); free = the first lesson of
 //                     each module (paid.mjs freeLessonIds, the server's own rule)
@@ -328,7 +329,7 @@ async function dataCode() {
   const geo = JSON.parse(await modelPoints());
   const parts = PC.map((c) => { const P = card(c.id), cam = P.camera || {}; if (!geo[c.id]) throw new Error(`data: part ${c.id} not built by the model`);
     return [c.id, c.name_ar, c.name_en, c.ata, c.group, geo[c.id].internal, !!c.schematic, resolve(P.function_ar, `parts/${c.id}.json function_ar`), [cam.pos || [], cam.target || []], P.explode || [0, 0, 0],
-      resolve(P.function_en, `parts/${c.id}.json function_en`)]; });
+      resolve(P.function_en, `parts/${c.id}.json function_en`), !!P.place_approx]; });
   const specs = SPEC_ROWS.map(([k, ar, en]) => { const f = FL.find((x) => x.key === k);
     if (!f || f.status !== "verified") throw new Error(`data: spec row ${k} is ${f ? f.status : "not a fact"}: the spec tab shows verified facts only`);
     if (/\d/.test(ar + en)) throw new Error(`data: spec label of ${k} holds a number`);
@@ -341,7 +342,7 @@ async function dataCode() {
     hotspots_en: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_en])) };
   // JSON is a JS literal once U+2028/2029 are escaped (an ES2018 string may not hold them); "<" too, so no markup can form in the page
   const json = JSON.stringify(C7D).replace(/[\u2028\u2029<]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-  return header("data", "content/catalog, content/c172/parts (function and its English, camera, explode), content/facts(.d), content/sources.json, site/v2/viewer/model.js, site/v2/viewer/tours.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
+  return header("data", "content/catalog, content/c172/parts (function and its English, camera, explode, place_approx), content/facts(.d), content/sources.json, site/v2/viewer/model.js, site/v2/viewer/tours.js and site/v2/render.mjs", "public data (C7D) and the v2 renderer (C7R)")
     + `var C7D=${json};\n` + await iife("C7R", 'export * from "./site/v2/render.mjs";');
 }
 

@@ -58,7 +58,7 @@ function c7Merge(){
     const id=r[0], k="c7_"+id, internal=!!r[5], cam=r[8];
     /* the system colour and filter: flight controls for every ATA 27 part (the elevator, rudder and trim tab sit in the tail group C,
        the control lock in the cabin group B), otherwise from the catalog group; the library still groups by the catalog letter */
-    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",sumEn:r[10]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],int:internal,lv:internal?2:1};
+    PARTS[k]={ar:r[1],en:r[2],ata:"ATA "+r[3],sys:String(r[3]).split("/").indexOf("27")>=0?"ctrl":C7_SYS[r[4]]||"struct",sum:r[7]||"",sumEn:r[10]||"",comps:[],fast:[],insp:[],only:"c172",src:id,c7g:r[4],apx:!!r[11],int:internal,lv:internal?2:1};
     C7_IDS.push(k);
     /* the part's camera (v2 axes) as the app's [azimuth, elevation] */
     if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
@@ -396,7 +396,8 @@ const C7C_TXT={
   inB:["تسجيل الدخول","Sign in"],
   desc:["الوصف","Description"], loc:["مكانها","Where it is"], insp:["نقاط الفحص (للمهندس)","Inspection points (for the engineer)"],
   pil:["ملاحظات الطيار","Pilot notes"], rel:["قطع ذات صلة","Related parts"], les:["اعرضها في الدروس","In the lessons"],
-  nr:["قيد التحقق","Being checked"], draft:["مسودة قيد المراجعة","Draft under review"], grp:["المجموعة","Group"]};
+  nr:["قيد التحقق","Being checked"], draft:["مسودة قيد المراجعة","Draft under review"], grp:["المجموعة","Group"],
+  apx:["الموقع تقريبي","Approximate location"], apxW:["مكانها على المجسّم تقريبي إلى أن تصل صورة من الطائرة.","Its place on the model is approximate until a photo of the aircraft settles it."]};   /* place_approx: the mark in the free part of the card, and the line under «مكانها» (render.mjs says the same on the website) */
 c7Extra(Object.keys(C7C_TXT).map(k=>C7C_TXT[k]));
 /* render.mjs's inline() (C7R: escaped text, {{fact:…}} as <bdi class="fact">); an older browser without String.prototype.matchAll gets
    the same text with the facts written in, still escaped */
@@ -439,7 +440,7 @@ function c7CardHTML(p,F,state){
   if(en&&arN&&!document.getElementById("c7ArNote")) h+=`<p class="status" data-il-skip>This is available in Arabic only for now.</p>`;
   const d=String(ds||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   if(d.length) h+=H("desc")+sk(d.map(x=>`<p>${I(x,dA)}</p>`).join(""),dA);
-  if(lc) h+=H("loc")+sk(`<p>${I(lc,lA)}</p>`,lA);
+  if(lc) h+=H("loc")+(p.place_approx?`<p class="status"${LTR}>${T("apxW")}</p>`:"")+sk(`<p>${I(lc,lA)}</p>`,lA);
   if(ins&&ins.length) h+=H("insp")+sk(`<ul>${li(ins,iA)}</ul>`,iA);
   if(pn&&pn.length) h+=H("pil")+sk(`<ul>${li(pn,pA)}</ul>`,pA);
   const rel=(p.related||[]).map(x=>"c7_"+x).filter(k=>PARTS[k]);
@@ -480,7 +481,8 @@ function c7Card(id){
     /* one inner span: the badge is a flex box, so loose text and the <bdi> would be separate items (the space lost, their order
        flipped in English); dir="auto" gives the line its own direction in each language */
     const gn=IL.lang==="en"?C7_GRP_EN[g]||"":gt?String(gt).replace(/،[^،]*$/,"").trim():"";
-    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`); }catch(e){}
+    if(m&&g&&!m.querySelector(".c7grp")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7grp" data-il-skip><span dir="auto">${esc(ilTA(C7C_TXT.grp[0],C7C_TXT.grp[1]))} <bdi>${esc(g)}</bdi>${gn?" · "+esc(gn):""}</span></span>`);
+    if(m&&p.apx&&!m.querySelector(".c7apx")) m.insertAdjacentHTML("beforeend",`<span class="uiBadge c7apx" data-il-skip>${esc(ilTA(C7C_TXT.apx[0],C7C_TXT.apx[1]))}</span>`); }catch(e){}
   ["cComp","cFx","cIns"].forEach(k=>{ const e=document.getElementById(k), d=e&&e.closest("details"); if(d) d.hidden=true; });   /* empty for a Cessna part: its inspection points are in the detailed card */
   /* a free function line without its English (function_en) stays Arabic, whole and marked (the page dictionary would put the few words it
      knows into English, the rest left Arabic in a left-to-right line), and the card says so in English (PLAN 3.7). With function_en the

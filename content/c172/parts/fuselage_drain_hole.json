@@ -1,0 +1,99 @@
+{
+ "id": "fuselage_drain_hole",
+ "no": 154,
+ "section": 1,
+ "group": "O",
+ "ata": "53",
+ "name_ar": "ثقب تصريف الجسم",
+ "name_en": "Fuselage drain hole",
+ "function_ar": "ثقب صغير في أخفض قشرة البطن يخرج منه الماء والرطوبة قبل أن يُحبسا ويبدأ التآكل.",
+ "function_en": "A small hole in the lowest skin of the belly that lets water and moisture out before they are trapped and corrosion starts.",
+ "description_ar": "ثقب تصريف الجسم (Fuselage drain hole, ATA 53) ليس قطعة تُفك، بل ثقب صغير في القشرة يخرج منه الماء. يدخل الماء من حافة باب أو وقت الغسيل، ويتكاثف من الهواء الرطب على المعدن البارد، ثم ينزل إلى أخفض نقطة. إذا وجد ثقباً مفتوحاً خرج. وإذا لم يجده بقي على المعدن أياماً، وقد يغطيه زيت فلا تراه من فوق. وما يسد الثقب أشياء عادية: طين، وزيت مع غبار، ومعجون زائد، وطلاء جديد. وينبه تعميم التآكل AC 43-4B إلى أن ثقباً واحداً مسدوداً، أو طائرة واقفة بميل غير معتاد، قد يحبسان الماء. وإذا أُصلحت قشرة فيها ثقب تصريف يُعاد الثقب في مكانه. العلامات الداكنة على المجسّم تشرح الفكرة: عددها ومواضعها تقريبية، وحركة التفكيك للعرض فقط. مثال من ساحة الوقوف: غسل الفني الطائرة وانتظر الماء من تحت البطن فلم ينزل. وجد الثقب مسدوداً بطلاء جديد. فتحه كما يطلب دليل الصيانة، فنزل الماء، ثم فحص المعدن من الداخل.",
+ "description_en": "The fuselage drain hole (ATA 53) is not a part that comes off; it is a small hole in the skin that lets water out. Water gets in at the edge of a door or during washing, and condenses from moist air on cold metal, then it goes down to the lowest point. If it finds an open hole it leaves. If it does not, it stays on the metal for days, and oil may cover it so that you do not see it from above. What blocks the hole is ordinary: mud, oil mixed with dust, extra sealant, and new paint. The corrosion circular AC 43-4B warns that a single blocked hole, or an airplane parked at an unusual slope, may trap water. If a skin with a drain hole in it is repaired, the hole is put back in its place. The dark marks on the model explain the idea: their number and places are approximate, and the exploded movement is only for display. A ramp example: a technician washed the airplane and waited for water from under the belly, and none came. He found the hole blocked with new paint. He opened it as the maintenance manual asks, the water came down, and then he inspected the metal from inside.",
+ "location_ar": "في أخفض نقاط قشرة البطن ومؤخرة الجسم.",
+ "location_en": "At the lowest points of the skin of the belly and of the rear of the body.",
+ "mesh_nodes": [
+  "fuselage_drain_hole"
+ ],
+ "place_approx": true,
+ "camera": {
+  "pos": [
+   -1.15,
+   0.21,
+   0.26
+  ],
+  "target": [
+   -1.3,
+   0.51,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.07,
+  0
+ ],
+ "inspection_ar": [
+  "كل ثقب سالك: لا طين ولا طلاء ولا معجون.",
+  "حافة الثقب: ابحث عن تآكل حولها، فالماء يمر عليها كل مرة.",
+  "من الداخل: الممرات بين الأطر مفتوحة حتى يصل الماء إلى الثقب، ولا يقف ماء تحت زيت.",
+  "بعد الغسيل انزع كل غطاء وسدادة وُضعت مؤقتاً، وتأكد أن الماء خرج.",
+  "بعد إصلاح القشرة أو طلائها تأكد أن الثقب ما زال موجوداً ومفتوحاً. ولا تثقب القشرة من عندك."
+ ],
+ "inspection_en": [
+  "Every hole is clear: no mud, no paint and no sealant.",
+  "The edge of the hole: look for corrosion round it, because the water passes over it every time.",
+  "From inside: the passages between the frames are open so that the water reaches the hole, and no water stands under oil.",
+  "After washing, take off every cover and plug that was put on for the time being, and make sure that the water has left.",
+  "After the skin is repaired or painted, make sure that the hole is still there and open. And do not drill the skin on your own decision."
+ ],
+ "pilot_notes_ar": [
+  "بعد المطر أو الغسيل انظر تحت البطن: ماء صافٍ يقطر من ثقب علامة أن التصريف يعمل.",
+  "وقود أو زيت يقطر من ثقب ليس ماءً. أبلغ الصيانة قبل الرحلة.",
+  "لا تلصق شيئاً على الثقوب، وانزع كل شريط وُضع وقت الغسيل."
+ ],
+ "pilot_notes_en": [
+  "After rain or washing look under the belly: clear water dripping from a hole is a sign that the draining works.",
+  "Fuel or oil dripping from a hole is not water. Tell maintenance before the flight.",
+  "Do not stick anything over the holes, and take off every tape that was put on for washing."
+ ],
+ "related": [
+  "fuselage",
+  "belly_access_panel",
+  "tailcone_skin",
+  "floor_panel",
+  "stringer"
+ ],
+ "lessons": [
+  "E160",
+  "E033",
+  "E041",
+  "E018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43-4B",
+   "loc": "p. 1-2; Chapter 4, p. 4-2 (bilge areas), p. 4-9 (a single blocked hole), p. 4-21 and p. 4-30"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 1, p. 1-15 (drain holes in a repair); Chapter 6, paragraphs 6-50 and 6-70, pp. 6-13 and 6-16"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في بطن 172S ثقوب تصريف في أخفض النقاط.",
+   "reason": "المصادر المفتوحة تتكلم عن الطائرات المعدنية عموماً، ودليلا 172S لا يذكران ثقوب تصريف في الجسم. يؤكده دليل الصيانة أو صورة للبطن."
+  },
+  {
+   "claim_ar": "عدد الثقوب ومواضعها وشكل العلامات على المجسّم.",
+   "reason": "من اختيار الرسم على أخفض قشرة البطن. تحسمه صور للبطن من المقدمة إلى الذيل."
+  },
+  {
+   "claim_ar": "الثقب المسدود بالطلاء بعد الغسيل.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

@@ -53,6 +53,11 @@ export function wiring(K) {
       detail("battery_vent_tube", "battery", [[E(turn([[0.0085, -0.0015], [0.0085, 0.002], [0.0044, 0.003], [0.0044, 0.0105], [0.0052, 0.0125], [0.004, 0.017], [0.0024, 0.017]], p, [1, 0, 0], 12)), M.sys_electrical], [E([pipe(path, 0.0056, 15, 9), turn([[0.0056, -0.001], [0.0056, 0.0008], [0.0037, 0.0008], [0.0037, -0.006], [0, -0.006]], e, d, 9)]), M.rubber], [E([turn([[0.0056, 0.0105], [0.0065, 0.0105], [0.0065, 0.0145], [0.0056, 0.0145]], p, [1, 0, 0], 12), both((s) => at(box(0.0036, 0.0008, 0.0052), p[0] + 0.0125, p[1] - 0.006, p[2] + s * 0.0042, s * 0.5))]), M.metal]],
         { ...el, explode: [0.14, 0.06, 0], look: [1, 0.45, -0.75] }); }
 
+    // the drain: a second hose, on the stub under the tray (electrics.js), held there by a band with its screw, down in front of the power distribution module and clear of the fuel hose there. Where it leaves the aircraft is not in the manual: its end is drawn cut too
+    { const p = [-0.3165, -0.0985, zm], path = [p, add(p, [0, -0.024, 0]), [-0.3188, -0.16, zm - 0.009], [-0.327, -0.21, zm - 0.023], [-0.3365, -0.26, zm - 0.034], [-0.341, -0.308, zm - 0.038], [-0.3415, -0.35, zm - 0.038]], e = path[6], d = add(e, path[5], -1), yc = -0.1055;
+      const band = turn([[0.0061, -0.0032], [0.0068, -0.0032], [0.0068, 0.0032], [0.0061, 0.0032]], [p[0], yc, p[2]], [0, 1, 0], 14), house = [at(box(0.0062, 0.0056, 0.0092), p[0] + 0.0088, yc, p[2]), turn([[0, 0.0032], [0.0024, 0.0032], [0.0024, 0]], [p[0] + 0.0092, yc, p[2] - 0.0046], [0, 0, -1], 7), at(box(0.0034, 0.0044, 0.0007), p[0] + 0.0058, yc, p[2] + 0.0062, 0, -0.5, 0)];
+      detail("battery_drain_tube", "battery", [[E([pipe(path, 0.0061, 15, 10), turn([[0.0061, -0.001], [0.0061, 0.0008], [0.0041, 0.0008], [0.0041, -0.006], [0, -0.006]], e, d, 10), turn([[0.0043, 0], [0.0061, 0], [0.0061, -0.001]], p, [0, 1, 0], 10)]), M.rubber], [E([band, house]), M.metal]], { ...el, explode: [0.12, -0.12, 0], look: [1, 0.2, -0.75] }); }
+
     // ===== the power distribution module under the battery
     // a ring terminal on its middle stud: the eye under the nut, the barrel with the two dents of the crimping tool in its coloured insulation, the stripped strands that show in front of it, and the wire
     { const q = [stud, -0.29, zm], w = [stud + 0.0042, 0, zm], o = { x0: 0.0125, x1: 0.03, rb: 0.0034, t: 0.003, h: 0.0042 };

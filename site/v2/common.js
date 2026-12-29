@@ -1,7 +1,7 @@
 // Shared browser code of the v2 pages: who is signed in, sections owned, progress ("my journey"), the lesson/part loaders,
 // quizzes, Meyslon in context, the account page (activation codes) and the door of the owner's panel (admin.js). Plain ES module, no framework. Paid text arrives from /api/... only
 // after the server checked the entitlement, and is rendered by render.mjs (everything escaped).
-import { esc, lessonBody, inline, safeNext } from "./render.mjs";
+import { esc, lessonBody, inline, safeNext, approxNote } from "./render.mjs";
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const DF = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 export const fmtDate = (iso) => { try { return DF.format(new Date(iso)); } catch { return iso; } };
@@ -97,7 +97,7 @@ async function partPage(el) {
   const names = window.BIRJIS_PARTS || {};
   out.innerHTML = `${p.status !== "published" && p.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
 <h2>الوصف</h2>${String(p.description_ar).split(/\n\s*\n/).map((x) => `<p>${inline(x, F)}</p>`).join("")}
-<h2>مكانها</h2><p>${inline(p.location_ar, F)}</p>
+<h2>مكانها</h2>${approxNote(p.place_approx)}<p>${inline(p.location_ar, F)}</p>
 ${p.inspection_ar?.length ? `<h2>نقاط الفحص (للمهندس)</h2><ul>${li(p.inspection_ar)}</ul>` : ""}${p.pilot_notes_ar?.length ? `<h2>ملاحظات الطيار</h2><ul>${li(p.pilot_notes_ar)}</ul>` : ""}
 ${p.materials_ar?.length ? `<h2>المواد</h2><ul>${li(p.materials_ar)}</ul>` : ""}${p.fasteners_ar?.length ? `<h2>المثبتات</h2><ul>${li(p.fasteners_ar)}</ul>` : ""}
 ${p.related?.length ? `<h2>قطع ذات صلة</h2><p class="chips">${p.related.map((x) => `<a class="chip" href="/c172/parts/${esc(x)}/">${esc(names[x] || x)}</a>`).join("")}</p>` : ""}

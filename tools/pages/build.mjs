@@ -8,7 +8,7 @@
 // config/access.json); every other body is fetched from /api/lesson/... after the server checks the entitlement (tools/pages/paid.mjs keeps them out of here).
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
-import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
+import { esc, lessonBody, inline, DISCLAIMER, approxChip } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, factOut, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
 import { viewerValues } from "../legacy/c172_gen.mjs";   // the /c172/ viewer gets only its own rows of data/c172s-training-values.json
 import { flightHead, flatHead, unlessGone } from "./cockpit_head.mjs";   // the two cockpit pages open inside the app
@@ -132,7 +132,7 @@ const secCard = (s, i) => `<article class="card sec rv" style="--i:${i}" data-se
 
 // ---------- /c172/ hub
 const c172 = SECTIONS.find((s) => s.id === 1);
-const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
+const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || "", !!PARTS[p.id]?.place_approx])))}">
 <div class="poster"><div class="art" style="aspect-ratio:16/9;max-width:860px;margin:auto;display:grid;place-items:center">${PLANE.c172}</div><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p>
 <p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
 <details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items">${PCAT.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
@@ -200,7 +200,7 @@ for (const c of PCAT) { const P = PARTS[c.id]; const url = `/c172/parts/${c.id}/
     crumbs: [["/c172/", "سيسنا 172"], ["/c172/parts/", "القطع"], [url, c.name_ar]],
     jsonld: { "@context": "https://schema.org", "@type": "LearningResource", name: `${c.name_ar} — ${c.name_en}`, inLanguage: "ar", learningResourceType: "Interactive part", isPartOf: { "@type": "Course", name: "سيسنا 172 — بيرجس" } },
     body: `<article class="lesson" data-part="${c.id}"><h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من ${PCAT.length}</p>
-<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
+<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${approxChip(P?.place_approx)}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
 ${fn ? `<p class="lead">${fn}</p>` : ""}
 <a class="cta show3d" href="/c172/?parts=${c.id}#viewer"><span class="ic" aria-hidden="true">◎</span><span>اعرضها على الطائرة<small>${esc(c.name_ar)}</small></span></a>
 <div id="partDetail"></div>
