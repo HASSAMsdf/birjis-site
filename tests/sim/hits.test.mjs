@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP, CLEAR_MIN, holdsSquare, createHits } from "../../site/v2/flight/hits.js";
+import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP, CLEAR_MIN, holdsSquare, createHits, spread } from "../../site/v2/flight/hits.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const CONTROLS = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8"));
@@ -18,6 +18,24 @@ const U0 = -160, SHEET = [1880, 1620];
 const rectOf = (c, s) => ({ id: c.id, x: (c.at[0] - c.at[2] / 2 - U0) * s, y: (c.at[1] - c.at[3] / 2) * s, w: c.at[2] * s, h: c.at[3] * s, visible: true });
 const panel = (s, variant = "2017-2022") => ROWS.filter((c) => Array.isArray(c.at) && (!c.variant || c.variant === variant)).map((c) => rectOf(c, s));
 const ctl = (id, group, type = "momentary") => ({ id, group, type, name_ar: id });
+
+test("a zoom's keys that lie turned: two far enough apart share the space between them, each its own button; closer ones stay one", () => {
+  const keys = [{ id: "a", x: 118, y: 125, w: 86, h: 72, visible: true }, { id: "b", x: 194, y: 154, w: 78, h: 70, visible: true }, { id: "c", x: 82, y: 185, w: 98, h: 126, visible: true }, { id: "d", x: 152, y: 200, w: 100, h: 130, visible: true }, { id: "e", x: 108, y: 306, w: 74, h: 56, visible: true }];
+  const rows = keys.map((k) => ctl(k.id, "wheel")), view = { w: 360, h: 390 }, mid = (k) => [k.x + k.w / 2, k.y + k.h / 2];
+  assert.equal(planTargets(keys, rows, 44, view).length, 1, "their upright boxes overlap: one button for all");
+  const before = JSON.stringify(keys), t = planTargets(spread(keys), rows, 44, view); assert.equal(JSON.stringify(keys), before, "the rects given stay as they were");
+  assert.deepEqual(t.map((x) => x.ids.join()).sort(), ["a", "b", "c", "d", "e"]);
+  for (const x of t) {
+    const [px, py] = mid(keys.find((k) => k.id === x.ids[0])); assert.ok(x.w >= 44 && x.h >= 44, `${x.ids} ${x.w}x${x.h}`);
+    assert.ok(px - x.x >= 21.9 && x.x + x.w - px >= 21.9 && py - x.y >= 21.9 && x.y + x.h - py >= 21.9, `${x.ids}: a finger's room round its middle`);
+    for (const y of t) if (y !== x) assert.ok(!(x.x < y.x + y.w - 1e-6 && y.x < x.x + x.w - 1e-6 && x.y < y.y + y.h - 1e-6 && y.y < x.y + x.h - 1e-6), `${x.ids} over ${y.ids}`);
+  }
+  // the left wheel's keys as measured on a 360 px phone, and the same moved by fractions of a pixel
+  const real = [["a", 24, 266, 161, 192], ["b", 132, 302, 157, 195], ["c", 201, 217, 123, 105], ["d", 69, 446, 112, 97], ["e", 85, 178, 130, 107]];
+  for (let q = 0; q < 50; q++) assert.equal(planTargets(spread(real.map(([id, x, y, w, h], i) => ({ id, x: x + q * 0.137 + i / 7, y: y + q * 0.0713 + i / 3, w, h, visible: true }))), rows, 44, { w: 360, h: 741 }).length, 5, `step ${q}`);
+  const tight = [{ id: "a", x: 0, y: 0, w: 60, h: 60, visible: true }, { id: "b", x: 40, y: 0, w: 60, h: 60, visible: true }];
+  assert.deepEqual(spread(tight).map((r) => [r.x, r.w]), [[0, 60], [40, 60]], "centres 40 px apart: as they were"); assert.equal(planTargets(spread(tight), rows).length, 1);
+});
 const centreOf = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 const inBox = (t, p) => p.x >= t.x && p.x <= t.x + t.w && p.y >= t.y && p.y <= t.y + t.h;
 // what a tap at point p reaches: the target of the topmost box (each box is a button with its own z) that holds it, as

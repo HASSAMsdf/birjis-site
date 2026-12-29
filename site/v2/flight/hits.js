@@ -111,6 +111,22 @@ export function holdsSquare(a, over, s) {
   return false;
 }
 
+// In a zoom made for some elements (main.js, decision ق259) two that stand far enough apart for two buttons share the space between
+// them: keys that lie turned on a wheel's horn have upright boxes that overlap however near the camera comes. Their rects end half
+// way between the two centres, on the axis where these are further apart, when that is at least min; the point to aim at stays.
+export function spread(rects, min = MIN_TARGET) {
+  const out = (rects || []).map((r) => (finite(r) && r.visible !== false ? { ...r, aim: r.aim || [cx(r), cy(r)] } : r));
+  for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) {
+    const a = out[i], b = out[j];
+    if (!a.aim || !b.aim || !finite(a) || !finite(b) || a.visible === false || b.visible === false || !overlaps(a, b)) continue;
+    const dx = b.aim[0] - a.aim[0], dy = b.aim[1] - a.aim[1], k = Math.abs(dx) >= Math.abs(dy) ? 0 : 1, d = k ? dy : dx;
+    const e = 0.25;   // px left free on each side of the middle: two that only touch would still count as one over the other by a rounding
+    if (Math.abs(d) < min + 2 * e) continue;
+    const mid = (a.aim[k] + b.aim[k]) / 2, [lo, hi] = d > 0 ? [a, b] : [b, a], p = k ? "y" : "x", s = k ? "h" : "w";
+    lo[s] = Math.min(lo[s], mid - e - lo[p]); const end = hi[p] + hi[s]; hi[p] = Math.max(hi[p], mid + e); hi[s] = end - hi[p];
+  }
+  return out;
+}
 export function planTargets(rects, controls, min = MIN_TARGET, view = null, clear = CLEAR_MIN) {
   const byId = new Map(controlRows(controls).map((c) => [c.id, c]));
   const v = view && view.w > 0 && view.h > 0 ? view : null;
