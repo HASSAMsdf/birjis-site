@@ -97,15 +97,18 @@ export function createGrab(o) {
   const kindOf = (id) => grabKind(byId.get(id));
   const cursor = (n) => { if (n !== cur) { cur = n; o.cursor(n); } };
 
-  // which control this press takes: the one the button stands for; on the wheel, the pedals or a shared button, what is drawn there
+  // which control this press takes: what is drawn under the finger, whichever button lies over it (the button of the trim wheel lay over
+  // the throttle's knob on a phone on its side); else the one the button stands for; on the wheel, the pedals or a shared button, what
+  // is drawn near
   function at(ids, x, y) {
+    const from = (q) => { const id = q && (kindOf(q) ? q : o.carrier(q)); return id && kindOf(id) ? id : null; };
+    const q0 = o.pick(x, y), here = from(q0);
+    if (here) return here;
     if (ids && ids.length === 1) { const k = kindOf(ids[0]); if (k && k !== "wheel" && k !== "pedals") return ids[0]; }
-    for (let i = -1; i < 8; i++) {
-      const a = (i * Math.PI) / 4, q = i < 0 ? o.pick(x, y) : o.pick(x + NEAR_PX * Math.cos(a), y + NEAR_PX * Math.sin(a));
-      if (!q) continue;
-      const id = kindOf(q) ? q : o.carrier(q);
-      if (id && kindOf(id) && (!ids || ids.includes(q) || (i < 0 && kindOf(id) === "wheel"))) return id;
-      if (i < 0) return null;   // something else is drawn right there
+    if (q0) return null;   // something without a travel is drawn right there
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4, q = o.pick(x + NEAR_PX * Math.cos(a), y + NEAR_PX * Math.sin(a)), id = from(q);
+      if (id && (!ids || ids.includes(q))) return id;
     }
     return null;
   }

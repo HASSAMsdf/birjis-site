@@ -267,11 +267,11 @@ export function createCockpit(opts = {}) {
     return st;
   }
   // a rocker's (and a toggle's) tilt about its x axis: + = the top out. Two positions: ON = the top pressed in. Three: the default sits in the
-  // middle, the spring-loaded end (momentary_to) at the bottom, the other end at the top.
+  // middle, the first position at the top, the last one (TEST, RESET, NOSE UP) at the bottom.
   function rockerAngle(c, st) {
     const n = (c.positions || []).length;
     if (n === 2) return st.idx === 1 ? -tilt : tilt;
-    if (n === 3) { const name = c.positions[st.idx], bottom = c.momentary_to ? Object.keys(c.momentary_to)[0] : c.positions[2]; return name === c.default ? 0 : name === bottom ? tilt : -tilt; }
+    if (n === 3) return c.positions[st.idx] === c.default ? 0 : st.idx === 2 ? tilt : -tilt;
     return 0;
   }
   // how far a push-pull knob stands off its hole now (m): the drawing, the pick box and the hit area read the same (review eyes3)

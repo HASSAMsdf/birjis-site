@@ -134,8 +134,35 @@ const r2 = (x) => (Array.isArray(x) ? x.map(r2) : typeof x === 'number' ? Math.r
           ok(h.h.length === 2 && h.h.includes('yoke') && h.h.includes(other.id) && h.y[0] > 0.1, `${tag} two fingers hold ${h.h.join(' and ')} at once, pitch ${r2(h.y[0])}`);
         }
         await pg.waitForTimeout(900);
+        // one finger holds the microphone key, the other takes the wheel and lets it go: the key stays down until its own finger lifts
+        const mic = await ev(() => { const F = window.__flight; F.focus(['ptt_left', 'cws', 'met_trim_a', 'met_trim_b']); F.hits(); const e = document.querySelector('.fl-hit[data-ids="ptt_left"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, v: null }; });
+        const g = mic && (await frames(4), await spot('yoke', 'yoke', [0, 0, 0.01]));
+        ok(mic && g.on === 'yoke' && g.free, `${tag} the microphone key has a button of its own with the wheel's keys enlarged, and the wheel is there to take: ${mic && g.on}`);
+        if (mic) {
+          const down = () => ev(() => Object.entries(window.__flight.sys.held).some(([k, v]) => v && /ptt/.test(k))), pt = (q, id) => ({ x: q.x, y: q.y, id });
+          const raw = (type, l) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: l });
+          const seen = [];
+          await raw('touchStart', [pt(mic, 0)]); await frames(2); seen.push(await down());
+          await raw('touchStart', [pt(mic, 0), pt(g, 1)]); await frames(2); seen.push(await down());
+          for (const k of [20, 45]) { await raw('touchMove', [pt(mic, 0), pt({ x: g.x, y: g.y + k }, 1)]); await frames(2); } seen.push(await down()); const y = await sw('ctl.yoke');
+          await raw('touchEnd', [pt(mic, 0)]); await frames(2); seen.push(await down());
+          await raw('touchEnd', []); await frames(2); seen.push(await down());
+          ok(JSON.stringify(seen) === '[true,true,true,true,false]' && y[0] > 0.05, `${tag} the microphone key stays down while another finger pulls the wheel and lets it go: ${seen.join(', ')}, pitch ${r2(y[0])}`);
+        }
+        await pg.waitForTimeout(900);
         const a = await sw('ctl.yoke'), h2 = await drag([{ p: w, d: [40, 0] }], { hold: () => sw('ctl.yoke'), end: 'touchCancel' }); await pg.waitForTimeout(900);
         ok(h2[1] > a[1] + 0.1 && JSON.stringify(await sw('ctl.yoke')) === JSON.stringify(a), `${tag} a cancelled finger lets the wheel go: roll ${r2(h2[1])} → ${r2((await sw('ctl.yoke'))[1])}`);
+        // a crash with the wheel in the hand, let go behind the crash card: «أعد» starts with the wheel where that start has it (trimmed: next to the middle) from its first frame
+        await go(pg, { view: 'fly', start: 'final' }); await ev(() => { window.__flight.camera('yoke'); }); await frames(4);
+        const w3 = await spot('yoke', 'yoke', [0, 0, 0.01]);
+        const pull = await drag([{ p: w3, d: [0, 60] }], { hold: async () => {
+          const y = (await sw('ctl.yoke'))[0];
+          await ev(() => { window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 }); });
+          await pg.waitForFunction('window.__flight.state().fly.crash', null, { timeout: 60000 }); return y; } });
+        await ev(() => { window.__yk = []; const f = () => { window.__yk.push(window.__flight.sys.sw['ctl.yoke'].slice()); if (window.__yk.length < 400) requestAnimationFrame(f); }; document.querySelector('.fl-crash [data-again]').addEventListener('click', () => { window.__yk.length = 0; requestAnimationFrame(f); }, { once: true }); });
+        await pg.tap('.fl-crash [data-again]'); await frames(6);
+        const yk = await ev(() => window.__yk.slice(0, 200)), worst = Math.max(...yk.map((q) => Math.hypot(...q)));
+        ok(pull > 0.1 && yk.length > 3 && worst < 0.05 && !(await ev(() => window.__flight.state().fly.crash)), `${tag} «أعد» after a crash with the wheel pulled ${r2(pull)}: the new flight starts with the wheel at rest (${yk.length} frames, never more than ${Math.round(worst * 1000) / 1000} off the middle)`);
       }
     } catch (e) { ok(false, `${tag} stopped: ${String(e.stack || e).slice(0, 600)}`); await shot('stopped').catch(() => {}); }
     ok(!errs.length, `${tag} no console error ${errs.slice(0, 3).join(' | ')}`);

@@ -12,6 +12,8 @@
 //   sheetRoom(f, boxes) → { x, y, w, h, at, room }   the mixture's sheet: in that strip on the side of «الخليط», or where the strip is
 //        too low for it over the levers beside the displays. room = the sheet's shape (flight.css [data-room]): "row" (its words beside the slider), "col"
 //        (over it), "stack" (the slider on a line of its own); "lean" = no words at the slider's ends, "snug" = the bare height
+//   footSpot({ w, h, bw, bh, rects }) → dx   «ارجع إلى المقعد» (bw × bh) at the foot of the stage: how far from its middle, so that it covers
+//        the least of the controls the view was opened for (rects = where the camera shows them)
 //   latinParts(text) → parts      Arabic text with Latin names and numbers in it, as the toasts take it: strings and { ltr }
 
 import { project } from "./flyframe.js";
@@ -76,6 +78,14 @@ export function sheetRoom(f, boxes = {}) {
   });
   const best = beside[0].w * beside[0].h >= beside[1].w * beside[1].h ? beside[0] : beside[1], easy = fit(best, 6);
   return easy.ok ? easy : fit(best, 1);   // a few px short of a shape: it takes the space kept at its sides
+}
+
+export function footSpot({ w, h, bw, bh, rects = [] }) {
+  const d = Math.max(0, (w - bw) / 2 - GAP), y = h - GAP - bh;
+  const covers = (dx) => { const x = (w - bw) / 2 + dx; let a = 0; for (const r of rects) { const s = r.w * r.h; if (s > 0) a += (Math.max(0, Math.min(x + bw, r.x + r.w) - Math.max(x, r.x)) * Math.max(0, Math.min(y + bh, r.y + r.h) - Math.max(y, r.y))) / s; } return a; };
+  let best = 0, least = covers(0);
+  for (const dx of [d / 2, -d / 2, d, -d]) { const c = covers(dx); if (c < least - 0.02) { best = dx; least = c; } }   // the middle, unless another place covers clearly less
+  return best;
 }
 
 export function latinParts(text) {

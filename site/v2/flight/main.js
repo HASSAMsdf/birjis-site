@@ -55,7 +55,7 @@ import { createExterior } from "./exterior.js";
 import { extInputs } from "./world_ext.js";
 import { createExtCam } from "./extcam.js";
 import { createControls } from "./controls.js";
-import { createGrab } from "./drag3d.js";
+import { createGrab, grabKind } from "./drag3d.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, nightLights, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
@@ -73,7 +73,7 @@ import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
 import { RULE_AR } from "./mission_view.js";
 import { NAV, EMBED, post } from "./nav.js";
 import { createSpot } from "./spot.js";
-import { floatBox, stripRoom, standOf, besideStand, sheetRoom, latinParts } from "./place.js";
+import { floatBox, stripRoom, standOf, besideStand, sheetRoom, footSpot, latinParts } from "./place.js";
 import { createI18n } from "./i18n.js";
 
 const P = makeParams(VALUES);
@@ -753,10 +753,13 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     clearTimeout(S.longT); S.longT = 0;
     if (S.holding) { const id = S.holding; S.holding = null; input("release", id); }
   }
-  function onDown(id) {
-    endHold();
-    S.swallow = null;
+  // one hand holds a key (the microphone, CWS), the other moves the wheel, a lever or the head: only the finger that pressed the key lets it go
+  const ownHold = (e) => !S.holding || !e || S.holdBy === e.pointerId;
+  function onDown(id, e) {
     const c = byId.get(id);
+    if (!ownHold(e) && c && grabKind(c)) return;
+    endHold();
+    S.swallow = null; S.holdBy = e ? e.pointerId : null;
     if (!c || quizOn()) return;
     if (HELD_KEYS.has(id)) { S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); return; }
     // a long press holds: a spring position (START, TEST, RESET) of an element that also rests elsewhere, or any momentary key (the
@@ -767,6 +770,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   function onSlide() { clearTimeout(S.longT); S.longT = 0; }   // the press became a drag (a head look): no long press
   function onUp(id, e) {
+    if (!ownHold(e)) return;
     if (e && e.type === "pointerup" && !(e.target.closest && e.target.closest(".fl-hit"))) S.swallow = null;   // lifted off the key: no click follows
     clearTimeout(S.longT); S.longT = 0;
     if (S.holding) { const h = S.holding; S.holding = null; input("release", h); }
@@ -788,7 +792,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     get: (id) => sys.sw[byId.get(id).state_key], set: (id, v) => { set3(id, v); if (Array.isArray(byId.get(id).positions)) S.ui.feedback(); },
     hand: (id, v) => { S.quiet = false; if (!S.ctl || !S.ctl.hand(id, v)) set3(id, v); },
     turn: (id, n) => { for (let i = Math.abs(n); i > 0; i--) input("turn", id, Math.sign(n)); S.ui.feedback(); },
-    onStart: (id) => { clearTimeout(S.longT); S.longT = 0; S.swallow = null; if (byId.get(id).art !== "yoke") endHold(); },   // a switch held on the grip (CWS, the microphone) stays held while the wheel moves
+    onStart: (id, e) => { if (!ownHold(e)) return; clearTimeout(S.longT); S.longT = 0; S.swallow = null; if (byId.get(id).art !== "yoke") endHold(); },   // a switch held on the grip (CWS, the microphone) stays held while the wheel moves
     capture: (e) => { try { stage.setPointerCapture(e.pointerId); } catch {} },
     cursor: (n) => { if (n) stage.dataset.grab = n; else delete stage.dataset.grab; } });
   const onGrab = (ids, e) => S.grab.down(ids, e);
@@ -836,8 +840,8 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (!d || d.id !== e.pointerId) return;
     if (!d.on) {
       if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) <= LOOK_PX) return;
-      d.on = true; S.swallow = null;
-      endHold();
+      d.on = true;
+      if (ownHold(e)) { S.swallow = null; endHold(); }
       try { stage.setPointerCapture(e.pointerId); } catch {}
     }
     const cm = S.extcam ? S.extcam.mode : "cockpit";   // in flight: the chase camera turns around the aircraft, the tower's does not
@@ -1220,7 +1224,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.db) { S.db = null; dbEl.hidden = true; }
     syncInert();
     if (S.mis) S.attempt++;
-    S.ctl.reset();
+    S.grab.cancel(); S.ctl.reset();   // the wheel let go behind the crash card springs back before the new flight, not in its first second
     S.start();
     S.snd = null;
     S.extcam.resetLook({ instant: true });
@@ -1939,6 +1943,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // wheel never shares one with a breaker seen behind it
     const r = cockpit.screenRects(camera, w, h), f = rig.focusIds;
     S.hits.layout(f ? r.filter((x) => f.includes(x.id)) : r);
+    S.seatOld = true;
   }
   // the world is drawn first and the cockpit over it (world.js renderLayered: the outside shows through the windshield and the side
   // windows)
@@ -2034,7 +2039,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (slow !== S.slowShown) { S.slowShown = slow; app.querySelector("[data-slow]").hidden = !slow; }
     paintHint(); placeWords();
     const seat = S.extcam.mode === "cockpit" && rig.preset !== "eye" && !S.drawer && !S.over;
-    if (seatBtn.hidden === seat) seatBtn.hidden = !seat;
+    if (seatBtn.hidden === seat) { seatBtn.hidden = !seat; S.seatOld = seat; }
+    if (seat && S.seatOld && !rig.moving) {   // in the held views it stands at the foot, where it covers the least of what was enlarged
+      S.seatOld = false;
+      const dx = S.view === "fly" ? 0 : Math.round(footSpot({ w, h, bw: seatBtn.offsetWidth, bh: seatBtn.offsetHeight, rects: S.rects().filter((r) => r.visible && byId.get(r.id).type !== "display") }));
+      seatBtn.style.translate = dx ? `${dx}px` : "";
+    }
     const E = loop.env || {};
     const parts = stateParts({ crashed: !!S.crash, held: S.view !== "fly", paused: loop.paused, onGround: !!E.onGround, park: sys.sw["ctl.park"] === "SET" });
     const sig = `${partsText(parts)}|${loop.paused}|${S.view}`;

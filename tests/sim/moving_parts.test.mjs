@@ -217,3 +217,12 @@ test("what the hand may press covers what is drawn: every point of a control lie
   }
   assert.deepEqual(bad, []);
 });
+
+test("a switch of three positions tips the way its words say: the first sinks the top half, the last the bottom half (NOSE DN is the upper end of the trim switch)", () => {
+  const s = ground(), d = deck(s);
+  // how far the top edge of the drawn face stands out against the bottom edge
+  const lean = (id, v) => { s.sw[d.L.byId.get(id).state_key] = v; d.show(); const role = d.cp.parts(id).map((q) => q.role).find((q) => q === "rocker" || q === "bat") || d.cp.parts(id)[0].role; return d.out(id, d.at(id, role, [0, 0.4, 0])) - d.out(id, d.at(id, role, [0, -0.4, 0])); };
+  for (const [id, top, mid, foot] of [["elt", "ON", "AUTO", "RESET"], ["met_trim_a", "NOSE DN", "OFF", "NOSE UP"], ["met_trim_b", "NOSE DN", "OFF", "NOSE UP"]]) {
+    near(lean(id, mid), 0, 1e-6, `${id} ${mid}`); assert.ok(lean(id, top) < -1e-5, `${id} ${top}: its top is pressed in`); assert.ok(lean(id, foot) > 1e-5, `${id} ${foot}: its foot is pressed in`);
+  }
+});

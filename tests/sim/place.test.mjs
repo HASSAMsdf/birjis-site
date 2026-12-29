@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createLayout } from "../../site/v2/flight/layout.js";
 import { flyFrame, flyGeom, handZones } from "../../site/v2/flight/flyframe.js";
-import { floatBox, stripRoom, sheetRoom, latinParts } from "../../site/v2/flight/place.js";
+import { floatBox, stripRoom, sheetRoom, footSpot, latinParts } from "../../site/v2/flight/place.js";
 
 const J = (p) => JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8"));
 const geom = flyGeom(createLayout(makeParams(J("data/c172s-training-values.json")), J("data/cockpit-controls.json"), { variant: "2023+" }));
@@ -71,4 +71,15 @@ test("latinParts: the Latin names and numbers apart, nothing lost", () => {
   assert.deepEqual(latinParts("الخانق"), ["الخانق"]);
   assert.equal(latinParts("فرامل الوقوف (PARK BRK) الآن 12%").map((p) => p.ltr ?? p).join(""), "فرامل الوقوف (PARK BRK) الآن 12%");
   assert.deepEqual(latinParts(""), []);
+});
+
+test("the way back to the seat stands where it covers the least of what was enlarged", () => {
+  const B = { w: 844, h: 337, bw: 126, bh: 44 }, box = (dx) => ({ x: (844 - 126) / 2 + dx, y: 337 - 8 - 44, w: 126, h: 44 });
+  assert.equal(footSpot({ ...B }), 0, "nothing there: the middle");
+  assert.equal(footSpot({ ...B, rects: [{ x: 20, y: 20, w: 60, h: 60 }] }), 0, "nothing under it: the middle");
+  const knob = { x: 430, y: 270, w: 70, h: 70 }, d = footSpot({ ...B, rects: [knob] });
+  assert.ok(d !== 0 && !over(box(d), knob), `off the mixture's knob: ${d}`);
+  const row = [120, 210, 300, 390, 480].map((x) => ({ x, y: 280, w: 60, h: 50 })), e = footSpot({ ...B, rects: row });
+  assert.ok(row.every((r) => !over(box(e), r)), `the free end of a row: ${e}`);
+  for (const x of [d, e]) assert.ok(box(x).x >= 8 && box(x).x + 126 <= 836, "on the stage");
 });

@@ -114,6 +114,9 @@ test("which control a press takes: what is drawn under the finger, the wheel by 
   assert.equal(took(["yoke"], null), false, "inside the wheel's rectangle but not on the wheel: the head turns"); assert.equal(took(["yoke"], "yoke"), true);
   assert.equal(took(["cws"], "cws"), true, "a key on the grip: the hand holds the wheel"); assert.equal(took(["pfd"], "pfd"), false); assert.equal(took(["throttle"], null), true, "beside a small knob, on its button");
   assert.equal(took(["mixture", "throttle", "flaps"], "throttle"), true); assert.equal(took(["mixture", "flaps"], "beacon"), false); assert.equal(took(null, "trim"), true, "a control without a button"); assert.equal(took(null, null), false);
+  // two buttons that overlap: the control in sight under the finger moves, not the one whose button lies on top; a switch's button does not hide a lever
+  const moves = (ids, over) => { h.S.over = over; const n = h.log.length; h.down(ids, 0, 0, 9); h.ev("pointermove", 0, EDGE, 9); h.ev("pointermove", 0, 60, 9); h.g.tick(0.016); h.ev("pointerup", 0, 60, 9); h.g.tick(1); const q = h.log.slice(n).find((r) => r[0] === "start"); return q ? q[1] : null; };
+  assert.equal(moves(["trim"], "throttle"), "throttle", "the trim's button over the throttle's knob"); assert.equal(moves(["beacon"], "mixture"), "mixture"); assert.equal(moves(["throttle"], "beacon"), "throttle", "its own button, a switch drawn beside it");
   h.S.can = false; assert.equal(took(["throttle"], "throttle"), false, "not in the quiz");
   // the cursor
   h.S.can = true; h.S.over = "yoke"; h.g.hover(["yoke"], 5, 5); h.g.tick(0.016); assert.equal(h.S.cursor, "grab"); h.S.over = null; h.g.hover(["yoke"], 5, 5); h.g.tick(0.016); assert.equal(h.S.cursor, "");
