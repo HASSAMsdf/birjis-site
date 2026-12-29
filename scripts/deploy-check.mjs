@@ -57,7 +57,7 @@ async function browser(first) {
   const local = !LIVE, srv = local ? await (await import("./site-server.mjs")).serve(SITE) : null, U = local ? srv.url : LIVE.replace(/\/$/, "");
   const ME = '{"user":null,"config":{}}', IN = '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}';
   const b = await pw.chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  async function open(w, p, { signed = false, wait, what, status = 200 } = {}) {
+  async function open(w, p, { signed = false, wait, what, status = 200, view = false } = {}) {
     const mob = w < 1000, ctx = await b.newContext({ viewport: { width: w, height: mob ? 844 : 800 }, isMobile: mob, hasTouch: mob, deviceScaleFactor: SHOTS ? 2 : 1 }), pg = await ctx.newPage(), errs = [], tag = `${p} at ${w}`; let navs = 0;
     pg.on("pageerror", (e) => errs.push("error: " + String(e).slice(0, 160))); pg.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text().slice(0, 160) + " " + (m.location().url || "").slice(0, 90)); }); pg.on("request", (q) => { if (q.isNavigationRequest() && q.frame() === pg.mainFrame()) navs++; });   // pages asked for: a changed hash inside the app is not one
     if (local) { await pg.route("**/api/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"error":"signin"}' })); await pg.route("**/api/auth/me", (r) => r.fulfill({ status: 200, contentType: "application/json", body: signed ? IN : ME })); await pg.route("**/api/progress", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); }
@@ -65,7 +65,8 @@ async function browser(first) {
       const r = await pg.goto(U + p, { waitUntil: "load", timeout: 60000 }); ok(r && r.status() === status, `${tag}: the answer is ${r && r.status()}, not ${status}`);
       if (wait && r && r.status() === status) await pg.waitForFunction(wait, null, { timeout: 45000 }).catch(() => ok(false, `${tag}: ${what} did not appear in 45 s`)); await pg.waitForTimeout(400);
       const s = await pg.evaluate(() => ({ text: document.body.innerText.trim().length, over: document.documentElement.scrollWidth - innerWidth, card: !!document.querySelector("body > div#bjRescue"), title: document.title }));
-      ok(s.text > 80, `${tag}: the page is nearly empty («${s.title}»)`); ok(!s.card, `${tag}: the error card is showing`); ok(navs <= 2, `${tag}: ${navs} page changes on their own (an endless redirect?)`);
+      ok(view || s.text > 80, `${tag}: the page is nearly empty («${s.title}»)`);   // the cockpit is a picture with three words over it: what it waits for is that picture
+       ok(!s.card, `${tag}: the error card is showing`); ok(navs <= 2, `${tag}: ${navs} page changes on their own (an endless redirect?)`);
       const real = errs.filter((e) => !(status === 404 && /404/.test(e)) && !(/status of 40[12]/.test(e) && /\/api\/(lesson|part|legacy|cockpit)\//.test(e)));   // a locked text answers 401/402 to a visitor: that is the lock, not a fault
       ok(!real.length, `${tag}: ${real.slice(0, 3).join(" | ")}`);
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, (p.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home") + (signed ? "-signed" : "") + `-${w}.png`) });
@@ -88,7 +89,8 @@ async function browser(first) {
     jobs.push([w, "/no-such-page/", { status: 404 }]);
   }
   // the two cockpit pages open inside the app (tools/pages/cockpit_head.mjs); ?solo=1 and ?flat=1 keep them pages of their own
-  const CK = /cockpit|flight/, inApp = { signed: true, wait: 'location.pathname==="/"&&!!document.querySelector("#ckLive.on iframe")', what: "the cockpit inside the app" };
+  const CK = /cockpit|flight/, drawn = '(()=>{const f=document.querySelector("#ckLive.on iframe"),w=f&&f.contentWindow,F=w&&w.__flight,c=F&&F.renderer&&F.renderer.domElement;if(location.pathname!=="/"||!c)return false;const a=f.getBoundingClientRect(),b=c.getBoundingClientRect(),i=F.renderer.info.render;return a.width>innerWidth*.9&&b.width>a.width*.9&&b.height>a.height*.6&&i.frame>0&&i.triangles>1000})()',
+    inApp = { signed: true, view: true, wait: drawn, what: "the cockpit, drawn inside the app," };
   for (const p of BASE.slice(1)) if (!CK.test(p)) jobs.push([390, p]); else if (local) jobs.push([390, p, inApp]);
   jobs.push([390, "/c172/flight/?solo=1", { wait: "document.body.innerText.length>80", what: "the flight page" }], [390, "/c172/cockpit/?flat=1"]);
   const heavy = jobs.filter((j) => j[2]?.wait), light = jobs.filter((j) => !j[2]?.wait), run = async (q) => { for (let j; (j = q.shift());) await open(...j); };

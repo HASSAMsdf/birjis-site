@@ -146,9 +146,9 @@ const r2 = (x) => (Array.isArray(x) ? x.map(r2) : typeof x === 'number' ? Math.r
           await raw('touchStart', [pt(mic, 0)]); await frames(2); seen.push(await down());
           await raw('touchStart', [pt(mic, 0), pt(g, 1)]); await frames(2); seen.push(await down());
           for (const k of [20, 45]) { await raw('touchMove', [pt(mic, 0), pt({ x: g.x, y: g.y + k }, 1)]); await frames(2); } seen.push(await down()); const y = await sw('ctl.yoke');
-          await raw('touchMove', [pt(mic, 0)]); await frames(2); seen.push(await down()); const hw = await held();   // a finger that is no longer among the points has lifted
+          await raw('touchEnd', [pt({ x: g.x, y: g.y + 45 }, 1)]); await frames(2); seen.push(await down()); const hw = await held();   // the second finger lifts: an end lifts the fingers it names, and a move without one lifts nothing
           await raw('touchEnd', []); await frames(2); seen.push(await down());
-          ok(JSON.stringify(seen) === '[true,true,true,true,false]' && y[0] > 0.05 && !hw.length, `${tag} the microphone key stays down while another finger pulls the wheel and lets it go: ${seen.join(', ')}, pitch ${r2(y[0])}`);
+          ok(JSON.stringify(seen) === '[true,true,true,true,false]' && y[0] > 0.05 && !hw.length, `${tag} the microphone key stays down while another finger pulls the wheel and lets it go: ${seen.join(', ')}, pitch ${r2(y[0])}, still held ${hw.join(', ') || 'nothing'}`);
         }
         await ev(() => { window.__flight.camera('yoke'); }); await frames(4); await pg.waitForTimeout(900);
         const a = await sw('ctl.yoke'), h2 = await drag([{ p: w, d: [40, 0] }], { hold: () => sw('ctl.yoke'), end: 'touchCancel' }); await pg.waitForTimeout(900);
