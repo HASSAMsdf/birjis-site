@@ -31,7 +31,7 @@ const mapById = new Map(MAP.controls.map((c) => [c.id, c]));
 
 // the file's head (kept from Phase 3) and the ids of Phase 3 that must stay (saved states and tests name them; only
 // the 23 numbered breakers cb_<bus>_<n> were replaced by the named ones)
-const NOTICE = "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد";
+const NOTICE = "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل طائرتك";
 const TYPES = { toggle: "قلّاب", momentary: "لحظي", rotary: "دوّار بمواقف", knob: "مقبض مستمر", lever: "ذراع", display: "عرض (جهاز يُقرأ ولا يُحرَّك)" };
 // mfd (step B5, decision ق54): the MFD with its bezel, its softkeys and the HDG / ALT SEL / AFCS column left of it, a view of its own
 // like the PFD's, so its keys are reachable at every phone size; "panel" keeps the audio panel, the standby instruments and the rest

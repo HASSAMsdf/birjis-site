@@ -49,7 +49,7 @@ test("a safe landing: its title, the flight's times, three judged rows with word
   assert.ok(h.includes(`المدرج <bdi dir="ltr">${rw}</bdi>`));
   assert.deepEqual(st(h), { sink: "ok", center: "ok", zone: "ok" });
   const t = bare(h);
-  for (const w of ["وقت الطيران6:40 دقيقة", "وقت المحرك12:00 دقيقة", "مرات الهبوط2", "ناعمة", "على الخط", "بالمنطقة", "120 ft/min (2 ft/s)", `والحد ${Math.round(LIM * 60)} ft/min`, "3 ft (0.9 m)", `والمطلوب ضمن ${CENTER} ft`, "100 ft (30 m) بعد نقطة التصويب", `والمطلوب حتى ${Z1} ft`, "كُتبت الرحلة في دفتر الطيار.", NOTE_AR]) assert.ok(t.includes(w), `${w}\n${t}`);
+  for (const w of ["وقت الطيران6:40 دقيقة", "وقت المحرك12:00 دقيقة", "مرات الهبوط2", "ناعمة", "على الخط", "بالمكان المطلوب", "120 ft/min (2 ft/s)", `وحد اللعبة ${Math.round(LIM * 60)} ft/min`, "3 ft (0.9 m)", `والمطلوب ضمن ${CENTER} ft`, "100 ft (30 m) بعد نقطة التصويب", `والمطلوب حتى ${Z1} ft`, "كُتبت الرحلة في دفتر الطيار.", NOTE_AR]) assert.ok(t.includes(w), `${w}\n${t}`);
   assert.deepEqual(ends(h), ["on", "runway", "log", "cockpit"]);
   assert.match(h, /<svg class="fl-rw"/);
   assert.equal((h.match(/class="btn"/g) || []).length, 1, "one first button");
@@ -59,11 +59,11 @@ test("a safe landing with something to better says so, each in its row, and stay
   const L = land({ sink: LIM - 0.5, cl: CENTER + 6, past: Z1 + 200, touches: 2 }), h = card({ kind: "free", landing: L }), t = bare(h);
   assert.equal(h2(h), "هبطت بأمان");
   assert.deepEqual(st(h), { sink: "note", center: "note", zone: "note" });
-  for (const w of ["قوية، ضمن الحد", "بعيد عن الخط", "طويل، بعد المنطقة", "الهبوط ضمن حدوده، وباقي شي تحسّنه: اللمسة كانت قوية، نزلت بعيداً عن خط الوسط، لمست بعد المنطقة.", "عدد اللمسات 2"]) assert.ok(t.includes(w), w);
+  for (const w of ["قوية، ضمن الحد", "بعيد عن الخط", "طويل، بعد المكان المطلوب", "الهبوط ضمن حدوده، وباقي شي تحسّنه: اللمسة كانت قوية، نزلت بعيداً عن خط الوسط، لمست بعد المكان المطلوب.", "عدد اللمسات 2"]) assert.ok(t.includes(w), w);
   assert.ok(!t.includes("عاشت"));
   const s = card({ kind: "free", landing: land({ past: -80 }) });
   assert.equal(st(s).zone, "note");
-  assert.ok(bare(s).includes("قصير، قبل المنطقة") && bare(s).includes(`80 ft (24 m) قبل نقطة التصويب، والمطلوب بعدها وحتى ${Z1} ft`));
+  assert.ok(bare(s).includes("قصير، قبل نقطة التصويب") && bare(s).includes(`80 ft (24 m) قبل نقطة التصويب، والمطلوب بعدها وحتى ${Z1} ft`));
   // the side is said only when the core tells it
   assert.ok(bare(card({ kind: "free", landing: { ...L, cl_side: null } })).includes("عن الخط، والمطلوب"));
   for (const [side, w] of [["left", "يسار الخط"], ["right", "يمين الخط"]]) { const x = card({ kind: "free", landing: { ...L, cl_side: side } }); assert.ok(bare(x).includes(w) && !bare(x).includes("لا الجهة"), side); }
@@ -71,7 +71,7 @@ test("a safe landing with something to better says so, each in its row, and stay
 
 test("an unsafe landing: a plain title, every reason a sentence with its measured value and its limit, what to do next time", () => {
   const cases = [
-    [land({ sink: LIM + 1 }), "hard", "هبوط قاسٍ", [`${Math.round((LIM + 1) * 60)} ft/min`, `${Math.round((LIM + 1) * 10) / 10} ft/s`, `والحد ${Math.round(LIM * 60)} ft/min (${LIM} ft/s)`]],
+    [land({ sink: LIM + 1 }), "hard", "هبوط قاسٍ", [`${Math.round((LIM + 1) * 60)} ft/min`, `${Math.round((LIM + 1) * 10) / 10} ft/s`, `وحد اللعبة ${Math.round(LIM * 60)} ft/min (${LIM} ft/s)`]],
     [land({ off: true }), "off_runway", "نزلت خارج المدرج", ["خارج المدرج", "المطلوب: تنزل العجلات على المدرج نفسه"]],
     [{ ...land({ also: ["runway_excursion"] }), exc_kt: 31 }, "excursion", "طلعت من المدرج بعد اللمس", ["31 kt", "المطلوب: تبقى على المدرج"]],
     [{ ...land({ also: ["tail_strike"] }), tail_deg: 14.2 }, "tail_strike", "ضرب الذيل بالمدرج", ["14.2°", "المطلوب: لا يلمس الذيل المدرج"]],

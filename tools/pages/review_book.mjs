@@ -436,7 +436,7 @@ ${RV_CSS}
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="rv-top"><div class="rv-in">${BACK}<a class="rv-brand" href="index.html">بيرجس</a><p class="rv-note">${NOTICE}.</p></div></header>
 <main class="rv-in rv-fl" id="main">
-<h1>${GAME}</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p>
+<h1>${GAME}</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل طائرتك</p>
 <div id="flight" class="flight-app"></div>
 <noscript><p class="err">القمرة تحتاج JavaScript وتفتح داخل التطبيق: <a href="index.html#c172-cockpit">افتح القمرة</a>.</p></noscript>
 <div class="toolbar ckOut"><a class="btn ghost" href="index.html">التطبيق</a><a class="btn ghost" href="lessons.html">دروس سيسنا 172</a></div>

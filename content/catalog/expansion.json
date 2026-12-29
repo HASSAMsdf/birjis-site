@@ -1806,7 +1806,19 @@
   "P293",
   "P294",
   "P295",
-  "P296"
+  "P296",
+  "flap_track",
+  "flap_roller",
+  "battery_drain_tube",
+  "pedal_return_spring",
+  "control_column_chain",
+  "column_sprocket",
+  "flap_limit_switch",
+  "strut_metering_pin",
+  "valve_rotator_cap",
+  "tailcone_cap",
+  "belly_access_panel",
+  "fuselage_drain_hole"
  ],
  "blocked": {
   "stabilizer_fairing": "القسم 7 بدليلَي 172S يعدّد عوارض المثبت وأضلاعه وقشرته وما يذكر غطاءً انسيابياً عند الجذر، والرسم (Figure 1-1) ما يبيّنه. ماكو مصدر عام انفتح يثبته على 172S.",

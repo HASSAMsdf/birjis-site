@@ -31,7 +31,7 @@ const RING = '<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" 
 export const MARK = { ok: svg(RING + line("M7.8 12.4l3 3 5.4-6.2")), note: WARN_SVG, bad: svg(RING + line("M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8")), none: svg(RING + line("M8.5 12h7")) };
 
 // ---- the shell both cards share: a head, a body that scrolls, the buttons always in sight at the foot
-export const NOTE_AR = "الأرقام قيم تدريبية من اللعبة، وليست للتشغيل.";
+export const NOTE_AR = "الأرقام قيم تدريبية من اللعبة، وليست للتشغيل. اللعبة ما تقيس ميلان الأنف عن خط المدرج ولا الانجراف وقت اللمس.";
 /** cardHTML({ kind, tone, id, title, sub, mark, body, foot, note }) -> the card. title, sub, body, foot are HTML; id: the title's;
  *  tone "warn": the mark in the head in amber */
 export function cardHTML({ kind, tone = "", id, title, sub = "", mark = "", body = "", foot = "", note = true }) {
@@ -51,7 +51,7 @@ export function savedHTML(saved) {
 export const ADVICE_AR = {
   off_runway: "ثبّت محور المدرج قدّامك من بداية الاقتراب، وإذا انحرفت عنه قريباً من الأرض ألغِ الهبوط واصعد.",
   hard: "قرب الأرض ارفع الأنف قليلاً قليلاً: إذا تأخرت ضربت العجلات، وإذا رفعته عالياً عن المدرج نزلت الطائرة فجأة.",
-  excursion: "انظر إلى آخر المدرج، وصحّح بالدواسات بحركات صغيرة من أول لمسة حتى تتوقف.",
+  excursion: "انظر إلى آخر المدرج، وصحّح بالدواسات بحركات صغيرة من أول لمسة حتى تتوقف. ومع الريح الجانبية أبقِ المقود مائلاً نحو الريح.",
   tail_strike: "ارفع الأنف بهدوء وبمقدار، ولا تسحب المقود زيادة حتى تطوّل الطيران فوق المدرج.",
 };
 const WHY_TITLE = { off_runway: "نزلت خارج المدرج", hard: "هبوط قاسٍ", excursion: "طلعت من المدرج بعد اللمس", tail_strike: "ضرب الذيل بالمدرج" };
@@ -73,11 +73,11 @@ export function landingRows(L) {
   const r = [];
   const s = L && isNum(L.sink_fps) && L.sink;
   r.push({ ev: "sink", name: "نعومة اللمسة", ...(s ? { st: { soft: "ok", firm: "note" }[s] || "bad", word: { soft: "ناعمة", firm: "قوية، ضمن الحد" }[s] || "قاسية، فوق الحد",
-    html: `معدل النزول ${fpm(L.sink_fps)} (${fps1(L.sink_fps)})${isNum(L.limit_fps) ? `، والحد ${fpm(L.limit_fps)}` : ""}.` } : no) });
+    html: `معدل النزول ${fpm(L.sink_fps)} (${fps1(L.sink_fps)})${isNum(L.limit_fps) ? `، وحد اللعبة ${fpm(L.limit_fps)}` : ""}.` } : no) });
   r.push({ ev: "center", name: "البعد عن خط الوسط", ...(L && isNum(L.cl_ft) ? { st: L.center ? "ok" : "note", word: L.center ? "على الخط" : "بعيد عن الخط",
     html: `${ft(L.cl_ft)} (${m1(L.cl_ft)})${L.cl_side === "right" ? " يمين الخط" : L.cl_side === "left" ? " يسار الخط" : " عن الخط"}${isNum(L.center_ft) ? `، والمطلوب ضمن ${ft(L.center_ft)}` : ""}.` } : no) });
   const z = L && isNum(L.past_ft) && L.zone, hi = L && Array.isArray(L.zone_ft) ? L.zone_ft[1] : null;
-  r.push({ ev: "zone", name: "منطقة اللمس", ...(z ? { st: z === "in" ? "ok" : "note", word: { in: "بالمنطقة", short: "قصير، قبل المنطقة" }[z] || "طويل، بعد المنطقة",
+  r.push({ ev: "zone", name: "نقطة اللمس", ...(z ? { st: z === "in" ? "ok" : "note", word: { in: "بالمكان المطلوب", short: "قصير، قبل نقطة التصويب" }[z] || "طويل، بعد المكان المطلوب",
     html: L.past_ft < 0 ? `${ft(L.past_ft)} (${m(L.past_ft)}) قبل نقطة التصويب${isNum(hi) ? `، والمطلوب بعدها وحتى ${ft(hi)}` : ""}.` : `${ft(L.past_ft)} (${m(L.past_ft)}) بعد نقطة التصويب${isNum(hi) ? `، والمطلوب حتى ${ft(hi)}` : ""}.` } : no) });
   return r;
 }
@@ -110,7 +110,7 @@ function drawingHTML(L, runway) {
   const s = runwaySVG(L, runway);
   if (!s) return "";
   const key = (k, t) => `<li><i class="fl-rw-k" data-k="${k}" aria-hidden="true"></i>${t}</li>`;
-  return `<figure class="fl-rw-f">${s}<figcaption><ul class="fl-rw-l">${key("touch", "مكان اللمس")}${key("aim", "نقطة التصويب")}${key("zone", "منطقة اللمس")}</ul><p>المدرج من فوق، وعرضه مكبّر${!L.center && !L.cl_side ? ". الرسم يبيّن البعد عن الخط، لا الجهة" : ""}.</p></figcaption></figure>`;
+  return `<figure class="fl-rw-f">${s}<figcaption><ul class="fl-rw-l">${key("touch", "مكان اللمس")}${key("aim", "نقطة التصويب")}${key("zone", "المكان المطلوب")}</ul><p>المدرج من فوق، وعرضه مكبّر${!L.center && !L.cl_side ? ". الرسم يبيّن البعد عن الخط، لا الجهة" : ""}.</p></figcaption></figure>`;
 }
 
 // ---- the words of the cards
@@ -119,13 +119,13 @@ function leadHTML(rows, L) {
   const by = Object.fromEntries(rows.map((r) => [r.ev, r.st])), left = [];
   if (by.sink === "note") left.push("اللمسة كانت قوية");
   if (by.center === "note") left.push("نزلت بعيداً عن خط الوسط");
-  if (by.zone === "note") left.push(L.zone === "short" ? "لمست قبل المنطقة" : "لمست بعد المنطقة");
+  if (by.zone === "note") left.push(L.zone === "short" ? "لمست قبل نقطة التصويب" : "لمست بعد المكان المطلوب");
   if (left.length) return `<p class="fl-end-lead">الهبوط ضمن حدوده، وباقي شي تحسّنه: ${left.join("، ")}.</p>`;
-  return rows.every((r) => r.st === "ok") ? `<p class="fl-end-lead">لمسة ناعمة على خط الوسط وبالمنطقة. عاشت إيدك.</p>` : "";
+  return rows.every((r) => r.st === "ok") ? `<p class="fl-end-lead">لمسة ناعمة على خط الوسط وبالمكان المطلوب. عاشت إيدك.</p>` : "";
 }
 const WHY_HTML = {
   off_runway: () => "أول لمسة كانت على أرض خارج المدرج. المطلوب: تنزل العجلات على المدرج نفسه.",
-  hard: (L) => (isNum(L.limit_fps) ? `معدل النزول عند اللمس ${fpm(L.sink_fps)} (${fps1(L.sink_fps)})، والحد ${fpm(L.limit_fps)} (${fps1(L.limit_fps)}).` : `معدل النزول عند اللمس ${fpm(L.sink_fps)} (${fps1(L.sink_fps)}).`),
+  hard: (L) => (isNum(L.limit_fps) ? `معدل النزول عند اللمس ${fpm(L.sink_fps)} (${fps1(L.sink_fps)})، وحد اللعبة ${fpm(L.limit_fps)} (${fps1(L.limit_fps)}).` : `معدل النزول عند اللمس ${fpm(L.sink_fps)} (${fps1(L.sink_fps)}).`),
   excursion: (L) => (isNum(L.exc_kt) ? `طلعت العجلات من المدرج وأنت تجري عليه بسرعة ${ltr(`${NF0.format(L.exc_kt)} kt`)}. المطلوب: تبقى على المدرج حتى تتوقف.` : "طلعت العجلات من المدرج وأنت تجري عليه. المطلوب: تبقى على المدرج حتى تتوقف."),
   tail_strike: (L) => (isNum(L.tail_deg) ? `ضرب ذيل الطائرة بالمدرج وزاوية الأنف ${ltr(`${NF1.format(L.tail_deg)}°`)}. المطلوب: لا يلمس الذيل المدرج.` : "ضرب ذيل الطائرة بالمدرج. المطلوب: لا يلمس الذيل المدرج."),
 };

@@ -58,8 +58,8 @@
    "type": "motion",
    "kind": "model",
    "scene": "strut_landing",
-   "caption": "هبوط واحد داخل دعامة الأنف، مبطّأ. مقطع للفكرة: لا نعرف من مصدر عام إن كانت في دعامة هذه الطائرة إبرة معايرة.",
-   "caption_en": "One landing inside the nose strut, slowed down. A section for the idea: no public source says whether this aircraft's strut has a metering pin.",
+   "caption": "هبوط واحد داخل دعامة الأنف، مبطّأ. مقطع للفكرة بلا إبرة معايرة: لا نعرف من مصدر عام إن كانت في دعامة هذه الطائرة.",
+   "caption_en": "One landing inside the nose strut, slowed down. A section for the idea, without a metering pin: no public source says whether this aircraft's strut has one.",
    "steps": [
     {
      "at": 0,
@@ -103,8 +103,8 @@
    "type": "text",
    "heading": "هل الفتحة ثابتة؟",
    "heading_en": "Is the hole always the same?",
-   "text": "يذكر كتاب هيكل الطائرة أن في أكثر الدعامات إبرة معايرة (Metering pin) تدخل في الفتحة فتضيّقها مع الحركة، وأن بعضها فيه أنبوب مثقوب يقوم بهذا العمل. ولم نجد مصدراً عاماً يقول ماذا في دعامة هذه الطائرة، فلم نرسم شيئاً منهما. وحامل الصفيحة الذي تراه في المجسّم وفي المقطع شكل اخترناه للرسم. والفكرة واحدة في كل الأنواع: سائل، وفتحة، وحرارة. ودليل الصيانة هو الذي يحدد ما في دعامتك.",
-   "text_en": "The airframe handbook says that most struts have a metering pin that goes into the orifice and narrows it as the strut moves, and that some have a tube with holes that does this work. We found no public source that says what is inside this aircraft's strut, so we have drawn neither. The holder of the plate that you see in the model and in the section is a shape that we chose for the drawing. The idea is the same in all types: fluid, a hole, and heat. The maintenance manual decides what is in your strut."
+   "text": "يذكر كتاب هيكل الطائرة أن في أكثر الدعامات إبرة معايرة (Metering pin) تدخل في الفتحة فتضيّقها مع الحركة، وأن بعضها فيه أنبوب مثقوب يقوم بهذا العمل. ولم نجد مصدراً عاماً يقول ماذا في دعامة هذه الطائرة. لذلك المقطع المتحرك بلا إبرة، والإبرة التي تراها في المجسّم (إبرة تنظيم التدفق) مرسومة للفكرة وتنتظر التأكيد من دليل الصيانة. وحامل الصفيحة الذي تراه في المجسّم وفي المقطع شكل اخترناه للرسم. والفكرة واحدة في كل الأنواع: سائل، وفتحة، وحرارة. ودليل الصيانة هو الذي يحدد ما في دعامتك.",
+   "text_en": "The airframe handbook says that most struts have a metering pin that goes into the orifice and narrows it as the strut moves, and that some have a tube with holes that does this work. We found no public source that says what is inside this aircraft's strut. So the moving section has no pin, and the pin that you see on the model of the aircraft (the strut metering pin) is drawn for the idea and waits to be confirmed from the maintenance manual. The holder of the plate that you see in the model and in the section is a shape that we chose for the drawing. The idea is the same in all types: fluid, a hole, and heat. The maintenance manual decides what is in your strut."
   },
   {
    "type": "steps",

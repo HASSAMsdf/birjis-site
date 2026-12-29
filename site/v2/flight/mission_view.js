@@ -90,7 +90,7 @@ const critEn = (id) => (String(id).startsWith("chk.") ? `Checklist ${id.slice(4)
 export const RULE_AR = {
   ok: "ضمن الحد", not_judged: "لم يُقَس في هذه الرحلة", out_of_band: "خرج عن المدى أطول من المسموح", brief_out: "خرج قليلاً ثم عاد في وقته",
   over_limit: "تجاوز الحد", under_limit: "أقل من الحد", limit_event: "وقع التجاوز", crash: "تحطّمت الطائرة", hard_landing: "هبوط قاسٍ",
-  firm_landing: "لمسة قوية، ضمن الحد", td_short: "لامست قبل المنطقة", td_long: "لامست بعد المنطقة", td_off_runway: "لامست خارج المدرج",
+  firm_landing: "لمسة قوية، ضمن الحد", td_short: "لامست قبل نقطة التصويب", td_long: "لامست بعد المكان المطلوب", td_off_runway: "لامست خارج المدرج",
   brake_late: "فحص الفرامل لم يتم في وقته", past_hold_line: "تجاوزت خط الانتظار", chk_missed: "بنود فاتتك", chk_order: "بنود بغير ترتيبها",
   chk_unconfirmed: "بنود لم تؤكدها", flare_stall: "انهيار عند التسوية فوق المدرج", defect_missed: "العطل لم يُكتشف أو لم يُصلح",
   covers_left: "بقي غطاء أو مربط", runup_missed: "لم يُفحص كل مغناطيس وحده",
@@ -279,7 +279,7 @@ const LIMITS_HINT = new Set(["overspeed", "flap_overspeed", "over_g", "stall", "
 // by this order. "chk" = any checklist, its name goes with it. A key «id.rule» is the same criterion failed that way
 export const IMPROVE_AR = {
   crash: "راقب السرعة ومعدل النزول قريباً من الأرض، وإذا لم يثبت الاقتراب ألغِ الهبوط واصعد.",
-  stall: "أول ما تسمع تحذير الانهيار أنزل الأنف حتى ترجع السرعة، وبعدها عدّل الجناحين وزد القدرة.",
+  stall: "أول ما تسمع تحذير الانهيار أنزل الأنف حتى يسكت التحذير، وبعدها عدّل الجناحين وزد القدرة.",
   over_g: "حرّك المقود بهدوء، خصوصاً والسرعة عالية: السحب القوي هو الذي يرفع الحمل.",
   overspeed: "في النزول قلّل القدرة وارفع الأنف بهدوء قبل أن تقترب السرعة من الخط الأحمر.",
   touchdown_sink: ADVICE_AR.hard,

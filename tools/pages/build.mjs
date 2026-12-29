@@ -215,7 +215,7 @@ add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية 
   body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${TO_APP}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), null);
 if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "القمرة: سيسنا 172 ثلاثية الأبعاد", app: "/flight.webmanifest", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والمهمات والرحلة الكاملة والطيران الحر تنفتح بكود.", p: "/c172/flight/", head: flightHead("/"),
   scripts: ["flight/main.js"], styles: ["flight/flight.css", "flight/play.css", "flight/endcard.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
-  body: `<h1>القمرة</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
+  body: `<h1>القمرة</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل طائرتك</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
 function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";

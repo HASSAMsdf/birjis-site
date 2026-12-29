@@ -637,8 +637,8 @@ export const WORDS = {
   "وقع التجاوز": "The limit was exceeded",
   "هبوط عنيف": "Very hard landing",
   "هبوط قاسٍ قليلاً": "Firm landing",
-  "لامست قبل المنطقة": "Touched down before the zone",
-  "لامست بعد المنطقة": "Touched down beyond the zone",
+  "لامست قبل نقطة التصويب": "Touched down short of the aiming point",
+  "لامست بعد المكان المطلوب": "Touched down past the target area",
   "لامست خارج المدرج": "Touched down off the runway",
   "فحص الفرامل لم يتم في وقته": "The brake check was not done in time",
   "تجاوزت خط الانتظار": "You crossed the hold line",
@@ -900,7 +900,7 @@ export const WORDS = {
   "النصفان يرجعان بنابض إلى الوسط حين تتركهما": "Both halves spring back to the center when released",
   "زر الإرسال في الميكروفون يعمل مثل PTT": "The key on the microphone works like the PTT switch",
   "على الأرضية تحت المقودين: الدفع بالقدم يدير الدفّة وعجلة الأنف على الأرض، والضغط بأعلى القدم يفرمل": "On the floor below the control wheels: pushing a pedal moves the rudder and steers the nosewheel on the ground, and pressing its top brakes",
-  "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد": "Training values for the game and for learning: not operating data, and no substitute for the aircraft's approved handbook",
+  "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل طائرتك": "Training values for the game and for learning: not operating data, and no substitute for your aircraft's own handbook",
 
   // ---- content/c172/cockpit.json: what a card says is still being checked
   "طراز وحدتي الـPFD والـMFD في 172 وأي الوحدتين في كل موضع": "the model of the PFD and MFD units in the 172, and which unit sits where",

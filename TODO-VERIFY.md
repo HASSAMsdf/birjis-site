@@ -1349,7 +1349,7 @@
 - `E205`: The engine maker's list of approved plugs was not opened, so the nose and reach drawn are examples, and the statement that the plug code carries heat range and reach has no page yet (in needs_review). AC 43.13-1B gives different limits in Figure 8-2 and in its text, so the lesson rightly gives no temperatures.
 - `E206`: The sources disagree on what brings on lead fouling: PP p. 4-34 blames cruising with a lean mixture, AC 43.13-1B p. 8-11 blames poor fuel vaporization and a cold plug, and NAV3 p. 4-37 says leaning reduces fouling. The lesson names only the shared cause, the lead in the fuel. The older lesson E084 ties lead fouling to cold running and a rich mixture on the ground, so someone should decide whether to reword it. No page in the library describes a normal plug face; that is in needs_review. For all four lessons: the look tool printed MOTION LOOK OK: 4, but the validator ended with errors=5.
 - `E225`: The shape of the fingers and the numbers of fingers and slots in this aircraft's alternator have no public source; the lesson and the caption say that they are only illustrative.
-- `E249`: Whether the nose strut of the 172S has a metering pin or a metering tube has no public source; the lesson says so and leaves it to the maintenance manual. The holder of the orifice plate in the 3D model is also a drawing choice.
+- `E249`: Whether the nose strut of the 172S has a metering pin or a metering tube has no public source; the lesson says so and leaves it to the maintenance manual. Since 2026-12-29 the 3D model draws a pin for the idea (`strut_metering_pin`, asked for by the owner), and the lesson says that it waits to be confirmed. The holder of the orifice plate in the 3D model is also a drawing choice.
 
 ## دروس التوسعة E252–E265 (البراغي والصواميل والخطوط والكابلات والتآكل والطلاء): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
 
@@ -1482,3 +1482,11 @@
 - [ ] **صف الناقل المتقاطع (X-FEED) للقواطع:** اسمه وقاطعاه من الصفحة 7-46 (PDF 240)، ومكان الصف من الصورة.
 
 `content/c172/cockpit.json` (نقاط الدروس) ما تغيّر مع التحريك، لأن الربط بالاسم لا بالمكان.
+
+## ترجيع القمرة والقطع الـ15 (2026-12-29): ما تركه المدقق المستقل مفتوحاً
+التقرير: `docs/factcheck/restore-parts.md`.
+- **كابلات الدفة «حلقة مغلقة»:** بطاقتا `rudder_pedals` و`rudder` ودرس `E050` تقول إن الكابلين حلقة مغلقة، والرسم 7-1 بدليل المعلومات يعرض كابلين من الدواسات للدفة بلا ما يسمّيهما هيچ، ونوابض الدواسات (`pedal_return_spring`) هي اللي تشدّهما. ما تغيّرن لأن المالك طلب «باقي الدروس والقطع ما انمس بيها شي». المقترح: «بكابلين، واحد للدواسة اليمنى وواحد لليسرى».
+- **وجود القطع نفسها على 172S:** السكك والبكرات، قاطعا حد القلابات، أنبوب تصريف البطارية (قد يكون هو خرطوم التهوية)، نوابض الدواسات، السلسلة والمسنن، إبرة الدعامة، غطاء مدوّر الصمام: تنتظر دليل الصيانة أو كتالوج القطع.
+- **بطاقة الهبوط:** 8.6 ft/s سرعة تصميم من AC 23-19A، والبطاقة تسميه «حد اللعبة». الانجراف وميلان الأنف وقت اللمس ما ينقاسن، والبطاقة تگول هيچ.
+- **اسم الإبرة:** «إبرة المعايرة» بالدروس والقاموس، و«إبرة تنظيم التدفق في الدعامة» بالكتالوج؛ الثاني أدق. توحيدهما قرار المالك.
+
