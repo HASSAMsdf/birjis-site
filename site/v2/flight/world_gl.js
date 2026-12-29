@@ -126,7 +126,7 @@ c*=1.-.13*exp(-pow((a-1.35)/1.1,2.))*(.5+tr);c*=1.-.1*smoothstep(3.,uRwS.y,a)*(n
 }else if(rp){vec2 g=abs(fract(s/6.1)-.5)*6.1;c*=1.-.4*max(lineA(3.05-g.x,.022,fp),lineA(3.05-g.y,.022,fp));c*=.94+.12*B8(H2(int(floor(s.x/6.1)),int(floor(s.y/6.1))),0);
 c*=1.-.2*smoothstep(.64,.78,nB.a)*smoothstep(.45,.7,nC.g);}
 else c*=1.-.35*lineA(abs(fract((s.x+s.y+(nB.b-.5)*4.)/31.)-.5)*31.,.03,fp)*smoothstep(.45,.6,nB.a);
-c=mix(c,${v3("#857b65")}*(.75+.5*nC.g),(1.-smoothstep(.0,.6,e+(nC.g-.5)*1.1))*.8);
+c=mix(c,${v3("#857b65")}*(.75+.5*nC.g),(1.-smoothstep(.0,.6,e+(nC.g-.5)*1.1))*(rw?.25:.8));
 diffuseColor.rgb=max(c,vec3(0.));
 }`;
 
