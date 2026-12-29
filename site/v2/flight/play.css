@@ -1,0 +1,111 @@
+/* The play screen's overlay (site/v2/flight/playhud.js) and the game's map (map_view.js), docs/cockpit-restore-contract.md §5. Tokens of
+   base.css; the look of the flight controls (flight.css .fl-ctl): calm, see-through (62 %, or the student's own btnAlpha: --ba), the same
+   radius and lines. Where each button lies is computed (hudBoxes, mapBox): here is only how they look. The corners are dir="ltr" and never
+   mirrored; the words are RTL. */
+.fl-ph{position:absolute;inset:0;pointer-events:none;color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.4;letter-spacing:0;
+  --pbg:color-mix(in srgb,var(--panel) calc(var(--ba,.62)*100%),transparent);--pln:color-mix(in srgb,var(--ink) 24%,transparent);--pon:color-mix(in srgb,var(--accent) 34%,var(--panel))}
+.fl-ph :is(h2,p,dl,dd){margin:0}
+.fl-ph button{letter-spacing:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ---- the corners */
+.fl-ph-b{position:absolute;z-index:5;display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:1px solid var(--pln);border-radius:12px;background:var(--pbg);color:var(--ink);font:inherit;cursor:pointer;pointer-events:auto;transition:background .12s,border-color .12s}
+.fl-ph-b svg{inline-size:20px;block-size:20px;fill:currentColor}
+.fl-ph-b[aria-pressed="true"],.fl-ph-b:active{background:var(--pon);border-color:var(--accent)}
+.fl-ph-b:focus-visible,.fl-ph-acts button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.fl-ph-b:hover{border-color:var(--accent)}}
+/* everything hidden: the way back to the buttons stays, small and faint (44 px under the finger all the same), and the pause */
+.fl-ph[data-hidden] :is(.fl-ph-b:not([data-b="hide"],[data-b="pause"]),.fl-ph-mid){visibility:hidden}
+.fl-ph[data-hidden] .fl-ph-b[data-b="hide"]{border-color:transparent;background:transparent;opacity:.62}
+.fl-ph[data-hidden] .fl-ph-b[data-b="hide"] svg{box-sizing:content-box;inline-size:16px;block-size:16px;padding:6px;border-radius:9px;background:var(--pbg)}
+.fl-ph[data-hidden] .fl-ph-b[data-b="hide"]:is(:hover,:focus-visible){opacity:1}
+/* ---- the middle: the stage's line, the read-outs or the student's button under it */
+.fl-ph-mid{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fl-ph-top{display:flex;justify-content:center;inline-size:100%}
+.fl-ph-top[data-drop]{min-block-size:44px}
+.fl-ph-top:not([data-drop]):has(> [hidden]){display:none}
+.fl-ph-line{min-inline-size:0;padding-block:3px;padding-inline:10px;border:1px solid var(--pln);border-radius:12px;background:color-mix(in srgb,var(--panel) 72%,transparent);line-height:20px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:flex-start}
+.fl-ph-line[data-fresh]{white-space:normal;text-overflow:clip;text-wrap:balance}   /* a new one is read whole first */
+.fl-ph-line bdi{display:inline-block;white-space:nowrap}   /* where the line is cut, a number goes whole: half of one is a wrong number */
+.fl-ph-read{display:grid;grid-template-columns:62px 82px 56px 66px 54px;overflow:hidden;border:1px solid var(--pln);border-radius:12px;background:var(--pbg);text-align:center}
+.fl-ph-read > div{padding-block:3px;border-inline-start:1px solid var(--pln)}
+.fl-ph-read > div:first-child{border-inline-start:0}
+.fl-ph-read dt{font-size:11px;line-height:15px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.fl-ph-read dd{font-family:var(--mono);font-size:14px;line-height:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl-ph-read b{font-weight:600}
+.fl-ph-read i{margin-inline-start:2px;font-size:10px;font-style:normal}
+.fl-ph-read i[data-u="°"]{margin-inline-start:0;font-size:14px}
+.fl-ph-acts{display:flex;justify-content:center;gap:6px}
+.fl-ph-acts:not(:has(> :not([hidden]))){display:none}
+.fl-ph-acts button{min-block-size:44px;min-inline-size:64px;padding-block:6px;padding-inline:10px;white-space:nowrap;border:1px solid var(--pln);border-radius:12px;background:var(--pbg);color:var(--ink);font:inherit;cursor:pointer;pointer-events:auto}
+.fl-ph-acts[data-split]{display:grid;grid-template-columns:1fr 1fr;inline-size:max-content;justify-items:start}   /* the compass stands between them */
+.fl-ph-acts[data-split] .fl-ph-tick{justify-self:end}
+.fl-ph-acts .fl-ph-tick{border-color:transparent;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.fl-ph-acts .fl-ph-take:hover{border-color:var(--accent)}
+/* ---- the pause card */
+.fl-ph-veil{position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:auto;touch-action:none;background:color-mix(in srgb,var(--bg) 58%,transparent);
+  padding:calc(8px + var(--et,0px)) calc(12px + var(--er,0px)) calc(8px + var(--eb,0px)) calc(12px + var(--el,0px))}
+.fl-ph-card{inline-size:min(420px,100%);max-block-size:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 16px rgba(0,0,0,.35);text-align:start}
+.fl-ph-card[data-wide]{inline-size:min(720px,100%)}
+.fl-ph-page{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fl-ph-card h2{font-size:18px;line-height:1.4}
+.fl-ph-now{color:var(--muted);font-size:15px;line-height:1.55}
+.fl-ph-now bdi{white-space:nowrap}
+.fl-ph-card .btn{min-block-size:44px;padding-block:6px;padding-inline:12px;font-size:15px;line-height:1.35}
+.fl-ph-card .btn svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
+.fl-ph-card .btn.ghost{justify-content:flex-start;text-align:start}
+.fl-ph-card .btn.ghost svg{color:var(--muted)}
+.fl-ph-card .btn:hover{transform:none;box-shadow:none}
+.fl-ph-card :is(.btn,h2):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fl-ph-last{padding-block-start:10px;border-block-start:1px solid var(--line)}
+.fl-ph-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* the keys: two columns, each read down */
+.fl-ph-keys{columns:2;column-gap:28px;font-size:14px}
+.fl-ph-keys > div{display:flex;align-items:center;gap:10px;min-block-size:34px;break-inside:avoid;border-block-end:1px solid var(--line)}
+.fl-ph-keys dt{flex:0 0 98px;display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted);font-family:var(--mono);font-size:12px}
+.fl-ph-keys kbd{min-inline-size:24px;padding-block:1px;padding-inline:6px;border:1px solid var(--line);border-block-end-width:2px;border-radius:6px;background:var(--panel2);color:var(--ink);font:600 12px/18px var(--mono);text-align:center}
+@media (max-width:559px){.fl-ph-keys{columns:1}}
+/* a phone on its side: the card is wide and low, three buttons to a row */
+@media (max-height:480px) and (min-width:560px){
+  .fl-ph-card{inline-size:min(560px,100%);padding:12px 14px}
+  .fl-ph-page{gap:8px}
+  .fl-ph-page[data-page="main"] > h2{font-size:16px}
+  .fl-ph-now{font-size:14px}
+  .fl-ph-grid:is([data-n="3"],[data-n="5"],[data-n="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fl-ph-last{padding-block-start:8px}
+}
+/* ---- the turn screen: over everything */
+.fl-ph-turn{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;pointer-events:auto;touch-action:none;background:var(--bg)}
+.fl-ph-turnbox{display:grid;justify-items:center;gap:12px;inline-size:min(320px,100%);text-align:center}
+.fl-ph-turnbox h2{font-size:22px;line-height:1.4}
+.fl-ph-turnbox p{color:var(--muted);font-size:16px}
+.fl-ph-turnbox .btn{min-block-size:44px;min-inline-size:128px;margin-block-start:8px}
+.fl-ph-turnart{inline-size:132px;block-size:132px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fl-ph-was{stroke:var(--dim);stroke-dasharray:4 7}
+.fl-ph-phone{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 14%,var(--bg));transform-origin:60px 60px}
+.fl-ph-arc{stroke:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .fl-ph-phone{animation:fl-ph-turn 3.2s cubic-bezier(.6,0,.2,1) infinite}
+  .fl-ph-veil:not([hidden]) .fl-ph-card{animation:fl-ph-in .16s ease-out}
+}
+@keyframes fl-ph-turn{0%,22%{transform:rotate(-90deg)}52%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes fl-ph-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:none}}
+@media (prefers-reduced-motion:reduce){.fl-ph *,.fl-map *{transition:none!important;animation:none!important}}
+/* ---- the game's map */
+.fl-map{position:absolute;z-index:5;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.4;letter-spacing:0;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.fl-map-head{display:flex;align-items:center;justify-content:space-between;padding-inline:14px 0;border-block-end:1px solid var(--line)}
+.fl-map-head h2{margin:0;font-size:15px;line-height:1.4}
+.fl-map[data-small] .fl-map-head{display:none}
+.fl-map-view{position:relative;flex:1;min-block-size:0}
+.fl-map-view canvas{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%}
+.fl-map-zoom{position:absolute;inset-inline-end:6px;inset-block-start:6px;display:grid;gap:4px}
+.fl-map button{display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:12px;background:color-mix(in srgb,var(--panel) 62%,transparent);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fl-map button svg{inline-size:20px;block-size:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* a phone's card is small: the buttons keep their 44 px and look like less, so that the map shows round them */
+.fl-map[data-small] .fl-map-zoom{inset-inline-end:0;inset-block-start:0;gap:0}
+.fl-map[data-small] .fl-map-zoom button{border-color:transparent;background:transparent}
+.fl-map[data-small] .fl-map-zoom svg{box-sizing:content-box;inline-size:16px;block-size:16px;padding:6px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:9px;background:color-mix(in srgb,var(--panel) 72%,transparent)}
+.fl-map-head button{border-color:transparent;background:transparent}
+.fl-map button:hover{border-color:var(--accent)}
+.fl-map button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.fl-map button:disabled{opacity:.4;cursor:default;border-color:transparent}
+.fl-map-note{margin:0;padding-block:2px;padding-inline:8px;border-block-start:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.35;text-align:center;text-wrap:balance}
