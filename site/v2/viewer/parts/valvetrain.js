@@ -35,6 +35,8 @@ export function valvetrain(K) {
   ride(detail("valve_spring_retainer", "valves", each((k, x) => Z([[0.0067, 0.4058], [0.011, 0.4058], [0.0112, 0.4079], [0.0155, 0.4079], [0.0155, 0.4104], [0.0118, 0.4112], [0.0108, 0.4158], [0.0082, 0.4158], [0.0067, 0.4058]], x, VY, 16), M.metal), { ...IO, explode: [0, 0, 0.3], look: [0.6, 0.5, 1] }), "valve_spring_retainer");
   // two halves of a cone that stand in the groove of the stem; the springs pull the retainer up round them and so hold them shut
   ride(detail("valve_keeper", "valves", each((k, x) => { const s = VALVE[k].s, P = [[s, 0.4068], [0.0064, 0.4068], [0.008, 0.4162], [s, 0.4162], [s, 0.4128], [s - 0.0008, 0.4121], [s - 0.0008, 0.4111], [s, 0.4104]]; return [0, Math.PI].map((g0) => solid(outward(ringSoup(Array.from({ length: 7 }, (_, j) => { const g = g0 + rad(6) + (j / 6) * rad(168); return P.map(([r, z]) => [x + r * Math.cos(g), VY + r * Math.sin(g), z]); }))), 40)); }, M.dark), { ...IO, explode: [0, 0, 0.33], look: [0.6, 0.5, 1] }), "valve_keeper");
+  // on the tip of the exhaust valve alone, a small round cap under the rocker's pad; the valve is shorter by what the cap's top is thick (CORE.VALVE), so the pad rests as high as on the intake valve. It goes with its valve
+  ride(detail("valve_rotator_cap", "valves", [[E(Z([[0, 0.4225], [0.0061, 0.4225], [0.0069, 0.4217], [0.0069, 0.4167], [0.0053, 0.4167], [0.0053, 0.4205], [0, 0.4205]], VAL.e, VY, 18)), M.metal]], { ...IO, explode: [0, 0, 0.36], look: [0.75, 0.5, 1] }), "valve_rotator_cap", "e");
 
   // ===== the rockers: an arm on a shaft across the rocker box; one end rests with a round pad on the valve's stem, the other holds the pushrod's ball in a cup
   const [PY, PZ] = ROCK.P, [BY, BZ] = PUSH.B;

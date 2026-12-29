@@ -1,0 +1,111 @@
+{
+ "id": "column_sprocket",
+ "no": 486,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "الترس المسنن لعمود التحكم",
+ "name_en": "Control column sprocket",
+ "function_ar": "ترس صغير في الطرف الأمامي لكل عمود تحكم: يدور مع العجلة، وأسنانه تسحب السلسلة التي تحرك كابلات الجنيحين.",
+ "function_en": "A small toothed wheel at the forward end of each control column: it turns with the wheel, and its teeth pull the chain that moves the cables of the ailerons.",
+ "description_ar": "الترس المسنن لعمود التحكم (Control column sprocket, ATA 27) هو آخر ما يدور في طريق حركة العجلة، وأول ما يسحب. يدير الطيار العجلة، فيدور العمود والوصلة المفصلية خلف اللوحة، ويدور معهما الترس على محور قصير أمامها. أسنانه تدخل بين حلقات السلسلة وتشدها من جهة، وترخيها من الجهة الأخرى. ومن هنا إلى الجناح لا يُدار عمود، بل تُسحب كابلات. ونصف قطر الترس هو الذي يحدد كم سنتيمتراً من الكابل تعطي كل درجة من دوران العجلة: ترس أكبر يعني حركة أسرع للجنيحين ويداً أثقل. وفي الطائرة ترس عند كل عمود، ويجمعهما كابل ربط، فإذا دار أحدهما دار الآخر. وعلى المجسّم يثبت الترس على محوره بمسمار يعبرهما معاً. مثال من الورشة: كانت العجلة تتحرك قليلاً في الجهتين قبل أن يتحرك الجنيح. أمسك الفني السلسلة بيد وأدار العجلة بالأخرى، فرأى المحور يتحرك والترس ساكناً: كان ثقب المسمار قد اتسع.",
+ "description_en": "The control column sprocket (ATA 27) is the last thing that turns on the way of the wheel's motion, and the first that pulls. The pilot turns the wheel, so the column and the universal joint behind the panel turn, and with them the sprocket on a short shaft ahead of the joint. Its teeth go in between the links of the chain and tighten it on one side, and let it out on the other. From here to the wing no shaft is turned; cables are pulled. The radius of the sprocket decides how many centimetres of cable each degree of the wheel gives: a bigger sprocket means a faster movement of the ailerons and a heavier hand. In the airplane there is a sprocket at each column, and a cable joins the two, so when one turns the other turns. On the model the sprocket is held on its shaft by a pin that goes through both. A shop example: the wheel moved a little both ways before the aileron moved. The technician held the chain with one hand and turned the wheel with the other, and saw the shaft move while the sprocket stood still: the hole of the pin had worn wide.",
+ "location_ar": "خلف لوحة العدادات، على محور قصير أمام الوصلة المفصلية لكل من عمودي التحكم، وفوقه السلسلة.",
+ "location_en": "Behind the instrument panel, on a short shaft ahead of the universal joint of each of the two control columns, with the chain over it.",
+ "mesh_nodes": [
+  "column_sprocket"
+ ],
+ "camera": {
+  "pos": [
+   1.5,
+   1.29,
+   0.51
+  ],
+  "target": [
+   1.18,
+   1.18,
+   0.27
+  ]
+ },
+ "explode": [
+  0.21,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأسنان: سن مدبب أو مائل أو مكسور يعني أن يُستبدل الترس، وتُفحص معه السلسلة.",
+  "أمسك السلسلة وأدر العجلة قليلاً: لا حركة بين الترس ومحوره.",
+  "تأكد أن المسمار أو البرغي الذي يثبت الترس في مكانه ومؤمَّن.",
+  "انظر إلى الترس من الجنب والعجلة تدور: السلسلة تبقى في خط واحد معه ولا تصعد على رؤوس الأسنان.",
+  "نظّف الغبار والشحم القديم، ولا تزيّت إلا بما يطلبه دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Inspect the teeth: a pointed, leaning or broken tooth means that the sprocket is replaced, and the chain is inspected with it.",
+  "Hold the chain and turn the wheel a little: there is no movement between the sprocket and its shaft.",
+  "Make sure that the pin or the bolt that holds the sprocket is in its place and safetied.",
+  "Look at the sprocket from the side while the wheel turns: the chain stays in one line with it and does not climb onto the tips of the teeth.",
+  "Clean off the dust and old grease, and lubricate only with what the maintenance manual asks for."
+ ],
+ "pilot_notes_ar": [
+  "حركة فارغة في العجلة قبل أن يتحرك الجنيح تُكتب وتُبلَّغ قبل الطيران، حتى لو كانت صغيرة.",
+  "في فحص أدوات التحكم أدر العجلة ببطء إلى نهايتيها: قفزة أو طقّة واحدة تعني أن شيئاً لا يمسك كما يجب."
+ ],
+ "pilot_notes_en": [
+  "Lost motion in the wheel before the aileron moves is written down and reported before flight, even if it is small.",
+  "In the check of the flight controls turn the wheel slowly to both ends: a single jump or click means that something does not hold as it should."
+ ],
+ "related": [
+  "control_column",
+  "control_column_chain",
+  "column_universal_joint",
+  "control_wheel",
+  "aileron_cable",
+  "aileron"
+ ],
+ "lessons": [
+  "E054",
+  "E048",
+  "E047",
+  "E053",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في الطرف الأمامي لكل عمود ترس مسنن تديره وصلة مفصلية.",
+   "reason": "نتائج بحث تصف دليل صيانة السلسلة 172 من 1996 وما بعدها، وتقرير تحقيق كندياً عن 172L، ونشرة كندية عن تروس أعمدة الجنيحين في السلسلة. لم تُفتح أي صفحة منها من هذا الجهاز، والشكل 7-1 في دليل المعلومات لا يسمي ترساً. يُؤكد من كتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد الأسنان والمقاس والصرّة، والمسمار الذي يعبر الترس والمحور.",
+   "reason": "اختيار في الرسم؛ لا مقاس ولا صورة قريبة في المصادر العامة."
+  },
+  {
+   "claim_ar": "الترس أمام الوصلة المفصلية على محور قصير، والإطار الذي يحمله غير مرسوم.",
+   "reason": "قراءة من رسم الشكل 7-1، حيث ينتهي العمود في أعلى إطار يربط الجهتين. يُؤكد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "نقاط الفحص ومثال ثقب المسمار المتسع.",
+   "reason": "استنتاج من عمل الترس ومثال تعليمي، وليس حادثة موثقة."
+  }
+ ]
+}

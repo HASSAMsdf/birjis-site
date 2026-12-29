@@ -1,0 +1,115 @@
+{
+ "id": "pedal_return_spring",
+ "no": 491,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "نابض رجوع الدواسة",
+ "name_en": "Rudder pedal return spring",
+ "function_ar": "نابض شد صغير على كل قضيب من قضيبي الدواسات: يعيد الدواسات إلى وضعها ويبقي كابلات الدفة مشدودة.",
+ "function_en": "A small tension spring on each of the two bars of the pedals: it brings the pedals back to their position and keeps the cables of the rudder tight.",
+ "description_ar": "نابض رجوع الدواسة (Rudder pedal return spring, ATA 27) نابض حلزوني صغير بكلّاب في كل طرف، تحت لوحة العدادات عند قدمي الطيار. طرف منه في ذراع على قضيب الدواسات، والطرف الآخر في حامل ثابت على هيكل الطائرة أمامه. الدواسات تقف على قضيبين: واحد للدواستين اليسريين وآخر لليمنيين. حين تدفع دواسة يدور قضيبها ويسحب كابل الدفة، وحين ترفع قدمك تعيد النوابض القضيبين إلى موضعهما. وللنابض عمل ثانٍ لا يلاحظه الطيار: الكابل يسحب ولا يدفع، فإذا ارتخى قد يخرج من مجرى البكرة، والشد الخفيف من النابضين يمنع ذلك. ولا تخلطه مع نابض التوجيه (Steering bungee)، فذاك وصلة بين القضيب والعجلة الأمامية وأقوى منه، ولا مع النابض داخل أسطوانة المكابح. مثال من الورشة: اشتكى طيار من أن إحدى الدواستين تبقى أبعد من الأخرى بعد كل درج. الكابل سليم والبكرات حرة، ووجد الفني كلّاباً مفتوحاً ونابضاً معلقاً من طرف واحد.",
+ "description_en": "The rudder pedal return spring (ATA 27) is a small coil spring with a hook at each end, under the instrument panel at the pilot's feet. One end is in an arm on the bar of the pedals, and the other end is in a bracket fixed on the airframe ahead of it. The pedals stand on two bars: one for the two left pedals and one for the two right ones. When you push a pedal its bar turns and pulls the cable of the rudder, and when you lift your foot the springs bring the two bars back to their position. The spring has a second job that the pilot does not notice: a cable pulls and does not push, so if it goes slack it may leave the groove of its pulley, and the light pull of the two springs prevents that. Do not confuse it with the steering bungee, which is a link between the bar and the nose wheel and is stronger, nor with the spring inside the brake cylinder. A shop example: a pilot complained that one pedal stayed farther forward than the other after every taxi. The cable was sound and the pulleys free, and the technician found an open hook and a spring that hung by one end.",
+ "location_ar": "تحت لوحة العدادات أمام قدمي الطيار، بين دواستيه: من ذراع على كل قضيب إلى حامل صغير على الجدار أمامه.",
+ "location_en": "Under the instrument panel ahead of the pilot's feet, between his two pedals: from an arm on each bar to a small bracket on the wall ahead of it.",
+ "mesh_nodes": [
+  "pedal_return_spring"
+ ],
+ "camera": {
+  "pos": [
+   0.95,
+   1.09,
+   -0.09
+  ],
+  "target": [
+   1.19,
+   0.75,
+   -0.27
+  ]
+ },
+ "explode": [
+  0.02,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "ادفع كل دواسة ثم اتركها: ترجع بنعومة إلى مكانها، ولا تبقى واحدة أبعد من الأخرى.",
+  "انظر بمصباح تحت اللوحة: كلّابا كل نابض مغلقان وداخل ثقبيهما، ولا نابض معلقاً من طرف واحد.",
+  "افحص السلك: لا صدأ ولا شق ولا لفات متباعدة لا ترجع.",
+  "افحص ثقب الذراع وثقب الحامل: الثقب الذي استطال من احتكاك الكلّاب يُصلَح ولا يُترك.",
+  "إذا فُك النابض فلا تحرّك الدواسات بلا داعٍ، وتأكد بعد إعادته أن كابلات الدفة في مجاري بكراتها."
+ ],
+ "inspection_en": [
+  "Push each pedal and let it go: it comes back smoothly to its place, and neither one stays farther forward than the other.",
+  "Look with a lamp under the panel: both hooks of each spring are closed and in their holes, and no spring hangs by one end.",
+  "Inspect the wire: no rust, no crack, and no coils that have spread and do not come back.",
+  "Inspect the hole of the arm and the hole of the bracket: a hole that has become long from the rubbing of the hook is repaired and not left.",
+  "If the spring is taken off do not move the pedals without need, and after it is back make sure that the cables of the rudder are in the grooves of their pulleys."
+ ],
+ "pilot_notes_ar": [
+  "في فحص أدوات التحكم حرّك الدواستين بلطف: رجوع واضح بعد رفع القدم. والطائرة واقفة تقاومك العجلة الأمامية أيضاً، فلا تدفع بقوة.",
+  "أبعد الأحذية والأقلام والحقائب عن أرضية الدواسات: شيء صغير بين النابض والقضيب يكفي ليعيق الدفة.",
+  "دواسة لا ترجع كما اعتدت تُبلَّغ قبل الطيران، ولا تُجرَّب في الجو."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls move the two pedals gently: a clear return after you lift your foot. While the airplane stands the nose wheel resists you too, so do not push hard.",
+  "Keep shoes, pens and bags away from the floor at the pedals: a small thing between the spring and the bar is enough to hinder the rudder.",
+  "A pedal that does not come back as you are used to is reported before flight, and is not tried in the air."
+ ],
+ "related": [
+  "rudder_pedals",
+  "rudder_bar",
+  "rudder_cable",
+  "steering_bungee",
+  "pedal_pad",
+  "master_cylinder_spring",
+  "rudder"
+ ],
+ "lessons": [
+  "E050",
+  "E053",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على قضيبي الدواسات في هذه الطائرة نوابض رجوع.",
+   "reason": "نتيجة بحث تصف صفحة فك الدواسات في دليل صيانة السلسلة 172 من 1996 وما بعدها، وفيها فصل الكابلات ونوابض الرجوع ونابض الموازنة وأنابيب التوجيه عن القضيبين. الصفحة نفسها لم تُفتح من هذا الجهاز. يُؤكد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "عدد النوابض ومكانها: واحد لكل قضيب بين دواستي الطيار، والطرف الثاني على الجدار الأمامي.",
+   "reason": "اختيار في الرسم. المصادر تذكر النوابض بالجمع ولا تحدد العدد ولا نقطة الربط الثانية. تكفي صورة من تحت اللوحة."
+  },
+  {
+   "claim_ar": "النوابض تشد إلى الأمام، فتعيد الدواسات وتبقي كابلات الدفة مشدودة.",
+   "reason": "استنتاج من اتجاه الكابلات ومن كلام مالكي طائرات في نتائج البحث؛ لا نص عاماً يشرح عمل النابض."
+  },
+  {
+   "claim_ar": "المقارنة بنابض التوجيه في القوة، ونقاط الفحص، ومثال الكلّاب المفتوح.",
+   "reason": "فهم عام ومثال تعليمي، وليس حادثة موثقة."
+  }
+ ]
+}

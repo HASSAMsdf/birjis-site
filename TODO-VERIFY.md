@@ -859,7 +859,7 @@
 
 كل قطعة رسمها كاتب ودقّقها مراجع مستقل على صفحة المصدر. ومعها انعاد رسم المحرك الأساسي (11 قطعة)، وتصحح مكان أربع وحدات حسب دليل الطائرة: مضخة الزيت داخل علبة الملحقات، مبرد الزيت خلف الأسطوانة اليمنى الخلفية، صندوق توزيع الكهرباء يسار الجدار الناري، ووحدة التحكم بالمولد داخله. المفتوح:
 
-- **`strut_metering_pin` متوقفة:** ما بيها مصدر عام يثبت وجودها بساق عجلة الأنف لهذه الطائرة.
+- **`strut_metering_pin`:** كانت متوقفة، وانرسمت يوم 2026-12-29. وجودها من نتائج بحث تصف دليل صيانة السلسلة (صفحة تفكيك الدعامة)، والصفحة نفسها ما انفتحت من هنا. مقاسها وتدرّج قطرها اختيار بالرسم.
 - **نوع مضخة الوقود:** صفحة المحرك عند صانعه تذكر «HiP Diaphragm» (نتيجة بحث؛ الصفحة نفسها ما تنفتح من هنا). بطاقة `engine_fuel_pump` كانت تصف مضخة ريش، وتصححت. شكل الصمامين والغشاء من الداخل رسم عام.
 - **المحرك:** أي أسطوانة أمامية تتقدم على الثانية (اليسرى بالرسم) ما مثبت بنص؛ عدد حدبات عمود الكامات، عدد المحامل الرئيسية، مكان ترس عمود المرفق وعدد أسنانه، وعدد براغي كل ذراع: رسم عام يحتاج كتالوج قطع المحرك. `crankshaft_oil_seal` و`crankcase_through_bolt` وجودهما من وصف عام لهذه العائلة.
 - **حول المحرك:** نقاط حامل المحرك، جهة بادئ التشغيل والمولد وذراعهما (‎-23.0 و‎-29.0 إنش بقائمة المعدات)، مكان فلتر الزيت بالضبط، وكاتم الصوت بالطول أو بالعرض (يُحسم قبل القطع 340–345).
@@ -941,7 +941,7 @@
 
 ## 47 قطعة داخلية: العادم والكهرباء والهيكل ووصلات التحكم (القائمة الثانية، 2026-12-27)
 
-كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. `control_column_chain` متوقفة لنفس السبب. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. `control_column_chain` كانت متوقفة لنفس السبب، وانرسمت يوم 2026-12-29 (شوف القسم اللي بعد «قطع قديمة»). المفتوح (بالإنجليزي مثل ما كتبه المراجع):
 
 **العادم والسحب والتدفئة**
 
@@ -1245,9 +1245,17 @@
 
 **قطع قديمة انرسمت من جديد أو انراجعت**
 
-- `column_sprocket`: Needs the maker's parts catalogue or maintenance manual to show whether the 172S column has a sprocket or a drum.
-- `pedal_return_spring`: Needs the maker's parts catalogue or maintenance manual.
+- `column_sprocket`, `pedal_return_spring`: drawn on 2026-12-29; what is still open is in the section after this list.
 - `flap_limit_switch`: Needs the maker's parts catalogue or maintenance manual.
+
+**قطع كانت متوقفة وانرسمت يوم 2026-12-29 (صمام، سلسلة، ترس، إبرة، نابض)**
+
+دليلنا على وجودها نتائج بحث تصف دليل الصيانة وكتالوج القطع، والصفحات نفسها ما انفتحت من هنا. كل هذا مكتوب بـneeds_review ببطاقاتها، وما راجعها مراجع مستقل بعد.
+
+- `valve_rotator_cap`: That this engine has one cap on each exhaust valve and none on the intake valves needs the engine maker's parts catalogue; one article says that some engines of this maker have no cap. That the cap lets the valve turn is known from articles only.
+- `control_column_chain`, `column_sprocket`: The maintenance manual has to show the sprocket, the chain, which end of a chain carries which cable, and the frame that joins the two columns (not drawn). A 1998 airworthiness directive on another model of the series names a forward cable drum of the ailerons; where it is, and whether this aircraft has it, is not known. Number of teeth, length of the chain and all sizes are choices of the drawing.
+- `strut_metering_pin`: The manual's page on taking the nose strut apart has to show the pin, its base plug, how the pin is held in it and the sealing ring. Its diameter and taper are choices of the drawing (the principle is in the FAA airframe handbook, figure 13-16).
+- `pedal_return_spring`: How many springs there are and where their fixed ends are hooked needs a photo from under the panel or the manual's page on the pedals. Drawn: one for each rudder bar, forward to the wall ahead.
 
 ## 71 قطعة: الهواء والإشعال والتوصيلات والمقاعد (القائمة الثالثة، 2026-12-27)
 
