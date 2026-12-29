@@ -213,8 +213,14 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(!e.open && e.cam === 'cockpit' && e.pressed === 'false' && !e.shown && e.walkHidden && e.ctl, `${tag} «إنهاء الجولة»: closed, camera ${e.cam}, no marker left (${e.shown}), the controls overlay back ${e.ctl}`);
       const e2 = await ev(() => { const t = document.querySelector('.fl-toast'), b = document.querySelector('[data-walk]'); return { toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '' }; });
       ok(!/ما زال على الطائرة/.test(e2.toast) && !e2.left, `${tag} everything off: no «still on» toast (${e2.toast || 'none'}), no count on the walk button (${e2.left || 'none'})`);
-      const ch = await ev(() => { const c = document.querySelector('.fl-stage .fl-chip'), p = document.querySelector('.fl-ctl-pad'), v = document.querySelector('.fl-ctl-levers'), R = (e) => e && e.getBoundingClientRect(), a = R(c), hit = (b) => !!(b && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top); return c && a.width ? { w: Math.round(a.width), pad: hit(R(p)), lev: hit(R(v)) } : null; });
-      ok(ch && !ch.pad && !ch.lev, `${tag} back in the seat the state's chip (${ch && ch.w} px) is clear of the yoke pad and the levers`);
+      // the words over the scene: the state's chip, or where the strip under the windshield holds no more than the dark displays' hint
+      // (a cold ramp, ق201), that hint in its place; neither lies on a control
+      const ch = await ev(() => {
+        const R = (e) => e && e.getBoundingClientRect(), shown = (q) => { const e = document.querySelector(q), r = R(e); return r && r.width ? r : null; };
+        const chip = shown('.fl-stage .fl-chip'), hint = shown('.fl-stage .fl-shint'), a = chip || hint, hit = (b) => !!(a && b && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+        return a && { what: chip ? 'chip' : 'hint', w: Math.round(a.width), made: (document.querySelector('.fl-mstack').dataset.fit || '').split(' ').includes('chip'), pad: hit(R(document.querySelector('.fl-ctl-pad'))), lev: hit(R(document.querySelector('.fl-ctl-levers'))) };
+      });
+      ok(ch && (ch.what === 'chip' || ch.made) && !ch.pad && !ch.lev, `${tag} back in the seat the words over the scene (${ch && ch.what}, ${ch && ch.w} px) are clear of the yoke pad and the levers`);
       await pg.screenshot({ path: path.join(SHOTS, `walk-${tag}-9-seat.png`) });
     } catch (x) { ok(false, `${tag} threw: ${String(x && x.stack || x).slice(0, 400)}`); }
     ok(!errs.length, `${tag}: no console or page error ${errs.slice(0, 3).join(' | ')}`);
