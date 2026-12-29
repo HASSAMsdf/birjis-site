@@ -216,8 +216,14 @@ export function createCameraRig(camera, layout, opts = {}) {
       return { pos, ...anglesOf(f), fov: L.fov, pr, part: 0 };
     }
     const parts = partsOf(pr), k = Math.max(0, Math.min(parts.length - 1, part | 0));
-    const B = basisOf(pr), { target, D } = fitTo(parts[k].pts || pr.points, pr, B, L);
-    const pos = target.clone().addScaledVector(B.f, -D);
+    const B = basisOf(pr), pts = parts[k].pts || pr.points;
+    let { target, D } = fitTo(pts, pr, B, L), pos = target.clone().addScaledVector(B.f, -D);
+    // a tall narrow stage backs off until the whole width fits: under the roof it takes a wider lens instead of going up through it
+    const roof = layout.cabin && layout.cabin.wsTop ? layout.cabin.wsTop[1] - 0.05 : Infinity;
+    while (pos.y > roof && L.fov < 90) {
+      const k0 = L.tanH / L.tanV; L.fov += 2; L.tanV = Math.tan((L.fov * D2R) / 2); L.tanH = L.tanV * k0;
+      ({ target, D } = fitTo(pts, pr, B, L)); pos = target.clone().addScaledVector(B.f, -D);
+    }
     return { pos, ...anglesOf(B.f), fov: L.fov, pr, part: k };
   }
   const clampLook = () => {

@@ -195,7 +195,7 @@ export function createLayout(P, controls, opts = {}) {
     const pts = list.flatMap((e) => e.pts);
     if (!pts.length) return null;
     const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
-    const nAvg = norm(els.map((c) => frame(c).n).reduce(add, [0, 0, 0]));
+    const nAvg = norm(els.map((c) => (mountOf(c) ? [0, 0, 1] : frame(c).n)).reduce(add, [0, 0, 0]));   // a key on a wheel counts as the wheel: the grips' own slant would lift a tall stage's camera through the roof
     const dir = norm(add(mul(norm(sub(eye, cen)), 0.65), mul(nAvg, 0.35)));
     const yokes = els.some((c) => c.art === "yoke" || mountOf(c));
     return { name, type: "fit", target: cen, dir, points: pts, els: list, spacing: spacingOf(els, name), ids: list.map((e) => e.id), fov: [40, 55], yaw: [-45, 45], pitch: [-40, 40], margin: 0.06, hideYokes: !yokes, ...extra };
