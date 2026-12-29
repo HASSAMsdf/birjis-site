@@ -13,10 +13,12 @@ const MY_ROLES=[
   {k:"student",old:1,ar:"طالب",en:"Student",hiAr:"طالب",hiEn:"{n}",tipAr:"سنبدأ من الأساسيات خطوة خطوة.",tipEn:"We'll start from the fundamentals, step by step.",
    sug:[{t:{ar:"مدخل إلى الطيران",en:"Introduction to flight"},a:"book:itf"},{t:{ar:"الدروس",en:"Lessons"},a:"tab:learn"},{t:{ar:"اسأل ميسلون",en:"Ask Maysaloon"},a:"tab:ask"}]},
   {k:"pilot",ar:"طالب طيران",en:"Student pilot",hiAr:"",hiEn:"{n}",tipAr:"سأركّز معك على الأداء والملاحة والطيران.",tipEn:"I'll focus with you on performance, navigation and flying.",
-   sug:[{t:{ar:"الأداء والعمليات",en:"Flight operations and performance"},a:"book:prf"},{t:{ar:"الملاحة والأرصاد",en:"Navigation and meteorology"},a:"book:nav"},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly"}]},
+   sug:[{t:{ar:"الأداء والعمليات",en:"Flight operations and performance"},a:"book:prf"},{t:{ar:"الملاحة والأرصاد",en:"Navigation and meteorology"},a:"book:nav"},{t:{ar:"القمرة",en:"Cockpit"},a:"tab:ckpt",one:1},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly",one:0}]},
   {k:"fan",ar:"هاوٍ",en:"Enthusiast",hiAr:"عاشق الطيران",hiEn:"{n}",tipAr:"جولة حول الطائرة وتجربة طيران، ثم نتعمّق إذا أحببت.",tipEn:"A tour around the aircraft and a flight, then we go deeper if you like.",
-   sug:[{t:{ar:"جولة بين القطع",en:"Tour the parts"},a:"tab:parts"},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly"},{t:{ar:"قمرة القيادة",en:"The cockpit"},a:"tab:ckpt"}]}
+   sug:[{t:{ar:"جولة بين القطع",en:"Tour the parts"},a:"tab:parts"},{t:{ar:"القمرة",en:"Cockpit"},a:"tab:ckpt",one:1},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly",one:0},{t:{ar:"قمرة القيادة",en:"The cockpit"},a:"tab:ckpt",one:0}]}
 ];
+/* one: 1 with the Cessna's one 3D cockpit (186t CK3_ONE), 0 without it; the others always */
+const mySug=r=>r.sug.filter(s=>s.one===undefined||s.one===(CK3_ONE?1:0));
 const MY_LEVELS=[{k:"beg",ar:"مبتدئ",en:"Beginner"},{k:"mid",ar:"متوسط",en:"Intermediate"},{k:"adv",ar:"متقدّم",en:"Advanced"},{k:"exp",ar:"خبير",en:"Expert"}];
 const MY_TOPICS={aero:{ar:"الديناميكا الهوائية",en:"Aerodynamics"},str:{ar:"الهياكل",en:"Structures"},prop:{ar:"المحركات والدفع",en:"Propulsion"},sys:{ar:"الأنظمة والتحكم",en:"Systems and control"},perf:{ar:"الأداء",en:"Performance"},nav:{ar:"الملاحة",en:"Navigation"},mnt:{ar:"الصيانة",en:"Maintenance"}};
 const myLang=()=>{ try{ return typeof ilLang==="function"&&ilLang()==="en"?"en":"ar"; }catch(e){ return "ar"; } };
@@ -93,7 +95,7 @@ function myRing(pct,txt){ const C=2*Math.PI*26, d=Math.max(0,Math.min(1,pct))*C;
 function myHomeHTML(){
   myCssOnce(); const p=myProfile(), r=p&&p.role?myRoleOf(p.role):null, a=p&&p.assess;
   const prof=p&&(p.name||p.role)?`<section class="myCd" aria-label="${myEsc2(myTx({ar:"ملفك",en:"Your profile"}))}"><div class="myCh"><div class="myNm"><span>${myEsc2(p.name||myTx({ar:"زائر",en:"Visitor"}))}</span>${r?`<em class="myRl" style="font-style:normal">${myEsc2(myTx(r))}</em>`:""}</div><button type="button" class="myBt alt sm" data-my="edit">${myEsc2(myTx({ar:"تعديل",en:"Edit"}))}</button></div>
-      ${r?`<div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"اقتراحات لاختصاصك",en:"Suggestions for your field"}))}">${r.sug.map(s=>`<button type="button" class="myCp" data-my="go:${s.a}">${myEsc2(myTx(s.t))}</button>`).join("")}</div>`:""}</section>`
+      ${r?`<div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"اقتراحات لاختصاصك",en:"Suggestions for your field"}))}">${mySug(r).map(s=>`<button type="button" class="myCp" data-my="go:${s.a}">${myEsc2(myTx(s.t))}</button>`).join("")}</div>`:""}</section>`
     :`<section class="myCd" aria-label="${myEsc2(myTx({ar:"عرّفنا بنفسك",en:"Introduce yourself"}))}"><div class="myCh"><h3>${myEsc2(myTx({ar:"عرّفنا بنفسك",en:"Introduce yourself"}))}</h3></div><p class="myMs">${myEsc2(myTx({ar:"اسمك واختصاصك يساعدان ميسلون على مخاطبتك واختيار ما يناسبك. يُحفظان على هذا الجهاز فقط.",en:"Your name and field help Maysaloon address you and pick what suits you. They are kept on this device only."}))}</p><div class="myRow"><button type="button" class="myBt" data-my="edit">${myEsc2(myTx({ar:"ابدأ",en:"Start"}))}</button></div></section>`;
   let as;
   if(a&&a.lvl){ const lv=myLevelOf(a.lvl); as=`<section class="myCd" aria-label="${myEsc2(myTx({ar:"تقييمك",en:"Your assessment"}))}"><div class="myCh"><h3>${myEsc2(myTx({ar:"تقييمك",en:"Your assessment"}))}</h3><button type="button" class="myBt alt sm" data-my="assess">${myEsc2(myTx({ar:"أعد التقييم",en:"Retake"}))}</button></div>

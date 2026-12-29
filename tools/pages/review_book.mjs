@@ -394,7 +394,7 @@ console.log(`review app: dist/review/atlas.html (${atlasKB} KB) carries ${Object
 const CL = path.join(ROOT, "dist/claude");
 fs.rmSync(CL, { recursive: true, force: true }); fs.mkdirSync(CL, { recursive: true });
 const swap = (text, pairs, what) => { for (const [a, b, min = 1] of pairs) { const k = text.split(a).length - 1; if (k < min) throw new Error(`claude copy: ${what} has ${k} of ${a}`); text = text.split(a).join(b); } return text; };
-const GAME = "القمرة الحيّة ولعبة الطيران";
+const GAME = "القمرة";
 // flight.html: the flight page's bundle, as the site builds it (tools/pages/build.mjs), in one inline script
 const flightFacts = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
   b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(Object.entries(FACTS).map(([k, f]) => [k, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
@@ -450,7 +450,7 @@ ${RV_CSS}
 `;
 fs.writeFileSync(path.join(CL, "flight.html"), flightHtml);
 // c172.html and lessons.html: the review copy's two pages, their links inside this copy, and a way to the game
-fs.writeFileSync(path.join(CL, "c172.html"), swap(c172, [["index.html#", "lessons.html#", 101], ['"index.html"', '"lessons.html"', 2], ['href="atlas.html">التطبيق القديم</a>', `href="index.html">التطبيق</a><a class="btn" href="index.html#c172-cockpit">القمرة والطيران</a>`], ["ask:null,cockpit:null};", 'ask:null,cockpit:"index.html#c172-cockpit"};'],
+fs.writeFileSync(path.join(CL, "c172.html"), swap(c172, [["index.html#", "lessons.html#", 101], ['"index.html"', '"lessons.html"', 2], ['href="atlas.html">التطبيق القديم</a>', `href="index.html">التطبيق</a><a class="btn" href="index.html#c172-cockpit">القمرة</a>`], ["ask:null,cockpit:null};", 'ask:null,cockpit:"index.html#c172-cockpit"};'],
   ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).", ""]], "c172.html"));
 // (without the review copy's final report: it is an older report of the project, and says some parts are not in the copy it is about)
 const REP_ART = REPORT ? arts[0] : "", REP_CARD = REPORT ? (html.match(/<div class="rv-app"><p>التقرير النهائي:[\s\S]*?<\/div>\n/) || [""])[0] : "";
@@ -458,7 +458,7 @@ if (REPORT && (!REP_CARD || html.split(REP_ART).length !== 2)) throw new Error("
 const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join("").replace(/<section class="review">[\s\S]*?<\/section>/g, ""), lessonsHead = html.slice(0, html.indexOf("<style>"));
 if (!/^<title>/.test(lessonsHead)) throw new Error("claude copy: the review page starts differently");
 const FULL_LESSONS = `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(ckOn(lessonsBody), [["atlas.html", "index.html"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
-  ['<div class="rv-stats">', `<div class="rv-app"><p>القمرة والطيران: كل زر بالقمرة يعمل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="index.html#c172-cockpit">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n";
+  ['<div class="rv-stats">', `<div class="rv-app"><p>القمرة: كل زر بيها يعمل، ومهمات بدرجات، ورحلة كاملة، وطيران حر.</p><a class="btn" href="index.html#c172-cockpit">ادخل القمرة</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n";
 // The words of the lessons and of the part cards stand beside the page, one file a module or a group, named by its contents, and come when
 // a lesson or a card is opened: all of them in one page made it slow to open and grew with every new lesson (a file over 9 MB is not reviewed).
 function splitLessons(page) { const files = {}, home = {}, put = {}, name = {};

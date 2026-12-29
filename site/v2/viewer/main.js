@@ -57,7 +57,7 @@ function boot() {
  <button data-a="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟲</button><button data-a="explode" aria-pressed="false" title="تفكيك">✣</button>
  <button data-a="xray" aria-pressed="false" title="داخل الطائرة (أشعة سينية)">◍</button><button data-a="cut" aria-pressed="false" title="مقطع">◧</button>
  <button data-a="play" aria-pressed="false" title="تشغيل كل الحركات">▶</button><button data-a="flow" aria-pressed="false" title="تدفق الهواء">≋</button>
- <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button>${LINK.cockpit ? `<a class="vlink" href="${escH(LINK.cockpit)}" title="داخل الطائرة: القمرة التفاعلية" aria-label="داخل الطائرة: القمرة التفاعلية">⌖</a>` : ""}<button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
+ <button data-a="lab" aria-pressed="false" title="مختبر المحرك">⚙</button>${LINK.cockpit ? `<a class="vlink" href="${escH(LINK.cockpit)}" title="القمرة" aria-label="القمرة">⌖</a>` : ""}<button data-a="more" aria-expanded="false" title="المزيد">⋯</button><button data-a="full" title="ملء الشاشة">⛶</button></div>
 <div class="vmore" hidden>
  <label>زاوية العرض<select data-s="view"><option value="general">عامة</option><option value="front">من الأمام</option><option value="side">من الجانب</option><option value="top">من الأعلى</option><option value="inside">داخل الطائرة</option></select></label>
  <label>نظام<select data-s="system"><option value="">كل الطائرة</option>${Object.keys(SYS).map((k) => `<option value="${k}">${SYSNAME[k]}</option>`).join("")}</select></label>

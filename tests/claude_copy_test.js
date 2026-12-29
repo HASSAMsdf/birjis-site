@@ -112,7 +112,7 @@ const JS = ['three', 'data', 'app', 'lessons'];
     await shot('1-first');
     await fr().evaluate(() => setTab('home')); await pg.waitForTimeout(700); await shot('1-home');
     const home = await fr().evaluate(() => { const c = document.querySelector('#tp .ck3Home'); return { n: document.querySelectorAll('.ck3Home').length, old: document.querySelectorAll('[data-game],.gmBox,#gmNav,a[href*="flight.html"]').length, btn: c ? [...c.querySelectorAll('button')].map((b) => b.dataset.ck3).join() : '', ac: S.ac + '/' + [...document.querySelectorAll('.top .seg button[aria-pressed="true"]')].map((b) => b.textContent.replace(/\D/g, '')).join(), bar: document.querySelectorAll('#uiNav #g-ck').length }; });
-    ok(home.n === 1 && !home.old && home.btn === 'explore,fly' && home.bar === 1 && home.ac === 'c172/172', `${at} Home has one card to the cockpit and one button in the navigation (${JSON.stringify(home)})`);
+    ok(home.n === 1 && !home.old && home.btn === 'explore,free' && home.bar === 1 && home.ac === 'c172/172', `${at} Home has one card to the cockpit and one button in the navigation (${JSON.stringify(home)})`);
     // ---- the cockpit, in the app: a subscriber's, with no server
     const box = () => pg.frames().find((f) => f.parentFrame() === fr() && f.url().startsWith('blob:')), inn = async (fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { try { const v = await box().evaluate(fn, arg); if (v) return v; } catch {} if (Date.now() - t0 > ms) return null; await pg.waitForTimeout(150); } };
     await press(fr().locator('[data-ck3="explore"]'));

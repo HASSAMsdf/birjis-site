@@ -3,7 +3,7 @@
 //   /c172/ (section hub + 3D viewer), /c172/lessons/ (+ one page per visible lesson), /c172/parts/ (+ one page per part),
 //   /c172/cockpit/, /c172/flight/, /account/, /admin/, /credits/, /about/, /contact/, /privacy/, /terms/, /404.html, and the pages of
 //   sections 2 and 3 (/b737/, /a380-b747/) only while content/sections.json does not say "visible": false (it does since 2026-12-23),
-//   sitemap.xml (merged), manifest.webmanifest + icons, and the assets in /v2/<hash>/ (cached for a year: a change makes a new folder).
+//   sitemap.xml (merged), manifest.webmanifest + flight.webmanifest + icons, and the assets in /v2/<hash>/ (cached for a year: a change makes a new folder).
 // Public pages carry only catalog data (titles, summaries, part names). A free lesson would be prerendered in full (none is free:
 // config/access.json); every other body is fetched from /api/lesson/... after the server checks the entitlement (tools/pages/paid.mjs keeps them out of here).
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
@@ -70,8 +70,8 @@ const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [50
 // the error card's buttons and the service worker's registration (tools/rescue/rescue.js), inline in every page of the site
 const RESCUE = esbuild.transformSync(fs.readFileSync(path.join(ROOT, "tools/rescue/rescue.js"), "utf8"), { minify: true, target: "es5", charset: "utf8", legalComments: "none" }).code.trim();
 // head: the first script of a page that opens inside the app instead (cockpit_head.mjs): its canonical address is then the app's, and its own
-// scripts wait for that script's word
-function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs, head = "" }) {
+// scripts wait for that script's word. app: the manifest the page is installed by
+function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs, head = "", app = "/manifest.webmanifest" }) {
   const canon = head ? URL0 : URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -83,7 +83,7 @@ ${head ? head + "\n" : ""}<title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${esc(canon)}">`}
 <meta name="theme-color" content="#09090B">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="${app}">
 <link rel="icon" href="/logo.png" type="image/png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta property="og:type" content="${ogType}"><meta property="og:site_name" content="بيرجس"><meta property="og:locale" content="ar_IQ">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canon)}"><meta property="og:image" content="${URL0}og.png">
@@ -149,7 +149,7 @@ ${viewerBlock}
 <h2>مساراتك</h2><div class="grid">
 <a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">${lessonsN(["engineer"])} في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">${modsN("engineer")}</span></a>
 <a class="card rv" style="--i:2;text-decoration:none;color:inherit" href="/c172/lessons/#pilot"><h3>مسار الطيار</h3><p class="muted">${lessonsN(["pilot"])} من الديناميكا الهوائية إلى الطوارئ، مرتبة على مهام ACS للطيار الخاص.</p><span class="chip">${modsN("pilot")}</span></a>
-<a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/#c172-cockpit"><h3>القمرة والطيران</h3><p class="muted">قمرة واحدة ثلاثية الأبعاد بشاشتَي G1000 NXi-style، تعمل فيها المفاتيح والمقابض والراديو والطيار الآلي: استكشاف واختبار وقائمة فحص ومحاكاة وأعطال، ومنها تطير.</p></a></div>
+<a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/#c172-cockpit"><h3>القمرة</h3><p class="muted">قمرة واحدة ثلاثية الأبعاد بشاشتَي G1000 NXi-style، تعمل فيها المفاتيح والمقابض والراديو والطيار الآلي: استكشاف واختبار وقائمة فحص ومحاكاة وأعطال، ومهمات ورحلة كاملة وطيران حر ودفتر الطيار.</p></a></div>
 <h2>عندك كود؟</h2><div class="grid">${secCard(c172, 0)}</div>` }), "0.9");
 
 // ---------- lessons catalog + pages
@@ -213,9 +213,9 @@ const TO_APP = '<noscript><p class="err">القمرة تحتاج JavaScript وت
 add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/", head: flatHead(),
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
   body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${TO_APP}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), null);
-if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والطيران الحر ينفتح بكود.", p: "/c172/flight/", head: flightHead("/"),
+if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "القمرة: سيسنا 172 ثلاثية الأبعاد", app: "/flight.webmanifest", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشتين وصفحاتهما تعمل (الخريطة وخطة الطيران وصفحات المحرك). الاستكشاف مفتوح للجميع، والمهمات والرحلة الكاملة والطيران الحر تنفتح بكود.", p: "/c172/flight/", head: flightHead("/"),
   scripts: ["flight/main.js"], styles: ["flight/flight.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
-  body: `<h1>القمرة الحيّة ولعبة الطيران</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
+  body: `<h1>القمرة</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app">${TO_APP}</div>` }), null);
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
 function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";
@@ -271,13 +271,20 @@ write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذ
 // icons are committed in tools/pwa-icons (made once from logo.png with PIL; the Netlify build image has no PIL)
 fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "tools/pwa-icons"))) fs.copyFileSync(path.join(ROOT, "tools/pwa-icons", f), path.join(OUT, "icons", f));
-fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: "بيرجس — سيسنا 172 التفاعلية لطلبة الطيران", short_name: "بيرجس", lang: "ar", dir: "rtl", start_url: "/", scope: "/", display: "standalone",
-  background_color: "#09090B", theme_color: "#09090B", description: "مجسّم سيسنا 172 ثلاثي الأبعاد ودروس وقمرة تفاعلية، بالعربية لطلبة الطيران.",
+const manifest = (file, own) => fs.writeFileSync(path.join(OUT, file), JSON.stringify({ lang: "ar", dir: "rtl", ...own, background_color: "#09090B", theme_color: "#09090B",
   icons: [192, 512].flatMap((s) => [{ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `/icons/maskable-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }, null, 1));
+// Two apps, because a manifest's display and orientation hold for every page in its scope. The site's own (scope "/") has the lessons, read
+// upright, so it says nothing of the orientation and keeps the phone's status bar: a flight inside it asks for the whole screen and the
+// sideways turn when it begins and gives both back when it ends (src/js/186t ck3Full). The flight page alone (?solo=1) can be put on the home
+// screen as a game of its own: full screen and sideways from the start. display_override is read first where a browser knows it; the others
+// (iOS among them, which has neither the full screen nor the orientation of a manifest) fall back to a plain window
+manifest("manifest.webmanifest", { name: "بيرجس — سيسنا 172 التفاعلية لطلبة الطيران", short_name: "بيرجس", start_url: "/", scope: "/", display: "standalone", description: "مجسّم سيسنا 172 ثلاثي الأبعاد ودروس وقمرة تفاعلية، بالعربية لطلبة الطيران." });
+if (entries.includes("flight/main.js")) manifest("flight.webmanifest", { id: "/c172/flight/", name: "بيرجس — القمرة", short_name: "القمرة", start_url: "/c172/flight/?solo=1", scope: "/c172/flight/", display: "fullscreen", display_override: ["fullscreen", "standalone"], orientation: "landscape",
+  description: "قمرة سيسنا 172 ثلاثية الأبعاد: استكشاف ومهمات وطيران حر. للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة." });
 
 // ---------- sitemap (the app + every public v2 page)
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${URL0}</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n${PUBLIC.map(([p, pr]) => `<url><loc>${URL0}${p.replace(/^\//, "")}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
 // headers: the hashed asset folder never changes
-const hf = path.join(OUT, "_headers"); let hd = fs.readFileSync(hf, "utf8"); if (!hd.includes("/v2/*")) hd += "\n# v2 assets: the folder name is a content hash\n/v2/*\n  Cache-Control: public, max-age=31536000, immutable\n/icons/*\n  Cache-Control: public, max-age=604800\n/manifest.webmanifest\n  Cache-Control: public, max-age=3600\n"; fs.writeFileSync(hf, hd);
+const hf = path.join(OUT, "_headers"); let hd = fs.readFileSync(hf, "utf8"); if (!hd.includes("/v2/*")) hd += "\n# v2 assets: the folder name is a content hash\n/v2/*\n  Cache-Control: public, max-age=31536000, immutable\n/icons/*\n  Cache-Control: public, max-age=604800\n/manifest.webmanifest\n  Cache-Control: public, max-age=3600\n/flight.webmanifest\n  Cache-Control: public, max-age=3600\n"; fs.writeFileSync(hf, hd);
 console.log(`pages: ${PUBLIC.length} public + account/admin/404 · lessons shown ${Object.keys(LESSONS).filter(lessonVisible).length} (drafts ${DRAFTS ? "shown" : "hidden"}) · assets ${ASSET}`);

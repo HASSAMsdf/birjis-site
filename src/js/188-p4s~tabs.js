@@ -5,8 +5,8 @@ const TAB_GROUP = {}; $$(".tsub [data-tab]").forEach(b=>{ TAB_GROUP[b.dataset.ta
 function setTab(name){
   if(TAB_HIDE.indexOf(name)>=0) name="parts";   /* a tab of the hidden airliners (000-visible.js): an old link or button to it opens the parts */
   S.tab=name; const g=TAB_GROUP[name]||"plane"; (S.gtab=S.gtab||{})[g]=name;
-  uiDest(g,name);
-  $$(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===name; b.hidden=b.dataset.g!==g||TAB_HIDE.indexOf(b.dataset.tab)>=0; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
+  uiDest(g,name);   /* ck3Row (186t): the cockpit has «القمرة» in the navigation; its two tabs are left out of the row and still work by name */
+  $$(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===name; b.hidden=b.dataset.g!==g||TAB_HIDE.indexOf(b.dataset.tab)>=0||!ck3Row(b.dataset.tab); b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
   $tp.setAttribute("aria-labelledby", TAB_ID[name]);
   const cur=document.querySelector(`.tsub [data-tab="${name}"]`); if(cur&&cur.scrollIntoView&&cur.parentNode.scrollWidth>cur.parentNode.clientWidth+2){ try{ cur.scrollIntoView({block:"nearest",inline:"center"}); }catch(e){} }
   renderTab();
