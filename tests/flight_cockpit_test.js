@@ -556,7 +556,13 @@ async function mfdChk(pg) {
       let tb = null;   // the button that holds the most of them (from the seat the wheel's keys and the switches beside them have lists of their own)
       for (const v of (await views(pg)).filter((v) => v.preset === 'breakers' || v.preset === 'eye')) {
         await view(pg, v);
-        tb = await pg.evaluate(() => { window.__flight.hits(); let best = null; for (const e of document.querySelectorAll('.fl-hit')) { const ids = e.dataset.ids.split(' '), cb = ids.filter((i) => i.startsWith('cb_')).length; if (e.dataset.kind === 'one' || cb < 4 || (best && best.cb >= cb)) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) best = { x, y, n: ids.length, cb }; } return best; });
+        tb = await pg.evaluate(() => { window.__flight.hits(); let best = null; for (const e of document.querySelectorAll('.fl-hit')) { const ids = e.dataset.ids.split(' '), cb = ids.filter((i) => i.startsWith('cb_')).length; if (e.dataset.kind === 'one' || cb < 4 || (best && best.cb >= cb)) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) best = { x, y, n: ids.length, cb }; }
+          if (best && best.n > 30) {   // a cluster bigger than the breakers themselves (360 px wide): tapped on the breaker in their middle, as a student does; the sheet lists what is nearest the finger
+            const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), on = window.__flight.rects().filter((r) => r.visible && r.id.startsWith('cb_')).map((r) => ({ x: L.left + r.x + r.w / 2, y: L.top + r.y + r.h / 2 }))
+              .filter((p) => { const e = document.elementFromPoint(p.x, p.y); return e && e.closest('.fl-hit') && e.closest('.fl-hit').dataset.ids.split(' ').length === best.n; });
+            if (on.length) { const m = on.reduce((a, p) => ({ x: a.x + p.x / on.length, y: a.y + p.y / on.length }), { x: 0, y: 0 }), d = (p) => Math.hypot(p.x - m.x, p.y - m.y); Object.assign(best, on.sort((a, b) => d(a) - d(b))[0]); }
+          }
+          return best; });
         if (tb) break;
       }
       if (tb) {
@@ -1547,13 +1553,15 @@ async function mfdChk(pg) {
       ok(!bad.length, `${tag}: the pressed view button is always inside the list${o.touch && o.w > o.h ? ', and no button shows in part' : ''} ${bad.slice(0, 3).join('; ')}`);
       await pu.evaluate(() => window.__flight.camera('eye'));
     }
-    // the near sheets with the audio jack and the cabin outlet (the eye view): no tile shows an English name as its legend, and
-    // no tile name is cut (a two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»)
+    // the near sheets with the longest names (the eye view): no tile shows an English name as its legend, and no tile name is cut (a
+    // two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»). The audio jack and the outlet stand on the pedestal (Figure 7-2 items 16
+    // and 17), away from the switches: on a wider screen each has a button of its own from the seat, or a sheet too short for tiles
     {
-      const seen = [], bad = [];
-      for (const id of ['aux_jack', 'outlet_12v']) {   // each tapped at its own place from the seat: the sheet lists what is near the tap
+      const seen = [], alone = [], bad = [], NAMES = ['aux_jack', 'outlet_12v', 'fuel_pump', 'alt_static'];
+      for (const id of NAMES) {   // each tapped at its own place from the seat: the sheet lists what is near the tap
         await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye')); await pu.waitForTimeout(200);
         const p = (await targets(pu, id)).sort((a, b) => b.ids.length - a.ids.length)[0]; if (!p) continue;
+        if (p.kind === 'one') { alone.push(id); continue; }
         if (o.touch) await pu.touchscreen.tap(p.x, p.y); else await pu.mouse.click(p.x, p.y); await pu.waitForTimeout(300);
         const t = await pu.evaluate(() => {
           const en = new Set(window.__flight.controls.controls.map((c) => c.name_en));
@@ -1561,9 +1569,9 @@ async function mfdChk(pg) {
             return { id: e.dataset.id, l: getComputedStyle(l).display === 'none' ? '' : l.textContent, n: n.textContent, cut: n.scrollHeight > n.clientHeight + 1 }; })
             .map((x) => ({ ...x, en: en.has(x.l) }));
         });
-        if (t.some((x) => x.id === id)) seen.push(id); bad.push(...t.filter((x) => x.en || x.cut || !(x.l || x.n)));
+        if (t.some((x) => x.id === id)) seen.push(id); else if (!t.length && (((await st(pu)).sheet) || []).includes(id)) alone.push(id); bad.push(...t.filter((x) => x.en || x.cut || !(x.l || x.n)));
       }
-      ok(seen.length === 2 && !bad.length, `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${seen.join(', ')}) ${JSON.stringify(bad.slice(0, 4))}`);
+      ok(seen.length >= 1 && seen.length + alone.length === NAMES.length && !bad.length, `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${seen.join(', ')}; with no tiles: ${alone.join(', ') || 'none'}) ${JSON.stringify(bad.slice(0, 4))}`);
       await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye'));
     }
     // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)
