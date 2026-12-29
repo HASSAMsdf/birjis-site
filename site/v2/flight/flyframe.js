@@ -172,7 +172,7 @@ const ZONES = {
   wide({ w, h, pad, glare, left, right }) {
     const y1 = h - EDGE, rx = w - EDGE - pad, c = (pad - 8) / 3, ry = y1 - pad - GAP - 2 * MIN - 4, btn = clamp(0.3 * pad, MIN, 52);
     const rl = Math.max(EDGE + pad + EDGE, left), rr = Math.min(w - 2 * EDGE - pad, w - right), rud = Math.min(rr - rl, 380);
-    // over the pad: «lock» and «more» one above the other at the stage's edge, so the standby instrument beside the MFD stays free;
+    // over the pad: «lock» and «more» one above the other at the stage's edge, so they leave the standby instrument beside the MFD free (the pad itself lies on part of it: it is almost clear);
     // a stage without that height has them side by side
     const half = (pad - 4) / 2, tall = ry - MIN - 4 >= glare, hx = rx + half + 4;
     return { throttle: [EDGE, y1 - pad, c, pad], ...column(FLAPS, EDGE + c + 4, y1 - pad, c, pad, btn), ...column(TRIM, EDGE + 2 * c + 8, y1 - pad, c, pad, btn), rudder: [(rl + rr - rud) / 2, y1 - MIN, rud, MIN],

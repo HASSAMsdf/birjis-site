@@ -63,6 +63,8 @@ function screensOf() {
     pg.on('pageerror', (e) => errs.push('page: ' + String(e.stack || e).slice(0, 300))); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)); });
     const press = async (loc) => { await loc.scrollIntoViewIfNeeded(); if (Z.touch) await loc.tap(); else await loc.click(); };
     const shot = async (n) => { if (!SHOTS) return; if (!Z.touch) await pg.mouse.move(5, 5); await pg.waitForTimeout(800); await pg.screenshot({ path: path.join(SHOTS, `${size}-${n}.jpg`), type: 'jpeg', quality: 84, timeout: 120000 }); };
+    // the standing cockpit is drawn as sharp as the screen (main.js REST_DPR); a machine without a graphics card gives that up, so the picture asks for it
+    const still_ = async (n) => { if (!SHOTS) return; const f = inner(); await f.evaluate(() => window.__flight.flight.sharp(true)); await shot(n); await f.evaluate(() => window.__flight.flight.sharp(false)); };
     await pg.goto(U); await pg.waitForFunction('window.birjisUp===1&&document.readyState==="complete"', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
     await pg.evaluate(() => setTab('home')); await pg.waitForSelector('.ck3Home', { timeout: 20000 });
     // ---- 1: in by Home's card
@@ -89,13 +91,13 @@ function screensOf() {
     // ---- 5 and 6: explore, the drawer closed and open
     ok(await F.evaluate(() => document.querySelector('.fl-panel').hidden) === (size !== 'desk') || size === 'desk', `${size}: the drawer is closed at first`);
     if (!(await F.evaluate(() => document.querySelector('.fl-panel').hidden))) { await press(F.locator('[data-panel]')); await F.waitForFunction(() => document.querySelector('.fl-panel').hidden); }
-    await still(); await clean('explore, drawer closed'); await shot('5-explore');
+    await still(); await clean('explore, drawer closed'); await still_('5-explore');
     await press(F.locator('[data-panel]')); await F.waitForFunction(() => !document.querySelector('.fl-panel').hidden); await still(); await pg.waitForTimeout(300);
     const dr = await F.evaluate(() => { const p = document.querySelector('.fl-panel').getBoundingClientRect(); return { w: p.width / innerWidth, h: p.height / innerHeight, W: innerWidth, H: innerHeight }; }), land = dr.W > dr.H;
     ok(land ? dr.w <= DRAWER_PART + 0.002 : dr.h <= SHEET_PART + 0.01, `${size}: the open drawer takes ${r1((land ? dr.w : dr.h) * 100)} % of the cockpit's ${land ? 'width' : 'height'}`);
     const edu = await F.evaluate(() => { const e = document.querySelector('.fl-panel [data-edu]'); if (!e) return ''; e.scrollIntoView({ block: 'end' }); const t = e.getClientRects().length ? e.textContent : ''; e.closest('.fl-panel').scrollTop = 0; return t; });
     ok(edu.includes('للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة'), `${size}: the education-only notice is in the drawer`);
-    await clean('explore, drawer open'); await shot('6-explore-drawer');
+    await clean('explore, drawer open'); await still_('6-explore-drawer');
     await press(F.locator('[data-panel]')); await F.waitForFunction(() => document.querySelector('.fl-panel').hidden);
     // ---- 3: a few things set by hand, then through the three views and another section
     await F.evaluate((l) => { for (const [k, v] of l) window.__flight.set(k, v); }, BY_HAND);

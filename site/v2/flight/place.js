@@ -55,10 +55,10 @@ export function standOf(f, onGlare) {
   return pts.length ? { x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y } : null;
 }
 const WORDS_W = 300;   // UI: the words over the scene need this much to be read without being cut into many lines
-export function besideStand(s, b) {
+export function besideStand(s, b, need = WORDS_W) {
   if (!b || b.x >= s.x + s.w || b.x + b.w <= s.x) return { x: s.x, w: s.w };
   const left = b.x - s.x, right = s.x + s.w - b.x - b.w;
-  return Math.max(left, right) < WORDS_W ? { x: s.x, w: s.w } : left >= right ? { x: s.x, w: left } : { x: b.x + b.w, w: right };
+  return Math.max(left, right) < need ? { x: s.x, w: s.w } : left >= right ? { x: s.x, w: left } : { x: b.x + b.w, w: right };
 }
 const SHEET_H = { row: 94, col: 116, stack: 164 }, EASY = 28;   // UI: the sheet's bare height in each shape, and what its usual spaces add
 const KEEP = ["yoke", "rudder", "brakeL", "brakes", "brakeR"];   // what the sheet never covers: at the moment the parking brake is let go the feet are on the brakes

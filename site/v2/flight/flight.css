@@ -154,19 +154,19 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-ctl .fl-ctl-last{border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:0}
 /* the yoke pad. The knob shows the yoke as the systems hold it: --x roll (+ right), --y pitch on the pad (+ down); translate is
    physical on purpose (a roll to the right is to the right with either hand) */
-.fl-ctl .fl-ctl-pad{border-radius:20px;background:color-mix(in srgb,var(--panel) 46%,transparent);cursor:grab}
+.fl-ctl .fl-ctl-pad{border-radius:20px;background:color-mix(in srgb,var(--panel) 18%,transparent);cursor:grab}   /* almost clear: on most screens the standby instrument stands behind it */
 .fl-ctl-pad[data-on]{border-color:var(--accent);cursor:grabbing}
 .fl-ctl-pad .fl-ctl-cap{inset-block-start:6px}
 .fl-ctl-cross::before,.fl-ctl-cross::after{content:"";position:absolute;background:var(--cln);pointer-events:none}
 .fl-ctl-cross::before{inset-inline:14px;inset-block-start:50%;block-size:1px}
 .fl-ctl-cross::after{inset-block:26px 14px;inset-inline-start:50%;inline-size:1px}
-.fl-ctl-knob{position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:40px;block-size:40px;margin:-20px;border-radius:50%;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 30%,transparent);pointer-events:none;
+.fl-ctl-knob{position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:40px;block-size:40px;margin:-20px;border-radius:50%;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);pointer-events:none;
   translate:calc(var(--x,0) * var(--tx,0px)) calc(var(--y,0) * var(--ty,0px))}
 /* the levers: the throttle fills from below, the trim's mark moves over the wheel's lines */
 .fl-ctl-thr,.fl-ctl-trim{overflow:hidden;cursor:ns-resize}
 .fl-ctl-fill{position:absolute;inset:0;border-block-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 30%,transparent);translate:0 calc((1 - var(--v,0)) * 100% - 3px);pointer-events:none}
 .fl-ctl-thr .fl-ctl-cap{inset-block-end:6px}
-.fl-ctl-thr .fl-ctl-cap > span,.fl-ctl-thr .fl-ctl-cap > bdi,.fl-ctl-trim .fl-ctl-cap > span{padding-inline:3px;border-radius:5px;background:color-mix(in srgb,var(--panel) 80%,transparent)}   /* readable over the fill and the lines */
+.fl-ctl-thr .fl-ctl-cap > span,.fl-ctl-thr .fl-ctl-cap > bdi,.fl-ctl-trim .fl-ctl-cap > span,.fl-ctl-pad .fl-ctl-cap > span{padding-inline:3px;border-radius:5px;background:color-mix(in srgb,var(--panel) 80%,transparent)}   /* readable over the fill and the lines */
 .fl-ctl-thr[data-on],.fl-ctl-trim[data-on],.fl-ctl-rud[data-on]{border-color:var(--accent)}
 .fl-ctl-flaps{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;white-space:nowrap;pointer-events:none}
 .fl-ctl-flaps bdi{font-size:13px}

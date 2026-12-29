@@ -43,7 +43,7 @@ import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmo
 import { createDisplays, pokeFirst } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig, partWords, zoomSets } from "./camera.js";
-import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
+import { createHits, nearestFirst, NEAR_CAP, spread } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, stateOf, esc, factHTML, bidi, LOCK_SVG } from "./ui.js";
 import { createModes, isaTempC, isaSigma } from "./modes.js";
 import { buildChecklists } from "../../../sim/checklists.js";
@@ -1287,7 +1287,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // (mats3d.js CABIN_LIGHT, from the same sky and sun)
   function setTimeOfDay(t) {
     S.time = t;
-    S.world.setTime(t); nose.setTime(t);
+    S.world.setTime(t); nose.setTime(t); if (S.ext) S.ext.setTime(t);
     cockpit.setTime(t);
     nightLights(loop.sys, t, P.v("ck.night_dim"));   // the flight's start does it too (S.start)
     S.dirty = true;
@@ -1300,7 +1300,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     S.dirty = true;
   }
   function ensureExt() {
-    if (!S.ext) { S.ext = createExterior({ P, renderer, quality: S.quality }); S.world.scene.add(S.ext.group); }
+    if (!S.ext) { S.ext = createExterior({ P, renderer, quality: S.quality, time: S.time }); S.world.scene.add(S.ext.group); }
     return S.ext;
   }
   // the camera's mode changed: the hit buttons only in the seat (the cockpit is not drawn from outside), the button's name, a toast
@@ -1946,7 +1946,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     // a zoom (rig.focus) lays out the buttons of the elements it frames only, so that each gets its own (decision ق53): a key on the
     // wheel never shares one with a breaker seen behind it
     const r = cockpit.screenRects(camera, w, h), f = rig.focusIds;
-    S.hits.layout(f ? r.filter((x) => f.includes(x.id)) : r);
+    S.hits.layout(f ? spread(r.filter((x) => f.includes(x.id))) : r);
     S.seatOld = true;
   }
   // the world is drawn first and the cockpit over it (world.js renderLayered: the outside shows through the windshield and the side
@@ -2018,7 +2018,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       if (d) { if (d.x - l > w - r - d.x - d.w) r = w - d.x; else l = d.x + d.w; off = w - r - l < 180; }
       if (!d && !f.tight) l = r = Math.max(l, r);
       if (S.standFor !== f) { S.standFor = f; S.stand = standOf(f, cockpit.layout.onGlare); }   // and never on the compass
-      const q = besideStand({ x: l, w: w - r - l }, S.stand); l = q.x; r = w - q.x - q.w;
+      // the state's two short words fit in a narrow place beside it; a mission's words, a hint or a notice want more
+      const long = wordsEl.querySelector(":scope > :is(.fl-mtop:not(:empty),.fl-coach,.fl-shint,.fl-toast[data-on]):not([hidden])");
+      const q = besideStand({ x: l, w: w - r - l }, S.stand, long ? undefined : 150); l = q.x; r = w - q.x - q.w;
       a = l + 8; b = r + 8;
     }
     wordsEl.classList.toggle("off", off);

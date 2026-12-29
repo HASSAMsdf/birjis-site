@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createLayout } from "../../site/v2/flight/layout.js";
 import { flyFrame, flyGeom, handZones } from "../../site/v2/flight/flyframe.js";
-import { floatBox, stripRoom, sheetRoom, footSpot, latinParts } from "../../site/v2/flight/place.js";
+import { besideStand, floatBox, stripRoom, sheetRoom, footSpot, latinParts } from "../../site/v2/flight/place.js";
 
 const J = (p) => JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8"));
 const geom = flyGeom(createLayout(makeParams(J("data/c172s-training-values.json")), J("data/cockpit-controls.json"), { variant: "2023+" }));
@@ -71,6 +71,13 @@ test("latinParts: the Latin names and numbers apart, nothing lost", () => {
   assert.deepEqual(latinParts("الخانق"), ["الخانق"]);
   assert.equal(latinParts("فرامل الوقوف (PARK BRK) الآن 12%").map((p) => p.ltr ?? p).join(""), "فرامل الوقوف (PARK BRK) الآن 12%");
   assert.deepEqual(latinParts(""), []);
+});
+
+test("on a phone on its side the short words stand beside the compass and the angle of attack indicator; the long ones take the strip", () => {
+  const s = { x: 184, y: 0, w: 476, h: 90 }, b = { x: 411, y: 60, w: 91, h: 70 };   // 844 x 338: 227 px left of them, 158 right
+  const short = besideStand(s, b, 150), long = besideStand(s, b);
+  assert.ok(short.x + short.w <= b.x || short.x >= b.x + b.w, `clear of them: ${JSON.stringify(short)}`); assert.ok(short.w >= 150);
+  assert.deepEqual([long.x, long.w], [s.x, s.w], "too narrow to read a sentence in: the whole strip");
 });
 
 test("the way back to the seat stands where it covers the least of what was enlarged", () => {
