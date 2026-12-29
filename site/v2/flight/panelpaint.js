@@ -19,7 +19,7 @@ export const YOKE_KEY_SCALE = 1.8;
 export const COL = {
   panel: "#4f5257", plate: "#565a5f", low: "#4b4e53", ped: "#484b50", foot: "#303236", out: "#0d0e0f", seam: "#17181a", lite: "rgba(255,255,255,.17)", ink: "#eceeea", dim: "#b9bcbd",
   bezel: "#27292c", bezelEdge: "#3c3f44", key: "#17181b", keyStroke: "#484c53", keyText: "#f0f1ee", red: "#8a1f1a", redFlip: "#b8322c",
-  rocker: "#1b1c1f", rockerFlip: "#3a3e45", white: "#d8dad6", whiteFlip: "#f6f7f3", hole: "#08090a", metal: "#8f949b", dark: "#101113",
+  rocker: "#1b1c1f", rockerFlip: "#3a3e45", white: "#d8dad6", whiteFlip: "#f6f7f3", scaleBlue: "#2f62a8", scaleWhite: "#e4e6e1", hole: "#08090a", metal: "#8f949b", dark: "#101113",
 };
 // the legend on a key's face: [text, size in panel units]; also the legend of its tile in a sheet (ui.js tileLegend)
 export const LABELS = {
@@ -49,13 +49,13 @@ const PFD_WORDS = [["NAV", 36, 128.5, 9], ["PUSH 1-2", 36, 181, 5], ["VOL/ID", 5
 const WORDS = [
   // the pilot's switch panel (IM 7-10; Figure 7-2 items 1-5, 8)
   ["STBY BATT", -41, 263, 8.6], ["ARM", -65, 283, 7.6], ["OFF", -84, 306, 7.6, "r"], ["TEST", -65, 330, 7.6], ["TEST", -18, 306, 7.6, "l"],
-  ["MASTER", -83, 350, 8.6], ["ALT", -93, 361.5, 7.6], ["BAT", -73, 361.5, 7.6], ["ON", -120, 392, 7.6], ["OFF", -121, 434, 7],
-  ["AVIONICS", -1, 350, 8.6], ["BUS 1", -12, 361.5, 7.2, "c"], ["BUS 2", 13, 361.5, 7.2, "c"], ["ON", -43, 392, 7.6], ["OFF", -43, 434, 7], 
+  ["MASTER", -83, 350, 8.6], ["ALT", -93, 361.5, 7.6], ["BAT", -73, 361.5, 7.6], ["ON", -122.5, 392, 7.6],
+  ["AVIONICS", -1, 350, 8.6], ["BUS 1", -12, 361.5, 7.2, "c"], ["BUS 2", 13, 361.5, 7.2, "c"], ["ON", -43, 392, 7.6], ["ON", 37, 392, 7.6],
   ["DIMMING", -49, 480, 8.6], ["SW/CB", -77, 491.5, 6.8], ["PANELS", -77, 498.5, 6.8], ["STDBY", -14, 491.5, 6.8], ["IND", -14, 498.5, 6.8], ["PEDESTAL", -71, 573.5, 6.8], ["AVIONICS", -9, 573.5, 6.8],
-  ["ELECTRICAL", 116, 480, 8.6], ["BEACON", 37, 500, 7.2], ["LAND", 76.5, 500, 7.6], ["TAXI", 116, 500, 7.6], ["NAV", 155.5, 500, 7.6], ["STROBE", 195, 500, 7.2],
+  ["LIGHTS", 116, 480, 8.6], ["BEACON", 37, 500, 7.2], ["LAND", 76.5, 500, 7.6], ["TAXI", 116, 500, 7.6], ["NAV", 155.5, 500, 7.6], ["STROBE", 195, 500, 7.2],
   ["FUEL", 44, 567, 7.6], ["PUMP", 44, 575, 7.6], ["PITOT", 84, 567, 7.6], ["HEAT", 84, 575, 7.6],
   // the right panel
-  ["ELT", 1457, 76, 9], ["ON", 1423, 112, 7.4, "c", -90], ["AUTO", 1492, 112, 7.4, "c", -90], ["RESET", 1457, 148, 7.4], ["HOURS", 1560, 91, 7.4], ["SMOKING PROHIBITED", 1497, 212, 9],
+  ["ON", 1457, 76, 7.4], ...[..."ELT"].map((c, i) => [c, 1423, 104 + i * 9, 7.4]), ...[..."AUTO"].map((c, i) => [c, 1492, 99.5 + i * 9, 7.4]), ["RESET", 1457, 148, 7.4], ["HOURS", 1560, 91, 7.4], ["SMOKING PROHIBITED", 1497, 212, 9],
   // the lower panels
   ["MAGNETOS", -45, 716, 8.2],
   ["ALT STATIC AIR", 631, 780, 7.6], ["PULL ON", 631, 789, 7.6],
@@ -64,14 +64,20 @@ const WORDS = [
   // the pedestal
   ["NOSE", 683, 948, 8.4], ["DOWN", 683, 958, 8.4], ...[..."TAKE OFF"].map((c, i) => [c, 673.5, 1048 + i * 10, 7.6]), ["NOSE", 683, 1194, 8.4], ["UP", 683, 1204, 8.4], ["MIC JACK", 926, 932, 8.4],
   ["AUX", 735, 1254, 8], ["AUDIO IN", 735, 1263, 8], ["12V - 10A", 806, 1246, 8.6], ["FUEL SHUTOFF", 862, 1411, 8.4], ["PULL OFF", 862, 1421, 8.4],
-  ["FUEL SELECTOR", 806, 1571, 8.4], ["BOTH", 806, 1438, 10], ["LEFT", 737, 1503, 10], ["RIGHT", 879, 1503, 10],
+  ["FUEL", 906, 1459, 7], ["SELECTOR", 906, 1467, 7], ["BOTH", 806, 1434.5, 8.4],
+];
+// the placards IM Section 2 asks for, on the faces drawn here; their numbers come from the value rows (P.v)
+const placards = (v) => [
+  [`MANEUVERING SPEED - ${v("spd.va_2550")} KIAS`, 90, 43, 7.6, "l"],                                                // IM 2-22, item 9: above the PFD
+  [v("fuel.usable").toFixed(1) + " GAL.", 806, 1443, 6.2], ["TAKEOFF", 752, 1435, 6.2], ["LANDING", 752, 1443, 6.2], ["ALL FLIGHT", 861, 1435, 6.2], ["ATTITUDES", 861, 1443, 6.2],   // IM 2-21, item 2: at the fuel selector
+  ...[[711, "LEFT"], [905, "RIGHT"]].flatMap(([u, side]) => [[side, u, 1485, 8.4], [v("fuel.usable_per_tank").toFixed(1) + " GAL.", u, 1495.5, 6.2], ["LEVEL", u, 1504, 6.2], ["FLIGHT", u, 1512, 6.2], ["ONLY", u, 1520, 6.2]]),
 ];
 // thin white lines: [closed?, points…]
 const LINES = [
   [0, [913, 942], [938, 942]], [0, [933, 939], [939, 942], [933, 945]],                                            // the arrow to the microphone's jack, on the pedestal's right side
   [0, [-85, 276], [-85, 268], [2, 268], [2, 276]],                                                                 // STBY BATT bracket
   [1, [-111, 485], [12, 485], [12, 640], [-111, 640]],                                                             // DIMMING frame
-  [0, [21, 494], [21, 485], [212, 485], [212, 494]],                                                               // ELECTRICAL bracket
+  [0, [21, 494], [21, 485], [212, 485], [212, 494]],                                                               // LIGHTS bracket (IM 7-54)
   [0, [-90, 733], [-90, 723], [0, 723], [0, 733]],                                                             // MAGNETOS bracket
 ];
 // raised plates: [corner radius, points, [screws]] (upper: seen above the bend; lower: below it)
@@ -97,7 +103,7 @@ export function createPanelPaint(L) {
   const CELLS = [
     { id: "face", canvas: "upper", r: [B.uL, 0, B.uR, B.vb], base: true },
     { id: "pfdL", canvas: "upper", r: [bx, by, sx0, by + bh] }, { id: "mfdL", canvas: "upper", r: [bx + DX, by, sx0 + DX, by + bh] }, { id: "bezR", canvas: "upper", r: [sx1, by, bx + bw, by + bh], dx: DX },
-    { id: "keys", canvas: "upper", r: [sx0, sy1, sx1, by + bh], dx: DX, k: 0.8 }, { id: "audio", canvas: "upper", r: [audB[0], audB[1], audB[0] + audB[2], audB[1] + audB[3]] },
+    { id: "va", canvas: "upper", r: [86, 36, 222, 50] }, { id: "keys", canvas: "upper", r: [sx0, sy1, sx1, by + bh], dx: DX, k: 0.8 }, { id: "audio", canvas: "upper", r: [audB[0], audB[1], audB[0] + audB[2], audB[1] + audB[3]] },
     { id: "sw1", canvas: "upper", r: [-162, 210, 46, 657] }, { id: "sw2", canvas: "upper", r: [46, 463, 228, 657] }, { id: "elt", canvas: "upper", r: [1405, 62, 1624, 224], k: 0.8 },
     { id: "band", canvas: "lower", r: [B.uL, B.vb, B.uR, B.vp], base: true },
     { id: "cbL", canvas: "lower", r: [-132, 692, 279, 864] }, { id: "cbR", canvas: "lower", r: [297, 692, 585, 864] }, { id: "c1", canvas: "lower", r: [586, 696, 992, 862], k: 0.85 }, { id: "c2", canvas: "lower", r: [1074, 694, 1366, 862], k: 0.85 },
@@ -119,7 +125,7 @@ export function createPanelPaint(L) {
     { canvas: "upper", cell: "keys", region: "upper", lift: bz, pts: [[sx0 + dx, sy1], [sx1 + dx, sy1], [sx1 + dx, by + bh], [sx0 + dx, by + bh]] }, { canvas: "upper", cell: "face", region: "upper", lift: bz, pts: [[sx0 + dx, by], [sx1 + dx, by], [sx1 + dx, scr[1]], [sx0 + dx, scr[1]]] });
   FACES.push({ canvas: "upper", cell: "audio", region: "upper", lift: bz, pts: rounded(...audB, BEZELS.find((b) => b.id === "audio").rx) });
   for (const p of PLATES) (p.parts || [p.pts]).forEach((pts, i) => FACES.push({ canvas: p.canvas, cell: p.id === "switches" ? ["sw1", "sw2"][i] : p.id, region: p.canvas === "upper" ? "upper" : "band", lift: PLATE_T, pts }));
-  for (const [id, reg] of [["elt", "upper"], ["c1", "band"], ["c2", "band"]]) { const [a, b, c, d] = cellById.get(id).r; FACES.push({ canvas: cellById.get(id).canvas, cell: id, region: reg, lift: DECAL_T, pts: [[a, b], [c, b], [c, d], [a, d]] }); }
+  for (const [id, reg] of [["va", "upper"], ["elt", "upper"], ["c1", "band"], ["c2", "band"]]) { const [a, b, c, d] = cellById.get(id).r; FACES.push({ canvas: cellById.get(id).canvas, cell: id, region: reg, lift: DECAL_T, pts: [[a, b], [c, b], [c, d], [a, d]] }); }
   // the edges that show: [points, region, lift]
   const EDGES = [...BEZELS.filter((b) => !b.variant).map((b) => ({ pts: rounded(...b.r, b.rx), region: "upper", lift: bz, bezel: true })), ...PLATES.map((p) => ({ pts: p.pts, region: p.canvas === "upper" ? "upper" : "band", lift: PLATE_T }))];
 
@@ -259,8 +265,12 @@ export function createPanelPaint(L) {
     if (art === "jack") { halo(u, vv, w / 2 + 2); circ(u, vv, w / 2, "#8a8f96", "#1c1d1f", 1); circ(u, vv, 4, COL.hole); return; }
     if (art === "flap_lever") {   // the slot, and the scale plate on its left with the flap positions (Figure 7-2 item 21)
       boxAt(u - w / 2, vv - h / 2, w, h, 3, "#131416", "#000", 1); boxAt(u - 3, vv - h / 2 + 5, 6, h - 10, 3, COL.hole);
-      boxAt(u - 53, vv - h / 2, 34, h, 1.5, "#dfe1dc", "#111", 1); const pos = Array.isArray(c.positions) ? c.positions : [], last = pos.length - 1;
-      pos.forEach((p, i) => { const y = vv - h / 2 + L.flap[0] + i * L.flap[1]; txt(i === last ? "FULL" : i === 0 ? "UP" : p + "°", u - 34, y, 9.5, { fill: "#101112" }); x.fillStyle = "#101112"; x.fillRect(u - 52, y - 0.6, 5, 1.2); });
+      // the scale: blue down to 10 degrees, white from there to FULL, each part with its speed limit (IM 2-21, item 4; Figure 7-2)
+      const pos = Array.isArray(c.positions) ? c.positions : [], last = pos.length - 1, x0 = u - 53, top = vv - h / 2, at = (i) => top + L.flap[0] + i * L.flap[1], foot = at(last) + 6;
+      boxAt(x0, top, 34, h, 1.5, "#131416", "#111", 1); x.fillStyle = COL.scaleBlue; x.fillRect(x0 + 0.6, top + 0.6, 18, at(1) - top - 0.6);
+      x.fillStyle = COL.scaleWhite; x.fillRect(x0 + 0.6, at(1), 18, top + h - 0.6 - at(1)); x.fillRect(x0 + 0.6, foot, 32.8, top + h - 0.6 - foot);
+      txt(String(v("spd.vfe_10")), x0 + 11.4, (top + at(1)) / 2, 7.4); txt(String(v("spd.vfe_full")), x0 + 11.4, (at(1) + at(last)) / 2, 7.4, { fill: "#101112" });
+      pos.forEach((p, i) => { txt(i === last ? "FULL" : i === 0 ? "UP" : p + "°", x0 + 26.4, at(i), 6.6, { maxW: 14 }); });
       return;
     }
     if (art === "trim_wheel") {   // the wheel's slot, and the pointer's own slot on its left (nose down at the top)
@@ -312,12 +322,12 @@ export function createPanelPaint(L) {
       for (const [u, w] of [[707, 139], [737, 139], [707, 165], [737, 165], [737, 220], [707, 273], [707, 299], [707, 325]]) boxAt(u - 11.5, w - 7.5, 23, 15, 2.5, "#1e2023", "#34373c", 0.8);
       txt("DISPLAY", 720, 415, 6.4); txt("BACKUP", 720, 453.5, 6.4);
     }
-    for (const u of [445, 484]) circ(u, 774, 8, "#33363a", "#1c1d1f", 1); for (const w of [724, 774, 826]) circ(561, w, 8, "#33363a", "#1c1d1f", 1);   // round plugs: no breaker there
+    for (const u of [484, 523]) circ(u, 774, 8, "#33363a", "#1c1d1f", 1); for (const w of [724, 774, 826]) circ(561, w, 8, "#33363a", "#1c1d1f", 1);   // round plugs: no breaker there
     for (const u of [128, 176]) { halo(u, 600, 15, 0.25); circ(u, 600, 15.5, COL.plate, COL.seam, 1.2); }   // the electrical row's two blank plugs
     if (W[3] > 1300 && W[0] < B.pu1) { plate(rectPts(690, 1318, 826, 1388, 6), "#26282b", []); path([[B.pu0, B.vs], [B.pu1, B.vs]], false); x.strokeStyle = COL.seam; x.lineWidth = 2.4; x.stroke(); for (const [u, w] of [[676, 1444], [944, 1444], [676, 1572], [944, 1572], [944, 912]]) screw(u, w, 5); }
     for (const c of rows) { if (!c.at || !L.inVariant(c) || c.art === "yoke") continue; const r = rect(c); if (vis(r[0], r[1], Math.max(r[2], r[3]) + 14)) decor(c, ...r); }
     for (const [dx, list] of [[0, BEZEL_WORDS], [DX, BEZEL_WORDS], [0, PFD_WORDS]]) for (const [t, u, w, s, align] of list) txt(t, bx + u + dx, w, s, { align });
-    for (const [t, u, w, s, align, turn] of WORDS) txt(t, u, w, s, { align, turn });
+    for (const [t, u, w, s, align, turn] of [...WORDS, ...placards(v)]) txt(t, u, w, s, { align, turn });
     if (L.variant() === "2023+" && byId.get("gi275")) { const r = rect(byId.get("gi275")); txt("STBY", r[0], r[1] + r[3] / 2 + 10, 9); }
     // the breakers' buses: the name written up the side of its row, and a bracket (IM Figure 7-2 items 31, 33, 34, 36-38; Figure 7-7)
     for (const r of L.cbRows) { const u = r.from_x - 6, y = r.y, y0 = Math.max(y - 31, 698), h = y + 13 - y0; txt(r.label, u - 9, y0 + h / 2, 6.8, { turn: -90, maxW: h }); x.strokeStyle = COL.ink; x.lineWidth = 1; path([[u, y0], [u - 4, y0], [u - 4, y + 13], [u, y + 13]], false); x.stroke(); }

@@ -866,8 +866,8 @@ export const WORDS = {
   "يضبط ضغط الارتفاع في الجهاز الاحتياطي": "Sets the altimeter setting of the standby unit",
   "لا يبقى على ON بلا BAT: تشغيله يشغّل BAT معه، وإطفاء BAT يطفئه": "Does not stay ON without BAT: turning it on turns BAT on with it, and turning BAT off turns it off",
   "TEST يرجع بنابض إلى OFF حين تتركه، ولمبة TEST الخضراء بجانبه": "TEST springs back to OFF when released; the green TEST lamp is beside it",
-  "تُشغَّل لتحضير المحرك قبل التشغيل (مع الخليط غني لثوانٍ ثم تُطفأ)، واحتياطاً إذا تعطلت مضخة المحرك. على لوحة ELECTRICAL تحت شاشة PFD":
-    "Turned on to prime the engine before the start (with the mixture rich for a few seconds, then off), and as a backup if the engine-driven pump fails. On the ELECTRICAL plate under the PFD",
+  "تُشغَّل لتحضير المحرك قبل التشغيل (مع الخليط غني لثوانٍ ثم تُطفأ)، واحتياطاً إذا تعطلت مضخة المحرك. على لوحة المفاتيح تحت شاشة PFD":
+    "Turned on to prime the engine before the start (with the mixture rich for a few seconds, then off), and as a backup if the engine-driven pump fails. On the switch panel under the PFD",
   "الاسم والوظيفة من دليل المعلومات (7-55 و7-56)؛ وصف القمرة العام في «اقرأ عنه» يسمّيه باسم أقدم": "Name and function from the information manual (7-55 and 7-56); the general description under “Read about it” uses an older name",
   "الضغطة توصل جهازاً لوحياً أو تفصله، فيظهر حمله على الناقل": "A press plugs a tablet in or out, and its load shows on the bus",
   "يُسحب للتشغيل: السرعة والارتفاع المعروضان يتغيران حسب جدول المعايرة البديل": "Pull to turn it on: the airspeed and altitude shown change by the alternate static calibration table",

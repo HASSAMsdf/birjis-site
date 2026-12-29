@@ -200,7 +200,7 @@ export function fixedGeometry({ L, rows, size, hi }) {
       const red = a === "pullknob_red", D = size.knob[red ? 2 : 0], R = D * 0.55;
       g.lathe([[R, 0], [R, 0.0024], [R * 0.95, 0.0034], [R * 0.86, 0.0034], [R * 0.76, 0.0008], [0.002, 0.0008]], (i) => (i > 3 ? C.black : C.bezel), { seg: hi ? 36 : 18 }); ring(g, R * 0.885, R * 0.925, 0.0036, C.line);
       const [cd, ch] = size.lock;
-      if (!red) g.lathe([[cd / 2, 0], [cd / 2, ch * 0.8], [cd * 0.45, ch], [cd * 0.3, ch], [cd * 0.28, ch * 0.7]], (i, j) => (i < 2 && j % 2 ? C.steel : C.chrome), { seg: hi ? 48 : 20, crease: 50, ripple: knurl(0.045, [0, 1]) });   // the friction lock: a round knurled knob at the throttle's base (IM 7-22)
+      if (!red) g.lathe([[cd / 2, 0], [cd / 2, ch * 0.8], [cd * 0.45, ch], [cd * 0.3, ch], [cd * 0.28, ch * 0.7]], (i, j) => (i < 2 && j % 2 ? C.steel : C.chrome), { seg: hi ? 48 : 20, crease: 50, ripple: knurl(0.045, [0, 1]) });   // the friction lock: a round knurled knob at the throttle's base (IM 7-28)
       else g.lathe([[cd * 0.4, 0], [cd * 0.4, ch * 0.5], [cd * 0.3, ch * 0.7], [cd * 0.24, ch * 0.7]], C.black, { seg: sg });
     });
     else if (a.startsWith("pull")) on(c, (g, f) => { const r = a === "pullhandle" ? 0.0062 : Math.min(f.w, f.h) * 0.56; g.lathe([[r, 0], [r, 0.001], [r * 0.9, 0.0018], [r * 0.7, 0.0018], [r * 0.62, 0.0004]], C.bezel, { seg: hi ? 22 : 12 }); });

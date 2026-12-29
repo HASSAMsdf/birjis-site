@@ -1038,8 +1038,8 @@
   },
   {
    "id": "throttle",
-   "fn_en": "Throttle: push in for more power, pull out to idle. It has a friction lock at its base (not drawn on our panel).",
-   "fn_ar": "دواسة القدرة: الدفع للأمام لزيادة القدرة والسحب للخلف للخمول. لها قفل احتكاك عند قاعدتها (غير مرسوم في لوحتنا).",
+   "fn_en": "Throttle: push in for more power, pull out to idle. It has a friction lock at its base; turning it clockwise adds friction (drawn here, it does not move).",
+   "fn_ar": "دواسة القدرة: الدفع للأمام لزيادة القدرة والسحب للخلف للخمول. لها قفل احتكاك عند قاعدتها، وتدويره مع عقارب الساعة يزيد الاحتكاك (مرسوم هنا ولا يتحرك).",
    "src": "IM 172S NAV III r3 p.7-28 (PDF 222)",
    "confirmed": true,
    "behaviour": "0..1 slider: 0 closed (idle), 1 full open; engine model -> RPM (fixed-pitch prop), fuel flow, EGT. Parked engine running: run-up; in flight power. Friction lock missing (see problems)."

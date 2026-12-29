@@ -278,7 +278,7 @@ export function createCockpit(opts = {}) {
   const isPush = (c) => !!(c.positions && c.positions.push_pull), rockH = keyDepth * 2.2, _p = new THREE.Vector3();
   // a push-pull knob's size and where it stands when it is pushed in: against the friction lock, or its own collar; [diameter, depth, off the panel]
   const knobOf = (c, f) => (!isPush(c) ? [Math.min(f.w, f.h), capDepth * 1.6, 0.0012] : c.art === "pullknob_red" ? [pushKnob[2], pushKnob[3], lock[1] * 0.7] : [pushKnob[0], pushKnob[1], lock[1]]);
-  // the parking brake's handle: pulled aft and turned 90 degrees down when it is set (IM 7-39)
+  // the parking brake's handle: pulled aft and turned 90 degrees down when it is set (IM 7-43)
   const turnOf = (c, st) => (c.art === "pullhandle" && st && st.idx === 1 ? -Math.PI / 2 : 0);
   const pullOf = (c, st) => L.travel(c) * (c.positions && c.positions.push_pull ? 1 - (st.frac ?? 0) : st.frac !== undefined ? st.frac : st.idx === 1 ? 1 : 0);
   const FAR_END = { idx: 1 };   // the other end of a two-position handle

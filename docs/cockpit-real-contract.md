@@ -13,7 +13,7 @@ licence is not clear, nothing downloaded into the page. We say plainly that this
 
 ## Sources (public; facts only, never a copied picture or sentence)
 - The aircraft's information manual, 172S NAV III (172SPHAUS): text `…/scratchpad/real/im/nav3.txt` (pages split by form feeds), PDF `…/scratchpad/src-nav3/nav3.pdf`.
-  PDF page 203–208 = the panel (Figure 7-2 is page 207, a photograph with 39 numbered items; its key is page 208); 184–185 = cabin sizes (Figure 6-4);
+  PDF page 203–208 = the panel (Figure 7-2 is page 207, a photograph with 39 numbered items; its key is page 208); 184 = cabin sizes (Figure 6-6);
   189–191 = equipment list with each item's arm; 216–221 = seats, belts, doors, windows; 249–250 = interior lights.
 - The older 172S manual (round dials): `…/scratchpad/p8/w3d-r/src/Cessna-Information-Manual-C172S-Skyhawk-Searchable.pdf`, text `…/real/im/im.txt`.
 - Our own model of the whole aircraft: `site/v2/viewer/model.js` + `site/v2/viewer/parts/`, sizes in `data/c172s-training-values.json`.
