@@ -367,7 +367,7 @@ addEventListener("message",e=>{
   else if(d.ev==="landed"&&CK3.on) ck3Landed(+d.sink);
   else if(d.ev==="flat"&&CK3.on) ck3ToFlat(d.to);
   else if(d.ev==="part"&&CK3.on&&CK3_ID.test(d.id||"")){ setTab("parts"); select(d.id); }
-  /* "lost" (no WebGL): the page inside says it on its own screen, with the button that posts "flat" */
+  else if(d.ev==="lost"&&CK3.play) ck3Play(false,{tab:CK3.tab});   /* the 3D was lost in a flight: the page inside says it on its own screen (with the button that posts "flat"), and the app has its bars back */
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("il-lang",()=>{ ck3Call("lang",IL.lang==="en"?"en":"ar"); ck3Place(); });

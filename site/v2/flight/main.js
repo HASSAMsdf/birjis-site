@@ -1081,7 +1081,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (v === was) return;
     // the bar's views are seen from the seat, the walk-around left too; a mission's, not done yet, opens again with «طيران» (missionFrame)
     const walking = was === "fly" && S.mis && S.walkUI && S.walkUI.isOpen && !S.walk.result().complete;
-    if (was === "fly") { S.playerPause = loop.paused && !S.pagePause; endHold(); }   // the page's own pause (out of sight) is not the player's (review SC-3)
+    if (was === "fly") { S.playerPause = loop.paused && !S.pagePause && !S.turnPaused; endHold(); }   // the page's own pause (out of sight, or the turn screen's) is not the player's (review SC-3)
     if (walking) { walkClose(false, false); S.wantWalk = true; }
     if (S.lit.length) { S.lit = []; litNow(); }   // what «أرني» lit does not stay for another view (review SCR-3)
     toSeat();
@@ -1095,7 +1095,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
       S.exitTo = null; syncGo();
       resized();
     }
-    if (!S.crash && !S.db) { if (v === "fly" && S.playerPause) loop.pause(); else loop.resume(); }
+    if (!S.crash && !S.db) { if (v === "fly" && S.playerPause) { loop.pause(); S.turnPaused = false; } else goOn(); }
     syncHold();
     const m = S.modes.name;
     if (!S.mis) { if (v === "check") S.modes.set("check"); else if (m === "check" || (v === "fly" && m === "quiz")) S.modes.set("explore"); }
@@ -1206,7 +1206,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.over) { e.preventDefault(); e.stopPropagation(); if (S.over.name === "brief") openOver(tabOfMission(S.over.arg)); else closeOver(); return; }
     if (S.db && S.db.kind === "free") { e.preventDefault(); endClick("on"); return; }   // a landing's card: the flight goes on
     if (S.crash || S.db || S.ui.sheetIds || S.ui.cardId != null) return;
-    if (dockEl.querySelector(".fl-ctl-sheet:not([hidden])")) S.ctl.closeSheet(); else if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.mapOpen) S.map.close(); else if (S.drawer) setDrawer(false, S.view !== "fly"); else return;
+    if (dockEl.querySelector(".fl-ctl-sheet:not([hidden])")) S.ctl.closeSheet(); else if (S.setForm) closeSettings(); else if (S.radioOpen) radioClose(); else if (S.walkUI && S.walkUI.isOpen) return; else if (S.map && S.map.isOpen) S.map.close(); else if (S.drawer) setDrawer(false, S.view !== "fly"); else return;
     e.preventDefault();
   }, true);
   // ---- the place: which start, which mission; its name in the drawer, the panel for a mission's lists or the modes
@@ -1245,7 +1245,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     placeNow();
     S.start();
     if (!def && v !== "fly" && loop.env.onGround !== false) sys.set("parking_brake", "SET");
-    S.playerPause = false; loop.resume();
+    S.playerPause = false; goOn();
     S.snd = null; S.lit = [];
     S.extcam.resetLook({ instant: true });
     if (rig.preset !== "eye") rig.setPreset("eye", { instant: true }); else rig.resetLook({ instant: true });
@@ -1266,7 +1266,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const same = v === S.view;
     if (!same) { setView(v); if (o.inside && v !== "fly") post("view", { view: v }); }
     else if (v === "fly" && (r.start || r.mission)) post("play", { on: true, ...(S.mis ? { mission: S.mis.id } : { start: S.fly.id }) });   // another flight without leaving the screen
-    syncHash(); syncTab();
+    syncHash(); syncTab(); syncTurn();   // a new flight from the end card, the device upright by then: the turn screen first
     if (o.push && !EMBED && NAV.hash !== S.hash) { NAV.push(S.hash); pushed = true; }
     flyChrome();
     if (o.inside && v === "fly") try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {}
@@ -1375,7 +1375,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   }
   // the end card's buttons (data-end)
   function endClick(what) {
-    if (what === "on") { S.db = null; dbEl.hidden = true; syncInert(); S.playerPause = false; loop.resume(); syncHold(); syncCtl(); syncTurn(); S.dirty = true; flyChrome(); try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {} }
+    if (what === "on") { S.db = null; dbEl.hidden = true; syncInert(); S.playerPause = false; goOn(); syncHold(); syncCtl(); syncTurn(); S.dirty = true; flyChrome(); try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {} }
     else if (what === "again") restartFly();
     else if (what === "runway") S.apply({ view: "fly", start: HOME }, { gesture: true, inside: true });
     else if (what === "log") exitPlay({ name: "logbook", arg: null });
@@ -1397,13 +1397,14 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // mission's next attempt (its own defect, ق17)
   function restartFly() {
     S.crash = S.db = null; dbEl.hidden = true;
+    closeSettings(); setDrawer(false, false);   // «ابدأ المهمة من جديد» stands in the mission's list, over the scene
     syncInert();
     if (S.mis) S.attempt++;
     S.grab.cancel(); S.ctl.reset();   // the wheel let go behind the crash card springs back before the new flight, not in its first second
     S.start();
     S.snd = null;
     S.extcam.resetLook({ instant: true });
-    S.playerPause = false; loop.resume();
+    S.playerPause = false; goOn();
     syncHold(); syncCtl(); syncTurn();
     S.dirty = true; flyChrome();
     try { S.ph.el.querySelector('[data-b="pause"]').focus({ preventScroll: true }); } catch {}
@@ -1413,10 +1414,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.view !== "fly") return;   // the other views have no flight to pause: it is held already
     S.pagePause = false;
     if (on) loop.pause();
-    else if (!S.crash && !S.db) { loop.resume(); S.turnPaused = false; }
+    else if (!S.crash && !S.db) { closeSettings(); setDrawer(false, false); goOn(); }   // what the pause card had opened does not stay over a flight that runs
     S.dirty = true;
     flyChrome();
   }
+  // the flight goes on; on an upright phone or tablet it waits behind the turn screen, and goes on when the device is turned
+  function goOn() { if (S.view === "fly" && S.turn) { loop.pause(); S.turnPaused = true; } else { S.turnPaused = false; loop.resume(); } }
   // an upright phone or tablet cannot be flown: the turn screen (playhud.js), and the flight waits until it lies on its side. A flight the
   // player had paused himself stays paused
   function syncTurn() {
@@ -2323,7 +2326,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (S.view !== "fly") return;
     if (a === "exit") exitPlay();
     else if (a === "pause") setPaused(true);
-    else if (a === "resume") { closeSettings(); setDrawer(false, false); setPaused(false); }
+    else if (a === "resume") setPaused(false);
     else if (a === "cam") cycleCam();
     else if (a === "radio") { if (S.radioOpen) radioClose(false); else radioOpen(); }
     else if (a === "map") { S.map.toggle(); if (S.map.isOpen) { S.map.resize(w, h); placeMap(); } }

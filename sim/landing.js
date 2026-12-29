@@ -13,7 +13,8 @@
 //        why: "off_runway" (touched down beside a runway), "hard" (sink above limit.sink_fps), "excursion" (left the paved ground
 //        after it), "tail_strike". safe = none of them. The centre line and the touchdown zone are said, never held against safe.
 // A stretch in the air shorter than game.log_min_air_s belongs to the landing before it (a bounce): its touches are one landing,
-// the hardest counts, the place is the first one's (as sim/score.js reads it). A crash ends the watch until the next liftoff.
+// the hardest counts, the place is the first one's (as sim/score.js reads it). In the air for less than that in all, and nothing
+// unsafe: no landing (null). A crash ends the watch until the next liftoff.
 
 export const FT_PER_M = 3.280839895;
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
@@ -49,9 +50,9 @@ export function createLandingWatch({ P, world = null, t = 0, onGround = true } =
     if (ground === false || !(isNum(gs_kt) && Math.abs(gs_kt) <= STOP_KT)) { S.slow = null; return null; }
     if (S.slow === null) { S.slow = S.t; return null; }
     if (S.t - S.slow < STOP_S) return null;
-    const L = judge(S.td, S.air_s);
+    const L = judge(S.td, S.air_s), hop = S.air_s < MIN_AIR && L.safe;
     S = fresh(S.t, true);
-    return L;
+    return hop ? null : L;   // a hop of a second off the runway (a takeoff given up) is no flight, as in the logbook; one that ended badly is said
   }
   function judge(d, air_s) {
     const why = [];

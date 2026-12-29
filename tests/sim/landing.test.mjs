@@ -37,6 +37,13 @@ test("«كمّل الطيران»: another take-off gives another card; a touch 
   assert.ok(Math.abs(r.got[0].air_s - 60) < 1, "the air time of its own stretch");
   r.roll(60, 70, false, [{ t: r.t, kind: "liftoff" }]); r.roll(10, 30, true, [td(r.t)]); r.roll(WAIT + 1, 0); assert.equal(r.got.length, 2);
 });
+test("a hop of a second off the runway is no landing: no card and no points, unless it ended badly; two hops are not one flight", () => {
+  const hop = (r, e = {}, s = 1) => { r.roll(s, 50, false, [{ t: r.t, kind: "liftoff" }]); r.roll(10, 40, true, [td(r.t, e)]); };
+  const r = rig(); r.roll(5, 40); hop(r); hop(r, {}, 2); r.roll(WAIT + 1, 0); assert.deepEqual(r.got, []);
+  hop(r, {}, MIN + 2); r.roll(WAIT + 1, 0); assert.equal(r.got.length, 1); assert.ok(r.got[0].safe && r.got[0].touches === 1);
+  const h = rig(); h.roll(5, 40); hop(h, { sink_fps: LIM + 1 }); h.roll(WAIT + 1, 0); assert.deepEqual(h.got.map((L) => L.why), [["hard"]]);
+  const o = rig(); o.roll(5, 40); hop(o, { rwy: null }); o.roll(WAIT + 1, 0); assert.deepEqual(o.got.map((L) => L.why), [["off_runway"]]);
+});
 test("a start in the air counts as a flight", () => {
   const r = rig({ onGround: false, t: 50 }); r.roll(90, 65, false); r.roll(20, 40, true, [td(r.t)]); r.roll(WAIT + 1, 0);
   assert.equal(r.got.length, 1); assert.ok(r.got[0].safe);
