@@ -2,7 +2,8 @@
 //
 //   const mats = createMats({ cabin, level: "high" | "low", wing, MT, TX, G })
 //   mats.cabin, mats.glass      the materials of the soft geometry (softgeo.js) and of the windows
-//   mats.part(name, lambert)    a control's plain material → the one to use (same maps, colours and shader hooks); low keeps it plain
+//   mats.part(name, material)   a control's plain material → the one to use (same maps, colours and shader hooks); low keeps it plain. One
+//                               that is already a standard material keeps its own roughness and only takes the cabin's light
 //   mats.panel(tex)             a panel face painted by layout.js: soft shade under the hood and round the bezels (mats.bezels(rects))
 //   mats.screen(material)       a display's glass: a faint reflection of the side windows, never over 1.2 % of white (high only)
 //   mats.lights(group)          the cabin's own two lights: "cockpit-ambient", "cockpit-sun"
@@ -21,7 +22,7 @@
 import * as THREE from "three";
 import { TIMES } from "./world.js";
 import { cockpitAxesToWorld } from "./world_frame.js";
-import { glareSurface, lerpRow, RIM } from "./glare.js";
+import { glareSurface, RIM } from "./glare.js";
 
 const D2R = Math.PI / 180;
 // UI constants: the light's strength by the time of day [sky and ground through the windows, sun, reflections, display glass]: dim enough at
@@ -52,7 +53,7 @@ export function cabinSight(c, wing) {
   return function trace(x, y, z, a, b, e) {   // no arrays in here: it runs some tens of thousands of times when the cockpit opens
     // the panel and the hood: nothing passes below the lip but on the cabin's side of the panel
     if (z < lip && y < c.hood.lipY && y < S.y(x, 0) - 0.01) { const tl = (lip - z) / (e || 1e-9); if (e <= 0 || y + b * tl > S.y(x + a * tl, 0) - c.hood.roll) return -0.02; }
-    else if (e < 0) { const tl = (lip - z) / e; if (tl > 0 && y + b * tl < c.hood.lipY && y + b * tl < S.y(x + a * tl, 0)) return -0.03; }
+    else if (e < 0) { const tl = (lip - z) / e; if (tl > 0 && Math.abs(x + a * tl) < c.halfW && y + b * tl < c.hood.lipY && y + b * tl < S.y(x + a * tl, 0)) return -0.03; }
     const ia = 1 / (a || 1e-9), ib = 1 / (b || 1e-9), ie = 1 / (e || 1e-9), tx = ((a > 0 ? c.halfW : -c.halfW) - x) * ia, ty = ((b > 0 ? roof - 0.02 : 0) - y) * ib, tz = ((e > 0 ? zb : front) - z) * ie, te = Math.min(tx, ty, tz);
     for (const q of boxes) {
       const x0 = (q[0] - x) * ia, x1 = (q[3] - x) * ia, y0 = (q[1] - y) * ib, y1 = (q[4] - y) * ib, z0 = (q[2] - z) * ie, z1 = (q[5] - z) * ie;
@@ -135,6 +136,19 @@ float ckEdge( vec3 p ) {   // the shade under the hood's padding and round what 
 	return k;
 }
 #endif
+#ifdef CK_SHEEN
+uniform vec3 ckGlass;
+// what a surface mirrors: the windows, each where it is seen from here (wider and weaker the rougher the surface), and the sun (the GGX lobe of
+// three's standard material). f0 the colour looked at straight on, ro the roughness, S the sun that arrives, k how open the place is
+vec3 ckSheen( vec3 p, vec3 n, vec3 f0, float ro, vec3 S, float k ) {
+	vec3 v = normalize( cameraPosition - p ), r = reflect( -v, n ); float nv = max( dot( n, v ), 0.0 ), e = 0.02 + 0.4 * ro;
+	vec3 f = f0 + ( max( vec3( 1.0 - ro ), f0 ) - f0 ) * pow( 1.0 - nv, 5.0 ), q = p + r * ( ( ( r.x > 0.0 ? ckCab.x : -ckCab.x ) - p.x ) / ( abs( r.x ) < 1e-3 ? 1e-3 : r.x ) );
+	float w = ckIn( q.zy, ckDoor, e ) + ckIn( q.zy, ckRear, e ), y = p.y - r.y * ( p.z + 0.1 ) / min( r.z, -0.02 );
+	w += ( 1.0 - smoothstep( -0.1, 0.1, r.z ) ) * smoothstep( ckHood.y - e, ckHood.y + e, y ) * ( 1.0 - smoothstep( ckCab.y - e, ckCab.y + e, y ) );
+	vec3 h = normalize( v + ckSun ); float a = ro * ro, nh = max( dot( n, h ), 0.0 ), d = nh * nh * ( a * a - 1.0 ) + 1.0, lh = max( dot( ckSun, h ), 0.1 );
+	return f * ( ckGlass * min( w, 1.0 ) * min( 1.0, 0.1 + 1.6 * k ) + S * ( max( dot( n, ckSun ), 0.0 ) * a * a / ( 12.566 * d * d * max( lh * lh * ( ro + 0.5 ), 0.1 ) ) ) );
+}
+#endif
 `;
 const NORMAL = /* glsl */`
 vec3 ckN = inverseTransformDirection( normal, viewMatrix ); float ckGr = 0.0;
@@ -150,6 +164,13 @@ vec3 ckN = inverseTransformDirection( normal, viewMatrix ); float ckGr = 0.0;
 }
 diffuseColor.rgb *= 1.0 + 0.55 * ckGr;
 #endif
+#ifdef CK_SHEEN
+	#ifdef CK_SURF
+		float ckRo = clamp( vSurf.x - 0.25 * ckGr, 0.05, 1.0 ); vec3 ckF0 = mix( vec3( 0.04 ), diffuseColor.rgb, vSurf.y ); diffuseColor.rgb *= 1.0 - vSurf.y;
+	#else
+		float ckRo = 0.58; vec3 ckF0 = vec3( 0.04 );   // the panel's powder paint
+	#endif
+#endif
 `;
 const AMBIENT = /* glsl */`
 {
@@ -161,47 +182,55 @@ const AMBIENT = /* glsl */`
 	#if defined( RE_IndirectSpecular )
 		radiance *= min( 1.0, 0.1 + 1.6 * k );
 	#endif
+	#ifdef CK_SHEEN
+		totalEmissiveRadiance += ckSheen( vCk, ckN, ckF0, ckRo, directLight.color, k );   // directLight: the sun, the last of three's lights
+	#endif
 }
 `;
+// three's loop over the lights, with the sun let in by the windows; a light that gives nothing here (out of the sun, a lamp that is off)
+// is passed over: three works out the whole reflection for each of them otherwise
 const SUN_FROM = "getDirectionalLightInfo( directionalLight, directLight );";
+const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(SUN_FROM, SUN_FROM + "\n\t\tdirectLight.color *= ckSunIn( vCk ); directLight.visible = directLight.color.r > 0.001;").replaceAll("RE_Direct( directLight,", "if ( directLight.visible ) RE_Direct( directLight,");
 
 export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX = (t) => t }) {
   const high = level !== "low", all = [], sky = bakeSky(c, wing, high ? GRID : GRID_LOW);
   const vol = TX(new THREE.Data3DTexture(sky.data, ...sky.size)); vol.format = THREE.RGBAFormat; vol.minFilter = vol.magFilter = THREE.LinearFilter; vol.needsUpdate = true;
-  const gN = high ? 256 : 128, grain = TX(new THREE.DataTexture(grainTile(gN), gN, gN)); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.magFilter = THREE.LinearFilter; grain.minFilter = THREE.LinearMipmapLinearFilter; grain.generateMipmaps = true; grain.anisotropy = high ? 4 : 1; grain.needsUpdate = true;
+  const gN = high ? 256 : 128, grain = TX(new THREE.DataTexture(grainTile(gN), gN, gN)); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.magFilter = THREE.LinearFilter; grain.minFilter = THREE.LinearMipmapLinearFilter; grain.generateMipmaps = true; grain.anisotropy = high ? 2 : 1; grain.needsUpdate = true;
   const dw = c.doorWin, rw = c.rearWin, V4 = (...a) => new THREE.Vector4(...a), V3 = (a) => new THREE.Vector3(...a);
   const U = { ckVol: { value: vol }, ckGrain: { value: grain }, ckLo: { value: V3(sky.lo) }, ckSpan: { value: V3(sky.span) }, ckSun: { value: V3([-0.3, 0.8, -0.5]).normalize() },
     ckDoor: { value: V4(dw.z0 + 0.02, dw.z1, dw.y0, dw.y1) }, ckRear: { value: V4(rw.z0, rw.z1 - 0.06, rw.y0, rw.y1 - 0.04) }, ckHood: { value: V4(c.glareLip, c.hood.lipY, c.hood.half, c.hood.drop) },
-    ckWing: { value: V4(...wing) }, ckCab: { value: new THREE.Vector2(c.halfW, c.roof[1][1] - 0.02) }, ckBez: { value: Array.from({ length: 6 }, () => V4(9, 9, 0.01, 0.01)) } };
+    ckWing: { value: V4(...wing) }, ckCab: { value: new THREE.Vector2(c.halfW, c.roof[1][1] - 0.02) }, ckBez: { value: Array.from({ length: 6 }, () => V4(9, 9, 0.01, 0.01)) }, ckGlass: { value: new THREE.Color(0, 0, 0) } };
   // the shader of one of three's lit materials with the cabin's light; an earlier onBeforeCompile of the material stays
   function wire(m, { surf = false, panel = false } = {}) {
     const before = m.onBeforeCompile, key0 = m.customProgramCacheKey ? m.customProgramCacheKey() : "", std = !!m.isMeshStandardMaterial;
-    m.defines = { ...(m.defines || {}), ...(surf && { CK_SURF: "" }), ...(surf && std && { CK_BUMP: "0.5" }), ...(panel && { CK_PANEL: "6" }) };
+    m.defines = { ...(m.defines || {}), ...(surf && { CK_SURF: "" }), ...(surf && high && { CK_BUMP: "0.5" }), ...((surf || panel) && high && { CK_SHEEN: "" }), ...(panel && { CK_PANEL: "6" }) };
     m.onBeforeCompile = (sh, r) => {
       if (before) before(sh, r);
       Object.assign(sh.uniforms, U);
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\n" + VERT_PARS).replace("#include <project_vertex>", "#include <project_vertex>\n" + VERT_MAIN);
       let f = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + PARS).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n" + NORMAL + (panel ? "\nif ( vCk.y > ckTop( vCk.x ) - 0.012 && vCk.z < 0.05 ) discard;" : ""));
-      f = f.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace(SUN_FROM, SUN_FROM + "\n\t\tdirectLight.color *= ckSunIn( vCk );")).replace("#include <lights_fragment_end>", AMBIENT + "#include <lights_fragment_end>");
-      if (surf && std) f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = vSurf.x;").replace("#include <metalnessmap_fragment>", "float metalnessFactor = vSurf.y;").replace("#include <lights_physical_fragment>", "roughnessFactor = clamp( roughnessFactor - 0.25 * ckGr, 0.05, 1.0 );\n#include <lights_physical_fragment>");
+      f = f.replace("#include <lights_fragment_begin>", LIGHTS).replace("#include <lights_fragment_end>", AMBIENT + "#include <lights_fragment_end>");
+      if (std) f = f.replace("#include <lights_fragment_maps>", THREE.ShaderChunk.lights_fragment_maps.replace("iblIrradiance += getIBLIrradiance( geometryNormal );", ""));   // the soft light is the sky's, read above: the environment is for reflections only
       sh.fragmentShader = f;
     };
-    m.customProgramCacheKey = () => `ck3-${key0}-${surf}-${panel}-${std}`;
+    m.customProgramCacheKey = () => `ck4-${key0}-${surf}-${panel}-${std}-${high}`;
     all.push(m); return m;
   }
-  const Lit = high ? THREE.MeshStandardMaterial : THREE.MeshLambertMaterial, pbr = (roughness, metalness) => (high ? { roughness, metalness } : {});
-  const cabin = wire(MT(new Lit({ vertexColors: true, ...pbr(1, 0) })), { surf: true });
+  // The cabin's own surfaces and the panel fill most of the screen: a plain material with the sheen above (roughness and metal per surface).
+  // three's standard material with the environment looked nearly the same on them and cost half as much again;
+  // the controls, small and nearer to a mirror, have it
+  const cabin = wire(MT(new THREE.MeshLambertMaterial({ vertexColors: true })), { surf: true });
   // roughness and metalness of the controls' kinds (cockpit3d.js kindDefs); a kind not named here is plastic
   const KIND = { shaft: [0.28, 0.85], yoke: [0.48, 0], cord: [0.8, 0], pedal: [0.42, 0.35], wheel: [0.7, 0], paddle: [0.45, 0], breaker: [0.5, 0], knob: [0.48, 0], throttle: [0.38, 0], mixture: [0.42, 0], toggle: [0.32, 0.3], fsel: [0.45, 0], key: [0.32, 0.6], mic: [0.5, 0], fixed: [0.42, 0.25],
     capUp: [0.62, 0], capLo: [0.62, 0], rock: [0.5, 0], mark: [0.55, 0], hardware: [0.55, 0] };
   const COPY = ["map", "emissiveMap", "vertexColors", "side", "transparent", "opacity", "onBeforeCompile", "customProgramCacheKey"];
   function part(name, src) {
-    if (!src.isMeshLambertMaterial) return src;
+    if (!src.isMeshLambertMaterial && !src.isMeshStandardMaterial) return src;
     let m = src;
-    if (high) { const k = KIND[name] || [0.6, 0]; m = MT(new THREE.MeshStandardMaterial({ roughness: k[0], metalness: k[1] })); for (const q of COPY) if (src[q] !== undefined && src[q] !== null) m[q] = src[q]; m.color.copy(src.color); m.emissive.copy(src.emissive); }
+    if (high && !src.isMeshStandardMaterial) { const k = KIND[name] || [0.6, 0]; m = MT(new THREE.MeshStandardMaterial({ roughness: k[0], metalness: k[1] })); for (const q of COPY) if (src[q] !== undefined && src[q] !== null) m[q] = src[q]; m.color.copy(src.color); m.emissive.copy(src.emissive); }
     return wire(m);
   }
-  const panel = (tex) => wire(MT(new Lit({ map: tex, emissiveMap: tex, emissive: 0x000000, ...pbr(0.58, 0.05) })), { panel: true });
+  const panel = (tex) => wire(MT(new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0x000000 })), { panel: true });
   // the windows: they take a little of the light and mirror a little of the sky at a slant (premultiplied: what is added, and what is kept)
   const glassU = { ckMirror: { value: new THREE.Color(0, 0, 0) } };
   const glass = MT(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
@@ -258,7 +287,7 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
     time = TIMES[t] ? t : "day"; const T = TIMES[time], [amb, su, env, scr] = CABIN_LIGHT[time], [col, , el, az] = T.sun, ce = Math.cos(el * D2R);
     hemi.color.set(T.hemi[0]).lerp(new THREE.Color(1, 1, 1), 0.7); hemi.groundColor.set(T.hemi[1]).lerp(hemi.color, 0.8);
     hemi.intensity = amb; sun.color.set(col); sun.intensity = su; screenU.ckGlow.value = scr;
-    glassU.ckMirror.value.set(T.horizon).multiplyScalar(0.35);
+    glassU.ckMirror.value.set(T.horizon).multiplyScalar(0.35); U.ckGlass.value.set(T.horizon).multiplyScalar(1.4 * env);
     sunW = [Math.sin(az * D2R) * ce, Math.sin(el * D2R), -Math.cos(az * D2R) * ce];
     makeEnv(); for (const m of all) if (m.isMeshStandardMaterial) m.envMapIntensity = env;
     lastQ = null; place(1e9);
