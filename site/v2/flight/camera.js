@@ -77,21 +77,22 @@ export function partWords(path, axis, part) {
 // The zooms of a group sheet (pure, decision ق56): its elements split into what one frame can show. The keys on each wheel
 // (layout.mountOf) are one zoom per wheel, framed on their own with the wheel shown around them (the whole wheel would make them
 // small); when the wheel is among the elements it keeps its button there too (`ids`), under its keys. Every other element is one
-// zoom, framed with the wheels hidden, so that a panel element is never framed through a wheel.
+// zoom, framed with the wheels hidden, so that a panel element is never framed through a wheel. A part of a wheel in no group: a zoom of its own.
 // -> [{ ids, frame, wheel: copy | null }] (ids = the elements that get buttons, frame = those the camera frames), the panel's first,
 // then the wheels in order.
 export function zoomSets(ids, layout) {
   const rows = [...new Set(ids || [])].map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c));
   const hasYoke = rows.some((c) => c.art === "yoke");
   // a wheel brings the keys of its groups; a part of it with no group (the chart light's knob under the hub) comes only when it is asked for,
-  // else the frame grows and the small keys fall under a tap target's size on a phone
+  // and then in a zoom of its own: in the keys' frame it would make them smaller than a tap target on a phone
   const keys = hasYoke ? [...layout.byId.values()].filter((c) => layout.inVariant(c) && layout.mountOf(c) && c.group) : [];
   for (const c of rows) if (layout.mountOf(c) && !keys.includes(c)) keys.push(c);
   const rest = rows.filter((c) => c.art !== "yoke" && !layout.mountOf(c));
-  const wheels = new Map();
-  for (const c of keys) { const k = layout.mountOf(c).yoke; if (!wheels.has(k)) wheels.set(k, []); wheels.get(k).push(c.id); }
+  const wheels = new Map(), alone = [];
+  for (const c of keys) { const k = layout.mountOf(c).yoke; if (!c.group) alone.push([k, c.id]); else { if (!wheels.has(k)) wheels.set(k, []); wheels.get(k).push(c.id); } }
   const out = rest.length ? [{ ids: rest.map((c) => c.id), frame: rest.map((c) => c.id), wheel: null }] : [];
   for (const k of [...wheels.keys()].sort((a, b) => a - b)) out.push({ ids: hasYoke ? [...wheels.get(k), "yoke"] : wheels.get(k).slice(), frame: wheels.get(k), wheel: k });
+  for (const [k, id] of alone) out.push({ ids: hasYoke ? [id, "yoke"] : [id], frame: [id], wheel: k });
   return out;
 }
 

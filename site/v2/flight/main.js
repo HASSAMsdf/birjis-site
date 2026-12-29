@@ -645,6 +645,10 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // the wheels' sheet also holds the keys mounted on them (A/P TRIM DISC, PTT, ...): data-driven, from where the keys sit (layout.js)
   const mounted = () => ROWS.filter((c) => { try { return cockpit.layout.inVariant(c) && !!cockpit.layout.mountOf(c); } catch { return false; } }).map((c) => c.id);
   const withMounted = (ids) => (ids.some((id) => byId.get(id) && byId.get(id).art === "yoke") ? [...new Set([...ids, ...mounted()])] : ids);
+  // one half of the electric trim switch moves nothing by itself: a cluster's list with one of them (the ignition switch stands right behind
+  // the wheel's keys, Figure 7-2 item 39) brings the other too, and with both the sheet has the combined control (ق52)
+  const met = ROWS.filter((c) => c.state_key === "ap.met_l" || c.state_key === "ap.met_r").map((c) => c.id);
+  const withMet = (ids) => (ids.length > 1 && ids.some((id) => met.includes(id)) ? [...new Set(ids.flatMap((id) => (met.includes(id) ? met : [id])))] : ids);
   function openSheet(ids, opener, extra = {}) {
     if (S.setForm) closeSettings();
     if (S.radioOpen && small()) radioClose(false);
@@ -714,7 +718,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     try { sets = zoomSets(withMounted(list), cockpit.layout); } catch {}
     return sets.map((z) => {
       const gs = [...new Set(z.frame.map((id) => byId.get(id) && byId.get(id).group))];
-      const name = z.wheel != null && gs.length === 1 && GROUP_NAMES[gs[0]] ? GROUP_NAMES[gs[0]] : z.wheel != null ? "مفاتيح المقود" : "";
+      const name = z.wheel == null ? "" : z.frame.length === 1 && !gs[0] ? byId.get(z.frame[0]).name_ar : gs.length === 1 && GROUP_NAMES[gs[0]] ? GROUP_NAMES[gs[0]] : "مفاتيح المقود";
       return { label: name ? `كبّر ${name}` : ZOOM_AR, ids: z.ids.slice(), fn: zoomTo(z.ids, z.frame) };
     });
   }
@@ -730,7 +734,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
         const L = hitLayer.getBoundingClientRect();
         at = { x: ev.clientX - L.left, y: ev.clientY - L.top }; rects = S.rects();
       } catch {}
-      const { shown, more } = nearestFirst(ids, rects, at, NEAR_CAP);
+      const shown = withMet(nearestFirst(ids, rects, at, NEAR_CAP).shown), more = ids.filter((id) => !shown.includes(id)).length;
       // the zoom frames the WHOLE cluster (not only the listed ones): after it every element of it has a button there (ق56)
       openSheet(shown, opener, {
         title: "العناصر تحت إصبعك",

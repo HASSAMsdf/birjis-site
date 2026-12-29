@@ -332,6 +332,12 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       }
       if (!w) return { why: 'no sheet' };
       if (w === 'tile') {
+        if (MUTES.has(c.id)) {   // the audio panel at its true size (IM 172S NAV III Figure 7-2 item 10) opens as tiles here: one press, judged as on its own button
+          const p = await at(pg, TILE(c.id));
+          if (!p || !p.free) return { why: `its tile is ${p ? 'covered' : 'missing'}` };
+          await click(pg, p); await until(pg, ([k, v]) => window.__flight.sys.sw[k] === v, [key, g.v], 200);
+          return { via: 'tile' };
+        }
         const cw = await clickIn(pg, TILE(c.id), 0, key, c.id);
         if (cw) return { why: `its tile is ${cw}` };
         return (await is(g.v)) ? { via: 'tile' } : { why: `tile: ${key} ${await swv(pg, key)}, want ${g.v}` };

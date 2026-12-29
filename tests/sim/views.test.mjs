@@ -195,7 +195,9 @@ test("a zoom never mixes a wheel with the panel behind it (decision ق56): one z
     const keysOn = (k) => CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && L.mountOf(c).yoke === k && c.group).map((c) => c.id);
     assert.deepEqual(CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && !c.group).map((c) => c.id), ["chart_light"]);
     assert.deepEqual(zoomSets(["chart_light"], L), [{ ids: ["chart_light"], frame: ["chart_light"], wheel: 0 }]);
-    assert.ok(zoomSets(["yoke", "chart_light"], L)[0].frame.includes("chart_light"), "asked for with the wheel, it is in the frame");
+    // asked for with the wheel it has a zoom of its own: in the keys' frame they were under 44 px on a 360x800 phone (flight_cockpit_test)
+    assert.deepEqual(zoomSets(["yoke", "chart_light"], L).map((x) => [x.wheel, x.frame.includes("chart_light"), x.ids.includes("yoke")]), [[0, false, true], [1, false, true], [0, true, true]]);
+    assert.deepEqual(zoomSets(["chart_light", "met_trim_a"], L).map((x) => x.frame), [["met_trim_a"], ["chart_light"]]);
     assert.ok(keysOn(0).length >= 5 && keysOn(1).length >= 1, `${variant}: the wheel keys ${keysOn(0)} / ${keysOn(1)}`);
     // the cluster a tap on the wheel gave at 360x800 in the review: the wheel, panel elements behind it and the keys
     const panel = ["hour_meter", "cb_avn1_pfd", "outlet_12v", "cb_ess_stby_batt", "aux_jack", "avn_bus2", "avn_bus1"].filter((id) => L.byId.get(id) && L.inVariant(L.byId.get(id)));
