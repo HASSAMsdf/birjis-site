@@ -20,7 +20,7 @@ const { glareSurface, createMats, bakeSky, cabinSight, buildCabin, buildHardware
 const P = makeParams(J("data/c172s-training-values.json")), v = (k) => P.v(k), floor = v("cabin.floor_h"), lead = v("wing.root_le_x") - v("panel.x");
 const WING = [v("wing.chord_line_h") - floor, lead, lead + v("wing.chord_root"), v("wing.tip_end_y")];
 const layouts = ["2017-2022", "2023+"].map((variant) => createLayout(P, J("data/cockpit-controls.json"), { variant })), L = layouts[0], C = L.cabin, S = glareSurface(C), EYE = L.eye;
-const build = (level) => { const mats = createMats({ cabin: C, level, wing: WING }), cab = buildCabin({ L, group: new Group(), G: (g) => g, mats }), hw = buildHardware({ L, G: (g) => g, mats, depth: v("ck.bezel_depth"), housing: { hour_meter: 0.02 } }); return { mats, cab, hw, meshes: [cab.shell, cab.furniture, cab.glass, hw.common, ...Object.values(hw.variants)] }; };
+const build = (level) => { const mats = createMats({ cabin: C, level, wing: WING }), cab = buildCabin({ L, group: new Group(), G: (g) => g, mats }), hw = buildHardware({ L, G: (g) => g, mats, depth: v("ck.bezel_depth"), housing: { hour_meter: 0.02 }, onPlane: (reg, a, b, z) => { const t = L.toCockpit(a, b, reg); return t.p.map((q, i) => q + t.n[i] * z); } }); return { mats, cab, hw, meshes: [cab.shell, cab.furniture, cab.glass, hw.common, ...Object.values(hw.variants)] }; };
 const high = build("high"), low = build("low"), tris = (m) => m.geometry.index.count / 3;
 
 test("the glareshield: the runway shows over it as well as over the windshield's lower edge, everywhere", () => {

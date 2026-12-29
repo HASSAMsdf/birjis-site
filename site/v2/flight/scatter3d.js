@@ -146,12 +146,13 @@ vec4 w=modelMatrix*vec4(iA.x+o.x*kS,iA.y+.12,iA.z+o.y*kS,1.);vQ=position.xz;vE=w
   function compose(camera, eye, origin) {
     camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
     seen.length = 0; let s = 17;
+    const fine = K.fine * Math.max(1, Math.tan(0.35) / Math.tan((camera.fov * Math.PI) / 360));   // a long lens (the tower's camera) brings far trees near: the finer ones there too
     for (const u of units.values()) {
       const dh = Math.max(0, Math.hypot(u.cx - eye[0], u.cz - eye[2]) - u.r), y = height(u.cx, u.cz), d = Math.hypot(dh, eye[1] - y);
       if (d > R) continue;
       sp.center.set(u.cx - origin[0], y - origin[1], u.cz - origin[2]); sp.radius = u.r + 60;
       if (!fr.intersectsSphere(sp)) continue;
-      u.d = d; u.q = Math.ceil(Math.min(1, Math.max(0, (K.r1 - d) / (K.r1 - K.r0))) * 12); u.z = d < K.fine ? 1 : 0;
+      u.d = d; u.q = Math.ceil(Math.min(1, Math.max(0, (K.r1 - d) / (K.r1 - K.r0))) * 12); u.z = d < fine ? 1 : 0;
       seen.push(u); s = (Math.imul(s, 31) + Math.imul(u.i, 7919) + Math.imul(u.j, 104729) + u.q * 5 + u.z * 3 + (d < K.house ? 1 : 0) + (d < K.shade ? 11 : 0)) | 0;
     }
     if (s !== sig || !anchor.every((v, i) => v === origin[i])) {

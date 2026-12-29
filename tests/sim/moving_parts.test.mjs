@@ -226,3 +226,12 @@ test("a switch of three positions tips the way its words say: the first sinks th
     near(lean(id, mid), 0, 1e-6, `${id} ${mid}`); assert.ok(lean(id, top) < -1e-5, `${id} ${top}: its top is pressed in`); assert.ok(lean(id, foot) > 1e-5, `${id} ${foot}: its foot is pressed in`);
   }
 });
+
+test("the cabin's shadows: redrawn when the wheel's move shows, not for the autopilot's small corrections every frame", () => {
+  const s = ground(), d = deck(s); let sun = null; d.cp.setShadow(true); d.cp.group.traverse((o) => { if (o.name === "cockpit-sun") sun = o; });
+  const asked = (servo) => { sun.shadow.needsUpdate = false; d.show({ servo }); return sun.shadow.needsUpdate; };
+  assert.equal(asked({ elevator: 0, aileron: 0 }), false, "at rest");
+  assert.deepEqual([0.005, 0.012, 0.004, 0.016].map((e) => asked({ elevator: e, aileron: -e })), [false, false, false, false], "small corrections");
+  assert.equal(asked({ elevator: 0.03, aileron: 0 }), true, "a move that shows"); assert.equal(asked({ elevator: 0.035, aileron: 0 }), false); assert.equal(asked({ elevator: 0.06, aileron: 0 }), true, "small ones add up");
+  s.sw["eng.throttle"] = 0.4; assert.equal(asked({ elevator: 0.06, aileron: 0 }), true, "the throttle's move");
+});

@@ -35,6 +35,7 @@ import { buildHardware } from "./hardware3d.js";
 import { createMats } from "./mats3d.js";
 import { compassSolids, compassFace } from "./compass3d.js";
 
+const SHADE_STEP = 0.02;   // of the wheel's travel: a smaller move than this redraws no shadow (UI)
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
 export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce35a", no: "#ff3434" };
 const LAMP_ON = "#63f58a", LAMP_BAR_OFF = "#26292d", LAMP_TEST_OFF = "#1d3324", LAMP_ELT_ON = "#ff4b3a", LAMP_ELT_OFF = "#3a1c1a";
@@ -236,7 +237,7 @@ export function createCockpit(opts = {}) {
 
   // ---- state → matrices
   let T0 = 0, yokesHidden = false;
-  const yokeState = [{ p: 0, r: 0 }, { p: 0, r: 0 }];
+  const yokeState = [{ p: 0, r: 0 }, { p: 0, r: 0 }], shaded = { p: 0, r: 0 };   // shaded: where the wheel stood when the cabin's shadows were last asked for
   function yokeM(copy) {
     const y = L.yoke(copy), st = yokeState[0];   // both wheels are linked
     return mul(T(y.hub[0], y.hub[1], y.hub[2] + st.p * y.travel), RZ(-st.r * y.rollDeg * D2R));
@@ -486,7 +487,9 @@ export function createCockpit(opts = {}) {
     if (lamps(out)) changed = true;
     if (lighting(sw, out)) changed = true;
     if (out && out.eng && drawHours(out.eng.hobbs_h)) changed = true;
-    for (const k of dirtyKinds) { kinds[k].mesh.instanceMatrix.needsUpdate = true; if (kinds[k].mesh.castShadow) mats.stale(); }
+    // the shadows follow what moved; the wheel under the autopilot's small corrections (every frame) leaves them until it shows
+    const ys = yokeState[0], shake = Math.abs(ys.p - shaded.p) < SHADE_STEP && Math.abs(ys.r - shaded.r) < SHADE_STEP && moved.every((id) => { const c = L.byId.get(id); return c.art === "yoke" || !!L.mountOf(c); });
+    for (const k of dirtyKinds) { kinds[k].mesh.instanceMatrix.needsUpdate = true; if (kinds[k].mesh.castShadow && !shake) { mats.stale(); shaded.p = ys.p; shaded.r = ys.r; } }
     dirtyKinds.clear();
     if (moved.length) for (const k of HIGHLIGHT_KINDS) if (hl[k].size && moved.some((id) => hl[k].has(id))) rebuildHighlight(k);
     if (hl.step.size && hlMesh.step.visible) { hlMesh.step.material.opacity = reduceMotion ? 0.55 : 0.3 + 0.35 * (0.5 + 0.5 * Math.sin(T0 * 2 * Math.PI * 1.2)); changed = true; }

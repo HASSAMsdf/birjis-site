@@ -136,7 +136,7 @@ export function buildCabin({ L, group, G, mats }) {
     const zl = mix(dw.z0, dw.z1, 0.5); fit.paint(CAB.plastic, SURF.plastic).pill(x(zl, dw.y0 - 0.012, 0.01), [0.024, 0.011, 0.008], { e: [0.3, 0.3], ax, seg: [14, 6] }).pill(x(zl + 0.012, dw.y0 + 0.008, 0.02), [0.006, 0.02, 0.005], { e: [0.4, 0.4], ax, seg: [10, 6] });
     // the outlet low on the side wall, the vent near the windshield's upper corner
     const nose = (c, r, d) => {
-      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), low ? 18 : 32);
+      fit.paint(CAB.plastic, SURF.plastic).lathe(c, d, [[1.12, -0.3], [1.12, 0.16], [1.02, 0.3], [0.98, 0.62], [0.9, 0.72], [0.8, 0.66], [0.72, 0.2]].map((q) => [q[0] * r, q[1] * r]), 32);   // round close to the eye, on a phone too
       const at = (h) => { const l = Math.hypot(...d); return c.map((v, i) => v + (d[i] / l) * h * r); };
       fit.paint(CAB.grille, SURF.dark).disc(at(0.22), r * 0.74, d, 18); fit.paint(CAB.plastic, SURF.plastic).lathe(at(0.22), d, [[0.34, 0], [0.34, 0.2], [0.24, 0.28], [0, 0.3]].map((q) => [q[0] * r, q[1] * r]), 14);
     };

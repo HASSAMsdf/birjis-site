@@ -1276,7 +1276,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   // a quality change rebuilds the world (and the outside model, at its next use) at that quality
   function setQuality(q) {
     S.quality = q;
-    nose.setQuality(q);
+    nose.setQuality(q); cockpit.setShadow(q !== "low");   // the cabin itself keeps the detail it was opened with until the page opens again
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
     S.world.dispose();
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer, time: S.time });
