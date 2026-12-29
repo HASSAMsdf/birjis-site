@@ -2146,7 +2146,8 @@ them called by `world.js` only (`exterior.js` lost its ellipse shadow, `gnd_h` w
   crossings, a river, a lake; `sectionThings(i, j, …)` = the trees and houses of a section. The flight model does not know them: the
   ground under the river is grass at the same height as before.
 - `world_gl.js`: the shaders of the ground, the pavement and the paint, and the haze that the ground and the sky share. One 256 px
-  noise texture (`noisePixels`), computed; the shaders choose its level themselves.
+  noise texture (`noisePixels`), computed; reads inside branches choose its level themselves (`NZ`), the others leave it to the hardware
+  (much cheaper in software drawing).
 - `sky3d.js`: gradient with dither, haze band by the visibility, sun or moon at the place of `TIMES`, far hills, clouds, stars.
 - `scatter3d.js`: trees and houses in at most three instanced meshes, their shadows (`high`), the villages' lights.
 - `airfield3d.js`: the buildings' material and shadows, two wind socks that follow the wind of the flight model, tufts of grass (`high`).
@@ -2167,7 +2168,7 @@ last `annun.` row (all game values except `audio.ident_hz` and `audio.marker_cod
 ```js
 import { createExterior } from "./exterior.js";
 import { extInputs } from "./world_ext.js";
-const ext = createExterior({ P, renderer, quality: phone ? "low" : "high" });   // buildC172() merged: 17 meshes
+const ext = createExterior({ P, renderer, quality: phone ? "low" : "high" });   // buildC172() merged: 16 meshes
 world.scene.add(ext.group);                     // world.scene's coordinates (world.origin taken off)
 ext.setTime("day");                             // with world.setTime: reflections, glow size, disc brightness
 // every frame, after world.update:
@@ -2183,7 +2184,7 @@ ext.update({ t: kin.t, dt, kin, origin: world.origin,
   `sys.out.pwr.lights` (`lampStates`, `flashOn`: a flash between two frames is drawn). Wheels: `comp_m` per wheel id.
 - `ext.setVisible(view.showExterior)`, `ext.stats()` → `{ meshes, drawCalls, triangles, lamps, discOn, srcMeshes,
   buildMs }`, `ext.lampWorld()`, `ext.modelToWorld(kin, m)`, `ext.noseX`, `ext.dispose()`.
-- Measured (SwiftShader, not GPU numbers): the aircraft 16 draw calls in the air, 17 near the ground (the shadow), 19,165
+- Measured (SwiftShader, not GPU numbers): the aircraft 15 draw calls (its shadow is the world's since phase 2), about 19,080
   triangles; with the world 28–29 calls and ~100 k triangles at 1280×800 and 844×390 (both pictures used the world's
   `quality: "high"`). Build 180–320 ms once (64 source meshes).
 
