@@ -1,0 +1,113 @@
+{
+ "id": "battery_drain_tube",
+ "no": 158,
+ "section": 1,
+ "group": "O",
+ "ata": "24",
+ "name_ar": "أنبوب تصريف البطارية",
+ "name_en": "Battery drain tube",
+ "function_ar": "خرطوم صغير يأخذ السائل الذي يتجمع تحت البطارية ويرميه إلى الخارج، حتى لا يأكل الحمض ما حولها.",
+ "function_en": "A small hose that takes the liquid collecting under the battery and drops it outside, so that acid does not eat what is around it.",
+ "description_ar": "أنبوب تصريف البطارية (Battery drain tube, ATA 24) خرطوم صغير يبدأ من أسفل حامل البطارية، ويمسكه مشبك، ويقود السائل إلى الأسفل. من أين يأتي السائل؟ بطارية الرصاص قد يفيض حمضها إذا زاد الشحن أو انشق وعاؤها، وقد يصلها ماء الغسيل. والبطارية الرئيسية في 172S على الجهة اليسرى الأمامية من الجدار الناري، وتحتها معدن وأسلاك. لو بقي الحمض هناك لأكل المعدن في صمت. ولا تخلط بينه وبين أنبوب التهوية: ذاك يأخذ الغاز من فوق الخلايا، وهذا يأخذ السائل من تحت البطارية. وتطلب كتب الصيانة العامة في الخطين الشيء نفسه: ألا ينسدا، ولا يتلفا، ولا يرتخيا. ومن السهل أن تنظر إلى البطارية وحدها وتنسى الخرطوم. مثال من الورشة: وجد الفني ماءً واقفاً تحت البطارية بعد غسل المحرك. كانت البطارية سليمة، لكن الخرطوم مسدود بالأوساخ فبقي الماء في الحامل. نظّفه وتأكد أن الماء يخرج من طرفه، ثم رفع البطارية وفحص المعدن تحتها.",
+ "description_en": "The battery drain tube (ATA 24) is a small hose that starts at the bottom of the battery's support, is held by a clamp, and leads liquid downward. Where does the liquid come from? The acid of a lead battery may overflow if it is overcharged or if its case cracks, and wash water may reach it. The main battery of the 172S is on the left forward side of the firewall, with metal and wires below it. If acid stayed there it would eat the metal in silence. Do not confuse it with the vent tube: that one takes gas from above the cells, and this one takes liquid from under the battery. The general maintenance books ask the same thing of both lines: that they are not blocked, not deteriorated and not loose. It is easy to look at the battery alone and forget the hose. A shop example: a technician found water standing under the battery after an engine wash. The battery was sound, but the hose was blocked with dirt, so the water stayed in the support. He cleaned it and made sure that water came out of its end, then he lifted the battery and inspected the metal under it.",
+ "location_ar": "في حجرة المحرك على الجهة اليسرى الأمامية من الجدار الناري: يبدأ تحت البطارية ويمر أمام وحدة توزيع الطاقة نازلاً إلى ما تحتها.",
+ "location_en": "In the engine compartment on the left forward side of the firewall: it starts under the battery and passes in front of the power distribution unit, going down to below it.",
+ "mesh_nodes": [
+  "battery_drain_tube"
+ ],
+ "camera": {
+  "pos": [
+   1.94,
+   1.24,
+   -0.68
+  ],
+  "target": [
+   1.46,
+   1.15,
+   -0.32
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "الخرطوم سالك من أوله إلى طرفه، ولا وسخ في فتحة التصريف تحت البطارية.",
+  "المشبك في مكانه، والخرطوم لا ينزلق عن الفتحة إذا حركته برفق.",
+  "مادة الخرطوم: لا شق ولا تصلب، ولا أثر احتكاك بكابل البطارية أو بخرطوم قريب.",
+  "المسار ينزل كله: لا التواء ولا نقطة منخفضة يقف فيها السائل.",
+  "المعدن تحت البطارية وحول طرف الخرطوم: طلاء منتفخ أو مسحوق أبيض علامة حمض. يُعادل ويُشطف ويُجفف، ثم يُفحص المعدن."
+ ],
+ "inspection_en": [
+  "The hose is clear from its start to its end, and there is no dirt in the drain opening under the battery.",
+  "The clamp is in its place, and the hose does not slip off the opening when you move it gently.",
+  "The material of the hose: no crack, no hardening, and no trace of rubbing on the battery cable or on a hose near it.",
+  "The run goes down all the way: no kink and no low point where liquid stands.",
+  "The metal under the battery and round the end of the hose: blistered paint or white powder is a sign of acid. It is neutralized, rinsed and dried, then the metal is inspected."
+ ],
+ "pilot_notes_ar": [
+  "الخرطوم تحت غطاء المحرك، فلا تراه في الفحص الخارجي. سجل الصيانة يقول متى فُحصت البطارية آخر مرة.",
+  "أثر سائل جاف أو رائحة لاذعة أسفل غطاء المحرك من اليسار: أبلغ الصيانة ولا تمسحه بيدك، فقد يكون حمضاً.",
+  "إن لاحظت شحناً زائداً في الرحلة فاكتبه في السجل، فالشحن الزائد هو الذي يدفع السائل خارج البطارية."
+ ],
+ "pilot_notes_en": [
+  "The hose is under the cowling, so you do not see it on the walk-around. The maintenance record says when the battery was last inspected.",
+  "A dried trace of liquid or a sharp smell at the bottom left of the cowling: tell maintenance and do not wipe it with your hand; it may be acid.",
+  "If you noticed overcharging during the flight, write it in the record, because overcharging is what pushes liquid out of the battery."
+ ],
+ "related": [
+  "battery",
+  "battery_box",
+  "battery_vent_tube",
+  "power_distribution_jbox",
+  "firewall"
+ ],
+ "lessons": [
+  "E223",
+  "E091",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 (battery on the left forward side of the firewall)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-25 (inspect battery drain and vent lines; line runs)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-8 and paragraph 11-22, p. 11-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S خرطوم تصريف للبطارية يمسكه مشبك، ومكانه تحت وحدة توزيع الطاقة.",
+   "reason": "نص ظهر في نتيجة بحث من دليل صيانة الصانع (فك البطارية وتركيبها)؛ الملف نفسه لم يُفتح من هذا الجهاز. دليلا المعلومات لا يذكران خرطوم تصريف."
+  },
+  {
+   "claim_ar": "هذا الخرطوم غير أنبوب تهوية البطارية (القطعة 600).",
+   "reason": "النص الذي ظهر في البحث يسمي خرطوماً واحداً بمشبك، وقد يكون هو نفسه المرسوم في القطعة 600. رُسما خرطومين حتى تصل صورة لحجرة المحرك من اليسار."
+  },
+  {
+   "claim_ar": "البطارية على حامل في أسفله فتحة تصريف يبدأ منها الخرطوم.",
+   "reason": "الحامل بمثبّت من نتائج البحث، وفتحة التصريف في أسفله من كلام عام عن صناديق البطاريات؛ يُطابق مع دليل الصيانة أو صورة."
+  },
+  {
+   "claim_ar": "مسار الخرطوم والمكان الذي ينتهي عنده.",
+   "reason": "لا مصدر يقول أين يخرج، لذلك رُسم طرفه مقطوعاً. يُؤكد من صورة لأسفل حجرة المحرك."
+  },
+  {
+   "claim_ar": "الماء الواقف تحت البطارية بعد الغسل.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

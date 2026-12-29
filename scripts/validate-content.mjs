@@ -234,6 +234,9 @@ const vp = schema("part"); const pdir = path.join(ROOT, "content/c172/parts"); c
 const LIDS = new Set([...CAT.engineer, ...CAT.pilot].map((l) => l.id));
 // one Arabic name has one English in the app's dictionary: a lesson called like a part must carry the part's English name
 { const en = new Map(PCAT.map((p) => [p.name_ar, p])); for (const l of [...CAT.engineer, ...CAT.pilot]) { const p = en.get(l.title_ar); if (p && p.name_en !== l.title_en) err(`catalog/${l.id}`, `title «${l.title_en}» but the part ${p.id} of the same Arabic name is «${p.name_en}»`); } }
+// the mark «الموقع تقريبي» (place_approx: true) promises that somebody is still to settle the place: one needs_review claim must say so. Tried on every run with a card that has it and one that has not
+const approxError = (P) => (P.place_approx && !(P.needs_review || []).some((n) => /مكان|موضع|مواضع|موقع|مواقع/.test(n.claim_ar || "")) ? "place_approx: needs_review has no claim about the place (مكان / موضع / موقع)" : "");
+{ const n = (claim_ar) => ({ place_approx: true, needs_review: [{ claim_ar, reason: "x" }] }); if (!approxError(n("عددها على الطائرة.")) || !approxError({ place_approx: true }) || approxError(n("مكان القطعة على البطن.")) || approxError({ needs_review: [] })) err("validate-content self-test", "the check of place_approx"); }
 for (const c of PCAT) {
   if (ONLY.length && !ONLY.includes(c.id)) continue;
   const f = `${c.id}.json`, where = `parts/${f}`;
@@ -243,6 +246,7 @@ for (const c of PCAT) {
   if (P.id !== c.id || P.no !== c.no || P.group !== c.group || P.name_ar !== c.name_ar || P.name_en !== c.name_en || P.ata !== c.ata) err(where, "id/no/group/names/ata must equal the catalog");
   if (c.show && P.schematic) err(where, "a part of an expansion is a real shape in its place, never schematic");
   if (c.show && !((P.pilot_notes_ar || []).length && (P.inspection_ar || []).length && (P.explode || []).some((x) => x))) err(where, "a part of an expansion needs notes for the student, what to inspect and a way out of its parent (explode)");
+  { const m = approxError(P); if (m) err(where, m); }
   if (c.schematic && P.schematic !== true) err(where, "the catalog marks this part as schematic (internal): schematic must be true");
   if (!P.schematic && !(P.mesh_nodes || []).length) err(where, "needs mesh_nodes[] or schematic:true");
   if (NODES) for (const n of P.mesh_nodes || []) if (!NODES.has(n)) err(where, `mesh node ${n} is not in the model`);

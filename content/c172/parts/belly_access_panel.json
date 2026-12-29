@@ -1,0 +1,115 @@
+{
+ "id": "belly_access_panel",
+ "no": 150,
+ "section": 1,
+ "group": "O",
+ "ata": "53",
+ "name_ar": "غطاء فحص بطن الطائرة",
+ "name_en": "Belly access panel",
+ "function_ar": "صفيحة تثبتها مسامير وتغطي فتحة في البطن، يفكها الفني ليرى الأجزاء التي تحت الأرضية ويصل إليها.",
+ "function_en": "A sheet held by screws over an opening in the belly; the technician takes it off to see and reach the parts under the floor.",
+ "description_ar": "غطاء فحص بطن الطائرة (Belly access panel, ATA 53) صفيحة مستوية تسد فتحة في أسفل الجسم، وحول حافتها مسامير. تحت أرضية المقصورة تمر كابلات التحكم على بكراتها، والوصول إليها من الداخل يعني رفع أشياء كثيرة. الغطاء باب أقصر إلى المكان نفسه. رُسم هنا غطاء واحد مثالاً على المجموعة؛ أما كم غطاءً في البطن وأين كل واحد فجوابه في دليل الصيانة. وكيف يعرف الفني أي غطاء يفك؟ لكل غطاء رمز. خذ مثالاً 510AB من الجناح لا من البطن: الأرقام الثلاثة للمنطقة، وهي هنا الجزء الداخلي من الجناح الأيسر، والحرف الأول ترتيب الغطاء في منطقته، والحرف الثاني جهته، وB تعني الأسفل. تقرأ الرمز فتعرف المكان قبل أن تمسك المفك. مثال من الورشة: انتهى الفحص وبقي مسمار واحد على الطاولة. لم يقل الفني إنه زائد. نزل تحت الطائرة ومرّ على الأغطية واحداً واحداً حتى وجد الثقب الفارغ.",
+ "description_en": "The belly access panel (ATA 53) is a flat sheet that closes an opening in the bottom of the body, with screws round its edge. Under the cabin floor the control cables run over their pulleys, and reaching them from inside means lifting many things. The panel is a shorter door to the same place. One panel is drawn here as an example of the group; how many there are in the belly and where each one is, the maintenance manual answers. And how does the technician know which panel to take off? Each panel has a code. Take 510AB as an example, from the wing and not from the belly: the three digits are for the zone, which here is the inner part of the left wing, the first letter is the order of the panel in its zone, and the second letter is its side, where B means bottom. You read the code and know the place before you pick up the screwdriver. A shop example: the inspection was finished and one screw was left on the bench. The technician did not call it a spare. He went under the airplane and passed over the panels one by one until he found the empty hole.",
+ "location_ar": "في أسفل الجسم تحت المقصورة. رُسم خلف حاجز العجلات الرئيسية مثالاً.",
+ "location_en": "In the bottom of the body under the cabin. It is drawn behind the main gear bulkhead as an example.",
+ "mesh_nodes": [
+  "belly_access_panel"
+ ],
+ "place_approx": true,
+ "camera": {
+  "pos": [
+   -0.31,
+   0.02,
+   0.41
+  ],
+  "target": [
+   -0.58,
+   0.49,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "الغطاء مستوٍ مع القشرة، ومساميره كلها في أماكنها ومشدودة.",
+  "حول الفتحة: لا شق يبدأ من ثقب مسمار، ولا ثقب متسع، ولا تآكل تحت الحافة.",
+  "ما خلفه: الكابلات وبكراتها، وماء أو زيت متجمع، وتآكل على القشرة والأطر.",
+  "قبل الإغلاق عدّ العدة والمسامير والخرق، ولا تترك شيئاً في البطن.",
+  "أعد كل غطاء إلى فتحته بمساميره نفسها. مسمار أطول قد يصل إلى كابل خلف الغطاء."
+ ],
+ "inspection_en": [
+  "The panel lies flat on the skin, and all its screws are in their places and tight.",
+  "Round the opening: no crack starting at a screw hole, no enlarged hole, and no corrosion under the edge.",
+  "What is behind it: the cables and their pulleys, water or oil that has collected, and corrosion on the skin and the frames.",
+  "Before closing, count the tools, the screws and the rags, and leave nothing in the belly.",
+  "Put each panel back on its own opening with its own screws. A longer screw may reach a cable behind the panel."
+ ],
+ "pilot_notes_ar": [
+  "بعد عودة الطائرة من الفحص الدوري انظر إلى البطن أيضاً، لا إلى الجناحين فقط: كل غطاء في مكانه ومساميره كاملة.",
+  "غطاء مرتخٍ أو ناقص يُصلح قبل الطيران، ولا يُؤجل.",
+  "وقود أو زيت يقطر من حافة غطاء يعني أن شيئاً فوقه يسرّب. أبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "After the airplane comes back from a periodic inspection, look at the belly too and not only at the wings: each panel in its place with all its screws.",
+  "A loose or missing panel is repaired before the flight; it is not put off.",
+  "Fuel or oil dripping from the edge of a panel means that something above it is leaking. Tell maintenance."
+ ],
+ "related": [
+  "fuselage",
+  "floor_panel",
+  "wing_inspection_plate",
+  "control_cable",
+  "gear_bulkhead",
+  "fuselage_drain_hole"
+ ],
+ "lessons": [
+  "E157",
+  "E041",
+  "E011"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24 (security of the inspection plates after a periodic inspection)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-1, p. 7-7; Section 8, p. 8-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Access and Inspection Panels, pp. 1-38 to 1-39; Chapter 4, p. 4-108"
+  },
+  {
+   "id": "AC43-4B",
+   "loc": "Chapter 4, paragraph 4.5, p. 4-2"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موقع الغطاء على المجسّم، وعدد أغطية البطن في 172S.",
+   "reason": "لم نجد مصدراً مفتوحاً يعدّها أو يرسمها، والموقع المرسوم مثال. تحسمه صورة للبطن من تحت، أو خريطة الأغطية في دليل الصيانة."
+  },
+  {
+   "claim_ar": "معنى أجزاء الرمز 510AB: المنطقة ثم الترتيب ثم الجهة.",
+   "reason": "نص ظهر في نتيجة بحث من دليل صيانة الصانع؛ الملف نفسه لم يُفتح من هذا الجهاز. وكتاب FAA (ص 1-39) يقول إن لكل صانع نظامه في الترقيم."
+  },
+  {
+   "claim_ar": "الغطاء صفيحة مستوية وحول حافتها مسامير.",
+   "reason": "شكل شائع لهذه الأغطية؛ لا رسم مفتوحاً لغطاء من بطن 172S."
+  },
+  {
+   "claim_ar": "فوق هذا الغطاء كابلات التحكم وبكراتها.",
+   "reason": "الشكل 7-1 يرسم الكابلات تحت الأرضية، ولا يقول أي غطاء تحتها."
+  },
+  {
+   "claim_ar": "المسمار الباقي على الطاولة.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

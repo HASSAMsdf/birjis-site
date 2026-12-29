@@ -269,7 +269,7 @@ O. الجسم من الخارج
 155 | cabin_step | Cabin entry step | درجة الصعود إلى المقصورة | 53 | EXT | main_gear_strut
 156 | fuel_selector_drain | Fuel selector drain | تصريف منتقي الوقود | 28 | EXT | fuel_selector_valve
 157 | strainer_drain | Fuel strainer drain | تصريف مصفاة الوقود | 28 | EXT | fuel_strainer
-158 | battery_drain_tube | Battery box drain | تصريف صندوق البطارية | 24 | EXT | battery
+158 | battery_drain_tube | Battery drain tube | أنبوب تصريف البطارية | 24 | EXT | battery
 Q. الذيل من الخارج
 159 | dorsal_fin | Dorsal fin | الزعنفة الظهرية | 55 | EXT | vertical_stabilizer
 160 | fin_tip | Fin tip cap | غطاء طرف الزعنفة | 55 | EXT | vertical_stabilizer

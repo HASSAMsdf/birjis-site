@@ -55,6 +55,9 @@ export function block(b, ctx) {
 }
 export const DISCLAIMER = "محتوى تعليمي فقط، وليس دليلاً معتمداً للصيانة أو الطيران. استخدم دائماً بيانات المصنّع الحالية للرقم التسلسلي لطائرتك وأنظمة سلطة الطيران في بلدك (مثل سلطة الطيران المدني العراقية).";
 export const DISCLAIMER_EN = "Educational content only, not an approved maintenance or flight manual. Always use the manufacturer's current data for your aircraft's serial number and the rules of your country's aviation authority (such as the Iraqi Civil Aviation Authority).";
+// a part whose card says place_approx: the mark in the free part of the page, and the line under «مكانها» (the app says the same in both languages, 186j C7C_TXT)
+export const PLACE_APPROX = "الموقع تقريبي", PLACE_APPROX_WHY = "مكانها على المجسّم تقريبي إلى أن تصل صورة من الطائرة.";
+export const approxChip = (on) => (on ? `<span class="chip draft">${PLACE_APPROX}</span>` : ""), approxNote = (on) => (on ? `<p class="muted">${approxChip(on)} ${PLACE_APPROX_WHY}</p>` : "");
 export const BLOCKS = ["text", "callout", "steps", "diagram", "show3d", "cockpit", "check", "motion"];   // the block types above (validate:content refuses any other)
 // lessonParts: the pieces of a lesson page, in page order. The legacy app (C7R) shows every piece but the quiz, which it draws in its
 // own button form; lessonBody joins them all, so the v2 pages and the review book are byte-for-byte what they were.

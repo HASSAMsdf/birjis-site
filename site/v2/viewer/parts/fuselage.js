@@ -213,6 +213,26 @@ export function fuselage(K) {
   { const X = TAILX - 0.62, eye = new THREE.TorusGeometry(0.0195, 0.0046, 8, 22);
     detail("tail_tiedown_ring", "fuselage", [[onSkin(merge([at(eye, 0, 0.0285, 0), lathe([[0.0062, -0.012], [0.0062, 0.0085], [0.0052, 0.0105], [0, 0.0105]], 12, "y"), slab(rr(0.058, 0.036, 0.008), -0.006, 0.003, 1, 0, 0, 0.001), ...screws([[0.021, 0.0105], [0.021, -0.0105], [-0.021, 0.0105], [-0.021, -0.0105]], 0.003)]), X, -HP), M.metal]], { system: "structure", explode: [0, -0.15, 0], look: [0.45, -0.35, 1] }); }
 
+  // ===== three parts whose place on the aircraft is not known (place_approx on their cards): that a light aircraft has them is in the airframe handbook and the corrosion circular; where they are here is a choice of the picture.
+  // under: the section angle of the belly's point at z metres to the right of the keel
+  const under = (X, z) => { let a0 = -Math.PI, a1 = 0; for (let i = 0; i < 26; i++) { const a = (a0 + a1) / 2; if (pt(X, a)[2] < z) a0 = a; else a1 = a; } return (a0 + a1) / 2; };
+  // a cover over an opening in the belly, behind the gear's bulkhead: one sheet that follows the skin, with round corners and a row of screws round its edge
+  { const X = mx(-0.575), l = 0.115, w = 0.092, r = 0.02, Xs = [...[0, 30, 60, 90].map((g) => X - l + r * (1 - Math.cos((g * Math.PI) / 180))), X - l / 3, X + l / 3, ...[90, 60, 30, 0].map((g) => X + l - r * (1 - Math.cos((g * Math.PI) / 180)))], half = (x) => { const k = clamp((l - Math.abs(x - X)) / r, 0, 1); return w - r * (1 - Math.sqrt(1 - (1 - k) ** 2)); };
+    const e = 0.0105, row = [...steps(-1, 1, 4).flatMap((k) => [[k * (l - e - 0.004), w - e], [k * (l - e - 0.004), e - w]]), ...[-1, 0, 1].flatMap((k) => [[l - e, k * (w - 0.042)], [e - l, k * (w - 0.042)]])].map(([x, z]) => onSkin(at(screw, 0, 0.0016, 0), X + x, under(X + x, z)));
+    detail("belly_access_panel", "fuselage", [[merge([plate(Xs, 6, (x, j) => under(x, lerp(-half(x), half(x), j / 6)), () => true, -0.001, 0.0016), ...row]), M.metal]], { system: "structure", explode: [0, -0.22, 0], look: [0.45, -0.8, 0.7] }); }
+
+  // the holes that let the water out at the low points of the belly: the dark opening and the bare edge of the metal round it. Nothing comes off there, so the picture takes them only a little way out
+  { const ring = lathe([[0.0062, 0.0002], [0.0064, 0.0011], [0.0092, 0.0009], [0.0098, 0.0001]], 16, "y"), hole = lathe([[0.0063, 0.0004], [0, 0.0004]], 16, "y"), P = [[0.14, 0.07], [0.14, -0.07], [-1.3, 0], [-2.62, 0]].map(([x, z]) => [mx(x), under(mx(x), z)]);
+    detail("fuselage_drain_hole", "fuselage", [[merge(P.map(([X, a]) => onSkin(ring, X, a))), M.metal], [merge(P.map(([X, a]) => onSkin(hole, X, a))), M.dark]], { system: "structure", explode: [0, -0.07, 0], look: [0.4, -0.8, 0.7] }); }
+
+  // a thin cap on the rear edge of the body: a shallow dish over the end and a skirt with screws along the sides and the bottom. It ends in a level edge at YT, under the way of the rudder and of the fixed tab on it, which turn just above
+  // The three-view (figure 1-1) shows no piece here, so nothing more is drawn, and no light: the tail light is on the rudder (section 7)
+  { const YT = 0.886, X1 = TAILX, X0 = TAILX - 0.034, aT = (() => { let a = 0; while (a < HP && pt(X1, a)[1] < YT - 0.004) a += 0.01; return a; })(), A = steps(aT, -Math.PI - aT, 22), P = (X, a, h) => { const q = pt(Math.min(X, X1), a), n = nor(Math.min(X, X1), a, 0.012, 0); return [q[0] - Math.max(0, X - X1), q[1] + n.y * h, q[2] + n.z * h]; };
+    const skirt = solid(outward(ringSoup(A.map((a) => [P(X0, a, 0.0004), P(X0, a, 0.0021), P(X1 + 0.0004, a, 0.0021), P(X1 + 0.0004, a, 0.0004)]))), 34), m = (YT + P(X1, -HP, 0)[1]) / 2, N = steps(0, 2 * Math.PI, 28).slice(1);
+    const dish = solid(outward(ringSoup([[1, -0.0006, 0.0021], [1, 0.0022, 0.0019], [0.95, 0.0052, 0], [0.72, 0.0092, 0], [0.38, 0.0112, 0]].map(([k, x, h]) => N.map((a) => { const g = a > Math.PI ? a - 2 * Math.PI : a, q = P(X1, g, g > aT && g < Math.PI - aT ? 0 : h); return [q[0] - x, m + (Math.min(q[1], YT) - m) * k, q[2] * k]; })))), 40);
+    const rivet = [0.08, -0.62, -HP, 0.62 - Math.PI, -Math.PI - 0.08].map((a) => onSkin(at(lathe([[0.0034, 0], [0.0028, 0.0012], [0, 0.0017]], 8, "y"), 0, 0.002, 0), X0 + 0.0105, a));
+    detail("tailcone_cap", "fuselage", [[merge([skirt, dish]), M.paint], [merge(rivet), M.metal]], { system: "structure", explode: [-0.22, 0, 0], look: [-1, 0.25, 0.8] }); }
+
   // ===== the identification plate: on the left side at the rear of the tailcone (section 8). Lines and boxes only: nothing on it can be read
   { const W = 0.112, h = 0.068, put = (g) => onBody(g, 6.12, 0.915, bL), bar = (x, u, a, b) => at(box(a, 0.0012, b), x, 0.0021, -bL * u), ln = (x0, x1, u, w) => bar((x0 + x1) / 2, u, x1 - x0, w), fr = (x0, x1, u0, u1, w) => [ln(x0, x1, u0, w), ln(x0, x1, u1, w), ...[x0, x1].map((x) => bar(x, (u0 + u1) / 2, w, u1 - u0 + w))];
     detail("data_plate", "fuselage", [[put(merge([slab(rr(W, h, 0.006), -0.004, 0.002, bL, 0, 0, 0.0006), ...screws([1, -1].flatMap((i) => [1, -1].map((j) => [i * (W / 2 - 0.007), j * (h / 2 - 0.007)])), 0.002)])), M.metal],

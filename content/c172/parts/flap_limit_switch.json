@@ -1,0 +1,116 @@
+{
+ "id": "flap_limit_switch",
+ "no": 495,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "مفتاح حد حركة القلابات",
+ "name_en": "Flap limit switch",
+ "function_ar": "مفتاح كهربائي صغير بذراع يقطع التيار عن محرك القلابات حين يصل القلاب إلى آخر حده.",
+ "function_en": "A small electric switch with an arm that cuts the current to the flap motor when the flap reaches the end of its travel.",
+ "description_ar": "مفتاح حد حركة القلابات (Flap limit switch, ATA 27) مفتاح كهربائي صغير له ذراع وبكرة. على لولب محرك القلابات اثنان منه: واحد لحد الرفع الكامل وآخر لحد الإنزال الكامل. المحرك لا يعرف وحده متى يتوقف. حين يصل القلاب إلى آخر طريقه يضغط الجزء المتحرك على ذراع المفتاح، فينقطع التيار في ذلك الاتجاه، ويبقى الاتجاه المعاكس متاحاً لتستطيع الرجوع. ولولا المفتاح لظل المحرك يدفع على شيء لا يتحرك، فيسخن ويخرج قاطعه، أو يتلف ما يدفعه. ولا تخلط بينه وبين مفتاحين آخرين عند ذراع القلابات في المقصورة: هذان يوقفان القلاب عند الدرجة التي اختارها الطيار، ويعملان مع كابل المتابعة. مثال من الورشة: تنزل القلابات كما يجب، لكن صوت المحرك يستمر بعد وصولها. لا يبدأ الفني بالمحرك. يفك الغطاء تحت الجناح فيجد ذراع مفتاح الإنزال مثنياً لا يضغطه شيء. يعالجه ويضبطه من دليل الصيانة، ثم يجرب المدى كله قبل أن يغلق.",
+ "description_en": "The flap limit switch (ATA 27) is a small electric switch with an arm and a roller. There are two of them on the screw of the flap motor: one for the limit of full retraction and one for the limit of full extension. The motor does not know by itself when to stop. When the flap reaches the end of its way, the moving part presses the arm of the switch, and the current is cut in that direction; the opposite direction stays available so that the flap can come back. Without the switch the motor would go on pushing against something that does not move; it would heat up and open its breaker, or damage what it pushes. Do not confuse it with two other switches at the flap lever in the cabin: those stop the flap at the setting that the pilot selected, and they work with the follow-up cable. A shop example: the flaps come down as they should, but the sound of the motor goes on after they arrive. The technician does not start with the motor. He takes off the plate under the wing and finds the arm of the extension switch bent, with nothing pressing it. He corrects it and adjusts it from the maintenance manual, then tries the full travel before he closes up.",
+ "location_ar": "داخل الجناح الأيمن إلى جانب لولب محرك القلابات، ويوصل إليه من غطاء فحص تحت الجناح.",
+ "location_en": "Inside the right wing beside the screw of the flap motor, reached through an inspection plate under the wing.",
+ "mesh_nodes": [
+  "flap_limit_switch"
+ ],
+ "camera": {
+  "pos": [
+   -0.33,
+   2.27,
+   1.65
+  ],
+  "target": [
+   -0.59,
+   2,
+   1.84
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "المفتاحان وحاملهما: ثابتان بلا ارتخاء ولا شق. مفتاح تحرك من مكانه يغيّر حد القلاب.",
+  "الذراع: يتحرك ويرجع وحده بلا انثناء ولا صدأ، وبكرته تدور.",
+  "الأسلاك: الأطراف مشدودة والعازل سليم، ولا يقترب سلك من اللولب أو من الجزء المتحرك.",
+  "شغّل القلابات على المدى كله: يتوقف المحرك وحده عند كل نهاية. أبعد يديك عن اللولب والقلاب أثناء الحركة.",
+  "موضع الضبط من دليل الصيانة فقط. وبعد أي ضبط يُجرب المدى كله من جديد."
+ ],
+ "inspection_en": [
+  "The two switches and their support: secure, with no looseness and no crack. A switch that has moved changes the limit of the flap.",
+  "The arm: it moves and comes back by itself with no bend and no rust, and its roller turns.",
+  "The wires: the terminals tight and the insulation sound, and no wire comes near the screw or the moving part.",
+  "Run the flaps through the full travel: the motor stops by itself at each end. Keep your hands away from the screw and the flap while they move.",
+  "The adjustment position comes only from the maintenance manual. After any adjustment the full travel is tried again."
+ ],
+ "pilot_notes_ar": [
+  "المفتاح داخل الجناح فلا تراه. ما تراه هو نتيجته: القلاب والمؤشر يصلان إلى النهاية ويقفان.",
+  "على الأرض أنصت إلى المحرك وهو يصل إلى الإنزال الكامل. صوت يستمر بعد الوصول يُبلّغ للصيانة قبل الرحلة.",
+  "خرج قاطع القلابات؟ وراء خروجه سبب. لا تضغطه مرة بعد مرة، واتبع دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "The switch is inside the wing, so you do not see it. What you see is its result: the flap and the indicator reach the end and stop.",
+  "On the ground, listen to the motor as it reaches full extension. A sound that goes on after arrival is reported to maintenance before the flight.",
+  "The flap breaker opened? There is a reason behind it. Do not push it in again and again; follow the manual of your airplane."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_motor",
+  "flap_jackscrew",
+  "flap_switch_indicator",
+  "flap_follow_up_cable"
+ ],
+ "lessons": [
+  "E051",
+  "E092"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-51 (what a limit switch is, with the landing gear as the example); Glossary, p. G-22, Microswitch"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-101, p. 11-48"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على لولب محرك القلابات في 172S مفتاحان: واحد للرفع الكامل وآخر للإنزال الكامل، وهما يوقفان المحرك.",
+   "reason": "نص ظهر في نتيجة بحث من دليل صيانة الصانع (باب القلابات)؛ الملف نفسه لم يُفتح من هذا الجهاز. دليلا المعلومات وكتب FAA لا تذكر مفتاح حد على قلاب هذه الطائرة."
+  },
+  {
+   "claim_ar": "المفتاحان في الجناح الأيمن، ويوصل إليهما من غطاء تحته.",
+   "reason": "الغطاء من نتيجة البحث نفسها. والجناح الأيمن مستنتج من رمز ذلك الغطاء ومن الشكل 7-3 الذي يرسم المحرك هناك؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "عند ذراع القلابات مفتاحان آخران يوقفان القلاب عند الدرجة المختارة.",
+   "reason": "من نتيجة البحث نفسها؛ الملف نفسه لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "يقطع المفتاح اتجاهاً واحداً ويبقى الاتجاه المعاكس متاحاً.",
+   "reason": "مبدأ عام لمفاتيح الحد، ولم نفتح مخطط أسلاك لهذه الطائرة. يُطابق مع مخططها."
+  },
+  {
+   "claim_ar": "شكل المفتاح وذراعه وحامله والجزء الذي يضغطه كما رُسمت.",
+   "reason": "من اختيار الرسم؛ لا رسم مفتوحاً له في المصادر العامة. يُطابق مع كتالوج قطع الهيكل أو صورة من فتحة الفحص."
+  },
+  {
+   "claim_ar": "صوت المحرك المستمر والذراع المثني.",
+   "reason": "مثال تعليمي مستنتج من طريقة عمل المفتاح؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

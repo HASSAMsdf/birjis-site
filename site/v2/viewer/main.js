@@ -13,6 +13,7 @@ import { makeLook } from "./look.js";
 import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { CORE } from "./parts/engine.js";
 import { TOURS } from "./tours.js";
+import { approxChip } from "../render.mjs";
 
 const host = document.getElementById("v3d");
 // where the viewer's links go: the site's pages by default. A copy without the site (the owner's review copy, tools/pages/review_book.mjs)
@@ -38,7 +39,7 @@ function boot() {
   }
 
   async function init() {
-    const PARTS = Object.fromEntries(JSON.parse(host.dataset.parts).map(([id, ar, en, ata, group, schematic, fn]) => [id, { id, ar, en, ata, group, schematic, fn }]));
+    const PARTS = Object.fromEntries(JSON.parse(host.dataset.parts).map(([id, ar, en, ata, group, schematic, fn, approx]) => [id, { id, ar, en, ata, group, schematic, fn, approx }]));
     let QUAL = "auto"; try { QUAL = localStorage.getItem("birjis-v3d-q") || "auto"; } catch {}   /* storage can be blocked (a sandboxed frame, a private window) */ const level = QUAL === "auto" ? (PHONE ? "low" : "high") : QUAL;
     const canvas = document.createElement("canvas");
     let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: level !== "low", alpha: false, powerPreference: "high-performance" }); } catch (e) { return fail("webgl", e); }
@@ -237,7 +238,7 @@ function boot() {
       if (card.hidden) return; const c = card.getBoundingClientRect();
       if (a.width && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) tag.style.display = "none"; }
     function showCard(id) { const p = PARTS[id];
-      card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
+      card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}${p.approx ? approxChip(true) + " " : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
 ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="${escH(LINK.part(id))}">البطاقة الكاملة</a><button class="btn ghost" data-c="iso">${mode.iso ? "أظهر الكل" : "اعزلها"}</button><button class="btn ghost" data-c="lift">فكّ القطعة</button>${LINK.ask ? `<a class="btn ghost" href="${escH(LINK.ask(id))}">اسأل ميسلون</a>` : ""}</div>`;
       card.hidden = false; card.querySelector(".x").onclick = () => select(null); card.querySelector('[data-c="iso"]').onclick = () => { lookOff = true; isolate(mode.iso ? null : id); }; card.querySelector('[data-c="lift"]').onclick = () => { lookOff = true; lift(id); }; }
     // ---- the two ways of showing the chosen part (the owner's choice, 2026-12-27): «الشكل الحقيقي», the part alone and close in the colours of what it is made of

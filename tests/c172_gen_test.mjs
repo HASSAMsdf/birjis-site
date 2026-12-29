@@ -27,7 +27,7 @@
 //     or downgraded fact, a fact without its D1 record) makes the generator throw with its reason (B1: no silent fallback)
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath, pathToFileURL } from "node:url"; import { createRequire } from "node:module";
 import { TARGETS, generate, SPEC_ROWS, TOUR_EN, loadTours, cockpitModeSentences } from "../tools/legacy/c172_gen.mjs";
-import { lessonBody, inline, factText } from "../site/v2/render.mjs";
+import { lessonBody, inline, factText, PLACE_APPROX, PLACE_APPROX_WHY } from "../site/v2/render.mjs";
 import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
 import LEAK from "./lib/leak.cjs";
 const require = createRequire(import.meta.url), acorn = require("acorn"), CNT = require("./lib/counts.cjs");
@@ -146,8 +146,11 @@ if (DATA) {
   ok(!fnBad.length, `C7D.parts: each function = the part card's function_ar, its numbers only {{fact:key}} of verified facts, written out as factText ${fnBad.slice(0, 5).join(", ")}`);
   // its English (public, as function_ar is): the card's function_en written out the same way, "" while the card has none, never Arabic
   const fnEn = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`), src = String(P.function_en || "");
-    return r.length !== 11 || /[\u0600-\u06FF]/.test(r[10]) || r[10] !== src.replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => factText(FM[k])); }).map((r) => r[0]);
-  ok(!fnEn.length, `C7D.parts: each row ends with the card's function_en written out as factText ("" without one; ${D.parts.filter((r) => r[10]).length} have it) ${fnEn.slice(0, 5).join(", ")}`);
+    return r.length !== 12 || /[\u0600-\u06FF]/.test(r[10]) || r[10] !== src.replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => factText(FM[k])); }).map((r) => r[0]);
+  ok(!fnEn.length, `C7D.parts: each row has the card's function_en written out as factText ("" without one; ${D.parts.filter((r) => r[10]).length} have it) ${fnEn.slice(0, 5).join(", ")}`);
+  // the mark «الموقع تقريبي»: the card's own flag in every row, at least one card has it, and the app says it in the website's words
+  { const apx = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`); return typeof r[11] !== "boolean" || r[11] !== (P.place_approx === true); }).map((r) => r[0]), n = D.parts.filter((r) => r[11]).length, J = fs.readFileSync(path.join(ROOT, "src/js/186j-x_c172_ac.js"), "utf8");
+    ok(!apx.length && n > 0 && J.includes(`apx:["${PLACE_APPROX}",`) && J.includes(`apxW:["${PLACE_APPROX_WHY}",`), `C7D.parts: place_approx as the part card has it (${n} parts are marked), and the app's mark has the website's words ${apx.slice(0, 5).join(", ")}`); }
   const camBad = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`); return !same(r[8], [P.camera.pos, P.camera.target]) || !same(r[9], P.explode); }).map((r) => r[0]);
   ok(!camBad.length, `C7D.parts: camera and explode = the part card's (numbers only) ${camBad.slice(0, 5).join(", ")}`);
   const specBad = D.specs.filter((r, i) => { const f = FM[r[3]], S = f && SRC.find((s) => s.id === f.source_id);

@@ -24,7 +24,7 @@
 // Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import crypto from "node:crypto"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
-import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
+import { esc, lessonBody, inline, DISCLAIMER, approxChip, approxNote } from "../../site/v2/render.mjs";
 import { flightData } from "./flight_data.mjs"; import { flightHead } from "./cockpit_head.mjs";
 import { sceneFacts } from "../../site/v2/motion/page.js";
 import { CORE as MO_CORE, scenePacks, scenesByModule } from "../motion/pack.mjs";
@@ -81,12 +81,12 @@ PCAT.forEach((c, i) => {
   arts.push(`<article class="lesson" data-v="${pid(c.id)}" hidden>
 <p class="crumbs"><a href="#">الفهرس</a> / القطع / ${c.no} من ${PCAT.length}</p>
 <h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من ${PCAT.length}</p>
-<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
+<div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${approxChip(P?.place_approx)}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
 <a class="cta show3d" href="c172.html#parts=${esc(c.id)}"><span class="ic" aria-hidden="true">◎</span><span>اعرضها على الطائرة<small>${esc(c.name_ar)}</small></span></a>
 ${!P ? '<p class="muted">البطاقة التفصيلية لم تُكتب بعد.</p>' : `${P.status !== "published" && P.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
 ${P.function_ar ? `<p class="lead">${inline(P.function_ar, F)}</p>` : ""}
 <h2>الوصف</h2>${String(P.description_ar).split(/\n\s*\n/).map((x) => `<p>${inline(x, F)}</p>`).join("")}
-<h2>مكانها</h2><p>${inline(P.location_ar, F)}</p>
+<h2>مكانها</h2>${approxNote(P.place_approx)}<p>${inline(P.location_ar, F)}</p>
 ${P.inspection_ar?.length ? `<h2>نقاط الفحص (للمهندس)</h2><ul>${li(P.inspection_ar)}</ul>` : ""}${P.pilot_notes_ar?.length ? `<h2>ملاحظات الطيار</h2><ul>${li(P.pilot_notes_ar)}</ul>` : ""}
 ${P.materials_ar?.length ? `<h2>المواد</h2><ul>${li(P.materials_ar)}</ul>` : ""}${P.fasteners_ar?.length ? `<h2>المثبتات</h2><ul>${li(P.fasteners_ar)}</ul>` : ""}
 ${P.related?.length ? `<h2>قطع ذات صلة</h2><p class="chips">${P.related.map((x) => `<a class="chip" href="#${pid(x)}">${esc(partName[x] || x)}</a>`).join("")}</p>` : ""}
@@ -258,7 +258,7 @@ ${RV_CSS}
 <h1>مجسّم سيسنا 172 ثلاثي الأبعاد</h1>
 <p class="lead">${n(PCAT.length)} قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته${o.cardLead}. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
 <div class="toolbar">${o.nav}</div>
-<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-autostart data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
+<section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-autostart data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || "", !!PARTS[p.id]?.place_approx])))}">
 <div class="poster"><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p><p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
 <details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items rv-list">${PCAT.map((p) => `<li><a href="${o.partHref(p)}"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
 <p class="muted" style="font-size:13px">${o.foot}</p></section>

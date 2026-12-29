@@ -88,6 +88,10 @@
   "schematic": {
    "type": "boolean"
   },
+  "place_approx": {
+   "type": "boolean",
+   "description": "the place on the model is approximate until a photo of the aircraft settles it: the card shows «الموقع تقريبي», and needs_review says what about the place is not known"
+  },
   "camera": {
    "type": "object",
    "required": [

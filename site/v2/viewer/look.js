@@ -30,7 +30,7 @@ const OF = {
 const KIND = {}; for (const [k, ids] of Object.entries(OF)) for (const id of ids.split(" ")) KIND[id] = k;
 // what a part's plain metal is, where it is not steel
 const METAL = {}; for (const [k, ids] of Object.entries({ bronze: "piston_pin_bushing rod_bearing main_bearing", copper: "bus_bar", cast: "crankcase accessory_housing cylinder_head brake_caliper servo_venturi",
-  alu: "wheel_half data_plate door_hinge muffler_heat_shroud heat_shroud wing_attach_fitting strut_attach_fitting spinner_bulkhead tank_filler_neck" })) for (const id of ids.split(" ")) METAL[id] = k;
+  alu: "wheel_half data_plate door_hinge muffler_heat_shroud heat_shroud wing_attach_fitting strut_attach_fitting spinner_bulkhead tank_filler_neck flap_track belly_access_panel" })) for (const id of ids.split(" ")) METAL[id] = k;
 // what is lit on the displays: the sky blue and the ground brown on the attitude pictures, the map on black with its water and the green arcs of the engine strip
 const LIT = { pfd_screen: { sys_electrical: 0x2a78c8, sys_oil: 0x7d4e26, screen: 0x1c2228 }, standby_indicator: { sys_electrical: 0x2a78c8, sys_oil: 0x7d4e26 }, mfd_screen: { screen: 0x0b0e12, sys_electrical: 0x2459a6, sys_instruments: 0x36b35a } };
 const lit = (part, name) => LIT[part] && LIT[part][name];
