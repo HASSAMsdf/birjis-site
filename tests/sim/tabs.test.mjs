@@ -71,3 +71,9 @@ test("the drawer's views: one a row; the halves side by side, the left one in th
   assert.deepEqual([...h.matchAll(/data-preset="panel" data-part="(\d)"[^>]*data-col="(\d)"/g)].map((x) => [x[1], x[2]]), [["0", "1"], ["1", "2"]]);
   assert.equal(bare(h), "eyepanel: اليسارpanel: اليمين");
 });
+
+test("the simple flight of before: one line under the starts, only where the app around the page has it, and open without a code as before", () => {
+  const o = { time: [["day", "نهار"]], wind: [["calm", "بلا ريح"]], turb: [["0", "هادئ"]], fail: [["", "بلا"]] };
+  assert.ok(!freeHTML({ starts: [], opts: o }).includes("data-oldfly"));
+  for (const lock of ["", "<p>قفل</p>"]) assert.equal(freeHTML({ starts: [], opts: o, lock, old: true }).split("data-oldfly").length - 1, 1, lock);
+});

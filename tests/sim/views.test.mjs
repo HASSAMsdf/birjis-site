@@ -258,3 +258,15 @@ test("a zoom never mixes a wheel with the panel behind it (decision ق56): one z
     }
   }
 });
+
+test("the zoom of a view: a narrower lens from the same place, never wider than the view, never past the limit, and a new view starts without it", () => {
+  const rig = rigAt(createLayout(P, CONTROLS, { variant: "2023+" }), ...DESKTOP);
+  rig.setPreset("eye"); const p0 = rig.pose(), seen = []; rig.onChange((e) => seen.push(e));
+  assert.equal(rig.zoom(0.5), false); assert.equal(rig.zoom(NaN), false); assert.equal(rig.pose().fov, p0.fov);
+  assert.equal(rig.zoom(2), true); const p1 = rig.pose();
+  assert.ok(Math.abs(Math.tan((p0.fov * Math.PI) / 360) / Math.tan((p1.fov * Math.PI) / 360) - 2) < 1e-6);
+  assert.deepEqual(p1.pos, p0.pos); assert.deepEqual([p1.yaw, p1.pitch], [p0.yaw, p0.pitch]); assert.ok(seen.length);
+  rig.look(20, 0); assert.equal(rig.pose().fov, p1.fov);
+  for (let i = 0; i < 20; i++) rig.zoom(1.5);
+  assert.equal(rig.zoomed, 4); rig.setPreset("yoke"); assert.equal(rig.zoomed, 1);
+});

@@ -15,6 +15,8 @@
 //   rig.look(dxPx, dyPx)               turns the head (the scene follows the finger), within the preset's limits
 //   rig.resetLook({ instant })
 //   rig.update(dt)                     → true while the camera moves (tween or a fresh look/resize)
+//   rig.zoom(k)                        the picture k times larger (1 to ZOOM_MAX in all) in the view on show, as a pinch or the wheel does it;
+//                                      a new view starts at 1. rig.zoomed = how much now
 //   rig.onChange(cb)                   cb({ preset, part, phase: "start" | "end" | "look" | "resize" }); returns an unsubscribe
 //   rig.setViewport(w, h)              CSS px of the canvas; sets camera.aspect and refits the presets (and may split or join them)
 //   rig.focus(ids, { instant, frame, points, open }) frames those elements, or the ids of `frame`, or the points of the cockpit frame
@@ -53,6 +55,7 @@ import * as THREE from "three";
 import { flyFrame, flyGeom, FLY_TOP } from "./flyframe.js";
 
 const D2R = Math.PI / 180;
+const ZOOM_MAX = 4;   // UI: the most a pinch enlarges a view of the cockpit
 const TWEEN_S = 0.5;
 const MIN_PX = 44;   // a tap target (hits.js MIN_TARGET): the spacing a fit must give a preset's controls
 // The views the student knows by their two halves («يسار» and «يمين», as in the reference of 28/12): cut left and right at every size, whatever
@@ -261,7 +264,9 @@ export function createCameraRig(camera, layout, opts = {}) {
     shiftOf(camera, cur.shift);
     camera.updateMatrixWorld();
   }
-  const goal = () => ({ pos: base.pos.clone(), yaw: base.yaw + lookY, pitch: base.pitch + lookP, fov: base.fov, shift: base.shift || 0 });
+  let mag = 1;   // the student's own zoom of this view: a narrower lens from the same place
+  const narrow = (f) => (mag === 1 ? f : (2 * Math.atan(Math.tan((f * D2R) / 2) / mag)) / D2R);
+  const goal = () => ({ pos: base.pos.clone(), yaw: base.yaw + lookY, pitch: base.pitch + lookP, fov: narrow(base.fov), shift: base.shift || 0 });
   function startTo(instant) {
     const g = goal();
     if (instant || reduced() || !name) { tw = null; cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; cur.shift = g.shift; apply(); fresh = true; return; }
@@ -287,7 +292,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     if (n !== "focus") presets = { ...layout.presets(), focus: presets.focus };   // the layout's variant may have changed
     const pr = presets[n]; if (!pr) return false;
     const part = pickPart(n, pr, o);
-    const had = name !== null; name = n; base = poseOf(pr, part); lookY = 0; lookP = 0;
+    const had = name !== null; name = n; base = poseOf(pr, part); lookY = 0; lookP = 0; mag = 1;
     if (opts.cockpit && typeof opts.cockpit.setYokesHidden === "function") opts.cockpit.setYokesHidden(!!pr.hideYokes);
     startTo(o.instant || !had); emit("start"); if (!tw) emit("end");
     return true;
@@ -305,7 +310,7 @@ export function createCameraRig(camera, layout, opts = {}) {
   function setView(v, o = {}) {
     const to = v === "fly" ? "fly" : "explore", t = o.top >= 0 ? o.top : top;
     if (to === view && t === top) return;
-    view = to; top = t;
+    view = to; top = t; mag = 1;
     if (!base || base.pr.type !== "eye") return;
     base = poseOf(base.pr, base.part); lookY = 0; lookP = 0;
     startTo(!!o.instant); emit("start"); if (!tw) emit("end");
@@ -317,6 +322,12 @@ export function createCameraRig(camera, layout, opts = {}) {
     const g = goal(); cur.yaw = g.yaw; cur.pitch = g.pitch; apply(); fresh = true; emit("look");
   }
   const num = (x) => (Number.isFinite(x) ? x : 0);
+  function zoom(k) {
+    const to = Math.max(1, Math.min(ZOOM_MAX, mag * (k > 0 && Number.isFinite(k) ? k : 1)));
+    if (!base || tw || to === mag) return false;
+    mag = to; const g = goal(); cur.fov = g.fov; apply(); fresh = true; emit("look");
+    return true;
+  }
   function resetLook(o = {}) { lookY = 0; lookP = 0; if (base) { startTo(o.instant); if (!tw) emit("look"); } }
   function update(dt = 1 / 60) {
     if (tw) {
@@ -377,7 +388,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     get moving() { return !!tw; },
     get view() { return view; }, get top() { return top; }, get viewport() { return { w: vw, h: vh }; },
     get fly() { return fly(); },
-    setPreset, setView, setPlay, setBare, lens: worldLens, look, resetLook, update, setViewport, focus,
+    setPreset, setView, setPlay, setBare, lens: worldLens, look, zoom, get zoomed() { return mag; }, resetLook, update, setViewport, focus,
     pose(end) { const c = end && tw ? tw.to : cur; return { pos: c.pos.toArray(), yaw: c.yaw, pitch: c.pitch, fov: c.fov, shift: c.shift, look: [lookY, lookP] }; },
     onChange(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     dispose() { listeners.clear(); tw = null; },

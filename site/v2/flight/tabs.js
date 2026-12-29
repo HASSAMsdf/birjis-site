@@ -50,11 +50,12 @@ export function windOf(P, wx, hdg) {
   const i = WINDS.indexOf(wx && wx.wind), [rel, kt] = i < 0 ? [0, 0] : P.v("game.free.wind")[i];
   return { dir: kt ? ((hdg + rel) % 360 + 360) % 360 : 0, kt, gust_kt: 0, turb: Number(wx && wx.turb) || 0 };
 }
-export function freeHTML({ starts, opts, wx = {}, lock = "" }) {
+/** old = the app around the page has the simple flight of before (its airports and weather): one line under the starts leads to it */
+export function freeHTML({ starts, opts, wx = {}, lock = "", old = false }) {
   const sel = (k) => `<label class="fl-fopt"><span>${OPT_AR[k]}</span><select data-fopt="${k}">${opts[k].map(([v, ar]) => `<option value="${v}"${String(wx[k] ?? "") === v ? " selected" : ""}>${esc(ar)}</option>`).join("")}</select></label>`;
   const go = (st) => `<button type="button" class="fl-startbtn" data-fly="${esc(st.id)}"><span class="fl-st-t">${partsHTML(st.title, esc)}</span><span class="fl-st-n">${partsHTML(st.note, esc)}</span><span class="fl-st-go">ابدأ الطيران</span></button>`;
   return `<section class="fl-free" aria-labelledby="flFreeT"><h2 id="flFreeT">من أين تبدأ الرحلة؟</h2>${lock || `<div class="fl-fopts" role="group" aria-label="ظروف الرحلة">${Object.keys(OPT_AR).map(sel).join("")}</div>
-<div class="fl-starts" role="group" aria-labelledby="flFreeT">${starts.map(go).join("")}</div>`}</section>`;
+<div class="fl-starts" role="group" aria-labelledby="flFreeT">${starts.map(go).join("")}</div>`}${old ? `<div class="fl-oldfly"><p class="muted">الطيران البسيط من النسخة السابقة: مطارات أكثر، وطقس تختاره.</p><button type="button" class="btn ghost" data-oldfly>افتح الطيران البسيط</button></div>` : ""}</section>`;
 }
 
 // ---- the drawer's views (camera.js views(): { name, part, parts, path })

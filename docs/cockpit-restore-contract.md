@@ -61,3 +61,10 @@ Stage = the whole frame, `top: 0`. LTR geometry, never mirrored by the page's di
 | E | `src/js/186t…`, `188…`, `146…`, `144…`, `154…`, `src/app.html`, `tools/pages/*`, `netlify/functions/ask.mjs`, `site/v2/viewer/main.js` (label only) |
 | P1, P2 | the parts: `content/catalog`, `content/c172/parts`, `site/v2/viewer/parts`, docs |
 A lane that needs a change in another lane's file writes it in its report instead. New Arabic words of `site/v2/flight/*.js` and `sim/*.js` get their English in a new file per lane, `site/v2/flight/i18n_<lane>.js`, exporting `WORDS` in the form of `i18n_words.js`; the core joins them.
+
+## 9. Added after the lanes (2026-12-29)
+- **Frame → app, three more messages** (`{bj:"ck", ev, …}`): `landed {sink}` after a landing on the runway (the app gives the level tasks and points of the old flight, `ck3Landed`); `flat {to}` opens what the 3D cockpit does not have in its place: `to:"classic"` the round dials' drawn panel, `to:"fly"` the simple flight of before, no `to` = this device cannot draw the 3D, the drawn panel for the whole visit; `part {id}` opens the part on the model of the aircraft.
+- **`ck3Flat`** (186t): `""`, `"asked"` (until the student goes back or opens another section; the frame waits hidden, as it was left) or `"device"` (the frame is dropped). `ck3Avail()` is false while it is set, so the wrappers of 186t let the old tabs `ckpt` and `fly` draw themselves. `ck3OldBar()` puts the way back over them.
+- **`rig.zoom(k)`, `rig.zoomed`** (camera.js): the held cockpit only, 1 to 4 times, back to 1 with every new view. The page gives it two fingers, the wheel and the two buttons `[data-near]`.
+- Buttons of the page that show only inside the app (`EMBED`): `[data-classic]`, `[data-model]`, `[data-oldfly]`, `[data-flat]`.
+- Tests: `tests/cockpit_old_test.js`, `tests/sim/views.test.mjs`, `tests/sim/tabs.test.mjs`.

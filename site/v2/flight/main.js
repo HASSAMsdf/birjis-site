@@ -431,7 +431,7 @@ function listHTML(sub, { id = null, first = "", up = "البداية", again = n
     const lock = gateOf("الرحلة الكاملة") || (isOpen(FULL_ID) ? "" : `<p class="fl-mis-lock"><span class="fl-lk" aria-hidden="true">${LOCK_SVG}</span> تُفتح بعد «${after ? missionName(P, after)[0] : ""}» بدرجة <bdi dir="ltr">${esc(def.unlock.min_grade || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`);
     return `${back("#", up)}${fullHTML({ def, best: x && x.best, tries: (x && x.n) || 0, lock, names: STAGE_AR })}`;
   }
-  if (sub === "free") return `${back("#", up)}${freeHTML({ starts: STARTS, opts: FREE_OPTS, wx: { ...FREE_WX, time: SETS().get().time }, lock: gateOf("الطيران الحر", "fl-flylock") })}`;
+  if (sub === "free") return `${back("#", up)}${freeHTML({ starts: STARTS, opts: FREE_OPTS, wx: { ...FREE_WX, time: SETS().get().time }, lock: gateOf("الطيران الحر", "fl-flylock"), old: EMBED })}`;
   if (sub === "missions" && !PAID) return shut("المهمات", "المهمات");
   if (sub === "logbook" && !PAID) return shut("دفتر الطيار", "دفتر الطيار");
   if (sub === "brief" && !PAID) return shut("الإيجاز", "المهمات");
@@ -551,6 +551,8 @@ const ICON = {
   radio: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h2.5v-7H6v-1a6 6 0 0 1 12 0v1h-2.5v7H18a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg>',
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
+ICON.dial = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l4-4M12 5.5v1.5M5.5 12H7M17 12h1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ICON.box = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const EDU_AR = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.";
 // the two versions of the panel by their years and their standby instruments
 const VARIANT_AR = { "2017-2022": "2017–2022 (احتياطي ميكانيكي)", "2023+": "2023+ (GI 275، بلا فاكيوم)" };
@@ -579,9 +581,9 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
 <div class="fl-dtop"><button type="button" class="btn ghost" data-panel-x>أغلق اللوحة</button></div>
 <section class="fl-mpanel" aria-label="المهمة" hidden></section>
 <section class="fl-dsec" data-sec="modes" aria-labelledby="flModesT"><h3 class="fl-dh" id="flModesT">الوضع</h3><div class="fl-modesroot"></div><p class="fl-codeline" hidden>الاستكشاف مفتوح للجميع. كود التفعيل يفتح الاختبار والقوائم والمحاكاة والأعطال والمهمات والطيران.</p></section>
-<section class="fl-dsec" data-sec="views"><h3 class="fl-dh" id="flViewsT">المنظر</h3><div class="fl-presets" role="group" aria-labelledby="flViewsT"></div></section>
+<section class="fl-dsec" data-sec="views"><h3 class="fl-dh" id="flViewsT">المنظر</h3><div class="fl-presets" role="group" aria-labelledby="flViewsT"></div><div class="fl-prow fl-near" dir="ltr" role="group" aria-label="تقريب المنظر"><button type="button" class="fl-pre" data-near="1" aria-label="قرّب">+</button><button type="button" class="fl-pre" data-near="-1" aria-label="بعّد">−</button></div></section>
 <section class="fl-dsec fl-place" data-sec="place"><p><span class="fl-k">مكان الطائرة</span> <strong data-place></strong></p><div class="fl-goro"><button type="button" class="btn" data-view="fly" data-gofly>ابدأ الطيران</button><button type="button" class="btn ghost" data-cold>طائرة باردة ومطفأة</button></div></section>
-<h3 class="fl-dh" id="flToolsT">أدوات</h3><div class="fl-tools" role="group" aria-labelledby="flToolsT">${tool("data-radio", "الراديو", ICON.radio, ' aria-pressed="false"')}${tool("data-walk", WALK_BTN_AR, ICON.walk, ' aria-pressed="false"', '<small data-why hidden>على الأرض والمحرك متوقف</small>')}${tool("data-snd", "كتم الصوت", ICON.snd, ' aria-pressed="false"')}${tool("data-set", "الإعدادات", ICON.set, ' aria-haspopup="dialog" aria-expanded="false"')}</div>
+<h3 class="fl-dh" id="flToolsT">أدوات</h3><div class="fl-tools" role="group" aria-labelledby="flToolsT">${tool("data-radio", "الراديو", ICON.radio, ' aria-pressed="false"')}${tool("data-walk", WALK_BTN_AR, ICON.walk, ' aria-pressed="false"', '<small data-why hidden>على الأرض والمحرك متوقف</small>')}${tool("data-snd", "كتم الصوت", ICON.snd, ' aria-pressed="false"')}${tool("data-set", "الإعدادات", ICON.set, ' aria-haspopup="dialog" aria-expanded="false"')}${EMBED ? tool("data-classic", "العدادات الدائرية", ICON.dial) + tool("data-model", "الشاشات على المجسّم", ICON.box) : ""}</div>
 <label class="fl-var"><span>نسخة اللوحة</span> <select data-var>${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${VARIANT_AR[v] || v}</option>`).join("")}</select></label>
 <details class="fl-allctl"><summary>كل العناصر بالاسم</summary><div data-allctl></div></details>
 <p class="fl-small">${esc(P.notice)}</p></div><p class="fl-edu"><strong data-edu>${EDU_AR}</strong></p></aside><div class="fl-dock"></div>
@@ -905,6 +907,25 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     d.lx = e.clientX; d.ly = e.clientY;
   });
   const dragEnd = (e) => { if (S.drag && S.drag.id === e.pointerId) S.drag = null; };
+  // two fingers, or the wheel, bring the held cockpit nearer (in flight two fingers are two controls). Seen before the buttons: what the
+  // first finger had begun is let go, and no click follows the pinch
+  const fingers = new Map(), nearable = () => S.view !== "fly" && !(S.walkUI && S.walkUI.isOpen), gap = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  let pinch = 0, pinchEnd = 0;
+  on(stage, "pointerdown", (e) => {
+    if (e.pointerType !== "touch" || e.target.closest(".fl-ui, .fl-sbtns")) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size !== 2 || !nearable()) return;
+    pinch = Math.max(gap(), 1); S.drag = null; S.grab.cancel(); endHold(); clearTimeout(S.longT); S.longT = 0; S.swallow = null; e.stopPropagation(); e.preventDefault();
+  }, true);
+  on(window, "pointermove", (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!pinch || fingers.size !== 2) return;
+    const g = Math.max(gap(), 1); rig.zoom(g / pinch); pinch = g; e.stopPropagation();
+  }, true);
+  for (const t of ["pointerup", "pointercancel"]) on(window, t, (e) => { if (fingers.delete(e.pointerId) && pinch) { pinchEnd = performance.now(); if (fingers.size < 2) pinch = 0; S.drag = null; } }, true);
+  on(stage, "click", (e) => { if (pinchEnd && performance.now() - pinchEnd < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+  on(stage, "wheel", (e) => { if (!nearable() || e.target.closest(".fl-ui")) return; e.preventDefault(); rig.zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015))); }, { passive: false });
   for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) on(stage, t, dragEnd);
 
   // ---- the bar and the drawer: the way out, the tabs, the panel's version, the views of the cockpit (the rig's presets in the
@@ -919,7 +940,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     if (i < 0 || to == null) return;
     e.preventDefault(); e.stopPropagation(); tabBtns[(to + n) % n].focus(); openTab(tabBtns[(to + n) % n].dataset.tab);
   });
-  on(app, "click", (e) => { const b = e.target.closest("[data-view]"); if (b && !b.closest(".fl-tabs")) pickView(b.dataset.view); });   // «ابدأ الطيران» and «كمّل الطيران», wherever they stand
+  on(app, "click", (e) => { if (e.target.closest("[data-oldfly]")) { post("flat", { to: "fly" }); return; } const b = e.target.closest("[data-view]"); if (b && !b.closest(".fl-tabs")) pickView(b.dataset.view); });   // «ابدأ الطيران» and «كمّل الطيران», wherever they stand
   on(app.querySelector("[data-panel]"), "click", () => setDrawer(!S.drawer));
   on(app.querySelector("[data-panel-x]"), "click", () => setDrawer(false, S.view !== "fly"));
   const coldBtn = app.querySelector("[data-cold]");
@@ -975,6 +996,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     toSeat();
     rig.setPreset(b.dataset.preset, { part: Number(b.dataset.part) || 0 }); S.ui.feedback();
   });
+  on(app.querySelector(".fl-near"), "click", (e) => { const b = e.target.closest("[data-near]"); if (b) { rig.zoom(b.dataset.near === "1" ? 1.25 : 0.8); S.ui.feedback(); } });
+  // what only the app around the page has: the round dials' panel of the drawn cockpit, and the displays on its model of the aircraft
+  if (EMBED) {
+    on(app.querySelector("[data-classic]"), "click", () => post("flat", { to: "classic" }));
+    on(app.querySelector("[data-model]"), "click", () => post("part", { id: "c7_g1000_displays_gi275" }));
+  }
   // a view of the cockpit: out of the walk-around and of the chase and tower cameras, back in the seat
   function toSeat() {
     if (S.walkUI && S.walkUI.isOpen) walkClose(false);
@@ -2241,7 +2268,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const slow = S.view === "fly" && !!S.slow.slow && !S.crash;
     if (slow !== S.slowShown) { S.slowShown = slow; app.querySelector("[data-slow]").hidden = !slow; }
     paintHint(); if (S.view === "fly") playChrome(); placeWords();
-    const seat = S.extcam.mode === "cockpit" && rig.preset !== "eye" && !S.drawer && !S.over;
+    const seat = S.extcam.mode === "cockpit" && (rig.preset !== "eye" || rig.zoomed > 1) && !S.drawer && !S.over;
     if (seatBtn.hidden === seat) { seatBtn.hidden = !seat; S.seatOld = seat; }
     if (seat && S.seatOld && !rig.moving) {   // in the held views it stands at the foot, where it covers the least of what was enlarged
       S.seatOld = false;

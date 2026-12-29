@@ -62,6 +62,13 @@ export const WORDS = {
   "الدروس تعمل بدونها.": "The lessons work without it.",
   "أعد المحاولة": "Try again",
   "القمرة المرسومة": "The drawn cockpit",
+  "العدادات الدائرية": "Round dials",
+  "الشاشات على المجسّم": "Displays on the model",
+  "تقريب المنظر": "Zoom the view",
+  "قرّب": "Zoom in",
+  "بعّد": "Zoom out",
+  "الطيران البسيط من النسخة السابقة: مطارات أكثر، وطقس تختاره.": "The simple flight of the version before: more airports, and weather you choose.",
+  "افتح الطيران البسيط": "Open the simple flight",
   "افتح الدروس": "Open the lessons",
 
   // ---- main.js: the bar, the drawer, the scene

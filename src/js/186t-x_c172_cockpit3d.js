@@ -34,7 +34,7 @@ const CK3_TXT={
   edu:["للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.","For educational use only, not for operation or maintenance."],
   slow:["ما زالت القمرة تُحمّل. انتظر قليلاً أو أعد المحاولة.","The cockpit is still loading. Wait a little or try again."],
   fail:["تعذّر فتح القمرة. تأكد من الاتصال ثم أعد المحاولة.","The cockpit could not be opened. Check your connection, then try again."],
-  again:["أعد المحاولة","Try again"], back:["رجوع","Back"], solo:["افتحها بصفحة مستقلة","Open it as a page of its own"],
+  again:["أعد المحاولة","Try again"], back:["رجوع","Back"], old:["ارجع للقمرة ثلاثية الأبعاد","Back to the 3D cockpit"], solo:["افتحها بصفحة مستقلة","Open it as a page of its own"],
   nav:["القمرة","Cockpit"],
   hT:["قمرة سيسنا 172","Cessna 172 cockpit"],
   hP:["كل زر ومفتاح ومقبض فيها يعمل. تعرّف عليها وهي واقفة، ثم طِر بها من المقعد نفسه: مهمات بدرجات، ورحلة كاملة، وطيران حر.","Every button, switch and knob in it works. Get to know it on the ground, then fly it from the same seat: graded missions, a full flight and free flight."],
@@ -43,8 +43,11 @@ const CK3_TXT={
 ilExtra(Object.keys(CK3_TXT).map(k=>CK3_TXT[k]));
 const ck3Meta=k=>{ const m=document.querySelector('meta[name="birjis-cockpit'+k+'"]'); return m&&m.content||""; };
 const ck3Src=()=>{ const o=window.BIRJIS_C172; return o?o.flight||"":ck3Meta(""); };
-let ck3No3d=false;   /* this device cannot draw it, and the student took the drawn panel for this visit (the button on the page inside's own error screen) */
-const ck3Avail=()=>!ck3No3d&&!!ck3Src();
+/* the drawn cockpit (186k) or the simple flight (186m) of before in the 3D cockpit's place, opened from inside it: "device" for the whole visit, a
+   device that cannot draw the 3D (the button on the page inside's own error screen); "asked" until the student leaves it (the round dials, the
+   simple flight's airports and weather) */
+let ck3Flat="";
+const ck3Avail=()=>!ck3Flat&&!!ck3Src();
 const ck3On=()=>!C7_FLAT&&S.ac==="c172"&&ck3Avail();
 /* the 3D cockpit is the site's one cockpit: then «القمرة» is its one door, and the two tabs are not in the row (188 asks ck3Row) */
 const CK3_ONE=!C7_FLAT&&!JETS&&ck3Avail();
@@ -84,7 +87,7 @@ const ck3Here=()=>CK3.view==="fly"?{view:"fly"}:ck3TabR();
 
 /* ---- the way in ---- */
 function ck3Open(route){
-  const r=ck3Route(route);
+  const r=ck3Route(route); if(ck3Flat==="asked") ck3Flat="";
   if(C7_FLAT||!ck3Avail()){ if(r.view==="fly"||r.screen){ if(S.ac!=="c172") setAc("c172"); setTab("fly"); } else c7Cockpit(r.hl,r.panel); return; }
   CK3.next=r; if(S.ac!=="c172") setAc("c172");
   if(!r.view&&!r.screen){ if(r.mission||r.start) r.view="fly"; else Object.assign(r,ck3Here()); }   /* the «القمرة» button: as it was left */
@@ -99,9 +102,10 @@ function ck3Open(route){
     if((S.tab==="ckpt"||S.tab==="fly")&&ck3On()){
       labStop(); lrnStop(); ckStop(); camStop(); uiHomeStop(); if(typeof nbLeave==="function") nbLeave();
       $tp.innerHTML=""; ck3Show(); return; }
-    CK3.next=null; CK3.prev=S.tab; if(TAB_GROUP[S.tab]==="train") CK3.train=S.tab;
+    const old=S.tab==="ckpt"||S.tab==="fly"; if(!old&&ck3Flat==="asked") ck3Flat="";
+    CK3.next=null; if(!old||!ck3Flat){ CK3.prev=S.tab; if(TAB_GROUP[S.tab]==="train") CK3.train=S.tab; }
     if(CK3.on) ck3Hide();
-    return rt.apply(this,arguments);
+    const res=rt.apply(this,arguments); if(old&&ck3Flat) ck3OldBar(); return res;
   };
   c7Cockpit=function(hl,panel){ if(C7_FLAT||!ck3Avail()) return ck.apply(this,arguments); ck3Open({view:"explore",hl,panel}); };
   /* a Cessna flight asked for anywhere (the setup's start button, a repeat, Meyslon): its four scenarios (C7F_SCN) in the 3D cockpit */
@@ -310,6 +314,15 @@ addEventListener("hashchange",()=>{ const r=(C7_FLAT||!ck3Avail())&&ck3Hash(loca
 /* a landing in the cockpit fills the same four tasks of the levels as one in the old flight did (168 flyScore, 140 LV_MS), with its points */
 function ck3Landed(sink){ if(!(sink>=0)) return; try{ const t=Date.now(); lvMark("c7land:c172"); if(sink<300) lvMark("smooth:"+t); lvAward("f","land:"+t,10+(sink<300?10:sink<700?5:0)); }catch(e){ console.error(e); } }
 
+/* the drawn cockpit or the simple flight in the 3D one's place (to: "classic", "fly", or nothing: a device without the 3D). Asked for, the 3D one
+   waits as it was left; the way back stands over them, and «القمرة» goes back too */
+function ck3ToFlat(to){
+  ck3Flat=to==="classic"||to==="fly"?"asked":"device"; ck3PlayOn(false); if(ck3Flat==="device") ck3Drop();
+  if(to==="classic"){ CK7.hl=""; CK7.panel="classic"; } S.tab=to==="fly"?"fly":"ckpt"; renderTab(); try{ window.scrollTo(0,0); }catch(e){}
+}
+function ck3OldBar(){ ck3NavMark(); if(ck3Flat!=="asked"||$tp.querySelector(".ck3Old")) return;
+  $tp.insertAdjacentHTML("afterbegin",`<div class="ck3Old"><button type="button" class="btn">${CK3_TXT.old[0]}</button></div>`); $tp.firstElementChild.firstElementChild.addEventListener("click",()=>ck3Open({})); }
+
 /* ---- what the frame says ---- */
 function ck3Go(to){   /* a link inside the cockpit to another page of the site */
   if(ck3FsOn()) ck3Full(false);   /* the browser shows nothing but the cockpit in its full screen */
@@ -352,7 +365,8 @@ addEventListener("message",e=>{
   else if(d.ev==="exit"&&CK3.on) ck3Exit();
   else if(d.ev==="go"&&CK3.on) ck3Go(d.to);
   else if(d.ev==="landed"&&CK3.on) ck3Landed(+d.sink);
-  else if(d.ev==="flat"&&CK3.on){ ck3No3d=true; ck3PlayOn(false); ck3Drop(); S.tab="ckpt"; renderTab(); }   /* the old panel of 186k: the same instruments, drawn */
+  else if(d.ev==="flat"&&CK3.on) ck3ToFlat(d.to);
+  else if(d.ev==="part"&&CK3.on&&CK3_ID.test(d.id||"")){ setTab("parts"); select(d.id); }
   /* "lost" (no WebGL): the page inside says it on its own screen, with the button that posts "flat" */
 });
 new MutationObserver(()=>ck3Call("theme",uiThemeNow())).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
