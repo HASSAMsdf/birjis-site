@@ -210,7 +210,7 @@ units a pixel of it at 150 dpi; the scale (`ck.scale`) was checked against the b
   `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
 - Drag on empty space turns the head around the eye point within limits. Presets, in the order of `cameras` in the data: eye, panel, pfd, mfd,
-  switches (STBY BATT, MASTER, AVIONICS, DIMMING, ELECTRICAL), breakers (the breakers, the magneto switch, the parking brake), pedestal (the throttle, the
+  switches (STBY BATT, MASTER, AVIONICS, DIMMING, LIGHTS, FUEL PUMP, PITOT HEAT), breakers (the breakers, the magneto switch, the parking brake), pedestal (the throttle, the
   mixture, the flaps, the cabin's heat and air), fuel (the pedestal itself: trim, microphone, jacks, shutoff, selector), and the derived yoke view; a
   0.5 s tween, a cut under `prefers-reduced-motion`.
 - The view bar (`.fl-presets`) is one row that scrolls sideways in portrait; in landscape its buttons wrap in the side column and
@@ -3485,7 +3485,8 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
   angles as the outside view), and the propeller's blur (hidden at 0 RPM). The light is `TIMES` of world.js, turned with the aircraft's attitude.
 - The propeller (`nose_prop.js`): `propLook(rpm)` says how much of the blade itself and how much of its smear is drawn. The smear is what an eye keeps
   of a turning blade over `MEMORY` seconds: a fan at low RPM, an even faint haze at idle and above, so nothing beats against the frame rate. The
-  angle is the integral of the RPM. Reduced motion: no fan, only the haze; the standing blade at 0 RPM is the same.
+  angle is the integral of the RPM. Two soft shades go slowly round on the haze (`SHADE`), faster with the RPM, so the disc is seen to turn; they move only
+  with pictures drawn for another reason, so a held view still sleeps. Reduced motion: no fan and no shades, only the haze; the standing blade at 0 RPM is the same.
 - `tests/sim/nose3d.test.mjs`: sizes against the values, the horizon and the runway over the cowling from `ck.eye`, triangles, the propeller's looks,
   the sleep.
 

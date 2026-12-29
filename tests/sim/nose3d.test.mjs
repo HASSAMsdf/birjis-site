@@ -112,7 +112,12 @@ test("nothing moves, nothing is drawn: a cold cockpit and a steady engine let th
   N.setTime("night"); assert.equal(up60(out(0), kin(0, 2, 0)), true); N.setQuality("low"); assert.equal(up60(out(0), kin(0, 2, 0)), true); assert.equal(up60(out(0), kin(0, 2, 0)), false);
   N.dispose();
   const R = createNose({ P, quality: "low", reducedMotion: true }); R.update({ dt: 1 / 60, kin: kin(), out: out(60) });
-  assert.equal(R.update({ dt: 1 / 60, kin: kin(), out: out(200) }), false, "reduced motion: the haze stands still"); R.dispose();
+  assert.equal(R.update({ dt: 1 / 60, kin: kin(), out: out(200) }), false, "reduced motion: the haze stands still");
+  const shade = (n) => n.group.getObjectByName("own-propeller-blur").material.uniforms.uShade.value;
+  assert.equal(shade(R).y, 0, "reduced motion: no turning shade on it"); R.dispose();
+  const M = nose(), run = (rpm, n = 30) => { const a = shade(M).x; for (let i = 0; i < n; i++) M.update({ dt: 1 / 60, kin: kin(), out: out(rpm) }); return a - shade(M).x; };
+  M.update({ dt: 1 / 60, kin: kin(), out: out(700) }); const slow = run(700), fast = run(2600, 20);
+  assert.ok(shade(M).y > 0 && slow > 0 && fast > slow, `the shades go round clockwise, faster with the RPM: ${slow.toFixed(2)}, ${fast.toFixed(2)} rad`); M.dispose();
 });
 
 test("the light is the outside's own (world.js TIMES); the budget: two draw calls, few triangles, one small file", () => {

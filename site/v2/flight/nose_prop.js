@@ -5,7 +5,11 @@
 import { propStep } from "./world_ext.js";
 export const MEMORY = 0.08;
 const SOLID = 0.12;   // rad: under this the smear is no wider than a blade, and the blades are drawn as they are
-const IDLE = 400, FAST = 2700, GAIN = [2.4, 1.5];   // the haze a little stronger at low speed than at high (real contrast alone, 5 %, is lost on a screen)
+const IDLE = 400, FAST = 2700, GAIN = [4.4, 2.9];   // UI: the haze stronger at low speed than at high (real contrast alone, 5 %, is lost on a screen)
+// UI: on the even haze two soft shades go slowly round, so that the disc is seen to turn: how strong, and how fast at FAST (rad/s). Too slow to beat
+// with any screen, and no reason of their own to draw a picture (nose3d.js): a held view still sleeps
+export const SHADE = 0.42, SHADE_RATE = 4;
+export const shadeStep = (ang, rpm, dt) => (ang + SHADE_RATE * Math.min(1.2, Math.max(0, rpm) / FAST) * Math.min(dt, 0.25)) % Math.PI;
 export const propTurn = (ang, rpm, dt) => propStep(ang, rpm, dt);
 export function propLook(rpm, dt = 0, still = false) {
   const w = (Math.max(0, rpm) * 2 * Math.PI) / 60;

@@ -15,7 +15,7 @@ import { NOSE } from "./nose_data.js";
 import { TIMES } from "./world.js";
 import { cockpitAxesToWorld } from "./world_frame.js";
 import { surfaceAngles } from "./world_ext.js";
-import { propLook, propTurn } from "./nose_prop.js";
+import { propLook, propTurn, shadeStep, SHADE } from "./nose_prop.js";
 
 const D2R = Math.PI / 180;
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
@@ -116,7 +116,7 @@ void main() { vQ = position.xy; gl_Position = projectionMatrix * modelViewMatrix
 // = half a turn it is the same all round: a still, even haze
 const DISC_F = /* glsl */`
 #include <common>
-uniform float uAng, uSmear, uGain, uR, uChord; uniform vec3 uCol, uTip, uLit; uniform vec2 uSheen;
+uniform float uAng, uSmear, uGain, uR, uChord; uniform vec2 uShade; uniform vec3 uCol, uTip, uLit; uniform vec2 uSheen;
 varying vec2 vQ;
 void main() {
   float r = length(vQ), k = r / uR;
@@ -128,6 +128,7 @@ void main() {
   cov = min(cov / uSmear, 1.0);
   float edge = 1.0 - smoothstep(0.985, 1.0, k);
   float tip = smoothstep(0.93, 0.95, k);
+  cov *= 1.0 + uShade.y * cos(2.0 * (atan(vQ.y, vQ.x) - uShade.x)) + 0.35 * tip * step(3.14, uSmear);   // the slow shades, and the ring the painted tips leave
   float s = uSheen.x == 0.0 && uSheen.y == 0.0 ? 0.0 : abs(dot(vQ / r, uSheen)); s *= s; s *= s; s *= s;
   vec3 c = mix(uCol, uTip, tip) + uLit * s * (1.0 - tip);
   gl_FragColor = vec4(c, min(1.0, cov * mix(1.0, uGain, clamp(uSmear, 0.0, 1.0))) * edge);
@@ -159,7 +160,7 @@ export function createNose(opts = {}) {
   const mesh = new THREE.Mesh(g, mat); mesh.name = "own-aircraft-mesh"; mesh.renderOrder = 1; mesh.matrixAutoUpdate = false; group.add(mesh);
   // ---- the propeller's blur, in the blades' plane
   const PR = P.v("prop.diameter") / 2, prop = NOSE.hinge.prop, tint = (k) => new THREE.Color(NOSE.paint.find((p) => p && p[0] === k)[1]);
-  const DU = { uAng: { value: 0 }, uSmear: { value: Math.PI }, uGain: { value: 1 }, uR: { value: PR }, uChord: { value: P.v("prop.blade_chord_max") }, uCol: c3(), uTip: c3(), uLit: c3(), uSheen: { value: new THREE.Vector2() } };
+  const DU = { uAng: { value: 0 }, uSmear: { value: Math.PI }, uGain: { value: 1 }, uR: { value: PR }, uChord: { value: P.v("prop.blade_chord_max") }, uCol: c3(), uTip: c3(), uLit: c3(), uSheen: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector2() } };
   const dm = new THREE.ShaderMaterial({ name: "own-propeller-blur", vertexShader: DISC_V, fragmentShader: DISC_F, uniforms: DU, transparent: true, depthWrite: false });
   const dg = new THREE.PlaneGeometry(PR * 2, PR * 2), disc = new THREE.Mesh(dg, dm); disc.name = "own-propeller-blur"; disc.position.set(prop[0], prop[1], prop[2]); disc.renderOrder = -1; disc.visible = false; group.add(disc);
   let far = 0, rest = 0;   // how the blades lie at rest
@@ -213,6 +214,7 @@ export function createNose(opts = {}) {
     if (rpm > 0 || !(last.rpm === 0)) {
       ang = propTurn(ang, rpm, dt);
       const p = propLook(rpm, dt, still), even = p.smear >= Math.PI;
+      DU.uShade.value.set(-shadeStep(-DU.uShade.value.x, rpm, dt), even && !still ? SHADE : 0);   // turns with the pictures drawn for other reasons
       // an even haze looks the same however fast it turns: only its strength is a reason to draw
       if (!look || p.disc !== look.disc || (!even && dt > 0) || Math.abs(p.gain - look.gain) > 0.01 || Math.abs(p.smear - look.smear) > 0.01) {
         changed = true; look = p;
