@@ -370,6 +370,7 @@ export const WORDS = {
   "حلقتا صفحة الحركة الجوية": "The two rings of the traffic page",
   "مدى الخريطة": "Map range",
   "تحريك الخريطة مفعّل": "Map panning on",
+  "تحريك الخريطة مطفأ": "Map panning off",
   "عدد النقرات": "Clicks turned",
   "الذراع على": "Lever at",
   "القلابات الآن": "Flaps now",

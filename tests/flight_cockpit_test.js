@@ -1462,7 +1462,9 @@ async function mfdChk(pg) {
     const run = await pd.evaluate((snap) => { window.__flight.sys.restore(snap); window.__toasts.length = 0; const o = window.__flight.sys.out; return { running: o.eng.running, vac: o.vac_inhg, pfd: o.pwr.pfd, flag: window.__flight.view().sb.aiFlag }; }, ns.serialize());
     ok(run.running && run.pfd && run.vac >= 3.5 && run.flag === false, `2017-2022 engine running at idle: vacuum ${run.vac && run.vac.toFixed(2)} in.hg, no GYRO flag ${JSON.stringify(run)}`);
     await pd.evaluate(() => { window.__flight.set('mixture', 0); });
-    await pd.waitForFunction(() => window.__flight.sys.out.annun.includes('OIL PRESSURE'), null, { timeout: 20000 });
+    // the engine runs down and the oil pressure falls: about 5 s of the aircraft's own time, counted in that time (this page may draw a few times slower than real time)
+    const oil = await pd.evaluate(() => new Promise((r) => { const F = window.__flight, t0 = F.view().t, end = performance.now() + 180000; const f = () => { const s = F.view().t - t0, on = F.sys.out.annun.includes('OIL PRESSURE'); return on || s > 15 || performance.now() > end ? r({ on, s: Math.round(s * 10) / 10 }) : requestAnimationFrame(f); }; f(); }));
+    ok(oil.on, `ramp shutdown: OIL PRESSURE comes on after ${oil.s} s of the aircraft's time (at most 15)`);
     await simWait(pd, 200);
     const t2 = await pd.evaluate(() => ({ toasts: window.__toasts.map((x) => x.text), annun: window.__flight.view().annun, running: window.__flight.sys.out.eng.running, flag: window.__flight.view().sb.aiFlag }));
     ok(!t2.running && t2.annun.includes('LOW VACUUM') && t2.flag && t2.toasts.some((x) => /OIL PRESSURE/.test(x)) && !t2.toasts.some((x) => /LOW VACUUM/.test(x)),

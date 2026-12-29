@@ -430,7 +430,7 @@ export function stateOf(c, sys) {
         if (!m.turns) add("هذه الصفحة بلا خريطة: الدوران والضغط لا يغيّران شيئاً هنا");
         else if (m.rings_nm) add("حلقتا صفحة الحركة الجوية", stickRange(m));
         else add("مدى الخريطة", stickRange(m));
-        if (m.pan) add("تحريك الخريطة مفعّل", "PAN");
+        if (m.pan) add("تحريك الخريطة مفعّل", "PAN"); else if (m.turns) add("تحريك الخريطة مطفأ", "PAN");   // said both ways: a line that comes and goes with the push would move the sheet's buttons under the finger
         break;
       }
       const d = c.drives ? driven(c.drives, out) : [];
@@ -541,6 +541,10 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-push) small{color:inherit;opacity:.8}
 :where(.fl-joy){margin-block-start:10px}
 :where(.fl-joy[data-off]){opacity:.45;cursor:not-allowed}
+:where(.fl-hint2){display:grid}
+:where(.fl-sec:has(.fl-joy)) .fl-state{min-block-size:3.6em}
+:where(.fl-hint2)>span{grid-area:1/1}
+:where(.fl-hint2)>span[data-off]{visibility:hidden}
 :where(.fl-pad){position:relative;inline-size:min(260px,70vw);aspect-ratio:1;margin-inline:auto;border:1px solid var(--line,#27272A);border-radius:16px;background:var(--bg2,#0E0E11);touch-action:none;cursor:crosshair}
 :where(.fl-pad)::before,:where(.fl-pad)::after{content:"";position:absolute;background:var(--line,#27272A)}
 :where(.fl-pad)::before{inset-inline:0;inset-block-start:50%;block-size:1px}
@@ -702,7 +706,10 @@ export function createUI(opts = {}) {
     const pad = mk("div", "fl-pad fl-joy", { tabindex: "0", role: "group", dir: "ltr", "aria-label": `حرّك مؤشر الخريطة: ${c.name_ar}` });
     const dot = mk("div", "fl-dot", { "aria-hidden": "true" });
     pad.append(dot);
-    const hint = mk("p", "fl-hint");
+    // its two hints (PAN on, PAN off) stand in one place, the longer keeps the room: a push must not move the sheet under the finger
+    const hint = mk("p", "fl-hint fl-hint2"), hintOn = mk("span", ""), hintOff = mk("span", "");
+    hint.append(hintOn, hintOff);
+    hintOn.innerHTML = bidi("اسحب نحو الجهة التي تريد أن يتحرك إليها مؤشر الخريطة، وكلما أبعدت إصبعك عن الوسط أسرع. وتعمل الأسهم في لوحة المفاتيح.");
     let nx = 0, ny = 0, ptr = null, timer = 0, hintSig = "", box = null;   // box: the pad as it was pressed (see the yoke's pad below)
     const panning = () => { const m = stickMap(c, sysOf()); return !!(m && m.pan); };
     const tick = () => { const d = [Math.round(nx * 2), Math.round(ny * 2)]; if ((d[0] || d[1]) && panning()) act.move(id, d); };
@@ -727,9 +734,9 @@ export function createUI(opts = {}) {
     refreshers.push(() => {
       const on = panning(), p = pushInfo(c, sysOf());
       if (on !== !pad.hasAttribute("data-off")) { if (on) delete pad.dataset.off; else pad.dataset.off = ""; pad.setAttribute("aria-disabled", String(!on)); }
-      const t = on ? "اسحب نحو الجهة التي تريد أن يتحرك إليها مؤشر الخريطة، وكلما أبعدت إصبعك عن الوسط أسرع. وتعمل الأسهم في لوحة المفاتيح."
-        : p && p.hint ? p.hint : "اضغط زر التحريك أعلاه أولاً لتظهر علامة المؤشر على الخريطة، ثم اسحب هنا.";
-      if (t !== hintSig) { hintSig = t; hint.innerHTML = bidi(t); }
+      const t = p && p.hint ? p.hint : "اضغط زر التحريك أعلاه أولاً لتظهر علامة المؤشر على الخريطة، ثم اسحب هنا.";
+      if (t !== hintSig) { hintSig = t; hintOff.innerHTML = bidi(t); }
+      hintOn.toggleAttribute("data-off", !on); hintOff.toggleAttribute("data-off", on);
     });
     sec.append(pad, hint);
   }

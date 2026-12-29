@@ -314,6 +314,7 @@ test("knob pushes: every knob with positions.push says what its push does, in Ar
   assert.ok(has(stateOf(C.mfd_joystick, s), "تحريك الخريطة مفعّل", "PAN"));
   push(s, "mfd_joystick");
   assert.equal(pushInfo(C.mfd_joystick, s).on, false);
+  assert.ok(has(stateOf(C.mfd_joystick, s), "تحريك الخريطة مطفأ", "PAN"), "said when it is off too: the state line keeps its length");
   // the PFD joystick moves the inset map: with the inset off its push says so
   const pj = pushInfo(C.joystick, s);
   assert.ok(pj.on === false && /INSET/.test(pj.hint), JSON.stringify(pj));
