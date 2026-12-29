@@ -1,0 +1,124 @@
+/* The card at the end of a flight (endcard.js) and a mission's debrief (mission_view.js), in one shell: a head, a body that scrolls, the
+   buttons always in sight at the foot. The dialog lies over the whole scene, which stays to be seen around it. After flight.css.
+   A host: <div class="fl-debrief | fl-crash | fl-endov" role="dialog"><div class="fl-db-box | fl-crash-box | fl-endbox">card</div></div>
+   Logical properties only; Latin figures in <bdi dir="ltr">; targets 44 px. */
+.fl-endov[hidden]{display:none}
+:is(.fl-debrief,.fl-crash,.fl-endov):has(> * > .fl-end){position:fixed;inset:0;z-index:55;overflow:hidden;display:grid;place-items:center;letter-spacing:0;background:color-mix(in srgb,var(--bg) 62%,transparent);
+  padding-block:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-bottom));padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+:is(.fl-debrief,.fl-crash,.fl-endov)[hidden]:has(> * > .fl-end){display:none}
+:is(.fl-db-box,.fl-crash-box,.fl-endbox):has(> .fl-end){display:grid;grid-template-rows:minmax(0,1fr);gap:0;inline-size:min(680px,100%);max-block-size:100%;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start;box-shadow:var(--shadow)}
+.fl-end{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-block-size:0;color:var(--ink);line-height:1.55}
+.fl-end :is(p,h2,ul,dl,dd,figure){margin:0}
+.fl-end ul{padding:0;list-style:none}
+.fl-end svg{fill:currentColor}
+.fl-end bdi[dir="ltr"]{white-space:nowrap}
+
+/* the head */
+.fl-end-h{display:flex;align-items:center;gap:12px;padding-block:14px 12px;padding-inline:20px;border-block-end:1px solid var(--line)}
+.fl-end-h h2{font-size:22px;line-height:1.35}
+.fl-end-h h2 .fl-end-nm{display:block;font-size:16px;font-weight:600;color:var(--muted)}
+.fl-end-h > div{min-inline-size:0}
+.fl-end-sub{color:var(--muted);font-size:14px}
+.fl-end-mk{flex:none;color:var(--ok)}
+.fl-end-mk svg{display:block;inline-size:36px;block-size:36px}
+.fl-end:is([data-kind="unsafe"],[data-kind="crash"]) :is(.fl-end-mk,h2){color:var(--bad)}
+.fl-end[data-tone="warn"] .fl-end-mk{color:var(--warn)}
+
+/* the body */
+.fl-end-b{display:grid;align-content:start;gap:12px;min-block-size:0;overflow:auto;overscroll-behavior:contain;padding-block:14px;padding-inline:20px}
+.fl-end-lead,.fl-end-why{font-size:17px}
+.fl-end-why2{color:var(--muted)}
+.fl-end-whys{display:grid;gap:8px}
+.fl-end-whys li{padding-block:8px;padding-inline:12px;border-inline-start:4px solid var(--bad);border-radius:10px;background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fl-end-note{color:var(--muted);font-size:13px}
+.fl-end-warn{display:flex;align-items:center;gap:8px;padding-block:8px;padding-inline:12px;border-radius:10px;background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fl-end-warn svg{flex:none;inline-size:20px;block-size:20px;color:var(--bad)}
+.fl-end-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fl-end-t div{padding-block:6px;padding-inline:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-end-t dt{color:var(--muted);font-size:13px}
+.fl-end-t dd{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1.35}
+.fl-end-t small{font-family:var(--font);font-size:13px;font-weight:400;color:var(--muted)}
+
+/* the evaluation's rows, the runway beside them */
+.fl-end-ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.fl-end-ev[data-bare]{grid-template-columns:minmax(0,1fr)}
+.fl-evs{display:grid;gap:8px}
+.fl-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;padding-block:8px;padding-inline:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-ev-i{grid-row:1 / span 2;display:block}
+.fl-ev-i svg{display:block;inline-size:26px;block-size:26px}
+.fl-ev-n{font-weight:600}
+.fl-ev-w{font-size:14px;text-align:end}
+.fl-ev-m{grid-column:2 / -1;color:var(--muted);font-size:14px}
+[data-st="ok"] > :is(.fl-ev-i,.fl-db-i){color:var(--ok)}
+[data-st="note"] > :is(.fl-ev-i,.fl-db-i){color:var(--warn)}
+[data-st="bad"] > :is(.fl-ev-i,.fl-db-i){color:var(--bad)}
+[data-st="none"] > :is(.fl-ev-i,.fl-db-i){color:var(--dim)}
+.fl-rw-f{inline-size:172px;display:grid;justify-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-rw{inline-size:128px;block-size:216px;border-radius:8px;background:color-mix(in srgb,var(--ok) 9%,var(--bg2))}
+.fl-rw .r{fill:#2B2C31}
+.fl-rw .e{stroke:#8E8E98;stroke-width:1.2;fill:none}
+.fl-rw .c{stroke:#D4D4D8;stroke-width:1.6;stroke-dasharray:9 7;fill:none}
+.fl-rw .m{fill:#D4D4D8}
+.fl-rw .n{fill:#D4D4D8;font:700 15px/1 var(--mono);text-anchor:middle}
+.fl-rw .z{fill:color-mix(in srgb,var(--ok) 34%,transparent)}
+.fl-rw .l{stroke:var(--accent);stroke-width:1.6;fill:none}
+.fl-rw .t circle{fill:color-mix(in srgb,var(--bg) 55%,transparent);stroke:var(--accent);stroke-width:2.4}
+.fl-rw .t .d{fill:var(--accent);stroke:none}
+.fl-rw-f figcaption{color:var(--muted);font-size:12px;line-height:1.5}
+.fl-rw-l{display:grid;gap:2px;color:var(--ink);font-size:13px}
+.fl-rw-l li{display:flex;align-items:center;gap:6px}
+.fl-rw-k{flex:none;inline-size:14px;block-size:10px;border-radius:2px;background:#D4D4D8}
+.fl-rw-k[data-k="zone"]{background:color-mix(in srgb,var(--ok) 50%,transparent)}
+.fl-rw-k[data-k="touch"]{inline-size:12px;block-size:12px;margin-inline:1px;border-radius:50%;background:var(--accent)}
+
+/* the foot: every button in sight, the first one the likely next step */
+.fl-end-f{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;padding-inline:20px;border-block-start:1px solid var(--line);background:var(--panel)}
+.fl-end-f > .btn{flex:1 1 auto;min-block-size:48px;min-inline-size:112px;padding-block:6px;padding-inline:14px;line-height:1.3;text-align:center;touch-action:manipulation}
+.fl-end-f > .btn .fl-end-nx{display:block;max-inline-size:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400}
+.fl-end-f > .fl-db-self{flex:1 1 100%}
+
+/* the debrief: every criterion a row, passed or not in a mark and a word */
+.fl-end .fl-db-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.fl-end .fl-db-better{padding-block:8px;padding-inline:12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.fl-end :is(.fl-db-better,.fl-db-tip) strong{display:block}
+.fl-end .fl-db-c{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;border-inline-start-width:1px;border-radius:12px}
+.fl-end .fl-db-i{grid-row:1 / span 2;display:block}
+.fl-end .fl-db-i svg{display:block;inline-size:26px;block-size:26px}
+.fl-end .fl-db-n{grid-column:2;grid-row:1}
+.fl-end .fl-db-p{grid-column:3;grid-row:1;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.fl-end .fl-db-x{grid-column:2 / -1;color:var(--muted);font-size:14px}
+.fl-end .fl-db-m{color:var(--ink)}
+.fl-end .fl-db-c :is(.fl-db-ded,.chip){grid-area:auto}
+.fl-db-more{border:1px solid var(--line);border-radius:12px}
+.fl-db-more summary{display:flex;align-items:center;gap:8px;min-block-size:44px;padding-inline:12px;cursor:pointer;color:var(--muted);font-size:14px}
+.fl-db-more summary::-webkit-details-marker{display:none}
+.fl-db-more summary::before{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fl-db-more[open] summary::before{transform:rotate(225deg)}
+.fl-db-more .fl-db-list{padding-block-end:8px;padding-inline:8px}
+
+@media (max-width:479px){
+  .fl-end-h,.fl-end-b,.fl-end-f{padding-inline:14px}
+  .fl-end-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fl-end-f > .btn{min-inline-size:0;padding-inline:8px}
+  .fl-end-f > .fl-db-self,:is(.fl-end-f,.fl-db-self) > :is(.btn:last-child,[data-db-leave]):nth-child(odd):not(.fl-wayout){grid-column:1 / -1}
+  .fl-end-t div{padding-inline:8px}
+  .fl-end-ev{grid-template-columns:minmax(0,1fr)}
+  .fl-rw-f{inline-size:auto;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:12px}
+}
+/* a phone on its side: the head and the foot are low, so the body has what is left */
+@media (orientation:landscape) and (max-height:480px){
+  :is(.fl-debrief,.fl-crash,.fl-endov):has(> * > .fl-end){padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom));padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .fl-end-h{padding-block:6px;padding-inline:14px}
+  .fl-end-h h2{font-size:19px}
+  .fl-end-h > div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+  .fl-end-h h2 .fl-end-nm{display:inline;margin-inline-start:8px;font-size:15px}
+  .fl-end-mk svg{inline-size:28px;block-size:28px}
+  .fl-end-b{gap:8px;padding-block:8px;padding-inline:14px}
+  .fl-end-lead,.fl-end-why{font-size:16px}
+  .fl-end-t div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding-block:3px}
+  .fl-end-t dd{font-size:17px}
+  .fl-ev{padding-block:5px}
+  .fl-end-f{flex-wrap:nowrap;padding-block:6px;padding-inline:14px}
+  .fl-end-f > .btn{min-block-size:44px;min-inline-size:0;padding-inline:10px;font-size:15px}
+  .fl-end .fl-db-self{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
