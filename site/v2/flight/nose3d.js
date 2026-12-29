@@ -130,7 +130,7 @@ void main() {
   float tip = smoothstep(0.93, 0.95, k);
   cov *= 1.0 + uShade.y * cos(2.0 * (atan(vQ.y, vQ.x) - uShade.x)) + 0.35 * tip * step(3.14, uSmear);   // the slow shades, and the ring the painted tips leave
   float s = uSheen.x == 0.0 && uSheen.y == 0.0 ? 0.0 : abs(dot(vQ / r, uSheen)); s *= s; s *= s; s *= s;
-  vec3 c = mix(uCol, uTip, tip) + uLit * s * (1.0 - tip);
+  vec3 c = mix(uCol, uTip, tip) + uLit * s * 0.4 * (1.0 - tip);
   gl_FragColor = vec4(c, min(1.0, cov * mix(1.0, uGain, clamp(uSmear, 0.0, 1.0))) * edge);
   #include <colorspace_fragment>
 }`;
