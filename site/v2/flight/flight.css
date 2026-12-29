@@ -34,7 +34,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-app[data-play]{padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage"}
 .fl-app[data-play] :is(.fl-bar,.fl-sbtns,.fl-eduline){display:none}
 .fl-app[data-play] > .fl-panel{grid-area:stage;position:relative;z-index:9;justify-self:start;inline-size:min(360px,100%);padding:var(--et,0px) var(--er,0px) var(--eb,0px) 0;box-shadow:0 0 24px rgba(0,0,0,.4)}
-.fl-app[data-play][data-drawer="open"] > .fl-dock{z-index:10;inset-block:0;inset-inline:0 auto;inline-size:min(360px,100%);block-size:auto;padding:var(--et,0px) var(--er,0px) var(--eb,0px) 0}
+.fl-app[data-play] > .fl-dock:has(> .fl-set),.fl-app[data-play][data-drawer="open"] > .fl-dock{z-index:10;inset-block:0;inset-inline:0 auto;inline-size:min(360px,100%);block-size:auto;padding:var(--et,0px) var(--er,0px) var(--eb,0px) 0}
 /* ---- the one bar: the way out, then the five tabs */
 .fl-bar{grid-area:bar;display:flex;align-items:center;gap:8px;min-inline-size:0;padding-block:6px;padding-inline:12px;background:var(--panel);border-block-end:1px solid var(--line)}
 .fl-back{flex:none;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:12px}
@@ -114,8 +114,8 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-var{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-block-start:14px;color:var(--muted);font-size:14px}
 .fl-var select{min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink)}
 /* the five modes: one row, one size, the owner's order */
-.fl-panel .fl-mtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 8px}
-.fl-panel .fl-mtabs button{min-block-size:48px;min-inline-size:0;padding-block:4px;padding-inline:2px;border-radius:12px;background:var(--panel2);color:var(--ink);font-size:13px;line-height:1.25;letter-spacing:0}
+.fl-panel .fl-mtabs{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.fl-panel .fl-mtabs button{min-block-size:48px;min-inline-size:0;padding-block:4px;padding-inline:4px;border-radius:12px;background:var(--panel2);color:var(--ink);font-size:13px;line-height:1.25;letter-spacing:0}
 .fl-panel .fl-mtabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
 .fl-panel .fl-mtabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* every control by its name, for who would rather read than look */
@@ -375,6 +375,11 @@ html.emb :is(.fl-back,.fl-wayout){display:none}   /* the app's own bars are ther
 .fl-walk-area{margin:0;font-weight:600;font-size:15px}
 .fl-walk-prog{margin:0;margin-inline-start:auto;color:var(--muted);font-size:14px}
 .fl-walk-end{min-block-size:44px}
+/* the icon buttons of the walk-around and of the radio */
+.fl-ib{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-inline-size:44px;min-block-size:44px;padding-inline:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
+.fl-ib svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
+.fl-ib[aria-pressed="true"],.fl-ib[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fl-ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-walk-bar .fl-ib:disabled{opacity:.4;cursor:default}
 .fl-walk-card{position:absolute;inset-block-start:8px;inset-inline-start:8px;inline-size:min(320px,calc(100% - 16px));max-block-size:calc(100% - 84px);overflow:auto;display:grid;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .fl-walk-card[data-side="end"]{inset-inline-start:auto;inset-inline-end:8px}   /* away from the part it speaks of (walkaround.js openCard, ق202) */

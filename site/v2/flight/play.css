@@ -48,7 +48,10 @@
 .fl-ph-card[data-wide]{inline-size:min(720px,100%)}
 .fl-ph-page{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .fl-ph-card h2{font-size:18px;line-height:1.4}
+.fl-ph-what{color:var(--ink);font-size:15px;line-height:1.5}
 .fl-ph-now{color:var(--muted);font-size:15px;line-height:1.55}
+.fl-ph-edu{color:var(--muted);font-size:12px;line-height:1.5}
+.fl-ph-card .btn small{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.35}
 .fl-ph-now bdi{white-space:nowrap}
 .fl-ph-card .btn{min-block-size:44px;padding-block:6px;padding-inline:12px;font-size:15px;line-height:1.35}
 .fl-ph-card .btn svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
@@ -70,7 +73,8 @@
   .fl-ph-card{inline-size:min(560px,100%);padding:12px 14px}
   .fl-ph-page{gap:8px}
   .fl-ph-page[data-page="main"] > h2{font-size:16px}
-  .fl-ph-now{font-size:14px}
+  .fl-ph-page[data-page="main"]{gap:6px}
+  .fl-ph-what,.fl-ph-now{font-size:14px}
   .fl-ph-grid:is([data-n="3"],[data-n="5"],[data-n="6"]){grid-template-columns:repeat(3,minmax(0,1fr))}
   .fl-ph-last{padding-block-start:8px}
 }

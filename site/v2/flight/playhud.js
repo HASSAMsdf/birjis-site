@@ -13,6 +13,7 @@
 //     objective   ready HTML of the line, or null · tick   the words of the student's own button («تم», «أكّد») or null · take   «خذني إليه» shows
 //     read        { ias_kt, alt_ft, hdg_deg, rpm, flaps } or null: shown only when given (the outside views)
 //     edge        { t, r, b, l } the safe area in px · turn   the turn screen shows
+//     what        what is flown (HTML: the mission's name, or the start's), said on the pause card; mission = its «ابدأ المهمة من جديد»
 //     card        false = paused without the card (its settings are open, the walk-around, an end card); left out = the card shows when paused
 //     aim         px from the left where the runway's far end stands in the seat view (aimX(rig.fly)); null = a careful guess
 //     stand       the compass's box in the seat view (place.js standOf): the student's button stands beside it; null = where a phone has it
@@ -120,10 +121,10 @@ export function keysHTML({ invert = false } = {}) {
 const tool = (act, icon, name, why = "") => `<button type="button" class="btn ghost" data-act="${act}">${icon}${why ? `<span><span>${name}</span>${why}</span>` : `<span>${name}</span>`}</button>`;
 /** The pause card: the way on first, then what the page allows (set() hides «قائمة المهمة» with no mission; «الجولة» stays in its place and says why it cannot be opened now) */
 export function cardHTML({ desktop = false, hasFull = false } = {}) {
-  return `<div class="fl-ph-page" data-page="main"><h2 id="flPhT" tabindex="-1">إيقاف مؤقت</h2><p class="fl-ph-now" hidden></p>
+  return `<div class="fl-ph-page" data-page="main"><h2 id="flPhT" tabindex="-1">إيقاف مؤقت</h2><p class="fl-ph-what" hidden></p><p class="fl-ph-now" hidden></p>
 <button type="button" class="btn fl-ph-go" data-act="resume">${ICON.play}<span>كمّل</span></button>
 <div class="fl-ph-grid">${tool("list", ICON.list, "قائمة المهمة")}${tool("walk", ICON.walk, "الجولة حول الطائرة", "<small hidden>على الأرض والمحرك متوقف</small>")}${tool("mute", ICON.snd, "اكتم الصوت")}${tool("settings", ICON.set, "الإعدادات")}${desktop ? tool("keys", ICON.keys, "المفاتيح") : ""}${hasFull ? tool("full", ICON.full, "الشاشة الكاملة") : ""}</div>
-<div class="fl-ph-grid fl-ph-last">${tool("restart", ICON.again, "أعد من البداية")}${tool("exit", ICON.exit, "خروج")}</div></div>
+<div class="fl-ph-grid fl-ph-last">${tool("restart", ICON.again, "أعد من البداية")}${tool("exit", ICON.exit, "خروج")}</div><p class="fl-ph-edu">للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.</p></div>
 <div class="fl-ph-page" data-page="keys" hidden></div>`;
 }
 
@@ -142,10 +143,10 @@ export function createPlayHud({ root, onAct = () => {}, desktop = false, hasFull
 <div class="fl-ph-turn" role="alertdialog" aria-modal="true" aria-labelledby="flTurnT" aria-describedby="flTurnD" dir="rtl" lang="ar" hidden>${turnHTML}</div>`;
   root.append(el);
   const $ = (q) => el.querySelector(q), btn = Object.fromEntries([...el.querySelectorAll("[data-b]")].map((x) => [x.dataset.b, x]));
-  const bar = $(".fl-ph-bar"), mid = $(".fl-ph-mid"), top = $(".fl-ph-top"), line = $(".fl-ph-line"), readEl = $(".fl-ph-read"), tick = $(".fl-ph-tick"), take = $(".fl-ph-take"), acts = $(".fl-ph-acts"), veil = $(".fl-ph-veil"), card = $(".fl-ph-card"), now = $(".fl-ph-now"), turn = $(".fl-ph-turn"), grid = $(".fl-ph-grid");
+  const bar = $(".fl-ph-bar"), mid = $(".fl-ph-mid"), top = $(".fl-ph-top"), line = $(".fl-ph-line"), readEl = $(".fl-ph-read"), tick = $(".fl-ph-tick"), take = $(".fl-ph-take"), acts = $(".fl-ph-acts"), veil = $(".fl-ph-veil"), card = $(".fl-ph-card"), now = $(".fl-ph-now"), what = $(".fl-ph-what"), turn = $(".fl-ph-turn"), grid = $(".fl-ph-grid");
   const cell = Object.fromEntries(READ.map(([k]) => { const x = el.querySelector(`[data-r="${k}"]`); return [k, { n: x.querySelector("b"), u: x.querySelector("i"), was: null }]; }));
   const cards = Object.fromEntries([...card.querySelectorAll("[data-act]")].map((x) => [x.dataset.act, x])), pages = { main: card.querySelector('[data-page="main"]'), keys: card.querySelector('[data-page="keys"]') };
-  const st = { paused: false, cam: "cockpit", camName: "", radioOpen: false, mapOpen: false, hidden: false, full: false, muted: false, canWalk: false, hasList: false, objective: null, tick: null, take: false, turn: false, card: null, aim: null, stand: null, invert: false, alpha: null };
+  const st = { paused: false, cam: "cockpit", camName: "", radioOpen: false, mapOpen: false, hidden: false, full: false, muted: false, canWalk: false, hasList: false, what: "", mission: false, objective: null, tick: null, take: false, turn: false, card: null, aim: null, stand: null, invert: false, alpha: null };
   const edge = { t: 0, r: 0, b: 0, l: 0 };
   let size = [el.clientWidth || root.clientWidth || 0, el.clientHeight || root.clientHeight || 0], hasRead = false, reading = null, laid = "", lineW = 0, freshT = 0, fitT = 0, actsT = 0, actsOf = "|false", wide = [0, 0], modal = "", back = null, dead = false;
 
@@ -218,6 +219,8 @@ export function createPlayHud({ root, onAct = () => {}, desktop = false, hasFull
     if (cards.full) { icon(cards.full, st.full ? "small" : "full"); label(cards.full, fullName); }
     icon(cards.mute, st.muted ? "mute" : "snd"); label(cards.mute, st.muted ? "شغّل الصوت" : "اكتم الصوت");
     show(cards.list, !!st.hasList); if (cards.walk.disabled === !!st.canWalk) { cards.walk.disabled = !st.canWalk; cards.walk.querySelector("small").hidden = !!st.canWalk; }
+    if (once(what, "html", st.what || "")) { what.innerHTML = st.what || ""; what.hidden = !st.what; }
+    label(cards.restart, st.mission ? "ابدأ المهمة من جديد" : "أعد من البداية");
     put(grid, "data-n", String(grid.children.length - !st.hasList));
     const obj = st.objective || "";
     if (once(line, "html", obj)) {

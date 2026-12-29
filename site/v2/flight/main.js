@@ -641,7 +641,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   const S = { app, stage, renderer, scene, camera, cockpit, nose, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
     yokeSig: "", inerted, selected: null, lit: [], hover: null, longT: 0, holding: null, swallow: null, drag: null, sheetSel: false, memStart, mem, off: [],
     view: "", fly: null, mis: null, hash: "#cockpit", back: "", hidden: false, drawer: false, over: null, crash: null, db: null, playerPause: false,
-    playFrom: null, flown: false, turn: false, turnPaused: false, edge: { t: 0, r: 0, b: 0, l: 0 }, full: false, bare: false, mapOpen: false, tabTold: "", landed: null, wx: null, failArm: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
+    playFrom: null, flown: false, turn: false, turnPaused: false, edge: { t: 0, r: 0, b: 0, l: 0 }, full: false, bare: false, tabTold: "", landed: null, wx: null, failArm: false, fdm, settings: store2, quality, time: store2.get().time, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
   C = S;
   Object.defineProperty(S, "sys", { get: () => sys });
   // window.__sim on this loop; an air start or an air teleport makes new systems ("air" start) that the screen takes over here
@@ -2259,7 +2259,7 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function playChrome() {
     const cam = S.extcam.mode, walking = !!(S.walkUI && S.walkUI.isOpen), E = loop.env || {}, o = sys.out || {}, set = store2.get(), g = S.mis && S.goal, f = cam === "cockpit" && rig.preset === "eye" && rig.fly;
     if (f && S.standOf !== f) { S.standOf = f; S.standBox = standOf(f, cockpit.layout.onGlare); S.aim = aimX(f); }
-    S.ph.set({ paused: loop.paused, cam, camName: CAM_AR[cam], radioOpen: !!S.radioOpen, mapOpen: S.map.isOpen, hidden: S.bare, full: S.full || (EMBED && FULL), muted: !!set.muted, canWalk: walkAllowed(), hasList: !!S.mis,
+    S.ph.set({ paused: loop.paused, cam, camName: CAM_AR[cam], radioOpen: !!S.radioOpen, mapOpen: S.map.isOpen, hidden: S.bare, full: S.full || (EMBED && FULL), muted: !!set.muted, canWalk: walkAllowed(), hasList: !!S.mis, mission: !!S.mis, what: S.mis ? missionName(P, S.mis)[2] : S.fly && S.fly.title ? partsHTML(S.fly.title, esc) : "",
       objective: g ? g.objective : null, tick: g && !walking ? g.tick : null, take: !!(g && g.take && !walking),
       read: cam === "cockpit" || walking ? null : { ias_kt: loop.ad ? loop.ad.adc.ias_kt : Number(E.kcas) || 0, alt_ft: indicatedAlt(loop.ad ? loop.ad.adc.palt_ft : Number(E.palt_ft) || 0, (o.nav || {}).baro_inhg), hdg_deg: Number(E.hdg_deg) || 0, rpm: (o.eng || {}).rpm || 0, flaps: Number(o.flaps_deg) || 0 },
       edge: S.edge, turn: S.turn, card: S.setForm || S.drawer || walking || S.over || S.crash || S.db ? false : null, aim: f ? S.aim : null, stand: f ? S.standBox : null, invert: !!set.invertPitch, alpha: set.btnAlpha });
@@ -2523,7 +2523,7 @@ window.__flight = {
     const S = C;
     if (!S || S.view !== "fly") return null;
     S.chrome();
-    return { from: S.playFrom, paused: S.loop.paused, turn: S.turn, bare: S.bare, edge: { ...S.edge }, map: S.map.isOpen ? S.map.box : null, boxes: S.ph.boxes(), controls: S.ctl.boxes(), stage: [S.stage.clientWidth, S.stage.clientHeight], landed: S.landed,
+    return { from: S.playFrom, paused: S.loop.paused, watch: S.land ? S.land.state() : null, turn: S.turn, bare: S.bare, edge: { ...S.edge }, map: S.map.isOpen ? S.map.box : null, boxes: S.ph.boxes(), controls: S.ctl.boxes(), stage: [S.stage.clientWidth, S.stage.clientHeight], landed: S.landed,
       end: S.crash ? "crash" : S.db ? S.db.kind : null, frame: S.rig.fly ? { pfd: S.rig.fly.pfd, mfd: S.rig.fly.mfd, horizon: S.rig.fly.horizon } : null, act: (a) => S.act(a) };
   },
   get lastLeave() { return lastLeave; },

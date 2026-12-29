@@ -950,7 +950,6 @@ export const WORDS = {
   "نوع ELT في طائرات 172S الحالية وتردد إرساله": "the ELT type in current 172S aircraft and its frequency",
   "موضع المفتاح في لوحة NXi": "where the switch is on the NXi panel",
   // ---- the tabs, the full flight, the free flight and the drawer (tabs.js, main.js)
-  "استكشاف": "Explore",
   "الوضع": "Mode",
   "المنظر": "View",
   "مكان الطائرة": "Where the aircraft is",
