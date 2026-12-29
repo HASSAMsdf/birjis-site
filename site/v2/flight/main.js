@@ -178,7 +178,7 @@ for (const g of CHECKLISTS.groups || []) for (const l of g.lists || []) for (con
 // the refusals of sim/mission.js in Arabic (a tap the mission does not take now)
 const REFUSE_AR = { walk_not_done: "أكمل جولة الفحص أولاً", not_on_ground: "على الأرض والمحرك متوقف فقط", not_seen: "افحص مكانه في الجولة أولاً",
   not_secure: "في مرحلة التأمين فقط", not_preflight: "في الفحص الخارجي فقط", nothing_to_fix: "لا شيء يُصلح هنا" };
-const INSTALL_AR = { chocks: "ضع حواجز العجلة", pitot_cover: "ضع غطاء أنبوب البيتوت" };
+const INSTALL_AR = { chocks: "ضع حواجز العجلة", pitot_cover: "ضع غطاء أنبوب البيتو" };
 const gradesNow = () => { try { const m = BOOK.read().summary.missions || {}; return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.best])); } catch { return {}; } };
 const isOpen = (id) => unlocked(MISSIONS, id, gradesNow());
 const attemptOf = (id) => { try { const m = (BOOK.read().summary.missions || {})[id]; return (m && m.n ? m.n : 0) + 1; } catch { return 1; } };
@@ -560,7 +560,7 @@ const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: 
 // the walk-around's covers still on after it closes (review B-3): the toast and the walk button's name (the tie-downs keep their
 // point's name, sim/walkaround.js POINTS)
 const WALK_BTN_AR = "جولة الفحص الخارجي", WALK_LEFT_TXT = "ما زال على الطائرة: ";
-const WALK_LEFT_AR = { pitot_cover: "غطاء أنبوب البيتوت", chocks: "حواجز العجلة" };
+const WALK_LEFT_AR = { pitot_cover: "غطاء أنبوب البيتو", chocks: "حواجز العجلة" };
 const nf = new Intl.NumberFormat("en-US");
 // the «slower than real time» badge of the flight bar (ق161): Arabic on the page; its English twin in title and data-en (the flight
 // page has no English mode yet: this is the line an English page shows)
@@ -1798,14 +1798,15 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
     const goalHTML = g ? `<span class="fl-goal" data-en="${esc(g[1])}">${g[0]}</span>` : "";
     const ck = M.runner.checklist, open = ck.openLists();
     const row = cur && !walking ? (ck.state(cur.list).items.find((x) => x.id === cur.item) || {}) : {};
-    const tick = cur && !walking && !row.done && (!cur.auto || row.preset) ? (row.preset ? "أكّد" : "تم") : null;
+    const put = cur || st.over ? null : putBack(st);   // the securing's last things have no switch and no list: the button says and does them
+    const tick = put && !walking ? INSTALL_AR[put] : cur && !walking && !row.done && (!cur.auto || row.preset) ? (row.preset ? "أكّد" : "تم") : null;
     const topSig = JSON.stringify([st.phase, cur && cur.item, take, tick, ws && ws.marked, !!GAME.mfd]);
     if (topSig !== S.mTopSig) {
       S.mTopSig = topSig;
       S.goal = { objective: topHTML({ phase: st.phase, itemHtml: itemHTML(cur, { texts: GAME.mfd, byId, fmt: factFmt }) || goalHTML, walk: ws ? { marked: ws.marked, total: ws.total } : null }), tick, take };
     }
     const lists = open.filter((l) => /^em_/.test(l)).reverse().concat(open.filter((l) => !/^em_/.test(l))).map((l) => ck.state(l));
-    const inst = st.phase === "secure" ? (MISSIONS.walkaround && MISSIONS.walkaround.install) || [] : [];
+    const inst = installs(st);
     const pSig = JSON.stringify([st.phase, st.phases, lists.map((s) => [s.id, s.cursor, s.current, s.items.map((x) => `${+x.done}${+!!x.skipped}${+!!x.ooo}${+!!x.preset}`).join("")]), inst.map((x) => st.walk.installed.includes(x)), !!GAME.mfd]);
     if (pSig !== S.mPanelSig) {
       S.mPanelSig = pSig;
@@ -1848,9 +1849,12 @@ function openCockpit({ view = "explore", start = HOME, mission = null, push = tr
   function missionTick() {
     if (!mOn() || S.db || S.crash || !S.hook.mission.active) return;
     const c = S.hook.mission.current();
-    if (c) S.hook.mission.tick(c.item, "hand");
+    if (c) S.hook.mission.tick(c.item, "hand"); else { const p = putBack(S.hook.mission.state()); if (p) S.hook.mission.install(p); }
     missionDrain(); S.mPaintAt = 0; missionPaint(); S.ui.feedback();
   }
+  // what the aircraft gets back when it is secured (the chocks, the pitot cover), and the next of it
+  function installs(st) { return st.phase === "secure" ? (MISSIONS.walkaround && MISSIONS.walkaround.install) || [] : []; }
+  function putBack(st) { return installs(st).find((x) => !st.walk.installed.includes(x)) || null; }
   on(mPanelEl, "click", missionClick);
   on(dbEl, "click", dbClick);
   S.mlog = []; S.coach = null; S.coachN = 0; S.coachSig = null; S.mTopSig = ""; S.mPanelSig = ""; S.mPaintAt = 0; S.wantWalk = false; S.goal = null;
