@@ -189,7 +189,7 @@ export function keyGeometry(w, hi = true) {
 // size: { collar, lock, knob, toggle, bar } = ck.yoke_collar, ck.friction_lock, ck.push_knob, ck.toggle, ck.pedal_arm
 export function fixedGeometry({ L, rows, size, hi }) {
   const b = new SB(), sg = hi ? 26 : 14, on = (c, fn) => { const f = L.frame(c); if (f) b.at(basisM(f), (g) => fn(g, f)); };
-  const ring = (g, r0, r1, z, col) => g.lathe([[r1, z], [r0, z]], col, { seg: sg });
+  const ring = (g, r0, r1, z, col) => g.lathe([[r1, z], [r0, z]], col, { seg: 30 });   // a thin bright line: its corners would show at once
   const frameRing = (g, w, h, t, z, r, col) => { const o = softPoly([[-w / 2 - t, -h / 2 - t], [w / 2 + t, -h / 2 - t], [w / 2 + t, h / 2 + t], [-w / 2 - t, h / 2 + t]], r, hi ? 3 : 1); g.layers(o, [{ z: 0, in: 0 }, { z: z * 0.7, in: 0 }, { z, in: t * 0.3 }, { z, in: t }, { z: 0, in: t }], col, { caps: [false, false] }); };
   for (const c of rows) {
     if (!c.at || L.mountOf(c)) continue; const a = c.art || "";
@@ -198,9 +198,9 @@ export function fixedGeometry({ L, rows, size, hi }) {
     else if (a === "breaker" && hi) on(c, (g, f) => g.lathe([[f.w * 0.47, 0], [f.w * 0.47, 0.0008], [f.w * 0.4, 0.0014], [f.w * 0.36, 0.0014]], C.bezel, { seg: 10 }));
     else if (a.startsWith("pullknob") && c.positions && c.positions.push_pull) on(c, (g) => {
       const red = a === "pullknob_red", D = size.knob[red ? 2 : 0], R = D * 0.55;
-      g.lathe([[R, 0], [R, 0.0024], [R * 0.95, 0.0034], [R * 0.86, 0.0034], [R * 0.76, 0.0008], [0.002, 0.0008]], (i) => (i > 3 ? C.black : C.bezel), { seg: hi ? 36 : 18 }); ring(g, R * 0.885, R * 0.925, 0.0036, C.line);
+      g.lathe([[R, 0], [R, 0.0024], [R * 0.95, 0.0034], [R * 0.86, 0.0034], [R * 0.76, 0.0008], [0.002, 0.0008]], (i) => (i > 3 ? C.black : C.bezel), { seg: hi ? 36 : 26 }); ring(g, R * 0.885, R * 0.925, 0.0036, C.line);
       const [cd, ch] = size.lock;
-      if (!red) g.lathe([[cd / 2, 0], [cd / 2, ch * 0.8], [cd * 0.45, ch], [cd * 0.3, ch], [cd * 0.28, ch * 0.7]], (i, j) => (i < 2 && j % 2 ? C.steel : C.chrome), { seg: hi ? 48 : 20, crease: 50, ripple: knurl(0.045, [0, 1]) });   // the friction lock: a round knurled knob at the throttle's base (IM 7-28)
+      if (!red) g.lathe([[cd / 2, 0], [cd / 2, ch * 0.8], [cd * 0.45, ch], [cd * 0.3, ch], [cd * 0.28, ch * 0.7]], (i, j) => (i < 2 && j % 2 ? C.steel : C.chrome), { seg: hi ? 48 : 32, crease: 50, ripple: knurl(0.045, [0, 1]) });   // the friction lock: a round knurled knob at the throttle's base (IM 7-28)
       else g.lathe([[cd * 0.4, 0], [cd * 0.4, ch * 0.5], [cd * 0.3, ch * 0.7], [cd * 0.24, ch * 0.7]], C.black, { seg: sg });
     });
     else if (a.startsWith("pull")) on(c, (g, f) => { const r = a === "pullhandle" ? 0.0062 : Math.min(f.w, f.h) * 0.56; g.lathe([[r, 0], [r, 0.001], [r * 0.9, 0.0018], [r * 0.7, 0.0018], [r * 0.62, 0.0004]], C.bezel, { seg: hi ? 22 : 12 }); });
