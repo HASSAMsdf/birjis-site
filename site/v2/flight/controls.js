@@ -13,7 +13,10 @@
 //   trim wheel strip (vertical drag, nose-down / nose-up buttons that repeat while held);
 //   the rudder strip low in the middle (on a phone on its side under the levers, where the displays leave room), relative drag,
 //   springs to the centre; the brakes «يسار», «فرامل» (both), «يمين», on the ground only.
-// The hand setting mirrors it all (settings.hand). One button of the page's bar hides or shows it: setShown(on), kept in
+// The hand setting mirrors it all (settings.hand). A flight played over the whole screen has boxes of its own (flyframe.js «Play»,
+// docs/cockpit-restore-contract.md §5): setPlay(true, the safe-area insets) lays the same controls there, the yoke under the thumb of
+// settings.yokeSide, as big as settings.btnSize; setPlay(false) puts them back. How solid they are is settings.btnAlpha: --fc-alpha on
+// the overlay's root, which its boxes' background (--cbg) is made of. One button of the page's bar hides or shows it: setShown(on), kept in
 // settings.overlay; the keyboard and a gamepad fly on with it hidden. While the page's drawer leaves the stage too low for it
 // (flyframe.js tight) it steps aside and comes back by itself: setCrowded(on). What is off the screen holds nothing, the lock neither.
 // A second finger: a browser makes a click of a touch only when it is the only one, so with the yoke held no other button of the page
@@ -49,6 +52,7 @@ export const PILOT_RUDDER_DEAD = 0.02;  // the player's own rudder above this: t
 export const GP_DEAD = 0.12;          // UI: a gamepad stick's dead zone (worn sticks rest off zero)
 export const MIX_STEP = 0.05;         // UI: the mixture sheet's − / + step
 export const SLIDER_STEP = 0.05;      // UI: an arrow key on the focused throttle slider
+const PAD_CLEAR = 0.29;               // UI: the yoke pad is this much of the other controls' background (flight.css: 18 % beside 62 %)
 export const SENS = ["low", "normal", "high"];
 
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -431,8 +435,9 @@ export function secondTap(win) {
  *  start ends, review B-2), rig (createCameraRig: the controls lie where rig.fly puts them, beside the displays its camera shows;
  *  without it they are placed for the stage's size alone), keyTarget (window), gamepads (() => navigator.getGamepads()) }
  *  → { el, model, tick(dt, air), enable(on), enabled, setShown(on) (kept in settings.overlay), shown, setCrowded(on) (the page's drawer is
- *      open: hidden while the stage is too low for them), tucked, reset() (a new start), setSettings(s), openSheet(), closeSheet(), zones(),
- *      boxes(), state(), hand(id, v), destroy() } */
+ *      open: hidden while the stage is too low for them), tucked, setPlay(on, edge) (the whole screen: edge = its safe-area insets { t, r, b, l }
+ *      in px; again when they change), play, reset() (a new start), setSettings(s), openSheet(), closeSheet(), zones(), boxes(), state(),
+ *      hand(id, v), destroy() } */
 export function createControls(opts) {
   const { root, P, controls } = opts;
   const dock = opts.dock || root;
@@ -487,20 +492,24 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
   const lockBtn = $("[data-act=lock]"), moreBtn = $("[data-act=more]");
 
   // ---- where each control lies: the flight view's frame (flyframe.js), again whenever the stage, the bar or the hand changes
-  let geom = null, placed = null, placedHand = "";
+  let geom = null, placed = null, placedHand = "", placedSize = "";
+  let play = null;   // the whole screen: its insets { t, r, b, l }; null = the page with its bar
+  const mine = { key: "", f: null };   // the frame made here, where the camera has none (or none for play)
   function frameNow() {
-    if (opts.rig && opts.rig.fly) return opts.rig.fly;
-    const w = root.clientWidth, h = root.clientHeight;
-    if (placed && placed.w === w && placed.h === h) return placed;
-    return w > 0 && h > 0 ? flyFrame({ w, h, geom: geom || (geom = flyGeom(createLayout(P, controls))) }) : null;
+    const f = opts.rig && opts.rig.fly;
+    if (f && !!f.play === !!play) return f;
+    const w = root.clientWidth, h = root.clientHeight, key = `${w}x${h}|${play ? [play.t, play.r, play.b, play.l] : ""}`;
+    if (mine.key !== key) { mine.key = key; mine.f = w > 0 && h > 0 ? flyFrame({ w, h, ...(play && { play: true, edge: play, lens: true }), geom: geom || (geom = flyGeom(createLayout(P, controls))) }) : null; }
+    return mine.f;
   }
   function place() {
-    const f = frameNow(), hand = S.hand === "left" ? "left" : "right";
-    if (!f || (f === placed && hand === placedHand)) return;
-    placed = f; placedHand = hand;
+    const f = frameNow(), hand = f && f.play ? (S.yokeSide === "right" ? "right" : "left") : S.hand === "left" ? "left" : "right", size = (f && f.play && S.btnSize) || "normal";
+    if (!f || (f === placed && hand === placedHand && size === placedSize)) return;
+    placed = f; placedHand = hand; placedSize = size;
     const pl = placement(hand);
     el.dataset.hand = hand; el.dataset.yoke = pl.yoke; el.dataset.levers = pl.levers; el.dataset.cls = f.cls;
-    const z = handZones(f, hand);
+    if (f.play) el.dataset.play = ""; else delete el.dataset.play;
+    const z = handZones(f, hand, size);
     for (const b of el.querySelectorAll("[data-box]")) {
       const r = z[b.dataset.box];
       b.style.insetInlineStart = `${r.x}px`; b.style.insetBlockStart = `${r.y}px`; b.style.inlineSize = `${r.w}px`; b.style.blockSize = `${r.h}px`;
@@ -510,6 +519,15 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     rudEl.style.setProperty("--tx", `${z.rudder.w / 2 - 18}px`);
     tuck();
   }
+  // how solid the boxes are over the view (settings.btnAlpha; without it the stylesheet's own 62 %); the yoke's pad stays almost clear, by the same measure
+  function solid() {
+    const a = S.btnAlpha, p = (x) => `${Math.round(x * 1000) / 10}%`;
+    if (!(a > 0 && a <= 1)) return;
+    el.style.setProperty("--fc-alpha", p(a));
+    el.style.setProperty("--cbg", "color-mix(in srgb,var(--panel) var(--fc-alpha),transparent)");
+    padEl.style.background = `color-mix(in srgb,var(--panel) ${p(a * PAD_CLEAR)},transparent)`;
+  }
+  solid();
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => place()) : null;
   if (ro) ro.observe(root);
   if (opts.rig && opts.rig.onChange) off.push(opts.rig.onChange(() => place()));
@@ -687,7 +705,7 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
   function setShown(v) { if (!!v !== shown) show(v); if (store && (store.get().overlay !== false) !== shown) store.set({ overlay: shown }); }
   function setSettings(s) {
     S = { ...S, ...s };
-    place();
+    place(); solid();
     apply(model.setSettings(S));
     if (s && "overlay" in s && (s.overlay !== false) !== shown) show(s.overlay !== false);
   }
@@ -724,6 +742,15 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     get shown() { return shown; },
     setCrowded(v) { crowded = !!v; place(); tuck(); },
     get tucked() { return tucked; },
+    /** the flight over the whole screen (on), with the safe-area insets of the screen in px; or the page with its bar. The camera's rig is
+     *  told too, where it can be (rig.setPlay): the controls and the picture are one frame */
+    setPlay(v, edge = null) {
+      const e = edge || {}, n = (x) => Math.max(0, num(x));
+      play = v ? { t: n(e.t), r: n(e.r), b: n(e.b), l: n(e.l) } : null;
+      if (opts.rig && opts.rig.setPlay) opts.rig.setPlay(!!play, play);
+      place();
+    },
+    get play() { return !!play; },
     /** a new start (and «أعد»): nothing held, nothing locked, the sheet closed */
     reset() { closeSheet(); apply(model.reset()); render(); },
     setSettings,
@@ -736,7 +763,7 @@ ${btn("brakeR", "fl-ctl-brk fl-ctl-rudrow fl-ctl-last", 'data-hold="brakeR"', AR
     },
     /** the frame's own boxes of the controls for this hand ({ name: { x, y, w, h } }, flyframe.js), the brakes too while they do not
      *  show; none while the controls are hidden: what else lies on the stage keeps clear of these (place.js) */
-    boxes() { place(); return shown && !tucked && placed ? handZones(placed, placedHand) : {}; },
+    boxes() { place(); return shown && !tucked && placed ? handZones(placed, placedHand, placedSize) : {}; },
     state: () => model.state(),
     /** the yoke or the pedals held on the cockpit's own sheet (ق191); false for any other control (the page sets it itself) */
     hand(id, v) { const sets = model.hand(id, v, swNow()); if (!sets) return false; apply(sets); return true; },
