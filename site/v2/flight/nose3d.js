@@ -202,9 +202,8 @@ export function createNose(opts = {}) {
   let ang = 0, look = null;
   const still = !!opts.reducedMotion;
   function update({ dt = 0, kin, out, servo } = {}) {
-    let changed = dirty; dirty = dirty && !kin;
-    if (kin && light(kin)) changed = true;
-    dirty = false;
+    let changed = dirty;
+    if (kin) { if (light(kin)) changed = true; dirty = false; }   // light() still reads the flag: a new sun turns with an aircraft that stands
     const ctl = (out && out.ctl) || {}, ail = num(ctl.aileron) + num(servo && servo.aileron), flap = num(out && out.flaps_deg), rpm = Math.max(0, num(out && out.eng && out.eng.rpm));
     if (!(Math.abs(ail - last.ail) < 0.004) || !(Math.abs(flap - last.flap) < 0.05)) {
       const a = surfaceAngles(P, { aileron: ail, flaps_deg: flap });

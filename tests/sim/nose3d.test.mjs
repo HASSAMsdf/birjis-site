@@ -120,6 +120,16 @@ test("nothing moves, nothing is drawn: a cold cockpit and a steady engine let th
   assert.ok(shade(M).y > 0 && slow > 0 && fast > slow, `the shades go round clockwise, faster with the RPM: ${slow.toFixed(2)}, ${fast.toFixed(2)} rad`); M.dispose();
 });
 
+test("a new time of day turns the sun on an aircraft that stands still too", () => {
+  const u = (n) => n.group.children[0].material.uniforms.uSunCk.value.toArray(), sheen = (n) => n.group.getObjectByName("own-propeller-blur").material.uniforms.uSheen.value.toArray();
+  const N = nose(), k = { kin: kin(), out: out(0) };
+  N.setTime("day"); N.update(k); const day = u(N);
+  N.setTime("dusk"); N.update({ out: out(0) }); assert.equal(N.update(k), true); assert.equal(N.update(k), false);
+  const M = nose(); M.setTime("dusk"); M.update(k);
+  assert.deepEqual(u(N), u(M)); assert.deepEqual(sheen(N), sheen(M)); assert.notDeepEqual(u(N), day);
+  N.dispose(); M.dispose();
+});
+
 test("the light is the outside's own (world.js TIMES); the budget: two draw calls, few triangles, one small file", () => {
   const N = nose(), U = N.group.children[0].material.uniforms;
   for (const t of Object.keys(TIMES)) { N.setTime(t); N.update({ kin: kin(), out: out(0) }); assert.equal(U.uZen.value.getHexString(), TIMES[t].zenith.replace("#", "").toLowerCase()); }

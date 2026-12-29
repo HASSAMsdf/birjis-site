@@ -16,7 +16,7 @@
 //        wheels  [{ id: "nose" | "main_l" | "main_r", comp_m }] (hook.state().wheels or fdm.detail().gear.wheels); none = static
 //   ext.setTime("day" | "dusk" | "night")     the reflections (an environment from world.js's sky colours) and the glow size
 //   ext.setVisible(bool)                       the cockpit view hides it (extcam's showExterior)
-//   ext.stats() → { meshes, drawCalls, triangles, lamps, discOn, buildMs }   drawCalls = meshes drawn now (frustum aside)
+//   ext.stats() → { meshes, drawCalls, triangles, lamps, discOn, buildMs, time }   drawCalls = meshes drawn now (frustum aside)
 //   ext.lampWorld() → [{ key, lamp, on, w: [x, y, z] }]   the glow points' world positions and state (tests, pictures)
 //   ext.modelToWorld(kin, m) → [x, y, z]       a model point (model.js frame) in the world frame
 //   ext.anchor({ node, box?, pick }) → [x, y, z] | null   a point of model.js's named node at rest (model frame, before the merge):
@@ -239,7 +239,7 @@ void main() {
   // ---- the propeller disc (a still disc in the blades' plane). The shadow on the ground is the world's (acshadow.js)
   const PR = P.v("prop.diameter") / 2;
   const discTex = new THREE.DataTexture(discPixels(128), 128, 128, THREE.RGBAFormat); discTex.colorSpace = THREE.SRGBColorSpace; discTex.magFilter = THREE.LinearFilter; discTex.minFilter = THREE.LinearMipmapLinearFilter; discTex.generateMipmaps = true; discTex.needsUpdate = true; own.tex.add(discTex);
-  const discMat = M(new THREE.MeshBasicMaterial({ map: discTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, name: "ext-disc" }));
+  const discMat = M(new THREE.MeshBasicMaterial({ map: discTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, name: "ext-disc" }));
   const disc = mk(G(new THREE.CircleGeometry(PR, 48).rotateY(Math.PI / 2)), discMat, "ext-prop-disc", root);
   disc.matrix.copy(rest.prop); disc.visible = false;
   const bb = new THREE.Box3(); for (const k of ["static", "ail_l", "ail_r"]) { const a = acc[k].p; for (let i = 0; i < a.length; i += 3) { const p = new THREE.Vector3(a[i], a[i + 1], a[i + 2]).applyMatrix4(restRoot[k] || inv.static); bb.expandByPoint(p); } }
@@ -316,7 +316,7 @@ void main() {
   function stats() {
     let drawn = 0, tris = 0;
     group.traverseVisible((m) => { if (m.isMesh || m.isPoints) { drawn++; tris += m.isPoints ? 0 : m.geometry.attributes.position.count / 3; } });
-    return { meshes: meshes.length, drawCalls: drawn, triangles: tris, lamps: glows.length, discOn, srcMeshes, buildMs };
+    return { meshes: meshes.length, drawCalls: drawn, triangles: tris, lamps: glows.length, discOn, srcMeshes, buildMs, time };
   }
   function lampWorld() {
     group.updateMatrixWorld(true);

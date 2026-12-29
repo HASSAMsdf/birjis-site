@@ -227,6 +227,9 @@ let LAST_ERRS = [];
       if (f.cam !== 'cockpit') { await settle(pg, 45000); await pg.waitForTimeout(300); await pg.screenshot({ path: path.join(SHOTS, `free-lineup-${f.cam}-${tag}.png`) }); }
     }
     const camLabel = await ev(pg, () => document.querySelector('[data-cam]').getAttribute('aria-label'));
+    // the outside aircraft follows the time of day like the world and the cockpit do (its reflections and its lamps' glow)
+    const extTimes = await ev(pg, () => { const f = window.__flight.flight, was = window.__flight.state().fly.time, out = []; for (const t of ['night', 'dusk', was || 'day']) { f.setTime(t); out.push(`${t}:${window.__flight.state().fly.ext.time}`); } return out; });
+    ok(extTimes.length === 3 && extTimes.every((x) => { const [a, b] = x.split(':'); return a === b; }), `${tag} the outside aircraft takes each time of day: ${extTimes.join(' ')}`);
     ok(cams.map((f) => f.cam).join() === 'chase,tower,cockpit' && cams[0].hitsHidden && cams[1].hitsHidden && !cams[2].hitsHidden && cams[0].ext && cams[0].ext.meshes > 0 && cams[0].draw.world.calls > 0,
       `${tag} the camera cycles ${cams.map((f) => f.cam).join(' → ')}: hit buttons hidden outside the seat, the outside model ${cams[0].ext && cams[0].ext.meshes} meshes / ${cams[0].ext && cams[0].ext.drawCalls} draw calls (built in ${cams[0].ext && Math.round(cams[0].ext.buildMs)} ms), button «${camLabel}»`);
 

@@ -146,6 +146,7 @@ vec3 ckSheen( vec3 p, vec3 n, vec3 f0, float ro, vec3 S, float k ) {
 	float w = ckIn( q.zy, ckDoor, e ) + ckIn( q.zy, ckRear, e ), y = p.y - r.y * ( p.z + 0.1 ) / min( r.z, -0.02 );
 	w += ( 1.0 - smoothstep( -0.1, 0.1, r.z ) ) * smoothstep( ckHood.y - e, ckHood.y + e, y ) * ( 1.0 - smoothstep( ckCab.y - e, ckCab.y + e, y ) );
 	vec3 h = normalize( v + ckSun ); float a = ro * ro, nh = max( dot( n, h ), 0.0 ), d = nh * nh * ( a * a - 1.0 ) + 1.0, lh = max( dot( ckSun, h ), 0.1 );
+	f *= smoothstep( 0.0, 0.25, dot( n, v ) );   // none where a round surface turns away from the eye: single pixels there took the whole window's light
 	return f * ( ckGlass * min( w, 1.0 ) * min( 1.0, 0.1 + 1.6 * k ) + S * ( max( dot( n, ckSun ), 0.0 ) * a * a / ( 12.566 * d * d * max( lh * lh * ( ro + 0.5 ), 0.1 ) ) ) );
 }
 #endif
@@ -233,7 +234,7 @@ export function createMats({ cabin: c, level = "high", wing, MT = (m) => m, TX =
   const panel = (tex) => wire(MT(new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0x000000 })), { panel: true });
   // the windows: they take a little of the light and mirror a little of the sky at a slant (premultiplied: what is added, and what is kept)
   const glassU = { ckMirror: { value: new THREE.Color(0, 0, 0) } };
-  const glass = MT(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  const glass = MT(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false, toneMapped: false }));
   glass.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, glassU);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vGw; varying vec3 vGn;").replace("#include <project_vertex>", "#include <project_vertex>\nvGw = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz; vGn = normal;");

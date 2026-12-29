@@ -253,18 +253,29 @@ export function createCockpit(opts = {}) {
     }
     return p;
   };
-  function stateOf(e, sw, out, held) {
+  // what of an element's state its drawing reads: true when a part of it differs from the last look (kept in e.seen). Every frame for every element: no new objects
+  const put = (q, i, x) => (Object.is(q[i], x) ? false : ((q[i] = x), true));
+  const flapsNow = (out) => Math.round(num(out && out.flaps_deg) * 10) / 10, trimNow = (out, val) => Math.round(num(out && typeof out.trim === "number" ? out.trim : val) * 500) / 500;
+  function differs(e, sw, out, pressed) {
+    const c = e.c, a = c.art, q = e.seen || (e.seen = []), val = c.state_key != null ? sw[c.state_key] : undefined, list = Array.isArray(val);
+    let d = put(q, 0, pressed);
+    for (let i = 0; i < 3; i++) d = put(q, 1 + i, list ? val[i] : i ? undefined : val) || d;
+    if (a === "flap_lever") d = put(q, 4, flapsNow(out)) || d;
+    if (a === "trim_wheel") d = put(q, 4, trimNow(out, val)) || d;
+    if (e.mount || a === "yoke") { d = put(q, 5, yokeState[0].p) || d; d = put(q, 6, yokeState[0].r) || d; }
+    return d;
+  }
+  function stateOf(e, sw, out, pressed) {
     const c = e.c, val = c.state_key != null ? sw[c.state_key] : undefined, pos = c.positions, st = { val };
     if (Array.isArray(pos)) st.idx = Math.max(0, pos.findIndex((q) => q === val || String(q) === String(val)));
     else if (pos && pos.encoder) st.clicks = num(val);
     else if (pos && pos.min !== undefined && pos.max !== undefined && !pos.axes) st.frac = clamp((num(val, num(c.default)) - pos.min) / ((pos.max - pos.min) || 1), 0, 1);
-    st.pressed = pressedNow(e, sw, held);
+    st.pressed = pressed;
     const a = c.art;
-    if (a === "flap_lever") st.flaps = Math.round(num(out && out.flaps_deg) * 10) / 10;
-    if (a === "trim_wheel") st.trimInd = Math.round(num(out && typeof out.trim === "number" ? out.trim : val) * 500) / 500;
+    if (a === "flap_lever") st.flaps = flapsNow(out);
+    if (a === "trim_wheel") st.trimInd = trimNow(out, val);
     if (a === "yoke") { const y = Array.isArray(val) ? val : [0, 0]; st.p = clamp(num(y[0]), -1, 1); st.r = clamp(num(y[1]), -1, 1); }
     if (a === "pedals") { const q = Array.isArray(val) ? val : [0, 0, 0]; st.rud = clamp(num(q[0]), -1, 1); st.bl = clamp(num(q[1]), 0, 1); st.br = clamp(num(q[2]), 0, 1); }
-    st.sig = JSON.stringify([val, st.pressed, st.flaps, st.trimInd, e.mount || a === "yoke" ? yokeState[0] : 0, e.ok]);
     return st;
   }
   // a rocker's (and a toggle's) tilt about its x axis: + = the top out. Two positions: ON = the top pressed in. Three: the default sits in the
@@ -417,7 +428,8 @@ export function createCockpit(opts = {}) {
   let levels = lightLevels({}, null, { minV, dispAuto });
   function lighting(sw, out) {
     const L2 = lightLevels(sw, out, { minV, dispAuto });
-    const sig = JSON.stringify(L2); if (sig === lightSig) return false; lightSig = sig; levels = L2;
+    let same = !!lightSig; for (const k in L2) if (!same || !Object.is(L2[k], lightSig[k])) { same = false; break; }
+    if (same) return false; lightSig = levels = L2;
     matUp.emissive.setScalar(0.3 * L2.panel); matLo.emissive.setScalar(0.3 * L2.ped);
     if (kinds.capUp) kinds.capUp.mesh.material.emissive.setScalar(0.3 * L2.panel);
     if (kinds.capLo) kinds.capLo.mesh.material.emissive.setScalar(0.3 * L2.ped);
@@ -480,9 +492,9 @@ export function createCockpit(opts = {}) {
     yokeState[0].p = clamp(num(yv[0]) + num(sv.elevator), -1, 1); yokeState[0].r = clamp(num(yv[1]) + num(sv.aileron), -1, 1);
     const moved = [];
     for (const e of elements) {
-      const st = stateOf(e, sw, out, held);
-      if (st.sig === e.sig) continue;
-      e.sig = st.sig; place(e, st); moved.push(e.id); changed = true;
+      const pressed = pressedNow(e, sw, held);
+      if (!differs(e, sw, out, pressed) && !e.old) continue;
+      e.old = false; place(e, stateOf(e, sw, out, pressed)); moved.push(e.id); changed = true;
     }
     if (lamps(out)) changed = true;
     if (lighting(sw, out)) changed = true;
@@ -516,7 +528,7 @@ export function createCockpit(opts = {}) {
     if (screens.standby) screens.standby.mesh.visible = vr === "2017-2022";
     placeStbyLight();
     mats.bezels(BEZELS.filter((b) => !b.variant || b.variant === vr).map((b) => [...PU(b.r[0] + b.r[2] / 2, b.r[1] + b.r[3] / 2).slice(0, 2), (b.r[2] / 2) * s, (b.r[3] / 2) * s]));   // the shade round them
-    for (const e of elements) { e.ok = L.inVariant(e.c); e.sig = null; }
+    for (const e of elements) { e.ok = L.inVariant(e.c); e.old = true; }
     lampState.clear();
   }
   function setVariant(vr) {
@@ -530,7 +542,7 @@ export function createCockpit(opts = {}) {
   // place every element once from its default (the caller's first update() replaces this)
   {
     const sw0 = {}; for (const c of L.rows) if (c.state_key != null && !(c.state_key in sw0)) sw0[c.state_key] = c.default;
-    for (const e of elements) e.sig = null; update(sw0, null, { dt: 0 });
+    for (const e of elements) e.old = true; update(sw0, null, { dt: 0 });
   }
 
   // ---- projection and picking
@@ -637,7 +649,7 @@ export function createCockpit(opts = {}) {
   // the camera presets that look at the panel hide both yokes (and the keys on them), as the eye preset shows them
   function setYokesHidden(on) {
     on = !!on; if (on === yokesHidden) return false; yokesHidden = on;
-    for (const e of elements) if (onYoke(e)) e.sig = null;
+    for (const e of elements) if (onYoke(e)) e.old = true;
     update(lastSw || {}, lastOut, { dt: 0 });
     return true;
   }
