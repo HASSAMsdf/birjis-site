@@ -1,33 +1,52 @@
 <!doctype html>
-<!-- A stand-in for the cockpit page inside the app's frame (site/v2/flight, docs/cockpit-unify-contract.md section 2): the calls the app
-     makes (window.__ck, each kept in __ck.log) and the messages it sends, with nothing heavy, so tests/cockpit_shell_test.js checks the
-     app's side alone. Served in place of flight.html and /c172/flight/. With localStorage stub-locked it answers like the page of a student
-     without a code: what a route needs of the section puts the lock card up («إغلاق»), and the view stays as it was -->
+<!-- A stand-in for the cockpit page inside the app's frame (site/v2/flight; docs/cockpit-unify-contract.md section 2 and
+     docs/cockpit-restore-contract.md sections 2 and 3): the calls the app makes (window.__ck, each kept in __ck.log) and the messages it
+     sends, with nothing heavy, so tests/cockpit_shell_test.js checks the app's side alone. Served in place of flight.html and /c172/flight/.
+     Its five tabs, a briefing, a flight that begins (play on, inside the tap) and ends (play off, on the tab it was begun from), the
+     full-screen button. With localStorage stub-locked it answers like the page of a student without a code: what a route needs of the section
+     puts the lock card up («إغلاق»), and the place stays as it was -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <title>stub</title>
-<style>html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto 1fr;background:#0b2036;color:#fff;font:16px sans-serif}.bar{display:flex;gap:6px;padding:6px;background:#101013}
-button,a{min-height:44px;padding:0 12px;font:inherit;color:#fff;background:#27272a;border:1px solid #3f3f46;border-radius:8px;display:inline-flex;align-items:center}[aria-pressed=true]{background:#ffb03a;color:#1a1204}
+<style>html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto 1fr;background:#0b2036;color:#fff;font:16px sans-serif}.bar{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#101013}
+button,a{min-height:44px;padding:0 12px;font:inherit;color:#fff;background:#27272a;border:1px solid #3f3f46;border-radius:8px;display:inline-flex;align-items:center}[aria-pressed=true]{background:#ffb03a;color:#1a1204}[hidden]{display:none}
 #flight{display:grid;place-items:center;border:6px solid #3cc4c6;box-sizing:border-box}</style>
 </head>
 <body>
-<div class="bar"><button data-v="explore">استكشاف</button><button data-v="fly">طيران</button><button data-v="check">قائمة الفحص</button><button data-x="exit">رجوع</button><button data-l hidden>إغلاق</button><a id="lk" href="index.html">التطبيق</a></div>
+<div class="bar"><button data-t="cockpit">القمرة</button><button data-t="missions">المهمات</button><button data-t="full">رحلة كاملة</button><button data-t="free">طيران حر</button><button data-t="logbook">دفتر الطيار</button>
+<button data-b="m3_takeoff">الإيجاز</button><button data-s="final">ابدأ الطيران</button><button data-m="m3_takeoff">ابدأ المهمة</button><button data-e>خروج من الطيران</button><button data-r>أعد</button><button data-fs>شاشة كاملة</button>
+<button data-v="explore">استكشاف</button><button data-v="check">قائمة الفحص</button><button data-x="exit">رجوع</button><button data-l hidden>إغلاق</button><a id="lk" href="index.html">التطبيق</a></div>
 <div id="flight" tabindex="-1">stub</div>
 <script>
 (function(){
-  var S={view:"explore",start:"lineup",mission:null,held:true,paused:false,ready:false,on:false,over:null}, locked=false, log=[], up=function(ev,m){ parent.postMessage(Object.assign({bj:"ck",ev:ev},m||{}),"*"); };
+  var S={view:"explore",start:"lineup",mission:null,held:true,paused:false,ready:false,on:false,over:null,tab:"cockpit",play:false,turn:false,brief:null}, full=false, locked=false, log=[], up=function(ev,m){ parent.postMessage(Object.assign({bj:"ck",ev:ev},m||{}),"*"); };
   try{ locked=localStorage.getItem("stub-locked")==="1"; }catch(e){}
-  function draw(){ document.querySelector("[data-l]").hidden=S.over!=="lock"; document.querySelectorAll("[data-v]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.v===S.view); }); document.getElementById("flight").textContent=S.view+" · "+(S.mission||S.start)+(S.on?"":" (off)"); }
+  function draw(){ document.querySelector("[data-l]").hidden=S.over!=="lock"; document.querySelectorAll("[data-v]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.v===S.view); }); document.querySelectorAll("[data-t]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.t===S.tab); b.hidden=S.play; });
+    document.getElementById("flight").textContent=S.tab+(S.brief?" "+S.brief:"")+" · "+S.view+" · "+(S.mission||S.start)+(S.on?"":" (off)"); }
+  function view(v){ if(S.view!==v){ S.view=v; up("view",{view:v}); } }
+  function begin(o){ if(o.mission){ S.mission=o.mission; S.start=null; } else if(o.start||!S.start){ S.start=o.start||"lineup"; S.mission=null; } S.play=true; S.held=false; view("fly"); up("play",S.mission?{on:true,mission:S.mission}:{on:true,start:S.start}); }
+  function end(){ if(!S.play) return; S.play=false; S.held=true; view("explore"); up("play",{on:false,tab:S.tab}); }
+  function tab(t,m){ S.tab=t; S.brief=m||null; up("tab",m?{tab:t,mission:m}:{tab:t}); }
   var emb=!!window.BJ_EMBED||/[?&]embed=1/.test(location.search); if(emb) document.documentElement.classList.add("emb");
   window.__stub={born:Math.random(),emb:emb};
   window.__ck={log:log,
-    show:function(r){ log.push(["show",r]); S.on=true; r=r||{}; var v=S.view; S.over=r.screen||null; if(locked&&(r.view==="fly"||r.view==="check"||r.mission||r.screen==="missions"||r.screen==="logbook")){ S.over="lock"; draw(); return; } if(r.view) S.view=r.view; if(r.start){ S.start=r.start; S.mission=null; } if(r.mission) S.mission=r.mission; draw(); if(v!==S.view) up("view",{view:S.view}); },
+    show:function(r){ log.push(["show",r]); S.on=true; S.over=null; r=r||{};
+      if(locked&&(r.view==="fly"||r.view==="check"||r.screen)){ S.over="lock"; draw(); return; }
+      if(r.screen){ end(); if(r.screen==="brief") tab("missions",r.mission); else tab(r.screen); }
+      else if(r.view==="fly"){ if(!S.play||r.start||r.mission) begin(r); }
+      else if(r.view){ end(); view(r.view); tab("cockpit"); }
+      draw(); },
     hide:function(){ log.push(["hide"]); S.on=false; draw(); },
     theme:function(t){ log.push(["theme",t]); document.documentElement.dataset.theme=t; },
     lang:function(l){ log.push(["lang",l]); document.documentElement.lang=l; },
+    safe:function(o){ log.push(["safe",o]); }, full:function(on){ log.push(["full",on]); full=!!on; },
     state:function(){ return Object.assign({},S); }};
-  addEventListener("click",function(e){ var b=e.target.closest("[data-v],[data-x],[data-l],a"); if(!b) return; if(b.hasAttribute("data-l")){ S.over=null; draw(); up("view",{view:S.view}); } else if(b.dataset.v){ S.view=b.dataset.v; draw(); up("view",{view:S.view}); } else if(b.dataset.x) up("exit"); else { e.preventDefault(); up("go",{to:b.getAttribute("href")}); } });
+  addEventListener("click",function(e){ var b=e.target.closest("button,a"), d=b&&b.dataset; if(!b) return;
+    if("l" in d){ S.over=null; up("view",{view:S.view}); } else if(d.v){ if(S.tab!=="cockpit") tab("cockpit"); view(d.v); } else if(d.t) tab(d.t); else if(d.b) tab("missions",d.b);
+    else if(d.s) begin({start:d.s}); else if(d.m) begin({mission:d.m}); else if("e" in d) end(); else if("r" in d){ var m=S.mission, s=S.start; end(); begin(m?{mission:m}:{start:s}); } else if("fs" in d) up("full",{on:!full});
+    else if(d.x) up("exit"); else { e.preventDefault(); up("go",{to:b.getAttribute("href")}); }
+    draw(); });
   draw(); setTimeout(function(){ S.ready=true; up("ready"); },+(/[?&]late=(\d+)/.exec(location.search)||[0,60])[1]);
 })();
 </script>

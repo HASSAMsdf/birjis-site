@@ -900,6 +900,14 @@ footer{margin-top:var(--s4)}
 html.ckOn{overflow:hidden}
 html.ckOn .app>footer,html.ckOn .bobw,html.ckOn .bobtab,html.ckOn .bobcap,html.ckOn .lvToast{display:none!important}
 @media (max-height:480px){html.ckOn .top,html.ckOn .tabs,html.ckOn .uiNav{visibility:hidden}}
+/* a flight is flown: the whole window, whatever its size, from edge to edge (186t ck3Play). The screen's own edges are told to the page inside
+   (.ckEdge measures them), so nothing is kept free here */
+html.ckPlay{overscroll-behavior:none}html.ckPlay .top,html.ckPlay .tabs,html.ckPlay .uiNav{visibility:hidden}
+#ckLive.play{inset:0;border:0;border-radius:0}
+#ckLive:fullscreen{border:0;border-radius:0}#ckLive:-webkit-full-screen{border:0;border-radius:0}
+.ckEdge{position:fixed;inset:0;z-index:-1;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* the one cockpit (186t CK3_ONE) has its own five tabs inside: the row of the app's sections does not stand over them */
+html.ckOne.ckOn .tabs{display:none}
 /* an upright screen: the row of the group's sections gives its height to the scene; «القمرة» is marked in the bar below, «تدرّب» opens the others */
 @media (max-width:999px) and (orientation:portrait) and (min-height:481px){html.ckOn .tabs{display:none}}
 .ck3Sign{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--bg)}
