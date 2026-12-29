@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission, trafficOf } from "../../sim/mission.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN, RULE_AR } from "../../site/v2/flight/mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN, RULE_AR, IMPROVE_AR, improveOf } from "../../site/v2/flight/mission_view.js";
 import { goalOf, lastPhase, LEG_MISSED_AR } from "../../site/v2/flight/mission_goal.js";
 import { CRITERIA } from "../../sim/score.js";
 
@@ -60,7 +60,8 @@ test("the crosswind missions share one title: where it stands alone the wind goe
   const h = debriefHTML({ def: x[0], result: { points: 90, grade: "B", criteria: [] }, step: "result", P, next: x[1] });
   const heading = /<h2[^>]*>([^]*?)<\/h2>/.exec(h)[1], next = /data-db-next[^>]*>([^]*?)<\/button>/.exec(h)[1];
   assert.ok(next.includes(`<bdi dir="ltr">${kt[1]} kt</bdi>`), next);
-  assert.notEqual(heading.replace("التقييم: ", ""), next.replace("التالي: ", ""));
+  const name = (x) => /class="fl-end-n[mx]"[^>]*>([^]*?)<\/span>/.exec(x)[1];
+  assert.ok(name(heading) && name(next) && name(heading) !== name(next), `${heading} | ${next}`);
   assert.match(h, new RegExp(`data-en="Next: [^"]*, ${kt[1]} kt"`));
   // the ladder's lock names the one before with its wind
   const lad = ladderHTML({ missions: MISSIONS, P, summary: null, isOpen: (id) => id === "m0_walkaround" });
@@ -292,7 +293,19 @@ test("the debrief: the self-assessment first, then the grade, the criteria sorte
   ] };
   const h = debriefHTML({ def: d, result, step: "result", self: "ok", texts: { missions: { m3_takeoff: { fg_tip_ar: "نصيحة <i>" } } }, P, saved: { ok: true, stamp: false }, next: def("m4_pattern") });
   const order = [...h.matchAll(/data-crit="([^"]+)" data-st="(\w+)"/g)].map((m) => `${m[1]}:${m[2]}`);
-  assert.deepEqual(order, ["takeoff_vy:bad", "chk.takeoff:note", "excursion:ok"]);   // failed → notes → ok; a quiet limit folded
+  assert.deepEqual(order, ["takeoff_vy:bad", "chk.takeoff:note", "excursion:ok", "overspeed:ok", "tail_strike:none"]);   // failed → notes → ok; a quiet limit and what was not judged folded, each still a row
+  const open = h.replace(/<details[^]*?<\/details>/g, "");
+  assert.ok(!open.includes('data-crit="overspeed"') && !open.includes('data-crit="tail_strike"'), "folded");
+  // passed or not in words beside the mark, the measured value beside its limit
+  const rowOf = (id) => new RegExp(`<li class="fl-db-c" data-crit="${id}"[^]*?</li>`).exec(h)[0];
+  assert.match(rowOf("takeoff_vy"), /<svg[^]*<span>ما نجح<\/span>[^]*<bdi dir="ltr">81\.2 kt<\/bdi>[^]*\(الحد <bdi dir="ltr">69–84 kt<\/bdi>\)/);
+  assert.match(rowOf("excursion"), /<svg[^]*<span>نجح<\/span>/);
+  assert.match(rowOf("chk.takeoff"), /<span>نجح، مع ملاحظة<\/span>/);
+  assert.match(h, /المعايير: نجح <bdi dir="ltr">3<\/bdi> من <bdi dir="ltr">4<\/bdi>/);
+  // the sentence of the next time is the failed one's, beside the tip and before the rows
+  assert.ok(h.includes(`data-improve="takeoff_vy"`) && h.includes(IMPROVE_AR.takeoff_vy));
+  assert.ok(h.indexOf("data-improve") < h.indexOf("fl-db-tip") && h.indexOf("fl-db-tip") < h.indexOf("data-crit"));
+  assert.ok(!h.includes("fl-end-warn"), "nothing past the aircraft's limits");
   assert.match(h, /<bdi dir="ltr">-10<\/bdi>/);
   assert.match(h, /<bdi dir="ltr">82\/100<\/bdi> نقطة/);
   assert.match(h, /fl-log-g-b/);
@@ -305,9 +318,16 @@ test("the debrief: the self-assessment first, then the grade, the criteria sorte
   assert.match(h, /لم تتجاوز أياً منها \(<bdi dir="ltr">1<\/bdi>\)/);
   assert.match(h, /<bdi dir="ltr">1<\/bdi> معيار لم يُقَس/);
   assert.ok(!arDigits.test(h));
-  // no next mission: the logbook button; the tip's placeholder; a failed save says so
+  // the title and the buttons (main.js reads the attributes); the foot is after the body that scrolls
+  assert.match(h, /<h2 id="flDbT" tabindex="-1"><span[^>]*>خلصت المهمة<\/span> <span class="fl-end-nm"/);
+  const foot = (x) => [.../<footer[^]*<\/footer>/.exec(x)[0].matchAll(/<button[^>]*?(data-(?:db-\w+|self|wayout))/g)].map((m) => m[1]);
+  assert.deepEqual(foot(h), ["data-db-next", "data-db-again", "data-db-log", "data-db-leave", "data-wayout"]);
+  assert.deepEqual(foot(s1), [...SELF.map(() => "data-self"), "data-wayout"]);
+  assert.match(s1, /خلصت المهمة/);
+  // no next mission: no such button; the full flight's own title; the tip's placeholder; a failed save says so
   const h2 = debriefHTML({ def: def("m9_full"), result, step: "result", P, saved: { ok: false }, next: null });
-  assert.match(h2, /data-db-log/);
+  assert.deepEqual(foot(h2), ["data-db-again", "data-db-log", "data-db-leave", "data-wayout"]);
+  assert.match(h2, />خلصت الرحلة الكاملة</);
   assert.match(h2, /fl-db-tip" data-placeholder/);
   assert.match(h2, /تعذّر حفظ الرحلة/);
 });
@@ -315,21 +335,65 @@ test("the debrief: the self-assessment first, then the grade, the criteria sorte
 // R-MP-5: a limit event's row used to show a bare number («48.1» for leaving the runway: the ground speed, read as a distance)
 test("the debrief's rows: every limit event says what its number is, with its unit (R-MP-5)", () => {
   const events = Object.entries(CRITERIA).filter(([, d]) => d.kind === "event" && d.rule !== "crash").map(([id]) => id);
-  const row = (id, c) => debriefHTML({ def: def("m3_takeoff"), step: "result", P, result: { points: 75, grade: "B", criteria: [{ id, deducted: 25, verified: true, limit: null, ...c }] } }).match(/<span class="fl-db-m">(.*?)<\/span><span class="fl-db-r">/)?.[1];
+  const row = (id, c) => debriefHTML({ def: def("m3_takeoff"), step: "result", P, result: { points: 75, grade: "B", criteria: [{ id, deducted: 25, verified: true, limit: null, ...c }] } }).match(/<span class="fl-db-m">(.*?)<\/span> · <span class="fl-db-r">/)?.[1];
   assert.ok(events.includes("excursion") && events.includes("taxi_excursion") && events.length >= 7, events.join());
   for (const id of events) {
     const h = row(id, { pass: false, rule_id: "limit_event", measured: 48.1 });
-    if (id === "stall") { assert.equal(h, "—", "a stall is an event with no number (its measure is 1)"); continue; }
+    if (id === "stall") { assert.equal(h, undefined, "a stall is an event with no number (its measure is 1)"); continue; }
     assert.match(h, /<bdi dir="ltr">48\.1(°| [^<\d]+)<\/bdi>/, `${id}: a number without its unit: ${h}`);
-    // nothing happened: no number (undefined: the aircraft's limits that were kept are folded into one line, no row)
-    assert.ok(["—", undefined].includes(row(id, { pass: true, rule_id: "ok", measured: null })), `${id}: nothing happened, nothing measured`);
+    // nothing happened: its row has no number, not even a dash
+    assert.equal(row(id, { pass: true, rule_id: "ok", measured: null }), undefined, `${id}: nothing happened, nothing measured`);
   }
   for (const id of ["excursion", "taxi_excursion"]) assert.equal(row(id, { pass: false, rule_id: "limit_event", measured: 48.1 }), `السرعة <bdi dir="ltr">48.1 ${P.entry("limit.excursion_kt").unit}</bdi> حين خرجت العجلات إلى العشب`);
 });
 
+// «اللي تحسّنه المرة الجاية» (the restored card, brief part 4): ours and public, so no number and no word of the paid tips
+test("what to better next time: a sentence for every criterion the missions name, without a number", () => {
+  const C = MISSIONS.criteria_sets || {}, ids = new Set();
+  for (const m of MISSIONS.missions) for (const c of m.criteria || []) for (const id of c.startsWith("@") ? C[c.slice(1)] || assert.fail(c) : [c]) ids.add(id.startsWith("chk.") ? "chk" : id);
+  assert.ok(ids.size >= 25, `${ids.size}`);
+  for (const id of ids) assert.ok(IMPROVE_AR[id], `${id}: no sentence`);
+  for (const [k, t] of Object.entries(IMPROVE_AR)) {
+    assert.ok(!/[0-9٠-٩]/.test(t) && t.endsWith(".") && t.length < 130, `${k}: ${t}`);
+    const [id, rule] = k.split(".");
+    assert.ok(id === "chk" || CRITERIA[id], `${k}: no such criterion`);
+    assert.ok(!rule || RULE_AR[rule], `${k}: no such rule`);
+  }
+});
+
+test("what to better next time: the harm first, then the dearest, else the remark, else the nearest to its limit", () => {
+  const c = (id, o = {}) => ({ id, pass: true, deducted: 0, rule_id: "ok", verified: true, measured: null, limit: null, coach: false, ...o });
+  const of = (...criteria) => { const x = improveOf({ criteria }); return `${x.st}:${x.id}`; };
+  assert.equal(of(c("pattern_alt", { pass: false, deducted: 5 }), c("approach_spd", { pass: false, deducted: 10 })), "failed:approach_spd");
+  assert.equal(of(c("pattern_alt", { pass: false, deducted: 10 }), c("touchdown_sink", { pass: false, verified: false })), "failed:touchdown_sink", "a hard landing is said first, though its row costs nothing yet");
+  assert.equal(of(c("pattern_spd", { pass: false, deducted: 5 }), c("takeoff_vy", { pass: false, deducted: 5 })), "failed:takeoff_vy", "the same cost: the table's order");
+  assert.equal(of(c("takeoff_vy", { measured: 76, limit: [69, 84] }), c("chk.takeoff", { coach: true })), "note:chk.takeoff");
+  assert.equal(of(c("takeoff_vy", { measured: 76, limit: [69, 84] }), c("pattern_alt", { measured: 1080, limit: [900, 1100] }), c("eng_rpm", { measured: 2699, limit: 2700 })), "near:pattern_alt", "the engine's own limits are not the pilot's to better");
+  assert.equal(of(c("excursion"), c("goaround_vy", { rule_id: "not_judged", pass: null })), "clean:null");
+  assert.equal(of(), "clean:null");
+  const say = (criteria, o = {}) => /data-improve[^>]*>([^]*?)<\/p>/.exec(debriefHTML({ def: def("m4_pattern"), step: "result", P, result: { points: 90, grade: "A", aids: 0, criteria, ...o } }))[1].replace(/<[^>]*>/g, "");
+  assert.ok(say([c("touchdown_zone", { pass: false, rule_id: "td_long", deducted: 10 })]).endsWith(IMPROVE_AR["touchdown_zone.td_long"]));
+  assert.ok(say([c("touchdown_zone", { pass: false, rule_id: "td_short", deducted: 10 })]).endsWith(IMPROVE_AR["touchdown_zone.td_short"]));
+  assert.ok(say([c("excursion")]).includes("كل المعايير نجحت") && say([c("excursion")]) !== say([c("excursion")], { aids: 1 }));
+  // passed over: the advice is to fly the leg, not how to fly it better
+  assert.ok(!say([c("pattern_alt", { pass: false, rule_id: "leg_missed", deducted: 5 })]).includes(IMPROVE_AR.pattern_alt));
+});
+
+test("a mission that went past the aircraft's or the runway's limits says so before the grade, and never «بأمان»", () => {
+  const c = (id, o = {}) => ({ id, pass: true, deducted: 0, rule_id: "ok", verified: true, measured: null, limit: null, coach: false, ...o });
+  const card = (criteria) => debriefHTML({ def: def("m4_pattern"), step: "result", self: "good", P, result: { points: 75, grade: "B", aids: 0, criteria } });
+  for (const [id, word] of [["touchdown_sink", "هبوط قاسٍ"], ["excursion", "خرجت العجلات من المدرج"], ["tail_strike", "ضرب الذيل بالمدرج"], ["crash", "تحطّمت الطائرة"]]) {
+    const h = card([c(id, { pass: false, rule_id: "limit_event", measured: id === "crash" ? null : 12 })]);
+    assert.ok(new RegExp(`fl-end-warn">[^]*${word}[^]*fl-db-top`).test(h), `${id}: said first`);
+    assert.ok(h.includes('data-tone="warn"') && !h.includes("بأمان"), id);
+  }
+  const good = card([c("touchdown_sink", { measured: 2.4, limit: 8.6 }), c("excursion")]);
+  assert.ok(!good.includes("fl-end-warn") && !good.includes("data-tone"));
+});
+
 test("the mission screens' code reads paid fields and never writes one (the leak tripwire of tests/lib/leak.cjs)", () => {
   const { TRIP } = createRequire(import.meta.url)("../lib/leak.cjs");
-  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
+  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/endcard.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
     const code = fs.readFileSync(ROOT + f, "utf8");
     assert.ok(!TRIP.test(code), `${f}: ${(code.match(TRIP) || [])[0]}`);
     assert.ok(/\.fg_brief_ar|\.chk_line_ar/.test(code) || f !== "site/v2/flight/mission_view.js", "it reads them");
@@ -340,14 +404,18 @@ test("the mission screens' code reads paid fields and never writes one (the leak
 // cockpit-modes.json flight_walk and flight_radio, cut at its punctuation and slots), looked for in the mission screens' code
 // before any build: a public UI phrase of ours must not say one of them (the start places «… للمدرج N» did, review of core 1)
 test("the mission screens' code says no sentence of the paid walk-around or radio words", () => {
-  const M = J("content/c172/cockpit-modes.json"), words = (x) => x.split(/\s+/).length;
+  const M = J("content/c172/cockpit-modes.json"), words = (x) => x.split(/\s+/).length, G = M.flight_game || {};
   const cut = (t, ar) => String(t).split(ar ? /[.\n؛:،]/ : /[.\n;:,]/).map((x) => x.trim()).filter((x) => x.length > (ar ? 15 : 25) && words(x) >= 4);
   const probes = [];
   const W = M.flight_walk || {}, R = M.flight_radio || {};
   for (const o of [W, ...Object.values(W.points || {}), ...Object.values(W.items || {})]) for (const [k, v] of Object.entries(o)) if (/^walk_.*_(ar|en)$/.test(k) && typeof v === "string") probes.push(...cut(v, k.endsWith("_ar")));
   for (const o of [R, ...Object.values(R.calls || {}), ...Object.values(R.replies || {})]) for (const [k, v] of Object.entries(o)) if (/^radio_.*_(ar|en)$/.test(k) && typeof v === "string") probes.push(...cut(v.replace(/\{\w+\}/g, " "), k.endsWith("_ar")));
   assert.ok(probes.length >= 140, `${probes.length} probes`);
-  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
+  // and the subscriber's tips: what we say for nothing about a criterion must not say one
+  const tips = Object.values(G.missions || {}).flatMap((o) => [...cut(o.fg_tip_ar || "", true), ...cut(o.fg_tip_en || "", false)]);
+  assert.ok(tips.length >= 10, `${tips.length} tips`);
+  for (const f of ["mission_view.js", "endcard.js", "i18n_d.js"]) { const code = fs.readFileSync(`${ROOT}site/v2/flight/${f}`, "utf8"); assert.equal(tips.filter((t) => code.includes(t)).length, 0, `${f}: a paid tip`); }
+  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/endcard.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
     const code = fs.readFileSync(ROOT + f, "utf8"), hits = probes.filter((p) => code.includes(p));
     assert.equal(hits.length, 0, `${f}: ${hits.length} paid sentence(s) of ${hits.map((h) => h.length).join(", ")} characters`);
   }
