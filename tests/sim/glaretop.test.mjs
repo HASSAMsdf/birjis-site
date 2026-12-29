@@ -65,10 +65,12 @@ test("its button, its frame, its near view and its light are where it is drawn; 
   const pos = mesh.geometry.attributes.position, uv = mesh.geometry.attributes.uv, n = mesh.geometry.attributes.normal; let best = 0;
   for (let i = 0; i < pos.count; i++) { if (uv.getY(i) > 1 - COMPASS_ATLAS.card / COMPASS_ATLAS.h - 1e-6) { assert.ok(Math.abs(Math.asin(n.getX(i)) * D - (uv.getX(i) - 0.5) * 2 * COMPASS_ATLAS.half) < 1e-3); if (pos.getZ(i) > pos.getZ(best)) best = i; } }
   assert.ok(Math.abs(uv.getX(best) - 0.5) < 1e-6 && Math.abs(pos.getX(best)) < 1e-6 && pos.getZ(best) < G.compass.z);
-  // the preset «panel»: where it is split (a phone, either way up; a wider stage shows it whole), they are a part of their own and the panel's face the others
-  for (const [w, h] of [[390, 660], [844, 338]]) {
-    rig.setViewport(w, h); const vs = rig.views().filter((v) => v.name === "panel"); assert.ok(vs.length > 1, `${w}x${h}`);
-    assert.deepEqual(vs.filter((v) => v.ids.includes("magnetic_compass") || v.ids.includes("aoa")).map((v) => v.ids.slice().sort()), [["aoa", "magnetic_compass"]], `${w}x${h}`);
+  // the preset «panel» comes in its two halves at every size; the two that stand on the glareshield are in the left one, a part of their own
+  // where the half is too small to tap whole (a phone on its side)
+  for (const [w, h, own] of [[1440, 850, false], [1024, 718, false], [390, 660, false], [844, 338, true]]) {
+    rig.setViewport(w, h); const vs = rig.views().filter((v) => v.name === "panel"), n = `${w}x${h}`, has = vs.filter((v) => v.ids.includes("magnetic_compass") || v.ids.includes("aoa"));
+    assert.ok(vs.length > 1, n); assert.equal(has.length, 1, n); assert.ok(has[0].ids.includes("aoa") && has[0].ids.includes("magnetic_compass") && has[0].path[0].join() === "x,0", n);
+    if (own) assert.deepEqual(has[0].ids.slice().sort(), ["aoa", "magnetic_compass"], n);
   }
   cp.dispose();
 });

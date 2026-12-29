@@ -77,16 +77,25 @@ test("every row of this variant is in the preset of its camera (the 173 rows of 
     // the breakers have a view of their own since they stand in rows under the switch panel (Figure 7-2 items 31-38), with the magneto
     // switch beside them and the parking brake under them; the bar offers the views in the data's order
     for (const id of ["ignition", "parking_brake"]) assert.ok(pr.breakers.ids.includes(id) && !pr.switches.ids.includes(id), `${variant}: ${id}`);
-    assert.deepEqual(Object.keys(pr), [...Object.keys(CONTROLS.cameras), "yoke"], `${variant}: the order of the views`);
+    assert.deepEqual(Object.keys(pr), [...Object.keys(CONTROLS.cameras), "yoke", "selector"], `${variant}: the order of the views`);
+    assert.deepEqual(pr.selector.ids.slice().sort(), ["fuel_selector", "fuel_shutoff"], `${variant}: the fuel selector's own view`);
   }
 });
 
+// the views known by their halves (ق265): left and right at every size, the same cut everywhere; the rest is whole on a big screen
+const HALVES = ["panel", "mfd", "switches"];
 test("a preset is split only where it must be, into at most four parts that share nothing, in order", () => {
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
-    assert.ok(rigAt(L, ...BIG).views().every((v) => v.parts === 1), `${variant}: a big screen splits nothing`);
+    const big = rigAt(L, ...BIG).views();
+    assert.ok(big.every((v) => (HALVES.includes(v.name) ? v.parts === 2 && v.axis === "x" : v.parts === 1)), `${variant}: a big screen splits the three views in their halves and nothing else`);
+    const half = (vs, name) => vs.filter((v) => v.name === name && v.path[0][1] === 0).flatMap((v) => v.ids).sort();
+    assert.ok(["aud_com1", "display_backup", "aoa", "magnetic_compass"].every((id) => half(big, "panel").includes(id)) && ["elt", "hour_meter"].every((id) => !half(big, "panel").includes(id)), `${variant}: the audio panel left, the ELT right`);
+    assert.ok(["hdg", "alt_sel", "afcs_ap"].every((id) => half(big, "mfd").includes(id)) && ["mfd", "mfd_menu", "mfd_softkey_1"].every((id) => !half(big, "mfd").includes(id)), `${variant}: the autopilot's keys left, the display right`);
+    assert.ok(["master_alt", "stby_batt", "avn_bus1", "dim_panel"].every((id) => half(big, "switches").includes(id)) && ["fuel_pump", "beacon", "pitot_heat"].every((id) => !half(big, "switches").includes(id)), `${variant}: the electrical switches left, the lights right`);
     for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL]) {
       const rig = rigAt(L, w, h), vs = rig.views();
+      for (const name of HALVES) assert.deepEqual(half(vs, name), half(big, name), `${variant} ${w}x${h} ${name}: the same halves at every size`);
       assert.ok(vs.filter((v) => v.name === "eye").every((v) => v.parts === 1), `${w}x${h}: the eye's view stays whole`);
       // the view "fuel" is the whole pedestal now (trim wheel to fuel selector, Figure 7-2 items 15-20), so a small stage may cut it once
       assert.ok(vs.filter((v) => v.name === "fuel").every((v) => v.parts <= 2 && (v.parts === 1 || v.axis === "y")), `${w}x${h}: the pedestal is whole or cut once, across`);

@@ -35,7 +35,7 @@ const NOTICE = "قيم تدريبية للعبة والتعليم، ليست ب�
 const TYPES = { toggle: "قلّاب", momentary: "لحظي", rotary: "دوّار بمواقف", knob: "مقبض مستمر", lever: "ذراع", display: "عرض (جهاز يُقرأ ولا يُحرَّك)" };
 // mfd (step B5, decision ق54): the MFD with its bezel, its softkeys and the HDG / ALT SEL / AFCS column left of it, a view of its own
 // like the PFD's, so its keys are reachable at every phone size; "panel" keeps the audio panel, the standby instruments and the rest
-const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", mfd: "MFD", switches: "لوحة المفاتيح", breakers: "القواطع والإشعال", pedestal: "الخانق والقلابات", fuel: "القاعدة الوسطى والوقود" };
+const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", mfd: "MFD", switches: "لوحة المفاتيح", breakers: "القواطع والإشعال", pedestal: "الخانق والقلابات", fuel: "القاعدة الوسطى" };
 const GROUPS = { pfd_left: "مقابض يسار شاشة PFD", pfd_right: "مقابض ومفاتيح يمين شاشة PFD", softkeys: "المفاتيح الوظيفية أسفل شاشة PFD", audio: "لوحة الصوت", mfd_left: "مقبضا الاتجاه والارتفاع", afcs: "مفاتيح الطيار الآلي", lights: "مفاتيح المضخة والأضواء والبيتوت", dimmers: "لوحة التعتيم", breakers: "القواطع", mfd_right: "مقابض ومفاتيح يمين شاشة MFD", mfd_softkeys: "المفاتيح الوظيفية أسفل شاشة MFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" };
 const PHASE3_IDS = ("magnetic_compass aoa pfd nav_vol nav_ff nav_outer nav_inner com_vol com_ff com_outer com_inner baro crs joystick direct_to menu fpl proc clr ent fms_outer fms_inner " +
   "softkey_1 softkey_2 softkey_3 softkey_4 softkey_5 softkey_6 softkey_7 softkey_8 softkey_9 softkey_10 softkey_11 softkey_12 aud_com1 aud_com2 aud_nav1 aud_nav2 aud_mkr aud_dme aud_pa aud_spkr aud_pilot " +

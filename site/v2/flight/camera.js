@@ -53,6 +53,10 @@ import { flyFrame, flyGeom, FLY_TOP } from "./flyframe.js";
 const D2R = Math.PI / 180;
 const TWEEN_S = 0.5;
 const MIN_PX = 44;   // a tap target (hits.js MIN_TARGET): the spacing a fit must give a preset's controls
+// The views the student knows by their two halves («يسار» and «يمين», as in the reference of 28/12): cut left and right at every size, whatever
+// their spacing; a small screen may cut a half further, below HALF_PX between its controls (from there to MIN_PX the nearest ones share
+// a button that opens them side by side, hits.js)
+const HALVES = new Set(["panel", "mfd", "switches"]), HALF_PX = 34;
 const MAX_PARTS = 4;   // UI: at most this many parts of one preset in the bar
 const GAIN = 1.05;     // UI: a cut must bring its part at least 5 % more px per metre
 const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
@@ -146,7 +150,8 @@ export function createCameraRig(camera, layout, opts = {}) {
     const sp = pr.spacing;
     if (els.length > 1 && sp > 0) {
       const B = basisOf(pr), L = lens(pr), whole = fitTo(pr.points, pr, B, L);
-      if (whole.pxm * sp < MIN_PX) {
+      const halves = HALVES.has(pr.name), least = halves ? HALF_PX : MIN_PX;
+      if (halves || whole.pxm * sp < MIN_PX) {
         // each element's centre on the screen axes: x left to right, y top to bottom
         const P = els.map((e) => ({ e, v: e.pts.map((p) => new THREE.Vector3(...p)) }));
         for (const q of P) { const c = q.v.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / q.v.length); q.x = c.dot(B.r); q.y = -c.dot(B.u); }
@@ -176,11 +181,16 @@ export function createCameraRig(camera, layout, opts = {}) {
             return { ...c, m: Math.min(half(c.s.slice(0, c.i), c.A), half(c.s.slice(c.i), c.Z)) };
           }).filter(enough));
         }
-        // what stands on the glareshield is nearer and higher than the panel's face: the first cut is between the two
-        const top = P.filter((q) => q.e.stands), face = P.filter((q) => !q.e.stands);
-        const parts = top.length && face.length ? [{ list: top, fit: fitOf(top), path: [["y", 0]] }, { list: face, fit: fitOf(face), path: [["y", 1]] }] : [{ list: P, fit: whole, path: [] }];
+        // what stands on the glareshield is nearer and higher than the panel's face: a part with both that is too small to tap is cut between the two first
+        const split = (part, a, b, axis) => [[a, 0], [b, 1]].map(([list, k]) => ({ list, fit: fitOf(list), path: [...part.path, [axis, k]] }));
+        const stand = (part) => { const t = part.list.filter((q) => q.e.stands), f = part.list.filter((q) => !q.e.stands); return t.length && f.length && part.fit.pxm * sp < least ? split(part, t, f, "y") : [part]; };
+        // the halves meet at the widest empty strip between them, the same one at every size
+        const side = (q) => { const xs = q.v.map((p) => p.dot(B.r)); return [Math.min(...xs), Math.max(...xs)]; };
+        const gap = (c) => Math.min(...c.s.slice(c.i).map((q) => side(q)[0])) - Math.max(...c.s.slice(0, c.i).map((q) => side(q)[1]));
+        const all = { list: P, fit: whole, path: [] }, mid = halves ? cutsOf(P, "x").reduce((a, c) => (!a || gap(c) > gap(a) ? c : a), null) : null;
+        const parts = (mid ? split(all, mid.s.slice(0, mid.i), mid.s.slice(mid.i), "x") : [all]).flatMap(stand);
         while (parts.length < MAX_PARTS) {
-          const need = parts.filter((p) => p.fit.pxm * sp < MIN_PX && p.list.length > 1);
+          const need = parts.filter((p) => p.fit.pxm * sp < least && p.list.length > 1);
           if (!need.length) break;
           const worst = need.reduce((a, b) => (b.fit.pxm < a.fit.pxm ? b : a));
           const best = cutOf(worst, parts.length + 1 < MAX_PARTS);
@@ -189,7 +199,7 @@ export function createCameraRig(camera, layout, opts = {}) {
             { list: best.s.slice(0, best.i), fit: best.A, path: [...worst.path, [best.axis, 0]] },
             { list: best.s.slice(best.i), fit: best.Z, path: [...worst.path, [best.axis, 1]] });
         }
-        if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => (p.list.length > 1 ? q.e.pts : [...q.e.pts, ...(q.e.hang || [])])), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm }));
+        if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => (p.list.length > 1 ? q.e.pts : [...q.e.pts, ...(q.e.hang || [])])), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm, near: p.fit.pxm * sp }));
       }
     }
     if (partCache.size > 64) partCache.clear();
@@ -346,7 +356,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     for (const [k, pr] of Object.entries(presets)) {
       if (k === "focus") continue;
       const parts = partsOf(pr);
-      parts.forEach((p, i) => out.push({ name: k, part: i, parts: parts.length, axis: p.axis, path: p.path ? p.path.map((c) => c.slice()) : null, of: pr.of || null, ids: parts.length > 1 ? p.ids.slice() : null }));
+      parts.forEach((p, i) => out.push({ name: k, part: i, parts: parts.length, axis: p.axis, path: p.path ? p.path.map((c) => c.slice()) : null, of: pr.of || null, ids: parts.length > 1 ? p.ids.slice() : null, near: p.near }));
     }
     return out;
   }

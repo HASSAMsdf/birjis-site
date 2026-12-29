@@ -80,7 +80,7 @@ const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
 const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label] in the data's order
 // UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
-const VIEW_AR = { yoke: "المقودان" };
+const VIEW_AR = { yoke: "المقودان", selector: "محدِّد الوقود" };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const SEED = 1;           // the systems' and the turbulence's seed on this page (window.__sim.seed(n) changes the turbulence's)
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)

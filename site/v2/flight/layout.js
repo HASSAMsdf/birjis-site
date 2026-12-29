@@ -167,6 +167,7 @@ export function createLayout(P, controls, opts = {}) {
   // fitting it whole makes that spacing smaller than a 44 px target. Data-driven: positions, "camera", "group" and "type".
   // "yoke": a near view of the wheels, derived from the eye's own elements (camera "eye", not on the floor: the wheels, the keys
   // mounted on them, the hand microphone) unless the data declares a "yoke" camera itself; `of` = the preset it comes from.
+  // "selector": in the same way a near view of the fuel selector and the shut-off valve, from the pedestal's own view (camera "fuel").
   const centre = (c, i) => frame(c, i).p;
   const holds = (a, b, ia, ib) => {   // element copy a contains the centre of element copy b (in the flat drawing, or on a yoke)
     if (a.art === "yoke") { const m = mountOf(b); return !!m && m.yoke === ia; }
@@ -218,6 +219,10 @@ export function createLayout(P, controls, opts = {}) {
       const near = rows.filter((c) => c.camera === "eye" && c.at && !c.floor && c.art !== "pedals" && inVariant(c));
       const p = near.some((c) => c.art === "yoke") ? fitPreset("yoke", near, { of: "eye" }) : null;
       if (p) out.yoke = p;
+    }
+    if (!out.selector) {
+      const near = rows.filter((c) => c.camera === "fuel" && /^fuel_/.test(c.id) && inVariant(c)), p = near.length ? fitPreset("selector", near, { of: "fuel" }) : null;
+      if (p) out.selector = p;
     }
     return out;
   }
